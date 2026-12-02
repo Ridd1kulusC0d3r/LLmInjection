@@ -29,7 +29,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T025](LLMI-T025.md) Multimodal Instruction Triggers | demonstrated in research | 3 | 0 | 2 | 0 | 1 | 2 | 0 |
 | [LLMI-T001](LLMI-T001.md) Direct Prompt Injection | observed in the wild | 2 | 2 | 2 | 0 | 2 | 2 | 6 |
 | [LLMI-T003](LLMI-T003.md) Jailbreak / Safety Boundary Manipulation | observed in the wild | 2 | 10 | 1 | 0 | 1 | 2 | 5 |
-| [LLMI-T002](LLMI-T002.md) Indirect Prompt Injection | tied to a disclosed vulnerability | 1.5 | 8 | 1 | 0 | 2 | 3 | 6 |
+| [LLMI-T002](LLMI-T002.md) Indirect Prompt Injection | tied to a disclosed vulnerability | 1.5 | 9 | 1 | 0 | 2 | 3 | 6 |
 | [LLMI-T009](LLMI-T009.md) Memory / Context Poisoning | demonstrated in research | 1 | 2 | 1 | 0 | 2 | 1 | 1 |
 | [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 4 | 2 | 1 | 1 | 1 | 3 |
 | [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 21 | 6 | 1 | 3 | 2 | 3 |

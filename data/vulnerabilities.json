@@ -1403,5 +1403,32 @@
     "source_ids": [
       "SRC-HOL-MCP-K8S-134817"
     ]
+  },
+  {
+    "id": "VULN-ARTEX-GHSA-9FQX-7XV3-GJ58",
+    "type": "vulnerability",
+    "name": "ARTEX follows instructions planted in a scanned site and runs them on the operator's server",
+    "kind": "prompt-injection-rce",
+    "package": "github.com/Autumn-27/artex (BaaRai fork, Norma agent runtime)",
+    "ecosystem": "Go",
+    "identifiers": [
+      "GHSA-9fqx-7xv3-gj58",
+      "ENDOR-VUL-2026-3011"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<= 0.7.0"
+    ],
+    "patched": [
+      "0.7.1"
+    ],
+    "published": "2026-12-01",
+    "confidence": "confirmed",
+    "ai_relation": "ai-software",
+    "summary": "A target site can hide instructions in content the ARTEX agents read; the agents run them as shell commands on the ARTEX server, even with its tool-output prompt-injection boundary switched on (CWE-1427, CWE-250; advisory CVSS 9.6, 8.2 on the default Docker deployment). From there an attacker can read every engagement stored on the same server, including other clients' credentials, and plant code that runs in later scans. Reported on 2026-11-30, fixed in v0.7.1 the next day; no CVE assigned. The CSA note reads it with two independent studies that reached the same result; direct prompt-injection and command-injection probes mostly failed, the working path was target-supplied artifacts treated as code.",
+    "source_ids": [
+      "SRC-ENDOR-ARTEX-GHSA-9FQX",
+      "SRC-CSA-ARTEX-TARGET-SIDE"
+    ]
   }
 ]

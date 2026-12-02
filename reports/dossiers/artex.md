@@ -5,9 +5,11 @@ title: "Dossiê: ARTEX, framework ofensivo agêntico em uso por vários atores"
 
 ![Masthead](../../assets/reports/artex.svg)
 
-<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.5</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-11-25</span></p>
+<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.6</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-02</span></p>
 
 <div class="injected" markdown="1">
+v0.6 (2026-12-02): cinco fontes novas lidas no original a partir de um dossiê de fontes de 02/12. Segundo a Microsoft (25/11), a ThreatBook, empresa chinesa de segurança, assumiu a autoria do ARTEX e vende o "ARTEX Pro" (§2). A primeira vulnerabilidade do próprio framework, `VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`, deixa o alvo executar código no servidor do operador (§6.5). Os IDs de intent da Wiz ligam atividade entre proxies e nuvens. A regra Sigma do `DET-AI-048` passou a cobrir os user agents do CyberStrikeAI e do HexStrike e o padrão de intent ID (§7). O alerta da CISA de 30/11 não foi lido no original e continua na fila.
+
 v0.5 (2026-11-25): três relatórios lidos no original a partir de uma compilação de fontes sobre o ARTEX. O da Bitrise é o relatório de vítima mais detalhado publicado até aqui (§6.4, `INCIDENT-BITRISE-ARTEX-2026-11`). A MadPot da Amazon capturou a memória operacional dos agentes (`CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT`, `CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE`). A Wiz publicou a campanha ARTEX-Harvester e um caso visto dos dois lados (`CAMPAIGN-ARTEX-HARVESTER`, `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10`). A §6.3 traz o que a leitura do código mostra sobre o gate de aprovação. A regra Sigma nova é `det-ai-048-artex-self-declared-pentest-web`.
 
 v0.4 (2026-11-20): censo de consoles da Spectrum (§6.1) e o fork do ScopeSentry que entrega alvos ao ARTEX (§6.2, `TOOL-SCOPESENTRY`, `DET-AI-058`). O repositório artex-detections não mudou desde o mapa da §7.1 (commit `3ad092e`).
@@ -32,6 +34,8 @@ ARTEX é descrito pelas fontes como plataforma open-source multiagente, guiada p
 
 - **Arquitetura relatada:** agentes planejador e executores (CrowdStrike); divisão de trabalho entre modelos externos, como DeepSeek, GLM e Grok (Zscaler, que avisa que os IDs de modelo não foram verificados).
 - **Origem:** publicado no GitHub pelo desenvolvedor "Autumn-27" em julho de 2026, escrito em Go; o autor tornou o repositório indisponível em 8 de outubro, depois dos relatos de abuso, mas forks, cópias arquivadas, variantes locais e uma versão comercial (ARTEX PRO) continuam circulando (`SRC-FBI-FLASH-20261113-ARTEX`; a Datadog fala em mais de 12 mil forks, `SRC-DATADOG-ARTEX-AWS`).
+- **Dono comercial:** em novembro, a ThreatBook, empresa de segurança sediada na China, assumiu a autoria do ARTEX e passou a vender o "ARTEX Pro", ao lado de uma edição Enterprise do CyberStrikeAI (`SRC-MSFT-ARTEX-DEFENDERS-2026-11`). Isso não muda J2: quem vende a ferramenta não é quem a usa nas intrusões.
+- **Pool de modelos:** um pool opcional troca de provedor ou de chave quando um deles falha, então a campanha não depende dos controles de segurança de um só provedor (`SRC-MSFT-ARTEX-DEFENDERS-2026-11`).
 - **Modelos:** não traz modelo próprio; usa provedores externos (Claude, GPT, DeepSeek, GLM, Grok, Kimi). Nas instâncias de atacantes analisadas, predominam modelos DeepSeek Flash (`SRC-FBI-FLASH-20261113-ARTEX`).
 - **Superfície exposta do próprio framework:** a Censys contou 1.465 hosts com console ARTEX exposto em 4 de novembro (cerca de 815 implantações distintas), 10,6% deles com outra ferramenta ofensiva no mesmo host (`SRC-CENSYS-ARTEX-2026-11`); a Check Point achou 2.557 sistemas com painel ARTEX, 1.608 ativos, e 10 expondo o banco inteiro com prompts e passos dos agentes (`SRC-CHECKPOINT-ARTEX-2026-11`). Imagens Docker com backdoor: The Hacker News, citando CERT-In, fala em 62 consoles (`SRC-THN-CERTIN-CRAFTY-FALCON`, grau C).
 - **Por dentro, segundo o código (§6.3):** binário Go com console Next.js na porta TCP 8787, onde quem conecta primeiro define a senha de administrador. Os agentes rodam sobre o SDK norma, do mesmo autor, e toda chamada de ferramenta passa por um gate de aprovação cujas regras podem ser desligadas.
@@ -67,6 +71,10 @@ ARTEX é descrito pelas fontes como plataforma open-source multiagente, guiada p
 | 2026-10 (4 dias) | Wiz: intrusão em 2 contas AWS e 7 clusters EKS, vista também pelo diretório aberto do operador; o CyberStrikeAI comandava a operação, com um checkout do ARTEX ao lado (`INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10`) | `SRC-WIZ-AGENTIC-ATTACKS-2026-11` | <span class="conf conf-high">alta</span> |
 | 2026-10 (fim) → 11 (meio) | Wiz: campanha ARTEX-Harvester em mais de uma dúzia de organizações, com saída por proxy residencial diferente a cada requisição (`CAMPAIGN-ARTEX-HARVESTER`) | `SRC-WIZ-AGENTIC-ATTACKS-2026-11` | <span class="conf conf-med">média</span> |
 | 2026-10-25 → 11-18 | Bitrise: do reconhecimento "pentest autorizado" à conta de bot dormente e dez horas de encadeamento de credenciais; relatório público em 19/11 (`INCIDENT-BITRISE-ARTEX-2026-11`) | `SRC-BITRISE-ARTEX-INCIDENT-2026-11` | <span class="conf conf-high">confirmada</span> |
+| 2026-11-05 | CERT-EU publica alerta sobre o ARTEX; em 19/11, a POLITICO relata que o CERT-EU achou o ARTEX num ataque à Comissão Europeia | `SRC-CERTEU-ARTEX-2026-11` | <span class="conf conf-high">confirmada</span> |
+| 2026-11-25 | Microsoft: ThreatBook assume o ARTEX e vende o ARTEX Pro | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` | <span class="conf conf-high">confirmada</span> |
+| 2026-11-25 | Wiz: IDs de intent (ARTEX e Cairn) como forma de ligar atividade entre proxies | `SRC-WIZ-INTENT-IDS` | <span class="conf conf-high">alta</span> |
+| 2026-11-30 → 12-01 | GHSA-9fqx-7xv3-gj58: o alvo executa código no servidor ARTEX; corrigida na v0.7.1 um dia depois do relato (`VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`) | `SRC-ENDOR-ARTEX-GHSA-9FQX` | <span class="conf conf-high">confirmada</span> |
 | 2026-11-16 | GTIG: frameworks multiagente (ARTEX, CAIRN, CyberStrikeAI, PentAGI) e exploração de n-days automatizada | `SRC-GTIG-AGENTIC-THRESHOLD-2026-11` | <span class="conf conf-high">confirmada</span> |
 
 ## 4. Quem usa
@@ -181,10 +189,20 @@ O relatório da Bitrise (TLP:CLEAR, v1.6) é o relato de vítima mais detalhado 
 | Log de leitura do cofre de segredos ligado antes do incidente | [`docs/CLOUDTRAIL-DISCOVERY-DATA-EVENTS.md`](../../docs/CLOUDTRAIL-DISCOVERY-DATA-EVENTS.md), pela mesma lógica de evento de dados |
 | Ter um interruptor que desliga a plataforma em segundos, decidido e ensaiado antes | §8 |
 
+### 6.5 O alvo ataca o agente (`VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`)
+
+A Endor Labs publicou em 1º de dezembro a primeira vulnerabilidade do próprio ARTEX (GHSA-9fqx-7xv3-gj58, sem CVE). Um site alvo esconde instruções no conteúdo que os agentes leem, e os agentes as rodam como comando de shell no servidor ARTEX. Isso acontece mesmo com a fronteira contra prompt injection na saída de ferramentas ligada. A falha afeta até a 0.7.0 e foi corrigida na 0.7.1 (CVSS 9,6 pelo advisory; 8,2 na implantação Docker padrão).
+
+- **O que o atacante do agente ganha:** acesso a todos os engajamentos guardados no mesmo servidor, inclusive credenciais de outros clientes, e código plantado que roda nas varreduras seguintes.
+- **O que não funcionou:** injeção direta de prompt e de comando quase sempre falhou. O caminho que deu certo foi o agente tratar como código um artefato fornecido pelo alvo. A nota da CSA (`SRC-CSA-ARTEX-TARGET-SIDE`, grau B) lê o caso junto com dois estudos independentes que chegaram ao mesmo resultado.
+- **Para o defensor:** um framework ofensivo também é software de IA com superfície de ataque própria, e a técnica é a mesma de `LLMI-T002`. O repositório não publica nem vai publicar conteúdo que acione a falha. Responder ofensivamente a um agente que ataca sua rede tem implicações legais, além de técnicas, e não é recomendação deste dossiê.
+- **Para quem usa o ARTEX de forma legítima:** atualizar para a 0.7.1 e não guardar engajamentos de clientes diferentes no mesmo servidor.
+
 ## 7. Detecção
 
 - **No repositório:** detecções ligadas a `LLMI-T015` (ver [playbook](../../docs/playbooks/LLMI-T015.md)).
-- **Regra Sigma nova** `detections/sigma/det-ai-048-artex-self-declared-pentest-web.yml`: procura `norma/0.4`, user agents de "pentest autorizado" e caminhos canário `/_i<n>_probe` em logs de web, WAF e CDN. O status é experimental. A Wiz lista regras equivalentes e avisa que elas perecem rápido, porque os forks trocam esses rótulos.
+- **Regra Sigma nova** `detections/sigma/det-ai-048-artex-self-declared-pentest-web.yml`: procura `norma/0.4`, user agents de "pentest autorizado" e caminhos canário `/_i<n>_probe` em logs de web, WAF e CDN. O status é experimental. A Wiz lista regras equivalentes e avisa que elas perecem rápido, porque os forks trocam esses rótulos. Na v0.6, a regra passou a cobrir também `artex-enrich/`, os user agents do CyberStrikeAI e do HexStrike documentados pela Elastic e user agents com `pentest-i<n>` ou `artex-i<n>`.
+- **IDs de intent (Wiz):** no ARTEX, os IDs vêm de uma sequência do PostgreSQL por instalação que nunca zera e por isso sobem de alvo para alvo; a Wiz viu valores até i808807. No Cairn, eles são i001, i002… e zeram a cada projeto. Um ID alto que reaparece em proxies e nuvens diferentes liga a atividade à mesma instalação, mas não identifica o operador (`SRC-WIZ-INTENT-IDS`).
 - **Pack de terceiros:** MalwareMustDie MMD-072 (`ECO-126`), licença DRL 1.1 com atribuição obrigatória, tiers T1 a T4 (T4 só para hunting) e validade por indicador. Também está integrado ao repositório `detectionrules`, numa branch ainda sem PR.
 - **O FBI mapeia o ARTEX ao ATT&CK** fase a fase (T1595, T1580, T1087.004, T1190, T1078, T1199, T1606.002, T1552.001…) e pede caça em gateways de LLM, escrita e apagamento de blob em menos de um segundo, dry-runs de validação de deploy ARM e abuso de Kudu/SCM (`SRC-FBI-FLASH-20261113-ARTEX`).
 - **Sinais de comportamento que não dependem de IOC:**
@@ -243,6 +261,7 @@ Impacto regional não demonstrado nas fontes consultadas. Hipótese a testar: co
 - Ler o boletim original da Arctic Wolf sobre o AntiFox quando for localizado.
 - Avaliar Storm-3358 como ator.
 - Feito em v0.5: Bitrise, MadPot e ARTEX-Harvester no grafo; regra Sigma do `DET-AI-048`. Na fila (`RQ-ADS-20261125-*`): a SentinelOne (429), o blog do NCSC (não localizado), o relatório original da BadByte sobre as imagens Docker, o Black October da Wiz, que pede a leitura de cada divulgação, e o runbook da Kodem.
+- Feito em v0.6: ThreatBook e ARTEX Pro em `TOOL-ARTEX` e `TOOL-CYBERSTRIKEAI`; `VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`; IDs de intent em `TOOL-ARTEX` e `TOOL-CAIRN`; regra Sigma do `DET-AI-048` ampliada. Na fila (`RQ-DOS-20261202-*`): o alerta da CISA de 30/11 (HTTP 403 e não achado por busca), a alegação de invasão de um sistema de inteligência dos EUA (sem fonte oficial, rejeitada) e o plugin Zazy para Claude Code (repositório não localizado).
 
 ## 13. Fontes
 
@@ -264,4 +283,6 @@ Também lidas: `SRC-MSFT-STORM-3358-ARTEX` · `SRC-WIZ-ARTEX-VENDORS` · `SRC-WO
 
 **Lidas em v0.5 (2026-11-25):** `SRC-BITRISE-ARTEX-INCIDENT-2026-11` (A) · `SRC-AWS-ARTEX-MADPOT-2026-11` (A) · `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (A) · `SRC-0XUKI-ARTEX-DESIGN` (C, leitura de código) · `SRC-GUARDZ-ARTEX` (D) · `SRC-TOMODAHINATA-ARTEX-ARCH` (D, separa o que foi confirmado do que não foi). O ponto de partida foi uma compilação de mais de 60 fontes, usada só como roteiro de leitura.
 
-**Ainda a ler:** o boletim da Arctic Wolf (não localizado); a Huntress (403) e a SentinelOne (429) recusaram o acesso automático.
+**Lidas em v0.6 (2026-12-02):** `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) · `SRC-ENDOR-ARTEX-GHSA-9FQX` (A) · `SRC-WIZ-INTENT-IDS` (A) · `SRC-CERTEU-ARTEX-2026-11` (A) · `SRC-CSA-ARTEX-TARGET-SIDE` (B). O ponto de partida foi um dossiê de fontes, usado só como roteiro de leitura.
+
+**Ainda a ler:** o alerta da CISA de 30/11 (403); o boletim da Arctic Wolf (não localizado); a Huntress (403) e a SentinelOne (429) recusaram o acesso automático.

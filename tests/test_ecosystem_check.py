@@ -13,6 +13,7 @@ ENTRIES = [
     {"id": "ECO-004", "owner": "a", "name": "moved", "status": "listed"},
     {"id": "ECO-005", "owner": "a", "name": "wrong", "status": "archived-reported"},
     {"id": "ECO-006", "owner": "a", "name": "surprise", "status": "listed"},
+    {"id": "ECO-007", "owner": "a", "name": "label (with spaces)", "status": "listed"},
 ]
 
 
@@ -42,6 +43,11 @@ class EcosystemCheckTests(unittest.TestCase):
         self.assertIn("archived on GitHub but not recorded as archived", self.text)  # ECO-006
         self.assertNotIn("ECO-001", self.text)
         self.assertNotIn("ECO-003", self.text)  # reported archived and still archived: consistent
+
+    def test_invalid_repo_name_is_skipped_not_fetched(self):
+        # a free-text name must never be turned into an API URL (it crashed http.client before)
+        self.assertIn("ECO-007: owner/name is not a GitHub repository path, skipped", self.text)
+        self.assertEqual(self.by_id["ECO-007"], ENTRIES[-1])
 
     def test_adds_api_fields_and_keeps_git_fields(self):
         v = self.by_id["ECO-001"]["verification"]

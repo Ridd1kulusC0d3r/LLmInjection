@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -37,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, load_data, write_json  # noqa: E402
 
 API = "https://api.github.com/repos/{owner}/{name}"
+REPO_PART = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
 Fetcher = Callable[[str], dict[str, Any]]
 
 
@@ -96,6 +98,10 @@ def run(entries: list[dict[str, Any]], fetch: Fetcher = fetch_repo, today: str |
     updated: list[dict] = []
     notes: list[str] = []
     for entry in entries:
+        if not REPO_PART.match(entry.get("owner", "")) or not REPO_PART.match(entry.get("name", "")):
+            notes.append(f"{entry['id']}: owner/name is not a GitHub repository path, skipped")
+            updated.append(entry)
+            continue
         try:
             fields = check_entry(entry, fetch, today)
         except RateLimited:

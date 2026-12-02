@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **108** | **79** | **54** | **28** | **249** |
+| **75** | **108** | **79** | **55** | **28** | **254** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **60** | **32** | **21** | **12** | **644** | **127** |
+| **40** | **60** | **32** | **21** | **12** | **645** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -970,6 +970,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Amazon ECS MCP Server troubleshooting tool returns unredacted… | `CVE-2026-135614`<br>`GHSA-ppc7-5jf2-gcfc` | credential-exposure | medium | 2026-11-24 |
 | mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and… | `GHSA-3rxj-6jhw-qfv7`<br>`CVE-2026-134492` | ssrf | low | 2026-11-11 |
 | mcp-server-kubernetes argument injection lets a remote MCP client… | `CVE-2026-134817` | argument-injection | high | 2026-11-22 |
+| ARTEX follows instructions planted in a scanned site and runs them on… | `GHSA-9fqx-7xv3-gj58`<br>`ENDOR-VUL-2026-3011` | prompt-injection-rce | critical | 2026-12-01 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1268,8 +1269,8 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 206 |
-| **B** | Strong secondary | 23 |
+| **A** | Primary or authoritative | 210 |
+| **B** | Strong secondary | 24 |
 | **C** | Reputable press | 13 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
@@ -1308,7 +1309,7 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 1 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
 | `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 24 |
-| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 33 |
+| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 34 |
 | `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 13 |
 | `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 16 |
 | `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 13 |
