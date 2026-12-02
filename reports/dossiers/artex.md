@@ -262,6 +262,7 @@ Impacto regional não demonstrado nas fontes consultadas. Hipótese a testar: co
 - Avaliar Storm-3358 como ator.
 - Feito em v0.5: Bitrise, MadPot e ARTEX-Harvester no grafo; regra Sigma do `DET-AI-048`. Na fila (`RQ-ADS-20261125-*`): a SentinelOne (429), o blog do NCSC (não localizado), o relatório original da BadByte sobre as imagens Docker, o Black October da Wiz, que pede a leitura de cada divulgação, e o runbook da Kodem.
 - Feito em v0.6: ThreatBook e ARTEX Pro em `TOOL-ARTEX` e `TOOL-CYBERSTRIKEAI`; `VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`; IDs de intent em `TOOL-ARTEX` e `TOOL-CAIRN`; regra Sigma do `DET-AI-048` ampliada. Na fila (`RQ-DOS-20261202-*`): o alerta da CISA de 30/11 (HTTP 403 e não achado por busca), a alegação de invasão de um sistema de inteligência dos EUA (sem fonte oficial, rejeitada) e o plugin Zazy para Claude Code (repositório não localizado).
+- Depois da v0.6 (02/12): catálogo de todos os agentes rastreados, com família, status e links de pesquisa ([OFFENSIVE-AGENT-CATALOG.md](../../docs/OFFENSIVE-AGENT-CATALOG.md)); indicadores históricos defanged do FBI, da Microsoft e da Elastic para retro-hunt (`detections/iocs/agentic-frameworks-historical.csv`); o incidente da Comissão Europeia ganhou a confirmação do vazamento na EU Academy.
 
 ## 13. Fontes
 

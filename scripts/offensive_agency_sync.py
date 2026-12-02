@@ -185,6 +185,30 @@ def append_history(snap: dict, path: Path = HISTORY) -> int:
     return len(rows)
 
 
+def link_records(snap: dict, queue: list[dict], ecosystem: list[dict]) -> None:
+    """Point agents with no graph record at their research-queue or ecosystem entry (matched by project URL)."""
+    def key(url: str) -> str:
+        return url.lower().rstrip("/")
+    rq = {key(i.get("url", "")): i["id"] for i in queue if i.get("kind") == "ecosystem-candidate" and i.get("status") != "rejected"}
+    eco = {key(e.get("url", "")): e["id"] for e in ecosystem}
+    for a in snap["agents"]:
+        a.pop("queue_id", None)
+        a.pop("eco_id", None)
+        if a["tool_id"] or not a.get("project"):
+            continue
+        if key(a["project"]) in eco:
+            a["eco_id"] = eco[key(a["project"])]
+        if key(a["project"]) in rq:
+            a["queue_id"] = rq[key(a["project"])]
+
+
+def record_label(a: dict) -> str:
+    if a["tool_id"]:
+        return f"`{a['tool_id']}`"
+    ids = [x for x in (a.get("eco_id"), a.get("queue_id")) if x]
+    return " · ".join(f"`{x}`" for x in ids) if ids else "sem registro"
+
+
 def render_doc(snap: dict) -> str:
     m, t = snap["meta"], snap["totals"]
     n = lambda x: f"{x:,}".replace(",", ".")  # noqa: E731
@@ -206,7 +230,7 @@ def render_doc(snap: dict) -> str:
         "|---|---|--:|--:|--:|--:|--:|",
     ]
     for a in snap["agents"]:
-        lines.append(f"| [{a['name']}]({a['tracker_url']}) | {('`' + a['tool_id'] + '`') if a['tool_id'] else 'sem registro'} | "
+        lines.append(f"| [{a['name']}]({a['tracker_url']}) | {record_label(a)} | "
                      f"{n(a['active'])} | {n(a['confirmed'])} | {n(a['new'])} | {n(a['all_time'])} | {a['main_port']} |")
     lines += ["", "## Como cada agente é reconhecido (consultas ONYPHE publicadas pelo rastreador)", "",
               "Servem para caçar o console no seu próprio perímetro ou numa varredura autorizada: título da página, hash MD5 do "
@@ -285,6 +309,9 @@ def main(argv: list[str]) -> int:
         prev = known.get(a["slug"], {})
         a["fingerprints"] = a["fingerprints"] or prev.get("fingerprints", [])
         a["project"] = a["project"] or prev.get("project", "")
+    data = json.loads((ROOT / "data" / "research-queue.json").read_text(encoding="utf-8"))
+    link_records(snap, data["items"] if isinstance(data, dict) else data,
+                 json.loads((ROOT / "data" / "ecosystem.json").read_text(encoding="utf-8")))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     if old.get("meta", {}).get("ref_day") == snap["meta"]["ref_day"] and {k: v for k, v in old.items() if k != "meta"} == \
             {k: v for k, v in snap.items() if k != "meta"}:
