@@ -10270,6 +10270,138 @@
         "decision": "not promoted: repository not located; payload libraries would not be mirrored in any case",
         "notes": "From an ARTEX dossier compilation reviewed on 2026-12-02."
       }
+    },
+    {
+      "id": "RQ-OA-20261202-01",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "Viper (FunnyWolf/Viper), Metasploit-based red-team C2 with a built-in AI agent and MCP server, tracked by offensive.agency",
+      "url": "https://github.com/FunnyWolf/Viper",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Closed-source C2 platform (payloads, listeners, meterpreter sessions, 100+ post-exploitation modules) driven by a built-in AI agent and open to external AI clients over MCP; console on HTTPS port 60000, and the vendor documents how to hide it from scanners, so the tracker's 306 active IPs (26 confirmed) on 2026-12-02 are a floor. Tracker page read on 2026-12-02 (https://offensive.agency/agent/viper); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Fingerprints kept in the exposure snapshot for hunting."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-02",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "AutoCVE (larlarua/AutoCVE), agents that audit open-source code and write CVE reports, tracked by offensive.agency",
+      "url": "https://github.com/larlarua/AutoCVE",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Python/TypeScript, AGPL-3.0; README claims 30 CVE identifiers in a seven-day trial. Audits source code and does not scan online targets. 238 active IPs on 2026-12-02, mostly a few /24 blocks of one hoster (likely one multi-address installation). Relevant to the 'found by AI' timeline, not to intrusions. Tracker page read on 2026-12-02 (https://offensive.agency/agent/autocve); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Fingerprints kept in the exposure snapshot for hunting."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-03",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "DeepAudit (lintsinghua/DeepAudit), multi-agent code audit that writes and runs proof-of-concept exploits, tracked by offensive.agency",
+      "url": "https://github.com/lintsinghua/DeepAudit",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Recon, analysis and verification agents; the verification agent writes a PoC per finding, runs it in a Docker sandbox and can send HTTP test payloads to any URL it is given. Authors credit it with 49 CVEs and 6 GitHub advisories. 67 active IPs on 2026-12-02. Tracker page read on 2026-12-02 (https://offensive.agency/agent/deepaudit); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Fingerprints kept in the exposure snapshot for hunting."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-04",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "WormXGPT (gaur-avvv/wormxgpt), 'no filters' multi-provider AI terminal offered for rent, tracked by offensive.agency",
+      "url": "https://github.com/gaur-avvv/wormxgpt",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "React web terminal and CLI agent over 100+ model providers with its own MCP server; repository says 'No limits. No filters. No restrictions' and offers rental via Telegram, Discord and Signal. One exposed host on 2026-12-02. Candidate for the malicious-LLM-service track; offensive tooling not reviewed. Tracker page read on 2026-12-02 (https://offensive.agency/agent/wormxgpt); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Fingerprints kept in the exposure snapshot for hunting."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-05",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "ARTEX-CC (SREsAreHumanToo/ARTEX-CC), MCP server exposing the ARTEX data model to a coding assistant, tracked by offensive.agency",
+      "url": "https://github.com/SREsAreHumanToo/ARTEX-CC",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "About 65 MCP tools over ARTEX's asset/exploration graph, findings and credentials; reasoning comes from the client coding assistant (no API key, no agent loop), with a hands-free timer mode. Shows the ARTEX method moving into ordinary coding assistants. One host on 2026-12-02. Tracker page read on 2026-12-02 (https://offensive.agency/agent/artex-cc); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Fingerprints kept in the exposure snapshot for hunting."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-06",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "StrikeAgent AtkBrain-Flash (Yean-Sec), attack-graph agent platform with a closed 'Pro' edition for real targets, tracked by offensive.agency",
+      "url": "https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Master/servant agents on the Pi runtime (DeepSeek by default) run up to five campaigns in parallel on imported target lists; open edition presented for CTF use. Refuses gov/edu/mil domains but not targets given as IP addresses. 18 confirmed hosts on 2026-12-02. Tracker page read on 2026-12-02 (https://offensive.agency/agent/strikeagent-atkbrain); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Fingerprints kept in the exposure snapshot for hunting."
+      }
     }
   ]
 }
