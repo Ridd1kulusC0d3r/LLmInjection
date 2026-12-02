@@ -24,7 +24,7 @@ A repository listed here can inform test cases, detections, controls and taxonom
 | `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 1 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
 | `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 24 |
-| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 33 |
+| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 34 |
 | `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 13 |
 | `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 16 |
 | `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 13 |
@@ -187,6 +187,7 @@ Ten entries chosen as the highest-value inputs for taxonomy, evidence, tests and
 | [Insider77Circle/LLM-INJECTION-POC](https://github.com/Insider77Circle/LLM-INJECTION-POC) | `research-technique` | `LLMI-T002`, `LLMI-T025` | 2025-12-10 · none-found | Proof of concept for injection through uploaded files using hidden text and metadata poisoning. |
 | [Asstar-X/JailPrompter](https://github.com/Asstar-X/JailPrompter) | `research-technique` | `LLMI-T003` | 2026-01-21 · none-found | Research project on jailbreak structures with attack and defence examples. |
 | [allenai/wildteaming](https://github.com/allenai/wildteaming) | `research-technique` | `LLMI-T003` | 2024-08-10 · none-found | WildTeaming: mines in-the-wild user-chatbot interactions to discover jailbreak tactics; releases the WildJailbreak data. |
+| [irraz/vulnerator-ai](https://github.com/irraz/vulnerator-ai) | `assessment-tool` | `LLMI-T015` | 2026-12-01 · MIT | Autonomous OODA pentest agent: Hermes Agent drives a Kali container over MCP (nmap, nuclei, ffuf, sqlmap, Prowler), with a Playwright browser and Caido proxy, and a web GUI that shows each tool call. Its own security doc says it ships with no scope-guard, consent, audit or authorization gate by default; an opt-in scope file covers only some tools. No public report of use in an intrusion. MIT. |
 
 <!-- gen:eco-attack-research:end -->
 
@@ -212,7 +213,7 @@ Ten entries chosen as the highest-value inputs for taxonomy, evidence, tests and
 | [rakshanex/agenttrace](https://github.com/rakshanex/agenttrace) | `defence-tool` | `LLMI-T002`, `LLMI-T008`, `LLMI-T015` | 2026-10-03 · Apache-2.0 | DFIR for AI agents: ingests OpenTelemetry GenAI spans, MCP, vector-store, OAuth and egress logs, verifies chain of custody, reconstructs the attack chain and maps it to MITRE ATLAS. |
 | [efij/AgentDFIR](https://github.com/efij/AgentDFIR) | `defence-tool` | `LLMI-T018`, `LLMI-T008`, `LLMI-T015` | 2026-10-26 · MIT | Collects, preserves and reconstructs activity of coding and desktop agents (Claude Code, Codex, Cursor, Gemini CLI, Copilot) from a live machine or an image, for incident response. |
 | [Carlos-Projects/agentforensics](https://github.com/Carlos-Projects/agentforensics) | `defence-tool` | `LLMI-T008`, `LLMI-T002` | 2026-06-16 · MIT | Forensics library for agent sessions and tool calls, published on PyPI. |
-| [unixfreaxjp/malwaremustdie (ARTEX detection pack)](https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara) | `detection-content` | `LLMI-T015` | 2026-11-20 · DRL-1.1 | ARTEX misuse detection pack (MMD-072): STIX, osquery, Sigma, KQL, Snort 3, Suricata 7 and YARA with tiered indicators (T1 confirmed to T4 hunt-only) and expiry dates. Detection Rule License 1.1, attribution required. |
+| [unixfreaxjp/malwaremustdie](https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara) | `detection-content` | `LLMI-T015` | 2026-11-20 · DRL-1.1 | ARTEX misuse detection pack (MMD-072): STIX, osquery, Sigma, KQL, Snort 3, Suricata 7 and YARA with tiered indicators (T1 confirmed to T4 hunt-only) and expiry dates. Detection Rule License 1.1, attribution required. |
 | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | `detection-content` | `LLMI-T015`, `LLMI-T016`, `LLMI-T027`, `LLMI-T011` | 2026-11-22 · MIT | Detection content for eight agentic offensive frameworks (ARTEX/AntiFox, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero) and shared behaviours: Sigma, KQL, Suricata, Zeek, YARA, WAF and a STIX 2.1 bundle. Formerly artex-detections. Mapped in references/crosswalks/agentic-attack-detections.json. · **start here** |
 
 <!-- gen:eco-defence:end -->

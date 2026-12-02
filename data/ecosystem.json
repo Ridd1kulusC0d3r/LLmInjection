@@ -3311,7 +3311,7 @@
   {
     "id": "ECO-126",
     "type": "ecosystem",
-    "name": "malwaremustdie (ARTEX detection pack)",
+    "name": "malwaremustdie",
     "owner": "unixfreaxjp",
     "url": "https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara",
     "section": "defence",
@@ -3358,6 +3358,31 @@
       "checked": "2026-11-22",
       "reachable": true,
       "last_commit": "2026-11-22",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "ECO-128",
+    "type": "ecosystem",
+    "name": "vulnerator-ai",
+    "owner": "irraz",
+    "url": "https://github.com/irraz/vulnerator-ai",
+    "section": "attack-research",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [
+      "LLMI-T015"
+    ],
+    "summary": "Autonomous OODA pentest agent: Hermes Agent drives a Kali container over MCP (nmap, nuclei, ffuf, sqlmap, Prowler), with a Playwright browser and Caido proxy, and a web GUI that shows each tool call. Its own security doc says it ships with no scope-guard, consent, audit or authorization gate by default; an opt-in scope file covers only some tools. No public report of use in an intrusion. MIT.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-02 from raw README, LICENSE and docs/security.md and a shallow clone without checkout (commit date only); lead from an ARTEX dossier compilation; nothing executed; archive flag not visible to git",
+    "added": "2026-12-02",
+    "verification": {
+      "method": "git clone --depth 1",
+      "checked": "2026-12-02",
+      "reachable": true,
+      "last_commit": "2026-12-01",
       "license": "MIT"
     }
   }
