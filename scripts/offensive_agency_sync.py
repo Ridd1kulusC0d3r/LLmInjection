@@ -53,9 +53,13 @@ UA = "LLmInjection-exposure-sync/1.0 (+https://github.com/Ridd1kulusC0d3r/LLmInj
 TOOLS = {
     "artex": "TOOL-ARTEX", "cyberstrikeai": "TOOL-CYBERSTRIKEAI", "pentagi": "TOOL-PENTAGI", "cairn": "TOOL-CAIRN",
     "strix": "TOOL-STRIX", "hexstrike": "TOOL-HEXSTRIKE-AI", "redamon": None, "cyberstrike": None, "xalgorix": None,
-    "bugtraceai": None, "pentestswarm": None,
+    "bugtraceai": None, "pentestswarm": None, "hermes-agent": "TOOL-HERMES-AGENT",
 }
-CLUSTERS = {"antifox": "TOOL-ANTIFOX", "bob-research-labs": None}
+# ARTEX lines and derivatives: the tracker counts these hosts as ARTEX (cluster pages, 2026-12-02)
+CLUSTERS = {
+    "antifox": "TOOL-ANTIFOX", "bob-research-labs": None, "scopeweaver": "TOOL-ARTEX", "artex-ruoji6-basic": "TOOL-ARTEX",
+    "pojun": "TOOL-ARTEX", "yueluo": "TOOL-ARTEX", "forang": "TOOL-ARTEX",
+}
 LATAM = {"AR", "BO", "BR", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE", "PY", "SV", "UY", "VE"}
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
