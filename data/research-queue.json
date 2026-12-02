@@ -9487,7 +9487,7 @@
         "LLMI-T015",
         "offensive-agent"
       ],
-      "summary": "Autonomous offensive security agent with a web interface on ports 4096-4098; distinct from CyberStrikeAI, though 3 IPs run both. Licence AGPL-3.0; README read as text on 2026-11-23 (last commit 2026-11-22), nothing run. Exposed instances counted daily in data/exposure/offensive-agency.json (https://offensive.agency/agent/cyberstrike).",
+      "summary": "Autonomous offensive security agent with a web interface on ports 4096-4098; distinct from CyberStrikeAI, though 3 IPs run both. Licence AGPL-3.0; README read as text on 2026-11-23 (last commit 2026-11-22), nothing run. Exposed instances counted daily in data/exposure/offensive-agency.json (https://offensive.agency/agent/cyberstrike). Tracker profile (2026-12-02): an OpenCode fork with a paid service; part of its traffic is model-written commands with no signature, but its own modules leave a literal User-Agent, an invented HTTP method, Host headers under poison.test and uploaded files named cs_<canary>.",
       "identifiers": [],
       "review": {
         "decision": "not promoted to tools.json yet: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
@@ -10220,7 +10220,7 @@
         "ARTEX",
         "LLMI-T015"
       ],
-      "summary": "Cited by an ARTEX dossier compilation: CISA responded to numerous US incidents (federal civilian, SLTT, critical infrastructure) involving ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. The page returned HTTP 403 and a web search did not find it on 2026-12-02.",
+      "summary": "Cited by an ARTEX dossier compilation: CISA responded to numerous US incidents (federal civilian, SLTT, critical infrastructure) involving ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. The page returned HTTP 403 and a web search did not find it on 2026-12-02. BleepingComputer (2026-11) runs the headline 'CISA warns of hackers using AI tools to target federal agencies'; the CISA page itself still returned HTTP 403 on 2026-12-02.",
       "identifiers": [],
       "review": {
         "decision": "not promoted: original not read",
@@ -10401,6 +10401,402 @@
       "review": {
         "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
         "notes": "Fingerprints kept in the exposure snapshot for hunting."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-07",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "VulnClaw, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/Netw0rkNoob/VulnClaw",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Autonomous web pentest agent that fans out parallel sub-agents from one sentence; optional session scope checked in code, but its prompts state every target is authorised. Web UI on port 7788 behind a token; tracked on page title only (probable). MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/vulnclaw; mirror https://sgitf.org/agents/tools/vulnclaw); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-08",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "AIDA, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/Vasco0x4/AIDA",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Not an agent: an MCP server, system prompt, tool container and engagement notebook that turn an off-the-shelf coding assistant (Claude Code, Codex, Kimi Code, Qwen Code) into a pentester with a shell, HTTP client and scan wrappers. Adds no marker of its own to target traffic. Dashboard on loopback by default. AGPL-3.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/aida; mirror https://sgitf.org/agents/tools/aida); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-09",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "T3MP3ST, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/elder-plinius/T3MP3ST",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Multi-agent red-teaming platform with an API and a 'War Room' UI on port 3333; active or networked commands need an approval receipt from its scope guard; requests name the tool in the User-Agent. API on loopback by default. AGPL-3.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/t3mp3st; mirror https://sgitf.org/agents/tools/t3mp3st); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-10",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "Muteki, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/FishCodeTech/muteki",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Control plane that runs a swarm of coding agents (Claude Code, Codex, Cursor) on pentest, bug-bounty and CTF workflows in containers with permission prompts lifted; bug-bounty egress goes through a policy gateway. Console on port 3001. AGPL-3.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/muteki; mirror https://sgitf.org/agents/tools/muteki); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-11",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "Z3r0, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/yv1ing/Z3r0",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Multi-agent red-team workbench (React on FastAPI): a lead agent hands work to specialists running nmap, httpx, a driven browser, Ghidra, JADX and Tor in sandboxes; its prompt tells agents to treat requests as authorised. No marker in target traffic; example config listens on 0.0.0.0:8000. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/z3r0; mirror https://sgitf.org/agents/tools/z3r0); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-12",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "AgenticPentest, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/AaronCaiii/AgenticPentest",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Leader agent plus eleven specialists (web, API, AD, cloud, mobile, WeChat mini-programs); about a hundred tools drivable over MCP; a C2 servers module opens SSH sessions and starts reverse-connection listeners, with disposable proxy exits. Exploit drafts are run by hand in the published edition. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/agenticpentest; mirror https://sgitf.org/agents/tools/agenticpentest); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-13",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "AIRecon, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/pikpikcu/airecon",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Agent with a Kali sandbox, Caido proxy and driven Chromium that rewrites requests to get past WAFs and ships post-exploitation skills (NetExec, pivoting, AD credential attacks); can run fully offline on a local model. What is visible online is its SearXNG instance 'AIRecon Search'. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/airecon; mirror https://sgitf.org/agents/tools/airecon); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-14",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "Decepticon, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "LangGraph red-team agent behind a loopback Docker stack with optional Sliver and Havoc C2 containers; records a machine-readable scope before a run. Exposed hosts most likely run an earlier, since-removed Next.js dashboard. Apache-2.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/decepticon; mirror https://sgitf.org/agents/tools/decepticon); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-15",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "LuaN1aoAgent, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/SanMuzZzZz/LuaN1aoAgent",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Planner, executor and observer roles with an evidence graph; executors run in a container whose traffic goes through an interception proxy, and can reach remote networks over an SSH jump or chisel reverse tunnel. Console on loopback, same port as the ARTEX family. AGPL-3.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/luan1aoagent; mirror https://sgitf.org/agents/tools/luan1aoagent); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-16",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "REDCELL, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/martian56/redcell",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "LangGraph plan-and-act loop over a Kali container with nmap, nuclei and Metasploit tools, a reverse-shell catcher, on-demand ngrok tunnels and chisel SOCKS pivoting; an empty scope means no restriction; no marker in target traffic. Console on ports 80/443. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/redcell; mirror https://sgitf.org/agents/tools/redcell); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-17",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "open-kritt, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/Kritt-ai/open-kritt",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Self-hosted platform where agents propose and validate vulnerabilities in source code; does not attack running systems. Ports bound to loopback by default; an exposed console holds findings on the analysed code. AGPL-3.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/open-kritt; mirror https://sgitf.org/agents/tools/open-kritt); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-18",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "sapper-v2, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/N1nEmAn/sapper-v2",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Contest kit that coordinates several coding-assistant sessions around a shared engagement graph; the author reports winning an automated-attack contest qualifier with eight hours unattended. No target-side signature; an exposed board shows an attack in progress or a past one. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/sapper-v2; mirror https://sgitf.org/agents/tools/sapper-v2); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-19",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "AiScan-N, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/SecNN/AiScan-N",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Closed-source AI pentest assistant (binaries only): a chat agent drives fscan, nmap, sqlmap and dirsearch, controls hosts over SSH or a deployed terminal agent, and exposes its own MCP server; calls the vendor API at api[.]secnn[.]com; no User-Agent of its own. Console on port 20000. Proprietary. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/aiscan-n; mirror https://sgitf.org/agents/tools/aiscan-n); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-20",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "Jiutouniao, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/shihao101/jiutouniao",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Lead agent and eight phase agents (assets, recon, threat modelling, discovery, exploitation, optional post-exploitation…); an automatic arbiter approves risky actions by default. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/jiutouniao; mirror https://sgitf.org/agents/tools/jiutouniao); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-21",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "NeuroSploit, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/JoasASantos/NeuroSploit",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Rust multi-model harness with hundreds of specialist agents, a second-model vote, its own out-of-band listener and an opt-in C2 and web-shell manager with beacons and persistence tasks. Signs requests by default (name in the User-Agent and a dedicated header); its prompt switches to a browser User-Agent when a WAF blocks. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/neurosploit; mirror https://sgitf.org/agents/tools/neurosploit); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-22",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "NyxStrike, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/CommonHuman-Lab/nyxstrike",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "HexStrike AI derivative (history starts with its commits) adding a React UI, decision engine and evidence chain over ~200 MCP tools; compose publishes port 8888 on every interface. AGPL-3.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/nyxstrike; mirror https://sgitf.org/agents/tools/nyxstrike); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-23",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "ecosystem-candidate",
+      "title": "PentestCode, offensive AI agent tracked by offensive.agency",
+      "url": "https://github.com/s0ld13rr/pentestcode",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "OpenCode fork with a lead agent running specialists in parallel (scanner, enumerator, identity, web, exploiter, post-exploitation) aimed at internal networks and Active Directory; documented chain runs from a full port scan to AS-REP roasting. MIT. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/pentestcode; mirror https://sgitf.org/agents/tools/pentestcode); repository not run.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-OA-20261202-24",
+      "status": "reviewing",
+      "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "Chufeng Agent Core (楚锋 Agent Core), known only from exposed consoles",
+      "url": "https://offensive.agency/agent/chufeng-agent-core",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T015",
+        "offensive-agent"
+      ],
+      "summary": "Sign-in page presents a local workspace for CTF, digital forensics and authorised penetration testing; no source code, documentation or report found by the tracker on 2026-12-01. Two exposed hosts on 2026-12-02.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: no source or report",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
       }
     }
   ]

@@ -74,6 +74,25 @@ class Summarise(unittest.TestCase):
         self.assertNotIn("192.0.2.", doc)  # aggregates only, never the IP list
 
 
+class LinkRecords(unittest.TestCase):
+    def test_untracked_agents_point_at_queue_or_ecosystem(self):
+        snap = {"agents": [
+            {"slug": "a", "tool_id": "TOOL-X", "project": "https://github.com/o/a"},
+            {"slug": "b", "tool_id": None, "project": "https://github.com/O/B/"},
+            {"slug": "c", "tool_id": None, "project": "https://github.com/o/c"},
+            {"slug": "d", "tool_id": None, "project": ""},
+        ]}
+        queue = [{"id": "RQ-1", "kind": "ecosystem-candidate", "url": "https://github.com/o/b", "status": "reviewing"},
+                 {"id": "RQ-2", "kind": "ecosystem-candidate", "url": "https://github.com/o/c", "status": "rejected"}]
+        eco = [{"id": "ECO-1", "url": "https://github.com/o/c"}]
+        oa.link_records(snap, queue, eco)
+        a, b, c, d = snap["agents"]
+        self.assertNotIn("queue_id", a)  # a graph record wins
+        self.assertEqual(b["queue_id"], "RQ-1")  # case and trailing slash ignored
+        self.assertEqual((c.get("eco_id"), c.get("queue_id")), ("ECO-1", None))  # rejected items never link
+        self.assertEqual(oa.record_label(d), "sem registro")
+
+
 class History(unittest.TestCase):
     def test_same_day_is_replaced_not_duplicated(self):
         snap = oa.summarise(STATS, HOSTS, "2026-11-23T00:00:00Z")
