@@ -240,6 +240,7 @@ Sete comportamentos são detecção genérica de intrusão (shell a partir de se
 | Segredos de CI protegidos (só escrita) e state do Terraform tratado como cofre | médio | tira do alcance o que o agente buscou primeiro |
 | Gateways de LLM e apps de IA (One API, LiteLLM, Dify, Langflow, Ollama…) com autenticação e sem chave mestra padrão (Amazon) | baixo | corta o roubo de chaves que financia a própria caça |
 | Interruptor de desligamento por sistema, com responsável definido e ensaio | médio | encurta a janela de contenção, que é o problema real |
+| Atacar o próprio staging com o agente antes do adversário, dentro dos guardrails de [GUARDRAILS-AGENTIC-SELF-TEST.md](../../docs/GUARDRAILS-AGENTIC-SELF-TEST.md) e com o preflight passando | médio | acha a falha antes e testa a detecção no mesmo exercício |
 
 ## 9. Indicadores
 

@@ -35,6 +35,8 @@ Start with the [README](../README.md#explore-the-project) for the full expandabl
 | [AI threat model](AI-THREAT-MODEL.md) | Reason about attack surfaces and trust boundaries |
 | [AI supply chain](AI-SUPPLY-CHAIN.md) | Cover packages, models, gateways and CI |
 | [Intelligence changelog](INTELLIGENCE-CHANGELOG.md) | See material changes by date |
+| [Offensive AI agent catalog](OFFENSIVE-AGENT-CATALOG.md) | See every tracked agentic offensive framework, its status in the graph, research links and historical IOCs |
+| [Guardrails for agentic self-testing](GUARDRAILS-AGENTIC-SELF-TEST.md) | Run an offensive agent against your own staging inside guardrails, with an executable preflight (pt-BR) |
 
 ## Models and frameworks
 
