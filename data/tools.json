@@ -7,7 +7,7 @@
     "origin": "Open-source, Go, published on GitHub by \"Autumn-27\" in July 2026; made unavailable on 2026-10-08, with forks, archived copies and a commercial ARTEX PRO still in circulation",
     "models": "External providers (Claude, GPT, DeepSeek, GLM, Grok, Kimi); DeepSeek Flash models dominate attacker instances per the FBI",
     "first_seen": "2026-07",
-    "summary": "Multi-agent, LLM-driven penetration-testing platform: an operator sets a target and objective, a planner agent chooses steps and worker agents run standard tools, sharing findings. Reported in use by state-aligned and financially motivated actors since August 2026; its own consoles are often exposed to the internet. Spectrum's census (2026-11-18) counted 2,335 exposed offensive AI consoles, 47 distinct ARTEX variants (forks, private builds, renamed consoles such as ScopeWeaver) and 179 ARTEX consoles that a default-title search misses. Code-level traits confirmed by a victim and a code reading: agents are built on the norma SDK, whose web-fetch tool hard-codes the user agent norma/0.4; each worker runs in a directory named i<intent-id>, so the names it creates carry i<number>; the default system prompt tells every agent it belongs to an authorized penetration test, which surfaces as self-declared 'authorized pentest' user agents (Bitrise). The console listens on TCP 8787 and the first visitor sets the admin password; every tool call passes an approval gate whose destructive-command and .gov/.edu rules are on by default but editable, whose exfiltration-pipe rule is off by default, and whose optional LLM-delegated approval allows the call if the judging model fails or times out (15 s) (0xuki code reading, 2026-10-08). In November 2026 the China-based security company ThreatBook claimed ownership of ARTEX and began selling an 'ARTEX Pro', alongside a CyberStrikeAI Enterprise Edition (Microsoft, 2026-11-25). An optional model pool switches providers or keys when one fails, so a campaign is not bound to one provider's safety controls. Intent IDs (iNNNN) come from one per-installation PostgreSQL sequence that never resets, so they climb across targets: Wiz saw values up to i808807 and uses them to link activity across rotating proxies and clouds, not to identify operators. ARTEX itself was exposed to its targets until v0.7.1 (VULN-ARTEX-GHSA-9FQX-7XV3-GJ58). Derivative lines the offensive.agency tracker counts as ARTEX (2026-12-02): the maintained RuoJi6 line (755 hosts behind HTTP Basic authentication, random browser user agents since 2026-11-23), ScopeWeaver (276, an English and Korean rebuild), Pojun (218, forked from v0.3.15 and extended with privilege escalation, lateral movement and reverse-shell listeners), YUELuo and FORANG (a few hosts, adding WAF bypass, web-shell management and their own C2).",
+    "summary": "Multi-agent, LLM-driven penetration-testing platform: an operator sets a target and objective, a planner agent chooses steps and worker agents run standard tools, sharing findings. Reported in use by state-aligned and financially motivated actors since August 2026; its own consoles are often exposed to the internet. Spectrum's census (2026-11-18) counted 2,335 exposed offensive AI consoles, 47 distinct ARTEX variants (forks, private builds, renamed consoles such as ScopeWeaver) and 179 ARTEX consoles that a default-title search misses. Code-level traits confirmed by a victim and a code reading: agents are built on the norma SDK, whose web-fetch tool hard-codes the user agent norma/0.4; each worker runs in a directory named i<intent-id>, so the names it creates carry i<number>; the default system prompt tells every agent it belongs to an authorized penetration test, which surfaces as self-declared 'authorized pentest' user agents (Bitrise). The console listens on TCP 8787 and the first visitor sets the admin password; every tool call passes an approval gate whose destructive-command and .gov/.edu rules are on by default but editable, whose exfiltration-pipe rule is off by default, and whose optional LLM-delegated approval allows the call if the judging model fails or times out (15 s) (0xuki code reading, 2026-10-08). In November 2026 the China-based security company ThreatBook claimed ownership of ARTEX and began selling an 'ARTEX Pro', alongside a CyberStrikeAI Enterprise Edition (Microsoft, 2026-11-25). An optional model pool switches providers or keys when one fails, so a campaign is not bound to one provider's safety controls. Intent IDs (iNNNN) come from one per-installation PostgreSQL sequence that never resets, so they climb across targets: Wiz saw values up to i808807 and uses them to link activity across rotating proxies and clouds, not to identify operators. ARTEX itself was exposed to its targets until v0.7.1 (VULN-ARTEX-GHSA-9FQX-7XV3-GJ58). Derivative lines the offensive.agency tracker counts as ARTEX (2026-12-02): the maintained RuoJi6 line (755 hosts behind HTTP Basic authentication, random browser user agents since 2026-11-23), ScopeWeaver (276, an English and Korean rebuild), Pojun (218, forked from v0.3.15 and extended with privilege escalation, lateral movement and reverse-shell listeners), YUELuo and FORANG (a few hosts, adding WAF bypass, web-shell management and their own C2). The Canadian Centre for Cyber Security puts about 46% of the AI-enabled offensive tool infrastructure it observed on ARTEX and says the project had been copied more than 12,000 times when it closed on 2026-10-08. Microsoft saw an operator replace a CyberStrikeAI console with a modified ARTEX rebranded 'Hounded' (2026-12-01).",
     "source_ids": [
       "SRC-FBI-FLASH-20261113-ARTEX",
       "SRC-GTIG-ARTEX-2026-10",
@@ -22,7 +22,10 @@
       "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
       "SRC-WIZ-INTENT-IDS",
       "SRC-CERTEU-ARTEX-2026-11",
-      "SRC-ENDOR-ARTEX-GHSA-9FQX"
+      "SRC-ENDOR-ARTEX-GHSA-9FQX",
+      "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+      "SRC-NEBUSEC-ARTEXPOT-2026-11"
     ]
   },
   {
@@ -45,11 +48,12 @@
     "name": "PentAGI",
     "kind": "agentic-offensive-framework",
     "origin": "Open-source",
-    "summary": "Autonomous offensive framework aimed at lowering the barrier for entry-level operators; GTIG observed a customised orchestration platform built on it in the wild.",
+    "summary": "Autonomous offensive framework aimed at lowering the barrier for entry-level operators; GTIG observed a customised orchestration platform built on it in the wild. The Canadian Centre for Cyber Security attributes about 14% of the AI-enabled offensive tool infrastructure it observed to PentAGI.",
     "source_ids": [
       "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
       "SRC-GTIG-ARTEX-2026-10",
-      "SRC-OFFENSIVE-AGENCY-TRACKER"
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
     ]
   },
   {
@@ -75,7 +79,7 @@
     "name": "CyberStrikeAI",
     "kind": "agentic-offensive-framework",
     "origin": "Open-source, Go backend acting as C2 and orchestration server",
-    "summary": "Open-source Go platform whose control server uses an LLM to pick tools while a plain implant executes them; besides GTIG's experimentation reporting, it is now documented in intrusions at education organisations in Africa and Latin America (Kaspersky), an AWS intrusion (Elastic) and attempts against Japanese organisations (JPCERT/CC). Microsoft reports that ThreatBook offers a CyberStrikeAI Enterprise Edition commercially (2026-11-25).",
+    "summary": "Open-source Go platform whose control server uses an LLM to pick tools while a plain implant executes them; besides GTIG's experimentation reporting, it is now documented in intrusions at education organisations in Africa and Latin America (Kaspersky), an AWS intrusion (Elastic) and attempts against Japanese organisations (JPCERT/CC). Microsoft reports that ThreatBook offers a CyberStrikeAI Enterprise Edition commercially (2026-11-25). Microsoft linked an AI-assisted ISP intrusion to a CyberStrikeAI console (2026-12-01), and the Canadian Centre for Cyber Security attributes about 28% of the AI-enabled offensive tool infrastructure it observed worldwide to CyberStrikeAI.",
     "source_ids": [
       "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
       "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
@@ -83,7 +87,9 @@
       "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
       "SRC-OFFENSIVE-AGENCY-TRACKER",
       "SRC-WIZ-AGENTIC-ATTACKS-2026-11",
-      "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+      "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+      "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
     ]
   },
   {

@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **108** | **79** | **55** | **28** | **257** |
+| **75** | **108** | **82** | **59** | **28** | **266** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **60** | **32** | **21** | **12** | **645** | **128** |
+| **40** | **60** | **32** | **21** | **12** | **656** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -708,6 +708,9 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)** | intrusion | observed | high |
 | **Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)** | supply-chain | observed | high |
 | **Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent** | unintended-access | observed | high |
+| **AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console** | intrusion | observed | high |
+| **UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools** | intrusion | reported | medium |
+| **Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action** | malware | observed | high |
 
 <!-- gen:incidents:end -->
 
@@ -971,6 +974,10 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and… | `GHSA-3rxj-6jhw-qfv7`<br>`CVE-2026-134492` | ssrf | low | 2026-11-11 |
 | mcp-server-kubernetes argument injection lets a remote MCP client… | `CVE-2026-134817` | argument-injection | high | 2026-11-22 |
 | ARTEX follows instructions planted in a scanned site and runs them on… | `GHSA-9fqx-7xv3-gj58`<br>`ENDOR-VUL-2026-3011` | prompt-injection-rce | critical | 2026-12-01 |
+| Docker Sandboxes forwards a stored AI provider key to whatever… | `CVE-2026-136998`<br>`ENDOR-VUL-2026-21091` | credential-exposure | high | 2026-12-01 |
+| Docker MCP Gateway serves its HTTP MCP endpoints without… | `CVE-2026-76092` | missing-authentication | critical | 2026-12-02 |
+| Docker MCP Gateway exposes mcp-add and mcp-config-set without an… | `CVE-2026-76099` | missing-authorization | critical | 2026-12-02 |
+| Docker MCP Gateway runs MCP server images without signature… | `CVE-2026-76094` | improper-signature-verification | high | 2026-12-02 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1269,9 +1276,9 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 210 |
-| **B** | Strong secondary | 25 |
-| **C** | Reputable press | 15 |
+| **A** | Primary or authoritative | 216 |
+| **B** | Strong secondary | 26 |
+| **C** | Reputable press | 17 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 

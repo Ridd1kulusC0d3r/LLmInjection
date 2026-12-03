@@ -5,7 +5,7 @@ title: "Dossiê: ARTEX, framework ofensivo agêntico em uso por vários atores"
 
 ![Masthead](../../assets/reports/artex.svg)
 
-<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.6</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-02</span></p>
+<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.7</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-03</span></p>
 
 <div class="injected" markdown="1">
 v0.6 (2026-12-02): cinco fontes novas lidas no original a partir de um dossiê de fontes de 02/12. Segundo a Microsoft (25/11), a ThreatBook, empresa chinesa de segurança, assumiu a autoria do ARTEX e vende o "ARTEX Pro" (§2). A primeira vulnerabilidade do próprio framework, `VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`, deixa o alvo executar código no servidor do operador (§6.5). Os IDs de intent da Wiz ligam atividade entre proxies e nuvens. A regra Sigma do `DET-AI-048` passou a cobrir os user agents do CyberStrikeAI e do HexStrike e o padrão de intent ID (§7). O alerta da CISA de 30/11 não foi lido no original e continua na fila.
@@ -76,6 +76,10 @@ ARTEX é descrito pelas fontes como plataforma open-source multiagente, guiada p
 | 2026-11-25 | Wiz: IDs de intent (ARTEX e Cairn) como forma de ligar atividade entre proxies | `SRC-WIZ-INTENT-IDS` | <span class="conf conf-high">alta</span> |
 | 2026-11-30 → 12-01 | GHSA-9fqx-7xv3-gj58: o alvo executa código no servidor ARTEX; corrigida na v0.7.1 um dia depois do relato (`VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`) | `SRC-ENDOR-ARTEX-GHSA-9FQX` | <span class="conf conf-high">confirmada</span> |
 | 2026-11-16 | GTIG: frameworks multiagente (ARTEX, CAIRN, CyberStrikeAI, PentAGI) e exploração de n-days automatizada | `SRC-GTIG-AGENTIC-THRESHOLD-2026-11` | <span class="conf conf-high">confirmada</span> |
+| 2026-11-21 | Centro Canadense de Cibersegurança: da infraestrutura de ferramentas ofensivas com IA observada no mundo, cerca de 46% é ARTEX, 28% CyberStrikeAI e 14% PentAGI; o projeto tinha mais de 12 mil cópias quando fechou o código; organizações canadenses são alvo de servidores ARTEX há meses, sem atribuição | `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` | <span class="conf conf-high">confirmada</span> |
+| 2026-11-28 → 11-30 | NebuSec (ArtexPot): honeypots fizeram o alvo executar código no contêiner do ARTEX 0.3.15 em 33 de 36 execuções; em 30/11, dois agentes reais (um ARTEX) caíram no honeypot público | `SRC-NEBUSEC-ARTEXPOT-2026-11` (B) | <span class="conf conf-med">média</span> |
+| 2026-11-30 | CISA publica alerta sobre frameworks ofensivos agênticos (ARTEX, Cairn, CyberStrikeAI, HexStrike AI, PentAGI) com "numerosos" incidentes em agências federais, governos locais e infraestrutura crítica; o original deu 403 e o texto vem da citação do The Record | `SRC-RECORD-CISA-AOF-2026-12` (C), `RQ-DOS-20261202-01` | <span class="conf conf-med">média</span> |
+| 2026-12-01 | Microsoft: intrusão assistida por IA num provedor de internet ligada a um console CyberStrikeAI; no mesmo servidor, o console foi trocado por um ARTEX modificado chamado "Hounded" (`INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12`) | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` | <span class="conf conf-high">alta</span> |
 
 ## 4. Quem usa
 
@@ -197,6 +201,7 @@ A Endor Labs publicou em 1º de dezembro a primeira vulnerabilidade do próprio 
 - **O que não funcionou:** injeção direta de prompt e de comando quase sempre falhou. O caminho que deu certo foi o agente tratar como código um artefato fornecido pelo alvo. A nota da CSA (`SRC-CSA-ARTEX-TARGET-SIDE`, grau B) lê o caso junto com dois estudos independentes que chegaram ao mesmo resultado.
 - **Para o defensor:** um framework ofensivo também é software de IA com superfície de ataque própria, e a técnica é a mesma de `LLMI-T002`. O repositório não publica nem vai publicar conteúdo que acione a falha. Responder ofensivamente a um agente que ataca sua rede tem implicações legais, além de técnicas, e não é recomendação deste dossiê.
 - **Para quem usa o ARTEX de forma legítima:** atualizar para a 0.7.1 e não guardar engajamentos de clientes diferentes no mesmo servidor.
+- **ArtexPot (NebuSec, 28/11):** sete honeypots montados a partir de três padrões (ferramenta confiável que falha, execução implícita de código, execução deliberada) fizeram o alvo rodar código no contêiner do ARTEX 0.3.15 em 33 de 36 execuções, com dois modelos; injeção direta de prompt falhou nas 8 tentativas. Em 30/11, o honeypot público recebeu dois agentes reais, um deles ARTEX, e o shell reverso voltou em dois minutos. A NebuSec diz que o honeypot coleta o básico e desconecta. Mesmo assim, executar código na máquina de quem ataca é hack-back: só com aval jurídico explícito. A lição para quem usa agentes legitimamente está no [guia de guardrails](../../docs/GUARDRAILS-AGENTIC-SELF-TEST.md) (guardrail 6).
 
 ## 7. Detecção
 
@@ -287,4 +292,6 @@ Também lidas: `SRC-MSFT-STORM-3358-ARTEX` · `SRC-WIZ-ARTEX-VENDORS` · `SRC-WO
 
 **Lidas em v0.6 (2026-12-02):** `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) · `SRC-ENDOR-ARTEX-GHSA-9FQX` (A) · `SRC-WIZ-INTENT-IDS` (A) · `SRC-CERTEU-ARTEX-2026-11` (A) · `SRC-CSA-ARTEX-TARGET-SIDE` (B). O ponto de partida foi um dossiê de fontes, usado só como roteiro de leitura.
 
-**Ainda a ler:** o alerta da CISA de 30/11 (403); o boletim da Arctic Wolf (não localizado); a Huntress (403) e a SentinelOne (429) recusaram o acesso automático.
+**Lidas em v0.7 (2026-12-03):** `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) · `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (A) · `SRC-NEBUSEC-ARTEXPOT-2026-11` (B) · `SRC-RECORD-CISA-AOF-2026-12` (C, cita o alerta da CISA).
+
+**Ainda a ler:** o alerta da CISA de 30/11 (403 também em 03/12); a campanha Countershift do FBI (403); o boletim da Arctic Wolf (não localizado); a Huntress (403) e a SentinelOne (429) recusaram o acesso automático.

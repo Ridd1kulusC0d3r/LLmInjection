@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 21 record(s), 10 publisher(s), best grade A, newest 2026-11-22 |
+| Evidence | 22 record(s), 11 publisher(s), best grade A, newest 2026-12-02 |
 | Safe tests | 6 |
 | Detections | 1 rule file(s), 3 specification(s) |
 | Controls | 2 |
@@ -37,6 +37,7 @@ What the repository links to it:
 - 2026-03-30 · [CrewAI JSON loader arbitrary local file read](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2285) (path-traversal, confirmed)
 - 2026-03-30 · [CrewAI RAG tool server-side request forgery](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2286) (server-side-request-forgery, confirmed)
 - 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, confirmed)
+- 2026-12-02 · [Docker MCP Gateway exposes mcp-add and mcp-config-set without an authorization gate](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76099) (missing-authorization, confirmed)
 - 2026-06-23 · [Langflow /api/v1/responses IDOR runs another user's flow](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-55255) (idor, confirmed)
 - 2026-11-11 · [mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and IPv4-translated addresses as public](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-FETCH-GHSA-3RXJ-6JHW-QFV7) (ssrf, confirmed)
 - 2025-12-17 · [mcp-server-git path traversal in git_init](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-CVE-2025-68143) (path-traversal, confirmed)

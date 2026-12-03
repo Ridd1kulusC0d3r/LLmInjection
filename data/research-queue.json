@@ -10220,11 +10220,11 @@
         "ARTEX",
         "LLMI-T015"
       ],
-      "summary": "Cited by an ARTEX dossier compilation: CISA responded to numerous US incidents (federal civilian, SLTT, critical infrastructure) involving ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. The page returned HTTP 403 and a web search did not find it on 2026-12-02. BleepingComputer (2026-11) runs the headline 'CISA warns of hackers using AI tools to target federal agencies'; the CISA page itself still returned HTTP 403 on 2026-12-02.",
+      "summary": "Cited by an ARTEX dossier compilation: CISA responded to numerous US incidents (federal civilian, SLTT, critical infrastructure) involving ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. The page returned HTTP 403 and a web search did not find it on 2026-12-02. BleepingComputer (2026-11) runs the headline 'CISA warns of hackers using AI tools to target federal agencies'; the CISA page itself still returned HTTP 403 on 2026-12-02. Update 2026-12-03: The Record quotes the alert directly ('As of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across FCEB agencies; SLTT governments; and critical infrastructure organizations') and says CISA declined to give a number; Hackread summarises the mitigations (less exposure, patching, phishing-resistant MFA, least privilege, segmentation, off-host logs, rehearsed containment). The CISA page still returned HTTP 403 on 2026-12-03.",
       "identifiers": [],
       "review": {
         "decision": "not promoted: original not read",
-        "notes": "From an ARTEX dossier compilation reviewed on 2026-12-02."
+        "notes": "From an ARTEX dossier compilation reviewed on 2026-12-02. Corroborated by SRC-RECORD-CISA-AOF-2026-12 (direct quote); still not promoted because the original was not read."
       }
     },
     {
@@ -10797,6 +10797,72 @@
       "review": {
         "decision": "not promoted: no source or report",
         "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261203-01",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-incident",
+      "title": "Perplexity says it stopped an autonomous Cairn-driven attack on Amazon Bedrock credentials (about 48,000 requests in 13 minutes)",
+      "url": "https://cryptobriefing.com/perplexity-ai-defends-autonomous-cyberattack/",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-03T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "Cairn",
+        "LLMI-T015",
+        "LLMI-T016"
+      ],
+      "summary": "Press (Benzinga, Crypto Briefing, Brazilian portals) reports that Perplexity blocked a two-week autonomous attack aimed at Amazon Bedrock credentials, about 48,000 requests in 13 minutes, traced it to the operator's server, found two other targeted companies and linked it to Cairn; no internal service or customer data affected. Perplexity's own post was not found by search on 2026-12-03 and Benzinga blocked the fetch.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: original not found",
+        "notes": "Promote to an incident with TOOL-CAIRN if Perplexity's own write-up is found."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261203-02",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-framework",
+      "title": "FBI 'Countershift' campaign on machine-speed intrusions (companion to the CISA AOF alert)",
+      "url": "https://www.fbi.gov/investigate/cyber/countershift",
+      "published": "2026-11",
+      "observed_at": "2026-12-03T12:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Relayed by the errorbudget 'AI Attack Watch' (2026-12-03): the FBI's first answer to machine-speed intrusion is organisational, naming emergency decision-makers in advance and cutting access as soon as an account is taken over. The FBI page returned HTTP 403 on 2026-12-03.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: original not read",
+        "notes": "Fits docs/GUARDRAILS-AGENTIC-SELF-TEST.md (kill switch) and the response playbooks once read."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261203-03",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-regulation",
+      "title": "AI Security Institute letter to the Prime Minister (29 Nov 2026) and the 'Manchester Compact' guardrails",
+      "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+      "published": "2026-11-29",
+      "observed_at": "2026-12-03T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "governance"
+      ],
+      "summary": "Published with the PM's 30 Nov statement: AISI says there are no agreed standards for frontier AI risk management and commits to draft voluntary standards; the PM proposes four guardrails (human control, transparency with incident reporting, independent verification, beneficial use) for the 2027 G20. Per The Next Web, the PM also said the NCSC logged more AI-assisted attacks in November than in the previous six months combined; that figure is not in the GOV.UK statement.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: policy, letter not read",
+        "notes": "Regulatory context for INCIDENT-UK-DWP-2026-11; the NCSC count needs an NCSC source."
       }
     }
   ]

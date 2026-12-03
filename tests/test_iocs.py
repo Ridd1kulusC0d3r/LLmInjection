@@ -20,9 +20,12 @@ class HistoricalIocs(unittest.TestCase):
         for path in files:
             for row in csv.DictReader(path.open(encoding="utf-8")):
                 ind = row["indicator"]
-                self.assertIn("[.]", ind, ind)
-                self.assertNotRegex(ind, r"\d+\.\d+\.\d+\.\d+")  # never a live dotted IPv4
-                self.assertIn(row["type"], {"ipv4", "domain"}, ind)
+                self.assertIn(row["type"], {"ipv4", "domain", "sha256"}, ind)
+                if row["type"] == "sha256":
+                    self.assertRegex(ind, r"^[0-9a-f]{64}$")  # file hashes are inert, nothing to defang
+                else:
+                    self.assertIn("[.]", ind, ind)
+                    self.assertNotRegex(ind, r"\d+\.\d+\.\d+\.\d+")  # never a live dotted IPv4
                 self.assertIn(row["source_id"], sources, ind)
                 self.assertEqual(row["use"], "retro-hunt", ind)  # historical: never a blocklist
                 for text in (row["context"],):

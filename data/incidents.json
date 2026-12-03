@@ -1108,5 +1108,51 @@
       "SRC-EPOCH-AGENT-EXPLOIT-INCIDENT",
       "SRC-TRAJECTORY-MISALIGNMENT-INCIDENTS"
     ]
+  },
+  {
+    "id": "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12",
+    "type": "incident",
+    "name": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-11",
+    "reported": "2026-12-01",
+    "summary": "Microsoft investigated an intrusion at an unnamed internet service provider entered through a custom PHP application. About seven minutes after the first recovered command the operation was querying subscriber records (phone numbers, names, addresses, equipment identifiers) with database credentials read from the application's own configuration; within 13 minutes it had placed PHP shells on three peer servers through an upload handler it found, then built internal relays when direct outbound connections failed. Collection, lateral movement and relay setup ran in parallel, and the operation changed accounts, parsers, ports and routes after each failure. The compromised hosts talked to a server whose web interface was a CyberStrikeAI console; within the past month the same infrastructure switched to a modified ARTEX rebranded 'Hounded', which Microsoft says does not by itself link the case to other ARTEX activity. Microsoft assesses AI assisted parts of the operation but the evidence does not establish full autonomy. It describes seven more intrusions (a government body, a retailer, a telecom and payments provider, a national rail operator, a business school, a university and a shared hosting provider) sharing task-ID naming and shell patterns, not linked to a known console or to one operator. Month inferred from the report date and the 'past month' wording.",
+    "source_ids": [
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-UK-DWP-2026-11",
+    "type": "incident",
+    "name": "UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools",
+    "kind": "intrusion",
+    "status": "reported",
+    "confidence": "medium",
+    "date": "2026-11",
+    "reported": "2026-11-30",
+    "regions": [
+      "UK"
+    ],
+    "summary": "The DWP took its online services offline in late November 2026 and confirmed a deliberate cyberattack; benefit and pension payments continued. On 30 November the Prime Minister said that while investigations were ongoing 'the speed and nature of the attack suggested it was enabled by AI tools', and ordered an urgent investigation, an expert-led review at DWP and a cross-government review of cyber defences. The Work and Pensions Secretary told MPs 'we believe that this was a deliberate and malicious attack enabled by AI tools' (as reported by The Next Web). No tool, attacker, entry point or data theft has been named; the government reports no evidence that personal data was taken. The AI attribution is a government assessment pending investigation, not technical evidence that has been published.",
+    "source_ids": [
+      "SRC-GOVUK-PM-AI-CONTROL-2026-11-30",
+      "SRC-TNW-BURNHAM-DWP-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-NEURAL-OVERRIDE-RAT-2026",
+    "type": "incident",
+    "name": "Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-08",
+    "reported": "2026-12-02",
+    "summary": "Unit 42 tracked five builds of a Windows Python RAT over about a month (build dates from 2026-08). From build 2 it sends host details to a model through the OpenRouter API on a loop and runs the action the model recommends: ransomware, DDoS, credential theft, persistence and SCADA commands. Capabilities grew from 8 to 61 in a month, 19 to 61 in under 24 hours, which Unit 42 reads as possible AI-assisted code generation; about two-thirds of the code only reports status or defers to the model at run time. The SCADA path calls a module (scada_commander.py) that has not been found, so no industrial capability is demonstrated. Build 5 is a 214 MB Windows executable with a bundled HuggingFace inference stack. Hashes are in detections/iocs/agentic-frameworks-historical.csv.",
+    "source_ids": [
+      "SRC-UNIT42-NEURAL-OVERRIDE-2026-12"
+    ]
   }
 ]

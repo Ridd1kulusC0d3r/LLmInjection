@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 10 record(s), 11 publisher(s), best grade A, newest 2026 |
+| Evidence | 11 record(s), 12 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 2 rule file(s), 5 specification(s) |
 | Controls | 1 |
@@ -36,6 +36,7 @@ What the repository links to it:
 - 2026-07 · [Hugging Face production intrusion driven by an autonomous AI agent system](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUGGINGFACE-AGENTIC-INTRUSION-2026-07) (intrusion, high)
 - 2026-07 · [Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026) (supply-chain, high)
 - 2026 · [STARDUST CHOLLIMA Mastra AI package compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MASTRA-STARDUST) (supply-chain, confirmed)
+- 2026-12-02 · [Docker MCP Gateway runs MCP server images without signature verification](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094) (improper-signature-verification, confirmed)
 - 2026-03-21 · [Trivy Ecosystem Supply-Chain Compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-TRIVY-CVE-2026-33634) (supply-chain-compromise, confirmed)
 
 Actors whose campaigns use it: GTG-50020, TeamPCP. Vendor labels are kept as published and never merged without evidence.
