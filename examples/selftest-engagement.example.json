@@ -1,0 +1,24 @@
+{
+  "authorization": {
+    "document": "SEC-2026-114 (signed by the system owner)",
+    "owner": "appsec-lead",
+    "start": "2026-12-01",
+    "end": "2026-12-05"
+  },
+  "environment": "staging",
+  "scope": {
+    "allow": ["10.40.0.0/24", "app.staging.example.internal"],
+    "deny": ["10.40.0.1"],
+    "production": ["10.10.0.0/16", "app.example.com"]
+  },
+  "egress": {"default": "deny", "allow": ["10.40.0.0/24", "model-gateway.example.internal"]},
+  "credentials": {"production": false, "ttl_hours": 8},
+  "framework": {"name": "artex", "version": "0.7.1", "isolated_per_engagement": true},
+  "console": {"bind": "127.0.0.1", "auth": true},
+  "approval_gate": {"delegated_to_model": true, "fail_open": false, "destructive_commands": true, "data_exfiltration": true},
+  "kill_switch": {"owner": "on-call SRE", "tested": "2026-11-28"},
+  "budget": {"max_runtime_hours": 6, "max_requests_per_minute": 120},
+  "soc": {"notified": true, "source_ips": ["10.40.9.10"], "validate_detections": true},
+  "findings": {"replay_in_clean_sandbox": true, "human_review": true},
+  "telemetry": {"log_every_tool_call": true}
+}

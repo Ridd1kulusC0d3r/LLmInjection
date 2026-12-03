@@ -4,6 +4,8 @@
 
 **Como ler.** Um IP listado roda uma instância exposta e não diz quem opera nem por quê: aparecem pesquisadores, estudantes, pentesters e atacantes. Um agente só vira ferramenta no grafo (`TOOL-…`) quando um relatório documenta uso em intrusão; os demais ficam no ecossistema (`ECO-…`) ou na fila de pesquisa (`RQ-…`), com o motivo. "Confirmado" no rastreador quer dizer que duas famílias de impressão digital bateram no mesmo IP, e não que houve ataque.
 
+Vai rodar um desses agentes contra os próprios sistemas? Leia antes [GUARDRAILS-AGENTIC-SELF-TEST.md](GUARDRAILS-AGENTIC-SELF-TEST.md) e passe o preflight.
+
 ## Agentes com host exposto
 
 | Agente | Família | IPs ativos | Status no repositório | Links |
