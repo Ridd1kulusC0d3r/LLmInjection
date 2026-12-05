@@ -1448,5 +1448,18 @@
     "source_ids": [
       "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
     ]
+  },
+  {
+    "id": "CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL",
+    "type": "campaign",
+    "name": "ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)",
+    "confidence": "medium",
+    "first_seen": "2026-10",
+    "last_seen": "2026-11",
+    "reported": "2026-11",
+    "summary": "Sophos CTU reconstructed an ARTEX operation from task records on an exposed operator server (a SimpleHTTPServer on port 9999): about 100 organizations between 9 October and 11 November 2026, up to 16 concurrent tasks, about 80% financial and 75% digital-asset or payment platforms, with at least 14 in Southeast Asia (7 or more in Indonesia). Techniques were conventional: SSRF, time-based blind SQL injection, xp_cmdshell and linked SQL servers, web shells, and credentials taken from configuration files and Git. 114 of 124 task records mark every goal as met, which reflects the agent's self-assessment, not confirmed compromise. An AdaptixC2 binary (msdtc.exe) is linked only by co-location. Attribution is unresolved; the sector, region and tooling overlap with Microsoft's Storm-3358 reporting but Sophos does not make that link.",
+    "source_ids": [
+      "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11"
+    ]
   }
 ]

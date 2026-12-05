@@ -5,9 +5,11 @@ title: "Dossiê: ARTEX, framework ofensivo agêntico em uso por vários atores"
 
 ![Masthead](../../assets/reports/artex.svg)
 
-<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.7</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-03</span></p>
+<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.8</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-05</span></p>
 
 <div class="injected" markdown="1">
+v0.8 (2026-12-05): tabela de caça para ambientes Microsoft em [ARTEX-HUNTING-MICROSOFT.md](../../docs/ARTEX-HUNTING-MICROSOFT.md), conferida item a item a partir de um infográfico que circulou no LinkedIn (§7). Duas fontes novas da Sophos: os artefatos de host e o playbook de contenção de service principal (`SRC-SOPHOS-ARTEX-XOPS-2026`), e uma campanha contra cerca de 100 organizações financeiras e de ativos digitais (`CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL`, §4).
+
 v0.6 (2026-12-02): cinco fontes novas lidas no original a partir de um dossiê de fontes de 02/12. Segundo a Microsoft (25/11), a ThreatBook, empresa chinesa de segurança, assumiu a autoria do ARTEX e vende o "ARTEX Pro" (§2). A primeira vulnerabilidade do próprio framework, `VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`, deixa o alvo executar código no servidor do operador (§6.5). Os IDs de intent da Wiz ligam atividade entre proxies e nuvens. A regra Sigma do `DET-AI-048` passou a cobrir os user agents do CyberStrikeAI e do HexStrike e o padrão de intent ID (§7). O alerta da CISA de 30/11 não foi lido no original e continua na fila.
 
 v0.5 (2026-11-25): três relatórios lidos no original a partir de uma compilação de fontes sobre o ARTEX. O da Bitrise é o relatório de vítima mais detalhado publicado até aqui (§6.4, `INCIDENT-BITRISE-ARTEX-2026-11`). A MadPot da Amazon capturou a memória operacional dos agentes (`CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT`, `CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE`). A Wiz publicou a campanha ARTEX-Harvester e um caso visto dos dois lados (`CAMPAIGN-ARTEX-HARVESTER`, `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10`). A §6.3 traz o que a leitura do código mostra sobre o gate de aprovação. A regra Sigma nova é `det-ai-048-artex-self-declared-pentest-web`.
@@ -97,6 +99,7 @@ ARTEX é descrito pelas fontes como plataforma open-source multiagente, guiada p
 | Grupos de nexo chinês sem nome (Amazon, confiança média) | China | roubo de chaves de IA que pagam a inferência da própria caça; KYC de exchanges com deepfake | autonomous-operator | `SRC-AWS-ARTEX-MADPOT-2026-11` |
 | Operador do ARTEX-Harvester (Wiz) | não declarado | credenciais roubadas, confiança de CI, tokens de pod até cluster-admin | autonomous-operator | `SRC-WIZ-AGENTIC-ATTACKS-2026-11` |
 | Storm-3358 | Camboja, financeiro | upload anônimo, SSRF, RATs WISP, vshell e AdaptixC2 contra finanças no Sudeste Asiático | autonomous-operator | `SRC-MSFT-STORM-3358-ARTEX` |
+| Sem nome (Sophos CTU), atribuição em aberto | financeiro (provável) | cerca de 100 organizações de 9/10 a 11/11, 80% financeiras; SSRF, SQLi cega, xp_cmdshell, web shells. Setor, região e AdaptixC2 se parecem com o Storm-3358, mas a Sophos não faz a ligação | autonomous-operator | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` |
 
 **Vizinho no mesmo relatório do GTIG:** PentAGI, outro framework agêntico aberto, usado por operadores sem atribuição contra integradores e operadoras de telecom na Ásia (`CAMPAIGN-PENTAGI-ASIA-TELECOM`, confiança média).
 
@@ -210,6 +213,7 @@ A Endor Labs publicou em 1º de dezembro a primeira vulnerabilidade do próprio 
 - **IDs de intent (Wiz):** no ARTEX, os IDs vêm de uma sequência do PostgreSQL por instalação que nunca zera e por isso sobem de alvo para alvo; a Wiz viu valores até i808807. No Cairn, eles são i001, i002… e zeram a cada projeto. Um ID alto que reaparece em proxies e nuvens diferentes liga a atividade à mesma instalação, mas não identifica o operador (`SRC-WIZ-INTENT-IDS`).
 - **Pack de terceiros:** MalwareMustDie MMD-072 (`ECO-126`), licença DRL 1.1 com atribuição obrigatória, tiers T1 a T4 (T4 só para hunting) e validade por indicador. Também está integrado ao repositório `detectionrules`, numa branch ainda sem PR.
 - **O FBI mapeia o ARTEX ao ATT&CK** fase a fase (T1595, T1580, T1087.004, T1190, T1078, T1199, T1606.002, T1552.001…) e pede caça em gateways de LLM, escrita e apagamento de blob em menos de um segundo, dry-runs de validação de deploy ARM e abuso de Kudu/SCM (`SRC-FBI-FLASH-20261113-ARTEX`).
+- **Ambientes Microsoft (v0.8):** as seis consultas KQL do blog da Microsoft de 25/11, com limiares, os artefatos de host (`artex-probe-*`, `ArtexProbe`, `C:\ProgramData\artx5v\`, `artx*` em `C:\Windows\Temp`, `MARKER123`/`ARTX123`, `i<intentID>_<propósito>`), o veredito `Behavior:Win64/ArtexAI` e os alertas a confirmar estão em [ARTEX-HUNTING-MICROSOFT.md](../../docs/ARTEX-HUNTING-MICROSOFT.md). A Sophos recomenda desativar o service principal ou revogar as credenciais dele por playbook e só depois confirmar com o analista.
 - **Sinais de comportamento que não dependem de IOC:**
   - cadência de máquina nos logs de autenticação (tentativas espaçadas de forma regular, 24 horas);
   - app OAuth novo ou consentimento logo depois de uma rajada de spraying;
@@ -307,5 +311,7 @@ Também lidas: `SRC-MSFT-STORM-3358-ARTEX` · `SRC-WIZ-ARTEX-VENDORS` · `SRC-WO
 **Lidas em v0.6 (2026-12-02):** `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) · `SRC-ENDOR-ARTEX-GHSA-9FQX` (A) · `SRC-WIZ-INTENT-IDS` (A) · `SRC-CERTEU-ARTEX-2026-11` (A) · `SRC-CSA-ARTEX-TARGET-SIDE` (B). O ponto de partida foi um dossiê de fontes, usado só como roteiro de leitura.
 
 **Lidas em v0.7 (2026-12-03):** `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) · `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (A) · `SRC-NEBUSEC-ARTEXPOT-2026-11` (B) · `SRC-RECORD-CISA-AOF-2026-12` (C, cita o alerta da CISA).
+
+**Lidas em v0.8 (2026-12-05):** `SRC-SOPHOS-ARTEX-XOPS-2026` (A) · `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A; parte do texto só via resumo) · `SRC-MSFT-ARTEX-DEFENDERS-2026-11` relido para as consultas e os alertas.
 
 **Ainda a ler:** o alerta da CISA de 30/11 (403 também em 03/12); a campanha Countershift do FBI (403); o boletim da Arctic Wolf (não localizado); a Huntress (403) e a SentinelOne (429) recusaram o acesso automático.
