@@ -257,6 +257,20 @@ Não reproduzidos aqui. Use o CSV do pack MMD-072 (`ECO-126`) ou o anexo do FBI 
 - Usar ARTEX não é o mesmo que tê-lo desenvolvido.
 - Os atores que usam ARTEX não estão ligados entre si por usá-lo.
 
+### 10.1 Checagem de um post que circula (LinkedIn, 05/12/2026)
+
+Um post marcado com TrendAI e Vision One resume o ArtexPot e diz que ataques com ARTEX são "extremamente barulhentos". O vídeo citado não foi visto, e a busca não achou pesquisa da Trend Micro sobre ARTEX. Cada alegação confere com as fontes registradas assim:
+
+| Alegação do post | O que as fontes dizem | Veredito |
+|---|---|---|
+| O ARTEX roda sem sandbox, como root, no mesmo contêiner que guarda credenciais e chaves do operador | No laboratório da NebuSec (ARTEX 0.3.15), o payload rodou como root no contêiner do atacante, com os dados da campanha ao alcance (`SRC-NEBUSEC-ARTEXPOT-2026-11`). Nas capturas reais de 30/11, a execução foi com os privilégios **não root** que o agente já tinha. A GHSA-9fqx mostra o mesmo risco para outros engajamentos no servidor, corrigido na 0.7.1. | Verdadeiro no laboratório e em versões antigas; "root" não vale para todo caso |
+| Honeypots invertem o ataque antes de a varredura terminar | 33 de 36 execuções no laboratório; o agente ainda fazia reconhecimento quando perdeu o controle do runtime. Ao vivo, o shell voltou 2 min depois do primeiro pedido. | Confere (B, fornecedor com produto) |
+| Testes de purple team mostram que o ataque é extremamente barulhento | Nenhuma fonte do post foi localizada. Há rastros bons (user agent `norma/0.4`, IDs `iNNNN`, 36.698 requisições na Bitrise; `det-ai-048`). Mas a campanha ARTEX-Harvester trocava de proxy residencial a cada requisição (`CAMPAIGN-ARTEX-HARVESTER`), forks trocam user agent, e Strix, Cairn e AIDA não deixam marca própria (catálogo). Na intrusão do ISP, a Microsoft relata alertas com cobertura e tempo variáveis. | Generalização sem fonte: nem todo uso é barulhento |
+| "Portas padrão" denunciam o ARTEX | Vale para o **console** exposto (5.941 IPs em 02/12; `docs/EXPOSURE-OFFENSIVE-AGENCY.md`), não para o tráfego contra o alvo. | Parcial |
+| "Contra-atacar a própria IA hacker" | Executar código na máquina de quem ataca é hack-back. A própria NebuSec avisa que é ilegal em muitas jurisdições e limitou o honeypot a coletar o básico e desconectar. | Fora do escopo deste repositório: só com aval jurídico |
+
+Para o defensor, sirva o honeypot, a credencial canário e o tarpit como **sensores**, não como arma. As regras de detecção do ARTEX valem como um sinal entre outros; a ausência de barulho não prova a ausência do agente.
+
 ## 11. Brasil e América Latina
 
 Impacto regional não demonstrado nas fontes consultadas. Hipótese a testar: consoles ARTEX expostos em ASNs brasileiros, por consulta de leitura em Censys ou Shodan.
