@@ -10950,6 +10950,30 @@
         "decision": "not promoted: no original research behind the new claims",
         "notes": "Promote only if Trend Micro publishes the purple-team data with method and numbers."
       }
+    },
+    {
+      "id": "RQ-DIG-20261205-05",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "source-candidate",
+      "title": "Infographic 'Detecting ARTEX in Microsoft environments' (LinkedIn, December 2026): telemetry table, thresholds, host artefacts and alerts to confirm",
+      "url": "https://www.linkedin.com/",
+      "published": "2026-12",
+      "observed_at": "2026-12-05T15:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "Entra",
+        "Defender"
+      ],
+      "summary": "Secondary compilation pasted by the maintainer. Every item was checked against the originals it cites. Confirmed in SRC-MSFT-ARTEX-DEFENDERS-2026-11 (user agents, Behavior:Win64/ArtexAI, the six hunting queries and thresholds, Entra errors 7000215/7000222, 2,900 failures per minute and 151,000+), SRC-GTIG-ARTEX-2026-10 (artex-probe-*, ArtexProbe, 2-25 s bursts, 27 events in 23 s), SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10 (C:\\ProgramData\\artx5v\\, human steering) and SRC-SOPHOS-ARTEX-XOPS-2026 (artx paths in C:\\Windows\\Temp, MARKER123/ARTX123, i<intentID><variant>_<purpose> tooling, SP-disable playbook). Not in the Microsoft text: 'six groups' and the exact phrase 'under three hours' (the blog says less than three hours in multiple Storm-0940 intrusions); the Global Administrator self-assignment is an alert and a Storm-0940 observation, not a query condition.",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted through the original sources; the infographic itself is not a source",
+        "notes": "See docs/ARTEX-HUNTING-MICROSOFT.md."
+      }
     }
   ]
 }

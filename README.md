@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **108** | **85** | **59** | **28** | **271** |
+| **75** | **109** | **85** | **59** | **28** | **273** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **60** | **32** | **21** | **12** | **664** | **128** |
+| **40** | **60** | **32** | **21** | **12** | **666** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -620,6 +620,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)** | 2026-10 | 2026-11-13 |  | medium | From 3 Oct to 5 Nov 2026, Amazon MadPot sensors posing as LLM inference APIs received the agents' own operating memory (system prompts… |
 | **ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)** | 2026-10 | 2026-11-13 |  | medium | Agent records captured by Amazon MadPot show at least four parallel ARTEX sessions working on two cryptocurrency exchanges: one… |
 | **ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)** | 2026-10 | 2026-11-23 |  | medium | One of about a dozen agentic campaigns Wiz tracks, clustered on a distinctive boto3 build, an incrementing ARTEX intent ID seen across… |
+| **ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)** | 2026-10 | 2026-11 |  | medium | Sophos CTU reconstructed an ARTEX operation from task records on an exposed operator server (a SimpleHTTPServer on port 9999): about 100… |
 
 <!-- gen:campaigns:end -->
 
@@ -1279,7 +1280,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 219 |
+| **A** | Primary or authoritative | 221 |
 | **B** | Strong secondary | 27 |
 | **C** | Reputable press | 18 |
 | **D** | Community | 7 |

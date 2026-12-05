@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 76 record(s), 56 publisher(s), best grade A, newest 2026 |
+| Evidence | 77 record(s), 57 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 6 rule file(s), 4 specification(s) |
 | Controls | 2 |
@@ -65,6 +65,7 @@ What the repository links to it:
 - 2026-10 · [PentAGI-based orchestration against Asian telecoms and system integrators](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PENTAGI-ASIA-TELECOM) (campaign, medium)
 - 2026 · [Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-CC-SWITCH-EXPLOITATION-PIPELINE) (campaign, confirmed)
 - 2026 · [SHADOW-AETHER-040 agentic intrusions against Latin American governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-040) (campaign, high)
+- 2026-11 · [ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL) (campaign, medium)
 - 2026 · [STAC6994 agent-driven EDR-evasion development lab](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STAC6994-AGENTIC-EDR-EVASION-LAB) (campaign, confirmed)
 - 2026-10 · [Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE) (campaign, high)
 - 2026-11 · [Storm-3358 ARTEX-driven intrusions against financial organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-3358-ARTEX-FINANCE) (campaign, confirmed)
