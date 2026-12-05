@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 5 record(s), 3 publisher(s), best grade A, newest 2026-12-01 |
+| Evidence | 6 record(s), 4 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 3 |
@@ -29,6 +29,7 @@ What the repository links to it:
 
 - 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, confirmed)
 - 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, high)
+- 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
 - 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, confirmed)
 - 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, confirmed)
 - 2025-07-09 · [mcp-remote OS command injection from a malicious MCP server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-REMOTE-CVE-2025-6514) (command-injection, confirmed)

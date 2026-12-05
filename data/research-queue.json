@@ -10864,6 +10864,70 @@
         "decision": "not promoted: policy, letter not read",
         "notes": "Regulatory context for INCIDENT-UK-DWP-2026-11; the NCSC count needs an NCSC source."
       }
+    },
+    {
+      "id": "RQ-DIG-20261205-01",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-incident",
+      "title": "US officials: China-linked hackers most likely behind recent intrusions into US government systems, including CIA and FBI networks, using an advanced AI hacking tool",
+      "url": "https://www.japantimes.co.jp/news/2026/12/05/asia-pacific/ai-china-us-agencies-hacking/",
+      "published": "2026-12-05",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Wire story (Japan Times, 2026-12-05) citing unnamed US officials. The visible text names no tool, agency report or indicator; the rest is paywalled. An earlier claim about a CIA/NGA/ODNI OSINT system was already rejected for lack of an original.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: anonymous officials, no tool or primary report",
+        "notes": "Wait for an official attribution or a vendor report before linking to TOOL-ARTEX or any actor."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261205-02",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "source-candidate",
+      "title": "Apiiro: MIOU malicious MCP servers (original disclosure, 2026-11-26)",
+      "url": "https://apiiro.com/blog/malicious-mcp-servers-miou",
+      "published": "2026-11-26",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T012"
+      ],
+      "summary": "Original disclosure behind INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026, with a detection repository (github.com/apiiro/miou-detection). The page returned HTTP 403 on 2026-12-05.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: original not read",
+        "notes": "Add as a second source to the incident once read."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261205-03",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-incident",
+      "title": "Search result claims DoorDash disclosed a breach in which attackers used automated AI tools",
+      "url": "https://www.informationweek.com/responsible-ai/the-week-of-nov-30-dec-4-what-happened-what-matters-what-s-next",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "relevance_score": 30,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Only a search-engine summary made this claim; a targeted search on 2026-12-05 found DoorDash breaches from 2019 and 2025 with no AI involvement and no December 2026 statement.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: unverified",
+        "notes": "Likely a conflation; drop if nothing appears in a week."
+      }
     }
   ]
 }

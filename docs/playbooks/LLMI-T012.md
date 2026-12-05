@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 1 record(s), 1 publisher(s), best grade B, newest 2026 |
+| Evidence | 2 record(s), 2 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -28,6 +28,7 @@ Package metadata or documentation is shaped to influence automated dependency se
 What the repository links to it:
 
 - 2026 · [PromptMink](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PROMPTMINK) (campaign, high)
+- 2026-01 · [MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026) (supply-chain, high)
 
 Actors whose campaigns use it: Famous Chollima. Vendor labels are kept as published and never merged without evidence.
 
@@ -90,7 +91,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- All the evidence comes from one publisher (Cloud Security Alliance). Treat it as one voice until a second source confirms it.
 - 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
