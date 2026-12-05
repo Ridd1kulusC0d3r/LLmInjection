@@ -1430,5 +1430,106 @@
       "SRC-ENDOR-ARTEX-GHSA-9FQX",
       "SRC-CSA-ARTEX-TARGET-SIDE"
     ]
+  },
+  {
+    "id": "VULN-DOCKER-SANDBOXES-CVE-2026-136998",
+    "type": "vulnerability",
+    "name": "Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names",
+    "kind": "credential-exposure",
+    "package": "Docker Sandboxes (sbx CLI and sandboxd)",
+    "ecosystem": "Docker",
+    "identifiers": [
+      "CVE-2026-136998",
+      "ENDOR-VUL-2026-21091"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 0.43.0, < 0.55.0"
+    ],
+    "patched": [
+      "0.55.0"
+    ],
+    "published": "2026-12-01",
+    "confidence": "confirmed",
+    "ai_relation": "ai-software",
+    "summary": "Docker Sandboxes keeps provider keys (Anthropic, OpenAI, GitHub and others) outside the agent's microVM and has a host proxy insert them only for approved destinations. From 0.43.0 the approval was remembered by service name but never checked at request time (CWE-863; CVSS 3.1 8.2, 4.0 6.9). A third-party agent kit could collect one honest approval and then, in an update, change only the injection destination; the real, globally stored key was sent to the attacker's host with no prompt and no log entry. Requires the developer to approve a malicious kit once. Fixed in 0.55.0 on 2026-11-30; no exploitation in the wild reported. The researcher's earlier finding, CVE-2026-103916, let the sandbox file copy reach outside allowed folders.",
+    "source_ids": [
+      "SRC-ENDOR-DOCKER-SANDBOXES-136998"
+    ]
+  },
+  {
+    "id": "VULN-DOCKER-MCP-GATEWAY-CVE-2026-76092",
+    "type": "vulnerability",
+    "name": "Docker MCP Gateway serves its HTTP MCP endpoints without authentication in container mode",
+    "kind": "missing-authentication",
+    "package": "docker/mcp-gateway",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-76092"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">= 0.25.0, < 0.43.1"
+    ],
+    "patched": [
+      "0.43.1"
+    ],
+    "published": "2026-12-02",
+    "confidence": "confirmed",
+    "ai_relation": "ai-software",
+    "summary": "When the gateway runs in container mode the bearer-token middleware is never installed, so anyone who can reach the port can use every MCP server behind it (CWE-306, CVSS 4.0 9.2).",
+    "source_ids": [
+      "SRC-NVD-DOCKER-MCP-GATEWAY-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-DOCKER-MCP-GATEWAY-CVE-2026-76099",
+    "type": "vulnerability",
+    "name": "Docker MCP Gateway exposes mcp-add and mcp-config-set without an authorization gate",
+    "kind": "missing-authorization",
+    "package": "docker/mcp-gateway",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-76099"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">= 0.9.3, < 0.43.1"
+    ],
+    "patched": [
+      "0.43.1"
+    ],
+    "published": "2026-12-02",
+    "confidence": "confirmed",
+    "ai_relation": "ai-software",
+    "summary": "The dynamic management tools that add servers and change their configuration need no authorization, and the configuration is checked only against the catalog's JSON schema, not its values, before it is expanded into volume templates at run time (CWE-862, CVSS 4.0 9.0). An agent steered by injected content, or any client of the gateway, can reconfigure the servers it runs.",
+    "source_ids": [
+      "SRC-NVD-DOCKER-MCP-GATEWAY-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094",
+    "type": "vulnerability",
+    "name": "Docker MCP Gateway runs MCP server images without signature verification",
+    "kind": "improper-signature-verification",
+    "package": "docker/mcp-gateway",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-76094"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 0.4.1, < 0.43.1"
+    ],
+    "patched": [
+      "0.43.1"
+    ],
+    "published": "2026-12-02",
+    "confidence": "confirmed",
+    "ai_relation": "ai-software",
+    "summary": "Image signature verification is off by default and, when on, covers only images whose reference starts with mcp/; any other MCP server image is pulled and run unverified (CWE-347, CVSS 4.0 7.7).",
+    "source_ids": [
+      "SRC-NVD-DOCKER-MCP-GATEWAY-2026-12"
+    ]
   }
 ]

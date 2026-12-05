@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 73 record(s), 35 publisher(s), best grade A, newest 2026 |
+| Evidence | 75 record(s), 35 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 0 specification(s) |
 | Controls | 1 |
@@ -92,6 +92,8 @@ What the repository links to it:
 - 2026 · [Criminal actor uses an AI model to develop a 2FA-bypass zero-day](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-AI-ZERO-DAY) (intrusion, high)
 - 2026-06 · [Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTIO-CLAUDE-DEEPSEEK-INTRUSIONS) (intrusion, confirmed)
 - 2026-06 · [Suspected AI-generated PowerShell script used for Active Directory enumeration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTRESS-VIBE-CODED-AD-ENUMERATION) (intrusion, high)
+- 2026-11 · [AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12) (intrusion, high)
+- 2026-08 · [Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEURAL-OVERRIDE-RAT-2026) (malware, high)
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, confirmed)
 - 2026-08 · [AI-generated exploitation scripts against Siemens S7 PLCs](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SIEMENS-S7-AI-EXPLOIT-SCRIPTS) (exploit-development, confirmed)
 - 2024 · [LLM-generated PowerShell and HTML delivery scripts in malware campaigns](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-LLM-GENERATED-LOADERS) (malware, high)

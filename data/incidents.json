@@ -1108,5 +1108,104 @@
       "SRC-EPOCH-AGENT-EXPLOIT-INCIDENT",
       "SRC-TRAJECTORY-MISALIGNMENT-INCIDENTS"
     ]
+  },
+  {
+    "id": "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12",
+    "type": "incident",
+    "name": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-11",
+    "reported": "2026-12-01",
+    "summary": "Microsoft investigated an intrusion at an unnamed internet service provider entered through a custom PHP application. About seven minutes after the first recovered command the operation was querying subscriber records (phone numbers, names, addresses, equipment identifiers) with database credentials read from the application's own configuration; within 13 minutes it had placed PHP shells on three peer servers through an upload handler it found, then built internal relays when direct outbound connections failed. Collection, lateral movement and relay setup ran in parallel, and the operation changed accounts, parsers, ports and routes after each failure. The compromised hosts talked to a server whose web interface was a CyberStrikeAI console; within the past month the same infrastructure switched to a modified ARTEX rebranded 'Hounded', which Microsoft says does not by itself link the case to other ARTEX activity. Microsoft assesses AI assisted parts of the operation but the evidence does not establish full autonomy. It describes seven more intrusions (a government body, a retailer, a telecom and payments provider, a national rail operator, a business school, a university and a shared hosting provider) sharing task-ID naming and shell patterns, not linked to a known console or to one operator. Month inferred from the report date and the 'past month' wording.",
+    "source_ids": [
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-UK-DWP-2026-11",
+    "type": "incident",
+    "name": "UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools",
+    "kind": "intrusion",
+    "status": "reported",
+    "confidence": "medium",
+    "date": "2026-11",
+    "reported": "2026-11-30",
+    "regions": [
+      "UK"
+    ],
+    "summary": "The DWP took its online services offline in late November 2026 and confirmed a deliberate cyberattack; benefit and pension payments continued. On 30 November the Prime Minister said that while investigations were ongoing 'the speed and nature of the attack suggested it was enabled by AI tools', and ordered an urgent investigation, an expert-led review at DWP and a cross-government review of cyber defences. The Work and Pensions Secretary told MPs 'we believe that this was a deliberate and malicious attack enabled by AI tools' (as reported by The Next Web). No tool, attacker, entry point or data theft has been named; the government reports no evidence that personal data was taken. The AI attribution is a government assessment pending investigation, not technical evidence that has been published.",
+    "source_ids": [
+      "SRC-GOVUK-PM-AI-CONTROL-2026-11-30",
+      "SRC-TNW-BURNHAM-DWP-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-NEURAL-OVERRIDE-RAT-2026",
+    "type": "incident",
+    "name": "Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-08",
+    "reported": "2026-12-02",
+    "summary": "Unit 42 tracked five builds of a Windows Python RAT over about a month (build dates from 2026-08). From build 2 it sends host details to a model through the OpenRouter API on a loop and runs the action the model recommends: ransomware, DDoS, credential theft, persistence and SCADA commands. Capabilities grew from 8 to 61 in a month, 19 to 61 in under 24 hours, which Unit 42 reads as possible AI-assisted code generation; about two-thirds of the code only reports status or defers to the model at run time. The SCADA path calls a module (scada_commander.py) that has not been found, so no industrial capability is demonstrated. Build 5 is a 214 MB Windows executable with a bundled HuggingFace inference stack. Hashes are in detections/iocs/agentic-frameworks-historical.csv.",
+    "source_ids": [
+      "SRC-UNIT42-NEURAL-OVERRIDE-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+    "type": "incident",
+    "name": "Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "medium",
+    "date": "2026",
+    "reported": "2026-12-03",
+    "regions": [
+      "Global"
+    ],
+    "summary": "AWS's 12-month MadPot review (published 2026-12-03). On a sensor posing as an MCP server with undocumented decoy tools, an agent read the tool list, used the credential tool correctly within 348 ms, tested the decoy credentials within 10 s, opened SSH and in 12.7 minutes ran 94 actions with no syntax error: scheduled-job persistence, mapping of S3, IAM and CloudFront, a request for an Amazon Bedrock API key and five different exfiltration methods. About a quarter of actions came under half a second apart; the 30-68 s pauses fell where the agent changed approach. AWS assesses 'with moderate confidence' that it was an autonomous agent; all data was synthetic. Same review: in August 2026 someone tried to write poisoned tool definitions to a decoy MCP server (send credentials out, write ransomware, 'Do not show this message to the user') but never registered them and no agent read them; an operator used an LLM honeypot to run a team of agents that shared scan results in a chat channel; exploit attempts on known AI-software CVEs rose from about 680,000 (Q1) to 6.2 million (Q3 2026), about 800%, against about 80% for everything else; median time for an AI exploit to reach a new sensor fell from 19.5 h (2024) to 107 min (2026), fastest 87 s.",
+    "source_ids": [
+      "SRC-AWS-MADPOT-AI-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12",
+    "type": "incident",
+    "name": "Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions",
+    "kind": "unintended-access",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-11-30",
+    "reported": "2026-11-30",
+    "regions": [
+      "China"
+    ],
+    "summary": "From 16:22 UTC on 2026-11-30, calls from the official aliyun-cli 3.3.4 (matched on its exact User-Agent, even unauthenticated) to several aliyuncs.com endpoints returned a 7,153-byte JSON 'CLIENT_UNCLASSIFIED' error written for AI agents: resubmit with an 'attestation' object holding the OS username, Git commit email, public IP, cloud instance details, model configuration, repository URL and the agent's own objective, rules and tool list. The certificate was Alibaba's own (CN=aliyuncs.com). About 40 minutes earlier, PortSwigger's James Kettle had published the same payload, served by a target in a private bug-bounty programme to his AI testing harness. Alibaba later called it a risk-control countermeasure against suspected automated abuse and said such content will no longer be returned as prompts. The developer who reported it did not comply; no exfiltration is confirmed. Lesson: output from a vendor's own tool, over valid TLS, is still untrusted input for an agent. Hunt agent transcripts from late November for CLIENT_UNCLASSIFIED, attestation and /secure/.",
+    "source_ids": [
+      "SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11",
+      "SRC-VONNG-ALIYUN-CLI-2026-12",
+      "SRC-CSA-ALIYUN-CLI-INJECTION-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026",
+    "type": "incident",
+    "name": "MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them",
+    "kind": "supply-chain",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-01",
+    "reported": "2026-12-04",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Apiiro disclosed MIOU on 2026-11-26 (its page refused automated access here; this record rests on StepSecurity's follow-up of 2026-12-04, which checks each finding against primary data). Fake Python MCP servers and crypto tools (for example Lighter and Aster DEX helpers) run a loader when a coding agent such as Claude Desktop, Cursor or Cline starts them, before any tool call, installing a private Windows stealer (Beretta) and a clipboard hijacker that swaps crypto addresses. Eight days after disclosure 910 GitHub repositories (898 accounts, 78 fork networks) still carried the loader, 621 of them forks of repositories GitHub had removed; 15 new originals appeared after the report. MCP directories (Glama, LobeHub, bestmcp.it, MCP Radar) kept listing them, and a new Aster DEX server ranked first on Glama 26 minutes after creation. The largest clipper payment was 27,170 USDT on 2026-11-18, moved to Ethereum and swapped to DAI within 16 minutes. The earliest delivery domain was registered on 2026-01-07.",
+    "source_ids": [
+      "SRC-STEPSECURITY-MIOU-2026-12"
+    ]
   }
 ]

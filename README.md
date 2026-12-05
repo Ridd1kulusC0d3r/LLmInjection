@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **22** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **15 of 60** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **15 of 60** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **108** | **79** | **55** | **28** | **257** |
+| **75** | **108** | **85** | **59** | **28** | **271** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **60** | **32** | **21** | **12** | **645** | **128** |
+| **40** | **60** | **32** | **21** | **12** | **664** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -257,8 +257,8 @@ Maturity is **derived, not asserted**: `scripts/maturity.py` computes it from th
 
 | Maturity | Derived from | Techniques | IDs |
 |---|---|---|---|
-| `observed-in-the-wild` | Linked to a campaign, or to an incident whose status is observed | 22 | T001, T003, T004, T005, T008, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T021, T022, T023, T024, T026, T027, T028 |
-| `disclosed-vulnerability` | Linked to a vulnerability record (CVE, GHSA or malicious package) | 2 | T002, T020 |
+| `observed-in-the-wild` | Linked to a campaign, or to an incident whose status is observed | 23 | T001, T002, T003, T004, T005, T008, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T021, T022, T023, T024, T026, T027, T028 |
+| `disclosed-vulnerability` | Linked to a vulnerability record (CVE, GHSA or malicious package) | 1 | T020 |
 | `research-demonstrated` | Linked to a research or lab incident, or mapped by a research or benchmark project | 4 | T006, T007, T009, T025 |
 | `no-linked-evidence` | Nothing in this repository links to it yet. Not a claim that it is theoretical | 0 |  |
 
@@ -708,6 +708,12 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)** | intrusion | observed | high |
 | **Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)** | supply-chain | observed | high |
 | **Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent** | unintended-access | observed | high |
+| **AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console** | intrusion | observed | high |
+| **UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools** | intrusion | reported | medium |
+| **Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action** | malware | observed | high |
+| **Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes** | intrusion | observed | medium |
+| **Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions** | unintended-access | observed | high |
+| **MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them** | supply-chain | observed | high |
 
 <!-- gen:incidents:end -->
 
@@ -836,7 +842,7 @@ Read the full model: [AI-THREAT-MODEL.md](docs/AI-THREAT-MODEL.md).
 | ID | Technique | Category | Maturity | Mapped to |
 |---|---|---|---|---|
 | `LLMI-T001` | **Direct Prompt Injection** | prompt-context | observed-in-the-wild | OWASP LLM, MITRE ATLAS, Google SAIF |
-| `LLMI-T002` | **Indirect Prompt Injection** | prompt-context | disclosed-vulnerability | OWASP LLM, MITRE ATLAS, Google SAIF, CSA MAESTRO |
+| `LLMI-T002` | **Indirect Prompt Injection** | prompt-context | observed-in-the-wild | OWASP LLM, MITRE ATLAS, Google SAIF, CSA MAESTRO |
 | `LLMI-T003` | **Jailbreak / Safety Boundary Manipulation** | model-behavior | observed-in-the-wild | OWASP LLM, NIST AI 100-2e2025 |
 | `LLMI-T004` | **Sensitive Information Disclosure** | confidentiality | observed-in-the-wild | OWASP LLM, Google SAIF, MITRE ATLAS |
 | `LLMI-T005` | **Model Extraction / Theft** | model | observed-in-the-wild | MITRE ATLAS, NIST AI 100-2e2025, Google SAIF |
@@ -971,6 +977,10 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and… | `GHSA-3rxj-6jhw-qfv7`<br>`CVE-2026-134492` | ssrf | low | 2026-11-11 |
 | mcp-server-kubernetes argument injection lets a remote MCP client… | `CVE-2026-134817` | argument-injection | high | 2026-11-22 |
 | ARTEX follows instructions planted in a scanned site and runs them on… | `GHSA-9fqx-7xv3-gj58`<br>`ENDOR-VUL-2026-3011` | prompt-injection-rce | critical | 2026-12-01 |
+| Docker Sandboxes forwards a stored AI provider key to whatever… | `CVE-2026-136998`<br>`ENDOR-VUL-2026-21091` | credential-exposure | high | 2026-12-01 |
+| Docker MCP Gateway serves its HTTP MCP endpoints without… | `CVE-2026-76092` | missing-authentication | critical | 2026-12-02 |
+| Docker MCP Gateway exposes mcp-add and mcp-config-set without an… | `CVE-2026-76099` | missing-authorization | critical | 2026-12-02 |
+| Docker MCP Gateway runs MCP server images without signature… | `CVE-2026-76094` | improper-signature-verification | high | 2026-12-02 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1269,9 +1279,9 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 210 |
-| **B** | Strong secondary | 25 |
-| **C** | Reputable press | 15 |
+| **A** | Primary or authoritative | 219 |
+| **B** | Strong secondary | 27 |
+| **C** | Reputable press | 18 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 

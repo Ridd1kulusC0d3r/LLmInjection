@@ -15,6 +15,7 @@ Cada linha abaixo é um caso que já está no grafo.
 | O gate de aprovação do ARTEX tem o bloqueio de exfiltração desligado por padrão, e a aprovação delegada a outro modelo libera a chamada quando esse modelo falha ou demora mais de 15 s. | `TOOL-ARTEX` (§6.3 do [dossiê](../reports/dossiers/artex.md)) | gate que falha fechado, regras de destruição e exfiltração ligadas |
 | Em 02/12/2026 havia 5.941 IPs com console de agente ofensivo exposto; no ARTEX, quem conecta primeiro define a senha de administrador. | [Exposição](EXPOSURE-OFFENSIVE-AGENCY.md) | console em loopback e autenticação antes da primeira subida |
 | Na Bitrise, o teste do próprio cliente apareceu nos logs junto com o ataque real e precisou ser separado. | `INCIDENT-BITRISE-ARTEX-2026-11` | SOC avisado e IPs de origem registrados |
+| No Docker Sandboxes, a chave do provedor de IA fica fora da microVM do agente, mas um kit aprovado uma vez podia mudar depois o destino da chave sem novo aviso (CVE-2026-136998, corrigida na 0.55.0). | `VULN-DOCKER-SANDBOXES-CVE-2026-136998` | credenciais efêmeras e próprias do teste, revogadas no fim; versão corrigida |
 | Vários agentes dizem a si mesmos que todo alvo está autorizado (Z3r0, VulnClaw, o prompt padrão do ARTEX); o Vulnerator AI não traz gate de escopo ligado; o StrikeAgent não confere alvos dados como IP. | `RQ-OA-20261202-*`, `ECO-128` | allowlist de escopo aplicada fora do modelo |
 
 ## Os guardrails
