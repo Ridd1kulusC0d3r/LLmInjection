@@ -73,7 +73,7 @@ function initControls(){
   $("#lang").addEventListener("change",e=>switchLang(e.target.value));
   document.querySelectorAll(".tab").forEach(b=>{b.onclick=()=>showTab(b.dataset.tab,true);b.onkeydown=tabKeys});
   /* group labels (Defense, Reference) open the first section of their group */
-  document.querySelectorAll(".tabgrp[data-goto]").forEach(b=>{b.onclick=()=>{showTab(b.dataset.goto,true);document.querySelector(`.tab[data-tab="${b.dataset.goto}"]`)?.focus()}});
+  $("#subnav").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(b)showTab(b.dataset.sub,true)});
   document.querySelectorAll("[data-export]").forEach(b=>b.onclick=()=>exportCsv(b.dataset.export));
   window.addEventListener("hashchange",applyHash);
   $("#closeDrawer").onclick=closeDrawer;
@@ -98,16 +98,28 @@ function initControls(){
 async function switchLang(code){
   await setLang(code);
   patchHash({lang:code==="en"?null:code});
-  buildFilters();renderAll();
+  buildFilters();renderAll();renderSubnav();
 }
 const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 
 /* ---------- tabs, hash, keyboard */
+/* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
+   links such as #tab=trends or #tab=coverage still open the right page inside its group. */
+const TAB_GROUPS={landscape:["landscape","trends","whatsnew"],hub:["hub","exposure"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],ecosystem:["ecosystem","sources","languages"]};
+const groupOf=name=>Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
+let curPage="overview";
+function renderSubnav(){
+  const nav=$("#subnav");if(!nav)return;const grp=groupOf(curPage),pages=TAB_GROUPS[grp];
+  nav.hidden=!pages;if(!pages){nav.innerHTML="";return}
+  nav.innerHTML=pages.map((p,i)=>`<button type="button" class="sub${p===curPage?" on":""}"${i?` id="tab-${p}"`:""} data-sub="${p}" aria-pressed="${p===curPage}">${esc(t("tab."+p))}</button>`).join("");
+}
 function showTab(name,push){
-  const tab=document.querySelector(`.tab[data-tab="${name}"]`);if(!tab)return;
+  if(!document.getElementById(name)?.classList.contains("view"))return;
+  const tab=document.querySelector(`.tab[data-tab="${groupOf(name)}"]`);if(!tab)return;
+  curPage=name;
   document.querySelectorAll(".tab").forEach(x=>{const on=x===tab;x.classList.toggle("active",on);x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===name));
-  document.querySelectorAll(".tabgrp[data-goto]").forEach(g=>{let n=g.nextElementSibling,on=false;while(n&&n.classList.contains("tab")){if(n===tab)on=true;n=n.nextElementSibling}g.classList.toggle("on",on)});
+  tab.setAttribute("aria-controls",name);renderSubnav();
   {const bar=tab.parentElement;if(bar&&bar.scrollWidth>bar.clientWidth){const l=tab.offsetLeft-bar.offsetLeft,r=l+tab.offsetWidth;if(l<bar.scrollLeft)bar.scrollLeft=l-24;else if(r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=r-bar.clientWidth+24}}
   if(push)patchHash({tab:name});
   /* the graph is laid out while hidden; size the first view once it has real dimensions */

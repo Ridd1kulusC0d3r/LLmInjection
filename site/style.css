@@ -496,3 +496,9 @@ th[aria-sort="ascending"] .sortbtn,th[aria-sort="descending"] .sortbtn{color:var
 .act.active{background:var(--signal-soft);color:var(--signal)}
 .act.stale{text-decoration:line-through}
 @media (max-width:720px){.flow-s:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}.hubmx tbody th{min-width:120px}}
+/* sub-navigation: the pages inside a grouped tab */
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0 6px}
+.subnav .sub{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--card);border:1px solid var(--rule-2);border-radius:var(--pill);padding:7px 14px;cursor:pointer}
+.subnav .sub:hover,.subnav .sub:focus-visible{border-color:var(--signal);color:var(--signal)}
+.subnav .sub.on{background:var(--signal-soft);border-color:var(--signal);color:var(--signal)}
+@media print{.subnav{display:none!important}}
