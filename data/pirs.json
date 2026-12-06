@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "as_of": "2026-12-06",
+    "method_pt": "Requisitos prioritários de inteligência (PIRs) dizem o que a coleta precisa responder e para quem. Cada PIR se desdobra em elementos essenciais de informação (EEIs) que um analista consegue verificar, aponta os feeds que os alimentam e os diamantes e caçadas que consomem a resposta. Revisão trimestral; PIR sem consumidor é removido.",
+    "review": "2027-03-01"
+  },
+  "pirs": [
+    {
+      "id": "PIR-01",
+      "question": "Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina?",
+      "consumer": "SOC, fraude e gestão de risco de instituições financeiras",
+      "priority": "alta",
+      "eeis": [
+        "Vítima, setor ou país latino-americano citado em fonte primária com ARTEX, Cairn, CyberStrikeAI, PentAGI ou forks",
+        "Chamada de API Pix, Open Finance ou de pagamento a partir de infraestrutura allowlistada fora do fluxo da aplicação",
+        "Console de framework ofensivo hospedado em ASN brasileiro"
+      ],
+      "feeds": ["FEED-LLMI-DAILY-DIGEST", "FEED-OFFENSIVE-AGENCY-STATS", "FEED-AI-ACTOR-TRACKER"],
+      "techniques": ["LLMI-T015", "LLMI-T016"],
+      "diamonds": ["DM-CAMP-CRAFTY-FALCON", "DM-TOOL-CYBERSTRIKEAI"],
+      "hunts": ["HUNT-004", "HUNT-006"],
+      "status_pt": "Parcial: caso da SpyCloud (ERPs, e-CNPJ, token Pix) e vítimas em educação na América Latina (Kaspersky). Nenhum caso financeiro brasileiro com framework agêntico confirmado em fonte primária."
+    },
+    {
+      "id": "PIR-02",
+      "question": "Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?",
+      "consumer": "Gestão de vulnerabilidades e engenharia de plataforma",
+      "priority": "alta",
+      "eeis": [
+        "CVE de software de IA entrando no KEV da CISA",
+        "Intervalo entre divulgação e primeira exploração observada",
+        "Exploração por agente (zero-day achado por framework)"
+      ],
+      "feeds": ["FEED-CISA-KEV", "FEED-GITHUB-ADVISORIES", "FEED-MCP-RELEASES"],
+      "techniques": ["LLMI-T024"],
+      "diamonds": ["DM-TOOL-CAIRN"],
+      "hunts": ["HUNT-001"],
+      "status_pt": "Coberto pelo painel KEV do relatório e pelo Apêndice B."
+    },
+    {
+      "id": "PIR-03",
+      "question": "Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?",
+      "consumer": "AppSec, identidade e nuvem",
+      "priority": "alta",
+      "eeis": [
+        "Chave de provedor de modelo, de pagamento ou de nuvem em repositório público ou artefato de build",
+        "Uso de chave a partir de origem nova",
+        "Aplicação OAuth ou service principal que se concede privilégio"
+      ],
+      "feeds": ["FEED-GITHUB-ADVISORIES", "FEED-LLMI-DAILY-DIGEST"],
+      "techniques": ["LLMI-T016"],
+      "diamonds": ["DM-TOOL-ARTEX", "DM-TOOL-CAIRN", "DM-CAMP-STORM-0940"],
+      "hunts": ["HUNT-002", "HUNT-005"],
+      "status_pt": "Coleta depende de varredura interna; o repositório traz só os casos públicos (Okta, Barracuda, Bitrise)."
+    },
+    {
+      "id": "PIR-04",
+      "question": "Quem opera as campanhas com frameworks agênticos, e com que intenção?",
+      "consumer": "Liderança de segurança e times de CTI parceiros",
+      "priority": "média",
+      "eeis": [
+        "Atribuição por fonte A a ator nomeado",
+        "Infraestrutura compartilhada entre atores (console, intent ID, chave de modelo)",
+        "Mudança de motivação (espionagem para lucro ou o inverso)"
+      ],
+      "feeds": ["FEED-AI-ACTOR-TRACKER", "FEED-LLMI-DAILY-DIGEST"],
+      "techniques": ["LLMI-T015"],
+      "diamonds": ["DM-CAMP-VAPOR-PANDA", "DM-CAMP-STORM-0940", "DM-CAMP-CRAFTY-FALCON"],
+      "hunts": ["HUNT-007"],
+      "status_pt": "Respondida em ACH-01 (muitos operadores) e ACH-03 (CRAFTY FALCON em aberto)."
+    },
+    {
+      "id": "PIR-05",
+      "question": "Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?",
+      "consumer": "Times que constroem e operam agentes",
+      "priority": "média",
+      "eeis": [
+        "Técnica sem mapeamento em LLMI-T001 a LLMI-T028",
+        "Prova de conceito pública contra ferramenta que usamos",
+        "Resposta de alvo que tenta extrair contexto do agente (contra-injeção)"
+      ],
+      "feeds": ["FEED-MITRE-ATLAS-RELEASES", "FEED-OWASP-LLM-COMMITS", "FEED-ATR-RULE-COMMITS", "FEED-MCP-RELEASES"],
+      "techniques": ["LLMI-T001", "LLMI-T015"],
+      "diamonds": [],
+      "hunts": [],
+      "status_pt": "Coberto pela ontologia e pelo ciclo de digests; DET-AI-063 e DET-AI-064 cobrem contra-injeção."
+    },
+    {
+      "id": "PIR-06",
+      "question": "Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)?",
+      "consumer": "CSIRTs setoriais e parceiros",
+      "priority": "média",
+      "eeis": [
+        "Vítima brasileira citada em fonte primária",
+        "Aviso de CERT.br, CTIR Gov ou regulador",
+        "Golpe com IA usando marca ou serviço brasileiro"
+      ],
+      "feeds": ["FEED-LLMI-DAILY-DIGEST"],
+      "techniques": [],
+      "diamonds": ["DM-TOOL-CYBERSTRIKEAI"],
+      "hunts": [],
+      "status_pt": "Ver seção Brasil e América Latina; impacto regional não demonstrado nas fontes consultadas para a maioria dos casos."
+    }
+  ]
+}

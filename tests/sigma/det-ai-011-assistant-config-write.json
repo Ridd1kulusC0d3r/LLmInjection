@@ -1,0 +1,25 @@
+{
+  "rule": "det-ai-011-assistant-config-write.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "TargetFilename": "/home/dev/repo/.claude/settings.json",
+      "Image": "/usr/bin/node"
+    },
+    {
+      "TargetFilename": "C:\\src\\app\\.vscode\\tasks.json",
+      "Image": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ],
+  "negative": [
+    {
+      "TargetFilename": "/home/dev/repo/.claude/settings.json",
+      "Image": "/usr/bin/git"
+    },
+    {
+      "TargetFilename": "/home/dev/repo/src/main.py",
+      "Image": "/usr/bin/node"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "rule": "det-ai-032-agent-approval-disabled.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "CommandLine": "claude -p 'fix tests' --dangerously-skip-permissions"
+    },
+    {
+      "CommandLine": "gemini --approval-mode=yolo"
+    }
+  ],
+  "negative": [
+    {
+      "CommandLine": "claude -p 'fix tests' --permission-mode plan"
+    },
+    {
+      "CommandLine": "gemini --approval-mode default"
+    }
+  ]
+}

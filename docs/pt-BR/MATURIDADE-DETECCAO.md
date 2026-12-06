@@ -1,0 +1,108 @@
+# Maturidade de detecção e cobertura por fonte de log
+
+Gerado por `scripts/detection_maturity.py` a partir de `data/detections.json`, `detections/` e `tests/sigma/`. Não edite à mão: rode `make maturity`.
+
+## Níveis
+
+| Nível | Significado | Prova exigida no repositório | Regras |
+| --- | --- | --- | --- |
+| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 45 |
+| N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 15 |
+| N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
+| N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
+
+Total: 64 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+
+## Cobertura por fonte de log
+
+Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
+
+| Fonte de log | Detecções que dependem dela | Com regra | Testadas |
+| --- | --- | --- | --- |
+| Processos (EDR, Sysmon, auditd) | 18 | 11 | 10 |
+| Arquivos | 16 | 8 | 7 |
+| Rede, DNS e proxy | 20 | 9 | 8 |
+| Web, WAF e CDN | 8 | 4 | 4 |
+| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
+| Identidade (Entra ID, Okta, IdP) | 17 | 6 | 3 |
+| Gateway e logs de LLM | 7 | 3 | 3 |
+| Agentes e MCP (tool calls) | 28 | 9 | 9 |
+| Código, CI e registros de pacote | 13 | 4 | 4 |
+| E-mail e colaboração | 6 | 1 | 1 |
+
+## Por regra
+
+| ID | Detecção | Categoria | Severidade | Nível | Formatos | Fixture | Dono | Versão | Usada por |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DET-AI-001 | Unexpected LLM Provider Egress | network | medium | **N1** | KQL, SPL | não | — | — | — |
+| DET-AI-002 | Unauthorized Local LLM Runtime | endpoint | medium | **N2** | Sigma, ESQL, YARA-L | sim | LLMInjection | 2026-09-30 | — |
+| DET-AI-003 | Agent Privilege Boundary Crossing | agent-runtime | high | **N0** | — | não | — | — | — |
+| DET-AI-004 | RAG or Memory Integrity Drift | rag-memory | high | **N0** | — | não | — | — | — |
+| DET-AI-005 | Model Artifact Provenance Drift | supply-chain | high | **N0** | — | não | — | — | — |
+| DET-AI-006 | AI Gateway Credential Anomaly | identity | high | **N0** | — | não | — | — | — |
+| DET-AI-007 | New or Changed MCP Capability | mcp | medium | **N0** | — | não | — | — | — |
+| DET-AI-008 | Agent Loop or Budget Exhaustion | availability | medium | **N0** | — | não | — | — | — |
+| DET-AI-009 | Automated Dependency Admission Without Review | supply-chain | high | **N0** | — | não | — | — | — |
+| DET-AI-010 | Sensitive Canary in Model Output | data-protection | high | **N0** | — | não | — | — | — |
+| DET-AI-011 | Assistant or IDE Config Written by Non-Editor Process | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-10-07 | — |
+| DET-AI-012 | CI Token Read From Runner Process Memory | identity | high | **N0** | — | não | — | — | — |
+| DET-AI-013 | Systematic Prompt Harvesting Pattern | data-protection | medium | **N0** | — | não | — | — | — |
+| DET-AI-014 | Scanner Verdict Despite Refusal | supply-chain | high | **N0** | — | não | — | — | — |
+| DET-AI-015 | MCP Tool Description Changed After Approval (Rug Pull) | mcp | high | **N0** | — | não | — | — | — |
+| DET-AI-016 | Cross-Server Tool Reference in MCP Description (Shadowing) | mcp | high | **N0** | — | não | — | — | — |
+| DET-AI-017 | Hidden Content in Agent-Facing Metadata | mcp | medium | **N0** | — | não | — | — | — |
+| DET-AI-018 | Repository Assistant Settings Grant Broad Pre-Approval | workspace | high | **N0** | — | não | — | — | — |
+| DET-AI-019 | Agent Session Executes Repo Helper Script Referenced by Instruction File | workspace | high | **N0** | — | não | — | — | — |
+| DET-AI-020 | Skill Installs With Remote Fetch-and-Execute or Shipped Bytecode | supply-chain | high | **N0** | — | não | — | — | — |
+| DET-AI-021 | Skill Declared Capabilities Under-Report Observed Behaviour | supply-chain | medium | **N0** | — | não | — | — | — |
+| DET-AI-022 | Unsafe Deserialization Import in Model Artifact | model | critical | **N0** | — | não | — | — | — |
+| DET-AI-023 | Model Load Followed by Unexpected Child Process or Egress | model | high | **N0** | — | não | — | — | — |
+| DET-AI-024 | Sensitive File Read Flows Into Outbound Tool Argument | agent | high | **N0** | — | não | — | — | — |
+| DET-AI-025 | MCP Client Config Server Added With Inline Exec, Privileged Container or Unpinned Package | mcp | medium | **N0** | — | não | — | — | — |
+| DET-AI-026 | Systematic Decision-Boundary Probing via Inference API | inference-api | critical | **N0** | — | não | — | — | — |
+| DET-AI-027 | Assistant Hook Executes Before Workspace Trust | workspace | critical | **N0** | — | não | — | — | — |
+| DET-AI-028 | Model-Provider Base URL Redirected by Repository Config | workspace | critical | **N0** | — | não | — | — | — |
+| DET-AI-029 | Package Install Writes AI Agent Config | supply-chain | critical | **N2** | Sigma | sim | LLMInjection | 2026-10-10 | — |
+| DET-AI-030 | Agent-Proposed Package With No Registry Reputation | supply-chain | high | **N0** | — | não | — | — | — |
+| DET-AI-031 | Cross-Scope Memory Write | rag-memory | critical | **N0** | — | não | — | — | — |
+| DET-AI-032 | Agent Runtime Launched in Unattended Auto-Approve Mode | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-10-10 | — |
+| DET-AI-033 | Agent Widens Own Auto-Approval Policy | agent-runtime | high | **N0** | — | não | — | — | — |
+| DET-AI-034 | Rendered Model Output References External Image Host | application | high | **N0** | — | não | — | — | — |
+| DET-AI-035 | Assistant Deep-Link With Persistence Clause | email-web | medium | **N0** | — | não | — | — | — |
+| DET-AI-036 | Inbound Scan of AI Service Ports | network | medium | **N0** | — | não | — | — | — |
+| DET-AI-037 | Agent Forwards Received Instructions to Peer Agents | agent-runtime | high | **N0** | — | não | — | — | — |
+| DET-AI-038 | Hidden Instruction Text in Image or Audio Input | multimodal | medium | **N0** | — | não | — | — | — |
+| DET-AI-039 | Reasoning or Tool-Loop Cost Spike Per Session | availability | medium | **N0** | — | não | — | — | — |
+| DET-AI-040 | Policy Deviation After Untrusted Content Ingestion | agent-runtime | high | **N0** | — | não | — | — | — |
+| DET-AI-041 | Repeated Refusal-Bypass Sequence | application | medium | **N0** | — | não | — | — | — |
+| DET-AI-042 | Training Data Provenance Drift | supply-chain | high | **N0** | — | não | — | — | — |
+| DET-AI-043 | Agent Outbound Communication Anomaly | agent-runtime | medium | **N0** | — | não | — | — | — |
+| DET-AI-044 | Model Output Reaching an Interpreter Unsanitized | application | high | **N0** | — | não | — | — | — |
+| DET-AI-045 | Rapid Iterative Script Variants on One Host | endpoint | medium | **N1** | KQL, SPL | não | — | — | — |
+| DET-AI-046 | Sub-Second Permission Probing With Cloud Credentials | cloud-identity | high | **N1** | KQL | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
+| DET-AI-047 | Denied-Call Burst Across Services Followed by a Success | cloud-identity | high | **N1** | KQL, SPL | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
+| DET-AI-048 | Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) | web-network | high | **N2** | Sigma | sim | LLMInjection | 2026-12-02 | DM-TOOL-ARTEX, HUNT-006 |
+| DET-AI-049 | Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst) | cloud-identity | high | **N0** | — | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
+| DET-AI-050 | Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out) | cloud-identity | high | **N0** | — | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
+| DET-AI-051 | Self-Service Sign-Up Abuse Followed by Discovery | cloud-identity | medium | **N0** | — | não | — | — | DM-CAMP-STORM-0940 |
+| DET-AI-052 | Offensive Agent Console or Backdoored Agent Image Inside the Network | endpoint | high | **N0** | — | não | — | — | DM-TOOL-ARTEX, HUNT-006 |
+| DET-AI-053 | AI Service or Gateway Process Spawns a Shell or Network Utility | endpoint | critical | **N2** | Sigma, KQL | sim | LLMInjection | 2026-11-20 | DM-CAMP-CRAFTY-FALCON, DM-CAMP-VAPOR-PANDA, DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-TOOL-CYBERSTRIKEAI, HUNT-001, HUNT-007 |
+| DET-AI-054 | Python Startup .pth File Created Outside a Known Package Install | endpoint | critical | **N2** | Sigma | sim | LLMInjection | 2026-11-20 | — |
+| DET-AI-055 | Malformed Host Header Reaching a Starlette or FastAPI AI Service | network | high | **N0** | — | não | — | — | — |
+| DET-AI-056 | Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint | network | high | **N2** | Sigma | sim | LLMInjection | 2026-11-20 | DM-TOOL-CAIRN, HUNT-005 |
+| DET-AI-057 | MLflow Webhook Test Followed by Egress to Metadata or Internal Address | network | critical | **N0** | — | não | — | — | — |
+| DET-AI-058 | Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework | network | high | **N2** | Sigma | sim | LLMInjection | 2026-11-20 | HUNT-006 |
+| DET-AI-059 | Python sitecustomize or usercustomize Written Outside a Package Install | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-11-21 | — |
+| DET-AI-060 | Canary Credential That Only Ever Lived in LLM Prompts Is Used | inference-api | critical | **N2** | Sigma | sim | LLMInjection | 2026-11-25 | — |
+| DET-AI-062 | PowerShell Reads Raw Bytes From a GGUF Model File | model | high | **N2** | Sigma | sim | LLMInjection | 2026-11-29 | — |
+| DET-AI-061 | MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address | mcp | high | **N2** | Sigma | sim | LLMInjection | 2026-11-30 | — |
+| DET-AI-063 | Target Response Solicits AI Agent Identity, Prompt or Config | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-12-04 | — |
+| DET-AI-064 | AI Agent Sends Its Own Configuration or Host Identity to a Target | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-12-05 | — |
+
+## Como subir de nível
+
+1. **N0 → N1.** Escreva a regra em Sigma em `detections/sigma/det-ai-NNN-*.yml` (os outros formatos podem vir do pySigma).
+2. **N1 → N2.** Crie `tests/sigma/det-ai-NNN-*.json` com pelo menos um evento positivo (o comportamento da hipótese) e um negativo (o falso positivo documentado). `make test` roda `scripts/sigma_eval.py`.
+3. **N2 → N3.** Rode a regra contra telemetria real ou contra um replay de laboratório e registre no item de `data/detections.json`: `"validation": {"date": ..., "environment": ..., "result": ...}`.
+4. **N3 → N4.** Depois de duas semanas em produção, registre `"fp_rate"` (alertas falsos por semana) e o dono da regra.

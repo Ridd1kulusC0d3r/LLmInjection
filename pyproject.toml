@@ -5,7 +5,10 @@ description = "Open threat intelligence for AI, LLM and agentic systems"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12"
-dependencies = []  # scripts are standard library only
+dependencies = []  # scripts are standard library only, except the detection-as-code tools below
+
+[project.optional-dependencies]
+detection = ["pyyaml==6.0.3"]  # scripts/sigma_eval.py and scripts/detection_maturity.py
 
 [project.urls]
 Homepage = "https://github.com/Ridd1kulusC0d3r/LLmInjection"

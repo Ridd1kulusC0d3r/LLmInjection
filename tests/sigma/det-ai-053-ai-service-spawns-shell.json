@@ -1,0 +1,27 @@
+{
+  "rule": "det-ai-053-ai-service-spawns-shell.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "ParentImage": "/usr/local/bin/litellm",
+      "Image": "/bin/sh"
+    },
+    {
+      "ParentImage": "/usr/bin/python3",
+      "ParentCommandLine": "python3 -m langflow run",
+      "Image": "/usr/bin/curl"
+    }
+  ],
+  "negative": [
+    {
+      "ParentImage": "/usr/bin/python3",
+      "ParentCommandLine": "python3 manage.py runserver",
+      "Image": "/bin/sh"
+    },
+    {
+      "ParentImage": "/usr/local/bin/litellm",
+      "Image": "/usr/bin/python3"
+    }
+  ]
+}

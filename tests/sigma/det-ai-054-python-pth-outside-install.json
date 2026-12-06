@@ -1,0 +1,24 @@
+{
+  "rule": "det-ai-054-python-pth-outside-install.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "TargetFilename": "/usr/lib/python3/site-packages/zz_init.pth",
+      "Image": "/usr/bin/python3",
+      "CommandLine": "python3 /tmp/x.py"
+    }
+  ],
+  "negative": [
+    {
+      "TargetFilename": "/usr/lib/python3/site-packages/distutils-precedence.pth",
+      "Image": "/usr/bin/pip3",
+      "CommandLine": "pip3 install setuptools"
+    },
+    {
+      "TargetFilename": "/usr/lib/python3/site-packages/x.pth",
+      "Image": "/usr/bin/python3",
+      "CommandLine": "python3 -m pip install x"
+    }
+  ]
+}

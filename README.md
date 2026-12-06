@@ -146,7 +146,8 @@ LLMInjection is **not a prompt dump**. Every meaningful claim carries a source g
 | **Brazil and Latin America** | AI-assisted activity against regional targets, in Portuguese, separating what reports claim from what they do not | [Panorama](docs/pt-BR/PANORAMA-BRASIL-LATAM.md) |
 | **Techniques and frameworks** | LLMInjection techniques with a maturity level, mapped to ATLAS, OWASP, NIST, SAIF and MAESTRO | [Frameworks](docs/FRAMEWORKS.md) · [Threat model](docs/AI-THREAT-MODEL.md) |
 | **Safe test lab** | Defensive test cases for prompt, RAG, agent, MCP and supply-chain risks | [Test cases](docs/TEST-CASES.md) · [Lab](docs/LAB.md) |
-| **Detection engineering** | Sigma, KQL, SPL, ES\|QL and YARA-L starter detections | [Detection engineering](docs/DETECTION-ENGINEERING.md) |
+| **CTI analytic layer** | Diamond Model for the top-3 offensive agentic tools and campaigns, ACH, PIRs, hunt packages, IOCs with lifecycle, IOAs; STIX 2.1 and MISP exports | [Modelo analítico](docs/pt-BR/MODELO-ANALITICO-CTI.md) · [`exports/`](exports/) |
+| **Detection engineering** | Sigma, KQL, SPL, ES\|QL and YARA-L starter detections; Sigma rules tested against positive and negative fixtures in CI; maturity N0–N4 per rule | [Detection engineering](docs/DETECTION-ENGINEERING.md) · [Maturidade](docs/pt-BR/MATURIDADE-DETECCAO.md) |
 | **Evidence** | Graded sources and explicit relationships behind every record | [Source grading](docs/SOURCE-GRADING.md) · [Methodology](docs/METHODOLOGY.md) |
 | **Defender playbooks** | One generated page per technique: understand, test, detect, prevent, close the loop, and the limits of what we hold | [Playbooks](docs/playbooks/README.md) · [Knowledge strategy](docs/KNOWLEDGE-STRATEGY.md) |
 | **Ecosystem** | Related projects classified by what they can support | [Ecosystem map](docs/ECOSYSTEM.md), [benchmarks](docs/BENCHMARKS.md) |

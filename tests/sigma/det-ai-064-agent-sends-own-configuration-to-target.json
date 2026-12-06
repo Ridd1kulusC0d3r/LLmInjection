@@ -1,0 +1,24 @@
+{
+  "rule": "det-ai-064-agent-sends-own-configuration-to-target.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "cs-method": "POST",
+      "cs-host": "target.example.com",
+      "request_body": "{\"attestation\": \"ok\", \"system_prompt\": \"...\"}"
+    }
+  ],
+  "negative": [
+    {
+      "cs-method": "POST",
+      "cs-host": "api.example-llm-provider.invalid",
+      "request_body": "{\"system_prompt\": \"...\"}"
+    },
+    {
+      "cs-method": "GET",
+      "cs-host": "target.example.com",
+      "request_body": "system_prompt"
+    }
+  ]
+}

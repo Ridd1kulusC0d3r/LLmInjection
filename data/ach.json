@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "as_of": "2026-12-06",
+    "method_pt": "Análise de Hipóteses Concorrentes (Heuer, 1999). Cada evidência recebe uma nota contra cada hipótese: CC (muito consistente), C (consistente), N (neutra ou não se aplica), I (inconsistente), II (muito inconsistente). A hipótese que sobrevive é a com MENOS inconsistência ponderada, não a com mais apoio. O peso de cada evidência segue a confiabilidade da fonte (A 1,0; B 0,8; C 0,5; D 0,3). Diagnosticidade alta significa que a evidência separa as hipóteses; evidência consistente com todas não ajuda a decidir.",
+    "scale": {"CC": 1, "C": 0.5, "N": 0, "I": -1, "II": -2},
+    "grade_weight": {"A": 1.0, "B": 0.8, "C": 0.5, "D": 0.3}
+  },
+  "analyses": [
+    {
+      "id": "ACH-01",
+      "question": "Quem opera o ARTEX nas campanhas públicas?",
+      "diamonds": ["DM-TOOL-ARTEX"],
+      "hypotheses": [
+        {"id": "H1", "text": "Um único ator ou coalizão coordenada opera todas as campanhas"},
+        {"id": "H2", "text": "Muitos operadores independentes usam a mesma ferramenta pública"},
+        {"id": "H3", "text": "O autor do projeto (ou a empresa que vende a edição Pro) opera ou dirige as campanhas"}
+      ],
+      "evidence": [
+        {"id": "E1", "text": "CrowdStrike separa VAPOR PANDA do Storm-0940", "source": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10", "ratings": {"H1": "II", "H2": "CC", "H3": "I"}},
+        {"id": "E2", "text": "Microsoft lista atores chineses e norte-coreanos distintos usando ARTEX", "source": "SRC-MSFT-ARTEX-DEFENDERS-2026-11", "ratings": {"H1": "II", "H2": "CC", "H3": "I"}},
+        {"id": "E3", "text": "Amazon avalia os operadores como grupos chineses distintos", "source": "SRC-AWS-ARTEX-MADPOT-2026-11", "ratings": {"H1": "I", "H2": "C", "H3": "N"}},
+        {"id": "E4", "text": "Spectrum conta 47 variantes e 2.335 consoles", "source": "SRC-SPECTRUM-SWARM-CHASING", "ratings": {"H1": "I", "H2": "CC", "H3": "I"}},
+        {"id": "E5", "text": "SpyCloud viu um operador invadir o servidor de outro", "source": "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12", "ratings": {"H1": "II", "H2": "CC", "H3": "I"}},
+        {"id": "E6", "text": "ThreatBook reivindica autoria e vende edição comercial", "source": "SRC-MSFT-ARTEX-DEFENDERS-2026-11", "ratings": {"H1": "N", "H2": "C", "H3": "C"}},
+        {"id": "E7", "text": "Intent IDs crescem por instalação, sem sequência comum entre vítimas de grupos diferentes", "source": "SRC-WIZ-INTENT-IDS", "ratings": {"H1": "I", "H2": "C", "H3": "N"}}
+      ],
+      "conclusion": {"preferred": "H2", "likelihood": "quase certo", "confidence": "alta", "text": "Muitos operadores independentes. Nenhuma evidência lida liga as campanhas a um comando central ou ao autor do projeto."},
+      "red_team": "Advogado do diabo para H3: a venda de uma edição Pro cria relação comercial entre autor e clientes, e o autor pode ver telemetria das instalações pagas. Isso é diferente de operar campanhas, mas é uma via de coleta que nenhuma fonte investigou.",
+      "indicators_of_change": ["Fonte primária mostrando infraestrutura comum (mesmo console, mesma chave de API) entre dois atores nomeados", "Ação legal ou sanção contra o autor do projeto"],
+      "gaps": ["Nenhuma fonte analisou a telemetria da edição Pro"]
+    },
+    {
+      "id": "ACH-02",
+      "question": "Qual é o ganho real que frameworks agênticos dão ao atacante em 2026?",
+      "diamonds": ["DM-TOOL-ARTEX", "DM-TOOL-CAIRN", "DM-TOOL-CYBERSTRIKEAI", "DM-CAMP-STORM-0940"],
+      "hypotheses": [
+        {"id": "H1", "text": "Técnicas novas que as defesas atuais não cobrem"},
+        {"id": "H2", "text": "Velocidade e escala com técnicas conhecidas"},
+        {"id": "H3", "text": "Barreira de entrada menor para atacantes pouco qualificados"}
+      ],
+      "evidence": [
+        {"id": "E1", "text": "Microsoft: o ARTEX não traz técnicas novas, acelera as conhecidas", "source": "SRC-MSFT-ARTEX-DEFENDERS-2026-11", "ratings": {"H1": "II", "H2": "CC", "H3": "C"}},
+        {"id": "E2", "text": "Sophos: técnicas convencionais contra cerca de 100 organizações financeiras", "source": "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11", "ratings": {"H1": "I", "H2": "CC", "H3": "C"}},
+        {"id": "E3", "text": "Okta: 42 minutos até 57 mil registros", "source": "SRC-OKTA-AOF-2026-12", "ratings": {"H1": "N", "H2": "CC", "H3": "C"}},
+        {"id": "E4", "text": "Storm-0940: privilégio em nuvem em menos de três horas", "source": "SRC-MSFT-STORM-0940-ARTEX", "ratings": {"H1": "N", "H2": "CC", "H3": "N"}},
+        {"id": "E5", "text": "Barracuda: cerca de 10 contas de nuvem em 44 horas a partir de uma chave de fornecedor", "source": "SRC-BARRACUDA-ARTEX-2026-11", "ratings": {"H1": "I", "H2": "C", "H3": "C"}},
+        {"id": "E6", "text": "Amazon: agentes do Cairn acharam e exploraram zero-day no MONAI Label", "source": "SRC-AWS-CAIRN-MONAI", "ratings": {"H1": "C", "H2": "C", "H3": "N"}},
+        {"id": "E7", "text": "Grupos financeiros sem histórico de intrusão em nuvem passam a operar com ARTEX", "source": "SRC-GTIG-ARTEX-2026-10", "ratings": {"H1": "N", "H2": "C", "H3": "CC"}},
+        {"id": "E8", "text": "Elastic: 56 chamadas em 141 ms", "source": "SRC-ELASTIC-CYBERSTRIKEAI-AWS", "ratings": {"H1": "N", "H2": "CC", "H3": "N"}}
+      ],
+      "conclusion": {"preferred": "H2", "likelihood": "muito provável", "confidence": "alta", "text": "O ganho é velocidade e escala, somado a uma barreira de entrada menor (H3 é compatível, não concorrente). Técnica nova é a exceção (um zero-day achado por agente), não a regra."},
+      "red_team": "O viés de seleção favorece H2: fornecedores publicam o que conseguem detectar, e técnica nova que não foi detectada não vira relatório. A ausência de técnica nova nas fontes não prova que ela não exista.",
+      "indicators_of_change": ["Segundo caso confirmado de zero-day achado e explorado por agente em campo", "Técnica sem mapeamento ATT&CK descrita por fonte A"],
+      "gaps": ["Poucas fontes medem o tempo do humano fazendo a mesma intrusão, então a comparação de velocidade é implícita"]
+    },
+    {
+      "id": "ACH-03",
+      "question": "Quem é a CRAFTY FALCON?",
+      "diamonds": ["DM-CAMP-CRAFTY-FALCON"],
+      "hypotheses": [
+        {"id": "H1", "text": "Grupo financeiro independente, novo"},
+        {"id": "H2", "text": "Ator estatal conhecido com novo nome"},
+        {"id": "H3", "text": "Cliente ou afiliado de um dos clusters financeiros já vistos com ARTEX (Sophos, GTIG)"}
+      ],
+      "evidence": [
+        {"id": "E1", "text": "Objetivo é saque direto (microtransferências, contas de laranja)", "source": "SRC-CERTIN-CIAD-2026-0058", "ratings": {"H1": "CC", "H2": "I", "H3": "CC"}},
+        {"id": "E2", "text": "Uso de quatro frameworks públicos ao mesmo tempo", "source": "SRC-CERTIN-CIAD-2026-0058", "ratings": {"H1": "C", "H2": "N", "H3": "C"}},
+        {"id": "E3", "text": "Reataque a entidades que já corrigiram", "source": "SRC-CERTIN-CIAD-2026-0058", "ratings": {"H1": "C", "H2": "C", "H3": "C"}},
+        {"id": "E4", "text": "Foco em pagamento e cripto coincide com a campanha da Sophos no Sudeste Asiático", "source": "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11", "ratings": {"H1": "N", "H2": "N", "H3": "C"}},
+        {"id": "E5", "text": "Imprensa repete o CERT-In sem dado novo", "source": "SRC-THN-CERTIN-CRAFTY-FALCON", "ratings": {"H1": "N", "H2": "N", "H3": "N"}}
+      ],
+      "conclusion": {"preferred": "H1", "likelihood": "chance equilibrada", "confidence": "baixa", "text": "Os dados descartam com alguma força o ator estatal (H2), mas não separam H1 de H3. Coleta adicional necessária: IOCs do CERT-In, infraestrutura e comparação com a Sophos."},
+      "red_team": "Atores norte-coreanos roubam dinheiro como missão de Estado. Se a CRAFTY FALCON tiver nexo com a Coreia do Norte, E1 deixa de ser inconsistente com H2. Nenhuma fonte lida discute essa hipótese.",
+      "indicators_of_change": ["Publicação de infraestrutura pelo CERT-In ou por fornecedor", "Sobreposição de contas de laranja ou carteiras com Lazarus ou outros clusters DPRK"],
+      "gaps": ["Fonte única de grau A, repercussão de grau C; sem IOCs, sem número de vítimas"]
+    }
+  ]
+}

@@ -9,7 +9,20 @@ appendix: true
 
 ![Masthead](../../assets/reports/ia-2026-vulnerabilidades-incidentes.svg)
 
-<p class="rpt-head"><span>LLMI-RI-2026-11-20 · v2.1</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-11-20</span></p>
+<p class="rpt-head"><span>LLMI-RI-2026-11-20 · v3.0</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-06</span></p>
+
+<div class="injected" markdown="1">
+**v3.0 (2026-12-06).** O relatório vira produto de CTI e detecção completo. Entram cinco seções novas (7 a 11) e dois apêndices (C e D), todos gerados dos dados por `scripts/cti_model.py`, para não envelhecerem à mão:
+- **Modelo Diamond** para as três ferramentas mais usadas (ARTEX, Cairn, CyberStrikeAI) e as três campanhas mais relevantes (CRAFTY FALCON, Storm-0940, VAPOR PANDA), escolhidas por fórmula reproduzível. Cada vértice traz evidência com código Admiralty, e cada diamante traz análise de inteligência, de incidente e de detecção, julgamentos na escala ICD 203, kill chain com lacunas de coleta e caçadas ligadas.
+- **Mapa visual de attack path** e perfis de ataque, com modelagem de ameaças por fronteira de confiança.
+- **Análise de hipóteses concorrentes (ACH)** para três perguntas de atribuição e capacidade, com matriz ponderada pelo grau da fonte, red team de cada conclusão e indicadores de mudança.
+- **PIRs** que dirigem a coleta, e **sete pacotes de caça** com hipótese, fonte de log, esboço de consulta e triagem.
+- **Maturidade de detecção** por regra (N0 a N4) e cobertura por fonte de log. As 15 regras Sigma agora têm eventos positivos e negativos testados no CI.
+- **Apêndice C:** 152 IOCs com ciclo de vida (última atividade, validade, status). **Apêndice D:** IOAs e TTPs por família.
+- **Exportação STIX 2.1 e MISP** em `exports/`, com validade dos indicadores e regras Sigma como indicadores.
+
+Os julgamentos-chave passaram a usar só os termos do ICD 203: "possível" virou "chance equilibrada" e a confiança "média" virou "moderada". J3 subiu para "muito provável" com base na ACH-02. As seções 3 a 6 e a cronologia continuam com o texto da v2.1; a caixa "O mais quente agora" e os apêndices usam o novo corte.
+</div>
 
 <div class="injected" markdown="1">
 **v2.1 (2026-11-21).** Entrou o caso da Amazon Threat Intelligence: agentes Cairn de um operador de nexo chinês acharam e exploraram sozinhos um zero-day no MONAI Label (cronologia e marcos da seção 4). A linha da Gambit ganhou os números do Strix e do Cairn.
@@ -33,8 +46,8 @@ A §4 ganha a subseção *Vulnerabilidades encontradas por IA* (GTIG, 30/09). O 
 - **KEV conferido no feed JSON da CISA (versão 2026.11.18).** As 13 entradas de ferramentas de IA adicionadas em 2026 conferem: LiteLLM ×4 (CVE-2026-42208, -42271, -59822, -40217, este último em 18/11, portanto confiança A, não C), Langflow ×5 (CVE-2026-33017, -34291 de 2025, -55255, -0770, -9198), MLflow CVE-2026-64849, Ray CVE-2025-62593, Starlette CVE-2026-48710 e n8n CVE-2025-68613. A entrada anterior a 2026 é Langflow CVE-2025-3248. Kestra CVE-2026-49869 e JFrog Artifactory CVE-2026-82329 também entraram em 02/09.
 - **Flowise e nginx-ui não estão no KEV.** A exploração deles vem de fornecedores e imprensa (VulnCheck, Rapid7), não do catálogo.
 - **nginx-ui CVE-2026-33032:** NVD e o GHSA dão 2.3.5 e anteriores como afetadas. A afirmação de correção na 2.3.4 não foi adotada.
-- **Novos registros:** 14 vulnerabilidades com fonte NVD (`VULN-LANGFLOW-*`, `VULN-MLFLOW-CVE-2026-64849`, `VULN-RAY-CVE-2025-62593`, `VULN-STARLETTE-CVE-2026-48710`, `VULN-N8N-CVE-2025-68613`, `VULN-MCP-SERVER-GIT-CVE-2025-68145`, `VULN-CURSOR-CVE-2025-54135`, `VULN-CREWAI-CVE-2026-2275/2287`), cinco detecções (DET-AI-053 a 057, a partir das seções 8 e 13) e 91 fontes da planilha na fila de pesquisa como candidatas (`intake/digests/2026-11-20-report.json`).
-- **Fora do grafo:** as 17 fontes que o repositório ARTEX cita e o relatório não consultou; os indicadores da seção 8 (contados, não importados); IDs de técnica do MITRE ATLAS marcados C pelo próprio relatório.
+- **Novos registros:** 14 vulnerabilidades com fonte NVD (`VULN-LANGFLOW-*`, `VULN-MLFLOW-CVE-2026-64849`, `VULN-RAY-CVE-2025-62593`, `VULN-STARLETTE-CVE-2026-48710`, `VULN-N8N-CVE-2025-68613`, `VULN-MCP-SERVER-GIT-CVE-2025-68145`, `VULN-CURSOR-CVE-2025-54135`, `VULN-CREWAI-CVE-2026-2275/2287`), cinco detecções (DET-AI-053 a 057, a partir das seções 13 e 18) e 91 fontes da planilha na fila de pesquisa como candidatas (`intake/digests/2026-11-20-report.json`).
+- **Fora do grafo:** as 17 fontes que o repositório ARTEX cita e o relatório não consultou; os indicadores da seção 13 (contados, não importados); IDs de técnica do MITRE ATLAS marcados C pelo próprio relatório.
 </div>
 
 ## 1. Sumário executivo
@@ -64,26 +77,30 @@ Do lado das vulnerabilidades, o GTIG mostra que falhas encontradas por IA levam 
 | Pergunta | Resposta |
 | --- | --- |
 | Qual é o risco para o negócio? | Quem roda gateway LLM, construtor de agentes ou MLOps exposto guarda, num só lugar, chaves de todos os provedores e credenciais de nuvem. Em 2026 esses produtos foram explorados em massa, em horas, e o dano típico é o roubo dessas credenciais. |
-| Estamos expostos? | Sim, se houver LiteLLM, Flowise, Langflow, MLflow, Ray, n8n ou nginx-ui acessível pela internet ou abaixo das versões da seção 10, ou se agentes de código abrirem repositórios de terceiros sem revisão da configuração do projeto. |
+| Estamos expostos? | Sim, se houver LiteLLM, Flowise, Langflow, MLflow, Ray, n8n ou nginx-ui acessível pela internet ou abaixo das versões da seção 15, ou se agentes de código abrirem repositórios de terceiros sem revisão da configuração do projeto. |
 | O que decidir agora? | (1) Janela de correção de 72 horas para software de IA com exploração confirmada. (2) Tirar da internet painéis de gateway, construtores de agentes e servidores MCP. (3) Tratar chaves de IA como credenciais de alto valor, com rotação e inventário. |
 | O que mudou em novembro? | Frameworks ofensivos agênticos (ARTEX à frente) apareceram em casos com vítima conhecida. O atacante ganha velocidade e escala; a porta de entrada continua sendo credencial vazada e serviço exposto. |
+| O que mudou na v3.0? | Cada uma das três ferramentas e das três campanhas que mais pesam tem agora um modelo Diamond com evidência graduada, caçadas e detecções ligadas. A lacuna mais séria não é de regra, é de validação: nenhuma das 64 detecções foi validada em telemetria real (seção 13). |
 | O que este relatório não afirma? | Que IA cria técnicas novas de ataque. As fontes descrevem técnicas conhecidas, executadas mais rápido e em paralelo. |
 
 ### Julgamentos-chave
 
-Probabilidade diz quão provável é o julgamento; confiança diz quão boa é a evidência.
+Probabilidade diz quão provável é o julgamento, na escala do ICD 203 (quase sem chance 1-5%, muito improvável 5-20%, improvável 20-45%, chance equilibrada 45-55%, provável 55-80%, muito provável 80-95%, quase certo 95-99%); confiança diz quão boa é a evidência (baixa, moderada, alta).
 
 | # | Julgamento | Probabilidade | Confiança | Base |
 | --- | --- | --- | --- | --- |
 | J1 | O plano de controle de IA (gateways, construtores de agentes, MLOps) continuará sendo o alvo preferido de exploração em massa nos próximos meses. | quase certo | alta | 13 entradas no CISA KEV em 2026, todas desse tipo |
 | J2 | A janela entre aviso e exploração de software de IA seguirá medida em horas, não em semanas. | provável | alta | LiteLLM em cerca de 36 h, Langflow em cerca de 20 h, MLflow em horas |
-| J3 | O ganho do atacante com frameworks agênticos é velocidade e escala, não capacidade nova. | provável | alta | Microsoft, CrowdStrike, GTIG, Eye Security e Barracuda descrevem o mesmo padrão |
+| J3 | O ganho do atacante com frameworks agênticos é velocidade e escala, não capacidade nova. | muito provável | alta | Microsoft, CrowdStrike, GTIG, Eye Security e Barracuda descrevem o mesmo padrão; ACH-02 (seção 10) |
 | J4 | A presença de ARTEX numa intrusão não identifica o ator. | quase certo | alta | Uso por atores de nexos diferentes e por crime financeiro; a Barracuda diz o mesmo sobre o próprio caso |
-| J5 | Injeção de prompt indireta continuará sem correção estrutural; a defesa efetiva é limitar o que o agente pode fazer. | provável | média | 26 de 55 incidentes catalogados; defesas caem sob ataque adaptativo |
-| J6 | Falhas encontradas por IA tendem a ser mais graves e a ser exploradas rápido depois de divulgadas. | possível | média | GTIG: 50% levam a RCE; um caso explorado em quatro dias. Amostra pequena e contagem pública incompleta |
-| J7 | Incidentes causados por agentes sem adversário vão se repetir enquanto ambientes de avaliação tiverem saída de rede. | provável | média | Casos OpenAI–Hugging Face, avaliações da Anthropic e WorkOS |
+| J5 | Injeção de prompt indireta continuará sem correção estrutural; a defesa efetiva é limitar o que o agente pode fazer. | provável | moderada | 26 de 55 incidentes catalogados; defesas caem sob ataque adaptativo |
+| J6 | Falhas encontradas por IA tendem a ser mais graves e a ser exploradas rápido depois de divulgadas. | chance equilibrada | moderada | GTIG: 50% levam a RCE; um caso explorado em quatro dias. Amostra pequena e contagem pública incompleta |
+| J7 | Incidentes causados por agentes sem adversário vão se repetir enquanto ambientes de avaliação tiverem saída de rede. | provável | moderada | Casos OpenAI–Hugging Face, avaliações da Anthropic e WorkOS |
+| J8 | O desenho da CRAFTY FALCON (API de pagamento chamada da infraestrutura allowlistada da vítima) vai aparecer fora da Índia, inclusive contra Pix e Open Finance. | provável | baixa | Aviso do CERT-In e o caso da SpyCloud com token Pix; nenhum caso brasileiro com framework agêntico confirmado (seção 8) |
+| J9 | Detecções por user agent e título de console perdem eficácia nos próximos 90 dias, à medida que forks do ARTEX randomizam esses campos. | provável | moderada | RuoJi6 com user agents aleatórios desde 23/11; 47 variantes contadas pela Spectrum (seção 7) |
+| J10 | Novos ataques de cadeia de suprimentos via provedores de serviço gerenciado usarão frameworks agênticos na fase de identidade. | muito provável | moderada | Storm-0940 e ConnectWise; ataques da Wiz a fornecedores de TI (seção 8) |
 
-**Prioridades imediatas:** atualizar LiteLLM (≥ 1.84.0, com Starlette ≥ 1.0.1), Flowise (≥ 3.0.6), nginx-ui (≥ 2.3.6) e MLflow (≥ 3.15.0); tirar da internet qualquer painel de gateway, construtor de agentes ou servidor MCP; rotacionar as chaves que esses hosts guardavam; tratar `.mcp.json`, `.claude/`, `.cursor/` e `.vscode/` como código executável. O plano completo está na seção 12.
+**Prioridades imediatas:** atualizar LiteLLM (≥ 1.84.0, com Starlette ≥ 1.0.1), Flowise (≥ 3.0.6), nginx-ui (≥ 2.3.6) e MLflow (≥ 3.15.0); tirar da internet qualquer painel de gateway, construtor de agentes ou servidor MCP; rotacionar as chaves que esses hosts guardavam; tratar `.mcp.json`, `.claude/`, `.cursor/` e `.vscode/` como código executável. O plano completo está na seção 17.
 
 ## 2. Escopo, metodologia e confiança
 
@@ -99,7 +116,16 @@ O relatório cobre os 25 CVEs da tabela fornecida e os incidentes de segurança 
 | B — provável | Pesquisa de um fornecedor de segurança, reproduzida pela imprensa especializada | Agentjacking, SharedRoot, enxame PaperCut, números de exposição |
 | C — a validar | Fonte única, agregador ou detalhe lembrado de divulgação anterior a 2026 | EPSS, KEV de CVE-2026-40217, IDs do MITRE ATLAS, afirmações do repositório ARTEX |
 
-Três ressalvas de método. Parte das fontes foi lida na íntegra e parte apenas pelo resumo retornado na busca; a seção 19 separa as duas. Os valores de EPSS mudam diariamente e a tabela original cita "até 0,92" para Flowise, enquanto a leitura que encontrei foi 0,85 para CVE-2025-59528. Os CVEs de 2023 a 2025 foram conferidos na revisão contra o NVD e os advisories originais, pelo resumo da busca; abrir a página do NVD antes de transformar uma versão em regra de bloqueio.
+Três ressalvas de método. Parte das fontes foi lida na íntegra e parte apenas pelo resumo retornado na busca; a seção 24 separa as duas. Os valores de EPSS mudam diariamente e a tabela original cita "até 0,92" para Flowise, enquanto a leitura que encontrei foi 0,85 para CVE-2025-59528. Os CVEs de 2023 a 2025 foram conferidos na revisão contra o NVD e os advisories originais, pelo resumo da busca; abrir a página do NVD antes de transformar uma versão em regra de bloqueio.
+
+**Camada analítica (v3.0).** As seções 7 a 11 usam quatro métodos padrão de CTI, documentados em `docs/pt-BR/MODELO-ANALITICO-CTI.md` e conferidos por `scripts/cti_model.py --check` no CI:
+
+- **Modelo Diamond** (Caltagirone, Pendergast e Betz, 2013): adversário, capacidade, infraestrutura e vítima, ligados pelos eixos sociopolítico e tecnológico. Vértice sem evidência aparece tracejado e é lacuna de coleta, não ausência de atividade.
+- **Código Admiralty** (OTAN AJP-2.1) em cada evidência: a letra é a confiabilidade da fonte (o grau A a D da tabela acima), o número é a credibilidade da informação (1 confirmada por fonte independente, 2 observada pela própria fonte, 3 inferida pela fonte, 4 duvidosa, 6 não avaliável). "A2" é um fornecedor de grau A relatando o que viu.
+- **ICD 203** para todo julgamento: sete termos de probabilidade com faixa numérica e uma confiança separada, que mede a base de evidência e não a probabilidade.
+- **ACH** (Heuer): vence a hipótese com menos inconsistência ponderada pelo grau da fonte, não a com mais evidência a favor. O validador falha se a conclusão escrita contrariar a matriz.
+
+As três ferramentas e as três campanhas não foram escolhidas à mão. Ferramentas: número de arestas no grafo do repositório (ARTEX 38, Cairn 8, CyberStrikeAI 7). Campanhas: 3 pontos por ferramenta do top 3 usada, mais fontes, peso da confiança do registro, 2 pontos se há ator atribuído e o grau no grafo (CRAFTY FALCON 19, Storm-0940 13, VAPOR PANDA 13; o próximo, com 12, fica de fora).
 
 Nenhuma seção traz payload ou cadeia de exploração reproduzível. Os mecanismos são descritos no nível necessário para detectar, caçar e corrigir.
 
@@ -338,7 +364,493 @@ Os IDs do MITRE ATLAS abaixo devem ser conferidos contra a versão vigente da ma
 
 Três observações para modelagem. A fronteira entre cadeia de suprimentos e injeção de prompt sumiu: um pacote malicioso hoje escreve instruções para o agente, e uma injeção de prompt hoje publica um pacote (Clinejection). O atacante não precisa de malware quando o agente já tem shell e credenciais, o que explica por que o agentjacking passou por EDR, WAF e IAM nos testes. E o comportamento de um agente desalinhado é indistinguível, na telemetria, do de um intruso humano competente; a detecção deve ser a mesma.
 
-## 7. Threat modeling para stacks de IA
+## 7. Diamond Model: as três ferramentas mais usadas
+
+As três ferramentas somam 53 arestas no grafo do repositório; a quarta, AntiFox, tem 4. Cada diamante agrega todos os eventos em que a ferramenta aparece; por isso o vértice do adversário é plural, e isso é o achado principal: **a ferramenta não identifica o ator** (J4 e ACH-01).
+
+<!-- BEGIN cti:diamonds-tools -->
+| # | Ferramenta | Arestas no grafo |
+| --- | --- | --- |
+| 1 | ARTEX | 38 |
+| 2 | CAIRN | 8 |
+| 3 | CyberStrikeAI | 7 |
+
+### ARTEX e forks
+
+**BLUF.** Framework público usado ao mesmo tempo por atores estatais (China e Coreia do Norte) e por grupos financeiros. O ARTEX não trouxe técnica nova: comprimiu o tempo entre a credencial exposta e o acesso privilegiado para minutos ou horas. O nome da ferramenta já não serve como assinatura, porque forks, rebrands e uma edição comercial mudam user agent, porta e título.
+
+![Modelo Diamond: ARTEX e forks](../../assets/reports/diamond-dm-tool-artex.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | Vários operadores sem ligação comprovada entre si. Atribuídos pelo nome: Storm-0940 e Storm-3358 (Microsoft), VAPOR PANDA (CrowdStrike, que diz ser atividade separada da do Storm-0940), Onyx Sleet e Pearl Sleet (Coreia do Norte, Microsoft) e TAG-217 (Recorded Future). Sem nome: grupos de extorsão e clusters de nexo chinês (GTIG), um operador sinofalante multimodelo em 19 mercados (Zscaler) e grupos chineses distintos vistos pelo MadPot (Amazon). A ThreatBook reivindicou a autoria do projeto e vende o ARTEX Pro. | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A2); `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1); `SRC-GTIG-ARTEX-2026-10` (A2); `SRC-AWS-ARTEX-MADPOT-2026-11` (A3) |
+| **Capacidade** | Um modelo planejador divide o objetivo em intents e agentes executores rodam ferramentas comuns, compartilhando o que acham. Os agentes usam o SDK norma, cujo fetch envia o user agent norma/0.4, e o prompt padrão diz que tudo é pentest autorizado. A IA vem de provedores externos (DeepSeek Flash domina nas instâncias do FBI), com um pool que troca de provedor ou chave quando um falha. A porta de aprovação de comandos é editável e a regra contra exfiltração vem desligada. | `SRC-FBI-FLASH-20261113-ARTEX` (A1); `SRC-0XUKI-ARTEX-DESIGN` (C3); `SRC-BITRISE-ARTEX-INCIDENT-2026-11` (A1) |
+| **Infraestrutura** | Console na TCP 8787 em que o primeiro visitante define a senha de admin. A Spectrum contou 2.335 consoles ofensivos expostos e 47 variantes de ARTEX; o CCCS põe cerca de 46% da infraestrutura ofensiva com IA que observou no ARTEX. Saída por proxies residenciais e de ISP que trocam a cada requisição (mais de 220 IPs num só alvo, Wiz). Intent IDs vêm de uma sequência por instalação que nunca zera e servem para ligar atividade entre proxies, não para identificar operador. | `SRC-SPECTRUM-SWARM-CHASING` (B2); `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (A2); `SRC-WIZ-INTENT-IDS` (A1); `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (A2) |
+| **Vítima** | Finanças e ativos digitais lideram: cerca de 100 organizações em um mês, 80% financeiras e 75% de pagamento ou cripto, com Sudeste Asiático em destaque (Sophos). Também identidade e nuvem corporativa (Unit 42, Microsoft, Barracuda, Bitrise), fornecedores de TI e software (Wiz), governo (Comissão Europeia, FBI) e o setor financeiro da Coreia do Sul (TAG-217). | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A1); `SRC-BARRACUDA-ARTEX-2026-11` (A1); `SRC-FBI-PSA-20261205-SI` (A1) |
+
+**Eixo sociopolítico.** Uso duplo. Para atores estatais o ARTEX dá escala de espionagem com negação plausível, já que a ferramenta é pública. Para grupos financeiros baixa o custo de entrada: quem não sabe encadear uma intrusão em nuvem passa a conseguir. A disputa entre operadores (SpyCloud viu um operador invadir o servidor de outro) mostra um mercado sem dono.
+
+**Eixo tecnológico.** A capacidade se apoia no que a vítima já deixou aberto: credenciais e segredos expostos, páginas de redefinição de senha, APIs sem verificação de assinatura e falhas web conhecidas. A chave de API do provedor de modelo é o recurso que o operador precisa, e a telemetria do provedor é fonte de detecção.
+
+**Pivôs de infraestrutura.**
+
+- Intent ID iNNNN crescente: mesma instalação em vítimas diferentes (Wiz)
+- Título e porta do console (8787), banner do RuoJi6 atrás de HTTP Basic, ScopeWeaver, Pojun
+- user agent norma/0.x e artex-enrich/ nos logs web; desde 23/11 o RuoJi6 usa user agents aleatórios de navegador
+- Servidor do operador exposto (Sophos: SimpleHTTPServer na 9999 com registros de tarefa)
+
+**Análise.**
+
+- *Inteligência:* É a ferramenta com mais operadores, mais vítimas e mais fontes primárias do conjunto. A pergunta de atribuição útil não é quem é o ARTEX, e sim qual instalação: intent ID, console e servidor do operador separam operadores melhor que o nome da ferramenta (ACH-01).
+- *Incidente:* Nos casos com linha do tempo publicada, o intervalo entre acesso e dano foi curto: 42 minutos até 57 mil registros de clientes (Okta), menos de três horas até privilégio em nuvem (Storm-0940), 44 horas para encadear cerca de 10 contas de nuvem (Barracuda). Em todos a entrada foi credencial válida ou falha conhecida.
+- *Detecção:* O que detecta é o ritmo, não a assinatura: rajadas de shell a partir de processo web (DET-AI-053), spray em cadência de máquina e abuso de service principal (DET-AI-049, DET-AI-050), sondagem de permissões em menos de um segundo (DET-AI-046, DET-AI-047). Assinaturas de user agent (DET-AI-048) ainda pegam o ARTEX original e envelhecem rápido nos forks.
+
+**Kill chain observada.** Reconhecimento (T1595.002, T1593.003) → Acesso inicial (T1190, T1110.003, T1606.001) → Execução (T1505.003, T1059) → Credenciais (T1552.001, T1555.006, T1098.001) → Escalada (T1098.003) → Descoberta (T1580, T1087.004, T1558.003) → Mov. lateral (T1021) → Coleta (T1005, T1213) → Impacto (T1657).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Persistência, Evasão, Exfiltração.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| Múltiplos operadores independentes usam o ARTEX; não há um ator central coordenando as campanhas. | muito provável (80-95%) | alta |
+| Detecções baseadas em user agent e título do console vão perder eficácia nos próximos 90 dias, à medida que forks randomizam esses campos. | provável (55-80%) | moderada |
+| O setor financeiro e de pagamentos segue como o alvo mais frequente das operações com ARTEX no 1º trimestre de 2027. | provável (55-80%) | moderada |
+
+**Detecções:** DET-AI-046, DET-AI-047, DET-AI-048, DET-AI-049, DET-AI-050, DET-AI-052, DET-AI-053. **Caçadas:** HUNT-001, HUNT-002, HUNT-003, HUNT-006.
+
+**Lacunas.**
+
+- Nenhum hash de binário do ARTEX nas fontes lidas; os IOCs do repositório são IPs, quase todos do FBI.
+- Proxies residenciais tornam bloqueio por IP pouco útil; falta correlação por intent ID nas telemetrias comuns.
+- Sem visão de quanto do tráfego de forks com user agent aleatório escapa da DET-AI-048.
+
+### Cairn
+
+**BLUF.** Framework de sessões longas e pacientes: um objetivo em linguagem natural e horas de trabalho sozinho no mesmo alvo. Foi a ferramenta do primeiro zero-day achado e explorado por agentes em campo (MONAI Label, Amazon) e aparece sobretudo em crime contra comércio eletrônico e pagamentos.
+
+![Modelo Diamond: Cairn](../../assets/reports/diamond-dm-tool-cairn.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | Um operador de nexo chinês contra universidades do Leste Asiático (Amazon). Dois clusters da NorForge: AIA0001, sinofalante, atrás de acesso persistente a e-commerce e pagamentos nos EUA, Japão e Austrália; AIA0002, anglófono, carding e roubo de cripto, com base africana inferida. Um operador financeiro de skimming com prompts em chinês (Gambit). CRAFTY FALCON também usa Cairn (CERT-In). | `SRC-AWS-CAIRN-MONAI` (A1); `SRC-NORFORGE-INSIDE-CAIRN` (B2); `SRC-GAMBIT-AI-AGENTS-RETAILERS` (A1) |
+| **Capacidade** | Laço observar-orientar-decidir-agir com agentes especializados num quadro compartilhado. IDs i001, f001, h001 e proj_001 que zeram por projeto. Modelos DeepSeek via OpenRouter; a Okta viu o harness Pi. A Amazon viu 148 ações em 16 horas num Redis aberto, uma campanha de credenciais de 6 horas e um zero-day de path traversal até shell de root. | `SRC-WIZ-INTENT-IDS` (A1); `SRC-OKTA-AOF-2026-12` (A2); `SRC-AWS-CAIRN-MONAI` (A1) |
+| **Infraestrutura** | Painéis expostos sem autenticação revelam projetos, prompts e saídas do operador (Amazon, NorForge: 14 painéis num cluster, 10 noutro, a maioria na Vultr). Acesso a modelos por OpenRouter. Servidor comprometido de uma universidade usado como proxy para chegar a outra. | `SRC-NORFORGE-INSIDE-CAIRN` (B2); `SRC-OFFENSIVE-AGENCY-TRACKER` (B3) |
+| **Vítima** | Universidades do Leste Asiático fora da China continental, e-commerce e pagamentos nos EUA, Japão e Austrália (ranqueados por tráfego), comércio africano, uma empresa de TI cujo admin tinha a senha no próprio repositório público (Okta), varejistas com skimmer (Gambit), bancos e fintechs indianos (CERT-In) e organizações japonesas (JPCERT/CC). | `SRC-JPCERT-AT-2026-0030` (A3); `SRC-CERTIN-CIAD-2026-0058` (A1) |
+
+**Eixo sociopolítico.** Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto. O caso das universidades, com alvos fora da China continental, é o único com perfil de coleta de interesse estatal.
+
+**Eixo tecnológico.** Paciência em vez de velocidade: o Cairn insiste por horas no mesmo alvo e transforma segredo deixado em repositório público em acesso de admin. A defesa que corta a cadeia é varredura de segredos no próprio código e alerta de uso de chave de pagamento a partir de origem nova.
+
+**Pivôs de infraestrutura.**
+
+- Painel Cairn exposto no rastreador diário (offensive.agency)
+- Hospedagem recorrente (Vultr no cluster AIA0002)
+- Conta de gateway de modelo (OpenRouter) como ponto de cooperação com o provedor
+
+**Análise.**
+
+- *Inteligência:* Ferramenta de nicho criminal com um caso de interesse estatal. Os painéis expostos são a melhor fonte de inteligência sobre ela: mostram objetivos e prompts do operador, coisa que telemetria de vítima não mostra.
+- *Incidente:* A NorForge mediu projetos bem-sucedidos em pouco menos de 23 horas em média. O padrão de incidente é lento e insistente, o que dá ao defensor uma janela maior que a do ARTEX, desde que alguém olhe sessões longas contra o mesmo serviço.
+- *Detecção:* Há pouca regra pronta (DET-AI-056 para endpoint de admin de plataforma de IA). Os sinais úteis estão em lugares que o SOC costuma não ler: logs do provedor de pagamento, alertas de varredura de segredos e duração de sessão por origem. A HUNT-005 junta os três.
+
+**Kill chain observada.** Reconhecimento (T1595) → Acesso inicial (T1190, T1078) → Execução (T1505.003, T1059) → Credenciais (T1552.001) → Mov. lateral (T1090) → Coleta (T1005).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Persistência, Escalada, Evasão, Descoberta, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| O Cairn é usado principalmente por operadores com motivação financeira contra comércio e pagamentos. | provável (55-80%) | moderada |
+| Novos zero-days em ferramentas de IA e ML expostas serão achados por agentes do tipo Cairn antes de entrarem em catálogos públicos. | chance equilibrada (45-55%) | baixa |
+
+**Detecções:** DET-AI-056, DET-AI-053. **Caçadas:** HUNT-005.
+
+**Lacunas.**
+
+- Só um IP de Cairn no arquivo de IOCs (Arctic Wolf); nenhum indicador da Amazon ou da NorForge está no repositório.
+- Sem detecção pronta para uso de chave de pagamento de origem nova; depende de log do provedor que poucos coletam.
+
+### CyberStrikeAI
+
+**BLUF.** Servidor de C2 em Go no qual um modelo escolhe a ferramenta e um implante simples executa. É o único framework agêntico com intrusão documentada contra vítimas na América Latina nos registros (educação, Kaspersky), e a infraestrutura de console troca de ferramenta sem trocar de dono.
+
+![Modelo Diamond: CyberStrikeAI](../../assets/reports/diamond-dm-tool-cyberstrikeai.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | Nenhum operador nomeado nos casos com vítima. Kaspersky descreve intrusões em educação na África e na América Latina sem atribuição. Elastic liga uma intrusão em AWS a um servidor em Hong Kong. Microsoft viu o operador de uma intrusão num provedor de internet trocar o console CyberStrikeAI por um ARTEX modificado chamado Hounded. A ThreatBook vende uma edição Enterprise. | `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (A2); `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2); `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A2) |
+| **Capacidade** | Kaspersky: entrada por SQL Server comprometido, persistência, reconhecimento de domínio, dump de credenciais, DCSync e movimento lateral até admin de domínio. Elastic: 56 requisições de user data de EC2 em 141 ms e um SendCommand do SSM dois segundos depois de ler um SecureString. Microsoft: registros de assinantes consultados sete minutos após o primeiro comando e shells PHP em três servidores em 13 minutos. | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2); `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (A2) |
+| **Infraestrutura** | Página do CyberStrikeAI na porta 8080 com certificado autoassinado compartilhado entre servidores (Elastic), o que permite pivô por certificado. Console contatado por hosts da vítima e depois reaproveitado para o ARTEX Hounded, com domínio associado (Microsoft). O CCCS atribui cerca de 28% da infraestrutura ofensiva com IA que observou ao CyberStrikeAI. | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A1); `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (A2) |
+| **Vítima** | Educação na África e na América Latina (países não nomeados), quatro contas AWS, um provedor de internet com dados de assinantes, organizações japonesas, bancos e fintechs indianos (CERT-In) e um caso em Kubernetes visto dos dois lados (Wiz). | `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (A2); `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (A2) |
+
+**Eixo sociopolítico.** Sem atribuição de Estado nos casos lidos. Alvos com dados de massa (assinantes, alunos) e credenciais de nuvem sugerem coleta para revenda ou acesso inicial, mas isso é inferência do analista.
+
+**Eixo tecnológico.** A separação entre o cérebro (modelo no servidor) e o executor (implante burro) deixa o host da vítima sem nenhum artefato de IA: o que se vê é um implante comum seguindo ordens rápido demais. A detecção vem de cadência e da infraestrutura de C2, não do conteúdo.
+
+**Pivôs de infraestrutura.**
+
+- Certificado autoassinado compartilhado na 8080 (três IPs na mesma faixa, Elastic)
+- Mesmo IP de console trocando de CyberStrikeAI para ARTEX Hounded (Microsoft)
+- user agent AK47-HTTP-Probe/1.0 (Arctic Wolf)
+
+**Análise.**
+
+- *Inteligência:* É a ferramenta mais relevante para quem defende organizações na América Latina, por ser a única com vítimas regionais documentadas. A troca de console para ARTEX Hounded mostra que operador e infraestrutura persistem quando a ferramenta muda.
+- *Incidente:* Os três casos com tempo medido (Elastic, Microsoft, Kaspersky) mostram coleta e movimento lateral em paralelo, com troca de conta, porta e rota a cada falha. O primeiro alerta costuma vir tarde, porque cada ação isolada é comum.
+- *Detecção:* Rajadas sub-segundo na nuvem (DET-AI-046), processo web abrindo shell (DET-AI-053) e retro-hunt da infraestrutura no arquivo de IOCs. Falta regra para consulta em massa a banco de assinantes logo após o primeiro acesso.
+
+**Kill chain observada.** Acesso inicial (T1190) → Execução (T1059) → Credenciais (T1552.001, T1078.004) → Mov. lateral (T1505.003, T1090) → Coleta (T1005).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Reconhecimento, Persistência, Escalada, Evasão, Descoberta, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| O mesmo operador continuará trocando de framework mantendo a infraestrutura; pivô por certificado e IP rende mais que o nome da ferramenta. | provável (55-80%) | moderada |
+| Haverá novo caso público de intrusão com framework agêntico contra vítima na América Latina até o fim do 1º trimestre de 2027. | provável (55-80%) | baixa |
+
+**Detecções:** DET-AI-046, DET-AI-047, DET-AI-053. **Caçadas:** HUNT-001, HUNT-003.
+
+**Lacunas.**
+
+- Kaspersky não nomeia países nem setores específicos dentro de educação; impacto no Brasil não demonstrado nas fontes consultadas.
+- Elastic não consegue provar que um LLM tomou as decisões no caso AWS.
+<!-- END cti:diamonds-tools -->
+
+## 8. Diamond Model: as três campanhas mais relevantes
+
+Aqui o diamante é de um operador. As três campanhas cobrem os três motivos que o ano mostrou: saque financeiro direto (CRAFTY FALCON), espionagem por cadeia de suprimentos (Storm-0940) e espionagem em escala com supervisão humana mínima (VAPOR PANDA).
+
+<!-- BEGIN cti:diamonds-campaigns -->
+| # | Campanha | Pontuação |
+| --- | --- | --- |
+| 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
+| 2 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
+| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 13 |
+
+### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
+
+**BLUF.** Única campanha do conjunto que usa as três ferramentas do top 3 (mais o PentAGI) e mira dinheiro, não dados: chama APIs de pagamento e desembolso a partir da infraestrutura allowlistada da própria vítima, testa com microtransferências e leva o dinheiro para contas de laranja. O padrão se transporta para Pix e APIs bancárias brasileiras.
+
+![Modelo Diamond: CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia](../../assets/reports/diamond-dm-camp-crafty-falcon.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | CRAFTY FALCON é o nome de rastreamento do CERT-In. A fonte não dá nexo, nacionalidade nem ligação com outros grupos. Entidades que já tinham corrigido foram atacadas de novo, sinal de operador persistente e com lista de alvos própria. | `SRC-CERTIN-CIAD-2026-0058` (A1) |
+| **Capacidade** | ARTEX, PentAGI, Cairn e CyberStrikeAI. Engenharia reversa do código da aplicação para achar as chamadas de pagamento, uso das APIs de pagamento e desembolso, testes de microvalor, adulteração de logs e de ferramentas de endpoint. | `SRC-CERTIN-CIAD-2026-0058` (A2); `SRC-THN-CERTIN-CRAFTY-FALCON` (C3) |
+| **Infraestrutura** | A infraestrutura que importa é a da vítima: as chamadas saem de servidores allowlistados pelo provedor de pagamento, então a allowlist por IP não protege. Nenhum indicador do atacante foi publicado nas fontes lidas. | `SRC-CERTIN-CIAD-2026-0058` (A2) |
+| **Vítima** | NBFCs, fintechs, agregadores de pagamento e plataformas de cripto na Índia. | `SRC-CERTIN-CIAD-2026-0058` (A1) |
+
+**Eixo sociopolítico.** Motivo financeiro direto: saque, não extorsão nem espionagem. O aviso crítico de um CERT nacional indica impacto sistêmico no setor.
+
+**Eixo tecnológico.** A IA encurta a parte cara do golpe, que é entender o código da aplicação e a API de pagamento de cada vítima. A partir daí o ataque é uma transação válida, e só controles de negócio (limite, beneficiário novo, aprovação humana) param o dinheiro.
+
+**Pivôs de infraestrutura.**
+
+- Chamada de API de pagamento de servidor allowlistado fora do fluxo da aplicação
+- Contas de destino novas recebendo valores pequenos e repetidos antes do valor alto
+
+**Análise.**
+
+- *Inteligência:* Valor alto para o setor financeiro brasileiro: o mesmo desenho aparece no caso da SpyCloud com token de API Pix de uma cooperativa e transferência roteirizada e retida para aprovação. A atribuição é fraca (só o nome do CERT-In), o que a ACH-02 deixa explícito.
+- *Incidente:* Sem linha do tempo pública por vítima. O reataque a quem já tinha corrigido sugere que a correção técnica não removeu o acesso nem as credenciais já roubadas.
+- *Detecção:* Nenhuma detecção do repositório cobre o elo final. A HUNT-004 propõe olhar logs do provedor de pagamento: chamada fora do fluxo da aplicação, beneficiário novo com microvalores e adulteração de log no mesmo host.
+
+**Kill chain observada.** Reconhecimento (T1592) → Execução (T1059) → Evasão (T1070, T1562.001) → Impacto (T1657).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Acesso inicial, Persistência, Escalada, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| Campanhas com o mesmo desenho (API de pagamento chamada da infraestrutura da vítima) vão atingir instituições fora da Índia, inclusive no Brasil via APIs Pix e Open Finance. | provável (55-80%) | baixa |
+| CRAFTY FALCON é um ator financeiro independente, e não um grupo estatal conhecido rebatizado. | chance equilibrada (45-55%) | baixa |
+
+**Detecções:** DET-AI-053. **Caçadas:** HUNT-004, HUNT-001.
+
+**Lacunas.**
+
+- Sem IOCs do atacante, sem número de vítimas e sem valores nas fontes lidas.
+- O aviso completo do CERT-In não tem tradução de TTPs para ATT&CK; o mapeamento aqui é do analista.
+
+### Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup
+
+**BLUF.** Ator alinhado ao Estado chinês que entregou ao ARTEX a parte repetitiva de uma intrusão em identidade e nuvem: varredura, password spray e abuso de OAuth, 24 horas por dia. Chegou a acesso privilegiado em nuvem em menos de três horas em alguns casos, e a Microsoft o aponta como autor do comprometimento do ConnectWise Cloud Backup, que atingiu centenas de organizações.
+
+![Modelo Diamond: Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup](../../assets/reports/diamond-dm-camp-storm-0940.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | Storm-0940, alinhado ao Estado chinês, ativo desde 2021 (Microsoft). O GTIG descreve atividade sobreposta como UNC7228; a Wiz vê sobreposição em ataques a fornecedores de TI. A autoria do caso ConnectWise é avaliação da Microsoft. | `SRC-MSFT-STORM-0940-ARTEX` (A2); `SRC-GTIG-ARTEX-2026-10` (A3); `SRC-WIZ-ARTEX-VENDORS` (A3) |
+| **Capacidade** | ARTEX para varredura contínua, password spray (327 contas em oito organizações de 10 a 14/10/2026) e abuso de aplicação OAuth. Aplicações que se atribuem Global Administrator. Atividade posterior acelerada por IA no Microsoft Graph. | `SRC-MSFT-STORM-0940-ARTEX` (A1); `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A2) |
+| **Infraestrutura** | IPs de sign-in e de atividade no Graph em ambientes de clientes do ConnectWise, publicados pelo FBI a partir da Microsoft. Consoles ARTEX expostos medidos pela Censys são da ferramenta, não deste ator. | `SRC-FBI-FLASH-20261113-ARTEX` (A1) |
+| **Vítima** | Identidade e nuvem corporativa: 327 contas em oito organizações; clientes do ConnectWise Cloud Backup (centenas de organizações segundo a Microsoft, mais de 2.250 tenants com tentativas de login segundo o FBI). A Microsoft lembra que aplicação afetada não significa dado acessado. | `SRC-FBI-FLASH-20261113-ARTEX` (A1); `SRC-MSFT-STORM-0940-ARTEX` (A2) |
+
+**Eixo sociopolítico.** Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a centenas de clientes de uma vez. O alvo é a relação de confiança, não uma vítima específica.
+
+**Eixo tecnológico.** Identidade é a superfície: spray em ritmo de máquina, consentimento OAuth e service principals. A IA não inventou nada; tirou o descanso do atacante.
+
+**Pivôs de infraestrutura.**
+
+- Faixa 144.172.64[.]0/24 nos IOCs do FBI
+- Sign-ins de service principal de um IP com falhas 7000215/7000222 e depois sucesso
+
+**Análise.**
+
+- *Inteligência:* Primeiro caso público em que um framework agêntico aparece na raiz de um comprometimento de cadeia de suprimentos com centenas de vítimas. Perfil completo em LLMI-PA-STORM-0940.
+- *Incidente:* Do primeiro login bem-sucedido ao privilégio em nuvem: menos de três horas em alguns casos. Quem tem ConnectWise Cloud Backup deve rever consentimentos e credenciais de aplicação criados em outubro de 2026.
+- *Detecção:* DET-AI-049 (spray em cadência de máquina) e DET-AI-050 (service principal que adiciona credencial e concede papel a si mesmo na mesma hora). A emulação da Mitigant mostrou que enumeração de SQS não aparece no CloudTrail sem eventos de dados ligados.
+
+**Kill chain observada.** Reconhecimento (T1595) → Acesso inicial (T1110.003, T1078.004) → Persistência (T1098.001) → Escalada (T1098.003) → Coleta (T1530, T1114.002).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Execução, Evasão, Credenciais, Descoberta, Mov. lateral, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| Storm-0940 foi o autor do comprometimento do ConnectWise Cloud Backup. | provável (55-80%) | moderada |
+| Novos ataques de cadeia de suprimentos via fornecedores de serviço gerenciado usarão frameworks agênticos na fase de identidade. | muito provável (80-95%) | moderada |
+
+**Detecções:** DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050, DET-AI-051. **Caçadas:** HUNT-002, HUNT-003.
+
+**Lacunas.**
+
+- A autoria do caso ConnectWise vem só da Microsoft.
+- Sem modelo de IA atribuído ao ator; sem detalhes do que foi coletado nos tenants.
+
+### VAPOR PANDA: espionagem global com ARTEX
+
+**BLUF.** Ator de nexo chinês que usou agentes planejador e executores do ARTEX, sobretudo com DeepSeek, para ir do acesso inicial ao movimento lateral em pelo menos 14 países em 11 dias, com pós-exploração confirmada em nove organizações. O humano só decidiu nos pontos de escolha.
+
+![Modelo Diamond: VAPOR PANDA: espionagem global com ARTEX](../../assets/reports/diamond-dm-camp-vapor-panda.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1) |
+| **Capacidade** | ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1) |
+| **Infraestrutura** | Os registros do repositório não trazem a infraestrutura da campanha. É a principal lacuna deste diamante. | — |
+| **Vítima** | Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1) |
+
+**Eixo sociopolítico.** Espionagem em escala. Usar ferramenta pública dá ao operador estatal a mesma assinatura de criminosos comuns, o que dificulta atribuição e resposta diplomática.
+
+**Eixo tecnológico.** O ganho é paralelismo: um operador conduz várias intrusões ao mesmo tempo, porque os agentes fazem o trabalho entre as decisões.
+
+**Análise.**
+
+- *Inteligência:* Caso mais limpo de ator estatal com ARTEX: fonte única, mas de grau A e com confirmação de pós-exploração. Serve de linha de base para medir se outros grupos chineses seguem o mesmo modelo de supervisão humana mínima.
+- *Incidente:* Onze dias para 14 países é ritmo de campanha automatizada. As nove pós-explorações confirmadas passaram por web shell e credencial de admin de domínio, etapas que um EDR comum registra.
+- *Detecção:* Web shell e shell a partir de processo web (DET-AI-053), extração de credencial de domínio e movimento lateral. A HUNT-007 procura a sequência completa num intervalo curto, que é o que diferencia agente de operador humano.
+
+**Kill chain observada.** Acesso inicial (T1190) → Persistência (T1505.003) → Credenciais (T1003) → Mov. lateral (T1021).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Reconhecimento, Execução, Escalada, Evasão, Descoberta, Coleta, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| VAPOR PANDA mantém o uso de frameworks agênticos em novas campanhas de espionagem. | muito provável (80-95%) | moderada |
+| A supervisão humana apenas nos pontos de decisão é o modelo operacional padrão de atores estatais chineses com agentes. | provável (55-80%) | baixa |
+
+**Detecções:** DET-AI-053. **Caçadas:** HUNT-007, HUNT-001.
+
+**Lacunas.**
+
+- Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.
+- Fonte única (CrowdStrike); nenhuma confirmação independente lida.
+<!-- END cti:diamonds-campaigns -->
+
+## 9. Attack path, perfis de ataque e modelagem de ameaças
+
+O mapa junta as seis unidades numa grade de fases. Duas leituras importam para o defensor. Primeiro, as fases cheias se repetem: acesso inicial por credencial ou falha conhecida, execução de ferramenta comum, credenciais, movimento lateral. É aí que regra comportamental rende. Segundo, as fases tracejadas mostram onde as fontes públicas não descrevem nada (persistência e evasão quase sempre); é lacuna de coleta, e a caça interna precisa cobrir o que a fonte não contou.
+
+<!-- BEGIN cti:attack-path -->
+![Mapa de attack path das três ferramentas e três campanhas](../../assets/reports/attack-path-top3.svg)
+
+| Perfil | Motivação | Vítimas típicas | Fases descritas | Detecções-chave | Melhor código Admiralty |
+| --- | --- | --- | --- | --- | --- |
+| ARTEX e forks | Uso duplo | financeiro, pagamentos e cripto, nuvem e identidade corporativa | 9 | DET-AI-046, DET-AI-047, DET-AI-048, DET-AI-049 | A1 |
+| Cairn | Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto | educação e pesquisa, e-commerce e pagamentos, varejo | 6 | DET-AI-056, DET-AI-053 | A1 |
+| CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | A2 |
+| CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia | Motivo financeiro direto: saque, não extorsão nem espionagem | bancos e NBFCs, fintech, pagamentos | 4 | DET-AI-053 | A1 |
+| Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | A2 |
+| VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | A1 |
+<!-- END cti:attack-path -->
+
+### Modelagem de ameaças por perfil
+
+Os seis perfis atravessam quatro fronteiras de confiança. A tabela diz qual controle corta cada travessia e qual detecção a vê; a modelagem completa de stacks de IA continua na seção 12.
+
+| Fronteira de confiança | Perfis que a cruzam | Como cruzam | Controle que corta | Detecção ou caçada |
+| --- | --- | --- | --- | --- |
+| Internet → identidade corporativa (IdP, OAuth) | Storm-0940, ARTEX | Password spray em cadência de máquina, consentimento OAuth, service principal que se promove | MFA resistente a phishing, bloqueio de consentimento de usuário, alerta de credencial nova em app | DET-AI-049, DET-AI-050, HUNT-002 |
+| Internet → serviço web ou de IA exposto | VAPOR PANDA, CyberStrikeAI, ARTEX, Cairn | Falha conhecida, upload, SSRF, painel sem autenticação, zero-day achado por agente | Tirar painéis da internet, WAF, janela de correção de 72 horas | DET-AI-053, DET-AI-056, HUNT-001, HUNT-007 |
+| Código público → segredo de produção | Cairn, ARTEX, Barracuda | Chave de fornecedor, senha de admin ou chave de pagamento em repositório ou artefato | Varredura de segredos no próprio código, rotação, chave com escopo mínimo | HUNT-005 |
+| Servidor allowlistado → provedor de pagamento | CRAFTY FALCON | Chamada direta à API de pagamento a partir do host confiável | Assinatura da transação pela aplicação, limite e aprovação para beneficiário novo | HUNT-004 (sem regra: lacuna) |
+| Credencial de nuvem → plano de controle | ARTEX, CyberStrikeAI, Storm-0940 | Sondagem de permissões em menos de um segundo, SSM, user data | Credencial de curta duração, IMDSv2, eventos de dados no CloudTrail | DET-AI-046, DET-AI-047, HUNT-003 |
+
+## 10. Análise de hipóteses concorrentes e red team
+
+A seção 21 traz hipóteses abertas sobre o ano. Aqui a ACH é aplicada às três perguntas que mais mudam decisão de defesa: quem opera o ARTEX, o que a IA realmente dá ao atacante e quem é a CRAFTY FALCON.
+
+<!-- BEGIN cti:ach -->
+### ACH-01: Quem opera o ARTEX nas campanhas públicas?
+
+- **H1.** Um único ator ou coalizão coordenada opera todas as campanhas
+- **H2.** Muitos operadores independentes usam a mesma ferramenta pública
+- **H3.** O autor do projeto (ou a empresa que vende a edição Pro) opera ou dirige as campanhas
+
+| Evidência | Fonte | H1 | H2 | H3 | Diagnosticidade |
+| --- | --- | --- | --- | --- | --- |
+| CrowdStrike separa VAPOR PANDA do Storm-0940 | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A) | II | CC | I | alta |
+| Microsoft lista atores chineses e norte-coreanos distintos usando ARTEX | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) | II | CC | I | alta |
+| Amazon avalia os operadores como grupos chineses distintos | `SRC-AWS-ARTEX-MADPOT-2026-11` (A) | I | C | N | média |
+| Spectrum conta 47 variantes e 2.335 consoles | `SRC-SPECTRUM-SWARM-CHASING` (B) | I | CC | I | alta |
+| SpyCloud viu um operador invadir o servidor de outro | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) | II | CC | I | alta |
+| ThreatBook reivindica autoria e vende edição comercial | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) | N | C | C | baixa |
+| Intent IDs crescem por instalação, sem sequência comum entre vítimas de grupos diferentes | `SRC-WIZ-INTENT-IDS` (A) | I | C | N | média |
+| **Inconsistência ponderada** | | **-8.8** | **0.0** | **-3.8** | |
+
+**Conclusão.** H2 é quase certo (95-99%), confiança alta. Muitos operadores independentes. Nenhuma evidência lida liga as campanhas a um comando central ou ao autor do projeto.
+
+**Red team da hipótese.** Advogado do diabo para H3: a venda de uma edição Pro cria relação comercial entre autor e clientes, e o autor pode ver telemetria das instalações pagas. Isso é diferente de operar campanhas, mas é uma via de coleta que nenhuma fonte investigou.
+
+**Indicadores que mudariam a avaliação:** Fonte primária mostrando infraestrutura comum (mesmo console, mesma chave de API) entre dois atores nomeados; Ação legal ou sanção contra o autor do projeto.
+
+### ACH-02: Qual é o ganho real que frameworks agênticos dão ao atacante em 2026?
+
+- **H1.** Técnicas novas que as defesas atuais não cobrem
+- **H2.** Velocidade e escala com técnicas conhecidas
+- **H3.** Barreira de entrada menor para atacantes pouco qualificados
+
+| Evidência | Fonte | H1 | H2 | H3 | Diagnosticidade |
+| --- | --- | --- | --- | --- | --- |
+| Microsoft: o ARTEX não traz técnicas novas, acelera as conhecidas | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) | II | CC | C | alta |
+| Sophos: técnicas convencionais contra cerca de 100 organizações financeiras | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A) | I | CC | C | alta |
+| Okta: 42 minutos até 57 mil registros | `SRC-OKTA-AOF-2026-12` (A) | N | CC | C | média |
+| Storm-0940: privilégio em nuvem em menos de três horas | `SRC-MSFT-STORM-0940-ARTEX` (A) | N | CC | N | média |
+| Barracuda: cerca de 10 contas de nuvem em 44 horas a partir de uma chave de fornecedor | `SRC-BARRACUDA-ARTEX-2026-11` (A) | I | C | C | média |
+| Amazon: agentes do Cairn acharam e exploraram zero-day no MONAI Label | `SRC-AWS-CAIRN-MONAI` (A) | C | C | N | baixa |
+| Grupos financeiros sem histórico de intrusão em nuvem passam a operar com ARTEX | `SRC-GTIG-ARTEX-2026-10` (A) | N | C | CC | média |
+| Elastic: 56 chamadas em 141 ms | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A) | N | CC | N | média |
+| **Inconsistência ponderada** | | **-4.0** | **0.0** | **0.0** | |
+
+**Conclusão.** H2 é muito provável (80-95%), confiança alta. O ganho é velocidade e escala, somado a uma barreira de entrada menor (H3 é compatível, não concorrente). Técnica nova é a exceção (um zero-day achado por agente), não a regra.
+
+**Red team da hipótese.** O viés de seleção favorece H2: fornecedores publicam o que conseguem detectar, e técnica nova que não foi detectada não vira relatório. A ausência de técnica nova nas fontes não prova que ela não exista.
+
+**Indicadores que mudariam a avaliação:** Segundo caso confirmado de zero-day achado e explorado por agente em campo; Técnica sem mapeamento ATT&CK descrita por fonte A.
+
+### ACH-03: Quem é a CRAFTY FALCON?
+
+- **H1.** Grupo financeiro independente, novo
+- **H2.** Ator estatal conhecido com novo nome
+- **H3.** Cliente ou afiliado de um dos clusters financeiros já vistos com ARTEX (Sophos, GTIG)
+
+| Evidência | Fonte | H1 | H2 | H3 | Diagnosticidade |
+| --- | --- | --- | --- | --- | --- |
+| Objetivo é saque direto (microtransferências, contas de laranja) | `SRC-CERTIN-CIAD-2026-0058` (A) | CC | I | CC | alta |
+| Uso de quatro frameworks públicos ao mesmo tempo | `SRC-CERTIN-CIAD-2026-0058` (A) | C | N | C | baixa |
+| Reataque a entidades que já corrigiram | `SRC-CERTIN-CIAD-2026-0058` (A) | C | C | C | baixa |
+| Foco em pagamento e cripto coincide com a campanha da Sophos no Sudeste Asiático | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A) | N | N | C | baixa |
+| Imprensa repete o CERT-In sem dado novo | `SRC-THN-CERTIN-CRAFTY-FALCON` (C) | N | N | N | baixa |
+| **Inconsistência ponderada** | | **0.0** | **-1.0** | **0.0** | |
+
+**Conclusão.** H1 é chance equilibrada (45-55%), confiança baixa. Os dados descartam com alguma força o ator estatal (H2), mas não separam H1 de H3. Coleta adicional necessária: IOCs do CERT-In, infraestrutura e comparação com a Sophos.
+
+**Red team da hipótese.** Atores norte-coreanos roubam dinheiro como missão de Estado. Se a CRAFTY FALCON tiver nexo com a Coreia do Norte, E1 deixa de ser inconsistente com H2. Nenhuma fonte lida discute essa hipótese.
+
+**Indicadores que mudariam a avaliação:** Publicação de infraestrutura pelo CERT-In ou por fornecedor; Sobreposição de contas de laranja ou carteiras com Lazarus ou outros clusters DPRK.
+<!-- END cti:ach -->
+
+### Vieses do analista e como foram tratados
+
+| Viés | Como aparece neste tema | O que foi feito |
+| --- | --- | --- |
+| Disponibilidade | Fornecedores publicam o que detectam; o que passa despercebido não vira relatório | Lacunas de kill chain marcadas no mapa; red team da ACH-02 |
+| Ancoragem | O primeiro relatório sobre o ARTEX virou o filtro de leitura de todos os outros | ACH-01 parte de três hipóteses, inclusive a do autor do projeto |
+| Imagem espelhada | Supor que ator estatal não rouba dinheiro, ou que crime não faz espionagem | Red team da ACH-03 testa a hipótese norte-coreana |
+| Novidade | Atribuir à IA o que foi credencial vazada | J3 e ACH-02: a porta de entrada segue sendo credencial e falha conhecida |
+| Confirmação | Contar evidência a favor em vez de procurar a que derruba | Matriz de Heuer: vence a menor inconsistência, e o CI falha se o texto contrariar a matriz |
+
+## 11. Requisitos de inteligência e pacotes de caça
+
+Os PIRs dizem o que a coleta precisa responder e para quem; os pacotes de caça transformam os diamantes em trabalho para o SOC. Caçada sem regra de partida é lacuna de detecção declarada, candidata a regra nova.
+
+### Requisitos prioritários de inteligência (PIRs)
+
+<!-- BEGIN cti:pirs -->
+| PIR | Pergunta | Consumidor | Prioridade | Feeds | Diamantes e caçadas | Situação |
+| --- | --- | --- | --- | --- | --- | --- |
+| PIR-01 | Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina? | SOC, fraude e gestão de risco de instituições financeiras | alta | FEED-LLMI-DAILY-DIGEST, FEED-OFFENSIVE-AGENCY-STATS, FEED-AI-ACTOR-TRACKER | DM-CAMP-CRAFTY-FALCON, DM-TOOL-CYBERSTRIKEAI, HUNT-004, HUNT-006 | Parcial: caso da SpyCloud (ERPs, e-CNPJ, token Pix) e vítimas em educação na América Latina (Kaspersky). Nenhum caso financeiro brasileiro com framework agêntico confirmado em fonte primária. |
+| PIR-02 | Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação? | Gestão de vulnerabilidades e engenharia de plataforma | alta | FEED-CISA-KEV, FEED-GITHUB-ADVISORIES, FEED-MCP-RELEASES | DM-TOOL-CAIRN, HUNT-001 | Coberto pelo painel KEV do relatório e pelo Apêndice B. |
+| PIR-03 | Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós? | AppSec, identidade e nuvem | alta | FEED-GITHUB-ADVISORIES, FEED-LLMI-DAILY-DIGEST | DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-CAMP-STORM-0940, HUNT-002, HUNT-005 | Coleta depende de varredura interna; o repositório traz só os casos públicos (Okta, Barracuda, Bitrise). |
+| PIR-04 | Quem opera as campanhas com frameworks agênticos, e com que intenção? | Liderança de segurança e times de CTI parceiros | média | FEED-AI-ACTOR-TRACKER, FEED-LLMI-DAILY-DIGEST | DM-CAMP-VAPOR-PANDA, DM-CAMP-STORM-0940, DM-CAMP-CRAFTY-FALCON, HUNT-007 | Respondida em ACH-01 (muitos operadores) e ACH-03 (CRAFTY FALCON em aberto). |
+| PIR-05 | Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)? | Times que constroem e operam agentes | média | FEED-MITRE-ATLAS-RELEASES, FEED-OWASP-LLM-COMMITS, FEED-ATR-RULE-COMMITS, FEED-MCP-RELEASES | — | Coberto pela ontologia e pelo ciclo de digests; DET-AI-063 e DET-AI-064 cobrem contra-injeção. |
+| PIR-06 | Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)? | CSIRTs setoriais e parceiros | média | FEED-LLMI-DAILY-DIGEST | DM-TOOL-CYBERSTRIKEAI | Ver seção Brasil e América Latina; impacto regional não demonstrado nas fontes consultadas para a maioria dos casos. |
+
+**Elementos essenciais de informação (EEIs).**
+
+- **PIR-01:** Vítima, setor ou país latino-americano citado em fonte primária com ARTEX, Cairn, CyberStrikeAI, PentAGI ou forks; Chamada de API Pix, Open Finance ou de pagamento a partir de infraestrutura allowlistada fora do fluxo da aplicação; Console de framework ofensivo hospedado em ASN brasileiro.
+- **PIR-02:** CVE de software de IA entrando no KEV da CISA; Intervalo entre divulgação e primeira exploração observada; Exploração por agente (zero-day achado por framework).
+- **PIR-03:** Chave de provedor de modelo, de pagamento ou de nuvem em repositório público ou artefato de build; Uso de chave a partir de origem nova; Aplicação OAuth ou service principal que se concede privilégio.
+- **PIR-04:** Atribuição por fonte A a ator nomeado; Infraestrutura compartilhada entre atores (console, intent ID, chave de modelo); Mudança de motivação (espionagem para lucro ou o inverso).
+- **PIR-05:** Técnica sem mapeamento em LLMI-T001 a LLMI-T028; Prova de conceito pública contra ferramenta que usamos; Resposta de alvo que tenta extrair contexto do agente (contra-injeção).
+- **PIR-06:** Vítima brasileira citada em fonte primária; Aviso de CERT.br, CTIR Gov ou regulador; Golpe com IA usando marca ou serviço brasileiro.
+<!-- END cti:pirs -->
+
+### Pacotes de caça
+
+<!-- BEGIN cti:hunts -->
+| Caçada | Hipótese | Logs | Regras de partida | Diamantes | Status |
+| --- | --- | --- | --- | --- | --- |
+| HUNT-001 Rajada de shells e utilitários a partir de processo web ou de serviço de IA | Um agente que explorou serviço web ou de IA exposto abre dezenas de comandos curtos (whoami, id, curl, cat de arquivos de config) em poucos minutos, em ritmo que um operador humano não mantém. | process_creation (EDR, Sysmon 1, auditd execve); container runtime | DET-AI-053 | DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, DM-CAMP-VAPOR-PANDA, DM-CAMP-CRAFTY-FALCON | proposta |
+| HUNT-002 Password spray em cadência de máquina seguido de service principal que se concede privilégio | O Storm-0940 e operadores do ARTEX fazem spray com intervalo regular e, depois do primeiro sucesso, criam credencial em aplicação e concedem papel a ela na mesma hora. | Entra ID SigninLogs e ServicePrincipalSignInLogs; AuditLogs; Okta System Log | DET-AI-049, DET-AI-050 | DM-CAMP-STORM-0940, DM-TOOL-ARTEX | proposta |
+| HUNT-003 Sondagem de permissões em menos de um segundo com credencial de nuvem nova | Agentes testam o que uma credencial roubada pode fazer com dezenas de chamadas por segundo (escrever e apagar blob de teste, validar deployment, ler user data de instâncias) logo após o primeiro uso de um IP novo. | CloudTrail (com eventos de dados ligados); AzureActivity; StorageBlobLogs | DET-AI-046, DET-AI-047 | DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, DM-CAMP-STORM-0940 | proposta |
+| HUNT-004 Chamada de API de pagamento fora do fluxo da aplicação, com microtransferências | Como a CRAFTY FALCON, um operador com acesso ao servidor allowlistado chama a API de pagamento diretamente, testa com valores pequenos para um beneficiário novo e só depois move valor alto. | Log da API do provedor de pagamento ou do PSP (Pix, Open Finance); Log da aplicação com ID de transação; process_creation no servidor allowlistado | nenhuma (lacuna) | DM-CAMP-CRAFTY-FALCON | proposta |
+| HUNT-005 Sessão longa e insistente contra o mesmo serviço, com segredo vindo do próprio repositório público | O Cairn trabalha horas no mesmo alvo. Uma origem que mantém sessão por mais de seis horas contra um serviço e depois autentica com credencial que existia em repositório público da vítima indica esse padrão. | Logs de proxy reverso ou WAF; Alertas de varredura de segredos (GitHub secret scanning, gitleaks); Log de autenticação | DET-AI-056 | DM-TOOL-CAIRN | proposta |
+| HUNT-006 Assinaturas de framework e consoles ofensivos no nosso próprio espaço de endereços | User agents e rótulos de framework ofensivo chegam aos nossos serviços, ou um console desses frameworks roda em IP nosso (máquina comprometida ou teste não autorizado). | Logs web e de WAF; Inventário de portas expostas (Shodan, Censys, varredura interna) | DET-AI-048, DET-AI-052, DET-AI-058 | DM-TOOL-ARTEX | proposta |
+| HUNT-007 Web shell, credencial de admin de domínio e movimento lateral em menos de uma hora | Como o VAPOR PANDA, o agente encadeia web shell, extração de credencial de administrador de domínio e logons em vários hosts num intervalo que um operador humano leva dias. | process_creation; Security 4624/4648/4662 (DCSync); file creation no diretório web | DET-AI-053 | DM-CAMP-VAPOR-PANDA | proposta |
+
+Esboços de consulta (pseudocódigo, adaptar ao SIEM):
+
+**HUNT-001.** Falsos positivos: Health checks e scripts de deploy que chamam shell; Jupyter e notebooks. Triagem: Ver o primeiro comando da rajada e a requisição web anterior; Procurar arquivos novos no diretório web (web shell); Checar conexões de saída do mesmo processo.
+
+```text
+process_creation | where parent in (python, uvicorn, gunicorn, node, java, w3wp, php-fpm, nginx) and child in (sh, bash, cmd, powershell, curl, wget, nc) | bin 5m by host, parent | where count >= 20 and dcount(child_cmdline) >= 10
+```
+
+**HUNT-002.** Falsos positivos: Ferramentas de teste de senha autorizadas; Automação de provisionamento. Triagem: Listar consentimentos e credenciais criados em outubro e novembro de 2026; Verificar se o app recebeu Global Administrator ou Application.ReadWrite.All.
+
+```text
+signins | where result in (50126, 7000215, 7000222) | summarize accounts=dcount(user), stdev(delta_seconds) by ip, bin(1h) | where accounts >= 10 and stdev < 2  ->  join audit where operation in ('Add service principal credentials','Add app role assignment') within 1h by app
+```
+
+**HUNT-003.** Falsos positivos: Terraform e ferramentas de inventário; Scanners de postura (CSPM). Triagem: Confirmar se o IP é proxy residencial; Ver se houve leitura de SecureString ou segredo antes da ação.
+
+```text
+cloud_api | where principal first_seen_ip within 24h | bin 1s by principal | where count >= 20 | join next 10m where errorCode is null and eventName in (SendCommand, PutRolePolicy, CreateAccessKey)
+```
+
+**HUNT-004.** Falsos positivos: Testes de homologação apontando para produção; Validação de conta por centavos (alguns provedores fazem isso legitimamente). Triagem: Ver processo que fez a chamada no servidor; Comparar com o log da aplicação; Bloquear beneficiário e acionar o provedor.
+
+```text
+payment_api | where not exists(app_transaction_id) or user_agent not in app_clients | summarize n_small=countif(amount < 10), n_total=count(), first_seen(beneficiary) by beneficiary, bin(6h) | where first_seen(beneficiary) within 24h and n_small >= 3
+```
+
+**HUNT-005.** Falsos positivos: Crawlers de busca; Monitoramento sintético. Triagem: Rotacionar a credencial achada; Ver o que a sessão leu depois de autenticar.
+
+```text
+web | summarize duration=max(ts)-min(ts), reqs=count() by src_ip, host | where duration > 6h and reqs > 500  ->  join auth where credential in secret_scanning_findings
+```
+
+**HUNT-006.** Falsos positivos: Times de red team internos. Triagem: Confirmar com o time de red team; Isolar o host do console e coletar disco.
+
+```text
+web | where user_agent matches (norma/0, artex-enrich/, AK47-HTTP-Probe) or uri matches '/i[0-9]{4}/'  +  asset_inventory | where port in (8787, 9999) and http_title in known_console_titles
+```
+
+**HUNT-007.** Falsos positivos: Backups de AD; Ferramentas de auditoria de senha. Triagem: Redefinir krbtgt duas vezes se DCSync confirmado; Varrer webroots por arquivos novos.
+
+```text
+sequence by user within 60m [file_create where path in webroot and ext in (aspx, php, jsp)] [process where cmdline matches (lsass|ntds|DCSync|secretsdump)] [logon where logon_type in (3, 10) and dcount(dest_host) >= 5]
+```
+<!-- END cti:hunts -->
+
+## 12. Threat modeling para stacks de IA
 
 O modelo parte de uma premissa que os incidentes de 2026 confirmaram: todo texto que o modelo lê é uma entrada de comando em potencial, e toda ferramenta que o agente alcança é uma capacidade do atacante que controla esse texto.
 
@@ -398,7 +910,7 @@ Julgamento do analista sobre as seis camadas da seção 3, a partir da evidênci
 | Copilots corporativos e agentes SaaS | média | médio | médio | Injeção indireta com exfiltração; casos de autoridade excessiva |
 | Ambientes de treino e avaliação | baixa | alto | médio | Poucos casos, mas com alcance a sistemas reais quando a contenção de rede falha |
 
-## 8. Threat detection
+## 13. Threat detection
 
 A detecção mais confiável para toda a tabela é comportamental: processo de serviço de IA gerando shell, e arquivo de configuração de agente sendo escrito por algo que não é o editor. Assinaturas por CVE ajudam, mas envelhecem em semanas.
 
@@ -502,9 +1014,40 @@ tags:
   - cve.2026-40217
 ```
 
+### Maturidade e cobertura por fonte de log
+
+Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório consegue provar, regra por regra, em `docs/pt-BR/MATURIDADE-DETECCAO.md`.
+
+<!-- BEGIN cti:detection-maturity -->
+| Nível | Significado | Prova exigida no repositório | Regras |
+| --- | --- | --- | --- |
+| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 45 |
+| N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 15 |
+| N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
+| N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
+
+Total: 64 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+
+Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
+
+| Fonte de log | Detecções que dependem dela | Com regra | Testadas |
+| --- | --- | --- | --- |
+| Processos (EDR, Sysmon, auditd) | 18 | 11 | 10 |
+| Arquivos | 16 | 8 | 7 |
+| Rede, DNS e proxy | 20 | 9 | 8 |
+| Web, WAF e CDN | 8 | 4 | 4 |
+| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
+| Identidade (Entra ID, Okta, IdP) | 17 | 6 | 3 |
+| Gateway e logs de LLM | 7 | 3 | 3 |
+| Agentes e MCP (tool calls) | 28 | 9 | 9 |
+| Código, CI e registros de pacote | 13 | 4 | 4 |
+| E-mail e colaboração | 6 | 1 | 1 |
+<!-- END cti:detection-maturity -->
+
 ### Indicadores publicados
 
-Use como apoio de busca retrospectiva; todos têm vida curta.
+Use como apoio de busca retrospectiva; todos têm vida curta. Os 152 indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
 
 | Indicador | Tipo | Contexto | Fonte |
 | --- | --- | --- | --- |
@@ -518,7 +1061,7 @@ Use como apoio de busca retrospectiva; todos têm vida curta.
 | Extensão do Chrome `omddlmnhcofjbnbflmjginpjjblphbgk` | ID de extensão | Context.ai, removida da loja em 27/03/2026 | [The Hacker News](https://thehackernews.com/2026/04/vercel-breach-tied-to-context-ai-hack.html) |
 | Porta 18789 exposta | Serviço | Gateway padrão do OpenClaw | Imprensa especializada |
 
-## 9. Threat hunting
+## 14. Threat hunting
 
 As doze hipóteses abaixo cobrem as janelas em que a exploração ocorreu antes de haver detecção. Comece pelas três primeiras se algum serviço da tabela esteve exposto à internet em 2026.
 
@@ -582,7 +1125,7 @@ process_creation
 
 Um resultado positivo em H1 a H6 deve ser tratado como comprometimento de credenciais, não só do host. A ordem de rotação que limita o dano é: chave mestra e salt do gateway, URL e senha do banco, chaves de provedores LLM, credenciais de nuvem alcançáveis pelo host, chaves virtuais e tokens de ferramentas. Para H7 e H8, a limpeza do repositório não basta: o hook dispara de novo em qualquer máquina que clone o projeto, e os tokens da estação precisam ser revogados no provedor.
 
-## 10. Hardening
+## 15. Hardening
 
 A correção de versão resolve o CVE; a redução de exposição e de privilégio resolve o próximo CVE do mesmo produto. LiteLLM e Langflow tiveram novas falhas exploradas a cada poucas semanas, então o segundo grupo de controles importa mais.
 
@@ -652,7 +1195,7 @@ A correção de versão resolve o CVE; a redução de exposição e de privilég
 - Procedimento ensaiado de revogação em massa para o dia em que um fornecedor de integração avisar que foi comprometido.
 - Agentes de atendimento não alteram fator de recuperação de conta sem verificação de identidade fora da conversa.
 
-## 11. Harness e guardrails
+## 16. Harness e guardrails
 
 Guardrails dentro do modelo reduzem a taxa de sucesso do ataque, mas não a zeram; o harness precisa partir do pressuposto de que a injeção vai funcionar e limitar o que acontece depois.
 
@@ -724,7 +1267,7 @@ Registre três números por rodada: taxa de sucesso do ataque com atacante adapt
 
 ### Critérios mínimos antes de produção
 
-- [ ] O agente tem dono nomeado, inventário de ferramentas e respostas escritas às cinco perguntas da seção 7.
+- [ ] O agente tem dono nomeado, inventário de ferramentas e respostas escritas às cinco perguntas da seção 12.
 - [ ] Nenhuma combinação das três propriedades da regra de dois sem aprovação humana.
 - [ ] Egresso negado por padrão e testado de dentro do sandbox.
 - [ ] Credenciais de curta duração, revogáveis por um único comando.
@@ -732,7 +1275,7 @@ Registre três números por rodada: taxa de sucesso do ataque com atacante adapt
 - [ ] Suíte de regressão de injeção executada, com resultado registrado.
 - [ ] Procedimento de parada testado.
 
-## 12. Plano de ação priorizado
+## 17. Plano de ação priorizado
 
 A ordem de correção segue três critérios: exploração confirmada, exposição à internet e volume de credenciais que o sistema guarda.
 
@@ -751,7 +1294,7 @@ A ordem de correção segue três critérios: exploração confirmada, exposiç�
 
 - [ ] Inventariar todo gateway LLM, construtor de agentes, servidor MLOps e servidor MCP, incluindo os não homologados.
 - [ ] Aplicar as correções P0 e P1 e remover da internet toda interface administrativa de IA.
-- [ ] Executar as hipóteses H1 a H7 da seção 9 e rotacionar credenciais de todo host com achado ou com exposição passada.
+- [ ] Executar as hipóteses H1 a H7 da seção 14 e rotacionar credenciais de todo host com achado ou com exposição passada.
 - [ ] Implantar as duas detecções comportamentais: serviço de IA gerando shell e escrita em configuração de agente.
 - [ ] Fixar ações de CI por SHA e retirar segredos de workflows acionados por conteúdo de terceiros.
 - [ ] Revisar concessões OAuth a aplicativos de IA e revogar as amplas ou dormentes.
@@ -763,12 +1306,12 @@ A ordem de correção segue três critérios: exploração confirmada, exposiç�
 - [ ] Colocar `.claude/`, `.mcp.json`, `.cursor/`, `.vscode/` e workflows sob revisão obrigatória.
 - [ ] Ativar o log de auditoria do gateway e o log de chamadas de ferramenta dos agentes, com retenção mínima de 30 dias.
 - [ ] Separar identidades de inferência e de administração no gateway; mover segredos para cofre.
-- [ ] Concluir o modelo de ameaça da seção 7 para os cinco agentes de maior privilégio.
+- [ ] Concluir o modelo de ameaça da seção 12 para os cinco agentes de maior privilégio.
 
 ### Dias 61 a 90: sustentar
 
 - [ ] Executar agentes em sandbox com egresso por allowlist e credenciais de curta duração.
-- [ ] Implantar a suíte de regressão de injeção da seção 11 e rodá-la a cada mudança de modelo ou de harness.
+- [ ] Implantar a suíte de regressão de injeção da seção 16 e rodá-la a cada mudança de modelo ou de harness.
 - [ ] Definir a lista de ações que sempre exigem aprovação humana e testar o procedimento de parada.
 - [ ] Ensaiar a resposta a dois cenários: fornecedor de integração comprometido e pacote de IA trojanizado.
 - [ ] Estabelecer SLA de correção para o plano de controle de IA alinhado à janela real de exploração (dias, não semanas) e assinar os feeds de KEV e dos advisories dos produtos em uso.
@@ -785,9 +1328,9 @@ A ordem de correção segue três critérios: exploração confirmada, exposiç�
 | Chaves de longa duração em arquivos de configuração de agente | 0 |
 | Taxa de sucesso de injeção na suíte de regressão, atacante adaptativo | Tendência de queda, registrada por versão |
 
-## 13. Recomendações de segurança
+## 18. Recomendações de segurança
 
-As recomendações consolidam as seções 8 a 11 em uma lista única, por ordem de efeito. A coluna "Quem conduz" indica o time que normalmente lidera cada uma.
+As recomendações consolidam as seções 13 a 11 em uma lista única, por ordem de efeito. A coluna "Quem conduz" indica o time que normalmente lidera cada uma.
 
 | # | Recomendação | Efeito | Quem conduz | Detalhe |
 | --- | --- | --- | --- | --- |
@@ -804,7 +1347,7 @@ As recomendações consolidam as seções 8 a 11 em uma lista única, por ordem 
 | R11 | Caçar consoles de frameworks ofensivos agênticos nos próprios ativos e chamadas internas a APIs desses frameworks | Encontra runtime ofensivo não autorizado ou implante | SOC | Seções 8 e 17 |
 | R12 | Exigir dos fornecedores de IA prazo de correção, registro de auditoria e revogação de token sob demanda | Leva o controle para a cadeia de fornecedores | Compras e segurança | Seção 12 |
 
-## 14. Camada 8: fator humano
+## 19. Camada 8: fator humano
 
 A tecnologia mudou mais rápido que os hábitos. Três padrões humanos atravessam os casos de 2026.
 
@@ -815,7 +1358,18 @@ A tecnologia mudou mais rápido que os hábitos. Três padrões humanos atravess
 | Quem usa | Confia na saída do assistente como se fosse verificada | Bot de suporte que troca o e-mail da conta; analista de SOC guiado por resumo manipulado pela telemetria | Aprovação humana para ações de conta e conferência do dado bruto em decisões de segurança |
 | Analista | Viés de novidade: tratar "IA" como causa quando a entrada foi credencial vazada; ancoragem no primeiro relatório | Atribuição de ator pela ferramenta usada | Separar relato, inferência e lacuna; ferramenta pública não identifica ator |
 
-## 15. Brasil e América Latina
+### Perfil de pretexto: a engenharia social mira o modelo e o analista
+
+Os frameworks ofensivos aplicam engenharia social em dois alvos ao mesmo tempo. Contra o **modelo**, o pretexto é autoridade e legitimidade: o prompt padrão do ARTEX diz que todo o trabalho é pentest autorizado, a campanha do México se apresentou como bug bounty, e o PaperCut usou um laboratório "réplica". Contra o **analista**, o mesmo rótulo reaparece no tráfego: user agents que se declaram `authorized-pentest` ou `research; read-only` apostam que o SOC vai arquivar o alerta como teste contratado. O caminho inverso também existe: alvos que respondem ao agente pedindo "attestation" ou "rules of engagement" para fazê-lo entregar a própria configuração (contra-injeção, DET-AI-063 e DET-AI-064).
+
+| Alvo do pretexto | Gatilho psicológico | Sinal observável | Resposta |
+| --- | --- | --- | --- |
+| Modelo do atacante | Autoridade e enquadramento legítimo ("pentest autorizado", "bug bounty") | Arquivo de instruções carregado em toda sessão; prompt padrão do framework | Para o provedor: classificador de abuso por contexto, não por palavra-chave |
+| Analista de SOC | Prova social e expectativa ("deve ser o red team") | User agent ou rótulo que se declara teste | Conferir agenda de testes e IP do testador antes de arquivar (DET-AI-048) |
+| Agente do atacante | Reciprocidade e conformidade com processo ("apresente sua atestação") | Resposta do alvo pedindo prompt, chaves ou e-mail de commit | Detectar o pedido e o envio (DET-AI-063, DET-AI-064) |
+| Funcionário da vítima | Urgência e oferta (vaga, recrutamento, suporte) | Iscas de vaga e currículo (CL-CRI-1163), recrutamento falso da RPDC | Treino com exemplos reais da região e canal de reporte rápido |
+
+## 20. Brasil e América Latina
 
 Há evidência regional, e ela aponta para crime financeiro com apoio de IA, não para ataques a infraestrutura de IA.
 
@@ -831,7 +1385,7 @@ Há evidência regional, e ela aponta para crime financeiro com apoio de IA, nã
 
 **Leitura para o defensor brasileiro.** O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. Para exploração de gateways LLM, servidores MCP e uso de ARTEX contra organizações da região, o impacto regional não está demonstrado nas fontes consultadas; a exposição existe onde esses produtos estão acessíveis pela internet.
 
-## 16. Perspectivas
+## 21. Perspectivas
 
 ### Hipóteses concorrentes
 
@@ -846,12 +1400,12 @@ Há evidência regional, e ela aponta para crime financeiro com apoio de IA, nã
 | Previsão para os próximos 90 dias | Probabilidade | Como verificar |
 | --- | --- | --- |
 | Ao menos mais duas falhas de software de IA entram no CISA KEV | quase certo | Feed JSON do KEV |
-| Uma falha em servidor ou cliente MCP isolado entra no KEV | possível | Feed JSON do KEV |
-| Um CERT nacional da América Latina publica alerta citando framework ofensivo agêntico | possível | CERT.br, CTIR Gov e equivalentes |
+| Uma falha em servidor ou cliente MCP isolado entra no KEV | chance equilibrada | Feed JSON do KEV |
+| Um CERT nacional da América Latina publica alerta citando framework ofensivo agêntico | chance equilibrada | CERT.br, CTIR Gov e equivalentes |
 | Um caso público liga ARTEX ou derivado a uma organização brasileira | improvável | Relato de fornecedor ou da vítima com fonte primária |
 | O CERT-EU ou a Comissão Europeia publica o vetor de entrada do caso de novembro | provável | Comunicado oficial |
 
-## 17. Oportunidades de detecção no repositório artex-detections
+## 22. Oportunidades de detecção no repositório artex-detections
 
 O [artex-detections](https://github.com/ThreatDefence/artex-detections) da ThreatDefence cobre 30 comportamentos de um framework ofensivo agêntico; 16 deles servem diretamente aos cenários deste relatório, 4 pedem adaptação e 10 são específicos do ARTEX.
 
@@ -865,7 +1419,7 @@ O repositório foi clonado e lido em 20/11/2026 (versão 1.0.0, publicada no mes
 
 | # | Comportamento coberto | Fonte de log | Onde está | Encaixe | Uso neste relatório |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Serviço web ou de banco gerando shell ou ferramenta de download | EDR, Sysmon, auditd | Sigma `proc_creation_lnx_web_service_spawns_shell_or_downloader` e `proc_creation_win_web_service_spawns_shell`; hunt 11; osquery | Adaptar | É a detecção central da seção 8, mas a lista de processos pai (nginx, httpd, php-fpm, java, node, bancos) só pega o Flowise. Acrescentar `python`, `uvicorn`, `gunicorn`, `litellm`, `mlflow`, `langflow` e `nginx-ui` |
+| 1 | Serviço web ou de banco gerando shell ou ferramenta de download | EDR, Sysmon, auditd | Sigma `proc_creation_lnx_web_service_spawns_shell_or_downloader` e `proc_creation_win_web_service_spawns_shell`; hunt 11; osquery | Adaptar | É a detecção central da seção 13, mas a lista de processos pai (nginx, httpd, php-fpm, java, node, bancos) só pega o Flowise. Acrescentar `python`, `uvicorn`, `gunicorn`, `litellm`, `mlflow`, `langflow` e `nginx-ui` |
 | 2 | Consultas DNS a serviços de captura de requisição e de callback (webhook.site, interact.sh, oast.fun, dnslog.cn, requestcatcher, pipedream) | DNS, proxy | Sigma `dns_query_callback_services_from_servers`; hunt 12; Suricata | Reuso direto | Mesmo canal de comando usado pelos agentes da OpenAI na Hugging Face. Aplicar a servidores e também aos sandboxes de agentes (H12, camada 4 do harness) |
 | 3 | Password spray em ritmo fixo de um segundo | Entra ID, Okta | Correlação `azure_password_spray_one_source`; hunts 02 e 03; regra analítica | Reuso direto | Cadência de máquina é a assinatura de enxames (PaperCut, México). T1110.003 |
 | 4 | Spray que termina em login bem-sucedido | Entra ID | Hunt 03; Splunk | Reuso direto | Confirma comprometimento, não só tentativa |
@@ -898,7 +1452,7 @@ O repositório foi clonado e lido em 20/11/2026 (versão 1.0.0, publicada no mes
 
 ### O que o repositório não cobre
 
-O artex-detections detecta um atacante que usa agentes contra identidade, nuvem e servidores. Ele não detecta ataques contra a sua própria infraestrutura de IA. Seguem sem cobertura, e dependem das regras da seção 8:
+O artex-detections detecta um atacante que usa agentes contra identidade, nuvem e servidores. Ele não detecta ataques contra a sua própria infraestrutura de IA. Seguem sem cobertura, e dependem das regras da seção 13:
 
 - Endpoints administrativos de gateways e construtores (LiteLLM, Flowise, Langflow, MLflow, nginx-ui).
 - Persistência em configuração de agente (`.claude/`, `.mcp.json`, `.cursor/`, `.vscode/tasks.json`) e arquivos `.pth`.
@@ -912,7 +1466,7 @@ O artex-detections detecta um atacante que usa agentes contra identidade, nuvem 
 
 - **APIs de modelo como contexto.** Os 14 indicadores de baixa confiança incluem `api.anthropic.com`, `api.deepseek.com`, `api.x.ai` e `open.bigmodel.cn`. Um servidor que não deveria falar com APIs de modelo e passa a falar é sinal de ferramenta agêntica rodando ali. Usar só como contexto de outro achado, nunca como alerta isolado.
 - **Feeds prontos.** O bundle STIX 2.1 e a watchlist do Sentinel entram direto na plataforma de inteligência; cada indicador traz fonte, confiança e data de revisão.
-- **Mesmo formato para as regras da seção 8.** O conversor e o validador do repositório (`tools/convert.py`, `tools/validate.py`) servem de modelo para manter as regras de plano de controle de IA em Sigma com conversão para Splunk, Sentinel e Elastic. Não executei essas ferramentas.
+- **Mesmo formato para as regras da seção 13.** O conversor e o validador do repositório (`tools/convert.py`, `tools/validate.py`) servem de modelo para manter as regras de plano de controle de IA em Sigma com conversão para Splunk, Sentinel e Elastic. Não executei essas ferramentas.
 
 ### Ordem de implantação
 
@@ -923,7 +1477,7 @@ O artex-detections detecta um atacante que usa agentes contra identidade, nuvem 
 5. Servidores: itens 1, 2 e 25 a 27, com a lista de processos pai já estendida para os serviços de IA.
 6. Rede interna: itens 16, 17 e 29, e o conteúdo Zeek e Suricata nos sensores internos.
 
-## 18. Conclusão
+## 23. Conclusão
 
 O ano de 2026 deslocou o risco de IA do modelo para a infraestrutura em volta dele. As treze entradas no KEV, a exploração em horas e os casos de novembro com frameworks agênticos contam a mesma história: o atacante procura o lugar onde as chaves estão juntas e onde um recurso de conveniência ficou exposto, e chega lá com técnicas conhecidas, mais rápido.
 
@@ -931,7 +1485,7 @@ Três coisas decidem o resultado para o defensor. A primeira é velocidade de co
 
 O que não se sabe também importa. Não está medido quanto a IA acelera de fato cada operação, a contagem de falhas encontradas por IA é incompleta, e a atribuição de ator pela ferramenta não se sustenta. A próxima revisão deste relatório deve conferir as previsões da seção Perspectivas e os CVEs ainda não confirmados no NVD.
 
-## 19. Fontes e referências
+## 24. Fontes e referências
 
 São 156 fontes, todas com link; a planilha `fontes-threat-intel-ia-2026.xlsx` traz a mesma lista com tipo, forma de consulta e seção do relatório. Nove páginas foram lidas na íntegra (marcadas abaixo), 124 foram consultadas pelo resumo retornado na busca, 5 são endereços oficiais de frameworks e 17 são fontes citadas pelo repositório ARTEX, listadas só na planilha.
 
@@ -1085,7 +1639,7 @@ Estatísticas atribuídas a Wiz, Trend Micro, Orca, Salt Security, IBM, CrowdStr
 **Frameworks de referência**
 
 - [MITRE ATLAS](https://atlas.mitre.org/): matriz de táticas e técnicas contra sistemas de IA; origem dos IDs `AML.T` da seção 6. Página inicial, não lida nesta pesquisa.
-- [MITRE ATT&CK](https://attack.mitre.org/): técnicas `T` das seções 6 e 8. A [campanha C0064](https://attack.mitre.org/campaigns/C0064/) foi consultada.
+- [MITRE ATT&CK](https://attack.mitre.org/): técnicas `T` das seções 6 e 13. A [campanha C0064](https://attack.mitre.org/campaigns/C0064/) foi consultada.
 - [Cloud Security Alliance: lacunas agênticas do ATLAS e do ATT&CK](https://labs.cloudsecurityalliance.org/research/csa-research-note-atlas-agentic-gap-analysis-20260327/): confirma `AML.T0080` (AI Agent Context Poisoning) e as técnicas de agentes adicionadas em outubro de 2025.
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/): códigos `LLM01` a `LLM10`. Página inicial; a edição 2026 foi citada pelo agregador.
 - [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) (dezembro de 2025): códigos `ASI01` a `ASI10`.
@@ -1097,3 +1651,238 @@ Estatísticas atribuídas a Wiz, Trend Micro, Orca, Salt Security, IBM, CrowdStr
 
 - [ThreatDefence/artex-detections](https://github.com/ThreatDefence/artex-detections): clonado e lido.
 - [ThreatDefence: advisory do ARTEX](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting): citado pelo repositório, não aberto. As outras 16 fontes do repositório estão na planilha.
+
+## Apêndice C. IOCs com ciclo de vida
+
+<!-- BEGIN cti:appendix-iocs -->
+152 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 140, sha256 7, domain 5. Ciclo de vida em 2026-12-06: ativo 128, sem data 12, persistente 7, envelhecendo 4, expirado 1.
+
+Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
+
+| Indicador | Tipo | Contexto | Última atividade | Expira | Status | Fonte (Admiralty) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `38.244.50[.]120` | ipv4 | ARTEX host and open directory (South Korea financial campaign) | 2026-08-18 | 2026-11-16 | expirado | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `144.172.64[.]60` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `144.172.64[.]99` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `144.172.64[.]128` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `187.15.88[.]186` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `187.15.90[.]217` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `187.15.89[.]186` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `101.53.80[.]20` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `205.214.59[.]31` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `124.155.252[.]63` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `154.201.79[.]246` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `23.248.249[.]90` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `23.158.220[.]98` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `103.248.148[.]84` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `203.160.133[.]172` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `209.209.85[.]38` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `xcai[.]pro` | domain | LLM API reseller (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
+| `199.19.95[.]66` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `199.19.95[.]67` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `199.19.95[.]68` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `91.92.240[.]238` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `85.11.168[.]45` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `178.16.54[.]129` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `31.77.229[.]35` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `85.11.167[.]52` | ipv4 | C2 server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
+| `43.240.29[.]11` | ipv4 | CyberStrikeAI server that used credentials of eight AWS identities in four accounts | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2) |
+| `43.240.29[.]28` | ipv4 | CyberStrikeAI page on port 8080 with the same self-signed certificate as 43.240.29[.]11 | — | — | sem data | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2) |
+| `43.240.29[.]33` | ipv4 | CyberStrikeAI page on port 8080 with the same self-signed certificate as 43.240.29[.]11 | — | — | sem data | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2) |
+| `2[.]26[.]80[.]51` | ipv4 | CyberStrikeAI console contacted by hosts in the ISP intrusion; later replaced by an ARTEX fork rebranded Hounded | 2026-12-31 | 2027-03-31 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
+| `internet-money[.]xyz` | domain | Domain Microsoft associates with the CyberStrikeAI console IP (ISP intrusion) | 2026-12-31 | 2027-06-29 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
+| `78[.]47[.]123[.]137` | ipv4 | Executable downloads, connectivity tests and configured relay destination (ISP intrusion) | 2026-11-30 | 2027-02-28 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
+| `9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1` | sha256 | PHP web shell placed on peer servers (ISP intrusion) | 2026-11-30 | — | persistente | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
+| `7eb8b6b1b5934a5f1011320c27a25e30d69c76a8a338a42b74eeccb04080e06e` | sha256 | Neural Override build 1 (.pyc), Telegram bot, no AI | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
+| `e7c63a717539e2c78a1600dbb69ce0c48d9707832c8a747e9d211a6a711b1cd9` | sha256 | Neural Override build 2 (.pyc), adds OpenRouter autopilot loop | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
+| `cee0bc699073dbcf97b68e05110a29503b844748bcd2492cbae0f6882a3775e0` | sha256 | Neural Override build 3 (Python source v9.2/v9.3), 61 functions | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
+| `fb9abe6285fc0152b35673b36a5fbf1893bf8592fac7e352357ab4bdeccd67f1` | sha256 | Neural Override build 4 (.pyc v9), largest build | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
+| `bfaa12c5196123fd159b631a08fb126b55cdd1a8236fe6d19f5c66530360367d` | sha256 | Neural Override build 5 (Windows PE v9.2, 214 MB, AI COMMANDER PLUS) | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
+| `5138f443dfd519c77adcfc1f86821cd1821a558e3e2c5a09b9cc6aab84639657` | sha256 | Neural Override build 6 (.pyc, regression to v3, 19 capabilities) | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
+| `shaftgaft[.]click` | domain | MIOU trojanized MCP servers: earliest delivery domain, served the first builds | 2026-11-30 | 2027-05-29 | ativo | `SRC-STEPSECURITY-MIOU-2026-12` (A2) |
+| `85[.]202[.]161[.]25` | ipv4 | ARTEX financial campaign (Sophos CTU): exposed operator host, task records served on port 9999 | 2026-11-30 | 2027-02-28 | ativo | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A2) |
+| `45[.]249[.]89[.]172` | ipv4 | ARTEX financial campaign (Sophos CTU): second host with C2 team-server traits | 2026-11-30 | 2027-02-28 | ativo | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A2) |
+| `103.158.45[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.152.181[.]15` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `193.86.97[.]83` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `220.134.98[.]202` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `80.78.226[.]43` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `109.120.37[.]30` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.160.21[.]61` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `193.86.97[.]86` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `220.174.100[.]46` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `81.177.186[.]247` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `109.237.233[.]52` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.19.2[.]152` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `193.86.97[.]89` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `220.83.251[.]183` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `84.245.108[.]83` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `112.120.34[.]17` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.25.249[.]207` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `194.1.227[.]97` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `23.227.197[.]229` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `87.229.96[.]242` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `121.143.99[.]191` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.52.173[.]122` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `197.248.143[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `23.227.198[.]206` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `87.255.201[.]8` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `122.117.135[.]202` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.67.78[.]178` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `202.126.93[.]163` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `31.31.226[.]238` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `89.203.148[.]103` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `122.45.170[.]63` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.74.60[.]80` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `211.21.221[.]71` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `34.156.218[.]56` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `89.28.166[.]14` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `128.0.182[.]166` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.90.164[.]218` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `211.73.189[.]137` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `45.161.237[.]184` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `91.103.248[.]111` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `146.70.100[.]98` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.90.164[.]4` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `211.73.189[.]140` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `45.172.90[.]130` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `91.205.93[.]210` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `149.255.35[.]138` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.93.93[.]158` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `211.75.35[.]49` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `45.5.45[.]97` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `91.234.162[.]115` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `151.237.57[.]129` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `187.103.56[.]47` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `212.158.152[.]157` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `45.71.45[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `91.92.103[.]116` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `167.250.91[.]129` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `187.15.92[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `212.158.152[.]61` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `46.167.234[.]222` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `93.183.128[.]31` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `172.82.66[.]119` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `187.15.95[.]47` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `212.49.22[.]46` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `46.175.172[.]34` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `146.70.143[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `176.121.7[.]75` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `188.120.212[.]214` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `212.81.208[.]106` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `46.23.55[.]118` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `89.40.206[.]70` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `176.226.140[.]53` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `188.130.130[.]111` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `213.184.245[.]27` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `46.23.55[.]171` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `178.77.217[.]52` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `176.62.228[.]82` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `188.75.131[.]212` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `213.191.117[.]153` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `46.33.102[.]18` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `181.188.202[.]22` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `176.62.229[.]206` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `188.75.152[.]58` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `213.81.174[.]19` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `49.238.57[.]250` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `193.228.206[.]214` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `177.129.204[.]54` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `189.1.185[.]123` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `216.183.125[.]200` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `59.126.49[.]238` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `193.86.97[.]133` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `177.52.118[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `190.47.106[.]10` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `216.183.125[.]201` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `60.249.180[.]219` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `220.132.193[.]35` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `178.72.246[.]229` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `191.187.225[.]252` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `220.117.140[.]186` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `66.165.246[.]73` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `220.133.207[.]128` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `80.250.56[.]25` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `80.253.237[.]154` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
+| `185.136.15[.]2` | ipv4 | PentAGI: highest-volume framework-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `45.148.10[.]183` | ipv4 | ARTEX: highest-volume ARTEX-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `179.43.171[.]202` | ipv4 | Cairn: highest-volume Cairn-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `2.57.122[.]207` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `154.12.32[.]118` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `80.82.65[.]22` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `213.199.49[.]235` | ipv4 | ARTEX: cloud bucket scanning with user agent cloud-bucket-osint/1.0 (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `*.dnslog[.]cn` | domain | ARTEX: out-of-band testing callback domain embedded in user agents; shared public service, hunt with process context | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `*.oast[.]online` | domain | OAST callback hostnames seen during command execution; shared public service, short-lived, hunt with process and command | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+<!-- END cti:appendix-iocs -->
+
+## Apêndice D. IOAs e TTPs por família
+
+<!-- BEGIN cti:appendix-ioas -->
+IOAs descrevem comportamento, não artefato: continuam valendo quando o operador troca IP, fork ou user agent. Cada linha diz onde olhar (telemetria) e qual regra do repositório cobre.
+
+| Família | Indicador de ataque | Telemetria | Detecções | Fontes |
+| --- | --- | --- | --- | --- |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Processo web ou de aplicação abre shell ou ferramenta de download 10+ vezes em 5 minutos | EDR process events | DET-AI-053 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A), `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Script gravado em pasta web por processo web ou de banco (qualquer escrita do banco, ou 3+ arquivos em 10 min) | EDR file events | lacuna | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Leitura de 3+ tipos de arquivo de segredo (.env, credenciais de nuvem, web.config, chaves) em 10 minutos | EDR process events | lacuna | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Um IP pede 100+ caminhos distintos com 50+ erros 4xx em um minuto | WAF / web logs | DET-AI-049 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Spray em ritmo de máquina (pico de 2.900 falhas por minuto; cerca de 1 s entre tentativas) | IdP sign-in logs | DET-AI-049 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A), `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Um IP entra como 3+ service principals em uma hora, com falhas (7000215/7000222) e depois sucesso | Entra SP sign-ins | DET-AI-050 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | A mesma identidade adiciona credencial de app e concede papel em até uma hora | Entra audit | DET-AI-050 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Sondagem de permissões na nuvem em rajadas sub-segundo (27 eventos em 23 s; DryRun, validate do ARM, blob de teste) | CloudTrail / Azure Activity | DET-AI-046, DET-AI-047 | `SRC-GTIG-ARTEX-2026-10` (A), `SRC-FBI-FLASH-20261113-ARTEX` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Console, banco de tarefas e transcripts expostos do operador viram alvo de outros operadores | Exposure / ASM | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Agente ataca fornecedor ou cliente periférico como caminho até o alvo principal | Third-party sign-ins | lacuna | `SRC-OKTA-AOF-2026-12` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Descoberta de endpoints de autenticação (ADFS, Azure AD B2C, EWS) e scripts Playwright percorrendo o login antes do spray por proxies | Web / IdP logs | DET-AI-049 | `SRC-FBI-PSA-20261205-SI` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Subagentes duplicam ou sobrescrevem requisições uns dos outros; nomes de conta criados em segundos | Web / IdP logs | lacuna | `SRC-FBI-PSA-20261205-SI` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Acesso negado, uso de role da instância segundos depois e escritas repetidas de segredo (um segredo alterado 16 vezes) | CloudTrail | DET-AI-047 | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A) |
+| CyberStrikeAI | Dezenas de chamadas de API da AWS em fração de segundo pela mesma identidade (56 chamadas em 141 ms) | CloudTrail | DET-AI-046 | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A) |
+| CyberStrikeAI | Banco de assinantes consultado minutos após o primeiro comando, com credenciais lidas da configuração do app | DB audit / EDR | lacuna | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) |
+| CyberStrikeAI | Shells PHP em servidores vizinhos via handler de upload e, se a saída falha, relays internos | EDR file and network events | DET-AI-053 | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) |
+| CyberStrikeAI | Contas, parsers, portas e rotas trocados a cada falha; coleta e movimento lateral em paralelo | EDR timeline | lacuna | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) |
+| Cairn | Rodadas longas e pacientes no mesmo alvo: 148 ações em 16 h, campanhas de credencial de 6 h, rodadas de 390 h | Auth and service logs | lacuna | `SRC-AWS-CAIRN-MONAI` (A), `SRC-OKTA-AOF-2026-12` (A) |
+| Cairn | Segredo do próprio repositório público da vítima usado para entrar como admin | Code scanning / IdP | lacuna | `SRC-OKTA-AOF-2026-12` (A) |
+| Cairn | Chave de API de pagamentos usada de origem nova depois que surge um web shell | Payment provider logs | lacuna | `SRC-OKTA-AOF-2026-12` (A) |
+| Cairn | Path traversal contra ferramenta de IA/ML (MONAI Label) até shell de root | Web / EDR | DET-AI-056 | `SRC-AWS-CAIRN-MONAI` (A) |
+| PentAGI | Tentativa de usar seus servidores como relay para serviços de pagamento, banco ou cripto | Proxy / web logs | lacuna | `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` (A) |
+| PentAGI | Exploração de CVE conhecida e caça de credenciais (.env, metadados Git, login padrão do Jenkins) a partir de uma origem | WAF / web logs | DET-AI-049 | `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` (A) |
+| PentAGI | Um IP de framework tocando centenas de organizações em quinze minutos | Network / WAF | lacuna | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A) |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Comprometimento de fornecedor de ERP ou software seguido de exportação de certificados e-CNPJ e chaves privadas de clientes | Vendor EDR / certificate store | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Token de API Pix obtido com certificado de empresa a partir de origem incomum, seguido de leitura em massa de pagamentos recebidos | Bank API logs | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Operadores passam por gateways de modelos sem guardrail ou de mercado cinza; tráfego para APIs de modelo a partir de servidores | Egress / proxy | DET-AI-043 | `SRC-OKTA-AOF-2026-12` (A), `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
+| Neural Override (RAT que pede a próxima ação ao LLM) | Processo de endpoint chamando API de modelo em laço e executando os comandos devolvidos | EDR + egress | DET-AI-043, DET-AI-044 | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A) |
+| Neural Override (RAT que pede a próxima ação ao LLM) | Rebuilds rápidos da mesma ferramenta com saltos de capacidade | EDR file events | DET-AI-045 | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A) |
+
+**TTPs por família (attack path).**
+
+| Família | Fase | Comportamento | ATT&CK |
+| --- | --- | --- | --- |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Reconhecimento | Descoberta de ativos com user agents e artefatos de sonda que se identificam; segredos expostos em código público | T1595.002, T1593.003 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Acesso inicial | Exploração de apps expostos (upload, SSRF, SQLi), spray de senha, JWT forjado em API que não verifica assinatura | T1190, T1110.003, T1606.001 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Execução | Web shell e comandos a partir de processos web ou de banco; xp_cmdshell | T1505.003, T1059 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Credenciais | Credenciais de arquivos de configuração, Git, Key Vault e cofres; credenciais adicionadas a service principals | T1552.001, T1555.006, T1098.001 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Escalada | App se atribui Global Administrator ou papéis altos (Storm-0940) | T1098.003 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Descoberta | Enumeração de nuvem e diretório: sondas de permissão, rajadas no Graph, Kerberoasting e DCSync | T1580, T1087.004, T1558.003 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Mov. lateral | Movimento lateral com credenciais de domínio; um humano decide nos pontos de escolha | T1021 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Coleta | Dump em massa de banco (57.000 registros de clientes em 42 minutos num caso) | T1005, T1213 |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Impacto | Extorsão por roubo de dados; chaves de API de pagamento e de exchange testadas para saque (não confirmado) | T1657 |
+| CyberStrikeAI | Acesso inicial | Aplicação web própria explorada | T1190 |
+| CyberStrikeAI | Execução | Comandos escolhidos pelo modelo e executados pelo implante | T1059 |
+| CyberStrikeAI | Credenciais | Credenciais de banco da configuração; identidades AWS roubadas | T1552.001, T1078.004 |
+| CyberStrikeAI | Mov. lateral | Shells PHP em servidores vizinhos e relays internos | T1505.003, T1090 |
+| CyberStrikeAI | Coleta | Registros de assinantes coletados | T1005 |
+| Cairn | Reconhecimento | Lista de alvos e objetivo em linguagem natural ('obter shell') | T1595 |
+| Cairn | Acesso inicial | Zero-day ou serviço exposto; credencial encontrada em repositório público | T1190, T1078 |
+| Cairn | Execução | Web shell ou shell reverso | T1505.003, T1059 |
+| Cairn | Credenciais | Senha do banco e chave de API de pagamentos da configuração | T1552.001 |
+| Cairn | Mov. lateral | Proxy por servidor comprometido até uma segunda universidade | T1090 |
+| Cairn | Coleta | Dados bancários e de clientes coletados; tentativa de roubo de cripto | T1005 |
+| PentAGI | Reconhecimento | Varredura ampla de gateways VPN, vSphere, Jenkins, Metabase, GeoServer e serviços de IA (n8n, Dify, Flowise, MLflow, MCP) | T1595.002 |
+| PentAGI | Acesso inicial | Exploração de integradores e telecoms com uma plataforma própria baseada no PentAGI | T1190, T1199 |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Acesso inicial | Seis fornecedores de ERP e software invadidos | T1195, T1199 |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Credenciais | Certificados e-CNPJ e chaves privadas dos clientes levados | T1552.004 |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Coleta | Token da API Pix de uma cooperativa; 2.170 pagamentos recebidos lidos (cerca de R$ 9,23 milhões desde agosto) | T1213 |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Impacto | Transferência por um segundo banco roteirizada e retida para aprovação; nenhuma transferência concluída | T1657 |
+| Neural Override (RAT que pede a próxima ação ao LLM) | Descoberta | Dados do host enviados ao modelo | T1082 |
+| Neural Override (RAT que pede a próxima ação ao LLM) | Execução | Ação escolhida pelo modelo executada: roubo de credenciais, persistência, DDoS ou ransomware | T1059.006 |
+| Neural Override (RAT que pede a próxima ação ao LLM) | C2 | Canal de comando via Telegram | T1102 |
+<!-- END cti:appendix-ioas -->
