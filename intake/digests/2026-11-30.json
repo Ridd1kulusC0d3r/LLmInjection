@@ -1,0 +1,211 @@
+{
+  "digest_id": "LLMI-20261130",
+  "date": "2026-11-30",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-11-29 06:46 to 2026-11-30 06:46 America/Sao_Paulo; backfill 2026-11-23 to 2026-11-29 (no digest since 2026-11-25) and retrospective to 2026-11-06",
+  "items": [
+    {
+      "id": "LLMI-20261130-01",
+      "title": "Microsoft Threat Intelligence: what defenders need to know about ARTEX, the agentic AI framework abused by state and criminal actors",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "published": "2026-11-25",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T028"
+      ],
+      "identifiers": [],
+      "summary": "Microsoft names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as having integrated the open-source ARTEX framework, which it says introduces no new techniques but performs reconnaissance, web exploitation, credential attacks and privilege escalation in minutes. Microsoft publishes behavioural detections, user-agent artifacts (artex-enrich/, norma/) and mitigations such as WAF rate limiting, phishing-resistant MFA and egress restriction from web servers.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-02",
+      "title": "Swiss NCSC confirms first cyberattacks carried out with AI agents in Switzerland, all of them successful",
+      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
+      "published": "2026-11-24",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T024"
+      ],
+      "identifiers": [],
+      "summary": "The Swiss NCSC reports the first confirmed attacks using agentic offensive frameworks (ARTEX, CyberStrikeAI) against organisations and critical infrastructure operators in at least two sectors; in all known cases the agents led to compromise. Weaknesses were default or guessable passwords and known vulnerabilities; the number of internet-reachable such agents almost doubled since October 2026.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-03",
+      "title": "UK NCSC: familiar weaknesses exploited faster, defending against agentic cyber attacks",
+      "url": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
+      "published": "2026-11-24",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "The UK NCSC reports a marked rise since September 2026 in attacks using agentic offensive frameworks (ARTEX, Cairn, PentAGI, RedAmon, Xalgorix, Darkmoon), some causing downtime. It stresses that none of the exploited weaknesses are new (committed credentials, IaC misconfiguration, missing authentication, API weaknesses) and recommends per-token rate limits, throttled sign-up, honeytokens and tarpits.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-04",
+      "title": "CSIRT Italia bulletin BL01/261123: AI agents used in automated mass-compromise campaigns (ARTEX, CyberStrikeAI, DeepSeek Harness, PentAGI)",
+      "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/",
+      "published": "2026-11-23",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T003"
+      ],
+      "identifiers": [],
+      "summary": "Regional repost of a CSIRT Italia bulletin on national mass-compromise campaigns run by autonomous AI-orchestrated agents, including a DeepSeek Harness red-team mode whose system prompt tries to bypass model guardrails and runs one coordinator and five specialist agents. It lists exploited CVEs and offers daily MISP IoC feeds.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-05",
+      "title": "Who Is Prompt-Injecting Coding Agents? Empirical study of hidden AI-directed text on GitHub",
+      "url": "https://arxiv.org/abs/2611.28763",
+      "published": "2026-11-21",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "identifiers": [],
+      "summary": "Scanning about 145M GitHub issues, PRs, comments and READMEs, the authors validated 2,281 findings of hidden AI-directed text; attacks are rare (about 1 in 3.3M items) and target maintainers' triage, review and CI agents, while self-orchestration markers grew fivefold in four months. Offline replay succeeded on one small model 19% of the time and on none once HTML comments were stripped (abstract only read).",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-06",
+      "title": "mcp-video-analyzer SSRF via prompt injection lets get_frames fetch loopback, private and cloud-metadata addresses (CVE-2026-138033)",
+      "url": "https://vuldb.com/vuln/444995",
+      "published": "2026-11-27",
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "B",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T008",
+        "LLMI-T002"
+      ],
+      "identifiers": [
+        "CVE-2026-138033"
+      ],
+      "summary": "VulDB, citing CNA VulnCheck, reports that mcp-video-analyzer 0.2.0 before 0.10.1 lets prompt injection make tools such as get_frames fetch loopback, private or cloud-metadata addresses, directly or through redirects. Fixed in 0.10.1; no public exploit reported.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-07",
+      "title": "Crypto APIs MCP servers bind 0.0.0.0 without authentication under Streamable HTTP, exposing the operator's API key (CVE-2026-138026)",
+      "url": "https://www.strix.ai/cve/CVE-2026-138026",
+      "published": "2026-11-27",
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "D",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "CVE-2026-138026"
+      ],
+      "summary": "According to a CVE aggregator, @cryptoapis-io MCP server packages (before 0.4.0, 0.5.0 or 0.2.0 depending on package) bind 0.0.0.0 and expose /mcp without authentication when run with Streamable HTTP and an API key, letting unauthenticated users spend credits, read account data, redirect event subscriptions or delete HD wallet xPubs. CNA advisory not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-08",
+      "title": "Microsoft: risks of device code authentication for AI coding agents (GitHub Copilot CLI lab research)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/the-risks-of-device-code-authentication-for-ai-coding-agents/",
+      "published": "2026-11-17",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T018",
+        "LLMI-T009"
+      ],
+      "identifiers": [],
+      "summary": "Microsoft shows in the lab that a device-code phishing lure approved by a victim can let an attacker steer an active Copilot CLI session (when remote control is allowed), plant misleading Copilot Memory entries, read cloud-synced sessions and access private repositories. Not observed in the wild; Microsoft ships Defender XDR detections for email and Teams device-code phishing.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-09",
+      "title": "Argus: kernel-layer (eBPF) runtime defense for LLM agents against indirect prompt injection",
+      "url": "https://arxiv.org/abs/2611.36530",
+      "published": "2026-11-26",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "identifiers": [],
+      "summary": "Argus attaches via eBPF to an unmodified agent process and kills only the offending subprocess, feeding back so the agent can replan, escalating to session termination after a retry budget. On the new ORBIT benchmark (126 attack, 43 benign runs) it reports 74.1% mean blocking with benign utility preserved (abstract only read).",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-10",
+      "title": "DefenseComposer: knowledge-guided stacking of defenses against indirect prompt injection",
+      "url": "https://arxiv.org/abs/2611.37071",
+      "published": "2026-11-27",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "The authors implement 13 IPI defenses and evaluate 66 single and stacked configurations on 26,000+ trajectories, identifying three composition failure modes (cross-defense information loss, incompatible order, over-broad scope). Their stack-selection workflow reports 15.3% better task completion with 0.0% attack success on unseen stacks (abstract only read).",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-11",
+      "title": "Beyond Instruction Override: benchmarking indirect prompt injection with task-tampering attacks",
+      "url": "https://arxiv.org/abs/2611.07640",
+      "published": "2026-11-06",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "Defines IPI by authority and builds 90 cases across three tool-use environments; attacks on decision rules, actions and state succeed more than objective-override attacks, and detection-and-removal leaves observation and state attacks at 9.5% and 12.1%. Code released by Amazon Science (abstract only read).",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261130-12",
+      "title": "The Record: Microsoft says China's Salt Typhoon and Crystal Typhoon are using ARTEX",
+      "url": "https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool",
+      "published": "2026-11-25",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "Journalistic relay of Microsoft's ARTEX report naming Chinese state-backed Crystal Typhoon and Salt Typhoon plus North Korean groups as ARTEX users; other claims in the article (US intelligence-agency intrusions, Asian finance targets) are secondhand.",
+      "brazil_latam": false
+    }
+  ]
+}

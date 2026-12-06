@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **15 of 60** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **19 of 64** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **112** | **89** | **59** | **28** | **281** |
+| **75** | **112** | **89** | **59** | **28** | **285** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **60** | **32** | **21** | **12** | **679** | **128** |
+| **40** | **64** | **32** | **21** | **12** | **688** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1187,6 +1187,10 @@ telemetry + detection
 | `DET-AI-058` | **Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework** | network | high | specification |
 | `DET-AI-059` | **Python sitecustomize or usercustomize Written Outside a Package Install** | endpoint | high | specification |
 | `DET-AI-060` | **Canary Credential That Only Ever Lived in LLM Prompts Is Used** | inference-api | critical | specification |
+| `DET-AI-062` | **PowerShell Reads Raw Bytes From a GGUF Model File** | model | high | specification |
+| `DET-AI-061` | **MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address** | mcp | high | specification |
+| `DET-AI-063` | **Target Response Solicits AI Agent Identity, Prompt or Config** | agent-runtime | high | specification |
+| `DET-AI-064` | **AI Agent Sends Its Own Configuration or Host Identity to a Target** | agent-runtime | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1287,8 +1291,8 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 228 |
-| **B** | Strong secondary | 28 |
+| **A** | Primary or authoritative | 229 |
+| **B** | Strong secondary | 31 |
 | **C** | Reputable press | 18 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |

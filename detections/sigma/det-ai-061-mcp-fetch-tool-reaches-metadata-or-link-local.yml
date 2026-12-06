@@ -1,0 +1,51 @@
+title: MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address
+id: 991cf525-e00b-46a7-9fd1-7ff4729b5f6e
+status: experimental
+description: >
+  Detects an outbound connection from a process running an MCP server or agent web/media fetch tool to the cloud
+  instance-metadata service, the IPv4/IPv6 link-local ranges or IPv6 site-local fec0::/10. A model that reads
+  attacker-controlled content can be told to pass such an address (or a URL that redirects to one) to a fetch-capable
+  tool: server-side request forgery driven by prompt injection. Motivated by mcp-video-analyzer before 0.10.1
+  (CVE-2026-138033, get_frames fetched loopback, private and metadata addresses, also via redirects) and by
+  mcp-server-fetch, whose SSRF guard treated fec0::/10 as public (GHSA-3rxj-6jhw-qfv7). Extend the CommandLine
+  list with the MCP servers you run, and add your internal ranges once local transports are baselined.
+references:
+  - https://vuldb.com/vuln/444995
+  - https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3rxj-6jhw-qfv7
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-11-30
+tags:
+  - attack.discovery
+  - attack.t1046
+  - attack.credential-access
+  - attack.t1552.005
+  - llminjection.det-ai-061
+  - llminjection.llmi-t008
+  - llminjection.llmi-t002
+logsource:
+  category: network_connection
+  product: linux
+detection:
+  selection_mcp_process:
+    CommandLine|contains:
+      - 'mcp-server'
+      - 'mcp-video-analyzer'
+      - '@modelcontextprotocol/'
+      - 'mcp_server_fetch'
+      - 'fastmcp'
+  selection_sensitive_destination:
+    - DestinationIp|cidr:
+        - '169.254.0.0/16'   # IPv4 link-local, includes 169.254.169.254 (AWS/GCP/Azure/OCI metadata)
+        - '100.100.100.200/32'   # Alibaba Cloud metadata
+        - 'fe80::/10'        # IPv6 link-local
+        - 'fec0::/10'        # IPv6 site-local (deprecated, but reported as global by some libraries)
+        - 'fd00:ec2::254/128'   # AWS IMDS over IPv6
+    - DestinationHostname:
+        - 'metadata.google.internal'
+        - 'metadata.goog'
+  condition: selection_mcp_process and selection_sensitive_destination
+falsepositives:
+  - An MCP server whose documented purpose is cloud inventory and that is meant to read instance metadata; allowlist it by its full command line and host.
+  - Link-local service discovery (mDNS/LLMNR) from a host-wide process whose command line happens to contain an MCP name; check the destination port.
+level: high

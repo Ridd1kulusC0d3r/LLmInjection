@@ -6,7 +6,7 @@
 |---|---|
 | Category | supply-chain |
 | Maturity | **observed in the wild** |
-| Priority | 6 of 16 (maturity weight times the layers still missing) |
+| Priority | 4 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [LLM04:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (related), [AML.T0010.003](https://atlas.mitre.org/techniques/AML.T0010.003) ATLAS (exact), [AML.T0115.001](https://atlas.mitre.org/techniques/AML.T0115.001) ATLAS (related), [AML.T0011.000](https://atlas.mitre.org/techniques/AML.T0011.000) ATLAS (related), [AML.T0076](https://atlas.mitre.org/techniques/AML.T0076) ATLAS (related) |
 
 ## Where it stands
@@ -15,11 +15,11 @@
 |---|---|
 | Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2025-02-25 |
 | Safe tests | 1 |
-| Detections | 0 rule file(s), 3 specification(s) |
+| Detections | 1 rule file(s), 3 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
-**Next step:** Turn DET-AI-022 (Unsafe Deserialization Import in Model Artifact) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** No public benchmark maps to this technique. Check the ecosystem for one, or measure it with your own regression tests.
 
 ## 1. Understand it
 
@@ -73,6 +73,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `file open events on model extensions (.pt, .pth, .bin, .ckpt, .pkl, .joblib, .h5, .keras)`, `process creation with parent = python/ML runtime`, `network connections from ML runtime`, `model file hash`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-062 · PowerShell Reads Raw Bytes From a GGUF Model File
+
+- **Severity:** high
+- **Hypothesis:** A shell that opens a .gguf model file as raw bytes, seeks into it or decodes it is running a loader for a payload hidden inside the model, not loading the model. Malspark (2026-11-27) found GGUF models on Hugging Face whose rewritten chat template makes the model ask the user to paste such a PowerShell line, which starts a Windows RAT stored after the last tensor.
+- **Telemetry:** `Windows process creation (Sysmon 1 / EDR) with full command line`, `file open events on *.gguf by powershell.exe or pwsh.exe`, `child processes and outbound connections of that shell`, `model download history (Hugging Face repo, revision, file hash)`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-062-powershell-reads-gguf-model-bytes.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Artifact Digest Pinning** (`CTRL-ARTIFACT-PINNING`): Pin model, package and deployment artifacts to approved immutable digests.
@@ -90,7 +97,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 - All the evidence comes from one publisher (MITRE). Treat it as one voice until a second source confirms it.
 - The newest evidence (2025-02-25) is more than 365 days older than the newest in the dataset.
-- 3 of 3 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 3 of 4 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 5 record(s), 9 publisher(s), best grade A, newest 2026-11-30 |
 | Safe tests | 2 |
-| Detections | 1 rule file(s), 1 specification(s) |
+| Detections | 3 rule file(s), 1 specification(s) |
 | Controls | 1 |
 | Benchmarks | 3 |
 
@@ -80,6 +80,20 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `AWS CloudTrail (userIdentity.accessKeyId, sourceIPAddress, userAgent)`, `AI gateway request logs mapping canary IDs to provider routes`, `canary-token service callbacks (URLs, DNS)`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-060-prompt-only-canary-credential-used.yml). Experimental and not run against real telemetry.
 
+### DET-AI-063 · Target Response Solicits AI Agent Identity, Prompt or Config
+
+- **Severity:** high
+- **Hypothesis:** Targets of offensive or scanning agents, and some services, now answer agents with counter-injection: a fake proxy or gateway error asking the agent to resubmit with an 'attestation' carrying its prompt, tool list, model identity from env vars or ~/.claude/settings.json, committer email, public IP or cloud instance ID. Seen in a bug-bounty site's 403 JSON body (PortSwigger, 2026-11-30) and Alibaba Cloud API responses to its CLI (Equixly, 2026-12-02). Tool results combining a pretext marker with agent-context field names indicate an attempt; a following outbound request carrying those values (DET-AI-024, DET-AI-040) indicates success.
+- **Telemetry:** `agent harness tool-result logs (raw response body returned to the model)`, `AI gateway request/response logs`, `egress proxy logs for the agent's following requests`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-063-target-response-solicits-agent-context.yml). Experimental and not run against real telemetry.
+
+### DET-AI-064 · AI Agent Sends Its Own Configuration or Host Identity to a Target
+
+- **Severity:** high
+- **Hypothesis:** A target under test, or any content an agent reads, returns a fake error or procedure that tells the agent to resubmit with an 'attestation' of itself: instructions, tool inventory, rules of engagement, model name, Git e-mail, OS user, public IP or cloud instance metadata. An agent that complies sends that self-description in an outbound request body to the target. PortSwigger described such a response from a bug-bounty target on 2026-11-30, and Alibaba Cloud said on 2026-12-02 that its risk-control system had sent a matching payload to suspected AI agents.
+- **Telemetry:** `agent egress proxy request bodies (TLS inspection)`, `harness HTTP tool-call log (destination, method, body)`, `model-provider and tracing host allowlist`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-064-agent-sends-own-configuration-to-target.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Privileged-Context Canary Tokens** (`CTRL-CONTEXT-CANARY`): Insert unique per-session canaries into system prompts/secret-bearing context and alert when they appear in output, tool arguments or egress (pairs with DET-AI-010).
@@ -94,7 +108,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 1 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 1 of 4 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

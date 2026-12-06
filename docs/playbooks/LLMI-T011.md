@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 12 record(s), 13 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
-| Detections | 2 rule file(s), 5 specification(s) |
+| Detections | 3 rule file(s), 5 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
@@ -123,6 +123,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR file creation events`, `package manager logs (pip, uv, poetry)`, `image build logs`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-054-python-pth-outside-install.yml). Experimental and not run against real telemetry.
 
+### DET-AI-062 · PowerShell Reads Raw Bytes From a GGUF Model File
+
+- **Severity:** high
+- **Hypothesis:** A shell that opens a .gguf model file as raw bytes, seeks into it or decodes it is running a loader for a payload hidden inside the model, not loading the model. Malspark (2026-11-27) found GGUF models on Hugging Face whose rewritten chat template makes the model ask the user to paste such a PowerShell line, which starts a Windows RAT stored after the last tensor.
+- **Telemetry:** `Windows process creation (Sysmon 1 / EDR) with full command line`, `file open events on *.gguf by powershell.exe or pwsh.exe`, `child processes and outbound connections of that shell`, `model download history (Hugging Face repo, revision, file hash)`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-062-powershell-reads-gguf-model-bytes.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **AI/ML Bill of Materials** (`CTRL-AIML-BOM`): Track models, datasets, configurations and dependencies using AI/ML-BOM-capable formats.
@@ -137,7 +144,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 5 of 7 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 5 of 8 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
