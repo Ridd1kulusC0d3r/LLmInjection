@@ -60,6 +60,7 @@
       <button class="tab" role="tab" id="tab-graph" aria-controls="graph" aria-selected="false" tabindex="-1" data-tab="graph" data-i18n="tab.graph">Graph</button>
       <button class="tab" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" tabindex="-1" data-tab="timeline" data-i18n="tab.timeline">Timeline</button>
       <button class="tab" role="tab" id="tab-whatsnew" aria-controls="whatsnew" aria-selected="false" tabindex="-1" data-tab="whatsnew" data-i18n="tab.whatsnew">What's new</button>
+      <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" tabindex="-1" data-tab="hub" data-i18n="tab.hub">Intel hub</button>
       <button class="tab" role="tab" id="tab-latam" aria-controls="latam" aria-selected="false" tabindex="-1" data-tab="latam" data-i18n="tab.latam">Brazil &amp; LATAM</button>
       <button class="tab" role="tab" id="tab-reports" aria-controls="reports" aria-selected="false" tabindex="-1" data-tab="reports" data-i18n="tab.reports">Reports</button>
       <span class="tabbreak" aria-hidden="true"></span>
@@ -257,6 +258,14 @@
         <p class="sub" data-i18n="hunt.sub"></p>
         <div class="controls" style="padding-top:0"><label class="ctl"><span data-i18n="hunt.tele.label">Telemetry</span><select id="huntTelemetry"></select></label></div>
         <div id="huntBody"></div>
+      </section>
+
+      <section id="hub" class="view" role="tabpanel" aria-labelledby="tab-hub" tabindex="0">
+        <div class="eyebrow" data-i18n="hub.eyebrow"></div>
+        <h2 data-i18n="hub.title"></h2>
+        <p class="sub" data-i18n="hub.sub"></p>
+        <p class="links" style="margin:0 0 18px"><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/pt-BR/CENTRAL-INTELIGENCIA-AGENTICA.md" rel="noopener" data-i18n="hub.doc">Hub as a document (pt-BR)</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/detections/iocs/agentic-frameworks-historical.csv" rel="noopener" data-i18n="hub.csv">IOC file (CSV)</a><a class="out" href="hub.json" rel="noopener" data-i18n="hub.json">Hub data (JSON)</a></p>
+        <div id="hubBody"></div>
       </section>
 
       <section id="detection" class="view" role="tabpanel" aria-labelledby="tab-detection" tabindex="0">

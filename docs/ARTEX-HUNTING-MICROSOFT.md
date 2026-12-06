@@ -47,9 +47,9 @@ Esses rótulos são os mais baratos de caçar e os primeiros a sumir num fork. U
 
 ## Outras telemetrias
 
-- **Active Directory:** os alertas do Defender for Identity da Microsoft cobrem Kerberoasting, DCSync, spray e enumeração de contas. Nos logs do controlador de domínio, isso corresponde aos eventos 4769 (Kerberoasting) e 4662 (DCSync), e a contas novas (4720). O infográfico atribui ao FBI a leitura de LAPS e "110.000+ objetos enumerados"; isso não foi conferido no PDF do FBI e fica fora da tabela.
+- **Active Directory:** os alertas do Defender for Identity da Microsoft cobrem Kerberoasting, DCSync, spray e enumeração de contas. Nos logs do controlador de domínio, isso corresponde aos eventos 4769 (Kerberoasting) e 4662 (DCSync), e a contas novas (4720). O FLASH do FBI (13/11, relido em 06/12) descreve, numa intrusão, mais de 110.000 objetos do AD enumerados, leitura de senhas do LAPS e inventário de máquinas sem sensor de EDR (`SRC-FBI-FLASH-20261113-ARTEX`).
 - **Azure:** dry-run de deploy no ARM (8 s de validate em 11 tipos de recurso, segundo o GTIG), escrita e apagamento de blob de teste, login no Kudu/SCM, pico de leitura no Key Vault. O FBI pede caça a esses mesmos sinais (`SRC-FBI-FLASH-20261113-ARTEX`), e `DET-AI-046` e `DET-AI-047` os cobrem.
-- **Saída de servidores para gateways de LLM e serviços de callback:** o FBI pede caça em gateways de LLM. Host de servidor falando com API de modelo ou com webhook e DNS log merece olhar, com a ressalva de que uma API de modelo legítima é contexto, não alerta. A lista de destinos do infográfico (api.deepseek.com, open.bigmodel.cn, api.anthropic.com, api.x.ai, webhook.site) não foi conferida no PDF do FBI.
+- **Saída de servidores para gateways de LLM e serviços de callback:** o FBI pede caça em gateways de LLM. Host de servidor falando com API de modelo ou com webhook e DNS log merece olhar, com a ressalva de que uma API de modelo legítima é contexto, não alerta. O FBI lista chamadas inesperadas a api.anthropic.com, api.deepseek.com, open.bigmodel.cn e api.x.ai (de um relatório da Zscaler) e saída de comandos enviada a endpoints rotativos do webhook.site. Investigue essas chamadas junto com outra atividade suspeita; sozinhas, elas não dizem nada.
 
 ## Alertas para confirmar que estão ligados
 
@@ -79,7 +79,7 @@ A lista completa, com mais de 100 nomes, está no blog da Microsoft.
 |---|---|
 | "Under three hours" como regra geral | A Microsoft diz "less than three hours" em várias intrusões do Storm-0940, não em todas. |
 | "Six groups" | Não está no texto da Microsoft lido em 05/12. |
-| Itens atribuídos ao FBI (LAPS, 110.000+ objetos, lista de destinos de saída) | Não conferidos: o PDF do FBI não foi relido nesta rodada. |
+| Itens atribuídos ao FBI (LAPS, 110.000+ objetos, lista de destinos de saída) | Confirmados no PDF do FBI em 06/12. |
 | Global Administrator na sequência credencial → papel | É um alerta do Defender XDR e uma observação do Storm-0940. A consulta 6 não testa o papel. |
 | "3+ files in 10 minutes" | Está no código da consulta 2; o texto fala só em "several files in a short time". |
 | Recorte só Microsoft | Os comentários do post já apontam o risco: os comportamentos acima pegam outras ferramentas agênticas, e focar só no nome ARTEX deixa o resto passar. |

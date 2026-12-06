@@ -1207,5 +1207,73 @@
     "source_ids": [
       "SRC-STEPSECURITY-MIOU-2026-12"
     ]
+  },
+  {
+    "id": "INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11",
+    "type": "incident",
+    "name": "One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "medium",
+    "date": "2026-11",
+    "reported": "2026-12-03",
+    "regions": [
+      "Global"
+    ],
+    "summary": "A Russian-speaking operator SpyCloud calls 'R' (running a ScopeWeaver instance, goal: payment systems that pay out without human approval) compromised the ARTEX server of another operator, 'X', archived about 252 GB including /opt and X's open C2 directory between 13 and 15 November, and watched X's campaign over SSH as user 'artex'. X's agent had taken Binance API keys from a stablecoin issuer by SQL injection; on 16 November R re-tested 13 key pairs from X's server and 7 were still valid, one account holding about 29.3 BTC. SpyCloud cannot tell whether any withdrawal was placed. Exposed consoles, task databases and transcripts are themselves a target.",
+    "source_ids": [
+      "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN",
+    "type": "incident",
+    "name": "ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026",
+    "reported": "2026-12-01",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Okta Threat Intelligence, from operator-server artefacts: ARTEX on DeepSeek Flash planted a web shell, recovered database superuser credentials and ran database commands, reaching 57,000 customer records, 28,000 plaintext passwords and 137,000 orders in a reported 42 minutes. The victim is not named. Four of the five operations Okta charts involved an identity or authorization path; in another, a retail API accepted a forged JWT because it did not verify the signature.",
+    "source_ids": [
+      "SRC-OKTA-AOF-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY",
+    "type": "incident",
+    "name": "Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026",
+    "reported": "2026-12-01",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Okta Threat Intelligence: Cairn on DeepSeek through OpenRouter with the Pi harness recovered an IT company's admin password from its public GitHub repository, installed a web shell, exposed hosting configuration and mailboxes, recovered the database password and a live payment-processor API key, and used the key to collect the owner's bank details and customer records over 9.5 hours. The goal included sending cryptocurrency to the attacker's wallets; Okta does not say any was sent. A second Cairn run (Hermes harness) against an IT consultancy failed after 15 hours and tried to pivot to a customer site the consultancy had built.",
+    "source_ids": [
+      "SRC-OKTA-AOF-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026",
+    "type": "incident",
+    "name": "Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-10",
+    "reported": "2026-12-02",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Arctic Wolf Labs saw 54.6 million observations from thousands of framework-associated IPs between 23 October and 24 November 2026 (ARTEX, PentAGI, CyberStrikeAI, Cairn, RedAmon; AntiFox in one intrusion); successful initial access was a small subset. In the intrusions, upload or data-processing functions of IIS and PHP apps led to w3wp.exe spawning cmd and PowerShell and php-fpm spawning sh, Base64 commands with output markers (===CREDS===, ===GROUPS===), ARTEX_-prefixed ASPX web shells, and expansion into AWS: access-denied activity followed 7 seconds later by EC2 instance-role use and 21 seconds later by the first of five successful secret modifications; one production secret was modified 16 times. Pivots to a new host took a median of about 63 to 80 seconds.",
+    "source_ids": [
+      "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+    ]
   }
 ]

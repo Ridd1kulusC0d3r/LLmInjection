@@ -58,6 +58,7 @@ async function loadReports(){
   try{SP.reports=await fetch("reports.json").then(r=>r.ok?r.json():null)}catch(_){SP.reports=null}
   try{SP.sub=await fetch("subscribe.json").then(r=>r.ok?r.json():null)}catch(_){SP.sub=null}
   try{SP.vault=await fetch("payload-vault.json").then(r=>r.ok?r.json():null)}catch(_){SP.vault=null}
+  try{SP.hub=await fetch("hub.json").then(r=>r.ok?r.json():null)}catch(_){SP.hub=null}
   try{SP.exp=await fetch("exposure.json").then(r=>r.ok?r.json():null)}catch(_){SP.exp=null}
 }
 const KIND_ORDER=["platform","landscape","trends","intel","dossier","intake","report","template"];
@@ -199,7 +200,29 @@ function renderExposure(){
     <h3 class="sect">${esc(t("exp.use"))}</h3><p class="note">${esc(t("exp.use.body"))}</p><p class="links">${Object.entries(M.exports).map(([k,u])=>`<a class="out" href="${esc(u)}" rel="noopener">${esc(k)}</a>`).join("")}</p>
     <p class="note" style="margin-top:18px">${esc(t("exp.caveat"))} ${esc(t("exp.ref"))}</p>`;
 }
-function renderSpaces(){renderMatrix();renderReports();renderTrends();renderTTPs();renderHunting();renderDetection();renderExposure();renderThreatModel();renderLatam()}
+/* ---------- intel hub: per framework family, IOCs, IOAs, attack path and signals (data/intel-hub.json + IOC file + graph) */
+const hubTx=o=>(I18N.lang==="pt"?o.pt:o.en)||o.en||"";
+const srcChips=ids=>(ids||[]).map(s=>`<span class="tchip">${esc(s.replace(/^SRC-/,""))}</span>`).join(" ");
+const detChips=ids=>(ids||[]).map(d=>`<a href="#" class="tchip" data-id="${esc(d)}">${esc(d)}</a>`).join(" ");
+function renderHub(){
+  const box=$("#hubBody");if(!box)return;const H=SP.hub;
+  if(!H){box.innerHTML=`<p class="note">${esc(t("hub.none"))}</p>`;return}
+  const fams=H.families;if(!SP.hubSel||!fams.some(f=>f.id===SP.hubSel))SP.hubSel=fams[0].id;
+  const f=fams.find(x=>x.id===SP.hubSel);
+  const refLink=r=>r.startsWith("DET-")?`<a href="#" class="tchip" data-id="${esc(r)}">${esc(r)}</a>`:`<a class="out tchip" href="${REPO_BLOB}${esc(r)}" rel="noopener">${esc(r.split("/").pop())}</a>`;
+  box.innerHTML=`<p class="note" style="margin:0 0 14px">${esc(t("hub.asof",{day:H.meta.as_of}))} ${esc(hubTx({en:H.meta.caveat_en,pt:H.meta.caveat_pt}))}</p>
+    <div class="rcards hubpick">${fams.map(x=>`<button type="button" class="rcard${x.id===f.id?" on":""}" data-hub="${esc(x.id)}"><span class="eyebrow">${esc(t("hub.card",{iocs:x.iocs.length,ioas:x.ioas.length,recs:x.records.length}))}</span><b>${esc(x.name)}</b></button>`).join("")}</div>
+    <h3 class="sect">${esc(f.name)}</h3><p>${esc(hubTx(f.summary))}</p><p>${(f.tool_ids||[]).map(chipLink).join(" ")}</p>
+    <div class="strip" style="grid-template-columns:repeat(5,1fr)">${stat(nf(f.iocs.length),t("hub.iocs"))}${stat(nf((f.artefacts||[]).length),t("hub.artefacts"))}${stat(nf(f.ioas.length),t("hub.ioas"))}${stat(nf(f.attack_path.length),t("hub.path"))}${stat(nf(f.signals.length),t("hub.signals"))}</div>
+    <h3 class="sect">1 · ${esc(t("hub.iocs"))}</h3>${f.iocs.length?`<div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.ind"))}</th><th>${esc(t("hub.type"))}</th><th>${esc(t("hub.ctx"))}</th><th>${esc(t("hub.window"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.iocs.map(r=>`<tr><td><code>${esc(r.indicator)}</code></td><td class="id">${esc(r.type)}</td><td>${esc(r.context)}</td><td class="id">${esc(r.activity_window)}</td><td>${srcChips([r.source_id])}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("hub.ioc.note"))}</p>`:`<p class="note">${esc(t("hub.ioc.none"))}</p>`}
+    ${(f.artefacts||[]).length?`<h3 class="sect">${esc(t("hub.artefacts"))}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.ind"))}</th><th>${esc(t("hub.type"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.artefacts.map(a=>`<tr><td><code>${esc(a.value)}</code></td><td class="id">${esc(a.kind)}</td><td>${srcChips(a.source_ids)}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("hub.art.note"))}</p>`:""}
+    <h3 class="sect">2 · ${esc(t("hub.ioas"))}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.behaviour"))}</th><th>${esc(t("hub.tele"))}</th><th>${esc(t("hub.det"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.ioas.map(i=>`<tr><td>${esc(hubTx(i))}</td><td class="id">${esc(i.telemetry||"")}</td><td>${detChips(i.detections)||"–"}</td><td>${srcChips(i.source_ids)}</td></tr>`).join("")}</tbody></table></div>
+    <h3 class="sect">3 · ${esc(t("hub.path"))}</h3><ol class="hubpath">${f.attack_path.map(s=>`<li><span class="eyebrow">${esc(t("hub.phase."+s.phase))}${(s.attack||[]).length?" · "+esc(s.attack.join(", ")):""}</span><p>${esc(hubTx(s))}</p><div>${srcChips(s.source_ids)}</div></li>`).join("")}</ol>
+    <h3 class="sect">4 · ${esc(t("hub.signals"))}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.signal"))}</th><th>${esc(t("hub.type"))}</th><th>${esc(t("hub.where"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.signals.map(s=>`<tr><td>${esc(hubTx(s))}</td><td class="id">${esc(t("hub.kind."+s.kind))}</td><td>${(s.refs||[]).map(refLink).join(" ")||"–"}</td><td>${srcChips(s.source_ids)}</td></tr>`).join("")}</tbody></table></div>
+    ${f.records.length?`<h3 class="sect">${esc(t("hub.records"))}</h3><div class="tl">${f.records.map(r=>`<div class="d">${esc(r.date||t("common.undated"))}</div><div class="e" data-id="${esc(r.id)}"><div class="kind">${esc(typeLabel(r.type))}</div><h3>${esc(r.name)}</h3><div style="margin-top:6px">${conf(r.confidence)}</div></div>`).join("")}</div>`:""}`;
+  box.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>{SP.hubSel=b.dataset.hub;renderHub()});
+}
+function renderSpaces(){renderHub();renderMatrix();renderReports();renderTrends();renderTTPs();renderHunting();renderDetection();renderExposure();renderThreatModel();renderLatam()}
 
 /* ---------- Brazil and Latin America: records tagged with a LATAM region, or whose report text names the region */
 const LATAM=new Set(["BR","MX","AR","CL","CO","PE","EC","BO","CR","UY","PY","VE","GT","HN","SV","NI","PA","DO","CU","LATAM"]);

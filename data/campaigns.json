@@ -1461,5 +1461,54 @@
     "source_ids": [
       "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11"
     ]
+  },
+  {
+    "id": "CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC",
+    "type": "campaign",
+    "name": "Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud)",
+    "confidence": "medium",
+    "first_seen": "2026-11",
+    "last_seen": "2026-11",
+    "reported": "2026-12-03",
+    "regions": [
+      "BR"
+    ],
+    "summary": "SpyCloud read the task data of an exposed operator server: an operator ('dj', orders in Portuguese) used an agentic framework that SpyCloud could not tie to ARTEX to break into six ERP and software vendors and take their customers' e-CNPJ certificates and private keys. On 2026-11-03 one certificate obtained a token from a cooperative bank's Pix API, which was used to read 2,170 incoming payments to five companies' accounts, about R$9.23 million received since August. That is the value of payments read, not money stolen. A transfer through a second bank was scripted but held at CONFIRMAR = False pending the operator's approval; no completed transfer is shown.",
+    "source_ids": [
+      "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-AGENTIC-CN-UNIVERSITIES-EDUSRC",
+    "type": "campaign",
+    "name": "Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)",
+    "confidence": "medium",
+    "first_seen": "2026-10",
+    "last_seen": "2026-11",
+    "reported": "2026-12-03",
+    "regions": [
+      "CN"
+    ],
+    "summary": "SpyCloud recovered the full database of an agentic campaign that registered 16 (17 in a later paragraph) Chinese universities and colleges as targets; 15 of the first 16 tasks cite the EduSRC bug-bounty platform. About 39,600 intents in about three and a half weeks and 1,164,389 model calls in 22 active days, 94% to GLM-5.3-Flash and DeepSeek-V4-Flash; farmed free-tier accounts behind a proxy supplied 39.9% of input tokens and 55.4% of calls returned an error. A later task asking for tens of thousands of ID cards was frozen by the agents themselves from 24 to 30 October. The framework is not named.",
+    "source_ids": [
+      "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
+    "type": "campaign",
+    "name": "FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)",
+    "confidence": "high",
+    "first_seen": "2026-10",
+    "last_seen": "2026-12",
+    "reported": "2026-12-05",
+    "regions": [
+      "US",
+      "Global"
+    ],
+    "summary": "FBI PSA I-120526-PSA updates the 13 November ARTEX FLASH: since at least October 2026 actors use ARTEX and other frameworks for agentic attacks from reconnaissance to exfiltration against several critical-infrastructure sectors, including government and law enforcement. Observed: discovery of authentication endpoints (ADFS, Azure AD B2C, Exchange/EWS), Oracle HCM API schema collection, certificate-transparency and subdomain enumeration, Playwright scripts that inspect login flows, password spraying through proxies, LLM gateways such as CLIProxyAPI and New API, and post-exploitation with BLOODALCHEMY, WISP, vshell and AdaptixC2. Fingerprints include 'artex' in user agents (artex-auth-pentest) and sub-agents duplicating each other's requests. 102 IP addresses, listed without per-IP context, are in the IOC file for retro-hunt.",
+    "source_ids": [
+      "SRC-FBI-PSA-20261205-SI"
+    ]
   }
 ]

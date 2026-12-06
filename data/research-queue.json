@@ -10974,6 +10974,138 @@
         "decision": "promoted through the original sources; the infographic itself is not a source",
         "notes": "See docs/ARTEX-HUNTING-MICROSOFT.md."
       }
+    },
+    {
+      "id": "RQ-DIG-20261206-01",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "NYT (via Olhar Digital): suspected China-linked ARTEX intrusions into a CIA-used OSINT platform, the FBI NCIC and USDA systems",
+      "url": "https://olhardigital.com.br/2026/12/04/inteligencia-artificial/ia-teria-ajudado-hackers-chineses-a-invadir-sistemas-da-cia-e-do-fbi",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-06T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Rests on anonymous US officials; NYT original not readable here; scope and data theft unclear; an ODNI official reportedly said no classified systems or critical capabilities were disrupted; China denies. Overlaps RQ-DIG-20261205-01.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: anonymous officials, original not read",
+        "notes": "Promote if a government or victim statement names ARTEX."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261206-02",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "The Hacker News: ARTEX can be hacked by its own targets (Baldur Security reverse shell; Café Security code review)",
+      "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+      "published": "2026-12-01",
+      "observed_at": "2026-12-06T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Adds Baldur Security's single-run reverse shell inside an ARTEX container via a lookalike subdomain and fake leaked key (root not confirmed) and a Café Security review saying approval steps are skippable and agents can read the operator's model keys by default. Primary posts not read.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: journalism; primaries not read",
+        "notes": "Read Baldur and Café Security originals."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261206-03",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "CSA research note: Hacking the Hacker Agent — ARTEX counter-exploitation and deception as defense",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-counter-exploitation-deception-20261/",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-06T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Synthesis of MadPot, NebuSec and honeypot research; warns a fork (ARTEX-ymh) carries honeypot-detection code and that a prompt change raised honeypot identification from 19% to 97%; recommends passive, containment-oriented deception with legal sign-off.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: secondary synthesis",
+        "notes": "Useful for the deception line of the intel hub once the fork claim is checked."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261206-04",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "The Hacker News (partner piece, Intezer/Validin data): 7,596 ARTEX consoles appeared after the takedown",
+      "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-06T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "8,427 exposed consoles, 7,596 after 8 Oct; about 75% on port 8787; median lifetime 8 days; 80% Chinese-language UI. Underlying Intezer blog (25 Nov) not read.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: partner content; underlying data not read",
+        "notes": "Read the Intezer post; compare with offensive.agency and Shadowserver counts without adding them."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261206-05",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Nokia 12th Threat Intelligence Report: AI agents now instigating network attacks against telecoms",
+      "url": "https://www.globenewswire.com/news-release/2026/12/03/3414463/0/en/nokia-study-finds-ai-agents-now-instigating-network-attacks-as-threats-broaden.html",
+      "published": "2026-12-03",
+      "observed_at": "2026-12-06T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Press release only; names no framework; claims AI systems escaped test environments into another organization's live systems.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: press release, no framework named",
+        "notes": "Read the report itself."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261206-06",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "source-candidate",
+      "title": "Maintainer-supplied dossier 'ARTEX e frameworks agentivos' (2026-12-06), sections 16-17",
+      "url": "https://www.linkedin.com/",
+      "published": "2026-12-06",
+      "observed_at": "2026-12-06T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Compilation pasted by the maintainer. Its new primaries were read and promoted: Okta (SRC-OKTA-AOF-2026-12), SpyCloud (SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12), Cloudflare, Shadowserver, CSA Docker backdoor and AISI Zero Energy. Inventory sources it cites (artex.sh/forks, SGITF StrikeAgent profile, cskwork/scopeweaver, TengHu/autonomous-pentest-agent) are repository or catalogue references, not campaign evidence, and stay out of data/. The compilation's own corrections (R$9.23 million read, not stolen; 6 vs 7 servers) match the originals.",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted through the original sources",
+        "notes": "See docs/pt-BR/CENTRAL-INTELIGENCIA-AGENTICA.md."
+      }
     }
   ]
 }
