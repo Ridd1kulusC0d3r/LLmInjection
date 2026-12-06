@@ -81,7 +81,7 @@ def inline(s: str, link: Linker) -> str:
 
     s = re.sub(r"`([^`]+)`", keep, s)
     s = esc(s).replace("&quot;", '"').replace("&#x27;", "'")
-    s = re.sub(r"!\[([^\]]*)\]\(\.\./\.\./assets/(tcem/[\w.-]+\.svg)\)",
+    s = re.sub(r"!\[([^\]]*)\]\(\.\./\.\./assets/(tcem/[\w.-]+\.svg|reports/(?:diamond|attack-path)-[\w.-]+\.svg)\)",
                lambda m: f'<img class="fig" src="{IMG_BASE}{m.group(2)}" alt="{m.group(1)}" loading="lazy">', s)
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", "", s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", lambda m: f'<a class="out" href="{m.group(2)}" rel="noopener">{m.group(1)}</a>', s)
@@ -325,7 +325,10 @@ def page(path: Path, vulns: list[dict], index: list[dict]) -> tuple[str, dict]:
     if hot:
         marker = "\n## 1."
         body = body.replace(marker, "\n" + hot + "\n" + marker, 1) if marker in body else hot + body
-    content, toc = render(body + app, link)
+    body = re.sub(r"<!-- (?:BEGIN|END) cti:[\w-]+ -->\n?", "", body)
+    marker_c = "\n## Apêndice C"
+    body = body.replace(marker_c, app + marker_c, 1) if app and marker_c in body else body + app
+    content, toc = render(body, link)
     rel = path.relative_to(ROOT).as_posix()
     kind = {"dossiers": "Dossiê", "trends": "Tendências da semana"}.get(path.parent.name, "Relatório de inteligência")
     head = re.search(r'<p class="rpt-head">(.*?)</p>', body)

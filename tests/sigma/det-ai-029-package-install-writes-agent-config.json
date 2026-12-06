@@ -1,0 +1,21 @@
+{
+  "rule": "det-ai-029-package-install-writes-agent-config.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "CommandLine": "npm install left-pad"
+    },
+    {
+      "CommandLine": "pip3 install requests"
+    }
+  ],
+  "negative": [
+    {
+      "CommandLine": "npm run build"
+    },
+    {
+      "CommandLine": "python -m venv .venv"
+    }
+  ]
+}

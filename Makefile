@@ -1,4 +1,4 @@
-.PHONY: exposure tcem print test validate build charts readme lint audit check navigator coverage site osint
+.PHONY: exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -31,8 +31,29 @@ lint:
 audit:
 	python3 scripts/audit_graph.py --strict
 
+# CTI analytic layer: diamonds, ACH, PIRs, hunts, IOC/IOA appendices (report blocks + SVGs)
+cti:
+	python3 scripts/cti_model.py
+
+# detection-as-code: Sigma fixtures (needs PyYAML), maturity matrix, STIX 2.1 and MISP exports
+sigma:
+	python3 scripts/sigma_eval.py
+
+maturity:
+	python3 scripts/detection_maturity.py
+
+stix:
+	python3 scripts/export_stix.py
+
+# editable DOCX of the 2026 report (needs pandoc and Playwright)
+docx:
+	python3 scripts/build_report_docx.py
+
 # everything CI runs, in one command
-check: lint test validate audit
+check: lint test validate audit sigma
+	python3 scripts/cti_model.py --check
+	python3 scripts/detection_maturity.py --check
+	python3 scripts/export_stix.py --check
 
 navigator:
 	python3 scripts/build_navigator.py

@@ -1,0 +1,944 @@
+{
+  "meta": {
+    "as_of": "2026-12-06",
+    "method_pt": "Modelo Diamond de Análise de Intrusão (Caltagirone, Pendergast e Betz, 2013): cada evento tem quatro vértices (adversário, capacidade, infraestrutura e vítima) ligados por dois eixos (sociopolítico e tecnológico). Aqui o modelo é aplicado a duas unidades: a ferramenta, que agrega todos os eventos em que ela aparece, e a campanha, que agrega os eventos de um operador. Cada vértice traz as evidências com código Admiralty (confiabilidade da fonte de A a F, credibilidade da informação de 1 a 6). Os julgamentos usam a escala de probabilidade do ICD 203.",
+    "selection_pt": "Top 3 escolhido por regra reproduzível em scripts/cti_model.py (rank_tools e rank_campaigns), não por preferência: ferramentas por número de campanhas e incidentes com aresta uses-tool somado ao número de fontes do registro; campanhas por uso das três ferramentas do top 3 (peso 3 cada), fontes, confiança do registro, ator atribuído e arestas no grafo.",
+    "caveat_pt": "Vértice vazio é lacuna de coleta, não ausência de atividade. Usar a mesma ferramenta não liga atores entre si."
+  },
+  "diamonds": [
+    {
+      "id": "DM-TOOL-ARTEX",
+      "kind": "tool",
+      "subject": "TOOL-ARTEX",
+      "rank": 1,
+      "title": "ARTEX e forks",
+      "short": "ARTEX e forks",
+      "hub": "HUB-ARTEX",
+      "bluf": "Framework público usado ao mesmo tempo por atores estatais (China e Coreia do Norte) e por grupos financeiros. O ARTEX não trouxe técnica nova: comprimiu o tempo entre a credencial exposta e o acesso privilegiado para minutos ou horas. O nome da ferramenta já não serve como assinatura, porque forks, rebrands e uma edição comercial mudam user agent, porta e título.",
+      "adversary": {
+        "text": "Vários operadores sem ligação comprovada entre si. Atribuídos pelo nome: Storm-0940 e Storm-3358 (Microsoft), VAPOR PANDA (CrowdStrike, que diz ser atividade separada da do Storm-0940), Onyx Sleet e Pearl Sleet (Coreia do Norte, Microsoft) e TAG-217 (Recorded Future). Sem nome: grupos de extorsão e clusters de nexo chinês (GTIG), um operador sinofalante multimodelo em 19 mercados (Zscaler) e grupos chineses distintos vistos pelo MadPot (Amazon). A ThreatBook reivindicou a autoria do projeto e vende o ARTEX Pro.",
+        "refs": [
+          "ACTOR-STORM-0940",
+          "ACTOR-STORM-3358",
+          "ACTOR-VAPOR-PANDA",
+          "ACTOR-ONYX-SLEET",
+          "ACTOR-PEARL-SLEET"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+            "credibility": 2,
+            "claim": "Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet e outros integraram o ARTEX; ThreatBook vende ARTEX Pro"
+          },
+          {
+            "source": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+            "credibility": 1,
+            "claim": "VAPOR PANDA usa ARTEX; atividade separada da do Storm-0940"
+          },
+          {
+            "source": "SRC-GTIG-ARTEX-2026-10",
+            "credibility": 2,
+            "claim": "grupos de extorsão e clusters PRC desde agosto de 2026"
+          },
+          {
+            "source": "SRC-AWS-ARTEX-MADPOT-2026-11",
+            "credibility": 3,
+            "claim": "operadores são grupos chineses distintos (confiança moderada da Amazon)"
+          }
+        ]
+      },
+      "capability": {
+        "text": "Um modelo planejador divide o objetivo em intents e agentes executores rodam ferramentas comuns, compartilhando o que acham. Os agentes usam o SDK norma, cujo fetch envia o user agent norma/0.4, e o prompt padrão diz que tudo é pentest autorizado. A IA vem de provedores externos (DeepSeek Flash domina nas instâncias do FBI), com um pool que troca de provedor ou chave quando um falha. A porta de aprovação de comandos é editável e a regra contra exfiltração vem desligada.",
+        "tools": [
+          "TOOL-ARTEX",
+          "TOOL-ANTIFOX"
+        ],
+        "techniques": [
+          "LLMI-T015",
+          "LLMI-T016",
+          "LLMI-T028"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-FBI-FLASH-20261113-ARTEX",
+            "credibility": 1,
+            "claim": "modelos DeepSeek Flash dominam nas instâncias de atacantes"
+          },
+          {
+            "source": "SRC-0XUKI-ARTEX-DESIGN",
+            "credibility": 3,
+            "claim": "leitura de código: porta 8787, aprovação editável, regra de exfiltração desligada"
+          },
+          {
+            "source": "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
+            "credibility": 1,
+            "claim": "user agents que se declaram pentest autorizado na vítima"
+          }
+        ]
+      },
+      "infrastructure": {
+        "text": "Console na TCP 8787 em que o primeiro visitante define a senha de admin. A Spectrum contou 2.335 consoles ofensivos expostos e 47 variantes de ARTEX; o CCCS põe cerca de 46% da infraestrutura ofensiva com IA que observou no ARTEX. Saída por proxies residenciais e de ISP que trocam a cada requisição (mais de 220 IPs num só alvo, Wiz). Intent IDs vêm de uma sequência por instalação que nunca zera e servem para ligar atividade entre proxies, não para identificar operador.",
+        "pivots": [
+          "Intent ID iNNNN crescente: mesma instalação em vítimas diferentes (Wiz)",
+          "Título e porta do console (8787), banner do RuoJi6 atrás de HTTP Basic, ScopeWeaver, Pojun",
+          "user agent norma/0.x e artex-enrich/ nos logs web; desde 23/11 o RuoJi6 usa user agents aleatórios de navegador",
+          "Servidor do operador exposto (Sophos: SimpleHTTPServer na 9999 com registros de tarefa)"
+        ],
+        "ioc_sources": [
+          "SRC-FBI-FLASH-20261113-ARTEX",
+          "SRC-MSFT-STORM-3358-ARTEX",
+          "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11",
+          "SRC-FBI-PSA-20261205-SI",
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-SPECTRUM-SWARM-CHASING",
+            "credibility": 2,
+            "claim": "2.335 consoles expostos, 47 variantes de ARTEX"
+          },
+          {
+            "source": "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+            "credibility": 2,
+            "claim": "cerca de 46% da infraestrutura observada é ARTEX"
+          },
+          {
+            "source": "SRC-WIZ-INTENT-IDS",
+            "credibility": 1,
+            "claim": "intent IDs por instalação ligam atividade entre proxies"
+          },
+          {
+            "source": "SRC-WIZ-AGENTIC-ATTACKS-2026-11",
+            "credibility": 2,
+            "claim": "mais de 220 IPs de proxy contra um só alvo"
+          }
+        ]
+      },
+      "victim": {
+        "text": "Finanças e ativos digitais lideram: cerca de 100 organizações em um mês, 80% financeiras e 75% de pagamento ou cripto, com Sudeste Asiático em destaque (Sophos). Também identidade e nuvem corporativa (Unit 42, Microsoft, Barracuda, Bitrise), fornecedores de TI e software (Wiz), governo (Comissão Europeia, FBI) e o setor financeiro da Coreia do Sul (TAG-217).",
+        "sectors": [
+          "financeiro",
+          "pagamentos e cripto",
+          "nuvem e identidade corporativa",
+          "fornecedores de TI e software",
+          "governo"
+        ],
+        "regions": [
+          "Sudeste Asiático",
+          "Coreia do Sul",
+          "Índia",
+          "Europa",
+          "Estados Unidos",
+          "global"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11",
+            "credibility": 1,
+            "claim": "cerca de 100 organizações, 80% financeiras"
+          },
+          {
+            "source": "SRC-BARRACUDA-ARTEX-2026-11",
+            "credibility": 1,
+            "claim": "cerca de 10 contas de nuvem em 44 horas a partir de chave de fornecedor"
+          },
+          {
+            "source": "SRC-FBI-PSA-20261205-SI",
+            "credibility": 1,
+            "claim": "governo e forças de segurança entre os alvos"
+          }
+        ]
+      },
+      "socio_political": "Uso duplo. Para atores estatais o ARTEX dá escala de espionagem com negação plausível, já que a ferramenta é pública. Para grupos financeiros baixa o custo de entrada: quem não sabe encadear uma intrusão em nuvem passa a conseguir. A disputa entre operadores (SpyCloud viu um operador invadir o servidor de outro) mostra um mercado sem dono.",
+      "technological": "A capacidade se apoia no que a vítima já deixou aberto: credenciais e segredos expostos, páginas de redefinição de senha, APIs sem verificação de assinatura e falhas web conhecidas. A chave de API do provedor de modelo é o recurso que o operador precisa, e a telemetria do provedor é fonte de detecção.",
+      "related": [
+        "CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE",
+        "CAMPAIGN-VAPOR-PANDA-ARTEX",
+        "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA",
+        "CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL",
+        "CAMPAIGN-STORM-3358-ARTEX-FINANCE",
+        "INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11",
+        "INCIDENT-BITRISE-ARTEX-2026-11",
+        "INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN"
+      ],
+      "analysis": {
+        "intelligence": "É a ferramenta com mais operadores, mais vítimas e mais fontes primárias do conjunto. A pergunta de atribuição útil não é quem é o ARTEX, e sim qual instalação: intent ID, console e servidor do operador separam operadores melhor que o nome da ferramenta (ACH-01).",
+        "incident": "Nos casos com linha do tempo publicada, o intervalo entre acesso e dano foi curto: 42 minutos até 57 mil registros de clientes (Okta), menos de três horas até privilégio em nuvem (Storm-0940), 44 horas para encadear cerca de 10 contas de nuvem (Barracuda). Em todos a entrada foi credencial válida ou falha conhecida.",
+        "detection": "O que detecta é o ritmo, não a assinatura: rajadas de shell a partir de processo web (DET-AI-053), spray em cadência de máquina e abuso de service principal (DET-AI-049, DET-AI-050), sondagem de permissões em menos de um segundo (DET-AI-046, DET-AI-047). Assinaturas de user agent (DET-AI-048) ainda pegam o ARTEX original e envelhecem rápido nos forks."
+      },
+      "judgments": [
+        {
+          "text": "Múltiplos operadores independentes usam o ARTEX; não há um ator central coordenando as campanhas.",
+          "likelihood": "muito provável",
+          "confidence": "alta"
+        },
+        {
+          "text": "Detecções baseadas em user agent e título do console vão perder eficácia nos próximos 90 dias, à medida que forks randomizam esses campos.",
+          "likelihood": "provável",
+          "confidence": "moderada"
+        },
+        {
+          "text": "O setor financeiro e de pagamentos segue como o alvo mais frequente das operações com ARTEX no 1º trimestre de 2027.",
+          "likelihood": "provável",
+          "confidence": "moderada"
+        }
+      ],
+      "detections": [
+        "DET-AI-046",
+        "DET-AI-047",
+        "DET-AI-048",
+        "DET-AI-049",
+        "DET-AI-050",
+        "DET-AI-052",
+        "DET-AI-053"
+      ],
+      "hunts": [
+        "HUNT-001",
+        "HUNT-002",
+        "HUNT-003",
+        "HUNT-006"
+      ],
+      "gaps": [
+        "Nenhum hash de binário do ARTEX nas fontes lidas; os IOCs do repositório são IPs, quase todos do FBI.",
+        "Proxies residenciais tornam bloqueio por IP pouco útil; falta correlação por intent ID nas telemetrias comuns.",
+        "Sem visão de quanto do tráfego de forks com user agent aleatório escapa da DET-AI-048."
+      ]
+    },
+    {
+      "id": "DM-TOOL-CAIRN",
+      "kind": "tool",
+      "subject": "TOOL-CAIRN",
+      "rank": 2,
+      "title": "Cairn",
+      "short": "Cairn",
+      "hub": "HUB-CAIRN",
+      "bluf": "Framework de sessões longas e pacientes: um objetivo em linguagem natural e horas de trabalho sozinho no mesmo alvo. Foi a ferramenta do primeiro zero-day achado e explorado por agentes em campo (MONAI Label, Amazon) e aparece sobretudo em crime contra comércio eletrônico e pagamentos.",
+      "adversary": {
+        "text": "Um operador de nexo chinês contra universidades do Leste Asiático (Amazon). Dois clusters da NorForge: AIA0001, sinofalante, atrás de acesso persistente a e-commerce e pagamentos nos EUA, Japão e Austrália; AIA0002, anglófono, carding e roubo de cripto, com base africana inferida. Um operador financeiro de skimming com prompts em chinês (Gambit). CRAFTY FALCON também usa Cairn (CERT-In).",
+        "refs": [],
+        "evidence": [
+          {
+            "source": "SRC-AWS-CAIRN-MONAI",
+            "credibility": 1,
+            "claim": "operador de nexo chinês; agentes acharam e exploraram zero-day no MONAI Label"
+          },
+          {
+            "source": "SRC-NORFORGE-INSIDE-CAIRN",
+            "credibility": 2,
+            "claim": "clusters AIA0001 e AIA0002, mais de 1.100 projetos"
+          },
+          {
+            "source": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+            "credibility": 1,
+            "claim": "operador de skimming com Strix, Cairn e Hermes"
+          }
+        ]
+      },
+      "capability": {
+        "text": "Laço observar-orientar-decidir-agir com agentes especializados num quadro compartilhado. IDs i001, f001, h001 e proj_001 que zeram por projeto. Modelos DeepSeek via OpenRouter; a Okta viu o harness Pi. A Amazon viu 148 ações em 16 horas num Redis aberto, uma campanha de credenciais de 6 horas e um zero-day de path traversal até shell de root.",
+        "tools": [
+          "TOOL-CAIRN"
+        ],
+        "techniques": [
+          "LLMI-T015",
+          "LLMI-T024"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-WIZ-INTENT-IDS",
+            "credibility": 1,
+            "claim": "IDs por projeto que zeram, pequenos e sem lacunas"
+          },
+          {
+            "source": "SRC-OKTA-AOF-2026-12",
+            "credibility": 2,
+            "claim": "DeepSeek via OpenRouter com harness Pi; 9,5 horas até dados bancários"
+          },
+          {
+            "source": "SRC-AWS-CAIRN-MONAI",
+            "credibility": 1,
+            "claim": "148 ações em 16 horas; zero-day no MONAI Label"
+          }
+        ]
+      },
+      "infrastructure": {
+        "text": "Painéis expostos sem autenticação revelam projetos, prompts e saídas do operador (Amazon, NorForge: 14 painéis num cluster, 10 noutro, a maioria na Vultr). Acesso a modelos por OpenRouter. Servidor comprometido de uma universidade usado como proxy para chegar a outra.",
+        "pivots": [
+          "Painel Cairn exposto no rastreador diário (offensive.agency)",
+          "Hospedagem recorrente (Vultr no cluster AIA0002)",
+          "Conta de gateway de modelo (OpenRouter) como ponto de cooperação com o provedor"
+        ],
+        "ioc_sources": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-NORFORGE-INSIDE-CAIRN",
+            "credibility": 2,
+            "claim": "14 e 10 painéis expostos, Vultr"
+          },
+          {
+            "source": "SRC-OFFENSIVE-AGENCY-TRACKER",
+            "credibility": 3,
+            "claim": "painéis Cairn na contagem diária de exposição"
+          }
+        ]
+      },
+      "victim": {
+        "text": "Universidades do Leste Asiático fora da China continental, e-commerce e pagamentos nos EUA, Japão e Austrália (ranqueados por tráfego), comércio africano, uma empresa de TI cujo admin tinha a senha no próprio repositório público (Okta), varejistas com skimmer (Gambit), bancos e fintechs indianos (CERT-In) e organizações japonesas (JPCERT/CC).",
+        "sectors": [
+          "educação e pesquisa",
+          "e-commerce e pagamentos",
+          "varejo",
+          "TI",
+          "financeiro"
+        ],
+        "regions": [
+          "Leste Asiático",
+          "Estados Unidos",
+          "Japão",
+          "Austrália",
+          "África",
+          "Índia"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-JPCERT-AT-2026-0030",
+            "credibility": 3,
+            "claim": "tentativas com Cairn contra organizações japonesas"
+          },
+          {
+            "source": "SRC-CERTIN-CIAD-2026-0058",
+            "credibility": 1,
+            "claim": "Cairn entre as ferramentas da CRAFTY FALCON"
+          }
+        ]
+      },
+      "socio_political": "Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto. O caso das universidades, com alvos fora da China continental, é o único com perfil de coleta de interesse estatal.",
+      "technological": "Paciência em vez de velocidade: o Cairn insiste por horas no mesmo alvo e transforma segredo deixado em repositório público em acesso de admin. A defesa que corta a cadeia é varredura de segredos no próprio código e alerta de uso de chave de pagamento a partir de origem nova.",
+      "related": [
+        "CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES",
+        "CAMPAIGN-NORFORGE-AIA0001-CAIRN",
+        "CAMPAIGN-NORFORGE-AIA0002-CAIRN",
+        "INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY",
+        "INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING",
+        "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA"
+      ],
+      "analysis": {
+        "intelligence": "Ferramenta de nicho criminal com um caso de interesse estatal. Os painéis expostos são a melhor fonte de inteligência sobre ela: mostram objetivos e prompts do operador, coisa que telemetria de vítima não mostra.",
+        "incident": "A NorForge mediu projetos bem-sucedidos em pouco menos de 23 horas em média. O padrão de incidente é lento e insistente, o que dá ao defensor uma janela maior que a do ARTEX, desde que alguém olhe sessões longas contra o mesmo serviço.",
+        "detection": "Há pouca regra pronta (DET-AI-056 para endpoint de admin de plataforma de IA). Os sinais úteis estão em lugares que o SOC costuma não ler: logs do provedor de pagamento, alertas de varredura de segredos e duração de sessão por origem. A HUNT-005 junta os três."
+      },
+      "judgments": [
+        {
+          "text": "O Cairn é usado principalmente por operadores com motivação financeira contra comércio e pagamentos.",
+          "likelihood": "provável",
+          "confidence": "moderada"
+        },
+        {
+          "text": "Novos zero-days em ferramentas de IA e ML expostas serão achados por agentes do tipo Cairn antes de entrarem em catálogos públicos.",
+          "likelihood": "chance equilibrada",
+          "confidence": "baixa"
+        }
+      ],
+      "detections": [
+        "DET-AI-056",
+        "DET-AI-053"
+      ],
+      "hunts": [
+        "HUNT-005"
+      ],
+      "gaps": [
+        "Só um IP de Cairn no arquivo de IOCs (Arctic Wolf); nenhum indicador da Amazon ou da NorForge está no repositório.",
+        "Sem detecção pronta para uso de chave de pagamento de origem nova; depende de log do provedor que poucos coletam."
+      ]
+    },
+    {
+      "id": "DM-TOOL-CYBERSTRIKEAI",
+      "kind": "tool",
+      "subject": "TOOL-CYBERSTRIKEAI",
+      "rank": 3,
+      "title": "CyberStrikeAI",
+      "short": "CyberStrikeAI",
+      "hub": "HUB-CYBERSTRIKEAI",
+      "bluf": "Servidor de C2 em Go no qual um modelo escolhe a ferramenta e um implante simples executa. É o único framework agêntico com intrusão documentada contra vítimas na América Latina nos registros (educação, Kaspersky), e a infraestrutura de console troca de ferramenta sem trocar de dono.",
+      "adversary": {
+        "text": "Nenhum operador nomeado nos casos com vítima. Kaspersky descreve intrusões em educação na África e na América Latina sem atribuição. Elastic liga uma intrusão em AWS a um servidor em Hong Kong. Microsoft viu o operador de uma intrusão num provedor de internet trocar o console CyberStrikeAI por um ARTEX modificado chamado Hounded. A ThreatBook vende uma edição Enterprise.",
+        "refs": [],
+        "evidence": [
+          {
+            "source": "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+            "credibility": 2,
+            "claim": "intrusões em educação na África e América Latina, sem atribuição"
+          },
+          {
+            "source": "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+            "credibility": 2,
+            "claim": "console CyberStrikeAI substituído por ARTEX Hounded"
+          },
+          {
+            "source": "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+            "credibility": 2,
+            "claim": "ThreatBook oferece CyberStrikeAI Enterprise Edition"
+          }
+        ]
+      },
+      "capability": {
+        "text": "Kaspersky: entrada por SQL Server comprometido, persistência, reconhecimento de domínio, dump de credenciais, DCSync e movimento lateral até admin de domínio. Elastic: 56 requisições de user data de EC2 em 141 ms e um SendCommand do SSM dois segundos depois de ler um SecureString. Microsoft: registros de assinantes consultados sete minutos após o primeiro comando e shells PHP em três servidores em 13 minutos.",
+        "tools": [
+          "TOOL-CYBERSTRIKEAI"
+        ],
+        "techniques": [
+          "LLMI-T015",
+          "LLMI-T028"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+            "credibility": 2,
+            "claim": "56 chamadas em 141 ms; Elastic não prova que um LLM decidiu"
+          },
+          {
+            "source": "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+            "credibility": 2,
+            "claim": "DCSync e movimento lateral até admin de domínio"
+          }
+        ]
+      },
+      "infrastructure": {
+        "text": "Página do CyberStrikeAI na porta 8080 com certificado autoassinado compartilhado entre servidores (Elastic), o que permite pivô por certificado. Console contatado por hosts da vítima e depois reaproveitado para o ARTEX Hounded, com domínio associado (Microsoft). O CCCS atribui cerca de 28% da infraestrutura ofensiva com IA que observou ao CyberStrikeAI.",
+        "pivots": [
+          "Certificado autoassinado compartilhado na 8080 (três IPs na mesma faixa, Elastic)",
+          "Mesmo IP de console trocando de CyberStrikeAI para ARTEX Hounded (Microsoft)",
+          "user agent AK47-HTTP-Probe/1.0 (Arctic Wolf)"
+        ],
+        "ioc_sources": [
+          "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+          "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+            "credibility": 1,
+            "claim": "certificado autoassinado compartilhado na 8080"
+          },
+          {
+            "source": "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+            "credibility": 2,
+            "claim": "cerca de 28% da infraestrutura observada"
+          }
+        ]
+      },
+      "victim": {
+        "text": "Educação na África e na América Latina (países não nomeados), quatro contas AWS, um provedor de internet com dados de assinantes, organizações japonesas, bancos e fintechs indianos (CERT-In) e um caso em Kubernetes visto dos dois lados (Wiz).",
+        "sectors": [
+          "educação",
+          "telecom e provedores de internet",
+          "nuvem",
+          "financeiro"
+        ],
+        "regions": [
+          "América Latina",
+          "África",
+          "Japão",
+          "Índia",
+          "global"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+            "credibility": 2,
+            "claim": "vítimas em educação na América Latina"
+          },
+          {
+            "source": "SRC-WIZ-AGENTIC-ATTACKS-2026-11",
+            "credibility": 2,
+            "claim": "caso em AWS e EKS visto da vítima e do diretório do operador"
+          }
+        ]
+      },
+      "socio_political": "Sem atribuição de Estado nos casos lidos. Alvos com dados de massa (assinantes, alunos) e credenciais de nuvem sugerem coleta para revenda ou acesso inicial, mas isso é inferência do analista.",
+      "technological": "A separação entre o cérebro (modelo no servidor) e o executor (implante burro) deixa o host da vítima sem nenhum artefato de IA: o que se vê é um implante comum seguindo ordens rápido demais. A detecção vem de cadência e da infraestrutura de C2, não do conteúdo.",
+      "related": [
+        "CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM",
+        "INCIDENT-CYBERSTRIKEAI-AWS-2026-10",
+        "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12",
+        "INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10",
+        "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA"
+      ],
+      "analysis": {
+        "intelligence": "É a ferramenta mais relevante para quem defende organizações na América Latina, por ser a única com vítimas regionais documentadas. A troca de console para ARTEX Hounded mostra que operador e infraestrutura persistem quando a ferramenta muda.",
+        "incident": "Os três casos com tempo medido (Elastic, Microsoft, Kaspersky) mostram coleta e movimento lateral em paralelo, com troca de conta, porta e rota a cada falha. O primeiro alerta costuma vir tarde, porque cada ação isolada é comum.",
+        "detection": "Rajadas sub-segundo na nuvem (DET-AI-046), processo web abrindo shell (DET-AI-053) e retro-hunt da infraestrutura no arquivo de IOCs. Falta regra para consulta em massa a banco de assinantes logo após o primeiro acesso."
+      },
+      "judgments": [
+        {
+          "text": "O mesmo operador continuará trocando de framework mantendo a infraestrutura; pivô por certificado e IP rende mais que o nome da ferramenta.",
+          "likelihood": "provável",
+          "confidence": "moderada"
+        },
+        {
+          "text": "Haverá novo caso público de intrusão com framework agêntico contra vítima na América Latina até o fim do 1º trimestre de 2027.",
+          "likelihood": "provável",
+          "confidence": "baixa"
+        }
+      ],
+      "detections": [
+        "DET-AI-046",
+        "DET-AI-047",
+        "DET-AI-053"
+      ],
+      "hunts": [
+        "HUNT-001",
+        "HUNT-003"
+      ],
+      "gaps": [
+        "Kaspersky não nomeia países nem setores específicos dentro de educação; impacto no Brasil não demonstrado nas fontes consultadas.",
+        "Elastic não consegue provar que um LLM tomou as decisões no caso AWS."
+      ]
+    },
+    {
+      "id": "DM-CAMP-CRAFTY-FALCON",
+      "kind": "campaign",
+      "subject": "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA",
+      "rank": 1,
+      "title": "CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia",
+      "short": "CRAFTY FALCON",
+      "bluf": "Única campanha do conjunto que usa as três ferramentas do top 3 (mais o PentAGI) e mira dinheiro, não dados: chama APIs de pagamento e desembolso a partir da infraestrutura allowlistada da própria vítima, testa com microtransferências e leva o dinheiro para contas de laranja. O padrão se transporta para Pix e APIs bancárias brasileiras.",
+      "adversary": {
+        "text": "CRAFTY FALCON é o nome de rastreamento do CERT-In. A fonte não dá nexo, nacionalidade nem ligação com outros grupos. Entidades que já tinham corrigido foram atacadas de novo, sinal de operador persistente e com lista de alvos própria.",
+        "refs": [],
+        "evidence": [
+          {
+            "source": "SRC-CERTIN-CIAD-2026-0058",
+            "credibility": 1,
+            "claim": "aviso crítico CIAD-2026-0058 de 04/11/2026; reataque a entidades já corrigidas"
+          }
+        ]
+      },
+      "capability": {
+        "text": "ARTEX, PentAGI, Cairn e CyberStrikeAI. Engenharia reversa do código da aplicação para achar as chamadas de pagamento, uso das APIs de pagamento e desembolso, testes de microvalor, adulteração de logs e de ferramentas de endpoint.",
+        "tools": [
+          "TOOL-ARTEX",
+          "TOOL-PENTAGI",
+          "TOOL-CAIRN",
+          "TOOL-CYBERSTRIKEAI"
+        ],
+        "techniques": [
+          "LLMI-T015"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-CERTIN-CIAD-2026-0058",
+            "credibility": 2,
+            "claim": "quatro frameworks agênticos; microtransferências e contas de laranja"
+          },
+          {
+            "source": "SRC-THN-CERTIN-CRAFTY-FALCON",
+            "credibility": 3,
+            "claim": "repercussão do aviso do CERT-In"
+          }
+        ]
+      },
+      "infrastructure": {
+        "text": "A infraestrutura que importa é a da vítima: as chamadas saem de servidores allowlistados pelo provedor de pagamento, então a allowlist por IP não protege. Nenhum indicador do atacante foi publicado nas fontes lidas.",
+        "pivots": [
+          "Chamada de API de pagamento de servidor allowlistado fora do fluxo da aplicação",
+          "Contas de destino novas recebendo valores pequenos e repetidos antes do valor alto"
+        ],
+        "ioc_sources": [],
+        "evidence": [
+          {
+            "source": "SRC-CERTIN-CIAD-2026-0058",
+            "credibility": 2,
+            "claim": "uso da infraestrutura allowlistada da vítima"
+          }
+        ]
+      },
+      "victim": {
+        "text": "NBFCs, fintechs, agregadores de pagamento e plataformas de cripto na Índia.",
+        "sectors": [
+          "bancos e NBFCs",
+          "fintech",
+          "pagamentos",
+          "cripto"
+        ],
+        "regions": [
+          "Índia"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-CERTIN-CIAD-2026-0058",
+            "credibility": 1,
+            "claim": "setores-alvo listados no aviso"
+          }
+        ]
+      },
+      "socio_political": "Motivo financeiro direto: saque, não extorsão nem espionagem. O aviso crítico de um CERT nacional indica impacto sistêmico no setor.",
+      "technological": "A IA encurta a parte cara do golpe, que é entender o código da aplicação e a API de pagamento de cada vítima. A partir daí o ataque é uma transação válida, e só controles de negócio (limite, beneficiário novo, aprovação humana) param o dinheiro.",
+      "related": [
+        "TOOL-ARTEX",
+        "TOOL-CAIRN",
+        "TOOL-CYBERSTRIKEAI",
+        "TOOL-PENTAGI"
+      ],
+      "analysis": {
+        "intelligence": "Valor alto para o setor financeiro brasileiro: o mesmo desenho aparece no caso da SpyCloud com token de API Pix de uma cooperativa e transferência roteirizada e retida para aprovação. A atribuição é fraca (só o nome do CERT-In), o que a ACH-02 deixa explícito.",
+        "incident": "Sem linha do tempo pública por vítima. O reataque a quem já tinha corrigido sugere que a correção técnica não removeu o acesso nem as credenciais já roubadas.",
+        "detection": "Nenhuma detecção do repositório cobre o elo final. A HUNT-004 propõe olhar logs do provedor de pagamento: chamada fora do fluxo da aplicação, beneficiário novo com microvalores e adulteração de log no mesmo host."
+      },
+      "judgments": [
+        {
+          "text": "Campanhas com o mesmo desenho (API de pagamento chamada da infraestrutura da vítima) vão atingir instituições fora da Índia, inclusive no Brasil via APIs Pix e Open Finance.",
+          "likelihood": "provável",
+          "confidence": "baixa"
+        },
+        {
+          "text": "CRAFTY FALCON é um ator financeiro independente, e não um grupo estatal conhecido rebatizado.",
+          "likelihood": "chance equilibrada",
+          "confidence": "baixa"
+        }
+      ],
+      "detections": [
+        "DET-AI-053"
+      ],
+      "hunts": [
+        "HUNT-004",
+        "HUNT-001"
+      ],
+      "gaps": [
+        "Sem IOCs do atacante, sem número de vítimas e sem valores nas fontes lidas.",
+        "O aviso completo do CERT-In não tem tradução de TTPs para ATT&CK; o mapeamento aqui é do analista."
+      ],
+      "killchain": [
+        {
+          "phase": "recon",
+          "attack": [
+            "T1592"
+          ],
+          "pt": "Engenharia reversa do código da aplicação para achar as chamadas de pagamento"
+        },
+        {
+          "phase": "execution",
+          "attack": [
+            "T1059"
+          ],
+          "pt": "Frameworks agênticos rodando no servidor allowlistado da vítima"
+        },
+        {
+          "phase": "defense-evasion",
+          "attack": [
+            "T1070",
+            "T1562.001"
+          ],
+          "pt": "Adulteração de logs e de ferramentas de endpoint"
+        },
+        {
+          "phase": "impact",
+          "attack": [
+            "T1657"
+          ],
+          "pt": "Chamadas à API de pagamento, microtransferências de teste e envio a contas de laranja"
+        }
+      ]
+    },
+    {
+      "id": "DM-CAMP-STORM-0940",
+      "kind": "campaign",
+      "subject": "CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE",
+      "rank": 2,
+      "title": "Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup",
+      "short": "Storm-0940 (ConnectWise)",
+      "bluf": "Ator alinhado ao Estado chinês que entregou ao ARTEX a parte repetitiva de uma intrusão em identidade e nuvem: varredura, password spray e abuso de OAuth, 24 horas por dia. Chegou a acesso privilegiado em nuvem em menos de três horas em alguns casos, e a Microsoft o aponta como autor do comprometimento do ConnectWise Cloud Backup, que atingiu centenas de organizações.",
+      "adversary": {
+        "text": "Storm-0940, alinhado ao Estado chinês, ativo desde 2021 (Microsoft). O GTIG descreve atividade sobreposta como UNC7228; a Wiz vê sobreposição em ataques a fornecedores de TI. A autoria do caso ConnectWise é avaliação da Microsoft.",
+        "refs": [
+          "ACTOR-STORM-0940"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-MSFT-STORM-0940-ARTEX",
+            "credibility": 2,
+            "claim": "Storm-0940 usou ARTEX; autoria do caso ConnectWise é avaliação"
+          },
+          {
+            "source": "SRC-GTIG-ARTEX-2026-10",
+            "credibility": 3,
+            "claim": "UNC7228 sobreposto ao Storm-0940"
+          },
+          {
+            "source": "SRC-WIZ-ARTEX-VENDORS",
+            "credibility": 3,
+            "claim": "sobreposição em ataques a fornecedores de TI e software"
+          }
+        ]
+      },
+      "capability": {
+        "text": "ARTEX para varredura contínua, password spray (327 contas em oito organizações de 10 a 14/10/2026) e abuso de aplicação OAuth. Aplicações que se atribuem Global Administrator. Atividade posterior acelerada por IA no Microsoft Graph.",
+        "tools": [
+          "TOOL-ARTEX"
+        ],
+        "techniques": [
+          "LLMI-T015"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-MSFT-STORM-0940-ARTEX",
+            "credibility": 1,
+            "claim": "327 contas, oito organizações, menos de três horas até privilégio"
+          },
+          {
+            "source": "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+            "credibility": 2,
+            "claim": "app se atribui Global Administrator"
+          }
+        ]
+      },
+      "infrastructure": {
+        "text": "IPs de sign-in e de atividade no Graph em ambientes de clientes do ConnectWise, publicados pelo FBI a partir da Microsoft. Consoles ARTEX expostos medidos pela Censys são da ferramenta, não deste ator.",
+        "pivots": [
+          "Faixa 144.172.64[.]0/24 nos IOCs do FBI",
+          "Sign-ins de service principal de um IP com falhas 7000215/7000222 e depois sucesso"
+        ],
+        "ioc_sources": [
+          "SRC-FBI-FLASH-20261113-ARTEX"
+        ],
+        "ioc_filter": "Storm-0940",
+        "evidence": [
+          {
+            "source": "SRC-FBI-FLASH-20261113-ARTEX",
+            "credibility": 1,
+            "claim": "IPs da campanha ConnectWise, via Microsoft"
+          }
+        ]
+      },
+      "victim": {
+        "text": "Identidade e nuvem corporativa: 327 contas em oito organizações; clientes do ConnectWise Cloud Backup (centenas de organizações segundo a Microsoft, mais de 2.250 tenants com tentativas de login segundo o FBI). A Microsoft lembra que aplicação afetada não significa dado acessado.",
+        "sectors": [
+          "provedores de serviço gerenciado e backup",
+          "clientes corporativos de nuvem",
+          "fornecedores de TI"
+        ],
+        "regions": [
+          "global"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-FBI-FLASH-20261113-ARTEX",
+            "credibility": 1,
+            "claim": "mais de 2.250 tenants com tentativas de login"
+          },
+          {
+            "source": "SRC-MSFT-STORM-0940-ARTEX",
+            "credibility": 2,
+            "claim": "centenas de organizações afetadas"
+          }
+        ]
+      },
+      "socio_political": "Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a centenas de clientes de uma vez. O alvo é a relação de confiança, não uma vítima específica.",
+      "technological": "Identidade é a superfície: spray em ritmo de máquina, consentimento OAuth e service principals. A IA não inventou nada; tirou o descanso do atacante.",
+      "related": [
+        "ACTOR-STORM-0940",
+        "TOOL-ARTEX",
+        "CAMPAIGN-ARTEX-IT-SOFTWARE-VENDORS"
+      ],
+      "analysis": {
+        "intelligence": "Primeiro caso público em que um framework agêntico aparece na raiz de um comprometimento de cadeia de suprimentos com centenas de vítimas. Perfil completo em LLMI-PA-STORM-0940.",
+        "incident": "Do primeiro login bem-sucedido ao privilégio em nuvem: menos de três horas em alguns casos. Quem tem ConnectWise Cloud Backup deve rever consentimentos e credenciais de aplicação criados em outubro de 2026.",
+        "detection": "DET-AI-049 (spray em cadência de máquina) e DET-AI-050 (service principal que adiciona credencial e concede papel a si mesmo na mesma hora). A emulação da Mitigant mostrou que enumeração de SQS não aparece no CloudTrail sem eventos de dados ligados."
+      },
+      "judgments": [
+        {
+          "text": "Storm-0940 foi o autor do comprometimento do ConnectWise Cloud Backup.",
+          "likelihood": "provável",
+          "confidence": "moderada"
+        },
+        {
+          "text": "Novos ataques de cadeia de suprimentos via fornecedores de serviço gerenciado usarão frameworks agênticos na fase de identidade.",
+          "likelihood": "muito provável",
+          "confidence": "moderada"
+        }
+      ],
+      "detections": [
+        "DET-AI-046",
+        "DET-AI-047",
+        "DET-AI-049",
+        "DET-AI-050",
+        "DET-AI-051"
+      ],
+      "hunts": [
+        "HUNT-002",
+        "HUNT-003"
+      ],
+      "gaps": [
+        "A autoria do caso ConnectWise vem só da Microsoft.",
+        "Sem modelo de IA atribuído ao ator; sem detalhes do que foi coletado nos tenants."
+      ],
+      "killchain": [
+        {
+          "phase": "recon",
+          "attack": [
+            "T1595"
+          ],
+          "pt": "Varredura contínua com ARTEX"
+        },
+        {
+          "phase": "initial-access",
+          "attack": [
+            "T1110.003",
+            "T1078.004"
+          ],
+          "pt": "Password spray contra 327 contas em oito organizações"
+        },
+        {
+          "phase": "persistence",
+          "attack": [
+            "T1098.001"
+          ],
+          "pt": "Credencial adicionada a aplicação OAuth"
+        },
+        {
+          "phase": "privilege-escalation",
+          "attack": [
+            "T1098.003"
+          ],
+          "pt": "Aplicação que se atribui Global Administrator; privilégio em menos de três horas"
+        },
+        {
+          "phase": "collection",
+          "attack": [
+            "T1530",
+            "T1114.002"
+          ],
+          "pt": "Atividade acelerada no Microsoft Graph em ambientes de clientes do ConnectWise"
+        }
+      ]
+    },
+    {
+      "id": "DM-CAMP-VAPOR-PANDA",
+      "kind": "campaign",
+      "subject": "CAMPAIGN-VAPOR-PANDA-ARTEX",
+      "rank": 3,
+      "title": "VAPOR PANDA: espionagem global com ARTEX",
+      "short": "VAPOR PANDA",
+      "bluf": "Ator de nexo chinês que usou agentes planejador e executores do ARTEX, sobretudo com DeepSeek, para ir do acesso inicial ao movimento lateral em pelo menos 14 países em 11 dias, com pós-exploração confirmada em nove organizações. O humano só decidiu nos pontos de escolha.",
+      "adversary": {
+        "text": "VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial.",
+        "refs": [
+          "ACTOR-VAPOR-PANDA"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+            "credibility": 1,
+            "claim": "VAPOR PANDA, nexo China, separado do Storm-0940"
+          }
+        ]
+      },
+      "capability": {
+        "text": "ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão.",
+        "tools": [
+          "TOOL-ARTEX"
+        ],
+        "techniques": [
+          "LLMI-T015",
+          "LLMI-T028"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+            "credibility": 1,
+            "claim": "web shells, senhas de admin de domínio, movimento lateral"
+          }
+        ]
+      },
+      "infrastructure": {
+        "text": "Os registros do repositório não trazem a infraestrutura da campanha. É a principal lacuna deste diamante.",
+        "pivots": [],
+        "ioc_sources": [],
+        "evidence": []
+      },
+      "victim": {
+        "text": "Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros.",
+        "sectors": [
+          "não detalhado"
+        ],
+        "regions": [
+          "global (14+ países)"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+            "credibility": 1,
+            "claim": "14 países, nove organizações, 11 dias"
+          }
+        ]
+      },
+      "socio_political": "Espionagem em escala. Usar ferramenta pública dá ao operador estatal a mesma assinatura de criminosos comuns, o que dificulta atribuição e resposta diplomática.",
+      "technological": "O ganho é paralelismo: um operador conduz várias intrusões ao mesmo tempo, porque os agentes fazem o trabalho entre as decisões.",
+      "related": [
+        "ACTOR-VAPOR-PANDA",
+        "TOOL-ARTEX"
+      ],
+      "analysis": {
+        "intelligence": "Caso mais limpo de ator estatal com ARTEX: fonte única, mas de grau A e com confirmação de pós-exploração. Serve de linha de base para medir se outros grupos chineses seguem o mesmo modelo de supervisão humana mínima.",
+        "incident": "Onze dias para 14 países é ritmo de campanha automatizada. As nove pós-explorações confirmadas passaram por web shell e credencial de admin de domínio, etapas que um EDR comum registra.",
+        "detection": "Web shell e shell a partir de processo web (DET-AI-053), extração de credencial de domínio e movimento lateral. A HUNT-007 procura a sequência completa num intervalo curto, que é o que diferencia agente de operador humano."
+      },
+      "judgments": [
+        {
+          "text": "VAPOR PANDA mantém o uso de frameworks agênticos em novas campanhas de espionagem.",
+          "likelihood": "muito provável",
+          "confidence": "moderada"
+        },
+        {
+          "text": "A supervisão humana apenas nos pontos de decisão é o modelo operacional padrão de atores estatais chineses com agentes.",
+          "likelihood": "provável",
+          "confidence": "baixa"
+        }
+      ],
+      "detections": [
+        "DET-AI-053"
+      ],
+      "hunts": [
+        "HUNT-007",
+        "HUNT-001"
+      ],
+      "gaps": [
+        "Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.",
+        "Fonte única (CrowdStrike); nenhuma confirmação independente lida."
+      ],
+      "killchain": [
+        {
+          "phase": "initial-access",
+          "attack": [
+            "T1190"
+          ],
+          "pt": "Do acesso inicial em diante conduzido por agentes executores"
+        },
+        {
+          "phase": "persistence",
+          "attack": [
+            "T1505.003"
+          ],
+          "pt": "Web shells escritas pelos agentes"
+        },
+        {
+          "phase": "credential-access",
+          "attack": [
+            "T1003"
+          ],
+          "pt": "Senhas de administrador de domínio"
+        },
+        {
+          "phase": "lateral-movement",
+          "attack": [
+            "T1021"
+          ],
+          "pt": "Movimento lateral com credenciais de domínio"
+        }
+      ]
+    }
+  ]
+}

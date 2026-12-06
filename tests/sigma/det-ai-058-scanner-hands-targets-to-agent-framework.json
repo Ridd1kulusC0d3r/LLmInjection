@@ -1,0 +1,24 @@
+{
+  "rule": "det-ai-058-scanner-hands-targets-to-agent-framework.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "dst_port": 8787,
+      "cs-method": "POST",
+      "c-uri": "/api/tasks"
+    }
+  ],
+  "negative": [
+    {
+      "dst_port": 8787,
+      "cs-method": "GET",
+      "c-uri": "/api/tasks"
+    },
+    {
+      "dst_port": 443,
+      "cs-method": "POST",
+      "c-uri": "/api/tasks"
+    }
+  ]
+}

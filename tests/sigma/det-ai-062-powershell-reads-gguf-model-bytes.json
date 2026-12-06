@@ -1,0 +1,21 @@
+{
+  "rule": "det-ai-062-powershell-reads-gguf-model-bytes.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell -c [IO.File]::ReadAllBytes('C:\\models\\q4.gguf')"
+    }
+  ],
+  "negative": [
+    {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell -c Get-ChildItem C:\\models\\*.gguf"
+    },
+    {
+      "Image": "C:\\Tools\\llama-server.exe",
+      "CommandLine": "llama-server -m q4.gguf"
+    }
+  ]
+}

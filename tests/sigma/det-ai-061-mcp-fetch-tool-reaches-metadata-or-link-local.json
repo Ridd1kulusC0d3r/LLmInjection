@@ -1,0 +1,27 @@
+{
+  "rule": "det-ai-061-mcp-fetch-tool-reaches-metadata-or-link-local.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "CommandLine": "node /opt/mcp/node_modules/@modelcontextprotocol/server-fetch/dist/index.js",
+      "DestinationIp": "169.254.169.254"
+    },
+    {
+      "CommandLine": "python -m mcp_server_fetch",
+      "DestinationHostname": "metadata.google.internal",
+      "DestinationIp": "10.0.0.2"
+    }
+  ],
+  "negative": [
+    {
+      "CommandLine": "python -m mcp_server_fetch",
+      "DestinationIp": "93.184.216.34",
+      "DestinationHostname": "example.com"
+    },
+    {
+      "CommandLine": "/usr/sbin/avahi-daemon",
+      "DestinationIp": "169.254.10.10"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ brp.IMG_BASE = (Path(__file__).resolve().parents[1] / "assets").as_uri() + "/"
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports" / "intel" / "2026-11-20-vulnerabilidades-e-incidentes-ia.md"
 ART = ROOT / "assets" / "report-art"
-CUT = "2026-11-20"
+CUT = "2026-12-06"
 CODE = "LLMI-RI-2026-11-20"
 TITLE = "Ameaças a sistemas de IA"
 SUB = "Vulnerabilidades, incidentes e operações com agentes em 2026"
@@ -123,7 +123,9 @@ class Doc:
         self.n = 0
 
     def render(self, md: str) -> str:
+        md = re.sub(r"<!-- (?:BEGIN|END) cti:[\w-]+ -->\n?", "", md)
         out, _ = brp.render(md, self.link)
+        out = out.replace('src="../assets/', f'src="{(ROOT / "assets").as_uri()}/')
         out = re.sub(r'<h2 id="([^"]+)">', r'<h3 class="h2" id="\1">', out).replace("</h2>", "</h3>")
         return out
 
@@ -305,7 +307,7 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
 <header class="cv-top"><span>LLMINJECTION · INTELIGÊNCIA DE AMEAÇAS</span><span class="tlp">TLP:CLEAR</span></header>
 <div class="cv-title"><div class="cv-kicker">Relatório de inteligência de ameaças · 2026</div><h1>{TITLE}</h1><p>{SUB}</p></div>
 {art("enxame", "cv-monster")}
-<footer class="cv-foot"><div><b>{CODE}</b> · v2.1</div><div>Corte {CUT}</div><div>Mapa: atores com campanhas em 2026 e as ferramentas agênticas que usaram</div></footer>
+<footer class="cv-foot"><div><b>{CODE}</b> · v3.0</div><div>Corte {CUT}</div><div>Mapa: atores com campanhas em 2026 e as ferramentas agênticas que usaram</div></footer>
 </body></html>"""
     (out / "cover.html").write_text(cover, encoding="utf-8")
 
@@ -428,6 +430,18 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     dbody = re.sub(r"<span class=\"conf conf-\w+\">(.*?)</span>", r"\1", dbody)
     B.append(doc.render(dbody))
 
+    # CTI analytic layer (v3.0): diamonds, attack path, ACH, PIRs and hunts
+    B.append(doc.opener("sdmt", "07", "Diamond Model: ferramentas", "ARTEX, Cairn e CyberStrikeAI: adversário, capacidade, infraestrutura e vítima, com evidência graduada e o que fazer com cada vértice."))
+    B.append(doc.render(md_section(md, "Diamond Model: as três ferramentas")))
+    B.append(doc.opener("sdmc", "07", "Diamond Model: campanhas", "CRAFTY FALCON, Storm-0940 e VAPOR PANDA: saque, cadeia de suprimentos e espionagem em escala."))
+    B.append(doc.render(md_section(md, "Diamond Model: as três campanhas")))
+    B.append(doc.opener("satk", "07", "Attack path e perfis de ataque", "Onde as seis unidades se repetem, onde as fontes calam e qual controle corta cada fronteira."))
+    B.append(doc.render(md_section(md, "Attack path")))
+    B.append(doc.opener("sach", "07", "Hipóteses concorrentes e red team", "Quem opera o ARTEX, o que a IA dá ao atacante e quem é a CRAFTY FALCON, com matriz de Heuer e vieses declarados."))
+    B.append(doc.render(md_section(md, "Análise de hipóteses")))
+    B.append(doc.opener("spir", "07", "PIRs e pacotes de caça", "O que a coleta precisa responder, para quem, e sete caçadas ligadas aos diamantes."))
+    B.append(doc.render(md_section(md, "Requisitos de inteligência")))
+
     # 07 threat modeling
     B.append(doc.opener("s07", "07", "Modelagem de ameaças", "Ativos, fronteiras de confiança e os cenários de abuso que mais se repetem em stacks de IA.", "mimico"))
     B.append(doc.render(md_section(md, "Threat modeling")))
@@ -531,6 +545,11 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     B.append(doc.render("| CVE | Produto | Falha | Sev. | Corrigida em | KEV | Relação com IA |\n| --- | --- | --- | --- | --- | --- | --- |\n" + "\n".join(
         f"| {', '.join(i for i in v['identifiers'] if i.startswith('CVE-'))} | {brp._cell(v['package']) if hasattr(brp, '_cell') else v['package']} | {v['name'].replace('|', '/')} | {v.get('severity', '')} | {(', '.join(v.get('patched') or []) or '—').replace('|', '/')} | {v.get('kev_added', '')} | {rel_pt.get(v.get('ai_relation', 'ai-software'))} |" for v in cves)))
 
+    B.append(doc.opener("sappC", "C", "Apêndice C: IOCs com ciclo de vida", "Indicadores das ferramentas agênticas com última atividade, validade e status; expirado serve para caça, não para bloqueio."))
+    B.append(doc.render(md.split("## Apêndice C. IOCs com ciclo de vida", 1)[1].split("## Apêndice D", 1)[0] if "## Apêndice C" in md else ""))
+    B.append(doc.opener("sappD", "D", "Apêndice D: IOAs e TTPs por família", "Comportamentos que continuam valendo quando o operador troca IP, fork ou user agent."))
+    B.append(doc.render(md.split("## Apêndice D. IOAs e TTPs por família", 1)[1] if "## Apêndice D" in md else ""))
+
     body = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{css}</style></head><body class="doc">{''.join(B)}</body></html>"""
     pages = toc_pages or {}
     toc = "".join(f'<li><span class="tn">{esc(n)}</span><span class="tt">{esc(t)}</span><span class="dots"></span><span class="tp">{pages.get(k, "")}</span></li>' for k, n, t in doc.toc)
@@ -539,7 +558,7 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     (out / "toc-keys.json").write_text(json.dumps([k for k, _, _ in doc.toc]), encoding="utf-8")
 
     # ---------- back cover ----------
-    (out / "back.html").write_text(back_cover(css, K, CODE, "v2.1"), encoding="utf-8")
+    (out / "back.html").write_text(back_cover(css, K, CODE, "v3.0"), encoding="utf-8")
 
 
 def build_dossier(md_path: Path, out: Path, toc_pages: dict[str, int] | None = None) -> None:

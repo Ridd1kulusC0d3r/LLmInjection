@@ -1,0 +1,25 @@
+{
+  "rule": "det-ai-056-ai-platform-sensitive-endpoint.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "cs-method": "POST",
+      "cs-uri-stem": "/guardrails/test_custom_code"
+    },
+    {
+      "cs-method": "GET",
+      "cs-uri-stem": "/api/v1/validate/code"
+    }
+  ],
+  "negative": [
+    {
+      "cs-method": "GET",
+      "cs-uri-stem": "/guardrails/test_custom_code"
+    },
+    {
+      "cs-method": "POST",
+      "cs-uri-stem": "/chat/completions"
+    }
+  ]
+}

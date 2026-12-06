@@ -2,6 +2,18 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-06 — CTI analytic layer and report v3.0
+
+No new facts entered the graph. Every claim in the new files comes from records already in `data/` and was re-checked against them.
+
+- **Diamond Model** (`data/diamond-model.json`): six diamonds. Tools ARTEX, Cairn and CyberStrikeAI ranked by graph degree (38, 8, 7); campaigns CRAFTY FALCON, Storm-0940/ConnectWise and VAPOR PANDA ranked by a stated formula (19, 13, 13). `scripts/cti_model.py --check` fails if the diamonds stop matching the formula. Each vertex carries evidence with an Admiralty code; judgments use ICD 203 terms only.
+- **ACH** (`data/ach.json`): ACH-01 (who runs ARTEX → many independent operators), ACH-02 (what agents add → speed and scale), ACH-03 (CRAFTY FALCON → open; state actor weakly disfavoured). The check fails if the written conclusion contradicts the weighted matrix.
+- **PIRs** (`data/pirs.json`, six) and **hunt packages** (`data/hunts.json`, seven). HUNT-004 (payment API from allow-listed infrastructure) has no detection: declared gap.
+- **IOC lifecycle**: 152 indicators get last activity, expiry (IP 90 days, domain 180, hashes persist) and status. Expired indicators export with `to_ids: false`.
+- **Exports**: STIX 2.1 bundle (validated with the OASIS `stix2` library) and MISP event in `exports/`. Indicators are refanged only inside STIX patterns and MISP values.
+- **Detection-as-code**: `scripts/sigma_eval.py` and fixtures in `tests/sigma/` for all 15 Sigma rules; `docs/pt-BR/MATURIDADE-DETECCAO.md` grades the 64 detections N0–N4 (15 at N2, none at N3/N4) with a log-source coverage table. CI now installs `pyyaml==6.0.3`.
+- **Report** `LLMI-RI-2026-11-20` v3.0: sections 7–11 and appendices C/D generated from the data; older sections renumbered (+5); key judgments normalised to ICD 203 (J3 raised to "muito provável", J8–J10 added).
+
 ## 2026-12-06 — Digests 29/11, 30/11, 04/12 and 05/12 imported; four detections renumbered
 
 These digests were produced by scheduled runs that could not push. Each run numbered its new detection from the same base, so three of them claimed `DET-AI-061`. They are renumbered here in date order.
