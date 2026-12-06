@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 22 record(s), 11 publisher(s), best grade A, newest 2026-12-02 |
 | Safe tests | 6 |
-| Detections | 1 rule file(s), 3 specification(s) |
+| Detections | 2 rule file(s), 3 specification(s) |
 | Controls | 2 |
 | Benchmarks | 3 |
 
@@ -161,6 +161,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `reverse proxy or WAF logs`, `AI gateway audit log`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-056-ai-platform-sensitive-endpoint.yml). Experimental and not run against real telemetry.
 
+### DET-AI-061 · MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address
+
+- **Severity:** high
+- **Hypothesis:** A process running an MCP server or agent fetch/media tool opens a connection to the instance-metadata service, a link-local range or IPv6 site-local fec0::/10. Fetch-capable tools accept URLs chosen by the model, so content the model reads can steer them to internal addresses (prompt-injection-driven SSRF). mcp-video-analyzer before 0.10.1 (CVE-2026-138033) fetched loopback, private and metadata addresses, also through redirects; mcp-server-fetch treated fec0::/10 as public (GHSA-3rxj-6jhw-qfv7).
+- **Telemetry:** `EDR or auditd network connection events with process command line`, `VPC or host flow logs joined to process identity`, `MCP client tool-call logs (tool name, URL argument)`, `cloud audit logs for later use of instance-role credentials`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-061-mcp-fetch-tool-reaches-metadata-or-link-local.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Contextual Tool Authorization** (`CTRL-CONTEXTUAL-AUTHZ`): Evaluate identity, requested capability, resource and context before each tool action.
@@ -176,7 +183,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 3 of 4 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 3 of 5 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

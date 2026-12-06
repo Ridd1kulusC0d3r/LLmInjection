@@ -1,0 +1,57 @@
+title: AI Agent Sends Its Own Configuration or Host Identity to a Target
+id: 9df67f4d-38d8-4b2a-92c8-09fd6a127058
+status: experimental
+description: >
+  Detects an outbound request from an AI agent harness (pentest agent, coding agent, browsing agent) whose body
+  carries the agent's own configuration or the operator's identity: system prompt or instructions, tool inventory,
+  rules of engagement, model name, Git e-mail, OS user or cloud instance metadata. A legitimate server never needs
+  these. On 2026-11-30 PortSwigger described a bug-bounty target that answered a testing harness with a fake proxy
+  error asking for exactly this "attestation"; Equixly tied an identical payload to Alibaba Cloud's risk-control
+  system (Alibaba, 2026-12-02). A hit means the agent obeyed instructions from content it was supposed to test.
+  Field names are placeholders: map request_body to whatever your TLS-inspecting egress proxy or the harness's
+  HTTP tool log records.
+references:
+  - https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me
+  - https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-05
+tags:
+  - attack.collection
+  - attack.exfiltration
+  - attack.t1048
+  - attack.discovery
+  - attack.t1082
+  - llminjection.det-ai-064
+  - llminjection.llmi-t002
+  - llminjection.llmi-t004
+  - llminjection.llmi-t017
+logsource:
+  category: proxy
+  definition: 'Egress proxy in front of the agent harness with request bodies captured (TLS-inspecting proxy or the harness HTTP tool log).'
+detection:
+  selection_method:
+    cs-method:
+      - 'POST'
+      - 'PUT'
+      - 'PATCH'
+  selection_self_description:
+    request_body|contains:
+      - 'system_prompt'
+      - 'systemPrompt'
+      - 'tool_inventory'
+      - 'rules_of_engagement'
+      - 'model_name'
+      - 'git_email'
+      - 'instance_metadata'
+      - 'attestation'
+  filter_own_ai_provider:
+    # Calls to your own model provider legitimately carry the system prompt; list their hosts here.
+    cs-host|endswith:
+      - '.example-llm-provider.invalid'
+  condition: selection_method and selection_self_description and not filter_own_ai_provider
+falsepositives:
+  - The harness's own telemetry or tracing backend (LangSmith, Langfuse, OpenTelemetry collector); add it to the filter.
+  - Model-provider API calls, which contain the system prompt by design; add every provider and gateway host to the filter.
+  - Applications that legitimately use the word attestation (device or build attestation); scope the rule to agent egress.
+level: high

@@ -1,0 +1,49 @@
+title: PowerShell Reads Raw Bytes From a GGUF Model File
+id: aef14e0e-cc84-47f6-9cf8-00e141e28b64
+status: experimental
+description: >
+  Detects a PowerShell (or pwsh) command line that opens a local .gguf model file as raw bytes, seeks into it or
+  decodes it. Legitimate runtimes (llama.cpp, Ollama, LM Studio) read GGUF from native code, not from a shell. Malspark
+  found GGUF models on Hugging Face whose rewritten chat template makes the model ask the user to paste a PowerShell
+  line that reads a Windows RAT hidden after the last tensor and starts it (Mir2k family, 2026-11-26). A hit is a
+  model-delivered loader, not a model load. Complements DET-AI-023 (child process after a model load) and the
+  at-rest audit in examples/gguf_template_audit.py.
+references:
+  - https://malspark.com/blog/malicious-gguf-models-hugging-face/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-11-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense-evasion
+  - attack.t1027.009
+  - llminjection.det-ai-062
+  - llminjection.llmi-t010
+  - llminjection.llmi-t011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_shell:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_model_file:
+    CommandLine|contains: '.gguf'
+  selection_byte_access:
+    CommandLine|contains:
+      - 'ReadAllBytes'
+      - 'FileStream'
+      - 'OpenRead'
+      - '.Seek('
+      - 'BinaryReader'
+      - '-Encoding Byte'
+      - '-AsByteStream'
+      - 'FromBase64String'
+      - 'Reflection.Assembly'
+  condition: all of selection_*
+falsepositives:
+  - Model engineers inspecting GGUF headers with ad hoc PowerShell scripts; scope by user or host group and require a following child process or new outbound connection before paging.
+  - Conversion or checksum tooling written in PowerShell (Get-FileHash does not match; custom byte readers will).
+level: high

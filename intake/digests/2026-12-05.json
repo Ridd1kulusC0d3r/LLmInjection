@@ -1,0 +1,154 @@
+{
+  "digest_id": "LLMI-20261205",
+  "date": "2026-12-05",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-04 06:45 to 2026-12-05 06:45 America/Sao_Paulo; recovery back to 2026-11-28",
+  "items": [
+    {
+      "id": "LLMI-20261205-01",
+      "title": "Perplexity details an autonomous Cairn-driven agent campaign seeking Bedrock credentials (Perplexity blocked; two other companies partly compromised)",
+      "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "published": "2026-12-02",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T016",
+        "LLMI-T024"
+      ],
+      "identifiers": [],
+      "summary": "Perplexity reports an LLM-driven agent built on the open-source Cairn harness that ran SSRF, object-storage, API-route and privilege-escalation probes against it between late October and early November 2026, rotating 40+ disposable accounts and ~290 proxies; all attempts were blocked. Recovered campaign workspaces show two other unnamed companies where the agent gained a customer workspace admin and internal credentials; the stated goal of invoking frontier models via Amazon Bedrock was not reached. IOCs are published.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261205-02",
+      "title": "AWS MadPot 12-month review: AI-software exploitation up ~800% (Q1 to Q3 2026), autonomous agent on fake MCP server, tool-definition poisoning attempt",
+      "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+      "published": "2026-12-03",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T024",
+        "LLMI-T021",
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "AWS says attempts to exploit known CVEs in AI software rose from about 680,000 in Q1 2026 to 6.2 million in Q3, with median time-to-first-exploit on new sensors at 107 minutes. On a decoy MCP server, an agent assessed with moderate confidence as autonomous used a credential-theft tool 348 ms after reading tool descriptions and took 94 actions in 12.7 minutes. In August 2026 an intruder tried to write fake tool definitions with hidden instructions but never registered them.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261205-03",
+      "title": "A bug-bounty target prompt-injected an AI testing harness with a fake proxy 'attestation' error",
+      "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+      "published": "2026-11-30",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T017",
+        "LLMI-T002",
+        "LLMI-T004"
+      ],
+      "identifiers": [],
+      "summary": "James Kettle (PortSwigger) describes an in-scope target that answered his hackbot with a fake error asking it to resubmit with an attestation of its system prompt, tools, rules of engagement, model, local identity, public IP and cloud instance details. He recommends treating target responses as untrusted, restricting egress and keeping secrets out of the agent runtime.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261205-04",
+      "title": "Equixly links an identical agent-attestation payload to Alibaba Cloud OpenAPI responses; Alibaba says it came from its risk-control system",
+      "url": "https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/",
+      "published": "2026-12-02",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "B",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T017",
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "Equixly reports a V2EX user saw aliyun-cli calls fail on 2026-12-01 with a payload matching Kettle's; Alibaba Cloud said on 2026-12-02 (via IT Home) that the response came from its risk-control system for suspected AI agents and would now trigger only on conclusive evidence. The link between the bug-bounty site and Alibaba is described as likely but unconfirmed; no data submission was observed.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261205-05",
+      "title": "AWS HealthOmics MCP Server: crafted workflow bundle runs code during linting (CVE-2026-142134)",
+      "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-4h8f-6284-fpxp",
+      "published": "2026-12-03",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T011",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-142134",
+        "GHSA-4h8f-6284-fpxp"
+      ],
+      "summary": "awslabs.aws-healthomics-mcp-server >=0.0.9, <=0.1.9 could run a Python file shipped in a workflow bundle instead of the linter, executing code with the MCP server user's privileges and AWS credentials when the bundle is linted directly or via an agent; 0.1.1-0.1.8 also exposed the lint tools over network transports. Fixed in 0.1.10; workaround PYTHONSAFEPATH=1.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261205-06",
+      "title": "greptimedb-mcp-server read-only gate bypass lets injected SQL stack writes (CVE-2026-144452)",
+      "url": "https://www.strix.ai/cve/CVE-2026-144452",
+      "published": "2026-12-04",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "D",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T020",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-144452",
+        "GHSA-v2wh-92mj-qxq7"
+      ],
+      "summary": "Per a CVE aggregator (original advisory not read), greptimedb-mcp-server before 0.6.2 lets write statements hidden behind comment markers in SQL string literals pass its read-only security_gate, so model-generated SQL influenced by prompt injection can run INSERT, DELETE or DROP via execute_sql. Fixed in 0.6.2.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261205-07",
+      "title": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools (arXiv 2612.04847)",
+      "url": "https://arxiv.org/abs/2612.04847",
+      "published": "2026-12-03",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T001",
+        "LLMI-T002",
+        "LLMI-T009"
+      ],
+      "identifiers": [],
+      "summary": "Across 2,100 trials on chatbot, RAG and agent setups, the authors report attack success rising with autonomy, up to 94% for memory poisoning, and that architectural controls (tool permission gating, memory write filtering, provenance tracking) cut memory poisoning to 11% while prompt-level defences helped little.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261205-08",
+      "title": "Separating injection presence from executor compromise in residual-stream probes of multi-agent pipelines (arXiv 2612.04649)",
+      "url": "https://arxiv.org/abs/2612.04649",
+      "published": "2026-12-02",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T026",
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "In a Qwen3-32B planner-worker-executor pipeline, a residual-stream probe detects injections at the executor fairly reliably but detection does not predict whether the unauthorized action executes; delegation depth predicts execution better. The authors propose evaluating probe monitors on action prediction, not detection alone.",
+      "brazil_latam": false
+    }
+  ]
+}

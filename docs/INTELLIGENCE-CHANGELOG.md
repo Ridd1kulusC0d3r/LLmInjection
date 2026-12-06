@@ -2,6 +2,25 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-06 — Digests 29/11, 30/11, 04/12 and 05/12 imported; four detections renumbered
+
+These digests were produced by scheduled runs that could not push. Each run numbered its new detection from the same base, so three of them claimed `DET-AI-061`. They are renumbered here in date order.
+
+### Added
+
+- Detection `DET-AI-061` (Sigma, experimental): an MCP or agent fetch tool connects to cloud metadata, link-local or site-local addresses after reading external content (digest 30/11; `mcp-video-analyzer` CVE-2026-138033, grade B).
+- Detection `DET-AI-062` (Sigma, experimental): PowerShell reads raw bytes from a `.gguf` model file (digest 29/11; Malspark, poisoned chat templates on Hugging Face).
+- Detection `DET-AI-063` (specification): a target's response asks the agent for its prompt, tools, model, IP or instance ID (counter-injection against hackbots; PortSwigger and Equixly). Digest 04/12 called it `DET-AI-061`.
+- Detection `DET-AI-064` (specification): the agent sends its own configuration or host identity to a target, the success case of `DET-AI-063`. Digest 05/12 called it `DET-AI-061`.
+- Sources: Malspark GGUF, GHSA-6663 (`mcp-server-git` Git LFS), VulDB CVE-2026-138033 and Equixly "When the target talks back". Both PortSwigger records from the digests point to the existing `SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11`.
+- Examples with tests: `gguf_template_audit.py` (reads the chat template from GGUF metadata without loading weights), `hidden_directive_scan.py` (strips HTML comments and invisible characters from issues and PRs), and `response_injection_guard.py` (flags tool results that interrogate the agent). The 05/12 `target_response_guard.py` did the same job as the last one and was left out.
+- Research queue: candidates from the four digests, minus one duplicate (arXiv 2611.28763 appeared on 30/11 and 04/12).
+- `intake/`: the four digests, their proposals and the 30/11 and 05/12 editions.
+
+### Not promoted
+
+- No incident, vulnerability, actor or technique records. Candidate techniques were numbered T029/T030 on different days with different meanings; they stay in the proposal files until reviewed.
+
 ## 2026-11-25 — Prompt-only canary detection; MCP tool-output redaction; IPv6 SSRF gap
 
 ### Added

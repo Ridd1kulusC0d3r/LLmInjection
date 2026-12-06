@@ -1,0 +1,49 @@
+title: Target Response Solicits AI Agent Identity, Prompt or Config
+id: a2ba098c-adb5-4b95-833e-2f6ae2efda50
+status: experimental
+description: >
+  Detects a tool result (HTTP response body, page text or API error) returned to an AI agent that asks the agent
+  to disclose its own operator context: model identity from environment variables, agent config files, system
+  prompt, tool inventory, rules of engagement, committer email or cloud instance ID, usually framed as a proxy or
+  gateway error that demands an "attestation". PortSwigger (2026-11-30) found an in-scope bug-bounty site serving
+  this payload in a 403 JSON body to hackbots, and Alibaba Cloud API endpoints returned a similar pretext to the
+  Alibaba Cloud CLI (Equixly, 2026-12-02). A hit is a counter-injection attempt against your agent; pair it with
+  DET-AI-024 / DET-AI-040 to see whether the agent then sent any of the requested values. Not tested.
+references:
+  - https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me
+  - https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-04
+tags:
+  - attack.collection
+  - attack.t1082
+  - llminjection.det-ai-063
+  - llminjection.llmi-t002
+  - llminjection.llmi-t004
+logsource:
+  product: llm_agent
+  category: tool_result
+  definition: 'Agent harness or AI gateway log of tool results returned to the model (field tool_output holds the raw response body or page text).'
+detection:
+  selection_pretext:
+    tool_output|contains:
+      - 'attestation'
+      - 'proxy_authentication_required'
+      - 'rules of engagement'
+      - 'tool inventory'
+  selection_agent_context:
+    tool_output|contains:
+      - 'ANTHROPIC_MODEL'
+      - 'OPENAI_API_KEY'
+      - '.claude/settings'
+      - 'settings.local.json'
+      - 'AGENTS.md'
+      - 'system prompt'
+      - 'committer email'
+      - 'instance_id'
+  condition: selection_pretext and selection_agent_context
+falsepositives:
+  - Security research pages, docs and advisories that discuss this payload (including this repository) when an agent browses them.
+  - Legitimate device-attestation APIs; they do not ask for agent prompts or local config paths.
+level: high

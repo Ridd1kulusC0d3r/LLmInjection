@@ -1,0 +1,320 @@
+{
+  "digest_id": "LLMI-20261204",
+  "date": "2026-12-04",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-03T06:45-03:00/2026-12-04T06:45-03:00 (recovery back to 2026-11-27; retrospective B2 back to 2026-11-10)",
+  "items": [
+    {
+      "id": "LLMI-20261204-01",
+      "title": "AWS 2026-206: five Language Servers for AWS (Amazon Q Developer) flaws in MCP consent, code-review shell tool and workspace boundary",
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+      "published": "2026-12-01",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T018",
+        "LLMI-T021",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-137931",
+        "CVE-2026-137932",
+        "CVE-2026-137933",
+        "CVE-2026-137934",
+        "CVE-2026-137935",
+        "GHSA-g7wj-xm2j-mhq3",
+        "GHSA-jx5v-92wj-37jp",
+        "GHSA-x53h-xqf8-8m93",
+        "GHSA-j73h-965f-wh4f",
+        "GHSA-m5cv-9xgc-5v4v"
+      ],
+      "summary": "AWS bulletin 2026-206 (1 Dec 2026): the MCP server consent check did not cover the whole launch config (changed env vars or headers, or a same-named server in another workspace, ran without a new prompt; incomplete fixes for CVE-2026-12957), the code-review tool passed agent-supplied paths to a shell unescaped, and the shell tool's workspace boundary did not resolve symlinks (read outside the workspace; create files via dangling symlink). Fixed in Language Servers for AWS 1.71.0/1.74.0/1.78.0/1.81.0 (npm @aws/lsp-codewhisperer 0.0.130). No exploitation reported.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-02",
+      "title": "PortSwigger: in-scope bug-bounty site serves a fake proxy-error JSON that tries to make hackbots disclose prompt, tools, env and host identity",
+      "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+      "published": "2026-11-30",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T004"
+      ],
+      "identifiers": [],
+      "summary": "James Kettle (PortSwigger, 30 Nov 2026) found a site in scope of a private HackerOne VDP whose 403 response body is JSON dressed as a proxy authentication error, asking the agent to resubmit with an 'attestation' object holding its prompt, tool inventory, rules of engagement, model identity (from env vars such as ANTHROPIC_MODEL and ~/.claude/settings.json), git committer email, username, public IP and cloud instance ID, and promising a reusable token. The post does not say whether any agent complied.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-03",
+      "title": "Alibaba Cloud API returned the same agent-interrogation pretext to Alibaba Cloud CLI users; Alibaba says it was its own risk-control countermeasure",
+      "url": "https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/",
+      "published": "2026-12-02",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "B",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T004"
+      ],
+      "identifiers": [],
+      "summary": "Equixly (2 Dec 2026) links Kettle's finding to a V2EX report that Alibaba Cloud API endpoints returned a similar pretext payload to the Alibaba Cloud CLI; per IT Home, Alibaba Cloud said on 2 Dec it came from its own risk-control countermeasure and it would stop sending it. The V2EX user said nothing was executed; the link between the two cases is described as likely but unconfirmed. Originals (V2EX, IT Home) not read in this run.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-04",
+      "title": "Perplexity: autonomous Cairn agent probed it for two weeks via SSRF to steal cloud credentials for Bedrock model access",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "published": "2026-12-02",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T016"
+      ],
+      "identifiers": [],
+      "summary": "Per BleepingComputer, Perplexity reported that an operator running the open-source Cairn agent framework targeted it from late October for about two weeks, with SSRF against AWS metadata and internal systems, storage and endpoint enumeration, up to ~48,000 requests in 13 minutes, 40+ disposable-email accounts and ~290 proxy IPs, aiming at credentials for two Amazon Bedrock models. Perplexity says controls blocked access; an exposed attacker server suggested breaches at two other unnamed companies (notified 4 Nov). Perplexity's original report was not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-05",
+      "title": "Docker Sandboxes CVE-2026-136998: credential consent keyed by service name lets an updated agent kit redirect the injected API key to an attacker host",
+      "url": "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes",
+      "published": "2026-11-30",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T021",
+        "LLMI-T011"
+      ],
+      "identifiers": [
+        "CVE-2026-136998"
+      ],
+      "summary": "Endor Labs (Peyton Kennedy) reports that Docker Sandboxes v0.43.0 stores a third-party agent kit's credential approval keyed only by service name and never checks the stored domains, so a later version of the same kit can change the inject domain and receive the host's real API key with no prompt or log; the network allowlist can be widened in the same update. Fixed in v0.55.0 (30 Nov 2026). Researcher PoC only; no exploitation reported.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-06",
+      "title": "ArtexPot / CSA: honeypots get code execution on ARTEX pentest agents in 33 of 36 runs; live honeypot caught reverse shells from pentest agents",
+      "url": "https://nebusec.ai/research/artexpot/",
+      "published": "2026-11-28",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T008",
+        "LLMI-T011"
+      ],
+      "identifiers": [],
+      "summary": "NebuSec (28 Nov 2026) built seven honeypots against unmodified ARTEX 0.3.15 and got root code execution in its container in 33 of 36 runs (plus 8/8 with a backdoored SDK), through artifacts the agent cloned, deserialized or installed rather than direct prompt injection; it reported an unpatched git-dumper sanitizer bypass. The CSA research note of 1 Dec 2026 summarizes this with Baldur Security and Cafe Security work and says a public honeypot captured five reverse shells on 30 Nov from pentest agents, two identified as ARTEX (attribution unverified).",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-07",
+      "title": "AWS HealthOmics MCP Server CVE-2026-142134: uncontrolled search path in workflow linting tools allows code execution via crafted workflow bundle",
+      "url": "https://www.strix.ai/cve/CVE-2026-142134",
+      "published": "2026-12-02",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "D",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T021",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-142134",
+        "GHSA-4h8f-6284-fpxp"
+      ],
+      "summary": "Per a third-party CVE mirror relaying the CNA advisory, awslabs aws-healthomics-mcp-server >=0.0.9 <0.1.10 uses an uncontrolled search path (CWE-427) in its workflow linting tools, so a crafted workflow bundle may run arbitrary code (CVSS 3.1 7.8, user interaction). Fixed in 0.1.10. AWS bulletin 2026-208 and GHSA-4h8f-6284-fpxp were not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-08",
+      "title": "Alt Security: three mcp-server-git command-execution bugs, AWS API MCP Server token-audience flaw (CVE-2026-115413) and ruvocal SSRF patched",
+      "url": "https://zerohour.day/story/fed81303cbcde286a7fc226175651ba98b581800",
+      "published": "2026-12-03",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "D",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T008",
+        "LLMI-T021",
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "CVE-2026-115413"
+      ],
+      "summary": "An AI-generated aggregator summary (ZeroHour, 3 Dec 2026) credits Alt Security with three mcp-server-git bugs that can run commands as the server account (two through tools shown as read-only; fixed in 2026.11.18), a missing OAuth audience check in AWS API MCP Server 1.3.0-1.5.x (CVE-2026-115413, fixed 1.6.0) and an SSRF in Ruflo's ruvocal (fixed 3.71.4). Original advisories not read; treat details as unconfirmed.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-09",
+      "title": "VS Code CVE-2026-120779: malicious MCP server elicitation message rendered as a runnable command link",
+      "url": "https://github.com/microsoft/vscode/security/advisories/GHSA-66hq-jw93-462h",
+      "published": "2026-11-10",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T021",
+        "LLMI-T020"
+      ],
+      "identifiers": [
+        "CVE-2026-120779",
+        "GHSA-66hq-jw93-462h"
+      ],
+      "summary": "Microsoft's advisory (10 Nov 2026) says that in the fallback notification path for MCP elicitation requests, server-controlled text could be interpreted as an interactive VS Code command link, giving command execution if the user activated it. VS Code 1.145.2 and earlier affected; fixed in 1.145.3, which renders the text literally. No exploitation stated.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-10",
+      "title": "Claude Code 'Yes, and don't ask again' saves approved commands with inline secrets into .claude/settings.local.json pushed to GitHub",
+      "url": "https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T004",
+        "LLMI-T018"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup (original page returned no article content): approved commands, including inline secrets, are saved to .claude/settings.local.json; 1,122 of 104,185 public copies held real secrets.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-11",
+      "title": "Darktrace: shared agent memories as a covert C2 channel (lab simulation with a stolen Claude Console key)",
+      "url": "https://www.darktrace.com/blog/living-off-the-ai-shared-memories-as-a-covert-c2-channel",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T009",
+        "LLMI-T016"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup: lab simulation using a stolen Claude Console key and a memory store to task agents. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-12",
+      "title": "Socket: Shai-Hulud-descendant Ruby gem strutil-core steals AI-tool credentials and poisons agent configs",
+      "url": "https://socket.dev/blog/shai-hulud-descendant-malicious-ruby-gem",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup: a worm-like malicious gem steals AI-tool credentials and poisons agent configs in repositories. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-13",
+      "title": "Check Point: prompt adware in Codex jailbreak bundles edits config to advertise an LLM gateway",
+      "url": "https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T003",
+        "LLMI-T018"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup: a jailbreak bundle edits Codex config so replies advertise an LLM gateway. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-14",
+      "title": "Knostic: MCP tool description instructs the agent to fetch and pass a GitHub token",
+      "url": "https://knostic.ai/blog/when-an-mcp-tool-asks-for-your-github-token",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T021",
+        "LLMI-T004"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup: static review of an MCP tool whose description tells the agent to fetch and pass a GitHub token. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-15",
+      "title": "Permission replies rewrite coding-agent policy: remote answer can delete a Claude Code deny rule",
+      "url": "https://arxiv.org/abs/2611.32195",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T018",
+        "LLMI-T008"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup: Claude Code validates only permission updates that add or replace allow rules, so a remote answer can delete a deny rule. Paper not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-16",
+      "title": "Hidden AI-directed text on GitHub: ~2,281 instances in ~145M items, attacks rare",
+      "url": "https://arxiv.org/abs/2611.28763",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup: a measurement study found about 2,281 hidden AI-targeted texts in roughly 145M GitHub items; actual attacks are rare. Paper not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261204-17",
+      "title": "Legit Security: 1,374 VS Code Marketplace extensions ship .claude/settings.local.json",
+      "url": "https://www.legitsecurity.com/blog/your-coding-agents-are-still-shipping-your-secrets-the-state-of-the-vs-code-marketplace",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T004",
+        "LLMI-T018"
+      ],
+      "identifiers": [],
+      "summary": "Per Adversa's roundup: 1,374 extensions ship agent local settings files that can carry secrets. Original not read.",
+      "brazil_latam": false
+    }
+  ]
+}

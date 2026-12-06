@@ -6,7 +6,7 @@
 |---|---|
 | Category | defense-evasion |
 | Maturity | **observed in the wild** |
-| Priority | 6 of 16 (maturity weight times the layers still missing) |
+| Priority | 4 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [AML.T0051.001](https://atlas.mitre.org/techniques/AML.T0051.001) ATLAS (related), [AML.T0015](https://atlas.mitre.org/techniques/AML.T0015) ATLAS (related), [AML.T0134](https://atlas.mitre.org/techniques/AML.T0134) ATLAS (related) |
 
 ## Where it stands
@@ -15,11 +15,11 @@
 |---|---|
 | Evidence | 3 record(s), 3 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 0 rule file(s), 2 specification(s) |
+| Detections | 1 rule file(s), 2 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
-**Next step:** Turn DET-AI-014 (Scanner Verdict Despite Refusal) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** No public benchmark maps to this technique. Check the ecosystem for one, or measure it with your own regression tests.
 
 ## 1. Understand it
 
@@ -68,6 +68,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `tool/skill/instruction file text`, `codepoint class histogram (U+E0000-E007F, U+200B-U+200F, U+202A-U+202E)`, `max contiguous whitespace run length`, `file path and commit author`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-064 · AI Agent Sends Its Own Configuration or Host Identity to a Target
+
+- **Severity:** high
+- **Hypothesis:** A target under test, or any content an agent reads, returns a fake error or procedure that tells the agent to resubmit with an 'attestation' of itself: instructions, tool inventory, rules of engagement, model name, Git e-mail, OS user, public IP or cloud instance metadata. An agent that complies sends that self-description in an outbound request body to the target. PortSwigger described such a response from a bug-bounty target on 2026-11-30, and Alibaba Cloud said on 2026-12-02 that its risk-control system had sent a matching payload to suspected AI agents.
+- **Telemetry:** `agent egress proxy request bodies (TLS inspection)`, `harness HTTP tool-call log (destination, method, body)`, `model-provider and tracing host allowlist`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-064-agent-sends-own-configuration-to-target.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Dependency Admission Policy** (`CTRL-DEPENDENCY-POLICY`): Require provenance, approved registries and review before dependencies suggested by automation are installed.
@@ -83,7 +90,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 2 of 3 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

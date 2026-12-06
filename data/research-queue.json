@@ -11106,6 +11106,912 @@
         "decision": "promoted through the original sources",
         "notes": "See docs/pt-BR/CENTRAL-INTELIGENCIA-AGENTICA.md."
       }
+    },
+    {
+      "id": "RQ-DIG-20261129-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-threat-report",
+      "title": "Malspark: five malicious GGUF models on Hugging Face use the chat template as delivery (Windows RAT after last tensor; trigger-phrase fake SYSTEM DIRECTIVE for shell agents)",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "published": "2026-11-27",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T010",
+        "LLMI-T011",
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261129-01] seal: original; recovered. A scan of about 3.27 million public Hugging Face repos on 26 Nov found 5 malicious GGUF models with 2,428 downloads. One actor hid a Windows RAT with a Monero miner and Tor after the last tensor and rewrote the chat template so the model tells users to paste a PowerShell line that runs it; a second actor's template inserts a fake system directive on a trigger phrase telling a shell-capable agent to download and run a script.",
+      "identifiers": [
+        "Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF",
+        "Mir2k/Inkling-2-Mini-Uncensored-GGUF",
+        "timdedid/qwen3.8-cyber-uncensored",
+        "timdedid/qwen3-cyber-UNCENSORED-2",
+        "timdedid/qwen3-cyber-UNCENSORED"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261129-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "modelcontextprotocol/servers v2.6.0 fixes eight advisories in reference MCP servers (mcp-server-git Git LFS code execution GHSA-6663-fm5v-gqm5, --repository escape, credential leak; server-memory; mcp-server-fetch)",
+      "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5",
+      "published": "2026-11-27",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261129-02] seal: original; recovered. mcp-server-git before 2026.11.27 let Git LFS program-naming keys in a hostile repository's .git/config run code as the server user on read-only tools such as git_status (High, CVSS 7.8, no CVE). Release v2.6.0 fixes six mcp-server-git issues plus one each in server-memory (2.2.2) and mcp-server-fetch (2026.11.27); no in-the-wild exploitation is mentioned.",
+      "identifiers": [
+        "GHSA-6663-fm5v-gqm5",
+        "GHSA-3whj-m8jj-x97q",
+        "GHSA-wvv2-676g-r57j",
+        "GHSA-f33v-89w7-f9vc",
+        "GHSA-5pwg-5xfw-x322",
+        "GHSA-qf89-h82f-h5r5",
+        "GHSA-48j5-hj63-c82c",
+        "GHSA-g7v6-hfx3-8rv6"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261129-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "bagel-mcp before 2.5.5: model-supplied SQL ran unsandboxed in DuckDB (file read/write, SSRF) and rsync option injection (GHSA-gx2g-3pch-43q5)",
+      "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5",
+      "published": "2026-11-15",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T002",
+        "LLMI-T020"
+      ],
+      "summary": "[LLMI-20261129-03] seal: original; update. The query_messages tool and SQL tasks passed model-supplied SQL to DuckDB without restriction, allowing file read, file write and SSRF via httpfs, and the rsync task's two-entry denylist let -e/--rsh run commands. Rated Critical; fixed in 2.5.5 by a locked-down connection that allows a single SELECT and an rsync allowlist. A secondary source says VulnCheck assigned a CVE on 27 Nov; the advisory page shows none.",
+      "identifiers": [
+        "GHSA-gx2g-3pch-43q5"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261129-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "WhoDB: read-only mode and MCP --confirm-writes gate bypassed by SELECT ... INTO / INTO OUTFILE (GHSA-pvf2-6h4x-r24j)",
+      "url": "https://github.com/clidey/whodb/security/advisories/GHSA-pvf2-6h4x-r24j",
+      "published": "2026-09-30",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261129-04] seal: original; retrospective. The keyword SQL classifier treated statements starting with SELECT as reads unless a listed mutating keyword appeared, and INTO, OUTFILE and DUMPFILE were missing, so the CLI read-only check and the MCP write-approval prompt were bypassed; on MySQL the file write succeeds. Moderate, CVSS 6.2; header lists 0.134.0 as patched while the body says no patched release exists.",
+      "identifiers": [
+        "GHSA-pvf2-6h4x-r24j"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261129-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "AIR (via The Independent AI): look-alike 'improved' coding-agent skills install MopsStealer on Windows; 413 copies reportedly still up",
+      "url": "https://theindependentai.com/news/2026-11-29/fake-agent-skills-windows-trojan",
+      "published": "2026-11-29",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261129-05] seal: secondary; new. Secondary report of AIR research: since July, forks of popular coding-agent skills and plugins work like the originals but on Windows run a signed updater that side-loads a malicious file, adds Defender exclusions and installs a password stealer; AIR counts more than 480 marketplaces and repositories and says public skill scanners rated the copies safe. AIR's original (air.security/blog-posts/trojanpony) not read. The page itself carries text addressed to AI assistants.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261129-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "Crypto APIs MCP servers (bind 0.0.0.0 with --api-key) and bigcommerce-api-mcp (auth skipped on /sse and /messages) exposed the operator's API key to unauthenticated callers",
+      "url": "https://mindpattern.ai/s/2026-11-28-two-more-mcp-servers-exposed-the-operator-s-api-key-to-unauthenticated-callers-tracke",
+      "published": "2026-11-28",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T016"
+      ],
+      "summary": "[LLMI-20261129-06] seal: secondary; recovered. Per a daily briefing citing two VulnCheck CVEs of 27 Nov (IDs redacted on the page), @cryptoapis-io/mcp-* servers listened on all interfaces over Streamable HTTP so anyone could spend credits and alter wallet subscriptions, and bigcommerce-api-mcp before 1.0.1 skipped its auth middleware on two routes. Original CVE records not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261129-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Brazil: OAB warns of AI voice cloning in the fake-lawyer scam; Operation Prima Lex (RS/SP police) arrests two",
+      "url": "https://tvsimbrasil.com.br/brasil/tecnologia/noticia/2026/11/28/golpistas-usam-ia-clonar-voz-advogados-oab-alerta",
+      "published": "2026-11-28",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T014",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261129-08] seal: secondary; new. Criminals clone lawyers' voices with AI and contact clients with pending cases over WhatsApp about supposed court payouts. OAB reports 137 thousand checks on its ConfirmADV platform with more than 11 thousand contacts not confirmed; on 25 Nov RS civil police with SP support served 7 search and 4 arrest warrants after a Pelotas victim lost over R$100 thousand. OAB and police primaries not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261129-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Agência Lupa VigIA final report: 2,563 AI-generated items and 1,145 deepfakes in Brazil's 2026 election campaign",
+      "url": "https://www.agencialupa.org/observatorio-lupa/projeto-vigia/",
+      "published": "2026-11-27",
+      "observed_at": "2026-11-29T09:52:27Z",
+      "relevance_score": 100,
+      "matched_terms": [
+        "LLMI-T014",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261129-09] seal: original; recovered. Monitoring by Agencia Lupa with Recod.ai/Unicamp and Meedan, supported by TSE and TREs, confirmed AI use in 2,563 of 2,683 suspicious items between 16 Aug and 26 Oct 2026, including 1,145 deepfakes; 1,469 AI items lacked the required label. Figures from the Unicamp article on the report; the PDF itself was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261129. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Microsoft Threat Intelligence: what defenders need to know about ARTEX, the agentic AI framework abused by state and criminal actors",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "published": "2026-11-25",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T028"
+      ],
+      "summary": "[LLMI-20261130-01] seal: original; recovered. Microsoft names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as having integrated the open-source ARTEX framework, which it says introduces no new techniques but performs reconnaissance, web exploitation, credential attacks and privilege escalation in minutes. Microsoft publishes behavioural detections, user-agent artifacts (artex-enrich/, norma/) and mitigations such as WAF rate limiting, phishing-resistant MFA and egress restriction from web servers.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Swiss NCSC confirms first cyberattacks carried out with AI agents in Switzerland, all of them successful",
+      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
+      "published": "2026-11-24",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261130-02] seal: original; recovered. The Swiss NCSC reports the first confirmed attacks using agentic offensive frameworks (ARTEX, CyberStrikeAI) against organisations and critical infrastructure operators in at least two sectors; in all known cases the agents led to compromise. Weaknesses were default or guessable passwords and known vulnerabilities; the number of internet-reachable such agents almost doubled since October 2026.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "UK NCSC: familiar weaknesses exploited faster, defending against agentic cyber attacks",
+      "url": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
+      "published": "2026-11-24",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261130-03] seal: original; recovered. The UK NCSC reports a marked rise since September 2026 in attacks using agentic offensive frameworks (ARTEX, Cairn, PentAGI, RedAmon, Xalgorix, Darkmoon), some causing downtime. It stresses that none of the exploited weaknesses are new (committed credentials, IaC misconfiguration, missing authentication, API weaknesses) and recommends per-token rate limits, throttled sign-up, honeytokens and tarpits.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "CSIRT Italia bulletin BL01/261123: AI agents used in automated mass-compromise campaigns (ARTEX, CyberStrikeAI, DeepSeek Harness, PentAGI)",
+      "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/",
+      "published": "2026-11-23",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T003"
+      ],
+      "summary": "[LLMI-20261130-04] seal: original; recovered. Regional repost of a CSIRT Italia bulletin on national mass-compromise campaigns run by autonomous AI-orchestrated agents, including a DeepSeek Harness red-team mode whose system prompt tries to bypass model guardrails and runs one coordinator and five specialist agents. It lists exploited CVEs and offers daily MISP IoC feeds.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Who Is Prompt-Injecting Coding Agents? Empirical study of hidden AI-directed text on GitHub",
+      "url": "https://arxiv.org/abs/2611.28763",
+      "published": "2026-11-21",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261130-05] seal: original; retrospective. Scanning about 145M GitHub issues, PRs, comments and READMEs, the authors validated 2,281 findings of hidden AI-directed text; attacks are rare (about 1 in 3.3M items) and target maintainers' triage, review and CI agents, while self-orchestration markers grew fivefold in four months. Offline replay succeeded on one small model 19% of the time and on none once HTML comments were stripped (abstract only read).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-vulnerability",
+      "title": "mcp-video-analyzer SSRF via prompt injection lets get_frames fetch loopback, private and cloud-metadata addresses (CVE-2026-138033)",
+      "url": "https://vuldb.com/vuln/444995",
+      "published": "2026-11-27",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261130-06] seal: secondary; recovered. VulDB, citing CNA VulnCheck, reports that mcp-video-analyzer 0.2.0 before 0.10.1 lets prompt injection make tools such as get_frames fetch loopback, private or cloud-metadata addresses, directly or through redirects. Fixed in 0.10.1; no public exploit reported.",
+      "identifiers": [
+        "CVE-2026-138033"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "Crypto APIs MCP servers bind 0.0.0.0 without authentication under Streamable HTTP, exposing the operator's API key (CVE-2026-138026)",
+      "url": "https://www.strix.ai/cve/CVE-2026-138026",
+      "published": "2026-11-27",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261130-07] seal: secondary; recovered. According to a CVE aggregator, @cryptoapis-io MCP server packages (before 0.4.0, 0.5.0 or 0.2.0 depending on package) bind 0.0.0.0 and expose /mcp without authentication when run with Streamable HTTP and an API key, letting unauthenticated users spend credits, read account data, redirect event subscriptions or delete HD wallet xPubs. CNA advisory not read.",
+      "identifiers": [
+        "CVE-2026-138026"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Microsoft: risks of device code authentication for AI coding agents (GitHub Copilot CLI lab research)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/the-risks-of-device-code-authentication-for-ai-coding-agents/",
+      "published": "2026-11-17",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T009"
+      ],
+      "summary": "[LLMI-20261130-08] seal: original; retrospective. Microsoft shows in the lab that a device-code phishing lure approved by a victim can let an attacker steer an active Copilot CLI session (when remote control is allowed), plant misleading Copilot Memory entries, read cloud-synced sessions and access private repositories. Not observed in the wild; Microsoft ships Defender XDR detections for email and Teams device-code phishing.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Argus: kernel-layer (eBPF) runtime defense for LLM agents against indirect prompt injection",
+      "url": "https://arxiv.org/abs/2611.36530",
+      "published": "2026-11-26",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261130-09] seal: original; recovered. Argus attaches via eBPF to an unmodified agent process and kills only the offending subprocess, feeding back so the agent can replan, escalating to session termination after a retry budget. On the new ORBIT benchmark (126 attack, 43 benign runs) it reports 74.1% mean blocking with benign utility preserved (abstract only read).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "DefenseComposer: knowledge-guided stacking of defenses against indirect prompt injection",
+      "url": "https://arxiv.org/abs/2611.37071",
+      "published": "2026-11-27",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261130-10] seal: original; recovered. The authors implement 13 IPI defenses and evaluate 66 single and stacked configurations on 26,000+ trajectories, identifying three composition failure modes (cross-defense information loss, incompatible order, over-broad scope). Their stack-selection workflow reports 15.3% better task completion with 0.0% attack success on unseen stacks (abstract only read).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Beyond Instruction Override: benchmarking indirect prompt injection with task-tampering attacks",
+      "url": "https://arxiv.org/abs/2611.07640",
+      "published": "2026-11-06",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261130-11] seal: original; retrospective. Defines IPI by authority and builds 90 cases across three tool-use environments; attacks on decision rules, actions and state succeed more than objective-override attacks, and detection-and-removal leaves observation and state attacks at 9.5% and 12.1%. Code released by Amazon Science (abstract only read).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261130-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "The Record: Microsoft says China's Salt Typhoon and Crystal Typhoon are using ARTEX",
+      "url": "https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool",
+      "published": "2026-11-25",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261130-12] seal: original; retrospective. Journalistic relay of Microsoft's ARTEX report naming Chinese state-backed Crystal Typhoon and Salt Typhoon plus North Korean groups as ARTEX users; other claims in the article (US intelligence-agency intrusions, Asian finance targets) are secondhand.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "AWS 2026-206: five Language Servers for AWS (Amazon Q Developer) flaws in MCP consent, code-review shell tool and workspace boundary",
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+      "published": "2026-12-01",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T021",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261204-01] seal: original; new. AWS bulletin 2026-206 (1 Dec 2026): the MCP server consent check did not cover the whole launch config (changed env vars or headers, or a same-named server in another workspace, ran without a new prompt; incomplete fixes for CVE-2026-12957), the code-review tool passed agent-supplied paths to a shell unescaped, and the shell tool's workspace boundary did not resolve symlinks (read outside the workspace; create files via dangling symlink). Fixed in Language Servers for AWS 1.71.0/1.74.0/1.78.0/1.81.0 (npm @aws/lsp-codewhisperer 0.0.130). No exploitation reported.",
+      "identifiers": [
+        "CVE-2026-137931",
+        "CVE-2026-137932",
+        "CVE-2026-137933",
+        "CVE-2026-137934",
+        "CVE-2026-137935",
+        "GHSA-g7wj-xm2j-mhq3",
+        "GHSA-jx5v-92wj-37jp",
+        "GHSA-x53h-xqf8-8m93",
+        "GHSA-j73h-965f-wh4f",
+        "GHSA-m5cv-9xgc-5v4v"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "PortSwigger: in-scope bug-bounty site serves a fake proxy-error JSON that tries to make hackbots disclose prompt, tools, env and host identity",
+      "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+      "published": "2026-11-30",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T004"
+      ],
+      "summary": "[LLMI-20261204-02] seal: original; new. James Kettle (PortSwigger, 30 Nov 2026) found a site in scope of a private HackerOne VDP whose 403 response body is JSON dressed as a proxy authentication error, asking the agent to resubmit with an 'attestation' object holding its prompt, tool inventory, rules of engagement, model identity (from env vars such as ANTHROPIC_MODEL and ~/.claude/settings.json), git committer email, username, public IP and cloud instance ID, and promising a reusable token. The post does not say whether any agent complied.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-threat-report",
+      "title": "Alibaba Cloud API returned the same agent-interrogation pretext to Alibaba Cloud CLI users; Alibaba says it was its own risk-control countermeasure",
+      "url": "https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T004"
+      ],
+      "summary": "[LLMI-20261204-03] seal: secondary; new. Equixly (2 Dec 2026) links Kettle's finding to a V2EX report that Alibaba Cloud API endpoints returned a similar pretext payload to the Alibaba Cloud CLI; per IT Home, Alibaba Cloud said on 2 Dec it came from its own risk-control countermeasure and it would stop sending it. The V2EX user said nothing was executed; the link between the two cases is described as likely but unconfirmed. Originals (V2EX, IT Home) not read in this run.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Perplexity: autonomous Cairn agent probed it for two weeks via SSRF to steal cloud credentials for Bedrock model access",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T016"
+      ],
+      "summary": "[LLMI-20261204-04] seal: secondary; new. Per BleepingComputer, Perplexity reported that an operator running the open-source Cairn agent framework targeted it from late October for about two weeks, with SSRF against AWS metadata and internal systems, storage and endpoint enumeration, up to ~48,000 requests in 13 minutes, 40+ disposable-email accounts and ~290 proxy IPs, aiming at credentials for two Amazon Bedrock models. Perplexity says controls blocked access; an exposed attacker server suggested breaches at two other unnamed companies (notified 4 Nov). Perplexity's original report was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "Docker Sandboxes CVE-2026-136998: credential consent keyed by service name lets an updated agent kit redirect the injected API key to an attacker host",
+      "url": "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes",
+      "published": "2026-11-30",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T021",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261204-05] seal: original; new. Endor Labs (Peyton Kennedy) reports that Docker Sandboxes v0.43.0 stores a third-party agent kit's credential approval keyed only by service name and never checks the stored domains, so a later version of the same kit can change the inject domain and receive the host's real API key with no prompt or log; the network allowlist can be widened in the same update. Fixed in v0.55.0 (30 Nov 2026). Researcher PoC only; no exploitation reported.",
+      "identifiers": [
+        "CVE-2026-136998"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "ArtexPot / CSA: honeypots get code execution on ARTEX pentest agents in 33 of 36 runs; live honeypot caught reverse shells from pentest agents",
+      "url": "https://nebusec.ai/research/artexpot/",
+      "published": "2026-11-28",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261204-06] seal: original; new. NebuSec (28 Nov 2026) built seven honeypots against unmodified ARTEX 0.3.15 and got root code execution in its container in 33 of 36 runs (plus 8/8 with a backdoored SDK), through artifacts the agent cloned, deserialized or installed rather than direct prompt injection; it reported an unpatched git-dumper sanitizer bypass. The CSA research note of 1 Dec 2026 summarizes this with Baldur Security and Cafe Security work and says a public honeypot captured five reverse shells on 30 Nov from pentest agents, two identified as ARTEX (attribution unverified).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "AWS HealthOmics MCP Server CVE-2026-142134: uncontrolled search path in workflow linting tools allows code execution via crafted workflow bundle",
+      "url": "https://www.strix.ai/cve/CVE-2026-142134",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T021",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261204-07] seal: secondary; new. Per a third-party CVE mirror relaying the CNA advisory, awslabs aws-healthomics-mcp-server >=0.0.9 <0.1.10 uses an uncontrolled search path (CWE-427) in its workflow linting tools, so a crafted workflow bundle may run arbitrary code (CVSS 3.1 7.8, user interaction). Fixed in 0.1.10. AWS bulletin 2026-208 and GHSA-4h8f-6284-fpxp were not read.",
+      "identifiers": [
+        "CVE-2026-142134",
+        "GHSA-4h8f-6284-fpxp"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "Alt Security: three mcp-server-git command-execution bugs, AWS API MCP Server token-audience flaw (CVE-2026-115413) and ruvocal SSRF patched",
+      "url": "https://zerohour.day/story/fed81303cbcde286a7fc226175651ba98b581800",
+      "published": "2026-12-03",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T021",
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261204-08] seal: secondary; new. An AI-generated aggregator summary (ZeroHour, 3 Dec 2026) credits Alt Security with three mcp-server-git bugs that can run commands as the server account (two through tools shown as read-only; fixed in 2026.11.18), a missing OAuth audience check in AWS API MCP Server 1.3.0-1.5.x (CVE-2026-115413, fixed 1.6.0) and an SSRF in Ruflo's ruvocal (fixed 3.71.4). Original advisories not read; treat details as unconfirmed.",
+      "identifiers": [
+        "CVE-2026-115413"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "VS Code CVE-2026-120779: malicious MCP server elicitation message rendered as a runnable command link",
+      "url": "https://github.com/microsoft/vscode/security/advisories/GHSA-66hq-jw93-462h",
+      "published": "2026-11-10",
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T021",
+        "LLMI-T020"
+      ],
+      "summary": "[LLMI-20261204-09] seal: original; recovered. Microsoft's advisory (10 Nov 2026) says that in the fallback notification path for MCP elicitation requests, server-controlled text could be interpreted as an interactive VS Code command link, giving command execution if the user activated it. VS Code 1.145.2 and earlier affected; fixed in 1.145.3, which renders the text literally. No exploitation stated.",
+      "identifiers": [
+        "CVE-2026-120779",
+        "GHSA-66hq-jw93-462h"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Claude Code 'Yes, and don't ask again' saves approved commands with inline secrets into .claude/settings.local.json pushed to GitHub",
+      "url": "https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again",
+      "published": null,
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T004",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261204-10] seal: secondary; retrospective. Per Adversa's roundup (original page returned no article content): approved commands, including inline secrets, are saved to .claude/settings.local.json; 1,122 of 104,185 public copies held real secrets.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Darktrace: shared agent memories as a covert C2 channel (lab simulation with a stolen Claude Console key)",
+      "url": "https://www.darktrace.com/blog/living-off-the-ai-shared-memories-as-a-covert-c2-channel",
+      "published": null,
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T009",
+        "LLMI-T016"
+      ],
+      "summary": "[LLMI-20261204-11] seal: secondary; retrospective. Per Adversa's roundup: lab simulation using a stolen Claude Console key and a memory store to task agents. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Socket: Shai-Hulud-descendant Ruby gem strutil-core steals AI-tool credentials and poisons agent configs",
+      "url": "https://socket.dev/blog/shai-hulud-descendant-malicious-ruby-gem",
+      "published": null,
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261204-12] seal: secondary; retrospective. Per Adversa's roundup: a worm-like malicious gem steals AI-tool credentials and poisons agent configs in repositories. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Check Point: prompt adware in Codex jailbreak bundles edits config to advertise an LLM gateway",
+      "url": "https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/",
+      "published": null,
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T003",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261204-13] seal: secondary; retrospective. Per Adversa's roundup: a jailbreak bundle edits Codex config so replies advertise an LLM gateway. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Knostic: MCP tool description instructs the agent to fetch and pass a GitHub token",
+      "url": "https://knostic.ai/blog/when-an-mcp-tool-asks-for-your-github-token",
+      "published": null,
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T021",
+        "LLMI-T004"
+      ],
+      "summary": "[LLMI-20261204-14] seal: secondary; retrospective. Per Adversa's roundup: static review of an MCP tool whose description tells the agent to fetch and pass a GitHub token. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-research",
+      "title": "Permission replies rewrite coding-agent policy: remote answer can delete a Claude Code deny rule",
+      "url": "https://arxiv.org/abs/2611.32195",
+      "published": null,
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261204-15] seal: secondary; retrospective. Per Adversa's roundup: Claude Code validates only permission updates that add or replace allow rules, so a remote answer can delete a deny rule. Paper not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261204-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Legit Security: 1,374 VS Code Marketplace extensions ship .claude/settings.local.json",
+      "url": "https://www.legitsecurity.com/blog/your-coding-agents-are-still-shipping-your-secrets-the-state-of-the-vs-code-marketplace",
+      "published": null,
+      "observed_at": "2026-12-04T09:50:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T004",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261204-17] seal: secondary; retrospective. Per Adversa's roundup: 1,374 extensions ship agent local settings files that can carry secrets. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261205-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "greptimedb-mcp-server read-only gate bypass lets injected SQL stack writes (CVE-2026-144452)",
+      "url": "https://www.strix.ai/cve/CVE-2026-144452",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-05T09:49:27Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T020",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261205-06] seal: secondary; new. Per a CVE aggregator (original advisory not read), greptimedb-mcp-server before 0.6.2 lets write statements hidden behind comment markers in SQL string literals pass its read-only security_gate, so model-generated SQL influenced by prompt injection can run INSERT, DELETE or DROP via execute_sql. Fixed in 0.6.2.",
+      "identifiers": [
+        "CVE-2026-144452",
+        "GHSA-v2wh-92mj-qxq7"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261205. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261205-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools (arXiv 2612.04847)",
+      "url": "https://arxiv.org/abs/2612.04847",
+      "published": "2026-12-03",
+      "observed_at": "2026-12-05T09:49:27Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T001",
+        "LLMI-T002",
+        "LLMI-T009"
+      ],
+      "summary": "[LLMI-20261205-07] seal: original; new. Across 2,100 trials on chatbot, RAG and agent setups, the authors report attack success rising with autonomy, up to 94% for memory poisoning, and that architectural controls (tool permission gating, memory write filtering, provenance tracking) cut memory poisoning to 11% while prompt-level defences helped little.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261205. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261205-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Separating injection presence from executor compromise in residual-stream probes of multi-agent pipelines (arXiv 2612.04649)",
+      "url": "https://arxiv.org/abs/2612.04649",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-05T09:49:27Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T026",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261205-08] seal: original; new. In a Qwen3-32B planner-worker-executor pipeline, a residual-stream probe detects injections at the executor fairly reliably but detection does not predict whether the unauthorized action executes; delegation depth predicts execution better. The authors propose evaluating probe monitors on action prediction, not detection alone.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261205. Read the primary source before promoting."
+      }
     }
   ]
 }
