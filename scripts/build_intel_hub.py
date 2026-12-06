@@ -141,7 +141,7 @@ def doc() -> str:
     out = [f"# {m['title_pt']}", "",
            f"> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte {m['as_of']}.",
            ">", f"> {m['caveat_pt']}", "",
-           "No Explorer, a mesma central está na aba **IOCs, TTPs e IOAs**, com a matriz de famílias por fase e o caminho de ataque "
+           "No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs, TTPs e IOAs), com a matriz de famílias por fase e o caminho de ataque "
            "desenhado passo a passo. Cada família tem cinco linhas: **IOCs** (o que já foi visto), **TTPs** (técnicas ATT&CK do "
            "caminho), **IOAs** (o comportamento que denuncia o ataque mesmo sem indicador), **caminho de ataque** (a ordem das fases) "
            "e **sinais** (as regras, caças e alertas que o repositório já tem).", ""]
