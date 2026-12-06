@@ -141,9 +141,10 @@ def doc() -> str:
     out = [f"# {m['title_pt']}", "",
            f"> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte {m['as_of']}.",
            ">", f"> {m['caveat_pt']}", "",
-           "No Explorer, a mesma central está na aba **Central**. Cada família tem quatro linhas: **IOCs** (o que já foi visto), "
-           "**IOAs** (o comportamento que denuncia o ataque mesmo sem indicador), **caminho de ataque** (a ordem das fases) e "
-           "**sinais** (as regras, caças e alertas que o repositório já tem).", ""]
+           "No Explorer, a mesma central está na aba **IOCs, TTPs e IOAs**, com a matriz de famílias por fase e o caminho de ataque "
+           "desenhado passo a passo. Cada família tem cinco linhas: **IOCs** (o que já foi visto), **TTPs** (técnicas ATT&CK do "
+           "caminho), **IOAs** (o comportamento que denuncia o ataque mesmo sem indicador), **caminho de ataque** (a ordem das fases) "
+           "e **sinais** (as regras, caças e alertas que o repositório já tem).", ""]
     out.append("| Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |")
     out.append("|---|---|---|---|---|---|---|")
     for f in p["families"]:
@@ -165,6 +166,13 @@ def doc() -> str:
             out += ["**Artefatos do próprio framework** (rótulos que somem num fork):", "", "| Artefato | Tipo | Fonte |", "|---|---|---|"]
             out += [f"| `{cell(a['value'])}` | {a['kind']} | {', '.join(f'`{s}`' for s in a['source_ids'])} |" for a in f["artefacts"]]
             out.append("")
+        ttps: dict[str, str] = {}
+        for st in f["attack_path"]:
+            for t in st.get("attack", []):
+                ttps.setdefault(t, st["phase"])
+        out += ["### TTPs (MITRE ATT&CK)", ""]
+        out += [", ".join(f"[`{t}`](https://attack.mitre.org/techniques/{t.replace('.', '/')}/) ({PHASE_PT[ph]})" for t, ph in ttps.items())
+                if ttps else "Nenhuma técnica ATT&CK mapeada pelas fontes.", ""]
         out += ["### IOAs", "", "| Comportamento | Telemetria | Detecção | Fonte |", "|---|---|---|---|"]
         out += [f"| {cell(i['pt'])} | {cell(i.get('telemetry', ''))} | {', '.join(i.get('detections', [])) or '–'} | {', '.join(f'`{s}`' for s in i['source_ids'])} |" for i in f["ioas"]]
         out += ["", "### Caminho de ataque", ""]
