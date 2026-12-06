@@ -78,6 +78,7 @@ def build(out: Path) -> None:
         ("dist/intelligence-diff.md", "intelligence-diff.md"), ("data/exposure/offensive-agency.json", "exposure.json"),
     ]:
         shutil.copy(ROOT / src, out / name)
+    run("scripts/build_intel_hub.py", "--json", str(out / "hub.json"))
     shutil.copytree(dist / "api", out / "api")
     shutil.copytree(ROOT / "reports", out / "reports")
     shutil.copytree(ROOT / "assets" / "reports", out / "assets" / "reports")

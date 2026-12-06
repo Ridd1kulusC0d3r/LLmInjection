@@ -17,6 +17,7 @@ Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/a
 | BREEZE COMET | Brasil | 2026-09-01 | confirmada (atividade) | [Google Threat Intelligence Group e Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/) |
 | SHADOW-AETHER-040 | México, América Latina | 2026-05-11 | alta | [Trend Micro](https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html) |
 | CL-CRI-1131 | México, Equador | 2026-09-03 | média | [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/) |
+| Operação agêntica contra fornecedores de ERP, e-CNPJ e Pix | Brasil | 2026-12-03 | média | [SpyCloud Labs](https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/) |
 
 ### BREEZE COMET (Google e Mandiant)
 
@@ -33,6 +34,12 @@ Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/a
 
 - **Diz:** a equipe avalia que os operadores usaram LLMs para gerar scripts de contorno contra uma organização de transporte, ministérios federais e serviços municipais de água no México e no Equador, inferido por iteração tentativa-e-erro de scripts numerados e por uma instância NextChat exposta.
 - **Não diz:** quais modelos foram usados, nem atribui o conjunto a um grupo nomeado.
+
+### Fornecedores de ERP, e-CNPJ e Pix (SpyCloud, `CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC`)
+
+- **Diz:** a SpyCloud leu os dados de tarefas de um servidor de operador exposto. Um operador ("dj", ordens em português) usou um framework agêntico que a SpyCloud **não conseguiu ligar ao ARTEX** para invadir seis fornecedores de ERP e software e levar certificados e-CNPJ e chaves privadas dos clientes deles. Em 03/11/2026, um desses certificados obteve token na API Pix de uma cooperativa, e o operador leu 2.170 pagamentos recebidos em contas de cinco empresas, cerca de R$ 9,23 milhões desde agosto.
+- **Não diz:** que esse dinheiro foi roubado. R$ 9,23 milhões é o valor dos pagamentos **consultados**. Uma transferência por um segundo banco estava roteirizada e ficou retida com `CONFIRMAR = False`, à espera de aprovação do operador; nenhuma transferência concluída aparece. Fornecedores, cooperativa e empresas não são nomeados.
+- **Para o defensor:** certificado e-CNPJ é credencial. Trate certificado e chave privada guardados por fornecedor de ERP como segredo de terceiro sob sua responsabilidade, monitore emissão de token Pix a partir de origem nova e leitura em massa de pagamentos recebidos, e revogue e reemita certificados expostos. A [central de inteligência](CENTRAL-INTELIGENCIA-AGENTICA.md) traz o caminho de ataque fase a fase.
 
 ## Pistas não promovidas
 

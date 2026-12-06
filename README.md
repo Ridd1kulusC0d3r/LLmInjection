@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **109** | **85** | **59** | **28** | **273** |
+| **75** | **112** | **89** | **59** | **28** | **281** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **60** | **32** | **21** | **12** | **666** | **128** |
+| **40** | **60** | **32** | **21** | **12** | **679** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -621,6 +621,9 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)** | 2026-10 | 2026-11-13 |  | medium | Agent records captured by Amazon MadPot show at least four parallel ARTEX sessions working on two cryptocurrency exchanges: one… |
 | **ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)** | 2026-10 | 2026-11-23 |  | medium | One of about a dozen agentic campaigns Wiz tracks, clustered on a distinctive boto3 build, an incrementing ARTEX intent ID seen across… |
 | **ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)** | 2026-10 | 2026-11 |  | medium | Sophos CTU reconstructed an ARTEX operation from task records on an exposed operator server (a SimpleHTTPServer on port 9999): about 100… |
+| **Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud)** | 2026-11 | 2026-12-03 | BR | medium | SpyCloud read the task data of an exposed operator server: an operator ('dj', orders in Portuguese) used an agentic framework that SpyCloud… |
+| **Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)** | 2026-10 | 2026-12-03 | CN | medium | SpyCloud recovered the full database of an agentic campaign that registered 16 (17 in a later paragraph) Chinese universities and colleges… |
+| **FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)** | 2026-10 | 2026-12-05 | US, Global | high | FBI PSA I-120526-PSA updates the 13 November ARTEX FLASH: since at least October 2026 actors use ARTEX and other frameworks for agentic… |
 
 <!-- gen:campaigns:end -->
 
@@ -715,6 +718,10 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes** | intrusion | observed | medium |
 | **Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions** | unintended-access | observed | high |
 | **MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them** | supply-chain | observed | high |
+| **One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)** | intrusion | observed | medium |
+| **ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)** | intrusion | observed | high |
+| **Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)** | intrusion | observed | high |
+| **Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)** | intrusion | observed | high |
 
 <!-- gen:incidents:end -->
 
@@ -1280,8 +1287,8 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 221 |
-| **B** | Strong secondary | 27 |
+| **A** | Primary or authoritative | 228 |
+| **B** | Strong secondary | 28 |
 | **C** | Reputable press | 18 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
