@@ -18,7 +18,8 @@ const COV_TEST={
 const covCount=(r,k)=>Array.isArray(r[k])?r[k].length:r[k];
 
 function covRows(){
-  const vis=new Set(visibleNodes().map(n=>n.id));
+  /* techniques carry no region or confidence and the type filter names other records: only the search applies here */
+  const q=norm(state.search),vis=new Set(state.graph.nodes.filter(n=>n.type==="technique"&&(!q||norm(n.label+" "+JSON.stringify(n.data)).includes(q))).map(n=>n.id));
   const k=COV.sort,dir=COV.dir==="desc"?-1:1;
   const val=r=>k==="name"?r.name:k==="maturity"?MATURITY_ORDER.indexOf(r.maturity):k==="id"?r.id:covCount(r,k);
   return state.cov.techniques.filter(r=>vis.has(r.id)&&COV_TEST[COV.show](r)).sort((a,b)=>{
@@ -118,7 +119,7 @@ function renderCoverage(){
   if(!state.cov){tbl.innerHTML=`<tbody><tr><td class="empty">${esc(t("cov.unavailable"))}</td></tr></tbody>`;return}
   const s=state.cov.summary,actors=COV.view==="actors";
   $("#covShowWrap").hidden=actors;
-  $("#covNote").textContent=actors?t("cov.actors.note"):t("cov.note",{rules:nf(s.detections_with_rule_file),total:nf(s.detections_total),asof:state.cov.as_of});
+  $("#covNote").textContent=(actors?t("cov.actors.note"):t("cov.note",{rules:nf(s.detections_with_rule_file),total:nf(s.detections_total),asof:state.cov.as_of}))+(state.type||state.region||state.confidence?" "+t("cov.globalnote"):"");
   $("#covFormula").hidden=actors;
   tbl.className="tbl cov"+(actors?" actors":"");
   tbl.innerHTML=actors?covActorsTable():covMatrixTable(covRows());

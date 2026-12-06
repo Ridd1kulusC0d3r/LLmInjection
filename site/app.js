@@ -85,7 +85,7 @@ function initControls(){
   });
   document.addEventListener("click",e=>{const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
     const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
-    if(e.target.closest(".rlink,.rlink-inline"))return;   /* report links open the original, never the drawer */
+    if(e.target.closest(".rlink,.rlink-inline,a.out,a[data-nav]"))return;   /* external links and in-page navigation never open the drawer */
     const el=e.target.closest("[data-id]");if(el&&!el.closest("svg")){if(e.target.closest("a[href]"))e.preventDefault();openNode(el.dataset.id)}});
   initGraphControls();
   $("#theme").onclick=()=>{
@@ -134,6 +134,7 @@ function applyHash(){
   if(p.has("tlf")||state.tlf){const x=p.get("tlf")||"";if(x!==(state.tlf||"")){state.tlf=x;renderTimeline()}}
   if(p.has("tech")||state.tech){const x=p.get("tech")||"";if(x!==state.tech){state.tech=x;const s=$("#tlTech");if(s)s.value=x;renderTimeline()}}
   if(p.get("reports")){const r=p.get("reports");requestAnimationFrame(()=>explodeReports(r==="@focus"&&G.focus?[...egoIds(G.focus)]:[r],t("rl.title",{name:nodeById(r==="@focus"?G.focus:r)?.label||r})))}
+  if(p.get("fam")&&p.get("fam")!==SP.hubSel){SP.hubSel=p.get("fam");renderHub();afterRender()}
   if(p.get("report")&&p.get("report")!==SP.report){SP.report=p.get("report");renderReports()}
   if(p.get("tab"))showTab(p.get("tab"),false);
   if(p.get("node")){const tb=nodeTab(p.get("node"));if(tb&&!p.get("tab"))showTab(tb,false);openNode(p.get("node"),false)}
@@ -240,7 +241,13 @@ function graphSelect(id,{center=false}={}){
     <ul class="gsel-list">${links.slice(0,40).map(x=>`<li><button type="button" class="gsel-go" data-go="${esc(x.id)}"><span class="gsel-type">${esc(typeLabel(x.type))}</span>${esc(x.label)}</button></li>`).join("")}</ul>
     <div class="gsel-actions gsel-report"><button type="button" class="export${G.pick.includes(id)?" on":""}" data-pick="${esc(id)}" aria-pressed="${G.pick.includes(id)}">${esc(t(G.pick.includes(id)?"srp.picked":"srp.pick"))}</button><a class="export" href="${esc(reportHref(G.pick.includes(id)?G.pick:[...G.pick,id]))}" target="_blank" rel="noopener">${esc(t(G.pick.length&&!(G.pick.length===1&&G.pick[0]===id)?"srp.openwith":"srp.openone"))} ↗</a></div>
     <div class="gsel-actions"><button type="button" class="export primary" data-open="${esc(id)}">${esc(t("graph.open"))}</button>${G.focus===id?"":`<button type="button" class="export" data-focus="${esc(id)}">${esc(t("graph.focus"))}</button>`}<button type="button" class="export" data-clear>${esc(t("graph.clear"))}</button></div>`;
-  if(center){const g=svg.querySelector(`.node[data-nid="${CSS.escape(id)}"]`);if(g&&G.view){const m=g.transform.baseVal.consolidate()?.matrix;if(m){const v=G.view;setView(clampView({x:m.e-v.w/2+80,y:m.f-v.h/2,w:v.w,h:v.h}))}}}
+  const g=svg.querySelector(`.node[data-nid="${CSS.escape(id)}"]`),m=g&&G.view?g.transform.baseVal.consolidate()?.matrix:null;
+  if(center&&m){const v=G.view;setView(clampView({x:m.e-v.w/2+80,y:m.f-v.h/2,w:v.w,h:v.h}))}
+  /* the card floats over the right side of the graph: keep the selected node and its label in the part it leaves free */
+  else if(m&&getComputedStyle(card).position==="absolute"){
+    const v=G.view,sw=svg.clientWidth||1,free=v.w*Math.max(.35,(sw-card.offsetWidth-36)/sw),label=v.w*170/sw;
+    if(m.e+label>v.x+free||m.e<v.x+10)setView({x:m.e-free*.45,y:v.y,w:v.w,h:v.h});
+  }
 }
 function renderGraph(){
   const ego=G.focus&&state.graph.nodes.some(n=>n.id===G.focus)?egoIds(G.focus):null;
@@ -417,13 +424,27 @@ function renderChips(){
   document.querySelectorAll("[data-filter]").forEach(el=>{const [k,v]=el.dataset.filter.split(":");el.classList.toggle("sel",(k==="confidence"&&state.confidence===v)||(k==="grade"&&state.grade===v))});
 }
 function ecoRows(){
-  const q=norm(state.search);
-  return state.eco.filter(e=>(!state.ecoClass||e.evidence_class===state.ecoClass)&&(!state.ecoSection||e.section===state.ecoSection)&&(!q||norm(e.name+" "+e.owner+" "+e.summary).includes(q)));
+  const q=norm(state.search),rank=e=>e.priority==="start-here"?0:1;
+  return state.eco.filter(e=>(!state.ecoClass||e.evidence_class===state.ecoClass)&&(!state.ecoSection||e.section===state.ecoSection)&&(!q||norm(e.name+" "+e.owner+" "+e.summary).includes(q)))
+    .sort((a,b)=>rank(a)-rank(b)||(b.verification?.last_commit||"").localeCompare(a.verification?.last_commit||"")||a.id.localeCompare(b.id));
+}
+/* activity from the shallow-clone check in data/ecosystem.json: days between the last commit and the newest check */
+const ecoRef=()=>state.eco.reduce((m,e)=>(e.verification?.checked||"")>m?e.verification.checked:m,"");
+function ecoAct(e,ref){
+  const v=e.verification||{};if(!v.last_commit||!ref)return"unknown";
+  const d=(Date.parse(ref)-Date.parse(v.last_commit))/864e5;return v.reachable===false?"stale":d<=90?"active":d<=365?"quiet":"stale";
 }
 function renderEcosystem(){
-  const rows=ecoRows();
-  $("#ecoCount").textContent=t("eco.count",{n:nf(rows.length),total:nf(state.eco.length)});
-  $("#ecoTable").innerHTML=`<thead><tr><th>${esc(t("th.project"))}</th><th>${esc(t("th.class"))}</th><th>${esc(t("th.techniques"))}</th><th>${esc(t("th.scope"))}</th></tr></thead><tbody>`+(rows.map(e=>`<tr><td><a class="out" href="${esc(e.url)}" rel="noopener"><b>${esc(e.owner)}/${esc(e.name)}</b></a>${e.priority==="start-here"?`<span class="eco-flag">${esc(t("eco.starthere"))}</span>`:""}${e.status==="archived-reported"?`<span class="eco-flag mute">${esc(t("eco.archived"))}</span>`:""}<br><span class="id">${esc(e.id)} · ${esc(grade(e.source_grade))}</span></td><td><span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></td><td>${(e.techniques||[]).map(x=>link(x,x.slice(-4))).join(" ")||`<span class="id">${esc(t("common.none"))}</span>`}</td><td>${esc(e.summary)}</td></tr>`).join("")||`<tr><td colspan="4">${esc(t("eco.nomatch"))}</td></tr>`)+"</tbody>";
+  const rows=ecoRows(),all=state.eco,ref=ecoRef();
+  const count=f=>all.filter(f).length,secs=[...new Set(all.map(e=>e.section))].sort((a,b)=>count(e=>e.section===b)-count(e=>e.section===a));
+  const sum=$("#ecoSummary");
+  if(sum)sum.innerHTML=`<div class="strip">${stat(nf(all.length),t("eco.s.total"))}${stat(nf(count(e=>e.priority==="start-here")),t("eco.starthere"))}${stat(nf(count(e=>e.verification?.reachable)),t("eco.s.reach"))}${stat(nf(count(e=>ecoAct(e,ref)==="active")),t("eco.s.active"))}${stat(nf(new Set(all.map(e=>e.verification?.license).filter(Boolean)).size),t("eco.s.lic"))}${stat(nf(count(e=>(e.techniques||[]).length)),t("eco.s.tech"))}</div>
+    <div class="rcards ecosec">${secs.map(k=>`<button type="button" class="rcard${state.ecoSection===k?" on":""}" data-ecosec="${esc(k)}" aria-pressed="${state.ecoSection===k}"><span class="eyebrow">${esc(t("eco.s.n",{n:nf(count(e=>e.section===k))}))}</span><b>${esc(tOr("ecosec."+k,k))}</b></button>`).join("")}</div>
+    <p class="note">${esc(t("eco.s.note",{day:ref||"–"}))}</p>`;
+  sum?.querySelectorAll("[data-ecosec]").forEach(b=>b.onclick=()=>{const k=b.dataset.ecosec;state.ecoSection=state.ecoSection===k?"":k;const sel=$("#ecoSection");if(sel)sel.value=state.ecoSection;renderEcosystem();afterRender()});
+  const act=e=>{const v=e.verification||{},k=ecoAct(e,ref);return`<span class="act ${k}">${esc(t("eco.act."+k))}</span><br><span class="id">${esc(v.last_commit||"–")}${v.license?" · "+esc(v.license):""}</span>`};
+  $("#ecoCount").textContent=t("eco.count",{n:nf(rows.length),total:nf(all.length)});
+  $("#ecoTable").innerHTML=`<thead><tr><th>${esc(t("th.project"))}</th><th>${esc(t("th.class"))}</th><th>${esc(t("th.techniques"))}</th><th>${esc(t("th.activity"))}</th><th>${esc(t("th.scope"))}</th></tr></thead><tbody>`+(rows.map(e=>`<tr><td><a class="out" href="${esc(e.url)}" rel="noopener"><b>${esc(e.owner)}/${esc(e.name)}</b></a>${e.priority==="start-here"?`<span class="eco-flag">${esc(t("eco.starthere"))}</span>`:""}${e.status==="archived-reported"?`<span class="eco-flag mute">${esc(t("eco.archived"))}</span>`:""}<br><span class="id">${esc(e.id)} · ${esc(grade(e.source_grade))} · ${esc(tOr("ecosec."+e.section,e.section))}</span></td><td><span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></td><td>${(e.techniques||[]).map(x=>link(x,x.slice(-4))).join(" ")||`<span class="id">${esc(t("common.none"))}</span>`}</td><td>${act(e)}</td><td>${esc(e.summary)}</td></tr>`).join("")||`<tr><td colspan="5">${esc(t("eco.nomatch"))}</td></tr>`)+"</tbody>";
 }
 function renderLanguages(){
   $("#langPicker").innerHTML=LANGS.map(l=>`<button type="button" class="lang-btn${l.code===I18N.lang?" on":""}" data-lang="${l.code}" lang="${l.htmlLang}" aria-pressed="${l.code===I18N.lang}">${esc(l.name)}</button>`).join("");
