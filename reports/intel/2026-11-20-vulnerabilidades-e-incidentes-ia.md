@@ -9,7 +9,17 @@ appendix: true
 
 ![Masthead](../../assets/reports/ia-2026-vulnerabilidades-incidentes.svg)
 
-<p class="rpt-head"><span>LLMI-RI-2026-11-20 · v3.0</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-06</span></p>
+<p class="rpt-head"><span>LLMI-RI-2026-11-20 · v3.1</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-07</span></p>
+
+<div class="injected" markdown="1">
+**v3.1 (2026-12-07).** Primeiro caso rotulado ARTEX contra instituições brasileiras, o **BRA-01** (seção 20):
+- um servidor exposto guardava reconhecimento contra o grupo Banco do Brasil e uma lista de instituições de pagamento e BaaS marcada como alvo;
+- é preparação de ataque, de fonte única e com confiança baixa, sem invasão demonstrada;
+- a infraestrutura foi reverificada passivamente;
+- três IOCs entram no Apêndice C só para caça retroativa, com o pacote `HUNT-008` e a detecção `DET-AI-065` (seção 11).
+
+O dossiê do ARTEX ganhou a leitura do repositório do **ArtexPot**: a NebuSec fez o alvo executar código no contêiner do ARTEX sem nenhuma injeção de prompt, e o próprio ARTEX varre portas não anunciadas do alvo.
+</div>
 
 <div class="injected" markdown="1">
 **v3.0 (2026-12-06).** O relatório vira produto de CTI e detecção completo. Entram cinco seções novas (7 a 11) e dois apêndices (C e D), todos gerados dos dados por `scripts/cti_model.py`, para não envelhecerem à mão:
@@ -80,6 +90,7 @@ Do lado das vulnerabilidades, o GTIG mostra que falhas encontradas por IA levam 
 | Estamos expostos? | Sim, se houver LiteLLM, Flowise, Langflow, MLflow, Ray, n8n ou nginx-ui acessível pela internet ou abaixo das versões da seção 15, ou se agentes de código abrirem repositórios de terceiros sem revisão da configuração do projeto. |
 | O que decidir agora? | (1) Janela de correção de 72 horas para software de IA com exploração confirmada. (2) Tirar da internet painéis de gateway, construtores de agentes e servidores MCP. (3) Tratar chaves de IA como credenciais de alto valor, com rotação e inventário. |
 | O que mudou em novembro? | Frameworks ofensivos agênticos (ARTEX à frente) apareceram em casos com vítima conhecida. O atacante ganha velocidade e escala; a porta de entrada continua sendo credencial vazada e serviço exposto. |
+| O que mudou na v3.1? | Apareceu o primeiro caso rotulado ARTEX contra o Brasil (BRA-01): preparação contra o grupo Banco do Brasil e uma lista de instituições de pagamento, sem invasão demonstrada. A pergunta útil para um banco é em quanto tempo percebe que está sendo testado; o pacote `HUNT-008` faz a caça retroativa desde 1º de outubro. |
 | O que mudou na v3.0? | Cada uma das três ferramentas e das três campanhas que mais pesam tem agora um modelo Diamond com evidência graduada, caçadas e detecções ligadas. A lacuna mais séria não é de regra, é de validação: nenhuma das 64 detecções foi validada em telemetria real (seção 13). |
 | O que este relatório não afirma? | Que IA cria técnicas novas de ataque. As fontes descrevem técnicas conhecidas, executadas mais rápido e em paralelo. |
 
@@ -1382,6 +1393,8 @@ Há evidência regional, e ela aponta para crime financeiro com apoio de IA, nã
 
 | Data | Caso | O que as fontes dizem | Papel da IA | Fonte |
 | --- | --- | --- | --- | --- |
+| dez/2026 | BRA-01: preparação contra o grupo Banco do Brasil | Servidor nos EUA com `/root/` exposto: reconhecimento (subfinder, httpx, cURL) contra domínios do Banco do Brasil, da BBTS e da Fundação BB, scripts de teste sem carga de exploração e lista de instituições de pagamento e BaaS marcada como alvo; nenhuma invasão demonstrada, e as instituições não se manifestaram | Host classificado como ARTEX pela Hunt.io, segundo o pesquisador; fonte única, confiança baixa | [ARTEX Intel](https://artexintel.com/events/a-br-bb-opendir) (C); análise da [SEC365](https://lnkd.in/dF6KGdty) (C); infraestrutura reverificada aqui |
+| nov/2026 | Fornecedores de ERP, e-CNPJ e Pix | Seis fornecedores de ERP invadidos, certificados e-CNPJ dos clientes levados e token de API Pix de cooperativa usado para ler 2.170 pagamentos recebidos (cerca de R$ 9,23 milhões consultados, não roubados) | Operador com framework agêntico que a SpyCloud não ligou ao ARTEX | [SpyCloud](https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/) (A) |
 | set/2026 | Breeze Comet contra pagamentos no Brasil | Intrusões em serviços financeiros, varejo e comércio eletrônico que movimentam Pix, STR e boleto; ao menos um desvio em duas ondas de centenas de transações fraudulentas | Evidência de LLM acelerando scripts sob medida | [GTIG e Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/) (A) |
 | set/2026 | CL-CRI-1163 contra o setor financeiro brasileiro | Phishing com tema de vaga ou currículo; scripts de preparação expostos | Inferido por padrão de nomes e iteração dos scripts (confiança média) | [Unit 42](https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/) (A) |
 | ago/2026 | BraZetsu e o marketplace da Exilware | Framework que rouba dados de navegador, arquivos de remessa CNAB e certificados digitais e abastece um mercado de acessos | Elementos de IA são avaliação da fonte | [Group-IB](https://www.group-ib.com/blog/brazetsu-ai-enhanced-iab-marketplace/) (A) |
@@ -1390,7 +1403,7 @@ Há evidência regional, e ela aponta para crime financeiro com apoio de IA, nã
 | dez/2025 a fev/2026 | Governo do México | Um operador, nove órgãos; a maior parte dos comandos remotos gerada e executada por agente de código | Operador com agente de código e segundo modelo para análise | [Gambit Security](https://gambit.security/blog-posts/a-single-operator-two-ai-platforms-nine-government-agencies-the-full-technical-report) (A) |
 | nov/2026 | Pesquisa brasileira sobre SOC com IA | Campos de telemetria do EDR controlados pelo atacante induziram assistentes de SOC a marcar atividade maliciosa como falso positivo | Injeção indireta contra o defensor | [Baguete](https://www.baguete.com.br/noticias/viaconnect-apresenta-pesquisa-sobre-ataques-a-socs-com-ia-em-evento-internacional) (C); material original não lido |
 
-**Leitura para o defensor brasileiro.** O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. Para exploração de gateways LLM, servidores MCP e uso de ARTEX contra organizações da região, o impacto regional não está demonstrado nas fontes consultadas; a exposição existe onde esses produtos estão acessíveis pela internet.
+**Leitura para o defensor brasileiro.** O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. O ARTEX já aparece contra o Brasil, mas no nível de preparação (BRA-01): enumeração e testes contra portais periféricos, como os de fundação, central de ajuda e governança, que costumam ficar fora do ciclo de gestão de exposição do internet banking. Use os IOCs do caso só para caça, sem bloquear ASN ou /24 inteiro por associação. Para exploração de gateways LLM e servidores MCP contra organizações da região, o impacto regional não está demonstrado nas fontes consultadas; a exposição existe onde esses produtos estão acessíveis pela internet.
 
 ## 21. Perspectivas
 
@@ -1658,6 +1671,13 @@ Estatísticas atribuídas a Wiz, Trend Micro, Orca, Salt Security, IBM, CrowdStr
 
 - [ThreatDefence/artex-detections](https://github.com/ThreatDefence/artex-detections): clonado e lido.
 - [ThreatDefence: advisory do ARTEX](https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting): citado pelo repositório, não aberto. As outras 16 fontes do repositório estão na planilha.
+
+Acrescentadas na v3.1 (fora da contagem de 156):
+
+- [FBI FLASH-20261113-001](https://www.ic3.gov/CSA/2026/261113.pdf): relido para a frase "algumas intrusões passaram do alvo inicial ao acesso privilegiado em menos de três horas".
+- [ARTEX Intel: A-BR-BB-OPENDIR](https://artexintel.com/events/a-br-bb-opendir) (C): relata o post do pesquisador sobre o BRA-01; lido na íntegra. O post original no X não abriu (HTTP 402).
+- [SEC365: ARTEX no Brasil](https://lnkd.in/dF6KGdty) (C): análise do BRA-01 com verificação passiva, reproduzida aqui, e modelos de decisão. A aritmética confere; a ACH trata como independentes evidências do mesmo diretório.
+- [NebuSec: ArtexPot](https://nebusec.ai/research/artexpot/) (B) e [repositório](https://github.com/NebuSec/ArtexPot) (B): honeypots que fazem o alvo executar código no contêiner do ARTEX; lidos na íntegra.
 
 ## Apêndice C. IOCs com ciclo de vida
 

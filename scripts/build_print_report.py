@@ -28,7 +28,7 @@ brp.IMG_BASE = (Path(__file__).resolve().parents[1] / "assets").as_uri() + "/"
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports" / "intel" / "2026-11-20-vulnerabilidades-e-incidentes-ia.md"
 ART = ROOT / "assets" / "report-art"
-CUT = "2026-12-06"
+CUT = "2026-12-07"
 CODE = "LLMI-RI-2026-11-20"
 TITLE = "Ameaças a sistemas de IA"
 SUB = "Vulnerabilidades, incidentes e operações com agentes em 2026"
@@ -307,7 +307,7 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
 <header class="cv-top"><span>LLMINJECTION · INTELIGÊNCIA DE AMEAÇAS</span><span class="tlp">TLP:CLEAR</span></header>
 <div class="cv-title"><div class="cv-kicker">Relatório de inteligência de ameaças · 2026</div><h1>{TITLE}</h1><p>{SUB}</p></div>
 {art("enxame", "cv-monster")}
-<footer class="cv-foot"><div><b>{CODE}</b> · v3.0</div><div>Corte {CUT}</div><div>Mapa: atores com campanhas em 2026 e as ferramentas agênticas que usaram</div></footer>
+<footer class="cv-foot"><div><b>{CODE}</b> · v3.1</div><div>Corte {CUT}</div><div>Mapa: atores com campanhas em 2026 e as ferramentas agênticas que usaram</div></footer>
 </body></html>"""
     (out / "cover.html").write_text(cover, encoding="utf-8")
 
@@ -558,7 +558,7 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     (out / "toc-keys.json").write_text(json.dumps([k for k, _, _ in doc.toc]), encoding="utf-8")
 
     # ---------- back cover ----------
-    (out / "back.html").write_text(back_cover(css, K, CODE, "v3.0"), encoding="utf-8")
+    (out / "back.html").write_text(back_cover(css, K, CODE, "v3.1"), encoding="utf-8")
 
 
 def build_dossier(md_path: Path, out: Path, toc_pages: dict[str, int] | None = None) -> None:
