@@ -6,13 +6,13 @@ Gerado por `scripts/detection_maturity.py` a partir de `data/detections.json`, `
 
 | Nível | Significado | Prova exigida no repositório | Regras |
 | --- | --- | --- | --- |
-| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 45 |
+| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 46 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
 | N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 15 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 64 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 65 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 ## Cobertura por fonte de log
 
@@ -22,8 +22,8 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | --- | --- | --- | --- |
 | Processos (EDR, Sysmon, auditd) | 18 | 11 | 10 |
 | Arquivos | 16 | 8 | 7 |
-| Rede, DNS e proxy | 20 | 9 | 8 |
-| Web, WAF e CDN | 8 | 4 | 4 |
+| Rede, DNS e proxy | 21 | 9 | 8 |
+| Web, WAF e CDN | 9 | 4 | 4 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 17 | 6 | 3 |
 | Gateway e logs de LLM | 7 | 3 | 3 |
@@ -82,7 +82,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-045 | Rapid Iterative Script Variants on One Host | endpoint | medium | **N1** | KQL, SPL | não | — | — | — |
 | DET-AI-046 | Sub-Second Permission Probing With Cloud Credentials | cloud-identity | high | **N1** | KQL | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
 | DET-AI-047 | Denied-Call Burst Across Services Followed by a Success | cloud-identity | high | **N1** | KQL, SPL | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
-| DET-AI-048 | Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) | web-network | high | **N2** | Sigma | sim | LLMInjection | 2026-12-02 | DM-TOOL-ARTEX, HUNT-006 |
+| DET-AI-048 | Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) | web-network | high | **N2** | Sigma | sim | LLMInjection | 2026-12-02 | DM-TOOL-ARTEX, HUNT-006, HUNT-008 |
 | DET-AI-049 | Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst) | cloud-identity | high | **N0** | — | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
 | DET-AI-050 | Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out) | cloud-identity | high | **N0** | — | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
 | DET-AI-051 | Self-Service Sign-Up Abuse Followed by Discovery | cloud-identity | medium | **N0** | — | não | — | — | DM-CAMP-STORM-0940 |
@@ -99,6 +99,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-061 | MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address | mcp | high | **N2** | Sigma | sim | LLMInjection | 2026-11-30 | — |
 | DET-AI-063 | Target Response Solicits AI Agent Identity, Prompt or Config | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-12-04 | — |
 | DET-AI-064 | AI Agent Sends Its Own Configuration or Host Identity to a Target | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-12-05 | — |
+| DET-AI-065 | Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals | network | medium | **N0** | — | não | — | — | HUNT-008 |
 
 ## Como subir de nível
 

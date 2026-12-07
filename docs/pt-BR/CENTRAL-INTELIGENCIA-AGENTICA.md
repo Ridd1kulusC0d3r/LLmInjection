@@ -8,7 +8,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
-| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 136 | 18 | 13 | 9 | 8 | 29 |
+| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 136 | 18 | 13 | 9 | 8 | 30 |
 | [CyberStrikeAI](#hub-cyberstrikeai) | 7 | 2 | 4 | 5 | 3 | 6 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 7 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
@@ -260,6 +260,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 - `CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS` (2026-10, high): ARTEX abuse of password-reset pages and exposed APIs to reach cloud access
 - `CAMPAIGN-ARTEX-HARVESTER` (2026-10, medium): ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)
 - `CAMPAIGN-ARTEX-EXPOSED-SECRETS` (2026-10, high): ARTEX-driven search and abuse of secrets exposed on GitHub
+- `CAMPAIGN-ARTEX-BRA01-BB-OPENDIR` (2026-10, low): BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)
 - `INCIDENT-TAG-217-SOUTH-KOREA-FINANCE` (2026-09, medium): TAG-217 ARTEX-linked intrusions at South Korean financial institutions
 - `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, medium): Wave of intrusions at Japanese organisations, including AI pentest platforms
 - `CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE` (2026-09, high): Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise

@@ -14,7 +14,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 38 |
+| 1 | ARTEX | 39 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 7 |
 
@@ -382,7 +382,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | PIR | Pergunta | Consumidor | Prioridade | Feeds | Diamantes e caçadas | Situação |
 | --- | --- | --- | --- | --- | --- | --- |
-| PIR-01 | Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina? | SOC, fraude e gestão de risco de instituições financeiras | alta | FEED-LLMI-DAILY-DIGEST, FEED-OFFENSIVE-AGENCY-STATS, FEED-AI-ACTOR-TRACKER | DM-CAMP-CRAFTY-FALCON, DM-TOOL-CYBERSTRIKEAI, HUNT-004, HUNT-006 | Parcial: caso da SpyCloud (ERPs, e-CNPJ, token Pix) e vítimas em educação na América Latina (Kaspersky). Nenhum caso financeiro brasileiro com framework agêntico confirmado em fonte primária. |
+| PIR-01 | Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina? | SOC, fraude e gestão de risco de instituições financeiras | alta | FEED-LLMI-DAILY-DIGEST, FEED-OFFENSIVE-AGENCY-STATS, FEED-AI-ACTOR-TRACKER | DM-CAMP-CRAFTY-FALCON, DM-TOOL-CYBERSTRIKEAI, DM-TOOL-ARTEX, HUNT-004, HUNT-006, HUNT-008 | Parcial: caso da SpyCloud (ERPs, e-CNPJ, token Pix) e vítimas em educação na América Latina (Kaspersky). Nenhum caso financeiro brasileiro com framework agêntico confirmado em fonte primária. Desde 05/12, o caso BRA-01 (servidor com reconhecimento contra o grupo Banco do Brasil e lista de instituições de pagamento brasileiras, rótulo ARTEX da Hunt.io) responde à pergunta no nível de preparação, com fonte única e sem comprometimento demonstrado. |
 | PIR-02 | Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação? | Gestão de vulnerabilidades e engenharia de plataforma | alta | FEED-CISA-KEV, FEED-GITHUB-ADVISORIES, FEED-MCP-RELEASES | DM-TOOL-CAIRN, HUNT-001 | Coberto pelo painel KEV do relatório e pelo Apêndice B. |
 | PIR-03 | Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós? | AppSec, identidade e nuvem | alta | FEED-GITHUB-ADVISORIES, FEED-LLMI-DAILY-DIGEST | DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-CAMP-STORM-0940, HUNT-002, HUNT-005 | Coleta depende de varredura interna; o repositório traz só os casos públicos (Okta, Barracuda, Bitrise). |
 | PIR-04 | Quem opera as campanhas com frameworks agênticos, e com que intenção? | Liderança de segurança e times de CTI parceiros | média | FEED-AI-ACTOR-TRACKER, FEED-LLMI-DAILY-DIGEST | DM-CAMP-VAPOR-PANDA, DM-CAMP-STORM-0940, DM-CAMP-CRAFTY-FALCON, HUNT-007 | Respondida em ACH-01 (muitos operadores) e ACH-03 (CRAFTY FALCON em aberto). |
@@ -410,6 +410,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | HUNT-005 Sessão longa e insistente contra o mesmo serviço, com segredo vindo do próprio repositório público | O Cairn trabalha horas no mesmo alvo. Uma origem que mantém sessão por mais de seis horas contra um serviço e depois autentica com credencial que existia em repositório público da vítima indica esse padrão. | Logs de proxy reverso ou WAF; Alertas de varredura de segredos (GitHub secret scanning, gitleaks); Log de autenticação | DET-AI-056 | DM-TOOL-CAIRN | proposta |
 | HUNT-006 Assinaturas de framework e consoles ofensivos no nosso próprio espaço de endereços | User agents e rótulos de framework ofensivo chegam aos nossos serviços, ou um console desses frameworks roda em IP nosso (máquina comprometida ou teste não autorizado). | Logs web e de WAF; Inventário de portas expostas (Shodan, Censys, varredura interna) | DET-AI-048, DET-AI-052, DET-AI-058 | DM-TOOL-ARTEX | proposta |
 | HUNT-007 Web shell, credencial de admin de domínio e movimento lateral em menos de uma hora | Como o VAPOR PANDA, o agente encadeia web shell, extração de credencial de administrador de domínio e logons em vários hosts num intervalo que um operador humano leva dias. | process_creation; Security 4624/4648/4662 (DCSync); file creation no diretório web | DET-AI-053 | DM-CAMP-VAPOR-PANDA | proposta |
+| HUNT-008 Caça retroativa BRA-01: enumeração e sondagem de portais periféricos desde 1º de outubro | Se o operador do BRA-01 (ou outro com o mesmo roteiro) já testou a organização, os logs de WAF, CDN e servidor web mostram, desde 2026-10-01, um cliente ou poucos proxies que tocam muitos hostnames da organização e repetem a mesma bateria: /.env, logs e depuração do Laravel, travessia até /etc/passwd, WordPress e recuperação de senha, com mais peso em portais de fundação, central de ajuda e governança. | web server, WAF e CDN (todos os hostnames públicos); DNS autoritativo; monitoramento de certificate transparency dos próprios domínios | DET-AI-065, DET-AI-048 | DM-TOOL-ARTEX | proposta |
 
 Esboços de consulta (pseudocódigo, adaptar ao SIEM):
 
@@ -453,6 +454,12 @@ web | where user_agent matches (norma/0, artex-enrich/, AK47-HTTP-Probe) or uri 
 
 ```text
 sequence by user within 60m [file_create where path in webroot and ext in (aspx, php, jsp)] [process where cmdline matches (lsass|ntds|DCSync|secretsdump)] [logon where logon_type in (3, 10) and dcount(dest_host) >= 5]
+```
+
+**HUNT-008.** Falsos positivos: Scanners de pesquisa e de superfície de ataque autorizados (CTEM, bug bounty); Ruído de bots oportunistas que testam /.env em toda a internet, sem foco na organização. Triagem: Conferir se os hostnames tocados são da mesma organização e incluem portais periféricos; Comparar com os IOCs do BRA-01, do FLASH e do PSA, sem bloquear ASN ou /24 inteiro; Verificar se algum pedido de .env, log ou debug teve resposta 200 e, se teve, tratar como exposição de segredo.
+
+```text
+web_access | where time >= 2026-10-01 and (path matches /\.env|laravel\.log|_ignition|telescope|debug|\.\.%2f|\.\./|etc/passwd|wp-login|password\/reset/) | summarize hosts=dcount(host), probes=dcount(path), first=min(time), last=max(time) by client_ip, ua | where hosts >= 5 and probes >= 4 | join kind=leftouter (iocs where source in (BRA-01, FBI FLASH, FBI PSA)) on client_ip
 ```
 
 
@@ -529,7 +536,7 @@ IOAs descrevem comportamento, não artefato: continuam valendo quando o operador
 
 ## IOCs com ciclo de vida
 
-152 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 140, sha256 7, domain 5. Ciclo de vida em 2026-12-06: ativo 128, sem data 12, persistente 7, envelhecendo 4, expirado 1.
+155 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 141, domain 7, sha256 7. Ciclo de vida em 2026-12-06: ativo 131, sem data 12, persistente 7, envelhecendo 4, expirado 1.
 
 Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -687,3 +694,6 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 | `213.199.49[.]235` | ipv4 | ARTEX: cloud bucket scanning with user agent cloud-bucket-osint/1.0 (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
 | `*.dnslog[.]cn` | domain | ARTEX: out-of-band testing callback domain embedded in user agents; shared public service, hunt with process context | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
 | `*.oast[.]online` | domain | OAST callback hostnames seen during command execution; shared public service, short-lived, hunt with process and command | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
+| `45.38.20[.]248` | ipv4 | BRA-01 operator server with exposed /root/ (recon and test scripts against the Banco do Brasil group); AS215659; ARTEX label from Hunt.io as relayed | 2026-12-07 | 2027-03-07 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
+| `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
+| `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |

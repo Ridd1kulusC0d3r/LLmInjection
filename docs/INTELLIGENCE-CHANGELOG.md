@@ -2,6 +2,20 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-07 — BRA-01: ARTEX-labelled preparation against Brazilian financial institutions
+
+### Added
+
+- Campaign `CAMPAIGN-ARTEX-BRA01-BB-OPENDIR` (confidence **low**, single source): exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and an unpublished list of Brazilian payment and BaaS institutions; ARTEX link is the Hunt.io classification as relayed. No compromise shown. Linked `uses LLMI-T015` and `uses-tool TOOL-ARTEX`, both low.
+- Sources `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C, aggregator) and `SRC-SEC365-ARTEX-BRA01-2026-12` (C, analysis). Infrastructure re-verified passively on 2026-12-07 (DNS, RDAP, RIPEstat, Cert Spotter, Shodan InternetDB); no packet sent to the host.
+- IOCs for retro-hunt only: `45.38.20[.]248`, `ns1.api-msft[.]link`, `api-msft[.]link`.
+- Detection `DET-AI-065` (specification) and hunt `HUNT-008` (retro-hunt since 2026-10-01: subdomain fan-out followed by `.env`, log, debug and traversal probes on peripheral portals); `HUNT-008` and `DM-TOOL-ARTEX` added to PIR-01.
+- Research queue: `RQ-DOS-20261207-02` (the researcher's X post, HTTP 402) and `RQ-DOS-20261207-03` (Atos LATAM ARTEX report, read but **TLP:GREEN**, not reproduced in this TLP:CLEAR repository).
+
+### Changed
+
+- `reports/dossiers/artex.md` → v0.11: §11 no longer says regional impact is undemonstrated without qualification; it records BRA-01 as preparation and notes the limits of the SEC365 model (evidence from one directory treated as independent; the FLASH's "under three hours" is a fastest case, not a mean). `docs/pt-BR/PANORAMA-BRASIL-LATAM.md` gains the case.
+
 ## 2026-12-07 — ArtexPot source repository read
 
 The NebuSec ArtexPot **blog** was already in the graph (`SRC-NEBUSEC-ARTEXPOT-2026-11`, read 2026-12-03). This adds the **source repository** as a distinct artifact and folds the facts the blog omitted. No attacker IOCs: the repository publishes no infrastructure addresses, hashes or trigger content.

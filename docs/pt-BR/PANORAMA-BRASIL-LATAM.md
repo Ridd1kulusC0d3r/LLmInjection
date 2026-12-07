@@ -18,6 +18,7 @@ Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/a
 | SHADOW-AETHER-040 | México, América Latina | 2026-05-11 | alta | [Trend Micro](https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html) |
 | CL-CRI-1131 | México, Equador | 2026-09-03 | média | [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/) |
 | Operação agêntica contra fornecedores de ERP, e-CNPJ e Pix | Brasil | 2026-12-03 | média | [SpyCloud Labs](https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/) |
+| BRA-01: preparação contra o grupo Banco do Brasil e instituições de pagamento (rótulo ARTEX da Hunt.io) | Brasil | 2026-12-05 | baixa (fonte única) | [ARTEX Intel](https://artexintel.com/events/a-br-bb-opendir), relatando o pesquisador; análise da [SEC365](https://lnkd.in/dF6KGdty) |
 
 ### BREEZE COMET (Google e Mandiant)
 
@@ -34,6 +35,17 @@ Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/a
 
 - **Diz:** a equipe avalia que os operadores usaram LLMs para gerar scripts de contorno contra uma organização de transporte, ministérios federais e serviços municipais de água no México e no Equador, inferido por iteração tentativa-e-erro de scripts numerados e por uma instância NextChat exposta.
 - **Não diz:** quais modelos foram usados, nem atribui o conjunto a um grupo nomeado.
+
+### BRA-01: servidor de operador com alvos brasileiros (`CAMPAIGN-ARTEX-BRA01-BB-OPENDIR`)
+
+- **Diz:** em 05/12/2026 um pesquisador achou na Hunt.io um servidor nos EUA (`45.38.20[.]248`) com `/root/` aberto. O conteúdo relatado:
+  - reconhecimento (subfinder, httpx, cURL) contra domínios do Banco do Brasil, da BBTS e da Fundação BB;
+  - scripts de teste contra portais da Fundação (`.env`, logs e depuração de Laravel, travessia de diretório, login), sem carga de exploração;
+  - uma lista de dezenas de instituições brasileiras de pagamento e BaaS marcada como alvo.
+
+  A Hunt.io rotula o host como ARTEX. O domínio `api-msft[.]link`, que imita a Microsoft, foi registrado em 05/11 e tem `ns1` apontando para o servidor. Reverificamos isso passivamente em 07/12.
+- **Não diz:** que houve invasão, acesso ou dado de cliente. A lista de alvos não foi publicada, por isso nenhuma instituição é nomeada a partir dela. O post original e o veredito da Hunt.io não foram lidos no original. Nada liga o BRA-01 ao operador da SpyCloud abaixo nem às campanhas com IOCs do FBI.
+- **Para o defensor:** caça retroativa desde 01/10 (`HUNT-008`, `DET-AI-065`). Procure enumeração de subdomínios seguida da mesma bateria de sondagens em portais periféricos (fundação, central de ajuda, governança), que costumam ficar fora do ciclo de gestão de exposição do internet banking. Use os três IOCs só para caça, sem bloquear ASN ou /24 inteiro.
 
 ### Fornecedores de ERP, e-CNPJ e Pix (SpyCloud, `CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC`)
 

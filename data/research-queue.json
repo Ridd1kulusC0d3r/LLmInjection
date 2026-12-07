@@ -12034,6 +12034,52 @@
         "decision": "not promoted: no CVE assigned yet and no maintainer confirmation read in the original",
         "notes": "Promote to data/vulnerabilities.json once a CVE/GHSA is published or the git-dumper maintainer confirms and ships a fix. It is a flaw in a defender/attacker tool, not in an AI system, so weigh scope before promoting."
       }
+    },
+    {
+      "id": "RQ-DOS-20261207-02",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "E",
+      "kind": "source-candidate",
+      "title": "X post by @akaclandestine (2026-12-05): ARTEX operator server targeting Banco do Brasil and the Brazilian financial sector (primary discovery of BRA-01)",
+      "url": "https://x.com/akaclandestine/status/2129304301818593506",
+      "published": "2026-12-05",
+      "observed_at": "2026-12-07T22:40:00Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "PIR-01"
+      ],
+      "summary": "Primary discovery behind CAMPAIGN-ARTEX-BRA01-BB-OPENDIR. The post returned HTTP 402 and could not be read; its content is known only through ARTEX Intel (C) and SEC365 (C). The Hunt.io AttackCapture verdict itself was not seen.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: original not readable",
+        "notes": "Promote the post (and raise the campaign above low confidence) once the post or a Hunt.io write-up with the file list and the ARTEX verdict is read in the original."
+      }
+    },
+    {
+      "id": "RQ-DOS-20261207-03",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "Atos: ARTEX operational exposure, a multi-target campaign across Latin America (TLP:GREEN, PDF created 2026-12-04)",
+      "url": "https://atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-07T22:40:00Z",
+      "relevance_score": 85,
+      "matched_terms": [
+        "ARTEX",
+        "PIR-01",
+        "PIR-06"
+      ],
+      "summary": "Read on 2026-12-07. The document is marked TLP:GREEN on every page, so its content (victims, indicators, operator details) is not reproduced in this TLP:CLEAR repository even though the PDF is publicly downloadable. It reports a single ARTEX campaign against government and private-sector platforms in Paraguay, Brazil and Argentina, without naming the operator. One indicator in the text is not a valid IPv4 address (an octet above 255), so indicators taken from it need checking. Nothing in it links the campaign to BRA-01.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: TLP:GREEN",
+        "notes": "Use internally under TLP:GREEN rules. Promote only what Atos or another source publishes as TLP:CLEAR."
+      }
     }
   ]
 }
