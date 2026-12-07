@@ -1510,5 +1510,22 @@
     "source_ids": [
       "SRC-FBI-PSA-20261205-SI"
     ]
+  },
+  {
+    "id": "CAMPAIGN-ARTEX-BRA01-BB-OPENDIR",
+    "type": "campaign",
+    "name": "BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)",
+    "confidence": "low",
+    "first_seen": "2026-10",
+    "last_seen": "2026-12",
+    "reported": "2026-12-05",
+    "regions": [
+      "BR"
+    ],
+    "summary": "On 2026-12-05 a researcher (@akaclandestine), hunting open directories on Hunt.io AttackCapture, found a US-hosted server (45.38.20[.]248, AS215659) whose /root/ was exposed. Relayed contents: a .bash_history with subfinder, httpx and curl reconnaissance against Banco do Brasil, BB Tecnologia e Servicos (BBTS) and Fundacao Banco do Brasil domains; shell and Python scripts for path traversal, XSS, WordPress, login and password-reset tests and for Laravel .env, log and debug probes against Fundacao BB portals, without exploitation payloads; a list of dozens of Brazilian payment, banking and BaaS organisations labelled as targets (not published, so no institution is named from it); large JSON files labelled 'Victim' whose content has not been described; and a copy of the operator's own /etc/shadow. The ARTEX link rests on the Hunt.io classification as relayed, not on a published artefact. No compromise, authenticated access or customer data is shown, and the institutions have not commented. The control domain api-msft[.]link (registered 2026-11-05 at NameSilo, Cloudflare DNS) has ns1.api-msft[.]link resolving to the server's IP; LLMInjection re-checked this passively on 2026-12-07 (DNS, RDAP, RIPEstat, Cert Spotter, Shodan InternetDB) with no packet sent to the host, and found no overlap of the IP, its /24 or its ASN with the 140 IPv4 indicators already held from the FBI, Microsoft, Sophos and others. Assessment: preparation for intrusion, single source, unverified.",
+    "source_ids": [
+      "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+      "SRC-SEC365-ARTEX-BRA01-2026-12"
+    ]
   }
 ]

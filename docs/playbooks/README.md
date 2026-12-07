@@ -33,6 +33,6 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T002](LLMI-T002.md) Indirect Prompt Injection | observed in the wild | 0 | 10 | 1 | 3 | 2 | 3 | 6 |
 | [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 5 | 2 | 3 | 1 | 1 | 3 |
 | [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 22 | 6 | 2 | 3 | 2 | 3 |
-| [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 84 | 1 | 6 | 4 | 2 | 1 |
+| [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 85 | 1 | 6 | 5 | 2 | 1 |
 
 Pages with a worked example or hand-written notes: [LLMI-T008](LLMI-T008.md).

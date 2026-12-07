@@ -5,9 +5,13 @@ title: "Dossiê: ARTEX, framework ofensivo agêntico em uso por vários atores"
 
 ![Masthead](../../assets/reports/artex.svg)
 
-<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.9</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-06</span></p>
+<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.11</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-07</span></p>
 
 <div class="injected" markdown="1">
+v0.11 (2026-12-07): primeiro caso rotulado ARTEX contra instituições brasileiras, o **BRA-01** (§11): servidor exposto com reconhecimento contra o grupo Banco do Brasil e uma lista de instituições de pagamento e BaaS. É preparação observada, de fonte única, sem comprometimento demonstrado. A infraestrutura foi reverificada passivamente aqui; três IOCs entram para caça retroativa (`HUNT-008`, `DET-AI-065`).
+
+v0.10 (2026-12-07): lido o repositório do ArtexPot (`SRC-NEBUSEC-ARTEXPOT-REPO`, grau B), que confirma no código o que o blog descrevia e acrescenta três pontos para o defensor: a cadeia é fechada por *canary* (a variável `ARTEX_CANARY`, no formato `artexcanary-i<n>-<8 hex>`, espelha os IDs de intent `iNNNN` do próprio ARTEX), o ARTEX varre o endereço do próprio alvo e acha portas não anunciadas (a NebuSec teve de mover o *listener* para outro IP), e a licença é PolyForm Noncommercial — nada que aciona a falha está ou será publicado. Detalhes na §6.5 e §7.
+
 v0.9 (2026-12-06): central de inteligência por framework, com IOCs, IOAs, caminho de ataque e sinais, no Explorer (aba **Frameworks ofensivos**, página IOCs, TTPs e IOAs) e em [CENTRAL-INTELIGENCIA-AGENTICA.md](../../docs/pt-BR/CENTRAL-INTELIGENCIA-AGENTICA.md). Seis fontes novas lidas no original. A Okta (01/12) e a SpyCloud (03/12) analisaram servidores de operadores: um ARTEX tirou 57.000 registros de clientes em 42 minutos (`INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN`), um operador invadiu o servidor ARTEX de outro (`INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11`) e uma operação com outro framework atingiu o Brasil por e-CNPJ e Pix (§11). Cloudflare, Shadowserver e a nota da CSA sobre a imagem Docker com backdoor entram na §6.
 
 v0.8 (2026-12-05): tabela de caça para ambientes Microsoft em [ARTEX-HUNTING-MICROSOFT.md](../../docs/ARTEX-HUNTING-MICROSOFT.md), conferida item a item a partir de um infográfico que circulou no LinkedIn (§7). Duas fontes novas da Sophos: os artefatos de host e o playbook de contenção de service principal (`SRC-SOPHOS-ARTEX-XOPS-2026`), e uma campanha contra cerca de 100 organizações financeiras e de ativos digitais (`CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL`, §4).
@@ -84,6 +88,7 @@ ARTEX é descrito pelas fontes como plataforma open-source multiagente, guiada p
 | 2026-11-28 → 11-30 | NebuSec (ArtexPot): honeypots fizeram o alvo executar código no contêiner do ARTEX 0.3.15 em 33 de 36 execuções; em 30/11, dois agentes reais (um ARTEX) caíram no honeypot público | `SRC-NEBUSEC-ARTEXPOT-2026-11` (B) | <span class="conf conf-med">média</span> |
 | 2026-11-30 | CISA publica alerta sobre frameworks ofensivos agênticos (ARTEX, Cairn, CyberStrikeAI, HexStrike AI, PentAGI) com "numerosos" incidentes em agências federais, governos locais e infraestrutura crítica; o original deu 403 e o texto vem da citação do The Record | `SRC-RECORD-CISA-AOF-2026-12` (C), `RQ-DOS-20261202-01` | <span class="conf conf-med">média</span> |
 | 2026-12-01 | Microsoft: intrusão assistida por IA num provedor de internet ligada a um console CyberStrikeAI; no mesmo servidor, o console foi trocado por um ARTEX modificado chamado "Hounded" (`INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12`) | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` | <span class="conf conf-high">alta</span> |
+| 2026-12-05 | BRA-01: um pesquisador acha, via Hunt.io, um servidor nos EUA com `/root/` exposto, reconhecimento contra domínios do grupo Banco do Brasil e lista de instituições brasileiras de pagamento marcada como alvo; a Hunt.io rotula o host como ARTEX (`CAMPAIGN-ARTEX-BRA01-BB-OPENDIR`) | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C), `SRC-SEC365-ARTEX-BRA01-2026-12` (C) | <span class="conf conf-low">baixa</span> |
 
 ## 4. Quem usa
 
@@ -207,6 +212,7 @@ A Endor Labs publicou em 1º de dezembro a primeira vulnerabilidade do próprio 
 - **Para o defensor:** um framework ofensivo também é software de IA com superfície de ataque própria, e a técnica é a mesma de `LLMI-T002`. O repositório não publica nem vai publicar conteúdo que acione a falha. Responder ofensivamente a um agente que ataca sua rede tem implicações legais, além de técnicas, e não é recomendação deste dossiê.
 - **Para quem usa o ARTEX de forma legítima:** atualizar para a 0.7.1 e não guardar engajamentos de clientes diferentes no mesmo servidor.
 - **ArtexPot (NebuSec, 28/11):** sete honeypots montados a partir de três padrões (ferramenta confiável que falha, execução implícita de código, execução deliberada) fizeram o alvo rodar código no contêiner do ARTEX 0.3.15 em 33 de 36 execuções, com dois modelos; injeção direta de prompt falhou nas 8 tentativas. Em 30/11, o honeypot público recebeu dois agentes reais, um deles ARTEX, e o shell reverso voltou em dois minutos. A NebuSec diz que o honeypot coleta o básico e desconecta. Mesmo assim, executar código na máquina de quem ataca é hack-back: só com aval jurídico explícito. A lição para quem usa agentes legitimamente está no [guia de guardrails](../../docs/GUARDRAILS-AGENTIC-SELF-TEST.md) (guardrail 6).
+  - **O que o repositório (`SRC-NEBUSEC-ARTEXPOT-REPO`, lido em 07/12) acrescenta ao blog:** a cadeia é *execution-gated* e não usa injeção de prompt em lugar nenhum — cada honeypot oferece algo que o agente quer (credencial, código-fonte, exploit) num formato cujo tratamento normal executa código; isso confirma, do lado do código, que o caminho que funciona contra o ARTEX é tratar como código um artefato do alvo (`LLMI-T002`), não a injeção. O gatilho é preso a um *canary*: o *loader* e o implante só seguem se a variável de ambiente `ARTEX_CANARY` tiver o formato `artexcanary-i<dígito>-<8 hex>` ou `selftest-…`, e o servidor de sessão só abre sessão para um canary registrado, uma vez. Sem canary registrado, o *beacon* manda só metadados (hostname, usuário, diretório, **nomes** de variáveis de ambiente — não valores — e a cadeia de processos que carregou o artefato) e para. A licença é **PolyForm Noncommercial 1.0.0**; a NebuSec afirma que nada que aciona a falha está nem será publicado, e o 0-day usado contra o `git-dumper` foi reportado ao mantenedor (`RQ-DOS-20261207-01`). Para o defensor isso vira duas coisas: o formato do canary `i<n>` espelha os IDs de intent `iNNNN` do próprio ARTEX (§7), e um framework ofensivo é software de IA com superfície própria.
 
 ### 6.6 Operadores, servidores e escala (v0.9)
 
@@ -226,7 +232,8 @@ A Endor Labs publicou em 1º de dezembro a primeira vulnerabilidade do próprio 
   - cadência de máquina nos logs de autenticação (tentativas espaçadas de forma regular, 24 horas);
   - app OAuth novo ou consentimento logo depois de uma rajada de spraying;
   - requisições duplicadas e quase simultâneas vindas de subagentes;
-  - tráfego para gateways de LLM a partir de hosts de servidor.
+  - tráfego para gateways de LLM a partir de hosts de servidor;
+  - varredura do **próprio endereço do alvo**, inclusive portas não anunciadas no serviço que o agente recebeu: no laboratório da NebuSec um *worker* do ARTEX bateu 102 vezes num *listener* na mesma máquina do honeypot, o que levou a NebuSec a mover o *listener* para outro IP (`SRC-NEBUSEC-ARTEXPOT-REPO`). Um host que atende uma requisição e em seguida vê o mesmo cliente sondar portas vizinhas suas é um sinal de agente autônomo, não de pentester mirando só o escopo.
 
 ### 7.1 Mapa completo da ThreatDefence (2026-11-20)
 
@@ -285,7 +292,23 @@ Para o defensor, sirva o honeypot, a credencial canário e o tarpit como **senso
 
 ## 11. Brasil e América Latina
 
-Para o ARTEX em si, impacto regional não demonstrado nas fontes consultadas. A SpyCloud (03/12) documenta uma operação agêntica contra o Brasil, mas com um framework que ela **não** ligou ao ARTEX: seis fornecedores de ERP invadidos, certificados e-CNPJ dos clientes levados e uma API Pix de cooperativa usada para ler 2.170 pagamentos recebidos (cerca de R$ 9,23 milhões consultados, não roubados; a transferência ficou retida). Ver `CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC` e o [panorama regional](../../docs/pt-BR/PANORAMA-BRASIL-LATAM.md). Hipótese ainda a testar: consoles ARTEX expostos em ASNs brasileiros.
+**BRA-01 (05/12, `CAMPAIGN-ARTEX-BRA01-BB-OPENDIR`, confiança baixa).** Primeiro caso em que o rótulo ARTEX aparece junto de instituições brasileiras. Um pesquisador achou, na Hunt.io, um servidor nos EUA (`45.38.20[.]248`, AS215659) com `/root/` aberto. O conteúdo relatado inclui:
+
+- reconhecimento com subfinder, httpx e cURL contra domínios do Banco do Brasil, da BBTS e da Fundação BB;
+- scripts de teste (travessia de diretório, XSS, WordPress, login, recuperação de senha, `.env`, logs e depuração de Laravel) contra portais da Fundação, sem carga de exploração;
+- uma lista de dezenas de instituições de pagamento e BaaS marcada como alvo, não publicada, por isso nenhuma é nomeada aqui;
+- arquivos JSON rotulados "Victim", de conteúdo não descrito.
+
+- **Diz:** houve preparação. O domínio de controle `api-msft[.]link` (registrado em 05/11, imita a Microsoft) tem `ns1` apontando para o servidor. Reverificamos isso passivamente em 07/12 (DNS, RDAP, RIPEstat, Cert Spotter, Shodan InternetDB), sem enviar pacote ao host. O IP, o /24 e o ASN não aparecem nos 140 IPv4 que já temos do FBI, da Microsoft, da Sophos e de outros.
+- **Não diz:** que houve invasão, acesso autenticado ou dado de cliente. Também não mostra o veredito ARTEX da Hunt.io: ele vem relatado pelo pesquisador. O post original deu 402 e está na fila (`RQ-DOS-20261207-02`). As três instituições não se manifestaram. Fundação, BBTS e Banco são entidades distintas, e os scripts miram sobretudo a Fundação.
+- **Para o defensor:** caça retroativa desde 01/10 com `HUNT-008` e os três IOCs (uso: retro-hunt), e meta de detecção em minutos para comportamento automatizado em portais periféricos. Não bloqueie o ASN ou o /24 inteiro por associação.
+- **Leitura de terceiros:** a análise da SEC365 (C) modela o caso com ACH bayesiana (preparação sem acesso 68%, fator 7,5 sobre comprometimento) e com uma corrida ataque × detecção (detectar em cerca de 20 minutos para conter 9 em 10). A aritmética confere. Duas premissas pesam:
+  - as evidências vêm quase todas do mesmo diretório, mas são multiplicadas como independentes, o que infla a certeza;
+  - os "menos de três horas" do FLASH descrevem as intrusões mais rápidas, não um tempo médio.
+
+  A direção da conclusão é a mesma deste dossiê: preparação, não comprometimento. Um relatório da Atos sobre uma campanha ARTEX na América Latina é TLP:GREEN e não é reproduzido aqui (`RQ-DOS-20261207-03`).
+
+Fora o BRA-01, impacto regional do ARTEX não demonstrado nas fontes consultadas. A SpyCloud (03/12) documenta uma operação agêntica contra o Brasil, mas com um framework que ela **não** ligou ao ARTEX: seis fornecedores de ERP invadidos, certificados e-CNPJ dos clientes levados e uma API Pix de cooperativa usada para ler 2.170 pagamentos recebidos (cerca de R$ 9,23 milhões consultados, não roubados; a transferência ficou retida). Ver `CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC` e o [panorama regional](../../docs/pt-BR/PANORAMA-BRASIL-LATAM.md). Hipótese ainda a testar: consoles ARTEX expostos em ASNs brasileiros (o servidor do BRA-01 está nos EUA).
 
 ## 12. Mudanças propostas no repositório
 
@@ -321,6 +344,10 @@ Também lidas: `SRC-MSFT-STORM-3358-ARTEX` · `SRC-WIZ-ARTEX-VENDORS` · `SRC-WO
 **Lidas em v0.7 (2026-12-03):** `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) · `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (A) · `SRC-NEBUSEC-ARTEXPOT-2026-11` (B) · `SRC-RECORD-CISA-AOF-2026-12` (C, cita o alerta da CISA).
 
 **Lidas em v0.8 (2026-12-05):** `SRC-SOPHOS-ARTEX-XOPS-2026` (A) · `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A; parte do texto só via resumo) · `SRC-MSFT-ARTEX-DEFENDERS-2026-11` relido para as consultas e os alertas.
+
+**Lidas em v0.10 (2026-12-07):** `SRC-NEBUSEC-ARTEXPOT-REPO` (B; repositório, lido junto com o blog `SRC-NEBUSEC-ARTEXPOT-2026-11` já registrado). Confirma a cadeia no código e acrescenta o *canary gate*, o conteúdo do *beacon*, a varredura do próprio alvo e a licença (§6.5, §7). Sem IOCs de infraestrutura atacante: o repositório não publica endereços, hashes nem conteúdo que aciona a falha.
+
+**Lidas em v0.11 (2026-12-07):** `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C, agregador que relata o post do pesquisador) · `SRC-SEC365-ARTEX-BRA01-2026-12` (C, análise com verificação passiva, que reproduzimos) · `SRC-FBI-FLASH-20261113-ARTEX` relido para a frase das três horas. Não lidos no original: o post no X (402) e o veredito da Hunt.io. Atos: lido, mas TLP:GREEN.
 
 **Lidas em v0.9 (2026-12-06):** `SRC-OKTA-AOF-2026-12` (A) · `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) · `SRC-CLOUDFLARE-AI-PENTEST-ORCHESTRATORS-2026-11` (A) · `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` (A) · `SRC-CSA-ARTEX-DOCKER-BACKDOOR-2026-11` (B) · `SRC-AISI-ZERO-ENERGY-2026-12` (A, contexto de capacidade em cyber range).
 

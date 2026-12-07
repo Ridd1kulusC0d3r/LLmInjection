@@ -1060,5 +1060,20 @@
       "model-provider and tracing host allowlist"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-065",
+    "type": "detection",
+    "name": "Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals",
+    "category": "network",
+    "severity": "medium",
+    "status": "specification",
+    "hypothesis": "An agentic operator preparing an intrusion enumerates an organisation's subdomains (certificate transparency, subfinder, httpx) and then sends the same short battery of probes to the peripheral web estate (foundation, help-centre and governance portals): requests for /.env, storage/logs/laravel.log, debug and health-check endpoints, path traversal to /etc/passwd, WordPress and password-reset paths. One client or a small set of proxies touching many hostnames of the same organisation with that battery within minutes indicates prepared, automated testing rather than a single opportunistic scanner. Case: BRA-01 (Banco do Brasil group, 2026-12).",
+    "telemetry": [
+      "web server, WAF and CDN access logs across all public hostnames of the organisation",
+      "DNS query logs of authoritative servers (enumeration bursts)",
+      "certificate-transparency monitoring of own domains"
+    ],
+    "test_ids": []
   }
 ]

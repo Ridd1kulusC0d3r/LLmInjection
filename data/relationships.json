@@ -7618,5 +7618,39 @@
     "evidence_sources": [
       "SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11"
     ]
+  },
+  {
+    "id": "REL-689",
+    "type": "relationship",
+    "source": "CAMPAIGN-ARTEX-BRA01-BB-OPENDIR",
+    "relationship": "uses",
+    "target": "LLMI-T015",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-ARTEXINTEL-BR-BB-OPENDIR"
+    ]
+  },
+  {
+    "id": "REL-690",
+    "type": "relationship",
+    "source": "CAMPAIGN-ARTEX-BRA01-BB-OPENDIR",
+    "relationship": "uses-tool",
+    "target": "TOOL-ARTEX",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-ARTEXINTEL-BR-BB-OPENDIR"
+    ]
+  },
+  {
+    "id": "REL-691",
+    "type": "relationship",
+    "source": "DET-AI-065",
+    "relationship": "detects",
+    "target": "LLMI-T015",
+    "confidence": "medium",
+    "evidence_sources": [
+      "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+      "SRC-SEC365-ARTEX-BRA01-2026-12"
+    ]
   }
 ]

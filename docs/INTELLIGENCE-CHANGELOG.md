@@ -2,6 +2,33 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-07 — BRA-01: ARTEX-labelled preparation against Brazilian financial institutions
+
+### Added
+
+- Campaign `CAMPAIGN-ARTEX-BRA01-BB-OPENDIR` (confidence **low**, single source): exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and an unpublished list of Brazilian payment and BaaS institutions; ARTEX link is the Hunt.io classification as relayed. No compromise shown. Linked `uses LLMI-T015` and `uses-tool TOOL-ARTEX`, both low.
+- Sources `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C, aggregator) and `SRC-SEC365-ARTEX-BRA01-2026-12` (C, analysis). Infrastructure re-verified passively on 2026-12-07 (DNS, RDAP, RIPEstat, Cert Spotter, Shodan InternetDB); no packet sent to the host.
+- IOCs for retro-hunt only: `45.38.20[.]248`, `ns1.api-msft[.]link`, `api-msft[.]link`.
+- Detection `DET-AI-065` (specification) and hunt `HUNT-008` (retro-hunt since 2026-10-01: subdomain fan-out followed by `.env`, log, debug and traversal probes on peripheral portals); `HUNT-008` and `DM-TOOL-ARTEX` added to PIR-01.
+- Research queue: `RQ-DOS-20261207-02` (the researcher's X post, HTTP 402) and `RQ-DOS-20261207-03` (Atos LATAM ARTEX report, read but **TLP:GREEN**, not reproduced in this TLP:CLEAR repository).
+
+### Changed
+
+- `reports/dossiers/artex.md` → v0.11: §11 no longer says regional impact is undemonstrated without qualification; it records BRA-01 as preparation and notes the limits of the SEC365 model (evidence from one directory treated as independent; the FLASH's "under three hours" is a fastest case, not a mean). `docs/pt-BR/PANORAMA-BRASIL-LATAM.md` gains the case.
+
+## 2026-12-07 — ArtexPot source repository read
+
+The NebuSec ArtexPot **blog** was already in the graph (`SRC-NEBUSEC-ARTEXPOT-2026-11`, read 2026-12-03). This adds the **source repository** as a distinct artifact and folds the facts the blog omitted. No attacker IOCs: the repository publishes no infrastructure addresses, hashes or trigger content.
+
+### Added
+
+- Source `SRC-NEBUSEC-ARTEXPOT-REPO` (B, defensive-tooling): https://github.com/NebuSec/ArtexPot. Referenced from `TOOL-ARTEX` and the ArtexPot deception entry in `data/intel-hub.json`.
+- Research-queue `RQ-DOS-20261207-01` (candidate): 0-day in git-dumper's `.git/config` sanitizer (checkout-time code execution) that ArtexPot's "Unclonable Repository" uses; NebuSec says it reported it to the maintainer on 2026-11-28. Not promoted (no CVE/GHSA yet; flaw is in a tool, not an AI system).
+
+### Changed
+
+- `reports/dossiers/artex.md` → v0.10 (cut 2026-12-07): §6.5 and §7 gain the repo-confirmed facts — the chain is execution-gated with no prompt injection (confirms the `LLMI-T002` path against ARTEX from the code side); the canary gate (`ARTEX_CANARY` shaped `artexcanary-i<n>-<8 hex>`, mirroring ARTEX's own `iNNNN` intent IDs); the beacon carries metadata only (env-var names, not values); ARTEX port-scans its own target's non-advertised ports (102 hits on an on-box listener), added as an IOC-independent behaviour signal; PolyForm Noncommercial licence.
+
 ## 2026-12-06 — CTI analytic layer and report v3.0
 
 No new facts entered the graph. Every claim in the new files comes from records already in `data/` and was re-checked against them.

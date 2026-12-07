@@ -112,6 +112,11 @@
           "source_name": "NebuSec",
           "external_id": "SRC-NEBUSEC-ARTEXPOT-2026-11",
           "url": "https://nebusec.ai/research/artexpot/"
+        },
+        {
+          "source_name": "NebuSec",
+          "external_id": "SRC-NEBUSEC-ARTEXPOT-REPO",
+          "url": "https://github.com/NebuSec/ArtexPot"
         }
       ]
     },
@@ -8799,6 +8804,102 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "type": "indicator",
+      "id": "indicator--5b8fd832-cb28-584a-b451-2a2b62a3464f",
+      "name": "45.38.20[.]248",
+      "description": "BRA-01 operator server with exposed /root/ (recon and test scripts against the Banco do Brasil group); AS215659; ARTEX label from Hunt.io as relayed",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.38.20.248']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-07T00:00:00.000Z",
+      "confidence": 50,
+      "labels": [
+        "lifecycle:ativo",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "ARTEX Intel",
+          "external_id": "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+          "url": "https://artexintel.com/events/a-br-bb-opendir"
+        }
+      ],
+      "valid_until": "2027-03-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--d3a421e2-cae8-58c3-808f-ad91dd27e6c6",
+      "name": "ns1.api-msft[.]link",
+      "description": "BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'ns1.api-msft.link']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-07T00:00:00.000Z",
+      "confidence": 50,
+      "labels": [
+        "lifecycle:ativo",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "ARTEX Intel",
+          "external_id": "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+          "url": "https://artexintel.com/events/a-br-bb-opendir"
+        }
+      ],
+      "valid_until": "2027-06-05T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--8688087d-4d14-5266-aff0-f0a74367ef24",
+      "name": "api-msft[.]link",
+      "description": "BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'api-msft.link']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-07T00:00:00.000Z",
+      "confidence": 50,
+      "labels": [
+        "lifecycle:ativo",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "ARTEX Intel",
+          "external_id": "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+          "url": "https://artexintel.com/events/a-br-bb-opendir"
+        }
+      ],
+      "valid_until": "2027-06-05T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
       "id": "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
       "name": "DET-AI-002 Unauthorized Local LLM Runtime",
       "indicator_types": [
@@ -9673,6 +9774,9 @@
         "relationship--9bf60abf-1797-5150-a393-ca1f3d013943",
         "indicator--22ad71d2-f7fc-5a03-8d91-e064b2d7df83",
         "relationship--ab16e65a-c48c-5376-b518-246eddc9e510",
+        "indicator--5b8fd832-cb28-584a-b451-2a2b62a3464f",
+        "indicator--d3a421e2-cae8-58c3-808f-ad91dd27e6c6",
+        "indicator--8688087d-4d14-5266-aff0-f0a74367ef24",
         "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
         "indicator--7a404971-841e-59fe-ae96-f5d969bcce3e",
         "indicator--f67bc3b4-4ca0-5654-b809-e28be0ec27da",

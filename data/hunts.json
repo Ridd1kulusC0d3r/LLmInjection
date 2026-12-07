@@ -96,6 +96,26 @@
       "false_positives": ["Backups de AD", "Ferramentas de auditoria de senha"],
       "triage": ["Redefinir krbtgt duas vezes se DCSync confirmado", "Varrer webroots por arquivos novos"],
       "status": "proposta"
+    },
+    {
+      "id": "HUNT-008",
+      "title": "Caça retroativa BRA-01: enumeração e sondagem de portais periféricos desde 1º de outubro",
+      "hypothesis": "Se o operador do BRA-01 (ou outro com o mesmo roteiro) já testou a organização, os logs de WAF, CDN e servidor web mostram, desde 2026-10-01, um cliente ou poucos proxies que tocam muitos hostnames da organização e repetem a mesma bateria: /.env, logs e depuração do Laravel, travessia até /etc/passwd, WordPress e recuperação de senha, com mais peso em portais de fundação, central de ajuda e governança.",
+      "diamonds": ["DM-TOOL-ARTEX"],
+      "pir": "PIR-01",
+      "log_sources": ["web server, WAF e CDN (todos os hostnames públicos)", "DNS autoritativo", "monitoramento de certificate transparency dos próprios domínios"],
+      "detections": ["DET-AI-065", "DET-AI-048"],
+      "query_sketch": "web_access | where time >= 2026-10-01 and (path matches /\\.env|laravel\\.log|_ignition|telescope|debug|\\.\\.%2f|\\.\\./|etc/passwd|wp-login|password\\/reset/) | summarize hosts=dcount(host), probes=dcount(path), first=min(time), last=max(time) by client_ip, ua | where hosts >= 5 and probes >= 4 | join kind=leftouter (iocs where source in (BRA-01, FBI FLASH, FBI PSA)) on client_ip",
+      "false_positives": [
+        "Scanners de pesquisa e de superfície de ataque autorizados (CTEM, bug bounty)",
+        "Ruído de bots oportunistas que testam /.env em toda a internet, sem foco na organização"
+      ],
+      "triage": [
+        "Conferir se os hostnames tocados são da mesma organização e incluem portais periféricos",
+        "Comparar com os IOCs do BRA-01, do FLASH e do PSA, sem bloquear ASN ou /24 inteiro",
+        "Verificar se algum pedido de .env, log ou debug teve resposta 200 e, se teve, tratar como exposição de segredo"
+      ],
+      "status": "proposta"
     }
   ]
 }

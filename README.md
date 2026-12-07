@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **19 of 64** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **19 of 65** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **112** | **89** | **59** | **28** | **285** |
+| **75** | **113** | **89** | **59** | **28** | **288** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **64** | **32** | **21** | **12** | **688** | **128** |
+| **40** | **65** | **32** | **21** | **12** | **691** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -625,6 +625,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud)** | 2026-11 | 2026-12-03 | BR | medium | SpyCloud read the task data of an exposed operator server: an operator ('dj', orders in Portuguese) used an agentic framework that SpyCloud… |
 | **Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)** | 2026-10 | 2026-12-03 | CN | medium | SpyCloud recovered the full database of an agentic campaign that registered 16 (17 in a later paragraph) Chinese universities and colleges… |
 | **FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)** | 2026-10 | 2026-12-05 | US, Global | high | FBI PSA I-120526-PSA updates the 13 November ARTEX FLASH: since at least October 2026 actors use ARTEX and other frameworks for agentic… |
+| **BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)** | 2026-10 | 2026-12-05 | BR | low | On 2026-12-05 a researcher (@akaclandestine), hunting open directories on Hunt.io AttackCapture, found a US-hosted server (45.38.20[.]248… |
 
 <!-- gen:campaigns:end -->
 
@@ -1192,6 +1193,7 @@ telemetry + detection
 | `DET-AI-061` | **MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address** | mcp | high | specification |
 | `DET-AI-063` | **Target Response Solicits AI Agent Identity, Prompt or Config** | agent-runtime | high | specification |
 | `DET-AI-064` | **AI Agent Sends Its Own Configuration or Host Identity to a Target** | agent-runtime | high | specification |
+| `DET-AI-065` | **Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals** | network | medium | specification |
 
 <!-- gen:detections:end -->
 
@@ -1293,8 +1295,8 @@ Every intelligence item should answer:
 | Grade | Class | Sources |
 |---|---|---|
 | **A** | Primary or authoritative | 229 |
-| **B** | Strong secondary | 31 |
-| **C** | Reputable press | 18 |
+| **B** | Strong secondary | 32 |
+| **C** | Reputable press | 20 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 

@@ -13,6 +13,7 @@ Needs pandoc and node with Playwright; not run in CI.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -78,7 +79,7 @@ def rasterize(body: str, tmp: Path) -> str:
     js.write_text(RASTER_JS, encoding="utf-8")
     subprocess.run(["node", str(js), *pairs], check=True, cwd=ROOT / "scripts")
     for rel, png in mapping.items():
-        body = body.replace(f"]({rel})", f"]({png}){{width=16cm}}")
+        body = body.replace(f"]({rel})", f"]({png.name}){{width=16cm}}")
     return body
 
 
@@ -91,10 +92,11 @@ def main() -> int:
         tmp = Path(t)
         body = rasterize(body, tmp)
         md = tmp / "report.md"
-        md.write_text(f"---\ntitle: \"{title}\"\nsubtitle: \"LLMI-RI-2026-11-20 · v3.0 · TLP:CLEAR\"\nlang: pt-BR\n---\n\n" + body, encoding="utf-8")
+        md.write_text(f"---\ntitle: \"{title}\"\nsubtitle: \"LLMI-RI-2026-11-20 · v3.1 · TLP:CLEAR\"\nlang: pt-BR\n---\n\n" + body, encoding="utf-8")
         args.out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["pandoc", str(md), "-f", "markdown+pipe_tables+fenced_divs-raw_html+raw_attribute", "-o", str(args.out),
-                        "--toc", "--toc-depth=2", "--resource-path", str(tmp)], check=True)
+                        "--toc", "--toc-depth=2", "--resource-path", str(tmp)], check=True, cwd=tmp,
+                       env={**os.environ, "SOURCE_DATE_EPOCH": "1796601600"})  # 2026-12-07: same input, same bytes
     print(f"wrote {args.out.relative_to(ROOT)} ({args.out.stat().st_size // 1024} KiB)")
     return 0
 

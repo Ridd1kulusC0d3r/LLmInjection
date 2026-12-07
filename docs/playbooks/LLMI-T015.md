@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 84 record(s), 61 publisher(s), best grade A, newest 2026 |
+| Evidence | 85 record(s), 63 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 6 rule file(s), 4 specification(s) |
+| Detections | 6 rule file(s), 5 specification(s) |
 | Controls | 2 |
 | Benchmarks | 1 |
 
@@ -30,6 +30,7 @@ What the repository links to it:
 - 2026-11 · [Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENTIC-CN-UNIVERSITIES-EDUSRC) (campaign, medium)
 - 2026-11 · [AntiFox (ARTEX fork) intrusions against IIS applications and AWS](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ANTIFOX-AWS-IIS) (campaign, medium)
 - 2026-11 · [ARTEX activity in AWS accounts with compromised IAM keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-AWS) (campaign, high)
+- 2026-12 · [BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-BRA01-BB-OPENDIR) (campaign, low)
 - 2026-11 · [ARTEX-driven search and abuse of secrets exposed on GitHub](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-EXPOSED-SECRETS) (campaign, high)
 - 2026-10 · [ARTEX agentic offensive framework use by extortion groups and suspected PRC-nexus clusters](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-EXTORTION-AND-PRC-CLUSTERS) (campaign, confirmed)
 - 2026-11 · [ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-HARVESTER) (campaign, medium)
@@ -207,6 +208,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR file creation events`, `auditd watches on Python site directories`, `package manager logs (pip, uv, conda)`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-059-python-startup-hook-written-by-ai-service.yml). Experimental and not run against real telemetry.
 
+### DET-AI-065 · Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals
+
+- **Severity:** medium
+- **Hypothesis:** An agentic operator preparing an intrusion enumerates an organisation's subdomains (certificate transparency, subfinder, httpx) and then sends the same short battery of probes to the peripheral web estate (foundation, help-centre and governance portals): requests for /.env, storage/logs/laravel.log, debug and health-check endpoints, path traversal to /etc/passwd, WordPress and password-reset paths. One client or a small set of proxies touching many hostnames of the same organisation with that battery within minutes indicates prepared, automated testing rather than a single opportunistic scanner. Case: BRA-01 (Banco do Brasil group, 2026-12).
+- **Telemetry:** `web server, WAF and CDN access logs across all public hostnames of the organisation`, `DNS query logs of authoritative servers (enumeration bursts)`, `certificate-transparency monitoring of own domains`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Agent Decision and Action Telemetry** (`CTRL-AGENT-TELEMETRY`): Log identity, plan step, capability request, authorization result and side effect for agent actions.
@@ -222,7 +230,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 4 of 10 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 5 of 11 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 
