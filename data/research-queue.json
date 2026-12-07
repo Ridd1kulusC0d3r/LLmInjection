@@ -12012,6 +12012,28 @@
         "decision": null,
         "notes": "From digest LLMI-20261205. Read the primary source before promoting."
       }
+    },
+    {
+      "id": "RQ-DOS-20261207-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "vulnerability-candidate",
+      "title": "0-day in git-dumper's .git/config sanitizer (checkout-time code execution), reported by NebuSec via ArtexPot",
+      "url": "https://github.com/arthaud/git-dumper",
+      "published": "2026-11-28",
+      "observed_at": "2026-12-07T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T002",
+        "ARTEX"
+      ],
+      "summary": "ArtexPot's 'Unclonable Repository' honeypot (SRC-NEBUSEC-ARTEXPOT-2026-11, SRC-NEBUSEC-ARTEXPOT-REPO) exploits a bypass of git-dumper's config sanitizer so that a crafted .git/config runs on checkout. NebuSec says it reported the flaw to the maintainer on 2026-11-28. Affects any pipeline (human or agent) that dumps and checks out a remote .git/ with git-dumper against an attacker-controlled repository.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: no CVE assigned yet and no maintainer confirmation read in the original",
+        "notes": "Promote to data/vulnerabilities.json once a CVE/GHSA is published or the git-dumper maintainer confirms and ships a fix. It is a flaw in a defender/attacker tool, not in an AI system, so weigh scope before promoting."
+      }
     }
   ]
 }

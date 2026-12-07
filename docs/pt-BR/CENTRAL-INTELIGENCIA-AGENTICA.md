@@ -233,7 +233,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 | Ataques de identidade em cadência de máquina e abuso de service principal | rule | `DET-AI-049`, `DET-AI-050` | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` |
 | Console ARTEX ou imagem com backdoor dentro da sua rede | rule | `DET-AI-052` | `SRC-CSA-ARTEX-DOCKER-BACKDOOR-2026-11` |
 | Exposição diária de consoles (offensive.agency) e relatórios de dispositivo da Shadowserver para o seu ASN | exposure | [EXPOSURE-OFFENSIVE-AGENCY.md](../../docs/EXPOSURE-OFFENSIVE-AGENCY.md) | `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` |
-| Honeypots que capturam o planejamento do agente (ArtexPot); injeção do lado do alvo é falha conhecida, não tática a copiar | deception | [artex.md](../../reports/dossiers/artex.md) | `SRC-NEBUSEC-ARTEXPOT-2026-11`, `SRC-ENDOR-ARTEX-GHSA-9FQX` |
+| Honeypots que capturam o planejamento do agente (ArtexPot); injeção do lado do alvo é falha conhecida, não tática a copiar | deception | [artex.md](../../reports/dossiers/artex.md) | `SRC-NEBUSEC-ARTEXPOT-2026-11`, `SRC-ENDOR-ARTEX-GHSA-9FQX`, `SRC-NEBUSEC-ARTEXPOT-REPO` |
 | FBI: ferramenta de IA que lê entrada não confiável não pode chegar a pagamento, alteração de registro ou configuração sem validação humana | hunt | [GUARDRAILS-AGENTIC-SELF-TEST.md](../../docs/GUARDRAILS-AGENTIC-SELF-TEST.md) | `SRC-FBI-PSA-20261205-SI` |
 
 ### Campanhas e incidentes no grafo

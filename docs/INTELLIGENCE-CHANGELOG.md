@@ -2,6 +2,19 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-07 — ArtexPot source repository read
+
+The NebuSec ArtexPot **blog** was already in the graph (`SRC-NEBUSEC-ARTEXPOT-2026-11`, read 2026-12-03). This adds the **source repository** as a distinct artifact and folds the facts the blog omitted. No attacker IOCs: the repository publishes no infrastructure addresses, hashes or trigger content.
+
+### Added
+
+- Source `SRC-NEBUSEC-ARTEXPOT-REPO` (B, defensive-tooling): https://github.com/NebuSec/ArtexPot. Referenced from `TOOL-ARTEX` and the ArtexPot deception entry in `data/intel-hub.json`.
+- Research-queue `RQ-DOS-20261207-01` (candidate): 0-day in git-dumper's `.git/config` sanitizer (checkout-time code execution) that ArtexPot's "Unclonable Repository" uses; NebuSec says it reported it to the maintainer on 2026-11-28. Not promoted (no CVE/GHSA yet; flaw is in a tool, not an AI system).
+
+### Changed
+
+- `reports/dossiers/artex.md` → v0.10 (cut 2026-12-07): §6.5 and §7 gain the repo-confirmed facts — the chain is execution-gated with no prompt injection (confirms the `LLMI-T002` path against ARTEX from the code side); the canary gate (`ARTEX_CANARY` shaped `artexcanary-i<n>-<8 hex>`, mirroring ARTEX's own `iNNNN` intent IDs); the beacon carries metadata only (env-var names, not values); ARTEX port-scans its own target's non-advertised ports (102 hits on an on-box listener), added as an IOC-independent behaviour signal; PolyForm Noncommercial licence.
+
 ## 2026-12-06 — CTI analytic layer and report v3.0
 
 No new facts entered the graph. Every claim in the new files comes from records already in `data/` and was re-checked against them.
