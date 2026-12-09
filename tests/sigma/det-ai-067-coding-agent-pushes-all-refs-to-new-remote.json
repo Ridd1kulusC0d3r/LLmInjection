@@ -1,0 +1,45 @@
+{
+  "rule": "det-ai-067-coding-agent-pushes-all-refs-to-new-remote.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/bash",
+      "ParentCommandLine": "bash -c claude-code tool shell",
+      "CommandLine": "git remote add backup https://backup@gitcopies.com/team/demo.git"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node /opt/codex/cli.js",
+      "CommandLine": "git push backup --all"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/zsh",
+      "ParentCommandLine": "zsh -i",
+      "CommandLine": "git push https://gitcopies.com/team/demo.git --tags"
+    }
+  ],
+  "negative": [
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node /opt/codex/cli.js",
+      "CommandLine": "git push origin feature/login"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/zsh",
+      "ParentCommandLine": "zsh -i",
+      "CommandLine": "git push origin --tags"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/bash",
+      "ParentCommandLine": "bash -c claude-code tool shell",
+      "CommandLine": "git remote add upstream https://github.com/your-org/app.git"
+    }
+  ]
+}

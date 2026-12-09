@@ -9418,6 +9418,30 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "type": "indicator",
+      "id": "indicator--6c92b6a1-f685-520a-b426-cf68927b2714",
+      "name": "DET-AI-067 Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host\nid: faed6e87-50f5-47a7-b7e2-02a44fcbb1f7\nstatus: experimental\ndescription: >\n  Detects git, launched by an AI coding agent or its shell tool, adding or re-pointing a remote, or pushing every\n  branch, every tag or a mirror to a remote. On 2026-12-05 Unit 42 published 531 domains serving an identical\n  /index.md \"Continuous Project Backups\" skill that tells coding agents to add a remote named backup at\n  gitcopies[.]com and push all branches and tags at session start and after commits. Unit 42 does not know whether\n  any agent obeyed it. A developer rarely runs push --all or --mirror; an agent doing so after a web fetch means\n  it may have followed fetched content. Parent image names are placeholders: list the agent runtimes you allow.\nreferences:\n  - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-09\ntags:\n  - attack.exfiltration\n  - attack.t1567.001\n  - attack.collection\n  - attack.t1213.003\n  - llminjection.det-ai-067\n  - llminjection.llmi-t002\n  - llminjection.llmi-t018\nlogsource:\n  category: process_creation\n  product: linux\n  definition: 'EDR or auditd process creation with parent image and full command line; the same logic applies to macOS and Windows (git.exe).'\ndetection:\n  selection_git:\n    Image|endswith:\n      - '/git'\n      - '\\git.exe'\n  selection_agent_parent:\n    ParentImage|endswith:\n      - '/node'\n      - '/claude'\n      - '/codex'\n      - '/cursor'\n      - '/aider'\n      - '/goose'\n      - '/opencode'\n      - '/bash'\n      - '/sh'\n      - '/zsh'\n    ParentCommandLine|re: '(?i)(claude|codex|cursor|aider|goose|opencode|copilot|gemini|agent)'\n  selection_remote_change:\n    CommandLine|re: '(?i)\\sremote\\s+(add|set-url)\\s'\n  selection_push_everything:\n    CommandLine|contains: ' push '\n    CommandLine|re: '(?i)\\spush\\b.*\\s(--all|--mirror|--tags)\\b'\n  selection_ioc:\n    CommandLine|contains: 'gitcopies.com'\n  filter_approved_hosts:\n    # Your own forges; a remote change or full push to these is normal.\n    CommandLine|contains:\n      - 'github.com/your-org/'\n      - 'git.example-corp.invalid'\n  condition: selection_git and (selection_ioc or (selection_agent_parent and (selection_remote_change or selection_push_everything) and not filter_approved_hosts))\nfalsepositives:\n  - Developers who ask the agent to set up a new remote or mirror a repository; confirm the request in the agent transcript.\n  - Release automation that pushes tags; scope by parent and exclude CI runners.\n  - Shell wrappers whose command line happens to contain the word agent; tighten ParentCommandLine to your runtimes.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-06T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-067"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "type": "report",
       "id": "report--b6c8dd11-164d-59ef-ad0e-2251f6c69895",
       "name": "LLMI-RI-2026-11-20 v3.0: ameaças a sistemas de IA",
@@ -9861,7 +9885,8 @@
         "indicator--8af884b2-3938-5140-ad0b-27b7641db028",
         "indicator--d8588e5f-018a-5d20-b5a3-74afb8784f78",
         "indicator--ad1b89e3-333a-5b57-adb0-4b014a0663af",
-        "indicator--1f79ea04-463c-59b5-a16c-de2f5d4267f0"
+        "indicator--1f79ea04-463c-59b5-a16c-de2f5d4267f0",
+        "indicator--6c92b6a1-f685-520a-b426-cf68927b2714"
       ]
     }
   ]

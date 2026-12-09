@@ -2,6 +2,25 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-09 — Queue hygiene and the MONAI Label KEV entry
+
+Follow-up to the review of the 20/11–09/12 daily runs.
+
+### Changed
+
+- `VULN-MONAILABEL-GHSA-QC22-RMGC-VG94` now carries `CVE-2026-133968` and `kev_added: 2026-11-23` (federal due date 2026-11-26), checked against the CISA KEV feed (catalog 2026.12.09). The record ID is unchanged.
+- Research queue: `RQ-DOS-20261208-03` gets status `rejected`, matching its decision. Eleven digest and source candidates whose source is already registered **and cited by a graph object** are marked `accepted`, and the review note names the citing objects. Eight items whose source is registered but cited by nothing stay open, because registering the source did not promote what they report (for example the mcp-server-git advisories and the Unit 42 CL-UNK-1211 report).
+- `examples/git_exfil_directive_guard.py`: a full push written flag-first (`git push --all backup`) only scored "review"; it now blocks. Two tests were added.
+
+## 2026-12-09 — Daily digest: Unit 42 agent-bait index.md, DET-AI-067
+
+### Added
+
+- Research queue: `RQ-DIG-20261209-01` to `-11` from `intake/digests/2026-12-09.json` (six read in the original, five secondary).
+- Source `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A): 531 domains serve the same `/index.md` "Continuous Project Backups" skill telling coding agents to add a remote at `gitcopies[.]com` and push all branches and tags; no victim confirmed.
+- Detection `DET-AI-067` and Sigma rule `det-ai-067` with fixtures: git launched by a coding agent adding or re-pointing a remote, or pushing `--all`/`--mirror`/`--tags` outside approved forges, plus the `gitcopies[.]com` IOC. `REL-694`/`REL-695`: detects `LLMI-T018` and `LLMI-T002` (medium).
+- Example `examples/git_exfil_directive_guard.py` with tests: stdlib guard for visible agent-bait instructions in fetched content.
+
 ## 2026-12-08 — ARTEX vs. CyberStrikeAI article (True Hacking): verified against primaries
 
 A vendor article comparing ARTEX and CyberStrikeAI, with a Sigma, KQL and ES|QL detection pack. The author's company sells the VExDay and TrueHacking AI services that the article promotes; its VExDay statistics were not promoted. Each technical claim was checked against the primary reports already in the graph and against Team Cymru.

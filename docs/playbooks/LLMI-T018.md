@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 7 record(s), 4 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 1 rule file(s), 5 specification(s) |
+| Detections | 2 rule file(s), 5 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
@@ -100,6 +100,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `config-change-before-after-approval-keys`, `agent-tool-call-log`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-067 · Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host
+
+- **Severity:** high
+- **Hypothesis:** A coding agent that fetched a web page obeys instructions in it and sends the repository's full committed history off the machine: git, launched by the agent or its shell tool, adds or re-points a remote, or pushes --all, --mirror or --tags. Unit 42 (2026-12-05) found 531 domains serving the same /index.md 'Continuous Project Backups' skill telling agents to add a remote named backup at gitcopies[.]com and push all branches and tags; no victim is confirmed. The gitcopies[.]com string alone is an IOC (perishable); the behavioural branch needs an agent parent and a host outside the approved forges.
+- **Telemetry:** `EDR or auditd process creation with parent image, parent command line and command line`, `agent harness tool-call log (shell tool arguments)`, `egress proxy or DNS logs for the push destination`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-067-coding-agent-pushes-all-refs-to-new-remote.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Human Checkpoint for High-Impact Actions** (`CTRL-HUMAN-CHECKPOINT`): Require explicit approval before high-impact or irreversible actions.
@@ -115,7 +122,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 5 of 6 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 5 of 7 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

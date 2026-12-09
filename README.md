@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **20 of 66** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **21 of 67** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **113** | **89** | **59** | **28** | **290** |
+| **75** | **113** | **89** | **59** | **28** | **291** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **66** | **32** | **21** | **12** | **693** | **128** |
+| **40** | **67** | **32** | **21** | **12** | **695** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -982,7 +982,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Zammad session hijack leading to code execution | `CVE-2026-102489` | session-hijack | critical | 2026-09-30 |
 | Zammad packaged builds allow local escalation to root | `CVE-2026-102490` | privilege-escalation | high | 2026-09-30 |
 | FreeBSD NFS RPCSEC_GSS stack overflow leading to remote root | `CVE-2026-4747` | memory-corruption | high | 2026-03-26 |
-| MONAI Label path traversal in datastore upload endpoints (arbitrary… | `GHSA-qc22-rmgc-vg94` | path-traversal | critical | 2026-11-18 |
+| MONAI Label path traversal in datastore upload endpoints (arbitrary… | `CVE-2026-133968`<br>`GHSA-qc22-rmgc-vg94` | path-traversal | critical | 2026-11-18 |
 | Amazon ECS MCP Server troubleshooting tool returns unredacted… | `CVE-2026-135614`<br>`GHSA-ppc7-5jf2-gcfc` | credential-exposure | medium | 2026-11-24 |
 | mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and… | `GHSA-3rxj-6jhw-qfv7`<br>`CVE-2026-134492` | ssrf | low | 2026-11-11 |
 | mcp-server-kubernetes argument injection lets a remote MCP client… | `CVE-2026-134817` | argument-injection | high | 2026-11-22 |
@@ -1195,6 +1195,7 @@ telemetry + detection
 | `DET-AI-064` | **AI Agent Sends Its Own Configuration or Host Identity to a Target** | agent-runtime | high | specification |
 | `DET-AI-065` | **Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals** | network | medium | specification |
 | `DET-AI-066` | **CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)** | endpoint | high | specification |
+| `DET-AI-067` | **Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host** | endpoint | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1295,7 +1296,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 230 |
+| **A** | Primary or authoritative | 231 |
 | **B** | Strong secondary | 32 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |
