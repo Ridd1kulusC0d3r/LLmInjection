@@ -1075,5 +1075,22 @@
       "certificate-transparency monitoring of own domains"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-066",
+    "type": "detection",
+    "name": "CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "After CyberStrikeAI plants its native web shell, the shell fingerprints the operating system by having the web server process run echo :OSPROBE_%OS%:END, and the implant it later drops persists as a scheduled task or Run key named SystemUpdate (Windows) or a LaunchAgent com.apple.systemupdate (macOS). The shell's own HTTP traffic carries the user agent Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0) with a pass form field (already in DET-AI-048). Elastic published these traits (2026-11-13); Kaspersky reports the SystemUpdate task and Run key and a self-signed TLS certificate with the framework name in issuer and subject. Defaults change between forks: treat as perishable. The SystemUpdate name alone is common; require the web-server parent or another CyberStrikeAI trait before alerting.",
+    "telemetry": [
+      "EDR process creation with parent image and command line",
+      "EDR registry and scheduled-task events",
+      "macOS LaunchAgent file creation",
+      "web server logs (user agent, form fields)",
+      "TLS certificate subject and issuer from network sensors"
+    ],
+    "test_ids": []
   }
 ]

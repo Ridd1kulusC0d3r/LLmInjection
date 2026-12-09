@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 85 record(s), 63 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 6 rule file(s), 5 specification(s) |
+| Detections | 7 rule file(s), 5 specification(s) |
 | Controls | 2 |
 | Benchmarks | 1 |
 
@@ -215,6 +215,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `web server, WAF and CDN access logs across all public hostnames of the organisation`, `DNS query logs of authoritative servers (enumeration bursts)`, `certificate-transparency monitoring of own domains`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-066 · CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)
+
+- **Severity:** high
+- **Hypothesis:** After CyberStrikeAI plants its native web shell, the shell fingerprints the operating system by having the web server process run echo :OSPROBE_%OS%:END, and the implant it later drops persists as a scheduled task or Run key named SystemUpdate (Windows) or a LaunchAgent com.apple.systemupdate (macOS). The shell's own HTTP traffic carries the user agent Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0) with a pass form field (already in DET-AI-048). Elastic published these traits (2026-11-13); Kaspersky reports the SystemUpdate task and Run key and a self-signed TLS certificate with the framework name in issuer and subject. Defaults change between forks: treat as perishable. The SystemUpdate name alone is common; require the web-server parent or another CyberStrikeAI trait before alerting.
+- **Telemetry:** `EDR process creation with parent image and command line`, `EDR registry and scheduled-task events`, `macOS LaunchAgent file creation`, `web server logs (user agent, form fields)`, `TLS certificate subject and issuer from network sensors`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-066-cyberstrikeai-webshell-osprobe.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Agent Decision and Action Telemetry** (`CTRL-AGENT-TELEMETRY`): Log identity, plan step, capability request, authorization result and side effect for agent actions.
@@ -230,7 +237,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 5 of 11 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 5 of 12 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

@@ -1120,7 +1120,7 @@
       "type": "tool",
       "id": "tool--c2235843-b1fc-5cd1-a4ea-b5e8e5dfba39",
       "name": "CyberStrikeAI",
-      "description": "Open-source Go platform whose control server uses an LLM to pick tools while a plain implant executes them; besides GTIG's experimentation reporting, it is now documented in intrusions at education organisations in Africa and Latin America (Kaspersky), an AWS intrusion (Elastic) and attempts against Japanese organisations (JPCERT/CC). Microsoft reports that ThreatBook offers a CyberStrikeAI Enterprise Edition commercially (2026-11-25). Microsoft linked an AI-assisted ISP intrusion to a CyberStrikeAI console (2026-12-01), and the Canadian Centre for Cyber Security attributes about 28% of the AI-enabled offensive tool infrastructure it observed worldwide to CyberStrikeAI.",
+      "description": "Open-source Go platform whose control server uses an LLM to pick tools while a plain implant executes them; besides GTIG's experimentation reporting, it is now documented in intrusions at education organisations in Africa and Latin America (Kaspersky), an AWS intrusion (Elastic) and attempts against Japanese organisations (JPCERT/CC). Microsoft reports that ThreatBook offers a CyberStrikeAI Enterprise Edition commercially (2026-11-25). Microsoft linked an AI-assisted ISP intrusion to a CyberStrikeAI console (2026-12-01), and the Canadian Centre for Cyber Security attributes about 28% of the AI-enabled offensive tool infrastructure it observed worldwide to CyberStrikeAI. Team Cymru counted 21 IPs running CyberStrikeAI between 2026-01-20 and 2026-02-26, aimed at Fortinet edge devices, and found it on an address from Amazon's FortiGate report (2026-03-02).",
       "tool_types": [
         "exploitation",
         "remote-access"
@@ -1170,6 +1170,11 @@
           "source_name": "Canadian Centre for Cyber Security",
           "external_id": "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
           "url": "https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks"
+        },
+        {
+          "source_name": "Team Cymru",
+          "external_id": "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03",
+          "url": "https://www.team-cymru.com/post/tracking-cyberstrikeai-usage"
         }
       ]
     },
@@ -8900,6 +8905,38 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "type": "indicator",
+      "id": "indicator--998988db-81c3-5f95-a2f4-3a65c7ea003a",
+      "name": "212.11.64[.]250",
+      "description": "FortiGate campaign infrastructure from Amazon's report; Team Cymru found CyberStrikeAI running on it",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '212.11.64.250']",
+      "pattern_type": "stix",
+      "valid_from": "2026-02-26T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:expirado",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Team Cymru",
+          "external_id": "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03",
+          "url": "https://www.team-cymru.com/post/tracking-cyberstrikeai-usage"
+        }
+      ],
+      "valid_until": "2026-05-27T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
       "id": "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
       "name": "DET-AI-002 Unauthorized Local LLM Runtime",
       "indicator_types": [
@@ -9357,6 +9394,30 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "type": "indicator",
+      "id": "indicator--1f79ea04-463c-59b5-a16c-de2f5d4267f0",
+      "name": "DET-AI-066 CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: CyberStrikeAI WebShell OS Fingerprint Run by a Web Server Process\nid: 2b8e6f31-5c4d-4a7e-9e1b-7d0c3f9a6e42\nstatus: experimental\ndescription: >\n  Detects a web server process spawning a shell that runs CyberStrikeAI's operating-system probe,\n  echo :OSPROBE_%OS%:END, which the framework's native web shell sends right after it is planted.\n  Elastic published the string together with the shell's user agent\n  (Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0), covered by det-ai-048) and the implant's\n  SystemUpdate / com.apple.systemupdate persistence (2026-11-13). Both delimiters are required:\n  ':END' alone matches ordinary scripts. Defaults change between forks; treat as perishable.\nreferences:\n  - https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex\n  - https://securelist.com/cyberstrikeai-attacks/121715/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-08\ntags:\n  - attack.persistence\n  - attack.t1505.003\n  - attack.discovery\n  - attack.t1082\n  - llminjection.det-ai-066\n  - llminjection.llmi-t015\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '\\w3wp.exe'\n      - '\\httpd.exe'\n      - '\\nginx.exe'\n      - '\\php-cgi.exe'\n      - '\\tomcat.exe'\n      - '\\java.exe'\n      - '\\node.exe'\n  selection_probe:\n    CommandLine|contains|all:\n      - ':OSPROBE_'\n      - ':END'\n  condition: selection_parent and selection_probe\nfalsepositives:\n  - Authorized red-team exercises that use CyberStrikeAI; match against the test schedule\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-06T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-066"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "type": "report",
       "id": "report--b6c8dd11-164d-59ef-ad0e-2251f6c69895",
       "name": "LLMI-RI-2026-11-20 v3.0: ameaças a sistemas de IA",
@@ -9777,6 +9838,7 @@
         "indicator--5b8fd832-cb28-584a-b451-2a2b62a3464f",
         "indicator--d3a421e2-cae8-58c3-808f-ad91dd27e6c6",
         "indicator--8688087d-4d14-5266-aff0-f0a74367ef24",
+        "indicator--998988db-81c3-5f95-a2f4-3a65c7ea003a",
         "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
         "indicator--7a404971-841e-59fe-ae96-f5d969bcce3e",
         "indicator--f67bc3b4-4ca0-5654-b809-e28be0ec27da",
@@ -9798,7 +9860,8 @@
         "indicator--6f876c52-9690-566a-a8d9-9a2eb110d40b",
         "indicator--8af884b2-3938-5140-ad0b-27b7641db028",
         "indicator--d8588e5f-018a-5d20-b5a3-74afb8784f78",
-        "indicator--ad1b89e3-333a-5b57-adb0-4b014a0663af"
+        "indicator--ad1b89e3-333a-5b57-adb0-4b014a0663af",
+        "indicator--1f79ea04-463c-59b5-a16c-de2f5d4267f0"
       ]
     }
   ]

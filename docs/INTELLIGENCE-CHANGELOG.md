@@ -2,6 +2,21 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-08 — ARTEX vs. CyberStrikeAI article (True Hacking): verified against primaries
+
+A vendor article comparing ARTEX and CyberStrikeAI, with a Sigma, KQL and ES|QL detection pack. The author's company sells the VExDay and TrueHacking AI services that the article promotes; its VExDay statistics were not promoted. Each technical claim was checked against the primary reports already in the graph and against Team Cymru.
+
+### Added
+
+- Source `SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03` (A): Team Cymru counted 21 IPs running CyberStrikeAI between 2026-01-20 and 2026-02-26, aimed at Fortinet edge devices, and found it on an address from Amazon's FortiGate report. `REL-692`: `INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS` uses-tool `TOOL-CYBERSTRIKEAI` (**medium**: one shared address, not a statement by Amazon). IOC `212.11.64[.]250` for retro-hunt.
+- Source `SRC-TRUEHACKING-ARTEX-VS-CYBERSTRIKEAI-2026-12` (C, secondary analysis).
+- Detection `DET-AI-066` and Sigma rule `det-ai-066` with fixtures: a web-server process running CyberStrikeAI's `echo :OSPROBE_%OS%:END`, plus `SystemUpdate` / `com.apple.systemupdate` persistence in the hypothesis. The strings come from Elastic (2026-11-13), with Kaspersky for the persistence. The article's own version of the rule matched `:END` alone (its `contains` list is an OR); this one requires both delimiters.
+- Research queue: `RQ-DOS-20261208-01` (a four-port pattern 5001/5002/5003/8082 for CyberStrikeAI servers; no primary gives it, Elastic names 8080), `RQ-DOS-20261208-02` (ARTEX `zzz-nonexistent` soft-404 calibration probes; not found in any primary read), `RQ-DOS-20261208-03` (rejected: that the FortiGate campaign exploited CVE-2025-59718, CVE-2025-59719 and CVE-2026-24858; Amazon says no FortiGate vulnerability was exploited).
+
+### Not changed
+
+- The article's other facts (ARTEX origin and removal, the failover model pool, the session-capture extension, DeepSeek predominance, ThreatBook's commercial edition, Storm-0940 and ConnectWise, under three hours to privileged access) were already in the graph from the primary reports.
+
 ## 2026-12-07 — BRA-01: ARTEX-labelled preparation against Brazilian financial institutions
 
 ### Added

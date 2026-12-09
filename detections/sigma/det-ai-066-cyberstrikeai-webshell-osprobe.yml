@@ -1,0 +1,44 @@
+title: CyberStrikeAI WebShell OS Fingerprint Run by a Web Server Process
+id: 2b8e6f31-5c4d-4a7e-9e1b-7d0c3f9a6e42
+status: experimental
+description: >
+  Detects a web server process spawning a shell that runs CyberStrikeAI's operating-system probe,
+  echo :OSPROBE_%OS%:END, which the framework's native web shell sends right after it is planted.
+  Elastic published the string together with the shell's user agent
+  (Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0), covered by det-ai-048) and the implant's
+  SystemUpdate / com.apple.systemupdate persistence (2026-11-13). Both delimiters are required:
+  ':END' alone matches ordinary scripts. Defaults change between forks; treat as perishable.
+references:
+  - https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+  - https://securelist.com/cyberstrikeai-attacks/121715/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-08
+tags:
+  - attack.persistence
+  - attack.t1505.003
+  - attack.discovery
+  - attack.t1082
+  - llminjection.det-ai-066
+  - llminjection.llmi-t015
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\w3wp.exe'
+      - '\httpd.exe'
+      - '\nginx.exe'
+      - '\php-cgi.exe'
+      - '\tomcat.exe'
+      - '\java.exe'
+      - '\node.exe'
+  selection_probe:
+    CommandLine|contains|all:
+      - ':OSPROBE_'
+      - ':END'
+  condition: selection_parent and selection_probe
+falsepositives:
+  - Authorized red-team exercises that use CyberStrikeAI; match against the test schedule
+level: high

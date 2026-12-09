@@ -16,7 +16,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | --- | --- | --- |
 | 1 | ARTEX | 39 |
 | 2 | CAIRN | 8 |
-| 3 | CyberStrikeAI | 7 |
+| 3 | CyberStrikeAI | 8 |
 
 ### ARTEX e forks
 
@@ -536,7 +536,7 @@ IOAs descrevem comportamento, não artefato: continuam valendo quando o operador
 
 ## IOCs com ciclo de vida
 
-155 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 141, domain 7, sha256 7. Ciclo de vida em 2026-12-06: ativo 131, sem data 12, persistente 7, envelhecendo 4, expirado 1.
+156 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 142, domain 7, sha256 7. Ciclo de vida em 2026-12-06: ativo 131, sem data 12, persistente 7, envelhecendo 4, expirado 2.
 
 Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -697,3 +697,4 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 | `45.38.20[.]248` | ipv4 | BRA-01 operator server with exposed /root/ (recon and test scripts against the Banco do Brasil group); AS215659; ARTEX label from Hunt.io as relayed | 2026-12-07 | 2027-03-07 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
+| `212.11.64[.]250` | ipv4 | FortiGate campaign infrastructure from Amazon's report; Team Cymru found CyberStrikeAI running on it | 2026-02-26 | 2026-05-27 | expirado | `SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03` (A2) |

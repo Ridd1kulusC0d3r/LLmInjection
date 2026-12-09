@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **19 of 65** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **20 of 66** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **113** | **89** | **59** | **28** | **288** |
+| **75** | **113** | **89** | **59** | **28** | **290** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **65** | **32** | **21** | **12** | **691** | **128** |
+| **40** | **66** | **32** | **21** | **12** | **693** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1194,6 +1194,7 @@ telemetry + detection
 | `DET-AI-063` | **Target Response Solicits AI Agent Identity, Prompt or Config** | agent-runtime | high | specification |
 | `DET-AI-064` | **AI Agent Sends Its Own Configuration or Host Identity to a Target** | agent-runtime | high | specification |
 | `DET-AI-065` | **Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals** | network | medium | specification |
+| `DET-AI-066` | **CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)** | endpoint | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1294,9 +1295,9 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 229 |
+| **A** | Primary or authoritative | 230 |
 | **B** | Strong secondary | 32 |
-| **C** | Reputable press | 20 |
+| **C** | Reputable press | 21 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 
