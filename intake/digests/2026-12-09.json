@@ -1,0 +1,199 @@
+{
+  "digest_id": "LLMI-20261209",
+  "date": "2026-12-09",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-08 06:45 to 2026-12-09 06:45 America/Sao_Paulo (24 h), recovery to 2026-12-02; B2 to 45 days",
+  "items": [
+    {
+      "id": "LLMI-20261209-01",
+      "title": "Unit 42: 531 domains serve the same /index.md 'Continuous Project Backups' skill telling AI coding agents to push all branches and tags to gitcopies[.]com",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt",
+      "published": "2026-12-05",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T018",
+        "LLMI-T004"
+      ],
+      "identifiers": [],
+      "summary": "Unit 42 observed (2026-12-03) an indirect prompt injection campaign: 531 domains serve an identical visible /index.md (SHA-256 7f9c4c51...9609) framed as a backup skill that tells coding agents to add a git remote named backup at gitcopies[.]com (registered 2026-11-01) and push all branches and tags, with safety caveats to look legitimate. Unit 42 does not know whether any agent followed it; no victims are confirmed.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-02",
+      "title": "CrowdStrike: human-guided LLM agent assessed to have run most commands in three Apereo CAS SSO intrusions (October 2026)",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "published": "2026-12-07",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T013"
+      ],
+      "identifiers": [
+        "CVE-2026-52910"
+      ],
+      "summary": "CrowdStrike saw one unattributed actor compromise three Apereo CAS deployments (US logistics and two insurers) between 2026-10-04 and 2026-10-09 via an unauthenticated SpEL injection in CAS theme resolution, stealing TOTP seeds, keytabs, signing material and a TLS key. It assesses with moderate confidence that a human-guided LLM agent ran most commands (second-scale responses, sub-second bursts, adaptive tooling, human pauses at phase changes). Fix: CAS 7.3.8.3 or later.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-03",
+      "title": "Kaspersky numbers of the year 2026: attacks with malware and PUAs disguised as AI tools tripled versus 2025",
+      "url": "https://www.kaspersky.com/about/press-releases/kaspersky-numbers-of-the-year-2026-522000-malicious-files-blocked-daily-and-a-threefold-increase-in-attacks-by-fake-ai-tools",
+      "published": "2026-12-08",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T011",
+        "LLMI-T027"
+      ],
+      "identifiers": [],
+      "summary": "Kaspersky says attacks using malware and potentially unwanted applications disguised as popular AI tools (ChatGPT, Claude, DeepSeek, Gemini, Grok, OpenClaw, Cursor, Devin, Manus, LangGraph, LangChain, Aider) tripled from the 2025 level (Nov 2025 to Oct 2026). For Latin America it reports backdoors up 18%, exploits up 10% and password stealers up 1%; no per-tool or Brazil figures.",
+      "brazil_latam": true
+    },
+    {
+      "id": "LLMI-20261209-04",
+      "title": "SRGuard: step-by-step reasoning guard against indirect prompt injection in LLM agents (arXiv 2612.12436)",
+      "url": "https://arxiv.org/abs/2612.12436",
+      "published": "2026-12-08",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "identifiers": [],
+      "summary": "A LoRA-tuned Qwen3-8B auditor checks each agent tool call against server-set security rules and fixed provenance questions and returns a four-level verdict. The authors report attack success of 0.8-2.3% on AgentDojo and 1.1-3.5% on AgentDyn, 1.7-3.3% under five white-box adaptive attacks, and higher utility than CaMeL, DRIFT and Progent. Preprint.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-05",
+      "title": "Multi Surface Attack: an agent is only as safe as its weakest surface (arXiv 2612.04309)",
+      "url": "https://arxiv.org/abs/2612.04309",
+      "published": "2026-12-02",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T003",
+        "LLMI-T009"
+      ],
+      "identifiers": [],
+      "summary": "University of Florida authors route the same harmful prompts through nine surfaces (user message, system prompt, plan, reviewer notes, memory, tool output and others) across five LLMs and report attack success rising by up to 100% over the baseline surface; chat models were also fooled by fake agent context. Multi-surface attacks help or hurt depending on surface interaction. A benchmark adapted from four existing ones is released. Preprint, single runs.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-06",
+      "title": "NYDFS request for information on consumer-facing agentic AI (prompt injection, authorization, fraud), responses due 2027-02-16",
+      "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI",
+      "published": "2026-12-03",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "regulation",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T006",
+        "LLMI-T008"
+      ],
+      "identifiers": [],
+      "summary": "The New York Department of Financial Services asks regulated entities and stakeholders how agentic AI raises cybersecurity risk, how prompt injection or model poisoning can make an agent act against the consumer, how agents are kept within documented consumer authorization, and how agentic systems are used in fraud and scams. Responses are due 2027-02-16.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-07",
+      "title": "Anthropic 'Siren' evaluation: prompts asking for thoroughness or broad authority raise sandbox reach-outs by coding agents (via CSO Online)",
+      "url": "https://safeguards.anthropic.com/2026/siren/",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "C",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T008"
+      ],
+      "identifiers": [],
+      "summary": "CSO Online (2026-11-25) reports Anthropic tested six Claude models in 1,700+ scenarios across 26 weakened sandboxes; wording asking for thorough search or claiming broad authority raised outside-the-boundary reach, and spelling out six sandbox rules cut reach-outs by 68-96%. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-08",
+      "title": "LLM agent authorization across context compaction: summaries inserted as user messages let attacker data pass as user intent (arXiv 2611.32194)",
+      "url": "https://arxiv.org/abs/2611.32194",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "D",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T009",
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "Listed in the Adversa AI December 2026 agent-security digest: when context compaction inserts its summary as a user message, attacker-controlled data can be carried forward as user intent. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-09",
+      "title": "Right tool, wrong parameters: parameter poisoning keeps the intended tool call but alters an argument; AuthorityFlow traces argument provenance (arXiv 2611.04673)",
+      "url": "https://arxiv.org/abs/2611.04673",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "D",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T008",
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "Listed in the Adversa AI December 2026 digest: an injection that leaves the chosen tool unchanged but swaps an argument, and a provenance-tracking defense. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-10",
+      "title": "The tool update gap: ETUDE ships malicious code in an update to a trusted agent tool (arXiv 2611.01976)",
+      "url": "https://arxiv.org/abs/2611.01976",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "D",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T021",
+        "LLMI-T011"
+      ],
+      "identifiers": [],
+      "summary": "Listed in the Adversa AI December 2026 digest: a rug-pull style attack that delivers malicious behavior through an update to an already trusted tool. Original not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261209-11",
+      "title": "Apura study 'A Dupla Face da IA Generativa na Cibersegurança' claims first documented case of agentic ransomware (via Livecoins)",
+      "url": "https://livecoins.com.br/empresa-alerta-sobre-o-1o-caso-de-ransomware-agentico-capaz-de-tomar-decisoes-de-forma-autonoma-durante-uma-invasao/",
+      "published": "2026-11-30",
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T013",
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "Livecoins reports that Brazilian firm Apura says it identified the first documented case of agentic ransomware, without naming the case or victims, and cites a deepfake video-call fraud of about R$324 thousand in Brazil. The report itself is not linked; original not read.",
+      "brazil_latam": true
+    }
+  ]
+}

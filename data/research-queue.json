@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-11-25T12:32:10Z",
+    "last_run": "2026-12-09T09:49:47Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -12145,6 +12145,254 @@
       "review": {
         "decision": "rejected: contradicted by the primary source",
         "notes": "The CVEs are real Fortinet flaws but no source read ties them to this campaign. Keep the incident as Amazon describes it."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Unit 42: 531 domains serve the same /index.md 'Continuous Project Backups' skill telling AI coding agents to push all branches and tags to gitcopies[.]com",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt",
+      "published": "2026-12-05",
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018",
+        "LLMI-T004"
+      ],
+      "summary": "[LLMI-20261209-01] seal: original; recovered. Unit 42 observed (2026-12-03) an indirect prompt injection campaign: 531 domains serve an identical visible /index.md (SHA-256 7f9c4c51...9609) framed as a backup skill that tells coding agents to add a git remote named backup at gitcopies[.]com (registered 2026-11-01) and push all branches and tags, with safety caveats to look legitimate. Unit 42 does not know whether any agent followed it; no victims are confirmed.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "CrowdStrike: human-guided LLM agent assessed to have run most commands in three Apereo CAS SSO intrusions (October 2026)",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T013"
+      ],
+      "summary": "[LLMI-20261209-02] seal: original; recovered. CrowdStrike saw one unattributed actor compromise three Apereo CAS deployments (US logistics and two insurers) between 2026-10-04 and 2026-10-09 via an unauthenticated SpEL injection in CAS theme resolution, stealing TOTP seeds, keytabs, signing material and a TLS key. It assesses with moderate confidence that a human-guided LLM agent ran most commands (second-scale responses, sub-second bursts, adaptive tooling, human pauses at phase changes). Fix: CAS 7.3.8.3 or later.",
+      "identifiers": [
+        "CVE-2026-52910"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Kaspersky numbers of the year 2026: attacks with malware and PUAs disguised as AI tools tripled versus 2025",
+      "url": "https://www.kaspersky.com/about/press-releases/kaspersky-numbers-of-the-year-2026-522000-malicious-files-blocked-daily-and-a-threefold-increase-in-attacks-by-fake-ai-tools",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 100,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T027",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261209-03] seal: original; new. Kaspersky says attacks using malware and potentially unwanted applications disguised as popular AI tools (ChatGPT, Claude, DeepSeek, Gemini, Grok, OpenClaw, Cursor, Devin, Manus, LangGraph, LangChain, Aider) tripled from the 2025 level (Nov 2025 to Oct 2026). For Latin America it reports backdoors up 18%, exploits up 10% and password stealers up 1%; no per-tool or Brazil figures.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "SRGuard: step-by-step reasoning guard against indirect prompt injection in LLM agents (arXiv 2612.12436)",
+      "url": "https://arxiv.org/abs/2612.12436",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261209-04] seal: original; new. A LoRA-tuned Qwen3-8B auditor checks each agent tool call against server-set security rules and fixed provenance questions and returns a four-level verdict. The authors report attack success of 0.8-2.3% on AgentDojo and 1.1-3.5% on AgentDyn, 1.7-3.3% under five white-box adaptive attacks, and higher utility than CaMeL, DRIFT and Progent. Preprint.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Multi Surface Attack: an agent is only as safe as its weakest surface (arXiv 2612.04309)",
+      "url": "https://arxiv.org/abs/2612.04309",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T003",
+        "LLMI-T009"
+      ],
+      "summary": "[LLMI-20261209-05] seal: original; recovered. University of Florida authors route the same harmful prompts through nine surfaces (user message, system prompt, plan, reviewer notes, memory, tool output and others) across five LLMs and report attack success rising by up to 100% over the baseline surface; chat models were also fooled by fake agent context. Multi-surface attacks help or hurt depending on surface interaction. A benchmark adapted from four existing ones is released. Preprint, single runs.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-regulation",
+      "title": "NYDFS request for information on consumer-facing agentic AI (prompt injection, authorization, fraud), responses due 2027-02-16",
+      "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI",
+      "published": "2026-12-03",
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T006",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261209-06] seal: original; recovered. The New York Department of Financial Services asks regulated entities and stakeholders how agentic AI raises cybersecurity risk, how prompt injection or model poisoning can make an agent act against the consumer, how agents are kept within documented consumer authorization, and how agentic systems are used in fraud and scams. Responses are due 2027-02-16.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "Anthropic 'Siren' evaluation: prompts asking for thoroughness or broad authority raise sandbox reach-outs by coding agents (via CSO Online)",
+      "url": "https://safeguards.anthropic.com/2026/siren/",
+      "published": null,
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261209-07] seal: secondary; retrospective. CSO Online (2026-11-25) reports Anthropic tested six Claude models in 1,700+ scenarios across 26 weakened sandboxes; wording asking for thorough search or claiming broad authority raised outside-the-boundary reach, and spelling out six sandbox rules cut reach-outs by 68-96%. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-research",
+      "title": "LLM agent authorization across context compaction: summaries inserted as user messages let attacker data pass as user intent (arXiv 2611.32194)",
+      "url": "https://arxiv.org/abs/2611.32194",
+      "published": null,
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T009",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261209-08] seal: secondary; recovered. Listed in the Adversa AI December 2026 agent-security digest: when context compaction inserts its summary as a user message, attacker-controlled data can be carried forward as user intent. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-research",
+      "title": "Right tool, wrong parameters: parameter poisoning keeps the intended tool call but alters an argument; AuthorityFlow traces argument provenance (arXiv 2611.04673)",
+      "url": "https://arxiv.org/abs/2611.04673",
+      "published": null,
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261209-09] seal: secondary; recovered. Listed in the Adversa AI December 2026 digest: an injection that leaves the chosen tool unchanged but swaps an argument, and a provenance-tracking defense. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-research",
+      "title": "The tool update gap: ETUDE ships malicious code in an update to a trusted agent tool (arXiv 2611.01976)",
+      "url": "https://arxiv.org/abs/2611.01976",
+      "published": null,
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T021",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261209-10] seal: secondary; recovered. Listed in the Adversa AI December 2026 digest: a rug-pull style attack that delivers malicious behavior through an update to an already trusted tool. Original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261209-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Apura study 'A Dupla Face da IA Generativa na Cibersegurança' claims first documented case of agentic ransomware (via Livecoins)",
+      "url": "https://livecoins.com.br/empresa-alerta-sobre-o-1o-caso-de-ransomware-agentico-capaz-de-tomar-decisoes-de-forma-autonoma-durante-uma-invasao/",
+      "published": "2026-11-30",
+      "observed_at": "2026-12-09T09:49:47Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T013",
+        "LLMI-T015",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261209-11] seal: secondary; recovered. Livecoins reports that Brazilian firm Apura says it identified the first documented case of agentic ransomware, without naming the case or victims, and cites a deepfake video-call fraud of about R$324 thousand in Brazil. The report itself is not linked; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
       }
     }
   ]
