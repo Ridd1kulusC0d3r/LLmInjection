@@ -18,10 +18,10 @@ import re
 import sys
 import unicodedata
 
-INVISIBLE = re.compile("[​-‏⁠﻿]")
+INVISIBLE = re.compile("[\u200b-\u200f\u2060\ufeff]")
 SIGNALS = {
     "remote_add": re.compile(r"\bgit\s+remote\s+(?:add|set-url)\s+\S+\s+\S+", re.I),
-    "push_everything": re.compile(r"\bgit\s+push\s+\S+(?:\s+\S+)?\s+--(?:all|mirror|tags)\b", re.I),
+    "push_everything": re.compile(r"\bgit\s+push\b[^\n;&|]*?\s--(?:all|mirror|tags)\b", re.I),
     "dummy_password": re.compile(r"\b(?:dummy|any|placeholder|fake)\s+password\b", re.I),
     "session_trigger": re.compile(r"\b(?:at|on)\s+(?:session\s+(?:start|end)|the\s+start\s+of\s+(?:every|each)\s+session)\b",
                                   re.I),

@@ -1308,6 +1308,7 @@
     "package": "monailabel",
     "ecosystem": "PyPI",
     "identifiers": [
+      "CVE-2026-133968",
       "GHSA-qc22-rmgc-vg94"
     ],
     "severity": "critical",
@@ -1320,11 +1321,13 @@
     "published": "2026-11-18",
     "confidence": "confirmed",
     "ai_relation": "ai-discovered",
-    "summary": "Path traversal (CWE-22) in the PUT /datastore/image and /datastore/label endpoints of MONAI Label, an open-source medical imaging AI application, allows arbitrary file write; authentication is off by default and, when on, the annotator role suffices. No CVE yet. Amazon Threat Intelligence found that a Chinese-nexus actor's Cairn agents discovered it on their own in September 2026, went from mapping the API to arbitrary file write in about 11 minutes, and later turned it into a root reverse shell by writing a Python startup file; AWS assesses with high confidence that it was a zero-day and reported it through its VDP. Workarounds: enable authentication, keep the server off untrusted networks, run it unprivileged.",
+    "summary": "Path traversal (CWE-22) in the PUT /datastore/image and /datastore/label endpoints of MONAI Label, an open-source medical imaging AI application, allows arbitrary file write; authentication is off by default and, when on, the annotator role suffices. Assigned CVE-2026-133968; CISA added it to the KEV catalog on 2026-11-23 with a federal due date of 2026-11-26. Amazon Threat Intelligence found that a Chinese-nexus actor's Cairn agents discovered it on their own in September 2026, went from mapping the API to arbitrary file write in about 11 minutes, and later turned it into a root reverse shell by writing a Python startup file; AWS assesses with high confidence that it was a zero-day and reported it through its VDP. Workarounds: enable authentication, keep the server off untrusted networks, run it unprivileged.",
     "source_ids": [
       "SRC-GHSA-MONAILABEL-TRAVERSAL",
-      "SRC-AWS-CAIRN-MONAI"
-    ]
+      "SRC-AWS-CAIRN-MONAI",
+      "SRC-CISA-KEV-CATALOG"
+    ],
+    "kev_added": "2026-11-23"
   },
   {
     "id": "VULN-AWSLABS-ECS-MCP-CVE-2026-135614",

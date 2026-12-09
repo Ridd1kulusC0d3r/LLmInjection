@@ -2,6 +2,16 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-09 — Queue hygiene and the MONAI Label KEV entry
+
+Follow-up to the review of the 20/11–09/12 daily runs.
+
+### Changed
+
+- `VULN-MONAILABEL-GHSA-QC22-RMGC-VG94` now carries `CVE-2026-133968` and `kev_added: 2026-11-23` (federal due date 2026-11-26), checked against the CISA KEV feed (catalog 2026.12.09). The record ID is unchanged.
+- Research queue: `RQ-DOS-20261208-03` gets status `rejected`, matching its decision. Eleven digest and source candidates whose source is already registered **and cited by a graph object** are marked `accepted`, and the review note names the citing objects. Eight items whose source is registered but cited by nothing stay open, because registering the source did not promote what they report (for example the mcp-server-git advisories and the Unit 42 CL-UNK-1211 report).
+- `examples/git_exfil_directive_guard.py`: a full push written flag-first (`git push --all backup`) only scored "review"; it now blocks. Two tests were added.
+
 ## 2026-12-09 — Daily digest: Unit 42 agent-bait index.md, DET-AI-067
 
 ### Added
