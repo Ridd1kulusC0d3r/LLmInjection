@@ -384,7 +384,7 @@ As três ferramentas somam 53 arestas no grafo do repositório; a quarta, AntiFo
 | --- | --- | --- |
 | 1 | ARTEX | 39 |
 | 2 | CAIRN | 8 |
-| 3 | CyberStrikeAI | 7 |
+| 3 | CyberStrikeAI | 8 |
 
 ### ARTEX e forks
 
@@ -1041,25 +1041,25 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json` | 46 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 15 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 16 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 65 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 66 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 18 | 11 | 10 |
-| Arquivos | 16 | 8 | 7 |
-| Rede, DNS e proxy | 21 | 9 | 8 |
-| Web, WAF e CDN | 9 | 4 | 4 |
+| Processos (EDR, Sysmon, auditd) | 19 | 12 | 11 |
+| Arquivos | 17 | 9 | 8 |
+| Rede, DNS e proxy | 22 | 10 | 9 |
+| Web, WAF e CDN | 10 | 5 | 5 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 17 | 6 | 3 |
 | Gateway e logs de LLM | 7 | 3 | 3 |
-| Agentes e MCP (tool calls) | 28 | 9 | 9 |
-| Código, CI e registros de pacote | 13 | 4 | 4 |
+| Agentes e MCP (tool calls) | 29 | 10 | 10 |
+| Código, CI e registros de pacote | 14 | 5 | 5 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->
 
@@ -1682,7 +1682,7 @@ Acrescentadas na v3.1 (fora da contagem de 156):
 ## Apêndice C. IOCs com ciclo de vida
 
 <!-- BEGIN cti:appendix-iocs -->
-155 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 141, domain 7, sha256 7. Ciclo de vida em 2026-12-06: ativo 131, sem data 12, persistente 7, envelhecendo 4, expirado 1.
+156 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 142, domain 7, sha256 7. Ciclo de vida em 2026-12-06: ativo 131, sem data 12, persistente 7, envelhecendo 4, expirado 2.
 
 Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -1843,6 +1843,7 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 | `45.38.20[.]248` | ipv4 | BRA-01 operator server with exposed /root/ (recon and test scripts against the Banco do Brasil group); AS215659; ARTEX label from Hunt.io as relayed | 2026-12-07 | 2027-03-07 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
+| `212.11.64[.]250` | ipv4 | FortiGate campaign infrastructure from Amazon's report; Team Cymru found CyberStrikeAI running on it | 2026-02-26 | 2026-05-27 | expirado | `SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03` (A2) |
 <!-- END cti:appendix-iocs -->
 
 ## Apêndice D. IOAs e TTPs por família

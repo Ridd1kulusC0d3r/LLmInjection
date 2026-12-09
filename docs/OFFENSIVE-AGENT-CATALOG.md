@@ -58,7 +58,7 @@ Vai rodar um desses agentes contra os próprios sistemas? Leia antes [GUARDRAILS
 | Pós-exploração e C2 | Viper, CyberStrikeAI, Decepticon, REDCELL, AgenticPentest, NeuroSploit, FORANG | Correlacione listeners, reverse shells, sessões Meterpreter/Sliver/Havoc, túneis (ngrok, chisel) e egress. A presença do framework não indica o atacante. |
 | Painel separado dos workers | Strix, AIRecon (só o SearXNG aparece), sapper-v2 | O painel exposto prova superfície administrativa; os scans podem sair de outros endereços. |
 
-Marcadores próprios que valem caça, todos perecíveis (regra Sigma [det-ai-048](../detections/sigma/det-ai-048-artex-self-declared-pentest-web.yml)): `norma/0.4`, `artex-enrich/`, `scopeweaver-selfupdate`, `pojun-selfupdate`, `YCode-recon/`, `FORANG-DirScan`, `CyberStrikeAI-WebShell/`, `HexStrike-HTTP-Framework/`, `NeuroSploit`, `T3MP3ST`, Host sob `poison.test` e arquivos `cs_<canary>` (CyberStrike), IDs de intent `iNNNN`.
+Marcadores próprios que valem caça, todos perecíveis (regra Sigma [det-ai-048](../detections/sigma/det-ai-048-artex-self-declared-pentest-web.yml)): `norma/0.4`, `artex-enrich/`, `scopeweaver-selfupdate`, `pojun-selfupdate`, `YCode-recon/`, `FORANG-DirScan`, `CyberStrikeAI-WebShell/`, `:OSPROBE_` em processo filho de servidor web e persistência `SystemUpdate` / `com.apple.systemupdate` (CyberStrikeAI, [det-ai-066](../detections/sigma/det-ai-066-cyberstrikeai-webshell-osprobe.yml)), `HexStrike-HTTP-Framework/`, `NeuroSploit`, `T3MP3ST`, Host sob `poison.test` e arquivos `cs_<canary>` (CyberStrike), IDs de intent `iNNNN`.
 
 ## Indicadores históricos (para retro-hunt)
 

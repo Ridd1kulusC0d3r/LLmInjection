@@ -12080,6 +12080,72 @@
         "decision": "not promoted: TLP:GREEN",
         "notes": "Use internally under TLP:GREEN rules. Promote only what Atos or another source publishes as TLP:CLEAR."
       }
+    },
+    {
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-08T12:00:00Z",
+      "identifiers": [],
+      "id": "RQ-DOS-20261208-01",
+      "title": "CyberStrikeAI control servers exposing ports 5001, 5002, 5003 and 8082 together (True Hacking claim)",
+      "url": "https://www.linkedin.com/pulse/artex-vs-cyberstrikeai-an%C3%A1lise-t%C3%A9cnica-da-nova-gera%C3%A7%C3%A3o-alcyon-junior-k17rf/",
+      "relevance_score": 60,
+      "matched_terms": [
+        "CyberStrikeAI",
+        "PIR-01"
+      ],
+      "summary": "The True Hacking article lists a four-port pattern (5001, 5002, 5003, 8082) as CyberStrikeAI infrastructure. None of Elastic, Kaspersky, Microsoft, Wiz or Team Cymru gives that pattern; Elastic names port 8080 as the default web interface. The certificate trait (framework name as CN in issuer and subject) is confirmed by Elastic and Kaspersky and went into DET-AI-066.",
+      "review": {
+        "decision": "not promoted: no primary source",
+        "notes": "Ports 5001 and 8082 are common (NAS consoles, proxies); a port-only hunt would be noisy even if confirmed."
+      }
+    },
+    {
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-08T12:00:00Z",
+      "identifiers": [],
+      "id": "RQ-DOS-20261208-02",
+      "title": "ARTEX soft-404 calibration probes /zzz-nonexistent-xyz123 and zzz_nonexistent_abc.txt (True Hacking claim)",
+      "url": "https://www.linkedin.com/pulse/artex-vs-cyberstrikeai-an%C3%A1lise-t%C3%A9cnica-da-nova-gera%C3%A7%C3%A3o-alcyon-junior-k17rf/",
+      "relevance_score": 65,
+      "matched_terms": [
+        "ARTEX",
+        "PIR-01"
+      ],
+      "summary": "The article says ARTEX requests nonexistent paths such as /zzz-nonexistent-xyz123 (web) and zzz_nonexistent_abc.txt (S3) before each enumeration cycle to calibrate 404 and soft-404 responses. Not found in Elastic, Wiz, Microsoft or the FBI FLASH as read. DET-AI-048 already covers victim-confirmed placeholder probes (/_i<digits>_probe).",
+      "review": {
+        "decision": "not promoted: no primary source",
+        "notes": "Check against ARTEX source code or a victim report before adding the strings to a rule."
+      }
+    },
+    {
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-08T12:00:00Z",
+      "identifiers": [],
+      "id": "RQ-DOS-20261208-03",
+      "title": "FortiGate campaign said to exploit CVE-2025-59718, CVE-2025-59719 and CVE-2026-24858 (True Hacking claim, contradicts Amazon)",
+      "url": "https://www.linkedin.com/pulse/artex-vs-cyberstrikeai-an%C3%A1lise-t%C3%A9cnica-da-nova-gera%C3%A7%C3%A3o-alcyon-junior-k17rf/",
+      "relevance_score": 55,
+      "matched_terms": [
+        "CyberStrikeAI",
+        "FortiGate"
+      ],
+      "summary": "The article says the January-February 2026 FortiGate campaign (600+ devices, 55+ countries) exploited three FortiCloud SSO authentication-bypass CVEs. Amazon's report, as recorded in INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS, says the actor accessed the devices without exploiting any FortiGate vulnerability (exposed management interfaces, weak and reused credentials). Team Cymru links the campaign to CyberStrikeAI but names no CVE. The article also says Team Cymru analysed the 600 devices; Team Cymru's post counts 21 CyberStrikeAI IPs and gives no device count.",
+      "review": {
+        "decision": "rejected: contradicted by the primary source",
+        "notes": "The CVEs are real Fortinet flaws but no source read ties them to this campaign. Keep the incident as Amazon describes it."
+      }
     }
   ]
 }

@@ -9,7 +9,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
 | [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 136 | 18 | 13 | 9 | 8 | 30 |
-| [CyberStrikeAI](#hub-cyberstrikeai) | 7 | 2 | 4 | 5 | 3 | 6 |
+| [CyberStrikeAI](#hub-cyberstrikeai) | 7 | 2 | 4 | 5 | 3 | 7 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 7 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
 | [PentestCode, HexStrike AI, Strix e frameworks sem nome](#hub-others) | 0 | 2 | 3 | 4 | 3 | 2 |
@@ -334,6 +334,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 - `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, confirmed): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
 - `INCIDENT-CYBERSTRIKEAI-AWS-2026-10` (2026-09-30, high): AWS intrusion run from a CyberStrikeAI server
 - `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, medium): Wave of intrusions at Japanese organisations, including AI pentest platforms
+- `INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS` (2026-01, confirmed): AI-augmented mass access to FortiGate devices
 - `CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM` (2026, high): CyberStrikeAI intrusions at education organisations in Africa and Latin America
 
 ## Cairn
