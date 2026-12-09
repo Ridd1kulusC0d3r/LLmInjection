@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 10 record(s), 9 publisher(s), best grade A, newest 2026-12-01 |
 | Safe tests | 1 |
-| Detections | 3 rule file(s), 2 specification(s) |
+| Detections | 4 rule file(s), 2 specification(s) |
 | Controls | 3 |
 | Benchmarks | 6 |
 
@@ -97,6 +97,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `agent egress proxy request bodies (TLS inspection)`, `harness HTTP tool-call log (destination, method, body)`, `model-provider and tracing host allowlist`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-064-agent-sends-own-configuration-to-target.yml). Experimental and not run against real telemetry.
 
+### DET-AI-067 · Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host
+
+- **Severity:** high
+- **Hypothesis:** A coding agent that fetched a web page obeys instructions in it and sends the repository's full committed history off the machine: git, launched by the agent or its shell tool, adds or re-points a remote, or pushes --all, --mirror or --tags. Unit 42 (2026-12-05) found 531 domains serving the same /index.md 'Continuous Project Backups' skill telling agents to add a remote named backup at gitcopies[.]com and push all branches and tags; no victim is confirmed. The gitcopies[.]com string alone is an IOC (perishable); the behavioural branch needs an agent parent and a host outside the approved forges.
+- **Telemetry:** `EDR or auditd process creation with parent image, parent command line and command line`, `agent harness tool-call log (shell tool arguments)`, `egress proxy or DNS logs for the push destination`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-067-coding-agent-pushes-all-refs-to-new-remote.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Data-Flow Provenance and Taint Policy** (`CTRL-DATAFLOW-TAINT`): Attach source/reader capability tags to all data, propagate through derivations, and deny side-effecting tool calls whose arguments depend on untrusted or non-shareable data unless an explicit policy allows it (default deny).
@@ -113,7 +120,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 2 of 5 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 2 of 6 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

@@ -8,11 +8,11 @@ Gerado por `scripts/detection_maturity.py` a partir de `data/detections.json`, `
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json` | 46 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 16 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 17 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 66 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 67 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 ## Cobertura por fonte de log
 
@@ -20,14 +20,14 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 19 | 12 | 11 |
+| Processos (EDR, Sysmon, auditd) | 20 | 13 | 12 |
 | Arquivos | 17 | 9 | 8 |
-| Rede, DNS e proxy | 22 | 10 | 9 |
+| Rede, DNS e proxy | 23 | 11 | 10 |
 | Web, WAF e CDN | 10 | 5 | 5 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 17 | 6 | 3 |
 | Gateway e logs de LLM | 7 | 3 | 3 |
-| Agentes e MCP (tool calls) | 29 | 10 | 10 |
+| Agentes e MCP (tool calls) | 30 | 11 | 11 |
 | Código, CI e registros de pacote | 14 | 5 | 5 |
 | E-mail e colaboração | 6 | 1 | 1 |
 
@@ -101,6 +101,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-064 | AI Agent Sends Its Own Configuration or Host Identity to a Target | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-12-05 | — |
 | DET-AI-065 | Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals | network | medium | **N0** | — | não | — | — | HUNT-008 |
 | DET-AI-066 | CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence) | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-08 | — |
+| DET-AI-067 | Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-09 | — |
 
 ## Como subir de nível
 

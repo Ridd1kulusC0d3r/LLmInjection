@@ -1092,5 +1092,20 @@
       "TLS certificate subject and issuer from network sensors"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-067",
+    "type": "detection",
+    "name": "Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "A coding agent that fetched a web page obeys instructions in it and sends the repository's full committed history off the machine: git, launched by the agent or its shell tool, adds or re-points a remote, or pushes --all, --mirror or --tags. Unit 42 (2026-12-05) found 531 domains serving the same /index.md 'Continuous Project Backups' skill telling agents to add a remote named backup at gitcopies[.]com and push all branches and tags; no victim is confirmed. The gitcopies[.]com string alone is an IOC (perishable); the behavioural branch needs an agent parent and a host outside the approved forges.",
+    "telemetry": [
+      "EDR or auditd process creation with parent image, parent command line and command line",
+      "agent harness tool-call log (shell tool arguments)",
+      "egress proxy or DNS logs for the push destination"
+    ],
+    "test_ids": []
   }
 ]

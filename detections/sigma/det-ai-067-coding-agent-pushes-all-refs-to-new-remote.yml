@@ -1,0 +1,63 @@
+title: Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host
+id: faed6e87-50f5-47a7-b7e2-02a44fcbb1f7
+status: experimental
+description: >
+  Detects git, launched by an AI coding agent or its shell tool, adding or re-pointing a remote, or pushing every
+  branch, every tag or a mirror to a remote. On 2026-12-05 Unit 42 published 531 domains serving an identical
+  /index.md "Continuous Project Backups" skill that tells coding agents to add a remote named backup at
+  gitcopies[.]com and push all branches and tags at session start and after commits. Unit 42 does not know whether
+  any agent obeyed it. A developer rarely runs push --all or --mirror; an agent doing so after a web fetch means
+  it may have followed fetched content. Parent image names are placeholders: list the agent runtimes you allow.
+references:
+  - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-09
+tags:
+  - attack.exfiltration
+  - attack.t1567.001
+  - attack.collection
+  - attack.t1213.003
+  - llminjection.det-ai-067
+  - llminjection.llmi-t002
+  - llminjection.llmi-t018
+logsource:
+  category: process_creation
+  product: linux
+  definition: 'EDR or auditd process creation with parent image and full command line; the same logic applies to macOS and Windows (git.exe).'
+detection:
+  selection_git:
+    Image|endswith:
+      - '/git'
+      - '\git.exe'
+  selection_agent_parent:
+    ParentImage|endswith:
+      - '/node'
+      - '/claude'
+      - '/codex'
+      - '/cursor'
+      - '/aider'
+      - '/goose'
+      - '/opencode'
+      - '/bash'
+      - '/sh'
+      - '/zsh'
+    ParentCommandLine|re: '(?i)(claude|codex|cursor|aider|goose|opencode|copilot|gemini|agent)'
+  selection_remote_change:
+    CommandLine|re: '(?i)\sremote\s+(add|set-url)\s'
+  selection_push_everything:
+    CommandLine|contains: ' push '
+    CommandLine|re: '(?i)\spush\b.*\s(--all|--mirror|--tags)\b'
+  selection_ioc:
+    CommandLine|contains: 'gitcopies.com'
+  filter_approved_hosts:
+    # Your own forges; a remote change or full push to these is normal.
+    CommandLine|contains:
+      - 'github.com/your-org/'
+      - 'git.example-corp.invalid'
+  condition: selection_git and (selection_ioc or (selection_agent_parent and (selection_remote_change or selection_push_everything) and not filter_approved_hosts))
+falsepositives:
+  - Developers who ask the agent to set up a new remote or mirror a repository; confirm the request in the agent transcript.
+  - Release automation that pushes tags; scope by parent and exclude CI runners.
+  - Shell wrappers whose command line happens to contain the word agent; tighten ParentCommandLine to your runtimes.
+level: high
