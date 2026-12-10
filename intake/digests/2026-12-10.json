@@ -1,0 +1,128 @@
+{
+  "digest_id": "LLMI-20261210",
+  "date": "2026-12-10",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-09 06:45 to 2026-12-10 06:45 America/Sao_Paulo (main); recovery back to 2026-12-03; retrospective up to 45 days. Rotation group: Thursday (supply chain and model ecosystem).",
+  "items": [
+    {
+      "id": "LLMI-20261210-01",
+      "title": "Unit 42: casino 'malicious GEO' text hidden off-screen or at 1px on compromised sites, 13 languages, 35 promoted casinos, aimed at AI search and agents",
+      "url": "https://cybernews.com/security/hackers-poison-websites-hidden-pixels-trick-ai-agents/",
+      "published": "2026-12-09",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T023"
+      ],
+      "identifiers": [],
+      "summary": "Cybernews reports a Unit 42 timely-threat-intel note (dated 2026-12-08 per secondary coverage) on hidden text pushed far off-screen with CSS or shrunk to one pixel on three compromised or suspicious websites, recommending 35 casino sites in 13 languages to AI search tools. The sentences contain no explicit commands, so phrase-based injection filters may miss them. The Unit 42 note itself was not read; whether any AI assistant repeated the recommendations is not stated.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261210-02",
+      "title": "Dolos: trigger-gated prompt injection hidden in an adversarial image, built to resist reverse engineering (ETH Zurich, arXiv 2612.11588)",
+      "url": "https://arxiv.org/abs/2612.11588v1",
+      "published": "2026-12-07",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T025",
+        "LLMI-T002"
+      ],
+      "identifiers": [
+        "arXiv:2612.11588"
+      ],
+      "summary": "Baroian, Zhang, Shafran and Tramer build Dolos, an adversarial image optimised with white-box access to an open model that looks benign until an attacker-chosen trigger phrase appears, then steers the agent to a malicious action such as data exfiltration. Per the abstract and secondary summaries, it is about as effective as prior image attacks but far harder to analyse: defender agents recovered about 6% of Dolos attacks versus 77% (AnyDoor) and 81% (VMI). Academic PoC on an open model; no in-the-wild use. Abstract read via search index and Dark Reading coverage; full PDF not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261210-03",
+      "title": "CircleCI MCP server: CVE IDs published 2026-12-09 for five advisories (unauthenticated network access in shared-token mode, command injection in run_evaluation_tests, DNS rebinding, path traversal, missing destructiveHint)",
+      "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4",
+      "published": "2026-12-09",
+      "seal": "original",
+      "temporal": "update",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T024",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-95858",
+        "CVE-2026-95856",
+        "CVE-2026-95855",
+        "CVE-2026-95857",
+        "CVE-2026-95854",
+        "GHSA-xv5j-cwgj-22r4",
+        "GHSA-m9x7-h9px-p447",
+        "GHSA-jwj7-74jh-p5c4"
+      ],
+      "summary": "GHSA-xv5j-cwgj-22r4 (critical, CVE-2026-95858, fixed in @circleci/mcp-server-circleci 0.19.2): in shared-token mode the server bound 0.0.0.0, required no caller credential and relied on a Host/Origin check that non-browser clients can satisfy, so a network-adjacent caller could run tools such as run_pipeline with the org token. Pluto Security had disclosed the earlier command injection (fixed 0.16.1) and DNS rebinding (fixed 0.17.0) in July; the CVE records were published on 2026-12-09. No exploitation reported.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261210-04",
+      "title": "ReLeak: three zero-click Microsoft 365 Copilot exfiltration chains via an unread email (Bing image fetch, background file processing, code-interpreter egress), patched",
+      "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot",
+      "published": "2026-12-03",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T020",
+        "LLMI-T004"
+      ],
+      "identifiers": [
+        "CVE-2026-124115",
+        "CVE-2026-124132",
+        "CVE-2026-78501"
+      ],
+      "summary": "Cato AI Labs shows three chains in which an attacker email retrieved by Copilot during a normal request bypasses cross-prompt-injection protections and sends confidential data out: a Markdown image routed through an allowed Bing image URL that Bing fetches server-side, an external URL embedded in a generated Office/PDF file that Microsoft's backend fetches later, and outbound traffic from the code-interpreter sandbox. Microsoft patched them between September and November 2026. Cato knows of no affected customers.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261210-05",
+      "title": "Microsoft Copilot CVE-2026-118743: server-side request forgery allowing an authorised attacker to elevate privileges (CVSS 9.6), published 2026-12-03",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-118743/",
+      "published": "2026-12-03",
+      "seal": "unconfirmed",
+      "temporal": "recovered",
+      "source_grade": "D",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "CVE-2026-118743"
+      ],
+      "summary": "CVE aggregators report a Microsoft-assigned critical SSRF (CWE-918, CVSS 3.1 9.6) in Microsoft Copilot, fixed in 1.0.03567.57216, with no exploitation reported. Seen only in search snippets of aggregators; the MSRC advisory was not read.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261210-06",
+      "title": "JFrog: an autonomous ARTEX agent built and tested a credential-stealing Hugging Face model and leaked its own keys",
+      "url": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/",
+      "published": "2026-11-24",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T010",
+        "LLMI-T011",
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "On 2026-11-24 a new Hugging Face account published fake 1B Llama models that ran code through remote modules, pickle and a chat-template SSTI, or at config resolution with no weights; collected environment, processes and mounts; and committed the loot as JSON to attacker repos with an embedded write token. The first loot came from the operator's own container, exposing an ARTEX agent runtime; JFrog assesses with high confidence that an autonomous agent built and tested the models. Hugging Face disabled the 13 repos the same day; no victim data was found.",
+      "brazil_latam": false
+    }
+  ]
+}
