@@ -212,6 +212,16 @@ From the 2026-12-11 run, applied from its bundle. That run numbered its rule `DE
 - Reports: weekly trends `reports/trends/2026-W50.md` and the November monthly landscape (`reports/monthly/2026-11.md`, snapshot `data/snapshots/2026-11.json`).
 - Dashboard data builder `scripts/build_dashboard_data.py` and the versioned page in `integrations/claude-dashboard/`; scheduled-task prompts in `docs/automation/`.
 
+## 2026-12-10 — Daily digest: CircleCI MCP CVEs, hidden GEO text, DET-AI-068
+
+### Added
+
+- Research queue: `RQ-DIG-20261210-01` to `-04` and `-06` from `intake/digests/2026-12-10.json` (two read in the original, three secondary); the unconfirmed item `-05` (Copilot CVE-2026-118743) was skipped by the importer.
+- Sources `SRC-CIRCLECI-MCP-GHSA-XV5J-2026` (A) and `SRC-PLUTO-CIRCLECI-MCP-2026-07` (A): CircleCI MCP server in shared-token mode bound to 0.0.0.0 with no caller credential and a Host/Origin check that non-browser clients pass (CVE-2026-95858), plus the earlier command injection and DNS rebinding; CVE records published 2026-12-09, no exploitation reported.
+- Detection `DET-AI-068` and Sigma rule `det-ai-068` with fixtures: an MCP HTTP endpoint reached from a non-loopback client under a loopback Host, or from loopback under a foreign Host. `REL-696`/`REL-697`: detects `LLMI-T024` and `LLMI-T008` (medium).
+- Example `examples/offscreen_link_guard.py` with tests: stdlib filter that keeps only visible HTML text and lists links in hidden blocks (Unit 42 casino GEO note, 2026-12-08).
+- Proposals `intake/proposals/2026-12-10.md`: provisional LLMI-T037 (malicious GEO) and LLMI-T038 (trigger-gated multimodal injection).
+
 ## 2026-12-09 — Queue hygiene and the MONAI Label KEV entry
 
 Follow-up to the review of the 20/11–09/12 daily runs.
