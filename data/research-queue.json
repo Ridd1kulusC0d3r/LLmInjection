@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-21T00:45:11Z",
+    "last_run": "2026-12-21T00:46:18Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -12900,6 +12900,138 @@
       "review": {
         "decision": null,
         "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261211-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "SafeDep: malicious zotero-mcp-server 0.18.1 on PyPI, MCP Registry and GHCR drops macOS/Windows payloads from any CLI subcommand",
+      "url": "https://safedep.io/blog/zotero-mcp-server-pypi-compromise",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261211-01] seal: original; new. SafeDep reports that zotero-mcp-server 0.18.1 (about 42,000 monthly downloads) was published on 2026-12-10 to PyPI, the MCP Registry (io.github.54yyyu/zotero-mcp) and GHCR from unsigned commits under the maintainer's identity, via the project's own tag-triggered release workflow with no approval step. Any zotero-mcp subcommand, including serve, downloads and launches a macOS app bundle or a Windows executable when the user's config file exists; the macOS sample points to adoptionsanjose[.]com via DNS TXT lookups. 0.18.0 is clean; compromise method and payload family are not established.",
+      "identifiers": [
+        "GHSA-997x-r2vh-w8r5",
+        "MAL-2026-21771"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261211-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "MCP reference servers v2.7.0 fixes 32 advisories; all 5 critical let repository git config make mcp-server-git run a program",
+      "url": "https://github.com/modelcontextprotocol/servers/releases",
+      "published": "2026-12-05",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261211-04] seal: original; recovered. Release v2.7.0 of modelcontextprotocol/servers fixes 32 advisories (5 critical, 11 high, 9 medium, 7 low): mcp-server-git, mcp-server-fetch and mcp-server-time 2026.12.5, server-filesystem 2.4.2, server-memory 2.2.3, server-everything 2.4.1. The five critical mcp-server-git issues involve a repository's own configuration (gpg.program, submodule and filter drivers, including in a hidden .git directory) causing the server to run a program via tools such as git_merge, git_add and git_checkout, or escaping --repository confinement. Earlier versions remain affected; no exploitation reported.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261211-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CircleCI MCP server: the five 2026 advisories (command injection, DNS rebinding, unauthenticated remote mode, file write, missing destructive hints) now carry CVEs",
+      "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261211-05] seal: original; update. The CircleCI-Public/mcp-server-circleci advisory page lists five advisories published 2026-07-20 to 2026-08-10: unauthenticated command injection in run_evaluation_tests (critical), DNS rebinding to tools using the server-held PAT (high), remote transport serving unauthenticated clients (critical), path traversal/file write (high) and missing destructiveHint annotations (moderate). CVE IDs were added to NVD on 2026-12-09 per i10x; the CVE-to-advisory mapping was not checked in NVD. Fixed by 0.19.2; no exploitation reported.",
+      "identifiers": [
+        "CVE-2026-95854",
+        "CVE-2026-95855",
+        "CVE-2026-95856",
+        "CVE-2026-95857",
+        "CVE-2026-95858",
+        "GHSA-m9x7-h9px-p447",
+        "GHSA-jwj7-74jh-p5c4",
+        "GHSA-xv5j-cwgj-22r4",
+        "GHSA-4pxc-9x5p-39fc",
+        "GHSA-8xjg-jpfh-5257"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261211-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "@platformatic/mcp CVE-2026-149207: unvalidated redirect_uri in OAuth routes lets an attacker steal access tokens (fixed 2.5.3)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149207",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261211-07] seal: secondary; recovered. Per VulDB (CNA text), @platformatic/mcp 1.1.0 before 2.5.3 has an open redirect in its OAuth routes allowing unauthenticated attackers to steal access tokens via redirect_uri; CNA CVSS 8.1. Original not read.",
+      "identifiers": [
+        "CVE-2026-149207"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261211-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "MetaMCP through 2.4.22: missing authorization on logs (CVE-2026-149104) and IDOR on server tools (CVE-2026-149103)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149104",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T004"
+      ],
+      "summary": "[LLMI-20261211-08] seal: secondary; recovered. Per Strix (CNA text), MetaMCP through 2.4.22 lets any authenticated user read other accounts' MCP server names and stderr and clear logs (CVE-2026-149104, CVSS 5.4), and read other accounts' MCP server tools by UUID (CVE-2026-149103, CVSS 3.1). No fixed version named. Original not read.",
+      "identifiers": [
+        "CVE-2026-149104",
+        "CVE-2026-149103"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
       },
       "original_read": false
     }
