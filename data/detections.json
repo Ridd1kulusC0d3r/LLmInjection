@@ -1137,5 +1137,21 @@
       "egress proxy or DNS logs for the agent's model provider and upload destination"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261211-01",
+    "type": "detection",
+    "name": "Coding Agent Launched by a Hidden or Policy-Bypassing Script Host",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "An implant drives a legitimate coding agent with remote prompts: a coding-agent CLI (OpenCode, Claude Code, Codex, Gemini CLI, Goose, Aider) is started by PowerShell or another script host running hidden, non-interactive or with the execution policy bypassed. Microsoft Threat Intelligence (2026-12-08) described a ClickFix campaign whose run-ai.ps1, refreshed hourly by a PDFViewerMaintenance scheduled task, launched OpenCode with an attacker-written config (permissions allow), automatic approval and free-tier models, tasked to collect Chrome/Edge cookie databases and upload them. The auto-approve setting lives in a config file, so DET-AI-032 (approval flags on the command line) does not see it. The run-ai.ps1, PDFViewerMaintenance and PDFViewer path strings are perishable IOCs.",
+    "telemetry": [
+      "Sysmon event 1 or EDR process creation with parent image and parent command line",
+      "Scheduled task creation events (Security 4698 or TaskScheduler/Operational)",
+      "File access telemetry for browser cookie databases after the agent starts",
+      "Egress proxy or DNS logs for uploads from the agent process"
+    ],
+    "test_ids": []
   }
 ]

@@ -1,0 +1,39 @@
+{
+  "rule": "det-ai-prov-20261211-01-coding-agent-launched-by-hidden-script-host.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "Image": "C:\\Users\\bob\\AppData\\Local\\PDFViewer\\ai\\opencode.exe",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentCommandLine": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\bob\\AppData\\Local\\PDFViewer\\run-ai.ps1"
+    },
+    {
+      "Image": "C:\\Users\\bob\\AppData\\Roaming\\npm\\node_modules\\opencode\\bin\\opencode.exe",
+      "ParentImage": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "ParentCommandLine": "pwsh.exe -WindowStyle Hidden -NonInteractive -File C:\\ProgramData\\upd\\task.ps1"
+    },
+    {
+      "Image": "C:\\tools\\claude.exe",
+      "ParentImage": "C:\\Windows\\System32\\wscript.exe",
+      "ParentCommandLine": "wscript.exe //B C:\\Users\\bob\\AppData\\Local\\Temp\\r.vbs -ep bypass"
+    }
+  ],
+  "negative": [
+    {
+      "Image": "C:\\Users\\bob\\AppData\\Roaming\\npm\\node_modules\\opencode\\bin\\opencode.exe",
+      "ParentImage": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "ParentCommandLine": "\"C:\\Program Files\\PowerShell\\7\\pwsh.exe\" -NoLogo"
+    },
+    {
+      "Image": "C:\\Users\\bob\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentCommandLine": "powershell.exe -WindowStyle Hidden -File C:\\scripts\\start-ide.ps1"
+    },
+    {
+      "Image": "C:\\tools\\codex.exe",
+      "ParentImage": "C:\\Windows\\explorer.exe",
+      "ParentCommandLine": "C:\\Windows\\Explorer.EXE"
+    }
+  ]
+}

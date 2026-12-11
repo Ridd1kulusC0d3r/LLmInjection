@@ -1,0 +1,57 @@
+title: Coding Agent Launched by a Hidden or Policy-Bypassing Script Host
+id: d70dcc53-2e86-4ab7-baa8-f5134071cf4f
+status: experimental
+description: >
+  Detects a coding-agent CLI (OpenCode, Claude Code, Codex, Gemini CLI, Goose, Aider) started by PowerShell or another
+  script host that runs hidden, non-interactive or with the execution policy bypassed, which is how an implant drives a
+  legitimate agent with remote prompts. Microsoft Threat Intelligence (2026-12-08) described a ClickFix campaign whose
+  run-ai.ps1, kept alive by an hourly PDFViewerMaintenance scheduled task, launched OpenCode from a PDFViewer folder with
+  an attacker-written config and automatic approval, and tasked it to collect browser cookie databases and upload them.
+  Developers start agents from a terminal or IDE, not from a hidden script; the IOC branch is perishable. Complements
+  DET-AI-032 (approval flags), which does not see the OpenCode case because the auto-approve setting sits in a config file.
+references:
+  - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-11
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.persistence
+  - attack.t1053.005
+  - llminjection.det-ai-prov-20261211-01
+  - llminjection.llmi-t013
+  - llminjection.llmi-t027
+logsource:
+  category: process_creation
+  product: windows
+  definition: 'Sysmon event 1 or EDR process creation with parent image and parent command line.'
+detection:
+  selection_agent:
+    Image|endswith:
+      - '\opencode.exe'
+      - '\claude.exe'
+      - '\codex.exe'
+      - '\gemini.exe'
+      - '\goose.exe'
+      - '\aider.exe'
+  selection_script_parent:
+    ParentImage|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  selection_hidden_parent:
+    ParentCommandLine|re: '(?i)(-w(indowstyle)?\s+hidden|-noni(nteractive)?\b|-e(xecutionpolicy|p)\s+bypass)'
+  selection_ioc_parent:
+    ParentCommandLine|contains:
+      - 'run-ai.ps1'
+      - 'PDFViewerMaintenance'
+  selection_ioc_path:
+    Image|contains: '\AppData\Local\PDFViewer'
+  condition: 1 of selection_ioc_* or (selection_agent and selection_script_parent and selection_hidden_parent)
+falsepositives:
+  - Sanctioned unattended agent jobs started by a scheduled PowerShell wrapper; allowlist by host group and script path once inventoried.
+  - Developer tooling that wraps agent CLIs in hidden PowerShell windows; confirm with the owner and allowlist the wrapper.
+level: high
