@@ -271,11 +271,35 @@
       "promoted_to": null
     },
     {
+      "id": "CAND-PROV-20261211-01",
+      "name": "Trigger-Gated Obfuscated Multimodal Injection",
+      "status": "candidate",
+      "summary": "An injection encoded in an adversarial image that a defender holding the image struggles to reverse, and that activates only on an attacker-chosen trigger phrase.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T038",
+          "proposal": "intake/proposals/2026-12-11.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T025",
+        "LLMI-T002"
+      ],
+      "evidence_sources": [],
+      "notes": "Single preprint (arXiv 2612.11588, ETH Zurich SPY Lab), research only. Probably a refinement of LLMI-T025; better recorded as a test case and a limit on DET-AI-038.",
+      "promoted_to": null
+    },
+    {
       "id": "CAND-PROV-20261212-01",
       "name": "Legitimate Coding Agent Delivered as a Malware Payload",
       "status": "candidate",
       "summary": "Malware installs an off-the-shelf coding agent with all permissions and auto-approval, then tasks it in natural language from attacker infrastructure; the agent does the collection and exfiltration, so the only artefacts are a signed tool, a config file and a prompt.",
-      "aliases": [],
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T037",
+          "proposal": "intake/proposals/2026-12-11.md"
+        }
+      ],
       "overlaps": [
         "LLMI-T013",
         "LLMI-T027",

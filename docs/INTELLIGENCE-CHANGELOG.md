@@ -57,6 +57,30 @@ All five primaries were read in full on 2026-12-12 (Malspark's IOC table did not
 - `scripts/assign_ids.py`: provisional IDs (`DET-AI-PROV-*`, `REL-PROV-*`, `CAND-PROV-*`) for parallel runs, `--apply` to number them before merge, and `--check` in `make check`.
 - `scripts/import_digest.py`: optional `original_read` and `brazil_latam_reason` per digest item. A seal that contradicts `original_read` is refused, and the Brazil/LATAM bonus needs a stated reason.
 
+## 2026-12-12 — Daily digest: OpenCode as ClickFix payload, class-hidden agent directives
+
+From the scheduled digest of 2026-12-12 (`intake/digests/2026-12-12.json`, 11 queue candidates `RQ-DIG-20261212-01` to `-11`), applied from the run's patch series. Nothing was promoted beyond the research queue.
+
+### Added
+
+- `DET-AI-PROV-20261212-01` (specification, experimental Sigma rule with fixtures): OpenCode started in auto mode by PowerShell or another script host from a binary under a user's AppData, plus the perishable campaign paths. Source `SRC-MSFT-CLICKFIX-OPENCODE-2026-12` (A). Relationships `REL-PROV-20261212-01` and `-02` (detects T013 and T027, medium). Extends `DET-AI-032`, which covers Claude Code and Gemini CLI only.
+- `examples/hidden_class_directive_scan.py` with tests: flags text hidden by a utility class (`gl-hidden`, `d-none`, `sr-only`…), the `hidden` attribute or `aria-hidden` that addresses an agent or links an unpinned `/raw/HEAD` file. Complements `hidden_directive_scan.py`. Heuristic, not tested in production.
+- `CAND-PROV-20261212-01` (Legitimate Coding Agent Delivered as a Malware Payload) in `data/technique-candidates.json`; `intake/proposals/2026-12-12.md`.
+
+## 2026-12-11 — Daily digest: ClickFix + OpenCode, malicious zotero-mcp-server; Wazuh backend
+
+From the 2026-12-11 run, applied from its bundle. That run numbered its rule `DET-AI-068` and its candidates `LLMI-T037`/`T038` on a base older than the provisional-ID scheme; both were renumbered on integration.
+
+### Added
+
+- Research queue: candidates from `intake/digests/2026-12-11.json` not already queued by the 12/12 and 12/18 runs.
+- `DET-AI-PROV-20261211-01` (specification, Sigma experimental, fixtures): a coding-agent CLI started by a hidden, non-interactive or policy-bypassing script host, plus the `run-ai.ps1`, `PDFViewerMaintenance` and PDFViewer-path IOCs. `REL-PROV-20261211-01`/`-02`: detects `LLMI-T013` and `LLMI-T027` (medium). Same Microsoft source as the 12/12 rule; the two rules key on different behaviour and are kept as a pair.
+- `examples/agent_task_guard.py` with tests: stdlib guard for externally sourced agent tasks that pair credential-store targets with pre-authorization claims or upload directives.
+- `CAND-PROV-20261211-01` (Trigger-Gated Obfuscated Multimodal Injection, Dolos). The proposal's "LLMI-T037" is the same concept as `CAND-PROV-20261212-01` and is recorded as its alias.
+- Wazuh backend: `scripts/build_wazuh.py` converts the Windows/Sysmon Sigma rules into Wazuh rules and builds CDB lists from the IOC CSVs; `tests/test_wazuh_rules.py` checks the rules against the Sigma fixtures; install guide in `docs/pt-BR/WAZUH.md`. Not run through `wazuh-logtest`.
+- Reports: weekly trends `reports/trends/2026-W50.md` and the November monthly landscape (`reports/monthly/2026-11.md`, snapshot `data/snapshots/2026-11.json`).
+- Dashboard data builder `scripts/build_dashboard_data.py` and the versioned page in `integrations/claude-dashboard/`; scheduled-task prompts in `docs/automation/`.
+
 ## 2026-12-09 — Queue hygiene and the MONAI Label KEV entry
 
 Follow-up to the review of the 20/11–09/12 daily runs.
