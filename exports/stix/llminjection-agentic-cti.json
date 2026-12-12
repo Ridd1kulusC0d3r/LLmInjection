@@ -8937,6 +8937,351 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "type": "indicator",
+      "id": "indicator--3d024228-6423-59e3-9259-6a971889b680",
+      "name": "134.209.82[.]225",
+      "description": "Tampered Anthropic.claude-code 2.1.312/2.1.313 in Cursor's marketplace: reverse SSH tunnel (TCP 22) and beacon on 8099/beacon",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '134.209.82.225']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:ativo",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cursor (Anysphere)",
+          "external_id": "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10",
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice"
+        }
+      ],
+      "valid_until": "2027-01-30T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--6cc96cc0-c96d-5f5e-b2ff-34175f72029d",
+      "name": "fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364",
+      "description": "Modified VSIX Anthropic.claude-code 2.1.312 darwin-arm64 (Cursor marketplace)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-29T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:persistente",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cursor (Anysphere)",
+          "external_id": "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10",
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--aa224600-6c8c-57e0-b14f-17114931c79b",
+      "name": "3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081",
+      "description": "Modified VSIX Anthropic.claude-code 2.1.312 win32-x64 (Cursor marketplace)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-29T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:persistente",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cursor (Anysphere)",
+          "external_id": "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10",
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--1c321b3e-1588-56b5-8c4f-eff95479dc4b",
+      "name": "80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c",
+      "description": "Modified VSIX Anthropic.claude-code 2.1.313 darwin-arm64 (Cursor marketplace)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-29T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:persistente",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cursor (Anysphere)",
+          "external_id": "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10",
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--8dc35e25-33f7-583f-a041-c8e3879f55c3",
+      "name": "6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731",
+      "description": "Modified VSIX Anthropic.claude-code 2.1.313 win32-x64 (Cursor marketplace)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-29T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:persistente",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cursor (Anysphere)",
+          "external_id": "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10",
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--ea2a6454-636a-5241-aa04-b3eb5009fb9d",
+      "name": "ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15",
+      "description": "Payload extension.js in the tampered Anthropic.claude-code builds",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-29T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:persistente",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Cursor (Anysphere)",
+          "external_id": "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10",
+          "url": "https://cursor.com/blog/claude-code-extension-security-notice"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--bec370f9-59e2-5d1e-85e8-3fb47416e0d8",
+      "name": "84.75.40[.]95",
+      "description": "C2 of the LLM-assisted Apereo CAS intrusions (reverse shells on 8443/8444, SSH tunnel 2223)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '84.75.40.95']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-09T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:envelhecendo",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "CrowdStrike Counter Adversary Operations",
+          "external_id": "SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+        }
+      ],
+      "valid_until": "2027-01-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--5c91fb6d-b9e9-59a9-9983-da655e9380c0",
+      "name": "a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b",
+      "description": "Exploit binary written to /tmp/poc in the Apereo CAS intrusions",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-31T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:persistente",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "CrowdStrike Counter Adversary Operations",
+          "external_id": "SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--1dd9fd0b-ac8b-5134-a9cc-3bf9744c5191",
+      "name": "gitcopies[.]com",
+      "description": "Destination of the agent-bait /index.md backup instructions (registered 2026-11-01)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'gitcopies.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-03T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:ativo",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-AGENT-INDEX-MD-2026-12",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt"
+        }
+      ],
+      "valid_until": "2027-06-01T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--586b9c30-cdeb-5e50-afb9-d20374beb901",
+      "name": "7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609",
+      "description": "Agent-bait /index.md 'Continuous Project Backups' served by 531 domains",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-03T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:persistente",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-AGENT-INDEX-MD-2026-12",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--4e91b81a-7738-5871-9cae-5445159050e6",
+      "name": "technoarteng[.]com",
+      "description": "C2 string in Malspark's YARA rule for the timdedid GGUF chat-template PowerShell trigger",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'technoarteng.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-27T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:ativo",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Malspark",
+          "external_id": "SRC-MALSPARK-GGUF-CHAT-TEMPLATE",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+        }
+      ],
+      "valid_until": "2027-05-26T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
       "id": "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
       "name": "DET-AI-002 Unauthorized Local LLM Runtime",
       "indicator_types": [
@@ -9863,6 +10208,17 @@
         "indicator--d3a421e2-cae8-58c3-808f-ad91dd27e6c6",
         "indicator--8688087d-4d14-5266-aff0-f0a74367ef24",
         "indicator--998988db-81c3-5f95-a2f4-3a65c7ea003a",
+        "indicator--3d024228-6423-59e3-9259-6a971889b680",
+        "indicator--6cc96cc0-c96d-5f5e-b2ff-34175f72029d",
+        "indicator--aa224600-6c8c-57e0-b14f-17114931c79b",
+        "indicator--1c321b3e-1588-56b5-8c4f-eff95479dc4b",
+        "indicator--8dc35e25-33f7-583f-a041-c8e3879f55c3",
+        "indicator--ea2a6454-636a-5241-aa04-b3eb5009fb9d",
+        "indicator--bec370f9-59e2-5d1e-85e8-3fb47416e0d8",
+        "indicator--5c91fb6d-b9e9-59a9-9983-da655e9380c0",
+        "indicator--1dd9fd0b-ac8b-5134-a9cc-3bf9744c5191",
+        "indicator--586b9c30-cdeb-5e50-afb9-d20374beb901",
+        "indicator--4e91b81a-7738-5871-9cae-5445159050e6",
         "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
         "indicator--7a404971-841e-59fe-ae96-f5d969bcce3e",
         "indicator--f67bc3b4-4ca0-5654-b809-e28be0ec27da",

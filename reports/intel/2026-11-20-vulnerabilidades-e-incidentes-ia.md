@@ -1682,7 +1682,7 @@ Acrescentadas na v3.1 (fora da contagem de 156):
 ## Apêndice C. IOCs com ciclo de vida
 
 <!-- BEGIN cti:appendix-iocs -->
-156 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 142, domain 7, sha256 7. Ciclo de vida em 2026-12-06: ativo 131, sem data 12, persistente 7, envelhecendo 4, expirado 2.
+167 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 144, sha256 14, domain 9. Ciclo de vida em 2026-12-06: ativo 134, persistente 14, sem data 12, envelhecendo 5, expirado 2.
 
 Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -1844,6 +1844,17 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 | `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `212.11.64[.]250` | ipv4 | FortiGate campaign infrastructure from Amazon's report; Team Cymru found CyberStrikeAI running on it | 2026-02-26 | 2026-05-27 | expirado | `SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03` (A2) |
+| `134.209.82[.]225` | ipv4 | Tampered Anthropic.claude-code 2.1.312/2.1.313 in Cursor's marketplace: reverse SSH tunnel (TCP 22) and beacon on 8099/beacon | 2026-11-01 | 2027-01-30 | ativo | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15` | sha256 | Payload extension.js in the tampered Anthropic.claude-code builds | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `84.75.40[.]95` | ipv4 | C2 of the LLM-assisted Apereo CAS intrusions (reverse shells on 8443/8444, SSH tunnel 2223) | 2026-10-09 | 2027-01-07 | envelhecendo | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (A2) |
+| `a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b` | sha256 | Exploit binary written to /tmp/poc in the Apereo CAS intrusions | 2026-10-31 | — | persistente | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (A2) |
+| `gitcopies[.]com` | domain | Destination of the agent-bait /index.md backup instructions (registered 2026-11-01) | 2026-12-03 | 2027-06-01 | ativo | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
+| `7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609` | sha256 | Agent-bait /index.md 'Continuous Project Backups' served by 531 domains | 2026-12-03 | — | persistente | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
+| `technoarteng[.]com` | domain | C2 string in Malspark's YARA rule for the timdedid GGUF chat-template PowerShell trigger | 2026-11-27 | 2027-05-26 | ativo | `SRC-MALSPARK-GGUF-CHAT-TEMPLATE` (B2) |
 <!-- END cti:appendix-iocs -->
 
 ## Apêndice D. IOAs e TTPs por família

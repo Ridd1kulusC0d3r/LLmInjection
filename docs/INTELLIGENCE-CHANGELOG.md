@@ -2,6 +2,25 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-12 — Grade-A promotions read in the original
+
+All five primaries were read in full on 2026-12-12 (Malspark's IOC table did not render, so no hashes from it).
+
+### Added
+
+- `INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10` (confirmed): Fireworks-held access key to Cursor's agent-trace bucket, credentials in the traces, SaaS access, and tampered `Anthropic.claude-code` 2.1.312/2.1.313 in Cursor's marketplace cache for about 11 hours (at most 5,000 users). Sources `SRC-CURSOR-SECURITY-INCIDENT-2026-11` and `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A). Demonstrates T016, T004, T011 (high) and T018 (medium).
+- `CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10` (confirmed activity; the LLM role at CrowdStrike's moderate confidence): three intrusions through Apereo CAS, 4 to 9 October. Source `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (A). Uses T015 and T013 (medium). No model-family link is recorded, because CrowdStrike only names models the actor's model is "comparable to".
+- `CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12`: the 531-domain `/index.md` campaign. Uses T002 and T018.
+- `INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11`: five GGUF repositories (Mir2k, timdedid), 2,428 downloads. Demonstrates T010, T011 (high) and T008 (medium).
+- `VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5` (high, no CVE, fixed 2026.11.27). The other 15 advisories of 18/11 and 27/11 are listed in its summary but not recorded until each page is read.
+- `REL-696` to `REL-707`, numbered by `scripts/assign_ids.py --apply` from provisional IDs.
+- 11 IOCs, all retro-hunt: 2 IPs, 2 domains and 7 SHA-256.
+
+### Changed
+
+- `SRC-GHSA-MCP-SERVER-GIT-LFS` no longer says "servers v2.6.0": no advisory page names that release.
+- Queue: `RQ-DIG-20261121-26` and `RQ-DIG-20261209-02` accepted; `RQ-DIG-20261129-02` accepted in part.
+
 ## 2026-12-12 — Collision-free identifiers and a checkable seal
 
 ### Added
