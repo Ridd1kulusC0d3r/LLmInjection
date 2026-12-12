@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 7 record(s), 4 publisher(s), best grade A, newest 2026 |
+| Evidence | 9 record(s), 6 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 2 rule file(s), 5 specification(s) |
 | Controls | 2 |
@@ -27,7 +27,9 @@ Hidden assistant/IDE configuration files and hooks in a repository instruct a co
 
 What the repository links to it:
 
+- 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, confirmed)
 - 2025-03-18 · [Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0041) (atlas-exercise, confirmed)
+- 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, confirmed)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, confirmed)
 - 2025-10-03 · [Claude Code code execution before the startup trust dialog](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2025-59536) (code-injection, confirmed)
 - 2026-01-21 · [Claude Code project-load flow credential exfiltration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-21852) (credential-exposure, confirmed)

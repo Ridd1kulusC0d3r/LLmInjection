@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 10 record(s), 9 publisher(s), best grade A, newest 2026-12-01 |
+| Evidence | 11 record(s), 10 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 1 |
 | Detections | 4 rule file(s), 2 specification(s) |
 | Controls | 3 |
@@ -27,6 +27,7 @@ Instructions embedded in retrieved or external content influence the model or ag
 
 What the repository links to it:
 
+- 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, confirmed)
 - 2026-11-30 · [Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12) (unintended-access, high)
 - 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, confirmed)
 - 2025-05-24 · [AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0055) (atlas-exercise, confirmed)

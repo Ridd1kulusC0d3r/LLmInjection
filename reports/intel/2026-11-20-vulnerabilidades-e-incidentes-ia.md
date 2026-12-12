@@ -789,7 +789,7 @@ Os PIRs dizem o que a coleta precisa responder e para quem; os pacotes de caça 
 | PIR-01 | Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina? | SOC, fraude e gestão de risco de instituições financeiras | alta | FEED-LLMI-DAILY-DIGEST, FEED-OFFENSIVE-AGENCY-STATS, FEED-AI-ACTOR-TRACKER | DM-CAMP-CRAFTY-FALCON, DM-TOOL-CYBERSTRIKEAI, DM-TOOL-ARTEX, HUNT-004, HUNT-006, HUNT-008 | Parcial: caso da SpyCloud (ERPs, e-CNPJ, token Pix) e vítimas em educação na América Latina (Kaspersky). Nenhum caso financeiro brasileiro com framework agêntico confirmado em fonte primária. Desde 05/12, o caso BRA-01 (servidor com reconhecimento contra o grupo Banco do Brasil e lista de instituições de pagamento brasileiras, rótulo ARTEX da Hunt.io) responde à pergunta no nível de preparação, com fonte única e sem comprometimento demonstrado. |
 | PIR-02 | Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação? | Gestão de vulnerabilidades e engenharia de plataforma | alta | FEED-CISA-KEV, FEED-GITHUB-ADVISORIES, FEED-MCP-RELEASES | DM-TOOL-CAIRN, HUNT-001 | Coberto pelo painel KEV do relatório e pelo Apêndice B. |
 | PIR-03 | Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós? | AppSec, identidade e nuvem | alta | FEED-GITHUB-ADVISORIES, FEED-LLMI-DAILY-DIGEST | DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-CAMP-STORM-0940, HUNT-002, HUNT-005 | Coleta depende de varredura interna; o repositório traz só os casos públicos (Okta, Barracuda, Bitrise). |
-| PIR-04 | Quem opera as campanhas com frameworks agênticos, e com que intenção? | Liderança de segurança e times de CTI parceiros | média | FEED-AI-ACTOR-TRACKER, FEED-LLMI-DAILY-DIGEST | DM-CAMP-VAPOR-PANDA, DM-CAMP-STORM-0940, DM-CAMP-CRAFTY-FALCON, HUNT-007 | Respondida em ACH-01 (muitos operadores) e ACH-03 (CRAFTY FALCON em aberto). |
+| PIR-04 | Quem opera as campanhas com frameworks agênticos, e com que intenção? | Liderança de segurança e times de CTI parceiros | média | FEED-AI-ACTOR-TRACKER, FEED-LLMI-DAILY-DIGEST | DM-CAMP-VAPOR-PANDA, DM-CAMP-STORM-0940, DM-CAMP-CRAFTY-FALCON, HUNT-007, HUNT-009 | Respondida em ACH-01 (muitos operadores) e ACH-03 (CRAFTY FALCON em aberto). |
 | PIR-05 | Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)? | Times que constroem e operam agentes | média | FEED-MITRE-ATLAS-RELEASES, FEED-OWASP-LLM-COMMITS, FEED-ATR-RULE-COMMITS, FEED-MCP-RELEASES | — | Coberto pela ontologia e pelo ciclo de digests; DET-AI-063 e DET-AI-064 cobrem contra-injeção. |
 | PIR-06 | Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)? | CSIRTs setoriais e parceiros | média | FEED-LLMI-DAILY-DIGEST | DM-TOOL-CYBERSTRIKEAI | Ver seção Brasil e América Latina; impacto regional não demonstrado nas fontes consultadas para a maioria dos casos. |
 
@@ -816,6 +816,7 @@ Os PIRs dizem o que a coleta precisa responder e para quem; os pacotes de caça 
 | HUNT-006 Assinaturas de framework e consoles ofensivos no nosso próprio espaço de endereços | User agents e rótulos de framework ofensivo chegam aos nossos serviços, ou um console desses frameworks roda em IP nosso (máquina comprometida ou teste não autorizado). | Logs web e de WAF; Inventário de portas expostas (Shodan, Censys, varredura interna) | DET-AI-048, DET-AI-052, DET-AI-058 | DM-TOOL-ARTEX | proposta |
 | HUNT-007 Web shell, credencial de admin de domínio e movimento lateral em menos de uma hora | Como o VAPOR PANDA, o agente encadeia web shell, extração de credencial de administrador de domínio e logons em vários hosts num intervalo que um operador humano leva dias. | process_creation; Security 4624/4648/4662 (DCSync); file creation no diretório web | DET-AI-053 | DM-CAMP-VAPOR-PANDA | proposta |
 | HUNT-008 Caça retroativa BRA-01: enumeração e sondagem de portais periféricos desde 1º de outubro | Se o operador do BRA-01 (ou outro com o mesmo roteiro) já testou a organização, os logs de WAF, CDN e servidor web mostram, desde 2026-10-01, um cliente ou poucos proxies que tocam muitos hostnames da organização e repetem a mesma bateria: /.env, logs e depuração do Laravel, travessia até /etc/passwd, WordPress e recuperação de senha, com mais peso em portais de fundação, central de ajuda e governança. | web server, WAF e CDN (todos os hostnames públicos); DNS autoritativo; monitoramento de certificate transparency dos próprios domínios | DET-AI-065, DET-AI-048 | DM-TOOL-ARTEX | proposta |
+| HUNT-009 Cadência de agente guiado por humano: rajadas sub-segundo separadas por pausas de revisão de 4 a 25 minutos | Se um operador conduz um agente de LLM dentro do ambiente, como a CrowdStrike descreveu nas intrusões via Apereo CAS (comandos em rajadas sub-segundo, pausas de 5 a 19 minutos no primeiro caso e de até 21 minutos no conjunto), uma sessão interativa num servidor (shell filho de Java, Tomcat ou serviço web, ou SSH de conta de serviço) mostra três ou mais rajadas de comandos com menos de 1 s entre si, separadas por duas ou mais pausas de revisão, ritmo que nem um humano digitando nem um agente sozinho produzem. | process_creation com linha de comando e horário de alta resolução (EDR, Sysmon 1, auditd execve); sessões SSH e TTY (auditd, journald) | DET-AI-053 |  | proposta |
 
 Esboços de consulta (pseudocódigo, adaptar ao SIEM):
 
@@ -865,6 +866,12 @@ sequence by user within 60m [file_create where path in webroot and ext in (aspx,
 
 ```text
 web_access | where time >= 2026-10-01 and (path matches /\.env|laravel\.log|_ignition|telescope|debug|\.\.%2f|\.\./|etc/passwd|wp-login|password\/reset/) | summarize hosts=dcount(host), probes=dcount(path), first=min(time), last=max(time) by client_ip, ua | where hosts >= 5 and probes >= 4 | join kind=leftouter (iocs where source in (BRA-01, FBI FLASH, FBI PSA)) on client_ip
+```
+
+**HUNT-009.** Falsos positivos: Scripts colados no terminal e laços de shell (uma rajada só; a ferramenta devolve human ou indeterminate); Ansible, Salt, CI e jobs agendados que rodam em lotes com espera entre lotes; Analista que roda ferramentas de diagnóstico em lote e revisa a saída. Triagem: Ler os comandos das rajadas: reconhecimento, coleta de credenciais e túneis pesam mais que rotina de deploy; Comparar o processo pai da primeira rajada com requisições web anteriores (exploração de serviço exposto); Cruzar o host e a janela com os IOCs de CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10 (84.75.40[.]95, /tmp/poc); Tratar o rótulo como pista: confirmar com conexões de saída, arquivos novos e chaves SSH adicionadas.
+
+```text
+process_creation | where parent in (java, tomcat, sh, bash, ash, busybox, sshd) | project ts, session=strcat(host,'/',user,'/',coalesce(tty, parent_pid)), cmd | export jsonl → python examples/cadence_hunt.py eventos.jsonl --json | where label in ('human-guided-agent','autonomous-agent')
 ```
 <!-- END cti:hunts -->
 
@@ -1682,7 +1689,7 @@ Acrescentadas na v3.1 (fora da contagem de 156):
 ## Apêndice C. IOCs com ciclo de vida
 
 <!-- BEGIN cti:appendix-iocs -->
-156 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 142, domain 7, sha256 7. Ciclo de vida em 2026-12-06: ativo 131, sem data 12, persistente 7, envelhecendo 4, expirado 2.
+167 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 144, sha256 14, domain 9. Ciclo de vida em 2026-12-06: ativo 134, persistente 14, sem data 12, envelhecendo 5, expirado 2.
 
 Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -1844,6 +1851,17 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 | `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
 | `212.11.64[.]250` | ipv4 | FortiGate campaign infrastructure from Amazon's report; Team Cymru found CyberStrikeAI running on it | 2026-02-26 | 2026-05-27 | expirado | `SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03` (A2) |
+| `134.209.82[.]225` | ipv4 | Tampered Anthropic.claude-code 2.1.312/2.1.313 in Cursor's marketplace: reverse SSH tunnel (TCP 22) and beacon on 8099/beacon | 2026-11-01 | 2027-01-30 | ativo | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15` | sha256 | Payload extension.js in the tampered Anthropic.claude-code builds | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
+| `84.75.40[.]95` | ipv4 | C2 of the LLM-assisted Apereo CAS intrusions (reverse shells on 8443/8444, SSH tunnel 2223) | 2026-10-09 | 2027-01-07 | envelhecendo | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (A2) |
+| `a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b` | sha256 | Exploit binary written to /tmp/poc in the Apereo CAS intrusions | 2026-10-31 | — | persistente | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (A2) |
+| `gitcopies[.]com` | domain | Destination of the agent-bait /index.md backup instructions (registered 2026-11-01) | 2026-12-03 | 2027-06-01 | ativo | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
+| `7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609` | sha256 | Agent-bait /index.md 'Continuous Project Backups' served by 531 domains | 2026-12-03 | — | persistente | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
+| `technoarteng[.]com` | domain | C2 string in Malspark's YARA rule for the timdedid GGUF chat-template PowerShell trigger | 2026-11-27 | 2027-05-26 | ativo | `SRC-MALSPARK-GGUF-CHAT-TEMPLATE` (B2) |
 <!-- END cti:appendix-iocs -->
 
 ## Apêndice D. IOAs e TTPs por família
