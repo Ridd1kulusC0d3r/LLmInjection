@@ -7,6 +7,11 @@
       "TargetFilename": "/opt/venv/lib/python3.12/site-packages/sitecustomize.py",
       "Image": "/usr/bin/python3",
       "CommandLine": "python3 -m mlflow server"
+    },
+    {
+      "TargetFilename": "/usr/local/lib/python3.11/site-packages/zz_hook.pth",
+      "Image": "/usr/bin/python3",
+      "CommandLine": "python3 -m uvicorn app:api"
     }
   ],
   "negative": [
@@ -14,6 +19,16 @@
       "TargetFilename": "/usr/lib/python3/sitecustomize.py",
       "Image": "/usr/bin/dpkg",
       "CommandLine": "dpkg -i python3.deb"
+    },
+    {
+      "TargetFilename": "/opt/venv/lib/python3.12/site-packages/distutils-precedence.pth",
+      "Image": "/opt/venv/bin/pip",
+      "CommandLine": "pip install setuptools"
+    },
+    {
+      "TargetFilename": "/home/dev/notes/site-packages.pth.txt",
+      "Image": "/usr/bin/python3",
+      "CommandLine": "python3 notes.py"
     }
   ]
 }

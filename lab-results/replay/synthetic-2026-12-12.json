@@ -1,0 +1,63 @@
+{
+  "corpus": {
+    "kind": "synthetic",
+    "name": "synthetic seed 20261212",
+    "events": 20016,
+    "benign": 20000,
+    "malicious": 16
+  },
+  "maturity_note": "A synthetic replay does not raise any detection to N3; only a replay of real telemetry can back a validation entry.",
+  "generated": "2026-12-12",
+  "detections": {
+    "DET-AI-059": {
+      "rule": "det-ai-059-python-startup-hook-written-by-ai-service.yml",
+      "attack_variants": 4,
+      "caught": 4,
+      "missed": [],
+      "recall": 1.0,
+      "false_positives": 83,
+      "fp_per_10k_benign": 41.5,
+      "fp_scenarios": {
+        "coverage-writes-usercustomize": 38,
+        "setup-py-writes-sitecustomize": 45
+      }
+    },
+    "DET-AI-062": {
+      "rule": "det-ai-062-powershell-reads-gguf-model-bytes.yml",
+      "attack_variants": 4,
+      "caught": 4,
+      "missed": [],
+      "recall": 1.0,
+      "false_positives": 67,
+      "fp_per_10k_benign": 33.5,
+      "fp_scenarios": {
+        "engineer-reads-gguf-header": 67
+      }
+    },
+    "DET-AI-066": {
+      "rule": "det-ai-066-cyberstrikeai-webshell-osprobe.yml",
+      "attack_variants": 3,
+      "caught": 2,
+      "missed": [
+        "066-evasion-renamed-markers"
+      ],
+      "recall": 0.67,
+      "false_positives": 0,
+      "fp_per_10k_benign": 0.0,
+      "fp_scenarios": {}
+    },
+    "DET-AI-067": {
+      "rule": "det-ai-067-coding-agent-pushes-all-refs-to-new-remote.yml",
+      "attack_variants": 5,
+      "caught": 5,
+      "missed": [],
+      "recall": 1.0,
+      "false_positives": 161,
+      "fp_per_10k_benign": 80.5,
+      "fp_scenarios": {
+        "agent-adds-upstream-on-request": 88,
+        "agent-release-tags": 73
+      }
+    }
+  }
+}
