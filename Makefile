@@ -1,4 +1,4 @@
-.PHONY: exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
+.PHONY: wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -39,6 +39,9 @@ cti:
 sigma:
 	python3 scripts/sigma_eval.py
 
+wazuh:
+	python3 scripts/build_wazuh.py
+
 maturity:
 	python3 scripts/detection_maturity.py
 
@@ -54,6 +57,7 @@ check: lint test validate audit sigma
 	python3 scripts/cti_model.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/export_stix.py --check
+	python3 scripts/build_wazuh.py --check
 	python3 scripts/assign_ids.py --check
 
 navigator:
