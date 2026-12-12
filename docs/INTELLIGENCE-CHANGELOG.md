@@ -16,6 +16,8 @@ All five primaries were read in full on 2026-12-12 (Malspark's IOC table did not
 - `REL-696` to `REL-707`, numbered by `scripts/assign_ids.py --apply` from provisional IDs.
 - 11 IOCs, all retro-hunt: 2 IPs, 2 domains and 7 SHA-256.
 
+- Hunting by cadence: `examples/cadence_hunt.py` (stdlib) labels each command session `human`, `autonomous-agent`, `human-guided-agent`, `indeterminate` or `insufficient` from timing alone (sub-second bursts, and 4 to 25 minute review pauses between them, framed on CrowdStrike's Apereo CAS figures). Synthetic fixtures in `tests/fixtures/cadence/` include a pasted-script session that must not read as an agent. `HUNT-009` (PIR-04) uses it. It is a lead for hunting, not a detection, so no maturity level is claimed.
+
 ### Changed
 
 - `SRC-GHSA-MCP-SERVER-GIT-LFS` no longer says "servers v2.6.0": no advisory page names that release.
