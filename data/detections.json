@@ -1122,5 +1122,20 @@
       "Okta admin audit events for group, factor and password changes made by the MCP service app"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261212-01",
+    "type": "detection",
+    "name": "OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "Malware delivers a legitimate coding agent as its payload and tasks it in natural language: OpenCode, unpacked under a user's AppData, is started in auto mode by PowerShell or another script host. Microsoft (2026-12-08) reported a ClickFix campaign doing exactly this, with an attacker-written config granting all permissions, an hourly scheduled task PDFViewerMaintenance and per-device prompts that upload browser cookie databases; no actor is attributed and no vulnerability is involved. The campaign paths are perishable IOCs; the behavioural branch needs auto mode, a script-host parent and a user-profile binary. Extends DET-AI-032, which covers the Claude Code and Gemini CLI equivalents.",
+    "telemetry": [
+      "Sysmon event 1 or EDR process creation with image, command line, parent image and parent command line",
+      "scheduled task creation (Security 4698 or Task Scheduler operational log)",
+      "egress proxy or DNS logs for the agent's model provider and upload destination"
+    ],
+    "test_ids": []
   }
 ]

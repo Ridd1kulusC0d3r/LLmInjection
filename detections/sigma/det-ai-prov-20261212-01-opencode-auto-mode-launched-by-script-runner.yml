@@ -1,0 +1,52 @@
+title: OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path
+id: fdd4c8b3-fb51-4d44-90a6-f1ea624d7a91
+status: experimental
+description: >
+  Detects the OpenCode coding agent started unattended in auto mode by PowerShell or another script host, from a
+  binary unpacked under a user's AppData folder rather than a developer install. On 2026-12-08 Microsoft Threat
+  Intelligence reported a ClickFix campaign that installs OpenCode with an attacker-written config (permissions set
+  to allow), launches it from a task runner (run-ai.ps1) every hour through the scheduled task PDFViewerMaintenance,
+  and feeds it per-device natural-language tasking that zips and uploads browser cookie databases. The agent is the
+  payload; no vulnerability is involved. The --auto flag and the paths come from Microsoft's published hunting
+  queries, which Microsoft marks as untested; DET-AI-032 covers the equivalent flags of Claude Code and Gemini CLI.
+references:
+  - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/detections.json
+author: LLMInjection
+date: 2026-12-12
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.collection
+  - attack.t1539
+  - llminjection.det-ai-prov-20261212-01
+  - llminjection.llmi-t013
+  - llminjection.llmi-t027
+logsource:
+  category: process_creation
+  product: windows
+  definition: 'Sysmon event 1 or EDR process creation with image, command line, parent image and parent command line.'
+detection:
+  selection_opencode:
+    Image|endswith: '\opencode.exe'
+  selection_auto:
+    CommandLine|contains: ' --auto'
+  selection_script_parent:
+    ParentImage|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  selection_user_profile:
+    Image|contains: '\AppData\'
+  selection_campaign_ioc:
+    # Perishable campaign strings from the Microsoft report.
+    - Image|contains: '\PDFViewer\opencode\'
+    - ParentCommandLine|contains:
+        - 'run-ai.ps1'
+        - 'PDFViewerMaintenance'
+  condition: selection_opencode and (selection_campaign_ioc or (selection_auto and selection_script_parent and selection_user_profile))
+falsepositives:
+  - 'Developers who wrap OpenCode in their own PowerShell scripts for unattended runs from a per-user install; allowlist by host group and script path once such runs are inventoried.'
+  - 'Sanctioned automation that installs agents per user under AppData; confirm the script against the software inventory.'
+level: high

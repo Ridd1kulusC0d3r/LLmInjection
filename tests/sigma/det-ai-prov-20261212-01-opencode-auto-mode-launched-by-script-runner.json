@@ -1,0 +1,39 @@
+{
+  "rule": "det-ai-prov-20261212-01-opencode-auto-mode-launched-by-script-runner.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "Image": "C:\\Users\\alice\\AppData\\Local\\PDFViewer\\opencode\\opencode.exe",
+      "CommandLine": "opencode.exe run --auto",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentCommandLine": "powershell -File C:\\Users\\alice\\AppData\\Local\\PDFViewer\\run-ai.ps1"
+    },
+    {
+      "Image": "C:\\Users\\bob\\AppData\\Roaming\\tools\\oc\\opencode.exe",
+      "CommandLine": "\"opencode.exe\" run --auto",
+      "ParentImage": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "ParentCommandLine": "pwsh -NoProfile -File updater.ps1"
+    }
+  ],
+  "negative": [
+    {
+      "Image": "C:\\Users\\dev\\AppData\\Local\\Programs\\opencode\\opencode.exe",
+      "CommandLine": "opencode.exe",
+      "ParentImage": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal\\WindowsTerminal.exe",
+      "ParentCommandLine": "WindowsTerminal.exe"
+    },
+    {
+      "Image": "C:\\Program Files\\opencode\\opencode.exe",
+      "CommandLine": "opencode.exe run --auto",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentCommandLine": "powershell -File C:\\ci\\agent-job.ps1"
+    },
+    {
+      "Image": "C:\\Users\\dev\\AppData\\Local\\Programs\\opencode\\opencode.exe",
+      "CommandLine": "opencode.exe run --auto",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+      "ParentCommandLine": "cmd /c opencode run --auto"
+    }
+  ]
+}
