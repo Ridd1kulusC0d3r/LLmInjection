@@ -5,9 +5,9 @@ Daily runs that cannot see each other's unmerged work used to claim the same nex
 DET-AI-061; LLMI-T029 and T030 got four meanings each). The rule now:
 
 * a run that adds a detection, relationship or technique candidate writes a **provisional** id stamped with its
-  date: ``DET-AI-PROV-20261212-01``, ``REL-PROV-20261212-01``, ``TC-PROV-20261212-01`` (lower case in file
+  date: ``DET-AI-PROV-20261212-01``, ``REL-PROV-20261212-01``, ``CAND-PROV-20261212-01`` (lower case in file
   names and Sigma tags: ``det-ai-prov-20261212-01``);
-* technique ideas go to ``data/technique-candidates.json`` as ``TC-NNN``; an ``LLMI-Tnnn`` number exists only
+* technique ideas go to ``data/technique-candidates.json`` as ``CAND-NNN``; an ``LLMI-Tnnn`` number exists only
   once a candidate is promoted into ``data/techniques.json``;
 * just before merge, ``--apply`` swaps every provisional id for the next free number across the repository and
   renames files that carry it.
@@ -33,11 +33,11 @@ DATA = ROOT / "data"
 KINDS = {
     "DET-AI": ("detections.json", "detections", 3),
     "REL": ("relationships.json", "relationships", 3),
-    "TC": ("technique-candidates.json", "items", 3),
+    "CAND": ("technique-candidates.json", "items", 3),
     "LLMI-T": ("techniques.json", "techniques", 3),
 }
-SEP = {"DET-AI": "-", "REL": "-", "TC": "-", "LLMI-T": ""}  # LLMI-T001 has no dash before the number
-PROV = re.compile(r"\b(DET-AI|REL|TC)-PROV-(\d{8})-(\d{2})\b")
+SEP = {"DET-AI": "-", "REL": "-", "CAND": "-", "LLMI-T": ""}  # LLMI-T001 has no dash before the number
+PROV = re.compile(r"\b(DET-AI|REL|CAND)-PROV-(\d{8})-(\d{2})\b")
 PROV_LOWER = re.compile(r"\b(det-ai)-prov-(\d{8})-(\d{2})\b")
 TECH_REF = re.compile(r"\bLLMI-T(\d{3})\b")
 SIGMA_TAG = re.compile(r"llminjection\.(det-ai-\d{3})\b")
@@ -144,7 +144,7 @@ def check(strict: bool) -> list[str]:
 
     techniques = {t["id"] for t in collection("LLMI-T")}
     top = max(numbers("LLMI-T"), default=0)
-    candidates = collection("TC")
+    candidates = collection("CAND")
     aliases = {a["provisional_id"] + "@" + a["proposal"] for c in candidates for a in c.get("aliases", [])}
     for c in candidates:
         if c.get("status") == "promoted" and c.get("promoted_to") not in techniques:
@@ -160,7 +160,7 @@ def check(strict: bool) -> list[str]:
         for m in TECH_REF.finditer(headings):
             tid = m.group(0)
             if int(m.group(1)) > top and f"{tid}@{rel}" not in aliases:
-                errors.append(f"{rel}: {tid} is above the catalogue (LLMI-T{top:03d}) and not registered in technique-candidates.json; use a TC id")
+                errors.append(f"{rel}: {tid} is above the catalogue (LLMI-T{top:03d}) and not registered in technique-candidates.json; use a CAND id")
 
     detections = {d["id"].lower() for d in collection("DET-AI")}
     for path in sorted((ROOT / "detections" / "sigma").glob("*.yml")):
@@ -206,7 +206,7 @@ def main() -> int:
     for e in errors:
         print(f"ERROR {e}")
     if not errors:
-        print(f"assign_ids: OK (next free: {next_id('DET-AI')}, {next_id('REL')}, {next_id('TC')}, {next_id('LLMI-T')})")
+        print(f"assign_ids: OK (next free: {next_id('DET-AI')}, {next_id('REL')}, {next_id('CAND')}, {next_id('LLMI-T')})")
     return 1 if errors else 0
 
 
