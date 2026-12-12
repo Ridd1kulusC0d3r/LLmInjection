@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-12",
     "method_pt": "Pacotes de caça orientados por hipótese (TaHiTI / PEAK): hipótese ligada a um diamante, fontes de log exigidas, regras do repositório que servem de ponto de partida, esboço de consulta em pseudocódigo (adaptar ao SIEM), falsos positivos conhecidos e passos de triagem. Status: proposta (não executada), executada (com data e resultado) ou convertida (virou detecção).",
     "statuses": ["proposta", "executada", "convertida"]
   },
@@ -114,6 +114,28 @@
         "Conferir se os hostnames tocados são da mesma organização e incluem portais periféricos",
         "Comparar com os IOCs do BRA-01, do FLASH e do PSA, sem bloquear ASN ou /24 inteiro",
         "Verificar se algum pedido de .env, log ou debug teve resposta 200 e, se teve, tratar como exposição de segredo"
+      ],
+      "status": "proposta"
+    },
+    {
+      "id": "HUNT-009",
+      "title": "Cadência de agente guiado por humano: rajadas sub-segundo separadas por pausas de revisão de 4 a 25 minutos",
+      "hypothesis": "Se um operador conduz um agente de LLM dentro do ambiente, como a CrowdStrike descreveu nas intrusões via Apereo CAS (comandos em rajadas sub-segundo, pausas de 5 a 19 minutos no primeiro caso e de até 21 minutos no conjunto), uma sessão interativa num servidor (shell filho de Java, Tomcat ou serviço web, ou SSH de conta de serviço) mostra três ou mais rajadas de comandos com menos de 1 s entre si, separadas por duas ou mais pausas de revisão, ritmo que nem um humano digitando nem um agente sozinho produzem.",
+      "diamonds": [],
+      "pir": "PIR-04",
+      "log_sources": ["process_creation com linha de comando e horário de alta resolução (EDR, Sysmon 1, auditd execve)", "sessões SSH e TTY (auditd, journald)"],
+      "detections": ["DET-AI-053"],
+      "query_sketch": "process_creation | where parent in (java, tomcat, sh, bash, ash, busybox, sshd) | project ts, session=strcat(host,'/',user,'/',coalesce(tty, parent_pid)), cmd | export jsonl → python examples/cadence_hunt.py eventos.jsonl --json | where label in ('human-guided-agent','autonomous-agent')",
+      "false_positives": [
+        "Scripts colados no terminal e laços de shell (uma rajada só; a ferramenta devolve human ou indeterminate)",
+        "Ansible, Salt, CI e jobs agendados que rodam em lotes com espera entre lotes",
+        "Analista que roda ferramentas de diagnóstico em lote e revisa a saída"
+      ],
+      "triage": [
+        "Ler os comandos das rajadas: reconhecimento, coleta de credenciais e túneis pesam mais que rotina de deploy",
+        "Comparar o processo pai da primeira rajada com requisições web anteriores (exploração de serviço exposto)",
+        "Cruzar o host e a janela com os IOCs de CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10 (84.75.40[.]95, /tmp/poc)",
+        "Tratar o rótulo como pista: confirmar com conexões de saída, arquivos novos e chaves SSH adicionadas"
       ],
       "status": "proposta"
     }

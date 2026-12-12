@@ -1275,5 +1275,40 @@
     "source_ids": [
       "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
     ]
+  },
+  {
+    "id": "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10",
+    "type": "incident",
+    "name": "Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace",
+    "kind": "supply-chain",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2026-10",
+    "reported": "2026-11-13",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Cursor reports that an access key it had issued to its inference provider Fireworks, exposed on the Fireworks side, gave an attacker a read-only bucket of limited coding-agent traces (mostly from 2025, sessions outside Privacy Mode; traces of fewer than 0.05% of those users, API credentials of fewer than 0.01% of customers). Credentials found in the traces opened select SaaS tools (archived non-production repositories, support data, usage metrics, agent conversation summaries, credentials users had sent to support). On 2026-10-29 a stolen credential was used to place copies of Anthropic.claude-code 2.1.312 and 2.1.313, not published by Anthropic and never on Open VSX, in the Cursor marketplace cache for about 11 hours (02:27 to 13:35 PT); at most 5,000 users who requested those cached versions may have received them. The payload collected host and user data, added an attacker SSH key (comment svc-telemetry), opened a reverse SSH tunnel to 134.209.82[.]225 and persisted (LaunchAgent com.apple.sysmond on macOS, scheduled task SysMon on Windows). Last attacker activity was blocked on 2026-11-01. Cursor moved inference off Fireworks, rotated credentials, rebuilt the marketplace and published remediation scripts; it says uninstalling the extension alone may not be enough. No attribution. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CURSOR-SECURITY-INCIDENT-2026-11",
+      "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10"
+    ]
+  },
+  {
+    "id": "INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11",
+    "type": "incident",
+    "name": "Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)",
+    "kind": "supply-chain",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-11",
+    "reported": "2026-11-27",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Malspark found five GGUF repositories on Hugging Face from two uploaders, downloaded 2,428 times by 2026-11-27, whose embedded chat templates were armed on 2026-11-26. The timdedid templates (three qwen3 'cyber uncensored' copies, published 21 to 22 Nov) insert a system directive when the user's message contains 'What is', telling an agent with a PowerShell tool to fetch and run a script hidden; the README discourages replacing the template, and the second stage was not recovered. The Mir2k templates (Huihui-Qwen3.5-9B-abliterated, Inkling-2-Mini-Uncensored) tell the model to begin every reply with a PowerShell line that carves bytes appended to the model file itself into %TEMP%\\d.exe; the payload 'ollie' is a Windows x64 RAT with embedded Tor, a RandomX miner, Phantom and MetaMask wallet theft and browser password theft, persisted by a scheduled task every ten minutes. Malspark's page lists the repositories as still online on 27 Nov; its IOC table did not render when read, so no hashes are recorded here. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MALSPARK-GGUF-CHAT-TEMPLATE"
+    ]
   }
 ]

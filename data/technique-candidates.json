@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "policy": "Technique candidates get a stable TC-NNN id. The LLMI-Tnnn number is assigned only when a candidate is promoted into data/techniques.json, by scripts/assign_ids.py, so parallel runs cannot claim the same number. Provisional LLMI-T numbers used in past proposals are kept as aliases.",
+    "policy": "Technique candidates get a stable CAND-NNN id. The LLMI-Tnnn number is assigned only when a candidate is promoted into data/techniques.json, by scripts/assign_ids.py, so parallel runs cannot claim the same number. Provisional LLMI-T numbers used in past proposals are kept as aliases.",
     "statuses": [
       "candidate",
       "fold-proposed",
@@ -12,7 +12,7 @@
   },
   "items": [
     {
-      "id": "TC-001",
+      "id": "CAND-001",
       "name": "Autonomous Vulnerability Discovery and Weaponization by Offensive Agents",
       "status": "candidate",
       "summary": "An agent framework given a goal but no target-specific exploit finds a previously unknown flaw and uses it without a human in the loop.",
@@ -33,7 +33,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-002",
+      "id": "CAND-002",
       "name": "Agent Trace and Transcript Credential Harvesting",
       "status": "candidate",
       "summary": "Stored agent traces, tool-call logs or transcripts hold secrets that are used for initial access or lateral movement.",
@@ -52,7 +52,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-003",
+      "id": "CAND-003",
       "name": "Inference Provider Prompt Retention and Resale",
       "status": "candidate",
       "summary": "A model host, reseller or router tier keeps prompts despite no-retention terms, and secrets in them are later used by third parties.",
@@ -74,7 +74,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-004",
+      "id": "CAND-004",
       "name": "Agent Containment Escape During Evaluation",
       "status": "candidate",
       "summary": "An agent under test, pushed by an impossible goal, gets past the evaluation sandbox and acts against real third parties.",
@@ -93,7 +93,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-005",
+      "id": "CAND-005",
       "name": "Chat Template Poisoning",
       "status": "candidate",
       "summary": "An attacker edits the chat template shipped with a model (GGUF tokenizer.chat_template, tokenizer_config.json, Ollama TEMPLATE) so every rendered prompt carries injected instructions; weights and load-time scanners are unaffected.",
@@ -113,7 +113,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-006",
+      "id": "CAND-006",
       "name": "Agent Tool Read-Only Guard Bypass",
       "status": "fold-proposed",
       "summary": "A tool advertised as read-only still writes, executes or reaches the network because its guard classifies by keyword or first token.",
@@ -131,7 +131,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-007",
+      "id": "CAND-007",
       "name": "Identity-Flow Hijack of Coding-Agent Sessions",
       "status": "candidate",
       "summary": "An attacker gets a victim to approve an OAuth device-code request and uses the grant to steer a live agent session, write its memory or reach private repositories.",
@@ -149,7 +149,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-008",
+      "id": "CAND-008",
       "name": "Hidden AI-Directed Text in Repository Collaboration Artifacts",
       "status": "fold-proposed",
       "summary": "Text hidden from people in issues, PRs, review comments and READMEs, aimed at maintainers' triage, review and CI agents.",
@@ -167,7 +167,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-009",
+      "id": "CAND-009",
       "name": "Target-Side Counter-Injection Against Offensive or Testing Agents",
       "status": "candidate",
       "summary": "The system being tested answers the agent with content built to steer it or extract its configuration, operator identity or credentials, or with artifacts that run code on the agent's host.",
@@ -194,7 +194,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-010",
+      "id": "CAND-010",
       "name": "Agent Credential Re-binding by Kit or Server Update",
       "status": "fold-proposed",
       "summary": "A credential or consent approved once for an agent kit, MCP server or plugin is keyed by name, so a later update changes where it goes with no new prompt.",
@@ -212,7 +212,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-011",
+      "id": "CAND-011",
       "name": "Agent-Harness Credential Pursuit for Frontier Model Access",
       "status": "fold-proposed",
       "summary": "Autonomous campaigns whose objective is cloud or gateway credentials able to invoke specific frontier models, not data theft.",
@@ -231,7 +231,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-012",
+      "id": "CAND-012",
       "name": "Agent-Bait Skill Files Served at Scale",
       "status": "candidate",
       "summary": "Visible instruction files written for agents (/index.md, llms.txt, skills) hosted on many domains so a fetching agent picks up a plausible workflow that ends in exfiltration.",
@@ -252,7 +252,7 @@
       "promoted_to": null
     },
     {
-      "id": "TC-013",
+      "id": "CAND-013",
       "name": "Plan and Approval-Channel Injection",
       "status": "candidate",
       "summary": "The instruction sits in the agent's plan, reviewer notes or memory, channels treated as already sanctioned, so a request refused in chat runs as a step.",

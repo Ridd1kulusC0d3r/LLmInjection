@@ -1534,5 +1534,30 @@
     "source_ids": [
       "SRC-NVD-DOCKER-MCP-GATEWAY-2026-12"
     ]
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5",
+    "type": "vulnerability",
+    "name": "mcp-server-git runs programs named by a repository's .git/config through the Git LFS filter",
+    "kind": "command-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-6663-fm5v-gqm5"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2026.11.27"
+    ],
+    "patched": [
+      "2026.11.27"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "With Git LFS installed in system or global config (the official Docker image runs git lfs install --system), a repository whose .git/config names a program under LFS keys makes git_status run it as the server's user, although the server's hardening claims it never runs programs named by repository config; --repository does not help (CVSS 3.1 7.8, CWE-829, no CVE). Precondition: the attacker controls a repository's .git that an MCP client asks the server to inspect. Verified by the reporter on macOS only. The same 2026-11-27 batch has seven more advisories (one moderate git_show read outside --repository, a TAB redaction bypass, a .git pointer retargeting the root and others) and 2026-11-18 added five high-severity config-driven execution paths; those are not recorded individually here until each advisory page is read.",
+    "source_ids": [
+      "SRC-GHSA-MCP-SERVER-GIT-LFS"
+    ],
+    "ai_relation": "ai-software"
   }
 ]

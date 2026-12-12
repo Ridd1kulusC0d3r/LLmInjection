@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2025-02-25 |
+| Evidence | 2 record(s), 2 publisher(s), best grade A, newest 2026-11 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 3 specification(s) |
 | Controls | 2 |
@@ -28,6 +28,7 @@ Model code, weights or serving artifacts are replaced or modified without author
 What the repository links to it:
 
 - 2025-02-25 · [Malicious Models on Hugging Face (AML.CS0031)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0031) (atlas-incident, high)
+- 2026-11 · [Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11) (supply-chain, high)
 
 ## 2. Test it safely
 
@@ -95,8 +96,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- All the evidence comes from one publisher (MITRE). Treat it as one voice until a second source confirms it.
-- The newest evidence (2025-02-25) is more than 365 days older than the newest in the dataset.
 - 3 of 4 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.

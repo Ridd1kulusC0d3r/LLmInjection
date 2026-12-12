@@ -87,7 +87,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-050 | Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out) | cloud-identity | high | **N0** | — | não | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
 | DET-AI-051 | Self-Service Sign-Up Abuse Followed by Discovery | cloud-identity | medium | **N0** | — | não | — | — | DM-CAMP-STORM-0940 |
 | DET-AI-052 | Offensive Agent Console or Backdoored Agent Image Inside the Network | endpoint | high | **N0** | — | não | — | — | DM-TOOL-ARTEX, HUNT-006 |
-| DET-AI-053 | AI Service or Gateway Process Spawns a Shell or Network Utility | endpoint | critical | **N2** | Sigma, KQL | sim | LLMInjection | 2026-11-20 | DM-CAMP-CRAFTY-FALCON, DM-CAMP-VAPOR-PANDA, DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-TOOL-CYBERSTRIKEAI, HUNT-001, HUNT-007 |
+| DET-AI-053 | AI Service or Gateway Process Spawns a Shell or Network Utility | endpoint | critical | **N2** | Sigma, KQL | sim | LLMInjection | 2026-11-20 | DM-CAMP-CRAFTY-FALCON, DM-CAMP-VAPOR-PANDA, DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-TOOL-CYBERSTRIKEAI, HUNT-001, HUNT-007, HUNT-009 |
 | DET-AI-054 | Python Startup .pth File Created Outside a Known Package Install | endpoint | critical | **N2** | Sigma | sim | LLMInjection | 2026-11-20 | — |
 | DET-AI-055 | Malformed Host Header Reaching a Starlette or FastAPI AI Service | network | high | **N0** | — | não | — | — | — |
 | DET-AI-056 | Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint | network | high | **N2** | Sigma | sim | LLMInjection | 2026-11-20 | DM-TOOL-CAIRN, HUNT-005 |

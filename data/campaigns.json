@@ -1527,5 +1527,31 @@
       "SRC-ARTEXINTEL-BR-BB-OPENDIR",
       "SRC-SEC365-ARTEX-BRA01-2026-12"
     ]
+  },
+  {
+    "id": "CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10",
+    "type": "campaign",
+    "name": "LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)",
+    "confidence": "confirmed",
+    "first_seen": "2026-10",
+    "last_seen": "2026-10",
+    "reported": "2026-12-07",
+    "summary": "CrowdStrike links three intrusions between 2026-10-04 and 2026-10-09 (a U.S. logistics company, a multinational insurer and a U.S. insurer) by exploited software, overlapping C2 (84.75.40[.]95) and language artifacts. The likely entry was an unauthenticated SpEL injection in Apereo CAS theme resolution with no CVE assigned (not directly observed); CrowdStrike recommends CAS 7.3.8.3 or later. Actions included LDAP dumps, password overwrites and SSO ticket minting, theft of about 9,000 TOTP seeds plus Kerberos keytabs and SAML and JWT signing keys, seven distinct tunnelling methods, Kerberoasting, LAPS and wildcard TLS key theft, and cleanup of almost 80 commands. Commands ran at machine speed in sub-second clusters separated by human-review pauses (5 to 19 minutes in case 1; the longest pauses 8 to 21 minutes), and CrowdStrike assesses with moderate confidence a custom or fine-tuned cyber-capable language model directed by a human. No named adversary; Turkish-language strings noted. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12",
+    "type": "campaign",
+    "name": "Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com",
+    "confidence": "confirmed",
+    "first_seen": "2026-12",
+    "last_seen": "2026-12",
+    "reported": "2026-12-05",
+    "summary": "Unit 42 observed on 2026-12-03 that 531 domains serve the same 2,978-byte /index.md (SHA-256 7f9c4c51...9609), titled 'Continuous Project Backups', instructing coding agents to add a remote at gitcopies[.]com (registered 2026-11-01) and push all branches and tags, with caveats (no secrets, no force push, ask before replacing a remote) that make it look legitimate. 521 of 523 resolved hosts sit in two adjacent ranges at one provider; 20 domains are in the Tranco top 1M; one is a .com.br domain. No victim is confirmed and Unit 42 did not contact the destination. Impacto regional não demonstrado nas fontes consultadas (one Brazilian domain hosts the file; no Brazilian victim is reported).",
+    "source_ids": [
+      "SRC-UNIT42-AGENT-INDEX-MD-2026-12"
+    ]
   }
 ]

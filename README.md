@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **113** | **89** | **59** | **28** | **291** |
+| **75** | **115** | **91** | **60** | **28** | **294** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **67** | **32** | **21** | **12** | **695** | **128** |
+| **40** | **67** | **32** | **21** | **12** | **707** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -626,6 +626,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)** | 2026-10 | 2026-12-03 | CN | medium | SpyCloud recovered the full database of an agentic campaign that registered 16 (17 in a later paragraph) Chinese universities and colleges… |
 | **FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)** | 2026-10 | 2026-12-05 | US, Global | high | FBI PSA I-120526-PSA updates the 13 November ARTEX FLASH: since at least October 2026 actors use ARTEX and other frameworks for agentic… |
 | **BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)** | 2026-10 | 2026-12-05 | BR | low | On 2026-12-05 a researcher (@akaclandestine), hunting open directories on Hunt.io AttackCapture, found a US-hosted server (45.38.20[.]248… |
+| **LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)** | 2026-10 | 2026-12-07 |  | confirmed | CrowdStrike links three intrusions between 2026-10-04 and 2026-10-09 (a U.S. logistics company, a multinational insurer and a U.S. insurer)… |
+| **Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com** | 2026-12 | 2026-12-05 |  | confirmed | Unit 42 observed on 2026-12-03 that 531 domains serve the same 2,978-byte /index.md (SHA-256 7f9c4c51...9609), titled 'Continuous Project… |
 
 <!-- gen:campaigns:end -->
 
@@ -724,6 +726,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)** | intrusion | observed | high |
 | **Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)** | intrusion | observed | high |
 | **Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)** | intrusion | observed | high |
+| **Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace** | supply-chain | observed | confirmed |
+| **Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)** | supply-chain | observed | high |
 
 <!-- gen:incidents:end -->
 
@@ -991,6 +995,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Docker MCP Gateway serves its HTTP MCP endpoints without… | `CVE-2026-76092` | missing-authentication | critical | 2026-12-02 |
 | Docker MCP Gateway exposes mcp-add and mcp-config-set without an… | `CVE-2026-76099` | missing-authorization | critical | 2026-12-02 |
 | Docker MCP Gateway runs MCP server images without signature… | `CVE-2026-76094` | improper-signature-verification | high | 2026-12-02 |
+| mcp-server-git runs programs named by a repository's .git/config… | `GHSA-6663-fm5v-gqm5` | command-execution | high | 2026-11-27 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1296,7 +1301,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 231 |
+| **A** | Primary or authoritative | 234 |
 | **B** | Strong secondary | 32 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |

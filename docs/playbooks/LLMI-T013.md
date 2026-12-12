@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 10 record(s), 6 publisher(s), best grade A, newest 2026 |
+| Evidence | 11 record(s), 6 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 0 specification(s) |
 | Controls | 0 |
@@ -28,6 +28,7 @@ Malware or tooling queries an LLM at runtime to generate host-specific commands 
 What the repository links to it:
 
 - 2026 · [APT28 PROMPTSTEAL / LAMEHUG runtime LLM use](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-APT28-PROMPTSTEAL) (campaign, confirmed)
+- 2026-10 · [LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10) (campaign, confirmed)
 - 2026-08 · [CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS) (campaign, confirmed)
 - 2026-04 · [GTG-15001 deceptive dating-app network](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-15001) (campaign, confirmed)
 - 2025-06-03 · [LAMEHUG: Malware Leveraging Dynamic AI-Generated Commands (AML.CS0044)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0044) (atlas-incident, high)
