@@ -54,6 +54,7 @@ check: lint test validate audit sigma
 	python3 scripts/cti_model.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/export_stix.py --check
+	python3 scripts/assign_ids.py --check
 
 navigator:
 	python3 scripts/build_navigator.py

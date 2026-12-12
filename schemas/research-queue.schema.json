@@ -124,6 +124,15 @@
               "type": "string"
             }
           },
+          "original_read": {
+            "type": "boolean",
+            "description": "The analyst read the primary source. False or absent means the item rests on a secondary report."
+          },
+          "brazil_latam_reason": {
+            "type": "string",
+            "minLength": 10,
+            "description": "What in the source ties the item to Brazil or Latin America."
+          },
           "review": {
             "type": "object",
             "required": [

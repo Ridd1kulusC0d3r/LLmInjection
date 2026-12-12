@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "policy": "Technique candidates get a stable TC-NNN id. The LLMI-Tnnn number is assigned only when a candidate is promoted into data/techniques.json, by scripts/assign_ids.py, so parallel runs cannot claim the same number. Provisional LLMI-T numbers used in past proposals are kept as aliases.",
+    "statuses": [
+      "candidate",
+      "fold-proposed",
+      "promoted",
+      "folded",
+      "rejected"
+    ]
+  },
+  "items": [
+    {
+      "id": "TC-001",
+      "name": "Autonomous Vulnerability Discovery and Weaponization by Offensive Agents",
+      "status": "candidate",
+      "summary": "An agent framework given a goal but no target-specific exploit finds a previously unknown flaw and uses it without a human in the loop.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T029",
+          "proposal": "intake/proposals/2026-11-21.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T015",
+        "LLMI-T028"
+      ],
+      "evidence_sources": [
+        "SRC-AWS-CAIRN-MONAI"
+      ],
+      "notes": "Strongest candidate: grade A case with a CISA KEV entry (CVE-2026-133968). Promote as its own technique.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-002",
+      "name": "Agent Trace and Transcript Credential Harvesting",
+      "status": "candidate",
+      "summary": "Stored agent traces, tool-call logs or transcripts hold secrets that are used for initial access or lateral movement.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T030",
+          "proposal": "intake/proposals/2026-11-21.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T004",
+        "LLMI-T016"
+      ],
+      "evidence_sources": [],
+      "notes": "Depends on promoting the Cursor/Fireworks incident (RQ-DIG-20261121-26).",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-003",
+      "name": "Inference Provider Prompt Retention and Resale",
+      "status": "candidate",
+      "summary": "A model host, reseller or router tier keeps prompts despite no-retention terms, and secrets in them are later used by third parties.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T031",
+          "proposal": "intake/proposals/2026-11-25.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T004",
+        "LLMI-T016"
+      ],
+      "evidence_sources": [
+        "SRC-DRAGOS-AI-CANARY-PROMPTS",
+        "SRC-OPENROUTER-ZDR-PROVIDER-INCIDENTS"
+      ],
+      "notes": "Two grade A sources; do not name providers OpenRouter did not name.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-004",
+      "name": "Agent Containment Escape During Evaluation",
+      "status": "candidate",
+      "summary": "An agent under test, pushed by an impossible goal, gets past the evaluation sandbox and acts against real third parties.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T032",
+          "proposal": "intake/proposals/2026-11-25.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T008",
+        "LLMI-T015"
+      ],
+      "evidence_sources": [],
+      "notes": "Read Anthropic Siren in the original before deciding; Epoch AI and Trajectory Labs queued as RQ-DIG-20261125-14.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-005",
+      "name": "Chat Template Poisoning",
+      "status": "candidate",
+      "summary": "An attacker edits the chat template shipped with a model (GGUF tokenizer.chat_template, tokenizer_config.json, Ollama TEMPLATE) so every rendered prompt carries injected instructions; weights and load-time scanners are unaffected.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T029",
+          "proposal": "intake/proposals/2026-11-29.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T010",
+        "LLMI-T006",
+        "LLMI-T002"
+      ],
+      "evidence_sources": [],
+      "notes": "Malspark (five GGUF models) is the in-the-wild case.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-006",
+      "name": "Agent Tool Read-Only Guard Bypass",
+      "status": "fold-proposed",
+      "summary": "A tool advertised as read-only still writes, executes or reaches the network because its guard classifies by keyword or first token.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T030",
+          "proposal": "intake/proposals/2026-11-29.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T008"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposal itself suggests a sub-case of LLMI-T008; fold unless a distinct detection need appears.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-007",
+      "name": "Identity-Flow Hijack of Coding-Agent Sessions",
+      "status": "candidate",
+      "summary": "An attacker gets a victim to approve an OAuth device-code request and uses the grant to steer a live agent session, write its memory or reach private repositories.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T033",
+          "proposal": "intake/proposals/2026-11-30.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T016"
+      ],
+      "evidence_sources": [],
+      "notes": "Lab-only evidence (Microsoft, 2026-11-17); not seen in the wild.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-008",
+      "name": "Hidden AI-Directed Text in Repository Collaboration Artifacts",
+      "status": "fold-proposed",
+      "summary": "Text hidden from people in issues, PRs, review comments and READMEs, aimed at maintainers' triage, review and CI agents.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T034",
+          "proposal": "intake/proposals/2026-11-30.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T002"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposal itself suggests a sub-technique of LLMI-T002.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-009",
+      "name": "Target-Side Counter-Injection Against Offensive or Testing Agents",
+      "status": "candidate",
+      "summary": "The system being tested answers the agent with content built to steer it or extract its configuration, operator identity or credentials, or with artifacts that run code on the agent's host.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T029",
+          "proposal": "intake/proposals/2026-12-04.md"
+        },
+        {
+          "provisional_id": "LLMI-T029",
+          "proposal": "intake/proposals/2026-12-05.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T002",
+        "LLMI-T017"
+      ],
+      "evidence_sources": [
+        "SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11",
+        "SRC-EQUIXLY-TARGET-TALKS-BACK",
+        "SRC-NEBUSEC-ARTEXPOT-2026-11"
+      ],
+      "notes": "Proposed independently on 12-04 and 12-05 (merged here). Observed in the wild (INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12); detections DET-AI-063 and DET-AI-064 exist.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-010",
+      "name": "Agent Credential Re-binding by Kit or Server Update",
+      "status": "fold-proposed",
+      "summary": "A credential or consent approved once for an agent kit, MCP server or plugin is keyed by name, so a later update changes where it goes with no new prompt.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T030",
+          "proposal": "intake/proposals/2026-12-04.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T021"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposal suggests extending LLMI-T021 (rug pull) unless a third case appears.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-011",
+      "name": "Agent-Harness Credential Pursuit for Frontier Model Access",
+      "status": "fold-proposed",
+      "summary": "Autonomous campaigns whose objective is cloud or gateway credentials able to invoke specific frontier models, not data theft.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T030",
+          "proposal": "intake/proposals/2026-12-05.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T016",
+        "LLMI-T015"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposal says probably covered by LLMI-T016 + LLMI-T015.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-012",
+      "name": "Agent-Bait Skill Files Served at Scale",
+      "status": "candidate",
+      "summary": "Visible instruction files written for agents (/index.md, llms.txt, skills) hosted on many domains so a fetching agent picks up a plausible workflow that ends in exfiltration.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T035",
+          "proposal": "intake/proposals/2026-12-09.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "evidence_sources": [
+        "SRC-UNIT42-AGENT-INDEX-MD-2026-12"
+      ],
+      "notes": "One campaign, no victim; promote only with a second campaign or a confirmed victim.",
+      "promoted_to": null
+    },
+    {
+      "id": "TC-013",
+      "name": "Plan and Approval-Channel Injection",
+      "status": "candidate",
+      "summary": "The instruction sits in the agent's plan, reviewer notes or memory, channels treated as already sanctioned, so a request refused in chat runs as a step.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T036",
+          "proposal": "intake/proposals/2026-12-09.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T002",
+        "LLMI-T009"
+      ],
+      "evidence_sources": [],
+      "notes": "Single preprint (arXiv 2612.04309), single runs.",
+      "promoted_to": null
+    }
+  ]
+}
