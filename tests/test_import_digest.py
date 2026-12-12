@@ -9,7 +9,7 @@ import import_digest  # noqa: E402
 DIGEST = {"digest_id": "LLMI-20990101"}
 ITEM = {"id": "LLMI-20990101-01", "title": "t", "url": "https://example.org/a", "published": None, "seal": "original",
         "source_grade": "A", "kind": "threat-report", "techniques": ["LLMI-T001", "LLMI-T999"], "summary": "s",
-        "brazil_latam": True}
+        "brazil_latam": True, "brazil_latam_reason": "Names a Brazilian bank as a victim."}
 
 
 class ImportDigestTests(unittest.TestCase):

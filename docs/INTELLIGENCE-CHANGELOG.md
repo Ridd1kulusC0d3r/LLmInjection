@@ -2,6 +2,14 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-12 — Collision-free identifiers and a checkable seal
+
+### Added
+
+- `data/technique-candidates.json`: the provisional technique proposals of 21/11–09/12 registered as `TC-001` to `TC-013`. Their old numbers (`LLMI-T029` to `T036`, with T029 and T030 each used for four different ideas) are kept as aliases. Four are marked `fold-proposed` into existing techniques (T008, T002, T021). No technique was promoted.
+- `scripts/assign_ids.py`: provisional IDs (`DET-AI-PROV-*`, `REL-PROV-*`, `TC-PROV-*`) for parallel runs, `--apply` to number them before merge, and `--check` in `make check`.
+- `scripts/import_digest.py`: optional `original_read` and `brazil_latam_reason` per digest item. A seal that contradicts `original_read` is refused, and the Brazil/LATAM bonus needs a stated reason.
+
 ## 2026-12-09 — Queue hygiene and the MONAI Label KEV entry
 
 Follow-up to the review of the 20/11–09/12 daily runs.
