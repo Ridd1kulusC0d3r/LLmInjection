@@ -93,7 +93,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-056 | Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint | network | high | **N2** | Sigma | sim | LLMInjection | 2026-11-20 | DM-TOOL-CAIRN, HUNT-005 |
 | DET-AI-057 | MLflow Webhook Test Followed by Egress to Metadata or Internal Address | network | critical | **N0** | — | não | — | — | — |
 | DET-AI-058 | Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework | network | high | **N2** | Sigma | sim | LLMInjection | 2026-11-20 | HUNT-006 |
-| DET-AI-059 | Python sitecustomize or usercustomize Written Outside a Package Install | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-11-21 | — |
+| DET-AI-059 | Python sitecustomize or usercustomize Written Outside a Package Install | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-12 | — |
 | DET-AI-060 | Canary Credential That Only Ever Lived in LLM Prompts Is Used | inference-api | critical | **N2** | Sigma | sim | LLMInjection | 2026-11-25 | — |
 | DET-AI-062 | PowerShell Reads Raw Bytes From a GGUF Model File | model | high | **N2** | Sigma | sim | LLMInjection | 2026-11-29 | — |
 | DET-AI-061 | MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address | mcp | high | **N2** | Sigma | sim | LLMInjection | 2026-11-30 | — |
@@ -101,7 +101,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-064 | AI Agent Sends Its Own Configuration or Host Identity to a Target | agent-runtime | high | **N2** | Sigma | sim | LLMInjection | 2026-12-05 | — |
 | DET-AI-065 | Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals | network | medium | **N0** | — | não | — | — | HUNT-008 |
 | DET-AI-066 | CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence) | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-08 | — |
-| DET-AI-067 | Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-09 | — |
+| DET-AI-067 | Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-12 | — |
 
 ## Como subir de nível
 

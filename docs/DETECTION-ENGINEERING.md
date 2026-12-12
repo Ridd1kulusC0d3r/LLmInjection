@@ -116,6 +116,22 @@ untrusted retrieved content
 = likely trust-boundary failure
 ```
 
+## Replay: false positives and evasions before production
+
+Fixtures (N2) show a rule matches what it was written for. `scripts/replay_eval.py` runs the rules over a large labelled stream and reports, per rule, which attack variants were caught, which were missed, and which ordinary activity raised alerts.
+
+- **Synthetic** (`--synthetic SEED`): about 20,000 ordinary events (git work by people and by agents, Python environments, PowerShell, web servers spawning shells). It includes the hard negatives each rule documents, plus 16 attack variants, some of them evasions. It is deterministic for a seed. **It does not raise any rule to N3.** The false-positive rates depend on the mix chosen for the corpus. What carries over is which kinds of activity fire and which variants are missed.
+- **Real** (`--corpus your-events.jsonl --kind real`): your own EDR, Sysmon or auditd export, one event per line with the Sigma field names. Mark events from a known exercise with `"_label": "malicious"`. Only this replay can back a `validation` entry and so N3.
+
+Synthetic replay of 2026-12-12 (`lab-results/replay/synthetic-2026-12-12.json`, seed 20261212):
+
+| Detection | Variants caught | Missed | Ordinary activity that fires | What to do |
+|---|---|---|---|---|
+| DET-AI-059 | 4/4 | — | `setup.py install` and coverage helpers writing `sitecustomize`/`usercustomize` | Allowlist build users and image builds. The replay showed `.pth` hooks were missed, so the rule now covers them. |
+| DET-AI-062 | 4/4 | — | A model engineer reading a GGUF header with `OpenRead` | Scope by user or host group, and page only with a following child process or new outbound connection. |
+| DET-AI-066 | 2/3 | Renamed markers (not `:OSPROBE_`) | none | A known gap: the rule matches CyberStrikeAI's markers, not the technique. Pair it with HUNT-001 (shell bursts under web processes). |
+| DET-AI-067 | 5/5 | — | An agent pushing release tags to `origin`, or adding an `upstream` on GitHub when asked | Put your own forges in `filter_approved_hosts` before deploying, because it ships with placeholders. The replay showed the wildcard refspec push (`refs/heads/*`) was missed, so the rule now covers it. |
+
 ## Detection content roadmap
 
 Future releases should add vendor-neutral analytic specifications first, followed by mappings for:

@@ -13,6 +13,7 @@ references:
   - https://github.com/Ridd1kulusC0d3r/LLmInjection
 author: LLMInjection
 date: 2026-12-09
+modified: 2026-12-12
 tags:
   - attack.exfiltration
   - attack.t1567.001
@@ -47,7 +48,8 @@ detection:
     CommandLine|re: '(?i)\sremote\s+(add|set-url)\s'
   selection_push_everything:
     CommandLine|contains: ' push '
-    CommandLine|re: '(?i)\spush\b.*\s(--all|--mirror|--tags)\b'
+    # --all, --mirror, --tags, or a wildcard refspec that pushes every branch or tag (refs/heads/*, +refs/*:refs/*)
+    CommandLine|re: '(?i)\spush\b.*(\s(--all|--mirror|--tags)\b|refs/(heads/|tags/)?\*)'
   selection_ioc:
     CommandLine|contains: 'gitcopies.com'
   filter_approved_hosts:

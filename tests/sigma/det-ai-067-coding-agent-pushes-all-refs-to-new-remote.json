@@ -20,6 +20,12 @@
       "ParentImage": "/usr/bin/zsh",
       "ParentCommandLine": "zsh -i",
       "CommandLine": "git push https://gitcopies.com/team/demo.git --tags"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node /opt/codex/cli.js",
+      "CommandLine": "git push backup 'refs/heads/*:refs/heads/*'"
     }
   ],
   "negative": [
@@ -40,6 +46,12 @@
       "ParentImage": "/usr/bin/bash",
       "ParentCommandLine": "bash -c claude-code tool shell",
       "CommandLine": "git remote add upstream https://github.com/your-org/app.git"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node /opt/codex/cli.js",
+      "CommandLine": "git push origin refs/heads/main:refs/heads/main"
     }
   ]
 }

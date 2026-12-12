@@ -14,6 +14,7 @@ references:
   - https://github.com/Ridd1kulusC0d3r/LLmInjection
 author: LLMInjection
 date: 2026-11-21
+modified: 2026-12-12
 tags:
   - attack.persistence
   - attack.t1546.018
@@ -29,6 +30,9 @@ detection:
       - '/usercustomize.py'
       - '\\sitecustomize.py'
       - '\\usercustomize.py'
+  selection_pth:
+    # Python runs any line starting with "import" in a .pth file under site-packages at every interpreter start.
+    TargetFilename|re: '(?i)[/\\](site|dist)-packages[/\\][^/\\]+\.pth$'
   filter_package_managers:
     Image|endswith:
       - '/pip'
@@ -46,7 +50,7 @@ detection:
     CommandLine|contains:
       - '-m pip '
       - '-m pip install'
-  condition: selection and not filter_package_managers and not filter_pip_module
+  condition: (selection or selection_pth) and not filter_package_managers and not filter_pip_module
 falsepositives:
   - Distribution or image builds that ship a sitecustomize.py; scope to running hosts or allowlist the build user.
   - Research environments that use sitecustomize for coverage or path setup; inventory and allowlist by path.

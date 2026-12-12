@@ -2,6 +2,19 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-12 — Synthetic replay of DET-AI-059, 062, 066 and 067
+
+### Added
+
+- `scripts/replay_eval.py` replays Sigma rules over a labelled corpus and reports caught and missed variants and false positives per rule. It runs on a deterministic synthetic corpus (`--synthetic SEED`) or on a real export (`--corpus ... --kind real`).
+- `lab-results/replay/synthetic-2026-12-12.json` records the first run (20,000 benign events, 16 attack variants), with tests.
+
+### Changed
+
+- `det-ai-059`: also fires on a `.pth` file written under `site-packages` or `dist-packages` outside a package install. Python runs `import` lines from such files at every start. The replay showed the evasion was missed.
+- `det-ai-067`: also fires on a wildcard refspec push (`refs/heads/*`, `+refs/*:refs/*`), which pushes everything without `--all`.
+- No detection changes maturity level. The scale reserves N3 for replay on real telemetry, and this run was synthetic.
+
 ## 2026-12-12 — Grade-A promotions read in the original
 
 All five primaries were read in full on 2026-12-12 (Malspark's IOC table did not render, so no hashes from it).
