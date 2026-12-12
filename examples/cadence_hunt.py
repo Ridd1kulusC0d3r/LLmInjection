@@ -72,7 +72,7 @@ def bursts_of(times: list[float]) -> list[tuple[int, int]]:
 
 def classify(session: str, times: list[float]) -> Verdict:
     times = sorted(times)
-    gaps = [b - a for a, b in zip(times, times[1:])]
+    gaps = [b - a for a, b in zip(times, times[1:], strict=False)]
     runs = bursts_of(times)
     in_burst = sum(e - s + 1 for s, e in runs)
     # Review pauses only count between two bursts: idle time before the first or after the last says nothing.
