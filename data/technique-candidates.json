@@ -353,6 +353,23 @@
       ],
       "notes": "Sub-case of LLMI-T002 (CVE-2026-135413). Better recorded as a dedicated test case than as a technique.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261213-01",
+      "name": "Legitimate Agent as Malware Task Runner (Living off the Agent)",
+      "status": "candidate",
+      "summary": "Malware installs or reuses a legitimate AI coding agent, writes a permissive config and feeds it attacker prompts so the agent performs collection and exfiltration; the implant ships no malicious logic of its own.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T013",
+        "LLMI-T027",
+        "LLMI-T008"
+      ],
+      "evidence_sources": [
+        "SRC-MICROSOFT-CLICKFIX-OPENCODE-2026-12"
+      ],
+      "notes": "One campaign (Microsoft 2026-12-08, OpenCode). Promote only if a second campaign or another agent appears; otherwise fold into LLMI-T013.",
+      "promoted_to": null
     }
   ]
 }
