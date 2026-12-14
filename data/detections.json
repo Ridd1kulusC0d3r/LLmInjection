@@ -1153,5 +1153,20 @@
       "Egress proxy or DNS logs for uploads from the agent process"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261214-01",
+    "type": "detection",
+    "name": "Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "An MCP git or shell server, or an agent runtime, that starts git with a -c or --config-env override whose value git executes (core.fsmonitor, core.sshCommand, core.pager, diff.external, gpg.program, filter or merge drivers, shell aliases) is running an attacker-chosen program through an allowlisted tool. CVE-2026-85735 (mcp-shell-server before 1.1.2, 2026-12-11) is this on the command line; the five critical mcp-server-git advisories fixed in MCP servers v2.7.0 (2026-12-05) are the same class through repository config, which a command line does not show and examples/git_config_exec_guard.py audits before the agent opens the repository. No exploitation in the wild is reported for either.",
+    "telemetry": [
+      "EDR or auditd process creation with parent image, parent command line and command line",
+      "MCP server tool-call log (shell or git tool arguments)",
+      "repository config audit before agent access (.git/config, .gitattributes, .gitmodules)"
+    ],
+    "test_ids": []
   }
 ]

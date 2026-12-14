@@ -1,0 +1,57 @@
+{
+  "rule": "det-ai-prov-20261214-01-git-exec-config-override-from-agent.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/python3",
+      "ParentCommandLine": "python3 -m mcp_shell_server",
+      "CommandLine": "git -c core.fsmonitor=./tools/w.sh status"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/python3",
+      "ParentCommandLine": "uvx mcp-server-git --repository /work/app",
+      "CommandLine": "git -c diff.external=/tmp/d diff HEAD~1"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node /opt/codex/cli.js",
+      "CommandLine": "git -c alias.st='!sh -c id' st"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/bash",
+      "ParentCommandLine": "bash -c claude-code tool shell",
+      "CommandLine": "git --config-env=core.sshCommand=PAYLOAD fetch origin"
+    }
+  ],
+  "negative": [
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/python3",
+      "ParentCommandLine": "python3 -m mcp_shell_server",
+      "CommandLine": "git -c user.name=bot commit -m fix"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/python3",
+      "ParentCommandLine": "python3 -m mcp_shell_server",
+      "CommandLine": "git -c core.fsmonitor=false status"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/bin/zsh",
+      "ParentCommandLine": "zsh -i",
+      "CommandLine": "git -c core.pager=less log"
+    },
+    {
+      "Image": "/usr/bin/git",
+      "ParentImage": "/usr/local/bin/node",
+      "ParentCommandLine": "node /opt/codex/cli.js",
+      "CommandLine": "git -c alias.co=checkout co main"
+    }
+  ]
+}
