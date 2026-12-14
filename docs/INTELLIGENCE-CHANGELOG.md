@@ -2,6 +2,19 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-14 — Daily digest: git config execution through MCP tools
+
+### Added
+
+- `DET-AI-PROV-20261214-01` (specification, Sigma `experimental`, provisional ID): git started by an MCP git or shell server, or an agent runtime, with a `-c` / `--config-env` override that git executes (`core.fsmonitor`, `core.sshCommand`, `diff.external`, `gpg.program`, filter or merge drivers, shell aliases). Grounded on `CVE-2026-85735` (mcp-shell-server < 1.1.2) and the five critical mcp-server-git advisories in MCP servers v2.7.0. Detects `LLMI-T008` and `LLMI-T018` (`REL-PROV-20261214-01/02`, medium). No exploitation in the wild is reported.
+- Source `SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12` (A).
+- `examples/git_config_exec_guard.py` (stdlib) with tests: audits `.git/config`, `.gitmodules`, `.gitattributes` and git command lines for execution-capable settings before an agent or MCP tool runs git.
+- Technique candidate `CAND-PROV-20261214-01` (Malware-Deployed Agent Runtime as Collection Engine), single source (Microsoft, 2026-12-08).
+- Research queue: 12 `RQ-DIG-20261214-*` candidates.
+
+### Changed
+
+- Scripts and tests that derive a detection ID from a rule file name, `detection_maturity.py` and `merge_promotions.py` now accept provisional IDs; `make check` failed on them before.
 ## 2026-12-21 — Promoted from originals: SerDia, ASP.NET/IIS, Atos LATAM, Group-IB, HarfangLab, CISA Sigma
 
 Seven queue items from the 2026-12-20 dossier were read in the original and promoted (`RQ-DOS-20261220-01, -02, -03, -08, -10, -11, -13` are now `accepted`, with `original_read: true`).

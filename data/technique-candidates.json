@@ -370,6 +370,21 @@
       ],
       "notes": "One campaign (Microsoft 2026-12-08, OpenCode). Promote only if a second campaign or another agent appears; otherwise fold into LLMI-T013.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261214-01",
+      "name": "Malware-Deployed Agent Runtime as Collection Engine",
+      "status": "candidate",
+      "summary": "Commodity malware installs a legitimate open-source coding agent, sets its approvals to allow, and hands it a remotely fetched prompt so the agent performs host discovery, credential or cookie collection and staging; the malicious logic lives in natural-language tasking, not in a binary.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T013",
+        "LLMI-T027",
+        "LLMI-T015"
+      ],
+      "evidence_sources": [],
+      "notes": "Single vendor report: Microsoft, ClickFix campaign running OpenCode (2026-12-08, grade A, https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/). May fold into LLMI-T013 unless a second, unrelated family repeats the pattern.",
+      "promoted_to": null
     }
   ]
 }
