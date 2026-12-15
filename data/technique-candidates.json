@@ -385,6 +385,36 @@
       "evidence_sources": [],
       "notes": "Single vendor report: Microsoft, ClickFix campaign running OpenCode (2026-12-08, grade A, https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/). May fold into LLMI-T013 unless a second, unrelated family repeats the pattern.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261215-01",
+      "name": "Legitimate Agent Installed as a Remotely Tasked Implant",
+      "status": "candidate",
+      "summary": "After initial access, the attacker installs a legitimate AI coding agent, runs it unattended with auto-approval and feeds it remotely hosted natural-language prompts, so the agent does the collection and the operator retasks hosts without changing any binary.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T013",
+        "LLMI-T027",
+        "LLMI-T015"
+      ],
+      "evidence_sources": [],
+      "notes": "Microsoft Threat Intelligence 2026-12-08 ClickFix/OpenCode campaign, read only through BleepingComputer and CSA; read the Microsoft original before promoting. Distinct from LLMI-T013 because the model is not embedded in malware: a stock agent is the implant.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261215-02",
+      "name": "Platform-Embedded Agent Directives",
+      "status": "candidate",
+      "summary": "The platform that serves the content, not a third party, embeds hidden instructions for AI agents in its pages or API responses, giving whoever controls the platform text (or a file it points to) a channel to steer every agent that reads it.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T002",
+        "CAND-008",
+        "CAND-009"
+      ],
+      "evidence_sources": [],
+      "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B); Alibaba Cloud API attestation prompt (2026-12-02, already queued). Possibly a sub-case of CAND-008/CAND-009: fold if the analyst prefers.",
+      "promoted_to": null
     }
   ]
 }
