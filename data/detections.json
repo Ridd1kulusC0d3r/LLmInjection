@@ -1168,5 +1168,20 @@
       "repository config audit before agent access (.git/config, .gitattributes, .gitmodules)"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261215-01",
+    "type": "detection",
+    "name": "AI Coding-Agent Credential File Read by a Process That Is Not the Agent",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "Malware that lands on a developer machine or dev server harvests the OAuth/API tokens AI coding agents keep in the home directory. Lupovis (2026-12-12) saw the '_sw_rpc' implant, delivered via Vite CVE-2026-140097, read ~/.claude/.credentials.json, ~/.codex/auth.json, Gemini CLI oauth_creds.json and Antigravity tokens from inside the dev server's Node.js process; StepSecurity's analysis of the hijacked zotero-mcp-server release (2026-12-10) shows MCP servers are another launch point on the same machines. A read of these files by a dev server, MCP server, installer or generic utility, and not by the agent runtime itself, is the signal.",
+    "telemetry": [
+      "auditd/eBPF/EDR file-open events with reading process image and command line",
+      "process tree of dev servers and MCP servers",
+      "egress logs for the token's provider after the read"
+    ],
+    "test_ids": []
   }
 ]
