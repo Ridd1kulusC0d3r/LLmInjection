@@ -2,6 +2,18 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-16 — Daily digest: OpenCode task-runner detection and agent-config audit
+
+### Added
+
+- `intake/digests/2026-12-16.json`: 18 items; 17 queued as candidates (`RQ-DIG-20261216-*`), one skipped because its URL is now a source.
+- `DET-AI-PROV-20261216-01` (specification, Sigma experimental, fixtures): a coding-agent CLI (OpenCode) launched unattended by PowerShell, Windows Script Host or mshta, from Microsoft's 2026-12-08 ClickFix campaign. Source `SRC-MSFT-CLICKFIX-OPENCODE-2026-12` (A); provisional relations `REL-PROV-20261216-01/02` (detects LLMI-T013, LLMI-T027).
+- `CAND-PROV-20261216-01` in `data/technique-candidates.json`: legitimate coding agent used as the malware's executor.
+- `examples/agent_config_audit.py` with tests: audits a clone for agent configs that run code on open (AI Hulud shape).
+
+### Changed
+
+- `scripts/detection_maturity.py`, `tests/test_sigma_rules.py` and `scripts/merge_promotions.py` accept provisional `det-ai-prov-…` / `REL-PROV-…` IDs.
 ## 2026-12-14 — Daily digest: git config execution through MCP tools
 
 ### Added

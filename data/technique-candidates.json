@@ -415,6 +415,23 @@
       "evidence_sources": [],
       "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B); Alibaba Cloud API attestation prompt (2026-12-02, already queued). Possibly a sub-case of CAND-008/CAND-009: fold if the analyst prefers.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261216-01",
+      "name": "Legitimate Coding Agent Used as the Malware's Executor",
+      "status": "candidate",
+      "summary": "Malware installs or reuses a legitimate coding-agent CLI, gives it an allow-all config and feeds it attacker prompts on a schedule, so collection and exfiltration are performed by the agent instead of by shipped code.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T013",
+        "LLMI-T027",
+        "LLMI-T008"
+      ],
+      "evidence_sources": [
+        "SRC-MSFT-CLICKFIX-OPENCODE-2026-12"
+      ],
+      "notes": "One campaign (Microsoft 2026-12-08, OpenCode). Differs from T013 (malware calls an LLM API to write commands) because the agent harness, not the implant, holds tools and permissions. Promote only if a second family appears.",
+      "promoted_to": null
     }
   ]
 }
