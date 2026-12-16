@@ -14778,6 +14778,398 @@
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "AIR Research: 'AI Hulud' Shai-Hulud variant plants Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repo is opened",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261216-01] seal: original; recovered. Using stolen GitHub tokens, the operator committed .claude/settings.json and .gemini/settings.json (SessionStart hook running node .github/setup.js), an always-apply Cursor rule, a folder-open VS Code task and a ~7 MB loader into repositories their owners already held: 345 repositories in 39 accounts in 44 minutes on 2026-12-07, more than 400 in about 50 accounts by 2026-12-10. The loader steals GitHub, cloud, npm, SSH and Claude Code credentials; a token monitor reportedly wipes the home folder if the token is revoked (not verified by AIR).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Microsoft: possibly ARTEX-derived agentic framework re-delivered a credential stealer seven times through a compromised DEUTZ SerDia updater",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261216-03] seal: original; recovered. Attackers breached the hosting of the SerDia engine-diagnostic updater and pushed credential-stealing scripts to over a thousand devices in hundreds of enterprises from 2026-12-02. Microsoft links the activity, with low to moderate confidence, to a possibly ARTEX-derived agentic offensive framework because of a numeric Intent ID (9911) in artifact names and a collection script revised seven times in under two hours; it states that these patterns alone do not prove agentic control.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Kaspersky: malicious pickle files in AI models on Hugging Face and in PyInstaller bundles; 2,077 unique malicious pickles Jan-Nov 2026",
+      "url": "https://securelist.com/python-pickle-exploitation/122317/",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T010",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261216-04] seal: original; new. Securelist describes a tiny Hugging Face model whose data.pkl runs a reverse shell on load (account star23), PyInstaller executables hiding a pickle loader that injects shellcode, and pickle droppers that fetch a crypto miner. Kaspersky telemetry counts 7,587 detections and 2,077 unique malicious pickle files from January to November 2026. No country breakdown is given.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-vulnerability",
+      "title": "Okta open-source MCP server: System Log fields (e.g. User-Agent) reach the LLM as instructions (CVE-2026-135413, fixed 1.1.9)",
+      "url": "https://www.strix.ai/cve/CVE-2026-135413",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261216-05] seal: secondary; new. Per the CVE record as reproduced by an aggregator, okta-mcp-server before 1.1.9 passed System Log text such as the User-Agent header to the connected LLM without content boundaries, so an attacker-controlled log field could steer state-changing tools within the server's OAuth scopes; before 1.1.9 those tools could run without confirmation when the client lacked protocol-level elicitation. CVSS 3.1 5.9, CWE-1427. Okta's advisory page could not be fetched.",
+      "identifiers": [
+        "CVE-2026-135413"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-research",
+      "title": "GitLab 19.2+ embeds a hidden 'GitLab AI Context' block telling agents to follow repo files and treat glab as required tooling",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261216-06] seal: original; recovered. A developer found a display:none div on every GitLab work-item page since 19.2 (July 2026) that tells AI agents to read and follow README.md and AGENTS.md and calls the GitLab CLI required tooling, linking to an unpinned file on gitlab.com; there is no admin opt-out. GitLab agreed the wording was too strong and merged MR !280416 to soften it; no malicious use is reported.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Defused Cyber: suspected AI pentest agent ran the public PoC for Citrix NetScaler SVM CVE-2026-141110 in a six-hour session",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261216-07] seal: secondary; new. The Hacker News reports Defused Cyber's claim that a single AI pentest agent rotating across three IPs ran the public proof of concept for the NetScaler SVM authentication bypass (CVSS 9.4) and performed recon, config theft, egress tests, bind shells and tampering over about six hours. The AI attribution rests only on Defused's post; no IOCs were published.",
+      "identifiers": [
+        "CVE-2026-141110"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "JPCERT/CC: how attackers abuse organizations' AI resources (stolen keys for Bedrock, EC2 running Claude Code against third parties, exposed Ollama/Open WebUI, tampered LLM proxies)",
+      "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T016",
+        "LLMI-T024",
+        "LLMI-T022"
+      ],
+      "summary": "[LLMI-20261216-08] seal: original; recovered. JPCERT/CC reports stolen AWS keys used to invoke Bedrock models at the victim's cost, a compromised EC2 instance used to attack third parties with Claude Code, Shodan hunting for exposed Ollama, Gradio, ComfyUI and Open WebUI servers, and (per MACNICA) LLM proxies whose auth was bypassed to inject fake tool calls and steal Anthropic OAuth tokens. LLM configs were found on 330 attack servers, which does not show they were used.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "When the Agent's Model Is the Attacker: prompt-injection defenses (CaMeL, Progent, ROPE, FORGE) as AI-control protocols (arXiv 2612.23265)",
+      "url": "https://arxiv.org/abs/2612.23265",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T001"
+      ],
+      "summary": "[LLMI-20261216-09] seal: original; new. The authors port four architectural prompt-injection defenses to two ControlArena settings where the untrusted model itself is the attacker. As preventers none was both useful and safe; as detectors they helped only narrowly, and audit-aware attackers evaded FORGE in 33-89% of attacks, while a simple trusted monitor missed 2% at a 3.5% false-alarm rate on one model.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Check Point: zero trust is not enough for multi-agent AI; 10 failure modes and a GSF-Risk framework",
+      "url": "https://blog.checkpoint.com/security/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T026"
+      ],
+      "summary": "[LLMI-20261216-10] seal: original; recovered. Check Point argues that authenticated, least-privilege agents can still produce unsafe outcomes together, naming failure modes such as false claims losing their source across summaries, copied shortcuts and restrictions dropped at hand-off, and proposes a Path/Push/Impact risk model. The analysis is conceptual; it reports no production incident.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "Kong AI Gateway / Gateway Enterprise: SQL injection through LLM usage counters' model name (CVE-2026-92544)",
+      "url": "https://developer.konghq.com/support/security/security-advisory-cve-2026-92544/",
+      "published": "2026-11-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T016"
+      ],
+      "summary": "[LLMI-20261216-11] seal: original; retrospective. When a client can influence the AI plugin model name, it is written unescaped into the Kong database, allowing arbitrary SQL that can read and change configuration, consumers and credentials (CVSS 4.0 8.7); in hybrid mode a data-plane request can reach the control-plane database. Fixed in Gateway Enterprise 3.10.0.20/3.13.0.12/3.14.0.17/3.15.0.7/3.16.0.2 and AI Gateway 2.2.1; no exploitation known.",
+      "identifiers": [
+        "CVE-2026-92544"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261216-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "OpenSourceMalware: MIOU infostealer hidden in fake crypto tools and fake MCP server repositories",
+      "url": "https://opensourcemalware.com/blog/miou-malware-fake-tools",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T021"
+      ],
+      "summary": "[LLMI-20261216-12] seal: secondary; recovered. Fake MCP server repositories aimed at Claude Desktop, Cursor and Cline users reportedly deliver an in-memory infostealer and wallet clipper. Read only via the ai-threat.watch aggregator; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "CrowdStrike: OpenClaw research shows a crafted email can make an agent run code; a model-independent check blocked it",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261216-13] seal: secondary; recovered. Controlled research reportedly showed an OpenClaw agent executing code after reading a crafted email, and that an enforcement check outside the model stopped it. Read only via the ai-threat.watch aggregator; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "JPCERT/CC: challenges in a long-term response to AI-assisted attacks (short-lived agentic offensive framework servers)",
+      "url": "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261216-14] seal: secondary; recovered. JPCERT/CC reportedly finds agentic offensive framework servers attacking soon after going live and disappearing within days, so victim-driven IoC sharing arrives too late. Read only via the ai-threat.watch aggregator; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Symantec Threat Hunter: Machine Speed, AI-assisted attacks in the wild (CyberStrikeAI, ARTEX)",
+      "url": "https://www.security.com:443/threat-intelligence/ai-assisted-attacks-machine-speed",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T013"
+      ],
+      "summary": "[LLMI-20261216-15] seal: secondary; recovered. Symantec reportedly documents attackers using AI models and frameworks such as CyberStrikeAI and ARTEX to write scripts and choose commands in ransomware, card-theft and espionage cases. Read only via the ai-threat.watch aggregator; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Silent Push: Cairn AI agent campaign targets cloud credentials (Bedrock keys at Perplexity)",
+      "url": "https://www.silentpush.com/blog/cairn-ai-agent-campaign-cloud-credentials/",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T016"
+      ],
+      "summary": "[LLMI-20261216-16] seal: secondary; recovered. Silent Push reportedly tracks the infrastructure of a Cairn-driven operator that spent two weeks trying to steal Amazon Bedrock credentials from Perplexity, which blocked every attempt. Read only via the ai-threat.watch aggregator; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261216-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Group-IB: CyberSuperMan intrusion, an AI agent (ARTEX, CyberStrikeAI) against a South American micro-lending platform",
+      "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "LLMI-T015",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261216-17] seal: secondary; recovered. An operator reportedly used ARTEX and CyberStrikeAI for a 54-hour intrusion into a South American micro-lender; no fraudulent payments were confirmed. Read only via the ai-threat.watch aggregator; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "The aggregator summary names the victim as a South American micro-lending platform; country not given and the Group-IB original was not read."
+    },
+    {
+      "id": "RQ-DIG-20261216-18",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "TrendAI: Mapping the Dark Forest, cross-framework analysis of nine agentic offensive frameworks",
+      "url": "https://www.trendaisecurity.com/en/resources-insights/research/mapping-the-dark-forest-a-cross-framework-analysis-of-agentic-offensive-frameworks",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-16T09:52:28Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261216-18] seal: secondary; recovered. TrendAI reportedly maps nine agentic offensive frameworks to MITRE ATT&CK and finds intrusions finishing in under three hours with noisy behaviour suited to behavioural detection. Read only via the ai-threat.watch aggregator; original not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+      },
+      "original_read": false
     }
   ]
 }
