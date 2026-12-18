@@ -47,9 +47,9 @@ def rule_files() -> dict[str, dict[str, list[Path]]]:
     out: dict[str, dict[str, list[Path]]] = defaultdict(lambda: defaultdict(list))
     for folder in FORMATS:
         for p in sorted((ROOT / "detections" / folder).glob("det-ai-*")):
-            m = re.match(r"det-ai-(\d{3})", p.name)
+            m = re.match(r"det-ai-(\d{3}|prov-\d{8}-\d{2})", p.name)  # provisional ids await assign_ids
             if m:
-                out[f"DET-AI-{m.group(1)}"][folder].append(p)
+                out[f"DET-AI-{m.group(1).upper()}"][folder].append(p)
     return out
 
 
@@ -87,7 +87,7 @@ def build() -> str:
     dets = load_data("detections")
     files = rule_files()
     tested_rules, _ = sigma_eval.coverage()
-    tested_ids = {f"DET-AI-{re.match(r'det-ai-(\d{3})', r).group(1)}" for r in tested_rules}
+    tested_ids = {f"DET-AI-{re.match(r'det-ai-(\d{3}|prov-\d{8}-\d{2})', r).group(1).upper()}" for r in tested_rules}  # provisional ids await assign_ids
     hunts = load_data("hunts")["hunts"]
     diamonds = load_data("diamond-model")["diamonds"]
     used_by = defaultdict(list)

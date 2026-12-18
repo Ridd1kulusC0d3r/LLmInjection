@@ -2,6 +2,19 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-18 — Daily digest: log-field injection detection and guard
+
+### Added
+
+- `intake/digests/2026-12-18.json`: 10 candidates queued as `RQ-DIG-20261218-01` to `-10` (Flare LOLA/Storm-3358 with Brazilian and Mexican victims, Bloom skill rotsquatting, CVE-2026-135413, CVE-2026-152979, CVE-2026-115499, Defused Cyber NetScaler SVM, AIR AI Hulud, ScopeBench, CVE-2026-137189, DP-Bits). Nothing promoted.
+- `DET-AI-PROV-20261218-01` (specification, Sigma `experimental`, not tested on real telemetry): instruction-like text in Okta System Log fields that an AI agent reads through an MCP server. Detects `LLMI-T002` (medium) and `LLMI-T008` (low) via `REL-PROV-20261218-01`/`-02`. Source `SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12` (A). Fixture in `tests/sigma/`.
+- `examples/log_field_guard.py` with `tests/test_log_field_guard.py`: stdlib filter that normalises attacker-writable log fields and replaces model-directed text before an agent reads the event. Heuristic layer only.
+- `intake/proposals/2026-12-18.md`: candidates `CAND-PROV-20261218-01` (skill rotsquatting) and `-02` (telemetry-field injection), promotions for analyst review, hunting hypothesis.
+
+### Changed
+
+- Playbooks for `LLMI-T002` and `LLMI-T008`, the coverage matrix and README statistics regenerated.
+
 ## 2026-12-12 — Synthetic replay of DET-AI-059, 062, 066 and 067
 
 ### Added

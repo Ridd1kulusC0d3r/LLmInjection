@@ -71,7 +71,7 @@ class Merger:
         for a in self.d["actors"]:
             for label in [a["name"], *a.get("aliases", [])]:
                 self.actor_by_key.setdefault(key(label), a["id"])
-        self.rel_n = max(int(r["id"].split("-")[1]) for r in self.d["relationships"])
+        self.rel_n = max(int(r["id"].split("-")[1]) for r in self.d["relationships"] if r["id"].split("-")[1].isdigit())  # skip REL-PROV-* awaiting assign_ids
         self.log: list[str] = []
         self.promoted_names: set[str] = set()
         self.reasons: dict[str, str] = {}

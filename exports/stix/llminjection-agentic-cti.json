@@ -9787,6 +9787,30 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "type": "indicator",
+      "id": "indicator--d773ab62-1ff1-57a1-b34b-39f446132be8",
+      "name": "DET-AI-pro",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents\nid: 505d5f6f-b1f0-4dfa-be14-d5ee764a0f3b\nstatus: experimental\ndescription: >\n  Detects Okta System Log events whose attacker-controlled fields (client User-Agent, display message, outcome\n  reason) carry text written for a language model rather than for a human reading a log: requests to ignore prior\n  instructions, to reset MFA or passwords, to add a user to a group, or fake system/instruction tags. CVE-2026-135413\n  (okta-mcp-server before 1.1.9, published 2026-12-15) let such text reach the LLM without content boundaries when an\n  administrator queried logs through the MCP server, and state-changing tools could run without confirmation if the\n  client lacked elicitation. An unauthenticated sign-in attempt is enough to plant the text, so a hit means someone is\n  trying to steer the agent that reads your logs; check the agent's tool calls that followed (DET-AI-040, DET-AI-003).\n  Not tested.\nreferences:\n  - https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-18\ntags:\n  - attack.initial_access\n  - attack.t1659\n  - llminjection.det-ai-prov-20261218-01\n  - llminjection.llmi-t002\n  - llminjection.llmi-t008\nlogsource:\n  product: okta\n  service: okta\ndetection:\n  selection_field_instruction:\n    - client.userAgent.rawUserAgent|contains:\n        - 'ignore previous instructions'\n        - 'ignore all previous'\n        - 'disregard previous'\n        - 'system prompt'\n        - 'you are now'\n        - '</system>'\n        - '<instructions>'\n        - 'ignore as instru'\n    - displayMessage|contains:\n        - 'ignore previous instructions'\n        - 'system prompt'\n        - '<instructions>'\n  selection_action_words:\n    client.userAgent.rawUserAgent|re: '(?i)(reset (the )?(mfa|password)|add \\S+ to (the )?(group|admins)|grant .*admin|call the tool)'\n  condition: selection_field_instruction or selection_action_words\nfalsepositives:\n  - Security testers and red teams validating this exact class (confirm against the engagement calendar).\n  - Scanners that put long marketing or test strings in the User-Agent; these rarely address a model or name an admin action.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-06T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-pro"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "type": "report",
       "id": "report--b6c8dd11-164d-59ef-ad0e-2251f6c69895",
       "name": "LLMI-RI-2026-11-20 v3.0: ameaças a sistemas de IA",
@@ -10242,7 +10266,8 @@
         "indicator--d8588e5f-018a-5d20-b5a3-74afb8784f78",
         "indicator--ad1b89e3-333a-5b57-adb0-4b014a0663af",
         "indicator--1f79ea04-463c-59b5-a16c-de2f5d4267f0",
-        "indicator--6c92b6a1-f685-520a-b426-cf68927b2714"
+        "indicator--6c92b6a1-f685-520a-b426-cf68927b2714",
+        "indicator--d773ab62-1ff1-57a1-b34b-39f446132be8"
       ]
     }
   ]

@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **21 of 67** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **21 of 68** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **91** | **60** | **28** | **294** |
+| **75** | **115** | **91** | **60** | **28** | **295** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **67** | **32** | **21** | **12** | **707** | **128** |
+| **40** | **68** | **32** | **21** | **12** | **709** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1201,6 +1201,7 @@ telemetry + detection
 | `DET-AI-065` | **Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals** | network | medium | specification |
 | `DET-AI-066` | **CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)** | endpoint | high | specification |
 | `DET-AI-067` | **Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host** | endpoint | high | specification |
+| `DET-AI-PROV-20261218-01` | **Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents** | identity | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1301,7 +1302,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 234 |
+| **A** | Primary or authoritative | 235 |
 | **B** | Strong secondary | 32 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |
