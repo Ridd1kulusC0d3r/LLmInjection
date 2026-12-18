@@ -1107,5 +1107,20 @@
       "egress proxy or DNS logs for the push destination"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261218-01",
+    "type": "detection",
+    "name": "Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents",
+    "category": "identity",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "Attacker-controlled fields in identity-provider logs (User-Agent of a failed sign-in, display message, outcome reason) can be written without any credential. When an administrator asks an AI agent to read those logs through an MCP server, the text arrives as tool output and can be followed as instructions within the server's OAuth scopes. CVE-2026-135413 (okta-mcp-server before 1.1.9, Okta advisory 2026-12-15) is the documented case; before 1.1.9 state-changing tools could also skip confirmation when the client lacked elicitation. Log events whose User-Agent or message addresses a model or names an admin action indicate an attempt; agent tool calls that change users, groups or factors right after a log query indicate success.",
+    "telemetry": [
+      "Okta System Log (client.userAgent.rawUserAgent, displayMessage, outcome.reason)",
+      "MCP server or agent harness tool-call log (log query followed by state-changing tool)",
+      "Okta admin audit events for group, factor and password changes made by the MCP service app"
+    ],
+    "test_ids": []
   }
 ]
