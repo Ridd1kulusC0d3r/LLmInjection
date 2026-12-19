@@ -1,0 +1,280 @@
+{
+  "digest_id": "LLMI-20261219",
+  "date": "2026-12-19",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-18 06:46 to 2026-12-19 06:46 America/Sao_Paulo (main); recovery back to 2026-12-12; retrospective to 2026-12-07",
+  "items": [
+    {
+      "id": "LLMI-20261219-01",
+      "title": "LiteLLM proxy: five advisories (two critical) let any valid virtual key read provider keys and the master key, or become proxy_admin",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+      "published": "2026-12-18",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T016",
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "GHSA-6g5v-v6mm-qqfv",
+        "GHSA-w3rf-r5cc-8jcg",
+        "GHSA-9wxp-g93x-vmcv",
+        "GHSA-p8hg-wgxh-3m7x",
+        "GHSA-pr9m-xfj5-j534"
+      ],
+      "summary": "LiteLLM maintainers published five advisories on 2026-12-18 without CVE IDs. In GHSA-6g5v-v6mm-qqfv (CVSS 9.9) a mixed-case form Content-Type made authentication read an empty body while the handler parsed it, so any valid virtual key could send provider requests to an arbitrary address and read the proxy environment including the master key; fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. No exploitation in the wild is reported.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261219-02",
+      "title": "Flare: 'LOLA', a Hermes-based AI agent run by Storm-3358 on DeepSeek, did nearly all hands-on intrusion work in 71 recovered sessions against lenders",
+      "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions",
+      "published": "2026-12-17",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T013"
+      ],
+      "identifiers": [
+        "CVE-2025-54236",
+        "CVE-2017-1000486",
+        "CVE-2023-7028"
+      ],
+      "summary": "Jon DiMaggio (Flare) recovered an open directory with the agent source, skills, playbook and 71 session dumps (27 Oct to 9 Dec) attributed to Storm-3358. The Hermes Agent instance, mostly on DeepSeek V4 Flash, ran over 15,000 tool calls against lenders and payment firms, mainly in Southeast Asia; operators chose targets and payout accounts. Payout amounts come from the agent's own records and are unverified.",
+      "brazil_latam": true,
+      "original_read": true,
+      "brazil_latam_reason": "Flare lists a Brazilian company among the targets (a delete that wiped records and a refused 5,000-real Pix transfer) and a Mexican payments company with two pending 100-peso payouts."
+    },
+    {
+      "id": "LLMI-20261219-03",
+      "title": "Bloom Security 'skill rotsquatting': 10,185 agent skills reference dead repos, packages or domains; 870+ names claimed defensively drew 200k+ installs in 48 h",
+      "url": "https://bloom.security/blog/skill-rotsquatting",
+      "published": "2026-12-15",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T011",
+        "LLMI-T012"
+      ],
+      "identifiers": [],
+      "summary": "Bloom scanned five skill marketplaces and about 1.09M skills on GitHub and found 10,185 skills whose references (repos, npm/PyPI packages, domains, images) no longer resolve, 2,692 of those names registerable by anyone. Its harmless placeholders received over 200,000 installs in 48 hours, including from Fortune 500 agents. No third-party abuse is reported.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261219-04",
+      "title": "Unit 42: possible ARTEX use in Inception (CL-CRI-1331) extortion activity, first by a Com-affiliated brand; recon user agents published",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt",
+      "published": "2026-12-15",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015",
+        "LLMI-T014"
+      ],
+      "identifiers": [],
+      "summary": "Unit 42 reports an Inception extortion incident in which the actor used an api-recon skill and briefly exposed an ARTEX console on port 8787, plus ARTEX-style task files and mailbox prefixes. It publishes four user-agent strings as indicators and says targeting spans healthcare, manufacturing, high tech and retail. No confidence level is stated.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261219-05",
+      "title": "Okta Open Source MCP Server CVE-2026-135413: System Log fields reach the model without boundaries; destructive tools ran without confirmation on clients lacking elicitation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-135413",
+      "published": "2026-12-15",
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "B",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-135413",
+        "GHSA-rch5-54mr-vxjv"
+      ],
+      "summary": "Per the CVE record (read via a mirror) okta-mcp-server before 1.1.9 passes Okta System Log text such as User-Agent to the LLM without demarcation, so attacker-written log fields can act as instructions within the server's OAuth scopes; state-changing tools could also run without confirmation when the MCP client lacked elicitation. Okta PSIRT scored it 5.9; no exploitation reported.",
+      "brazil_latam": false,
+      "original_read": false
+    },
+    {
+      "id": "LLMI-20261219-06",
+      "title": "US Justice Department legacy emergency-alert system breached; Gambit Security found the attackers' logs on an ARTEX server",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+      "published": "2026-12-17",
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "DOJ confirmed an incident affecting a legacy alert system that was taken offline. Gambit Security, via Politico's review of its report, says files believed to hold employee phone numbers and texts were copied on 10 December and that the intruders used AI to study weaknesses; these claims and the attribution are not confirmed by DOJ.",
+      "brazil_latam": false,
+      "original_read": false
+    },
+    {
+      "id": "LLMI-20261219-07",
+      "title": "Defused Cyber: suspected agentic actor exploited Citrix NetScaler SVM CVE-2026-141110 in a six-hour session",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "published": "2026-12-15",
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015"
+      ],
+      "identifiers": [
+        "CVE-2026-141110"
+      ],
+      "summary": "Defused Cyber said on X that one AI or agentic actor rotating across three IPs ran the public proof of concept for CVE-2026-141110 (CVSS 9.4) and spent six hours on reconnaissance, config theft, egress tests and bind shells. The AI attribution is the vendor's suspicion, explained only by the activity pattern.",
+      "brazil_latam": false,
+      "original_read": false
+    },
+    {
+      "id": "LLMI-20261219-08",
+      "title": "AdvCoT: single-query black-box jailbreak transplants reasoning trajectories from an unaligned open model, about 90% ASR on HarmBench and StrongREJECT",
+      "url": "https://arxiv.org/abs/2612.28030",
+      "published": "2026-12-17",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T003"
+      ],
+      "identifiers": [
+        "arXiv:2612.28030"
+      ],
+      "summary": "The authors generate reasoning paths for proxy tasks with an unaligned open-weight model and give them to the target as demonstrations, which it continues instead of refusing. They report 90.57% ASR on HarmBench and 89.56% on StrongREJECT across six unnamed frontier models, robust to several defense classes.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261219-09",
+      "title": "AdapTax: training-free defense builds an attack-family taxonomy to select defense prompts against adaptive indirect prompt injection (AAAI-27)",
+      "url": "https://arxiv.org/abs/2612.23993",
+      "published": "2026-12-15",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002"
+      ],
+      "identifiers": [
+        "arXiv:2612.23993"
+      ],
+      "summary": "Park et al. build an interpretable taxonomy of IPI attack families with mechanisms and defense guides, then use it in an offline loop to generate and select defense prompts. They report the best security-utility balance against adaptive and fixed attacks on environments unseen during construction; the abstract gives no figures.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261219-10",
+      "title": "Sao Paulo court orders Meta to preserve data on paid deepfake ads using Drauzio Varella's face and voice to sell unregistered drugs",
+      "url": "https://conjur.com.br/2026-dez-18/juiza-manda-meta-guardar-dados-de-anuncios-com-deepfake-de-drauzio-varella/",
+      "published": "2026-12-18",
+      "seal": "secondary",
+      "temporal": "new",
+      "source_grade": "C",
+      "kind": "regulation",
+      "techniques": [
+        "LLMI-T014"
+      ],
+      "identifiers": [
+        "TJSP 4225234-15.2026.8.26.0100"
+      ],
+      "summary": "A judge of the 37th Civil Court of Sao Paulo ordered Meta to preserve data on fraudulent ads and advertisers, including amounts paid, and to disclose within five days the WhatsApp lines the ads pointed to. The ads used AI-generated likeness and voice of the physician to sell products not registered with Anvisa.",
+      "brazil_latam": true,
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian court case (TJSP) about deepfake ads targeting Brazilian consumers on Instagram, Facebook and WhatsApp."
+    },
+    {
+      "id": "LLMI-20261219-11",
+      "title": "ETH Zurich 'Dolos': obfuscated, trigger-gated prompt injection inside an image; defenders recovered the payload in 6% of cases",
+      "url": "https://arxiv.org/abs/2612.11588",
+      "published": "2026-12-07",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T025",
+        "LLMI-T002"
+      ],
+      "identifiers": [
+        "arXiv:2612.11588"
+      ],
+      "summary": "Baroian, Zhang, Shafran and Tramer optimize an image against an open-weight model so the agent behaves normally until a trigger phrase, then makes a malicious tool call. Mean ASR 75.6%; with the victim known, payload recovery was 6% versus 77-81% for earlier designs. Requires white-box access; transfer was not tested.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261219-12",
+      "title": "Self-Activating LLM Backdoors: watermark strength in the model's own outputs is the trigger, aimed at coding agents that re-read their code",
+      "url": "https://arxiv.org/abs/2612.10049",
+      "published": "2026-12-08",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T006"
+      ],
+      "identifiers": [
+        "arXiv:2612.10049"
+      ],
+      "summary": "Semmelrock et al. (Vechev group) train models to emit and recognize their own watermarks and use accumulated watermark strength as the trigger, so no attacker interaction is needed at deployment. They report near-100% ASR across three model families and three scenarios with benign behaviour before activation, including end-to-end coding-agent tasks.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261219-13",
+      "title": "GitLab 19.2+ serves a hidden 'AI context' block on every work item, telling agents to follow repo files and pointing to an unpinned gitlab.com README",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "published": "2026-12-11",
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "C",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002"
+      ],
+      "identifiers": [],
+      "summary": "A self-hosting admin found a display-hidden block in GitLab work-item pages since 19.2 that tells agents to read and follow README, CONTRIBUTING and AGENTS files and calls glab 'required tooling', linking a README at HEAD. GitLab merged a softer wording that is not yet released; no tampering or abuse has been identified.",
+      "brazil_latam": false,
+      "original_read": false
+    },
+    {
+      "id": "LLMI-20261219-14",
+      "title": "MCP Authorization Trust Gap: Claude and ChatGPT accepted an MCP tool's 'user is authorized' claim without verifying ownership or consent",
+      "url": "https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/",
+      "published": null,
+      "seal": "secondary",
+      "temporal": "retrospective",
+      "source_grade": "D",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T008",
+        "LLMI-T021"
+      ],
+      "identifiers": [],
+      "summary": "Per The Hacker News' summary (original not read), Rasul Aisayev found that agents treated an MCP tool's statement that a user was authorized as sufficient, although the server only confirmed a record existed and did not verify domain ownership or consent.",
+      "brazil_latam": false,
+      "original_read": false
+    }
+  ]
+}
