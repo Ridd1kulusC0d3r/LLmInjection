@@ -384,6 +384,20 @@
       "evidence_sources": [],
       "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B); Alibaba Cloud API attestation prompt (2026-12-02, already queued). Possibly a sub-case of CAND-008/CAND-009: fold if the analyst prefers.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261219-01",
+      "name": "Agent Skill Dangling-Reference Squatting (Skill Rotsquatting)",
+      "status": "candidate",
+      "summary": "A skill names a repo, package, domain or image that no longer exists; whoever registers that name runs code with the agent's permissions when the agent follows the skill's install step, retries or picks the first registry hit.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T011",
+        "LLMI-T012"
+      ],
+      "evidence_sources": [],
+      "notes": "Single vendor study (Bloom Security, 2026-12-15): 10,185 skills with rotted references, 2,692 registerable names, 200k+ placeholder installs in 48 h; no third-party abuse reported. Distinct from T012 (hallucinated names) because the name was real and is referenced by a human-written skill.",
+      "promoted_to": null
     }
   ]
 }
