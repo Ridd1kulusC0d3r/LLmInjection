@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "as_of": "2026-12-21",
+    "tlp": "CLEAR",
+    "policy": "Forward-looking judgments already published in this repository, registered so they can be scored when they resolve. Each entry cites where it was made. A prediction is never reworded after it is made; it is only resolved or voided, with a note and sources.",
+    "statuses": [
+      "open",
+      "resolved-true",
+      "resolved-false",
+      "void"
+    ],
+    "scoring": "scripts/calibration.py: Brier score over resolved-true and resolved-false entries, using the midpoint of the ICD 203 band, plus reliability buckets per ICD 203 term. Output: data/calibration.json.",
+    "docs": "docs/PREDICTIONS.md"
+  },
+  "predictions": [
+    {
+      "id": "PRED-2026-001",
+      "statement": "A exposição pública do ARTEX-CC segue pequena no 1º trimestre de 2027.",
+      "statement_en": "ARTEX-CC public exposure stays small in Q1 2027.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-03-31",
+      "horizon": "1º trimestre de 2027",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": "moderada",
+      "subject": "TOOL-ARTEX-CC",
+      "resolution_criteria": "Exposed ARTEX-CC consoles counted by the offensive-agency tracker and scanner sources on 2027-03-31 stay in single digits.",
+      "origin": {
+        "file": "data/tool-dossiers/artex-cc.json",
+        "pointer": "judgments[3].statement",
+        "text": "A exposição pública do ARTEX-CC segue pequena no 1º trimestre de 2027."
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-002",
+      "statement": "Detecções por user agent e título do console perdem eficácia até março de 2027.",
+      "statement_en": "Detections based on the ARTEX user agent and console title lose effectiveness by March 2027.",
+      "made_on": "2026-12-06",
+      "resolve_by": "2027-03-31",
+      "horizon": "até março de 2027",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": "moderada",
+      "subject": "TOOL-ARTEX",
+      "resolution_criteria": "By 2027-03-31 at least one maintained ARTEX line or widely used fork randomises or drops both the user agent and the console title, per its code or a primary vendor report.",
+      "origin": {
+        "file": "data/tool-dossiers/artex.json",
+        "pointer": "judgments[2].statement",
+        "text": "Detecções por user agent e título do console perdem eficácia até março de 2027."
+      },
+      "also_in": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "diamonds[id=DM-TOOL-ARTEX].judgments[1].text",
+          "text": "Detecções baseadas em user agent e título do console vão perder eficácia nos próximos 90 dias, à medida que forks randomizam esses campos."
+        }
+      ],
+      "sources": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-003",
+      "statement": "Finanças e pagamentos seguem como o setor mais atingido por operações com ARTEX no 1º trimestre de 2027.",
+      "statement_en": "Finance and payments remain the sector most hit by ARTEX operations in Q1 2027.",
+      "made_on": "2026-12-06",
+      "resolve_by": "2027-03-31",
+      "horizon": "1º trimestre de 2027",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": "moderada",
+      "subject": "TOOL-ARTEX",
+      "resolution_criteria": "Among ARTEX campaigns and incidents first reported in Q1 2027 with a named sector, finance/payments is the most frequent.",
+      "origin": {
+        "file": "data/tool-dossiers/artex.json",
+        "pointer": "judgments[3].statement",
+        "text": "Finanças e pagamentos seguem como o setor mais atingido por operações com ARTEX no 1º trimestre de 2027."
+      },
+      "also_in": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "diamonds[id=DM-TOOL-ARTEX].judgments[2].text",
+          "text": "O setor financeiro e de pagamentos segue como o alvo mais frequente das operações com ARTEX no 1º trimestre de 2027."
+        }
+      ],
+      "sources": [
+        "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11",
+        "SRC-MSFT-STORM-3358-ARTEX",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-004",
+      "statement": "Novos casos ARTEX com vítimas no Brasil serão publicados no 1º trimestre de 2027.",
+      "statement_en": "New ARTEX cases with victims in Brazil are published in Q1 2027.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-03-31",
+      "horizon": "1º trimestre de 2027",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": "baixa",
+      "subject": "TOOL-ARTEX",
+      "resolution_criteria": "A vendor, CERT or victim publishes between 2027-01-01 and 2027-03-31 a case that ties ARTEX or a derivative to a victim in Brazil.",
+      "origin": {
+        "file": "data/tool-dossiers/artex.json",
+        "pointer": "judgments[4].statement",
+        "text": "Novos casos ARTEX com vítimas no Brasil serão publicados no 1º trimestre de 2027."
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-ATOS-ARTEX-LATAM-2026-12",
+        "SRC-ARTEXINTEL-BR-BB-OPENDIR"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-005",
+      "statement": "O uso malicioso do Cairn continuará crescendo em 2027, por ser gratuito, agnóstico a modelo e eficaz contra falhas comuns.",
+      "statement_en": "Malicious use of Cairn keeps growing in 2027.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-12-31",
+      "horizon": "em 2027",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": "moderada",
+      "subject": "TOOL-CAIRN",
+      "resolution_criteria": "More independent primary sources report malicious Cairn use with activity dated in 2027 than in 2026.",
+      "origin": {
+        "file": "data/tool-dossiers/cairn.json",
+        "pointer": "judgments[0].statement",
+        "text": "O uso malicioso do Cairn continuará crescendo em 2027, por ser gratuito, agnóstico a modelo e eficaz contra falhas comuns."
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+        "SRC-OKTA-AOF-2026-12",
+        "SRC-NORFORGE-INSIDE-CAIRN",
+        "SRC-AWS-CAIRN-MONAI"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-006",
+      "statement": "CyberStrike será documentado em intrusão por fonte primária até o fim do 1º semestre de 2027.",
+      "statement_en": "CyberStrike is documented in an intrusion by a primary source by the end of H1 2027.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-06-30",
+      "horizon": "até o fim do 1º semestre de 2027",
+      "probability": {
+        "term": "chance equilibrada",
+        "band": "45-55%",
+        "low": 0.45,
+        "high": 0.55
+      },
+      "confidence": "baixa",
+      "subject": "TOOL-CYBERSTRIKE",
+      "resolution_criteria": "A primary source (vendor, CERT or victim) documents CyberStrike in a real intrusion by 2027-06-30.",
+      "origin": {
+        "file": "data/tool-dossiers/cyberstrike.json",
+        "pointer": "judgments[1].statement",
+        "text": "CyberStrike será documentado em intrusão por fonte primária até o fim do 1º semestre de 2027."
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-007",
+      "statement": "O uso malicioso do CyberStrikeAI continuará em 2027 por forks e builds renomeados, apesar da retirada do código pela ThreatBook.",
+      "statement_en": "Malicious use of CyberStrikeAI continues in 2027 through forks and renamed builds.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-12-31",
+      "horizon": "em 2027",
+      "probability": {
+        "term": "muito provável",
+        "band": "80-95%",
+        "low": 0.8,
+        "high": 0.95
+      },
+      "confidence": "alta",
+      "subject": "TOOL-CYBERSTRIKEAI",
+      "resolution_criteria": "At least one primary source reports malicious use of CyberStrikeAI or a renamed build with activity dated in 2027.",
+      "origin": {
+        "file": "data/tool-dossiers/cyberstrikeai.json",
+        "pointer": "judgments[0].statement",
+        "text": "O uso malicioso do CyberStrikeAI continuará em 2027 por forks e builds renomeados, apesar da retirada do código pela ThreatBook."
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-THN-THREATBOOK-CYBERSTRIKEAI-2026-11",
+        "SRC-OA-AGENT-CYBERSTRIKEAI",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-008",
+      "statement": "Haverá novo caso público com CyberStrikeAI ou derivado contra vítima na América Latina até o fim do 1º trimestre de 2027.",
+      "statement_en": "A new public case with CyberStrikeAI or a derivative against a Latin American victim appears by the end of Q1 2027.",
+      "made_on": "2026-12-06",
+      "resolve_by": "2027-03-31",
+      "horizon": "até o fim do 1º trimestre de 2027",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": "baixa",
+      "subject": "TOOL-CYBERSTRIKEAI",
+      "resolution_criteria": "A public case published by 2027-03-31 ties CyberStrikeAI or a derivative to a victim in Latin America.",
+      "origin": {
+        "file": "data/tool-dossiers/cyberstrikeai.json",
+        "pointer": "judgments[2].statement",
+        "text": "Haverá novo caso público com CyberStrikeAI ou derivado contra vítima na América Latina até o fim do 1º trimestre de 2027."
+      },
+      "also_in": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "diamonds[id=DM-TOOL-CYBERSTRIKEAI].judgments[1].text",
+          "text": "Haverá novo caso público de intrusão com framework agêntico contra vítima na América Latina até o fim do 1º trimestre de 2027."
+        }
+      ],
+      "sources": [
+        "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-009",
+      "statement": "Hermes continuará entre os consoles mais usados por operadores de intrusão com IA em 2027.",
+      "statement_en": "Hermes stays among the consoles most used by AI-assisted intrusion operators in 2027.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-12-31",
+      "horizon": "em 2027",
+      "probability": {
+        "term": "muito provável",
+        "band": "80-95%",
+        "low": 0.8,
+        "high": 0.95
+      },
+      "confidence": "alta",
+      "subject": "TOOL-HERMES-AGENT",
+      "resolution_criteria": "Hermes is among the five agent consoles most often named in 2027 primary reports on AI-assisted intrusions.",
+      "origin": {
+        "file": "data/tool-dossiers/hermes-agent.json",
+        "pointer": "judgments[0].statement",
+        "text": "Hermes continuará entre os consoles mais usados por operadores de intrusão com IA em 2027."
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-UNIT42-KNAITHE-2026-07",
+        "SRC-UNIT42-BUGSTER",
+        "SRC-HUNTIO-HERMES-THAILAND-MOF",
+        "SRC-THREATDOWN-CARBONATO",
+        "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "SRC-FLARE-LOLA-STORM-3358-2026-12"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-010",
+      "statement": "Atores de baixa e média sofisticação continuarão usando HexStrike em 2027",
+      "statement_en": "Low- and mid-sophistication actors keep using HexStrike in 2027.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-12-31",
+      "horizon": "em 2027",
+      "probability": {
+        "term": "muito provável",
+        "band": "80-95%",
+        "low": 0.8,
+        "high": 0.95
+      },
+      "confidence": "moderada",
+      "subject": "TOOL-HEXSTRIKE-AI",
+      "resolution_criteria": "At least one primary source reports HexStrike use by a criminal or low-sophistication actor with activity dated in 2027.",
+      "origin": {
+        "file": "data/tool-dossiers/hexstrike.json",
+        "pointer": "judgments[0].statement",
+        "text": "Atores de baixa e média sofisticação continuarão usando HexStrike em 2027"
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+        "SRC-CHECKPOINT-HEXSTRIKE-2025",
+        "SRC-DEPSDEV-PROJECT-METRICS-2026-12"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-011",
+      "statement": "PentAGI seguirá entre os três frameworks agênticos mais vistos em infraestrutura ofensiva em 2027",
+      "statement_en": "PentAGI stays among the three agentic frameworks most seen in offensive infrastructure in 2027.",
+      "made_on": "2026-12-21",
+      "resolve_by": "2027-12-31",
+      "horizon": "em 2027",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": "moderada",
+      "subject": "TOOL-PENTAGI",
+      "resolution_criteria": "PentAGI is among the three frameworks with the most exposed instances or named cases in 2027 tracker and vendor data.",
+      "origin": {
+        "file": "data/tool-dossiers/pentagi.json",
+        "pointer": "judgments[0].statement",
+        "text": "PentAGI seguirá entre os três frameworks agênticos mais vistos em infraestrutura ofensiva em 2027"
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+        "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+        "SRC-SOCRADAR-CYBERXERO",
+        "SRC-CERTIN-CIAD-2026-0058",
+        "SRC-DOCKERHUB-VXCONTROL-PENTAGI"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-012",
+      "statement": "Ao menos mais duas falhas de software de IA entram no CISA KEV",
+      "statement_en": "At least two more AI-software flaws enter CISA KEV.",
+      "made_on": "2026-11-20",
+      "resolve_by": "2027-02-18",
+      "horizon": "próximos 90 dias",
+      "probability": {
+        "term": "quase certo",
+        "band": "95-99%",
+        "low": 0.95,
+        "high": 0.99
+      },
+      "confidence": null,
+      "subject": null,
+      "resolution_criteria": "Two or more KEV entries for AI software added between 2026-11-20 and 2027-02-18 (KEV JSON feed).",
+      "origin": {
+        "file": "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md",
+        "pointer": "## 21. Perspectivas > Previsões verificáveis",
+        "text": "Ao menos mais duas falhas de software de IA entram no CISA KEV"
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-CISA-KEV-CATALOG"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-013",
+      "statement": "Uma falha em servidor ou cliente MCP isolado entra no KEV",
+      "statement_en": "A flaw in a standalone MCP server or client enters KEV.",
+      "made_on": "2026-11-20",
+      "resolve_by": "2027-02-18",
+      "horizon": "próximos 90 dias",
+      "probability": {
+        "term": "chance equilibrada",
+        "band": "45-55%",
+        "low": 0.45,
+        "high": 0.55
+      },
+      "confidence": null,
+      "subject": null,
+      "resolution_criteria": "A KEV entry added by 2027-02-18 whose product is a standalone MCP server or client (KEV JSON feed).",
+      "origin": {
+        "file": "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md",
+        "pointer": "## 21. Perspectivas > Previsões verificáveis",
+        "text": "Uma falha em servidor ou cliente MCP isolado entra no KEV"
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-CISA-KEV-CATALOG"
+      ],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-014",
+      "statement": "Um CERT nacional da América Latina publica alerta citando framework ofensivo agêntico",
+      "statement_en": "A Latin American national CERT publishes an alert naming an agentic offensive framework.",
+      "made_on": "2026-11-20",
+      "resolve_by": "2027-02-18",
+      "horizon": "próximos 90 dias",
+      "probability": {
+        "term": "chance equilibrada",
+        "band": "45-55%",
+        "low": 0.45,
+        "high": 0.55
+      },
+      "confidence": null,
+      "subject": null,
+      "resolution_criteria": "An alert published by 2027-02-18 by CERT.br, CTIR Gov or another Latin American national CERT that names an agentic offensive framework.",
+      "origin": {
+        "file": "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md",
+        "pointer": "## 21. Perspectivas > Previsões verificáveis",
+        "text": "Um CERT nacional da América Latina publica alerta citando framework ofensivo agêntico"
+      },
+      "also_in": [],
+      "sources": [],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-015",
+      "statement": "Um caso público liga ARTEX ou derivado a uma organização brasileira",
+      "statement_en": "A public case ties ARTEX or a derivative to a Brazilian organisation.",
+      "made_on": "2026-11-20",
+      "resolve_by": "2027-02-18",
+      "horizon": "próximos 90 dias",
+      "probability": {
+        "term": "improvável",
+        "band": "20-45%",
+        "low": 0.2,
+        "high": 0.45
+      },
+      "confidence": null,
+      "subject": null,
+      "resolution_criteria": "A vendor or victim report with a primary source, published by 2027-02-18, ties ARTEX or a derivative to a Brazilian organisation.",
+      "origin": {
+        "file": "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md",
+        "pointer": "## 21. Perspectivas > Previsões verificáveis",
+        "text": "Um caso público liga ARTEX ou derivado a uma organização brasileira"
+      },
+      "also_in": [],
+      "sources": [],
+      "status": "open",
+      "resolution": null
+    },
+    {
+      "id": "PRED-2026-016",
+      "statement": "O CERT-EU ou a Comissão Europeia publica o vetor de entrada do caso de novembro",
+      "statement_en": "CERT-EU or the European Commission publishes the entry vector of the November case.",
+      "made_on": "2026-11-20",
+      "resolve_by": "2027-02-18",
+      "horizon": "próximos 90 dias",
+      "probability": {
+        "term": "provável",
+        "band": "55-80%",
+        "low": 0.55,
+        "high": 0.8
+      },
+      "confidence": null,
+      "subject": null,
+      "resolution_criteria": "An official CERT-EU or European Commission statement published by 2027-02-18 gives the entry vector.",
+      "origin": {
+        "file": "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md",
+        "pointer": "## 21. Perspectivas > Previsões verificáveis",
+        "text": "O CERT-EU ou a Comissão Europeia publica o vetor de entrada do caso de novembro"
+      },
+      "also_in": [],
+      "sources": [
+        "SRC-CERTEU-ARTEX-2026-11"
+      ],
+      "status": "open",
+      "resolution": null
+    }
+  ]
+}

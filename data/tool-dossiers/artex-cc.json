@@ -2,7 +2,7 @@
   "meta": {
     "slug": "artex-cc",
     "name": "ARTEX-CC",
-    "tool_id": null,
+    "tool_id": "TOOL-ARTEX-CC",
     "hub_id": null,
     "diamond_id": null,
     "as_of": "2026-12-21",
@@ -11,7 +11,7 @@
     "dual_use": true,
     "malicious_use_evidence": "não encontrada",
     "tlp": "CLEAR",
-    "analyst_note": "Projeto documentado, sem relato de uso em intrusão (RQ-OA-20261202-05 manteve fora de tools.json). Lidos em 21/12: README, NOTICE, SECURITY, CHANGELOG e docker-compose do repositório, o blog de endurecimento já registrado e a página do rastreador. Atenção: a CVE-2026-151911 (GHSA-9fqx-7xv3-gj58) é do ARTEX da BaaRai, não do ARTEX-CC; os advisories do ARTEX-CC são outros (GHSA-4cqf-wm5p-vgmp e GHSA-877c-v627-xmv2, corrigidos na 0.14.2). O endurecimento contra o ArtexPot está em INCIDENT-NEBUSEC-ARTEXPOT-2026-11. Relacionado: dossiê artex e TOOL-SCOPESENTRY."
+    "analyst_note": "Projeto documentado, sem relato de uso em intrusão (RQ-OA-20261202-05; desde 21/12 tem registro mestre em tools.json, tier B, sem relato de uso malicioso). Lidos em 21/12: README, NOTICE, SECURITY, CHANGELOG e docker-compose do repositório, o blog de endurecimento já registrado e a página do rastreador. Atenção: a CVE-2026-151911 (GHSA-9fqx-7xv3-gj58) é do ARTEX da BaaRai, não do ARTEX-CC; os advisories do ARTEX-CC são outros (GHSA-4cqf-wm5p-vgmp e GHSA-877c-v627-xmv2, corrigidos na 0.14.2). O endurecimento contra o ArtexPot está em INCIDENT-NEBUSEC-ARTEXPOT-2026-11. Relacionado: dossiê artex e TOOL-SCOPESENTRY."
   },
   "bluf_pt": "ARTEX-CC é um servidor MCP open-source (Go, AGPL-3.0) que entrega a um assistente de código, tipicamente o Claude Code com a assinatura comum, as ferramentas e a memória de um pentest: grafo de ativos e de exploração, achados, credenciais, cobertura, tráfego gravado e relatório. Reaproveita partes do ARTEX (proxy, governor de egress, relatório, esquema), mas não o motor de agentes: o raciocínio vem do cliente. Não há evidência de uso malicioso nas fontes consultadas, e a exposição na internet é mínima. Importa ao defensor porque mostra o método do ARTEX migrando para assistentes de uso geral, sem chave de API própria e com poucos rastros específicos no alvo.",
   "bluf_en": "ARTEX-CC is an open-source MCP server (Go, AGPL-3.0) that gives a coding assistant, typically Claude Code on an ordinary subscription, the tools and memory of a penetration test: asset and exploration graphs, findings, credentials, coverage, recorded traffic and reporting. It reuses parts of ARTEX (proxy, egress governor, reporting, schema) but not its agent engine: reasoning comes from the client. No evidence of malicious use was found in the sources consulted, and internet exposure is minimal. It matters to defenders because it shows the ARTEX method moving into general-purpose assistants, without a dedicated API key and with few tool-specific traces at the target.",

@@ -35,10 +35,17 @@ class Exports(unittest.TestCase):
                 if "file:hashes" not in o["pattern"]:
                     self.assertIn("[.]", o["name"], "human-readable name stays defanged")
 
+    def test_one_bundle_with_indicators_and_incidents(self):
+        b = json.loads((ROOT / "exports/stix/llminjection-agentic-cti.json").read_text(encoding="utf-8"))
+        types = {o["type"] for o in b["objects"]}
+        for t in ("indicator", "incident", "threat-actor", "campaign", "tool", "vulnerability", "relationship", "report"):
+            self.assertIn(t, types)
+        self.assertNotIn("x-llminjection-incident", types)
+
     def test_misp_expired_iocs_are_not_for_blocking(self):
         m = json.loads((ROOT / "exports/misp/llminjection-agentic-cti.json").read_text(encoding="utf-8"))
         for a in m["Event"]["Attribute"]:
-            blockable = any(f'"{s}"' in t["name"] for t in a["Tag"] for s in ("ativo", "envelhecendo", "persistente"))
+            blockable = any(t["name"] == 'llminjection:lifecycle="active"' for t in a["Tag"])
             self.assertEqual(a["to_ids"], blockable, a["value"])
 
 

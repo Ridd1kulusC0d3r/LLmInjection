@@ -2,7 +2,7 @@
  "meta": {
   "slug": "cyberstrike",
   "name": "CyberStrike",
-  "tool_id": null,
+  "tool_id": "TOOL-CYBERSTRIKE",
   "hub_id": null,
   "diamond_id": null,
   "as_of": "2026-12-21",
@@ -11,7 +11,7 @@
   "dual_use": true,
   "malicious_use_evidence": "não encontrada",
   "tlp": "CLEAR",
-  "analyst_note": "HOMÔNIMO DISTINTO de CyberStrikeAI (TOOL-CYBERSTRIKEAI). CyberStrike = CyberStrikeus/cyberstrike, TypeScript, AGPL-3.0, fork do OpenCode, porta 4096, pacote npm @cyberstrike-io/cyberstrike. CyberStrikeAI = Ed1s0nZ→AIPentest/CyberStrikeAI, Go, Apache-2.0, C2 embutido, porta 8080, depois da ThreatBook. Os relatos de intrusão (Kaspersky, Elastic, Microsoft, Group-IB, Arctic Wolf) tratam de CyberStrikeAI; a URL da Microsoft termina em '-cyberstrike' e o ioc_match da Arctic Wolf diz 'CyberStrike', mas ambos se referem a CyberStrikeAI. Mantido em RQ-OA-20261123-02, sem promoção a tools.json."
+  "analyst_note": "HOMÔNIMO DISTINTO de CyberStrikeAI (TOOL-CYBERSTRIKEAI). CyberStrike = CyberStrikeus/cyberstrike, TypeScript, AGPL-3.0, fork do OpenCode, porta 4096, pacote npm @cyberstrike-io/cyberstrike. CyberStrikeAI = Ed1s0nZ→AIPentest/CyberStrikeAI, Go, Apache-2.0, C2 embutido, porta 8080, depois da ThreatBook. Os relatos de intrusão (Kaspersky, Elastic, Microsoft, Group-IB, Arctic Wolf) tratam de CyberStrikeAI; a URL da Microsoft termina em '-cyberstrike' e o ioc_match da Arctic Wolf diz 'CyberStrike', mas ambos se referem a CyberStrikeAI. Mantido em RQ-OA-20261123-02; desde 21/12 tem registro mestre em tools.json (tier B, sem relato de uso malicioso)."
  },
  "bluf_pt": "CyberStrike é um agente de pentest de terminal em TypeScript, derivado do OpenCode, que liga qualquer LLM (150+ provedores) a recon, exploração e relatório, com navegador próprio (HackBrowser), motor de tráfego (Vortex), servidores remotos de ferramentas (Bolt) e serviço pago ao lado. Não é o CyberStrikeAI: código, licença, porta e donos diferentes. Não há evidência de uso malicioso em fontes primárias; o que existe é exposição de poucos consoles e marcadores fortes no tráfego dos seus módulos. Julgamento: a confusão de nome é o risco analítico mais imediato; uso por criminosos é plausível mas não demonstrado (chance equilibrada, baixa).",
  "bluf_en": "CyberStrike is a TypeScript terminal pentest agent forked from OpenCode that connects any LLM (150+ providers) to recon, exploitation and reporting, with its own browser (HackBrowser), traffic engine (Vortex), remote tool servers (Bolt) and a paid tier. It is not CyberStrikeAI: different code, licence, port and owners. Primary sources show no malicious use; there is only a handful of exposed consoles and strong markers in its modules' traffic. Judgment: name confusion is the most immediate analytic risk; criminal use is plausible but undemonstrated (roughly even chance, low confidence).",

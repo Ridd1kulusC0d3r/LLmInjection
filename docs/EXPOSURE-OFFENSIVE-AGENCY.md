@@ -16,44 +16,44 @@
 | [ARTEX](https://offensive.agency/agent/artex) | `TOOL-ARTEX` | 6.102 | 5.200 | 3.145 | 16.612 | 8787 |
 | [CyberStrikeAI](https://offensive.agency/agent/cyberstrikeai) | `TOOL-CYBERSTRIKEAI` | 716 | 661 | 181 | 2.554 | 8080 |
 | [HexStrike AI](https://offensive.agency/agent/hexstrike) | `TOOL-HEXSTRIKE-AI` | 441 | 0 | 42 | 835 | 8080 |
-| [Viper](https://offensive.agency/agent/viper) | `RQ-OA-20261202-01` | 301 | 20 | 1 | 355 | 8080 |
+| [Viper](https://offensive.agency/agent/viper) | `TOOL-VIPER` | 301 | 20 | 1 | 355 | 8080 |
 | [Hermes Agent](https://offensive.agency/agent/hermes-agent) | `TOOL-HERMES-AGENT` | 212 | 0 | 32 | 894 | 9119 |
 | [PentAGI](https://offensive.agency/agent/pentagi) | `TOOL-PENTAGI` | 203 | 189 | 45 | 1.178 | 8443 |
-| [DeepAudit](https://offensive.agency/agent/deepaudit) | `RQ-OA-20261202-03` | 54 | 50 | 3 | 105 | 3000 |
+| [DeepAudit](https://offensive.agency/agent/deepaudit) | `TOOL-DEEPAUDIT` | 54 | 50 | 3 | 105 | 3000 |
 | [Cairn](https://offensive.agency/agent/cairn) | `TOOL-CAIRN` | 51 | 48 | 15 | 159 | 8000 |
-| [VulnClaw](https://offensive.agency/agent/vulnclaw) | `RQ-OA-20261202-07` | 43 | 0 | 2 | 43 | 9977 |
-| [RedAmon](https://offensive.agency/agent/redamon) | `RQ-OA-20261123-01` | 32 | 27 | 11 | 120 | 3000 |
-| [StrikeAgent AtkBrain-Flash](https://offensive.agency/agent/strikeagent-atkbrain) | `RQ-OA-20261202-06` | 16 | 16 | 2 | 38 | 2334 |
+| [VulnClaw](https://offensive.agency/agent/vulnclaw) | `TOOL-VULNCLAW` | 43 | 0 | 2 | 43 | 9977 |
+| [RedAmon](https://offensive.agency/agent/redamon) | `TOOL-REDAMON` | 32 | 27 | 11 | 120 | 3000 |
+| [StrikeAgent AtkBrain-Flash](https://offensive.agency/agent/strikeagent-atkbrain) | `TOOL-STRIKEAGENT-ATKBRAIN` | 16 | 16 | 2 | 38 | 2334 |
 | [Strix](https://offensive.agency/agent/strix) | `TOOL-STRIX` | 14 | 13 | 2 | 60 | 8080 |
-| [Xalgorix](https://offensive.agency/agent/xalgorix) | `RQ-OA-20261123-03` | 12 | 8 | 1 | 41 | 443 |
-| [CyberStrike](https://offensive.agency/agent/cyberstrike) | `RQ-OA-20261123-02` | 11 | 8 | 3 | 45 | 4096 |
-| [AutoCVE](https://offensive.agency/agent/autocve) | `RQ-OA-20261202-02` | 8 | 8 | 0 | 258 | 3000 |
-| [Decepticon](https://offensive.agency/agent/decepticon) | `RQ-OA-20261202-14` | 7 | 6 | 3 | 10 | 3000 |
-| [AIDA](https://offensive.agency/agent/aida) | `RQ-OA-20261202-08` | 5 | 5 | 0 | 12 | 31337 |
-| [BugTraceAI](https://offensive.agency/agent/bugtraceai) | `RQ-OA-20261123-04` | 5 | 4 | 2 | 11 | 8000 |
-| [Z3r0](https://offensive.agency/agent/z3r0) | `RQ-OA-20261202-11` | 4 | 4 | 0 | 7 | 8000 |
-| [ARTEX-CC](https://offensive.agency/agent/artex-cc) | `RQ-OA-20261202-05` | 3 | 2 | 2 | 4 | 9400 |
-| [Chufeng Agent Core](https://offensive.agency/agent/chufeng-agent-core) | sem registro | 3 | 3 | 0 | 4 | 8080 |
-| [Pentest-Swarm-AI](https://offensive.agency/agent/pentestswarm) | `RQ-OA-20261123-05` | 3 | 0 | 1 | 5 | 8777 |
-| [OpenHack](https://offensive.agency/agent/openhack) | sem registro | 2 | 0 | 1 | 2 | 443 |
-| [REDCELL](https://offensive.agency/agent/redcell) | `RQ-OA-20261202-16` | 2 | 2 | 0 | 5 | 80 |
-| [Vulnerator AI](https://offensive.agency/agent/vulnerator-ai) | `ECO-128` | 2 | 2 | 0 | 112 | 9100 |
-| [AIRecon](https://offensive.agency/agent/airecon) | `RQ-OA-20261202-13` | 1 | 0 | 0 | 2 | 8080 |
-| [AiScan-N](https://offensive.agency/agent/aiscan-n) | `RQ-OA-20261202-19` | 1 | 0 | 1 | 2 | 20000 |
-| [Heimdall](https://offensive.agency/agent/heimdall) | sem registro | 1 | 1 | 1 | 2 | 443 |
-| [LuaN1aoAgent](https://offensive.agency/agent/luan1aoagent) | `RQ-OA-20261202-15` | 1 | 0 | 0 | 3 | 8787 |
-| [Muteki](https://offensive.agency/agent/muteki) | `RQ-OA-20261202-10` | 1 | 1 | 0 | 6 | 3001 |
-| [NeuroSploit](https://offensive.agency/agent/neurosploit) | `RQ-OA-20261202-21` | 1 | 1 | 1 | 4 | 443 |
-| [NyxStrike](https://offensive.agency/agent/nyxstrike) | `RQ-OA-20261202-22` | 1 | 0 | 0 | 1 | 80 |
-| [sapper-v2](https://offensive.agency/agent/sapper-v2) | `RQ-OA-20261202-18` | 1 | 0 | 0 | 5 | 2333 |
-| [T3MP3ST](https://offensive.agency/agent/t3mp3st) | `RQ-OA-20261202-09` | 1 | 0 | 0 | 6 | 3333 |
-| [WormXGPT](https://offensive.agency/agent/wormxgpt) | `RQ-OA-20261202-04` | 1 | 1 | 0 | 4 | 3005 |
-| [AgenticPentest](https://offensive.agency/agent/agenticpentest) | `RQ-OA-20261202-12` | 0 | 0 | 0 | 3 |  |
-| [Bug Bounty Platform](https://offensive.agency/agent/bug-bounty-platform) | sem registro | 0 | 0 | 0 | 1 |  |
-| [Jiutouniao](https://offensive.agency/agent/jiutouniao) | `RQ-OA-20261202-20` | 0 | 0 | 0 | 0 |  |
-| [Ocellus](https://offensive.agency/agent/ocellus) | sem registro | 0 | 0 | 0 | 0 |  |
-| [open-kritt](https://offensive.agency/agent/open-kritt) | `RQ-OA-20261202-17` | 0 | 0 | 0 | 4 |  |
-| [PentestCode](https://offensive.agency/agent/pentestcode) | `RQ-OA-20261202-23` | 0 | 0 | 0 | 0 |  |
+| [Xalgorix](https://offensive.agency/agent/xalgorix) | `TOOL-XALGORIX` | 12 | 8 | 1 | 41 | 443 |
+| [CyberStrike](https://offensive.agency/agent/cyberstrike) | `TOOL-CYBERSTRIKE` | 11 | 8 | 3 | 45 | 4096 |
+| [AutoCVE](https://offensive.agency/agent/autocve) | `TOOL-AUTOCVE` | 8 | 8 | 0 | 258 | 3000 |
+| [Decepticon](https://offensive.agency/agent/decepticon) | `TOOL-DECEPTICON` | 7 | 6 | 3 | 10 | 3000 |
+| [AIDA](https://offensive.agency/agent/aida) | `TOOL-AIDA` | 5 | 5 | 0 | 12 | 31337 |
+| [BugTraceAI](https://offensive.agency/agent/bugtraceai) | `TOOL-BUGTRACEAI` | 5 | 4 | 2 | 11 | 8000 |
+| [Z3r0](https://offensive.agency/agent/z3r0) | `TOOL-Z3R0` | 4 | 4 | 0 | 7 | 8000 |
+| [ARTEX-CC](https://offensive.agency/agent/artex-cc) | `TOOL-ARTEX-CC` | 3 | 2 | 2 | 4 | 9400 |
+| [Chufeng Agent Core](https://offensive.agency/agent/chufeng-agent-core) | `TOOL-CHUFENG-AGENT-CORE` | 3 | 3 | 0 | 4 | 8080 |
+| [Pentest-Swarm-AI](https://offensive.agency/agent/pentestswarm) | `TOOL-PENTESTSWARM` | 3 | 0 | 1 | 5 | 8777 |
+| [OpenHack](https://offensive.agency/agent/openhack) | `TOOL-OPENHACK` | 2 | 0 | 1 | 2 | 443 |
+| [REDCELL](https://offensive.agency/agent/redcell) | `TOOL-REDCELL` | 2 | 2 | 0 | 5 | 80 |
+| [Vulnerator AI](https://offensive.agency/agent/vulnerator-ai) | `TOOL-VULNERATOR-AI` | 2 | 2 | 0 | 112 | 9100 |
+| [AIRecon](https://offensive.agency/agent/airecon) | `TOOL-AIRECON` | 1 | 0 | 0 | 2 | 8080 |
+| [AiScan-N](https://offensive.agency/agent/aiscan-n) | `TOOL-AISCAN-N` | 1 | 0 | 1 | 2 | 20000 |
+| [Heimdall](https://offensive.agency/agent/heimdall) | `TOOL-HEIMDALL` | 1 | 1 | 1 | 2 | 443 |
+| [LuaN1aoAgent](https://offensive.agency/agent/luan1aoagent) | `TOOL-LUAN1AOAGENT` | 1 | 0 | 0 | 3 | 8787 |
+| [Muteki](https://offensive.agency/agent/muteki) | `TOOL-MUTEKI` | 1 | 1 | 0 | 6 | 3001 |
+| [NeuroSploit](https://offensive.agency/agent/neurosploit) | `TOOL-NEUROSPLOIT` | 1 | 1 | 1 | 4 | 443 |
+| [NyxStrike](https://offensive.agency/agent/nyxstrike) | `TOOL-NYXSTRIKE` | 1 | 0 | 0 | 1 | 80 |
+| [sapper-v2](https://offensive.agency/agent/sapper-v2) | `TOOL-SAPPER-V2` | 1 | 0 | 0 | 5 | 2333 |
+| [T3MP3ST](https://offensive.agency/agent/t3mp3st) | `TOOL-T3MP3ST` | 1 | 0 | 0 | 6 | 3333 |
+| [WormXGPT](https://offensive.agency/agent/wormxgpt) | `TOOL-WORMXGPT` | 1 | 1 | 0 | 4 | 3005 |
+| [AgenticPentest](https://offensive.agency/agent/agenticpentest) | `TOOL-AGENTICPENTEST` | 0 | 0 | 0 | 3 |  |
+| [Bug Bounty Platform](https://offensive.agency/agent/bug-bounty-platform) | `TOOL-BUG-BOUNTY-PLATFORM` | 0 | 0 | 0 | 1 |  |
+| [Jiutouniao](https://offensive.agency/agent/jiutouniao) | `TOOL-JIUTOUNIAO` | 0 | 0 | 0 | 0 |  |
+| [Ocellus](https://offensive.agency/agent/ocellus) | `TOOL-OCELLUS` | 0 | 0 | 0 | 0 |  |
+| [open-kritt](https://offensive.agency/agent/open-kritt) | `TOOL-OPEN-KRITT` | 0 | 0 | 0 | 4 |  |
+| [PentestCode](https://offensive.agency/agent/pentestcode) | `TOOL-PENTESTCODE` | 0 | 0 | 0 | 0 |  |
 
 ## Como cada agente é reconhecido (consultas ONYPHE publicadas pelo rastreador)
 

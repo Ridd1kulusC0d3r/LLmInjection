@@ -2,6 +2,28 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Phase 3 data: IOC lifecycle, one STIX bundle, tool registry, regions, actor-incident links, BR/LATAM feeds, predictions, quality and product lines
+
+No new intelligence record was created from outside the repository. The only facts read from the web are the five radar feed URLs, read on 2026-12-21. TLP:CLEAR only; indicators stay defanged; no credentials or hashes were added.
+
+**IOC lifecycle.** The 172 rows of `detections/iocs/agentic-frameworks-historical.csv` gain `first_seen`, `last_seen`, `valid_until`, `status` and `dates_basis` (`scripts/ioc_lifecycle.py`, rules in `docs/IOC-LIFECYCLE.md`): IPs and URLs expire 90 days after last seen, domains 180, hashes never. Result on 2026-12-21: 165 active, 7 expired. MISP attributes carry `to_ids` only when active, plus `first_seen`/`last_seen` and a `llminjection:lifecycle` tag; the integrations payload gains `status`, `first_seen`, `last_seen`, `valid_until` and `to_block`.
+
+**One STIX 2.1 bundle.** `exports/stix/llminjection-agentic-cti.json` and `dist/llminjection-stix.json` are now the same bundle. Incidents are core `incident` objects (150); 196 indicators (172 IOCs with `valid_from`/`valid_until` and lifecycle labels, 24 Sigma rules linked to their detections); confidence from source reliability. `scripts/stix_validate.py` checks structure in `make check`; the OASIS validator returned 0 errors in one local run. An OpenCTI or MISP import was not run (procedure in `docs/STIX-IMPORT-TEST.md`).
+
+**Tool registry.** `data/tools.json` is the master record for every tool on the exposure tab: 34 new `TOOL-*` records, 43 in total, each with `dossier_slug` and `exposure_slug`; 41 carry `tier` and `malicious_use_evidence` (confirmed 7, single-source 2, not-found 32). Dossiers and `data/exposure/offensive-agency.json` store the `tool_id`. Checked by `scripts/check_tool_registry.py`.
+
+**Region vocabulary.** `regions` accepts only ISO 3166-1 alpha-2 codes or 13 region codes (`schemas/regions.schema.json`, `scripts/regions.py --check`). 22 campaigns and 37 incidents were migrated (59 invalid values to 0). CAMPAIGN-CL-CRI-1163-BRAZIL-FINANCE now carries BR and INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH carries MX. The Brazil/LATAM Panorama tables are generated (`scripts/build_panorama.py`: 17 campaigns, 13 incidents, 6 actors); Zscaler and PixRevolution moved from leads to promoted, and the PixRevolution queue item is marked promoted.
+
+**Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two links: REL-1100 (ACTOR-APT28 conducts INCIDENT-ATLAS-CS0044) and REL-1101 (ACTOR-KNAITHE conducts INCIDENT-ATLAS-CS0070), assessed, moderate. TeamPCP (twice) and JADEPUFFER were rejected (technique or name match only). `actors-by-country.json` incident counts: CN 1, RU 1.
+
+**Brazil and Latin America feeds.** Five radar feeds added with Portuguese or Spanish keyword lists: CERT.br, Banco Central do Brasil news and press notes, EcuCERT and RNP (35 enabled feeds). Eleven national CERTs and authorities with no working feed (CTIR Gov, ANPD, Febraban, CSIRT Chile, ColCERT, CERTuy, CERT-MX, CERT.ar, PeCERT, CERT-PY, CSIRT Panamá) are queued as `RQ-LATAM-FEED-20261221-01` to `-11`, `original_read: false`.
+
+**Prediction registry.** `data/predictions.json` registers 16 forward-looking judgments already published (11 from tool dossiers, 5 from LLMI-RI-2026-11-20 section 21), all open, each citing its origin text; `scripts/calibration.py` writes `data/calibration.json` (Brier score and ICD 203 buckets, empty until something resolves; first due 2027-02-18).
+
+**Data quality.** `data/quality.json` (`scripts/data_quality.py`): 633 records, 68.7% single-source, 70.3% single-publisher, top five publishers 25.7% of 962 citations, 29.9% orphans (146 vulnerabilities, 34 tools), 2 tools without `malicious_use_evidence`, 7 expired indicators and none still active.
+
+**Product lines.** `scripts/build_product_lines.py` renders a 24-hour flash alert, a weekly brief by PIR and quarterly key judgments, using only judgments already published. Example editions: `reports/flash/2026-12-21-vuln-vite-cve-2026-140097.md`, `reports/weekly/2026-W51.md`, `reports/quarterly/2026-Q4.md`.
+
 ## 2026-12-21 — Daily digest 2026-12-21
 
 Ten candidates from digest `LLMI-20261221` (`intake/digests/2026-12-21.json`) were imported into the research queue as `RQ-DIG-20261221-01..10`. Every promoted item was read again in the original on 2026-12-21. Items whose original could not be fetched stay in the queue.

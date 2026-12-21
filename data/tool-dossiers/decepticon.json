@@ -2,7 +2,7 @@
   "meta": {
     "slug": "decepticon",
     "name": "Decepticon",
-    "tool_id": null,
+    "tool_id": "TOOL-DECEPTICON",
     "hub_id": null,
     "diamond_id": null,
     "as_of": "2026-12-21",
@@ -11,7 +11,7 @@
     "dual_use": true,
     "malicious_use_evidence": "não encontrada",
     "tlp": "CLEAR",
-    "analyst_note": "Sem registro em tools.json (RQ-OA-20261202-14). Nenhuma fonte primária de uso em intrusão foi encontrada em 2026-12-21. Diferencia-se por embutir C2 (Sliver, Havoc) e foco em cadeia completa de red team. README, arquitetura, compose e changelog foram lidos como texto; nada foi executado."
+    "analyst_note": "Registro mestre em tools.json desde 21/12, tier B, sem relato de uso malicioso (RQ-OA-20261202-14). Nenhuma fonte primária de uso em intrusão foi encontrada em 2026-12-21. Diferencia-se por embutir C2 (Sliver, Havoc) e foco em cadeia completa de red team. README, arquitetura, compose e changelog foram lidos como texto; nada foi executado."
   },
   "bluf_pt": "Decepticon é um agente autônomo de red team em LangGraph, da BitterSecurity, que executa a cadeia inteira: reconhecimento, exploração, escalada, movimento lateral e C2 com Sliver e Havoc em contêineres. A pilha atual publica só em loopback e exige um escopo (RoE) legível por máquina antes da execução. Os poucos hosts expostos são, muito provavelmente, instalações de um painel Next.js antigo, já removido. Não há evidência de uso malicioso nas fontes consultadas. O risco para defensores é a combinação de agente autônomo com C2 pronto, que encurta a pós-exploração caso o projeto seja adotado por atores.",
   "bluf_en": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it.",

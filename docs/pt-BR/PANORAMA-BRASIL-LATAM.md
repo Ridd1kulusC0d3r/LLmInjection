@@ -2,23 +2,56 @@
 
 > Visão regional do LLMInjection, em português. Cada afirmação aponta para a fonte primária e separa **o que o relatório diz** de **o que ele não diz**. Em quase todos os casos, o uso de IA é **inferido** pelos analistas a partir de artefatos (nomes de arquivos, estilo de código, conversas vazadas), e não confirmado por registros do provedor do modelo.
 
-Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/actors.json`](../../data/actors.json). Filtre por região no [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/) (`BR`, `MX`, `EC`, `LATAM`).
+Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/actors.json`](../../data/actors.json). Filtre por região no [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/) (`BR`, `MX`, `EC`, `LATAM`, `SOUTH-AMERICA`). Os códigos de região seguem `scripts/regions.py`: ISO 3166-1 alfa-2 para países e códigos fixos para regiões.
 
 ## Resumo
 
-1. Há **três conjuntos de atividade** com evidência de IA em fontes primárias de 2026 visando o Brasil e a América Latina: BREEZE COMET (fraude em sistemas de pagamento no Brasil), SHADOW-AETHER-040 (governos, México) e CL-CRI-1131 (México e Equador).
-2. Nos três, a IA aparece **acelerando a produção de ferramentas ou a execução de comandos** (scripts de reconhecimento, validação de credenciais, implantação; no SHADOW-AETHER-040, um agente executando comandos sob supervisão). O relatório da Trend observa que a IA "não cria" vulnerabilidades nem falhas de configuração, e o acesso inicial relatado para o BREEZE COMET segue sendo força bruta de senhas e ligações se passando por suporte de TI.
+1. <!-- BEGIN data:latam-count -->
+Os dados têm **18 campanhas e 13 incidentes** marcados com uma região da América Latina (e 6 atores). Em 8 deles uma fonte mostra modelo ou agente em operação (`ai_role_basis: runtime-observed`); nos demais a IA é afirmada pela fonte, não demonstrada ou só um rótulo.
+<!-- END data:latam-count -->
+   As seções abaixo detalham os conjuntos com evidência de IA em fontes primárias: BREEZE COMET (fraude em sistemas de pagamento no Brasil), SHADOW-AETHER-040 (governos, México), CL-CRI-1131 (México e Equador), a operação agêntica contra fornecedores de ERP, e-CNPJ e Pix, e o BRA-01.
+2. Nesses conjuntos, a IA aparece **acelerando a produção de ferramentas ou a execução de comandos** (scripts de reconhecimento, validação de credenciais, implantação; no SHADOW-AETHER-040, um agente executando comandos sob supervisão). O relatório da Trend observa que a IA "não cria" vulnerabilidades nem falhas de configuração, e o acesso inicial relatado para o BREEZE COMET segue sendo força bruta de senhas e ligações se passando por suporte de TI.
 3. A defesa mais direta é **comportamental**: política de execução de scripts, detecção de iteração rápida de scripts e telemetria de agentes. Identificar texto "gerado por IA" não é um controle confiável.
 
 ## O que as fontes primárias afirmam
 
-| Conjunto | Região | Relatado em | Confiança no registro | Fonte |
-|---|---|---|---|---|
-| BREEZE COMET | Brasil | 2026-09-01 | confirmada (atividade) | [Google Threat Intelligence Group e Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/) |
-| SHADOW-AETHER-040 | México, América Latina | 2026-05-11 | alta | [Trend Micro](https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html) |
-| CL-CRI-1131 | México, Equador | 2026-09-03 | média | [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/) |
-| Operação agêntica contra fornecedores de ERP, e-CNPJ e Pix | Brasil | 2026-12-03 | média | [SpyCloud Labs](https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/) |
-| BRA-01: preparação contra o grupo Banco do Brasil e instituições de pagamento (rótulo ARTEX da Hunt.io) | Brasil | 2026-12-05 | baixa (fonte única) | [ARTEX Intel](https://artexintel.com/events/a-br-bb-opendir), relatando o pesquisador; análise da [SEC365](https://lnkd.in/dF6KGdty) |
+Tabela gerada a partir dos dados por `scripts/build_panorama.py` (não edite à mão). Evidência e confiança seguem `docs/TRADECRAFT.md`: a confiança é ICD 203 e cai para moderada quando há um único publicador.
+
+<!-- BEGIN data:latam-records -->
+| Registro | Região | Relatado em | Evidência | Confiança (ICD 203) | Papel da IA | Fonte |
+|---|---|---|---|---|---|---|
+| GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI) (`CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT`) | ZW, CD, EC, SZ, BW, AFRICA, LATAM | 2026-12-15 | observado | moderada | IA vista em operação | [Anthropic](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia) |
+| CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection (`INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11`) | SOUTH-AMERICA | 2026-12-10 | avaliado | moderada | IA vista em operação | [Group-IB](https://www.group-ib.com/blog/cybersuperman-ai-agent/) |
+| ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina (`INCIDENT-ATOS-ARTEX-LATAM-2026-12`) | BR, PY, AR | 2026-12-07 | avaliado | moderada | IA vista em operação | [Atos Threat Research Center](https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america) |
+| BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX) (`CAMPAIGN-ARTEX-BRA01-BB-OPENDIR`) | BR | 2026-12-05 | relatado | baixa | IA não demonstrada | [ARTEX Intel](https://artexintel.com/events/a-br-bb-opendir) |
+| Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives (`INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES`) | BR | 2026-12-04 | avaliado | moderada | IA afirmada pela fonte | [Ministério Público do Distrito Federal e Territórios](https://www.mpdft.mp.br/portal/comunicacao-menu/sala-de-imprensa/noticias/noticias-2026/18399-operacao-caritas-mpdft-denuncia-seis-pessoas-por-esquema-milionario-de-falsas-doacoes) |
+| Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud) (`CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC`) | BR | 2026-12-03 | avaliado | moderada | IA vista em operação | [SpyCloud Labs](https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/) |
+| Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research) (`INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION`) | BR | 2026-11-11 | demonstrado | moderada | IA não demonstrada | [Baguete](https://www.baguete.com.br/noticias/viaconnect-apresenta-pesquisa-sobre-ataques-a-socs-com-ia-em-evento-internacional) |
+| LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant) (`CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026`) | NORTH-AMERICA, SOUTH-AMERICA, ASIA-PACIFIC | 2026-11-02 | observado | moderada | IA afirmada pela fonte | [Google Threat Intelligence Group / Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models) |
+| CyberStrikeAI intrusions at education organisations in Africa and Latin America (`CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM`) | AFRICA, LATAM | 2026-11-02 | avaliado | moderada | só rótulo | [Kaspersky (Securelist)](https://securelist.com/cyberstrikeai-attacks/121715/) |
+| CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses (`CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS`) | BR, US | 2026-10-21 | observado | moderada | IA vista em operação | [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/crowdstrike-uncovers-new-agentic-ai-campaigns/) |
+| CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare (`CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE`) | AR | 2026-10-21 | observado | moderada | só rótulo | [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/crowdstrike-uncovers-new-agentic-ai-campaigns/) |
+| Mexico: network that used AI voice imitation of justices, governors and officials to extort is dismantled in Metepec (SSPC and Edomex prosecutors) (`INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10`) | MX | 2026-10-08 | observado | moderada | IA afirmada pela fonte | [Secretaría de Seguridad y Protección Ciudadana (Mexico)](https://www.gob.mx/sspc/prensa/sspc-y-fiscalia-edomex-desmantelan-grupo-delictivo-dedicado-a-suplantar-y-extorsionar-personas-publicas-de-relevancia-en-entidades-del-pais) |
+| Dark Clark: Russia-origin front think tank used ChatGPT for internal reporting and content aimed at Latin America (OpenAI Category 5) (`CAMPAIGN-OPENAI-DARK-CLARK-2026`) | AR, BO, PE, LATAM | 2026-10-08 | observado | moderada | IA vista em operação | [OpenAI](https://openai.com/index/disrupting-ai-enabled-false-front-operations/) |
+| CL-CRI-1163 phishing against Brazilian financial sector with LLM-generated scripts (`CAMPAIGN-CL-CRI-1163-BRAZIL-FINANCE`) | BR | 2026-09-03 | avaliado | moderada | IA afirmada pela fonte | [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/) |
+| CL-CRI-1131 LLM-assisted intrusions in Mexico and Ecuador (`CAMPAIGN-CL-CRI-1131`) | MX, EC | 2026-09-03 | avaliado | moderada | só rótulo | [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/) |
+| BREEZE COMET payment-system fraud in Brazil (`CAMPAIGN-BREEZE-COMET-PAYMENTS`) | BR | 2026-09-01 | observado | alta | IA afirmada pela fonte | [Google Threat Intelligence Group and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/) |
+| CNABHunter: tool that reads and rewrites Brazilian CNAB payment files, related to BraZetsu (no AI evidence) (`INCIDENT-BR-CNABHUNTER-2026-05`) | BR | 2026-08-31 | avaliado | moderada | IA não demonstrada | [Group-IB](https://www.group-ib.com/blog/brazetsu-ai-enhanced-iab-marketplace/) |
+| BraZetsu access-broker framework and Infected Marketplace (`CAMPAIGN-BRAZETSU-INFECTED-MARKETPLACE`) | BR, LATAM, ES | 2026-08-31 | avaliado | alta | IA afirmada pela fonte | [Group-IB](https://www.group-ib.com/blog/brazetsu-ai-enhanced-iab-marketplace/) |
+| Colombia: Ibagué call centres posing as US consulates altered faces and accents on video calls with AI; victims in seven countries (DIJIN-INTERPOL) (`INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07`) | CO, LATAM, US | 2026-07-12 | observado | moderada | IA vista em operação | [Policía Nacional de Colombia (DIJIN-INTERPOL)](https://www.policia.gov.co/noticia/cae-red-transnacional-en-ibague-que-estafaba-ciudadanos-7-paises-usando-inteligencia) |
+| Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update (`INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05`) | BR | 2026-05-19 | avaliado | alta | IA afirmada pela fonte | [Governo do Estado de São Paulo (Agência SP)](https://www.agenciasp.sp.gov.br/golpe-do-advogado-entenda-como-agia-a-quadrilha-presa-em-sao-paulo/) |
+| Banana RAT (SHADOW-WATER-063) and SmartRAT: PowerShell banking RATs that swap Pix QR codes (composite of two campaigns) (`CAMPAIGN-BR-BANANA-RAT-SMARTRAT-PIX-QR`) | BR | 2026-05-19 | avaliado | alta | IA afirmada pela fonte | [Trend Micro (TrendAI MDR)](https://www.trendmicro.com/en_us/research/26/e/banana-rat.html) |
+| SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers (`CAMPAIGN-SHADOW-AETHER-064`) | BR | 2026-05-11 | avaliado | moderada | IA afirmada pela fonte | [Trend Micro](https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html) |
+| SHADOW-AETHER-040 agentic intrusions against Latin American governments (`CAMPAIGN-SHADOW-AETHER-040`) | MX, LATAM | 2026-05-11 | avaliado | moderada | só rótulo | [Trend Micro](https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html) |
+| TCLBANKER: MAVERICK/SORVEPOTEL successor delivered in a trojanised 'AI Prompt Builder' installer (`INCIDENT-TCLBANKER-AI-PROMPT-BUILDER-LURE-2026-05`) | BR | 2026-05-07 | avaliado | baixa | IA não demonstrada | [Elastic Security Labs](https://www.elastic.co/security-labs/tclbanker-brazilian-banking-trojan) |
+| Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps (`INCIDENT-BR-OPERACAO-MIL-FACES-2026-04`) | BR | 2026-04-14 | observado | moderada | IA afirmada pela fonte | [Polícia Judiciária Civil de Mato Grosso](https://www5.sefaz.mt.gov.br/en/web/pjc/w/pol%C3%ADcia-civil-desarticula-grupo-criminoso-que-usava-ia-para-invas%C3%B5es-e-fraudes-eletr%C3%B4nicas) |
+| Single operator uses Claude Code and GPT-4.1 to breach nine Mexican government organisations (`INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH`) | MX | 2026-04-10 | observado | moderada | só rótulo | [Gambit Security](https://gambit.security/blog-posts/a-single-operator-two-ai-platforms-nine-government-agencies-the-full-technical-report) |
+| PixRevolution: Android RAT that swaps Pix recipient keys under a live remote operator (`INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03`) | BR | 2026-03-11 | avaliado | baixa | IA não demonstrada | [Zimperium zLabs](https://zimperium.com/blog/pixrevolution-the-agent-operated-android-trojan-hijacking-brazils-pix-payments-in-real-time) |
+| Russia-origin influence operations Fish Food, No Bell and Trolling Stone (OpenAI, February 2026) (`CAMPAIGN-OPENAI-RUSSIA-IO-FISH-FOOD-NO-BELL-TROLLING-STONE`) | ZA, GH, KE, AO, AR | 2026-02-25 | avaliado | moderada | IA vista em operação | [OpenAI](https://cdn.openai.com/pdf/df438d70-e3fe-4a6c-a403-ff632def8f79/disrupting-malicious-uses-of-ai.pdf) |
+| Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM (`CAMPAIGN-WATER-SACI-SORVEPOTEL-2025-12`) | BR | 2025-12-02 | avaliado | moderada | IA afirmada pela fonte | [Trend Micro](https://www.trendmicro.com/en_us/research/25/l/water-saci.html) |
+| Maverick: WhatsApp-spread Brazilian banking trojan written with AI help (`INCIDENT-MAVERICK-WHATSAPP-BANKER-2025-10`) | BR | 2025-10-15 | observado | moderada | IA afirmada pela fonte | [Kaspersky (Securelist)](https://securelist.com/maverick-banker-distributing-via-whatsapp/117715/) |
+| AI-built clones of Brazilian government sites collecting Pix payments (`CAMPAIGN-BR-GOV-GENAI-PIX-PHISHING`) | BR | 2025-08-05 | avaliado | moderada | IA afirmada pela fonte | [Zscaler ThreatLabz](https://www.zscaler.com/blogs/security-research/genai-used-phishing-websites-impersonating-brazil-s-government) |
+<!-- END data:latam-records -->
 
 ### BREEZE COMET (Google e Mandiant)
 
@@ -53,17 +86,17 @@ Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/a
 - **Não diz:** que esse dinheiro foi roubado. R$ 9,23 milhões é o valor dos pagamentos **consultados**. Uma transferência por um segundo banco estava roteirizada e ficou retida com `CONFIRMAR = False`, à espera de aprovação do operador; nenhuma transferência concluída aparece. Fornecedores, cooperativa e empresas não são nomeados.
 - **Para o defensor:** certificado e-CNPJ é credencial. Trate certificado e chave privada guardados por fornecedor de ERP como segredo de terceiro sob sua responsabilidade, monitore emissão de token Pix a partir de origem nova e leitura em massa de pagamentos recebidos, e revogue e reemita certificados expostos. A [central de inteligência](CENTRAL-INTELIGENCIA-AGENTICA.md) traz o caminho de ataque fase a fase.
 
+**Promovidos desde a versão anterior.** Dois itens que estavam em "Pistas não promovidas" já viraram registro: os sites do governo clonados com IA para golpes via Pix (Zscaler ThreatLabz, relatório primário lido em 20/11/2026, `CAMPAIGN-BR-GOV-GENAI-PIX-PHISHING`) e o PixRevolution (fonte primária Zimperium zLabs, não Recorded Future; `INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03`, confiança baixa e papel da IA não demonstrado: o relatório diz que o operador pode ser "um humano ou um agente de IA").
+
 ## Pistas não promovidas
 
 Itens abaixo ficam **fora dos dados** até haver fonte primária. Estão na fila de pesquisa do landscape.
 
 | Pista | Por que não foi promovida |
 |---|---|
-| Sites do governo brasileiro clonados com construtores de sites de IA para golpes via Pix (Zscaler ThreatLabz, ago/2025) | Conhecida apenas por cobertura secundária nesta pesquisa; relatório primário não verificado |
 | Fraude de identidade com deepfake em contas Gov.br e lavagem via Pix ([InSight Crime](https://insightcrime.org/news/ghost-riders-and-deepfake-doctors-inside-brazils-ai-driven-crime-surge/)) | Reportagem; casos específicos sem relatório técnico |
 | 80% dos brasileiros já viram deepfakes (Veriff, pesquisa Kantar, fev/2026, 1.000 respondentes) | Pesquisa de opinião de um fornecedor, não telemetria de ameaça |
 | 28 milhões de golpes Pix em nove meses de 2025 e alta de 126% em fraude com deepfake (Rio Times citando a Serasa Experian) | Números não conferidos nas fontes primárias (Serasa, Banco Central) |
-| PixRevolution, trojan Android contra o Pix com modelo "operador no circuito" (Recorded Future, 1º semestre de 2026) | O relatório levanta a possibilidade de um operador de IA; não a afirma |
 
 ## Do achado à defesa
 
@@ -78,8 +111,7 @@ Para organizações brasileiras que operam Pix, STR ou Boleto, o ponto prático 
 ## Lacunas e próximos passos
 
 - Localizar relatórios primários do Banco Central, da Febraban e da Serasa para os números de fraude com Pix e deepfake.
-- Verificar o relatório da Zscaler sobre sites clonados por IA e, se confirmado, registrar a campanha.
-- Avaliar o SHADOW-AETHER-064 (Trend, abril/2026) como registro próprio, depois de decidir como tratar a sobreposição reportada com BREEZE COMET.
+- O SHADOW-AETHER-064 já é registro próprio (`CAMPAIGN-SHADOW-AETHER-064`); a sobreposição reportada com BREEZE COMET continua sem fusão de rótulos.
 - Incluir ameaças recorrentes do ecossistema brasileiro de trojans bancários (por exemplo Casbaneiro e Guildma) apenas quando houver evidência de papel da IA.
 
 Correções e novas fontes são bem-vindas: veja [CONTRIBUTING.md](../../CONTRIBUTING.md).

@@ -18,11 +18,11 @@ import json
 import re
 import sys
 import urllib.parse
-from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cti_model  # noqa: E402
+import ioc_lifecycle  # noqa: E402
 from common import ROOT, load_data  # noqa: E402
 
 TYPES = ("sha256", "sha1", "md5", "ipv4", "ipv6", "domain", "url")
@@ -81,27 +81,32 @@ def check(cat: dict) -> list[str]:
 def build(with_links: bool = False) -> dict:
     cat = load_data("intel-integrations")
     IX = cti_model.Intel()
-    as_of = date.fromisoformat(load_data("diamond-model")["meta"]["as_of"])
+    as_of = ioc_lifecycle.repo_as_of()
+    life = {(r["file"], r["indicator"], r["source_id"]): r for r in ioc_lifecycle.load_all(as_of)}
     tools = cat["tools"]
     iocs = []
     for r in IX.iocs:
         value = refang(r["indicator"])
         if r["type"] not in TYPES:
             continue
-        lc = cti_model.ioc_lifecycle(r, as_of)
+        lc = life[(r["file"], r["indicator"], r["source_id"])]
         row = {"indicator": r["indicator"], "type": r["type"], "context": r["context"], "source_id": r["source_id"],
                "family": cti_model.ioc_family(IX, r), "status": lc["status"],
-               "last_seen": lc["last_seen"].isoformat() if lc["last_seen"] else None}
+               "first_seen": lc["first_seen"] or None, "last_seen": lc["last_seen"] or None,
+               "valid_until": lc["valid_until"] or None, "to_block": lc["status"] == "active"}
         if with_links:
             row["links"] = [{"tool": t["id"], "name": t["name"], "url": pivot_url(t["pivots"][r["type"]], value)}
                             for t in tools if r["type"] in t.get("pivots", {})]
         iocs.append(row)
     iocs.sort(key=lambda x: (TYPE_ORDER.get(x["type"], 9), x["family"], x["indicator"]))
     counts: dict[str, int] = {}
+    lifecycle: dict[str, int] = {}
     for x in iocs:
         counts[x["type"]] = counts.get(x["type"], 0) + 1
+        lifecycle[x["status"]] = lifecycle.get(x["status"], 0) + 1
     feed = json.loads((ROOT / "exports/misp-feed/manifest.json").read_text(encoding="utf-8"))
     return {"meta": {**cat["meta"], "ioc_as_of": as_of.isoformat(), "counts": counts,
+                     "lifecycle": dict(sorted(lifecycle.items())), "lifecycle_rules": "docs/IOC-LIFECYCLE.md",
                      "misp_events": [{"uuid": u, "info": e["info"], "date": e["date"]} for u, e in feed.items()]},
             "tools": tools, "platforms": [{**p, "how_en": p["how_en"].replace("{site}", cat["meta"]["site"]),
                                            "how_pt": p["how_pt"].replace("{site}", cat["meta"]["site"])} for p in cat["platforms"]],

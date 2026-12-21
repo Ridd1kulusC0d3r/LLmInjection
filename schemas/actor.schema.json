@@ -370,8 +370,10 @@
     },
     "regions": {
       "type": "array",
+      "uniqueItems": true,
+      "description": "ISO 3166-1 alpha-2 codes or region codes (schemas/regions.schema.json; checked by scripts/regions.py).",
       "items": {
-        "type": "string"
+        "$ref": "regions.schema.json"
       }
     },
     "summary": {

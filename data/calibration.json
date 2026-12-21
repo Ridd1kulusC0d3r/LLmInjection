@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "as_of": "2026-12-21",
+    "generated_by": "scripts/calibration.py",
+    "source": "data/predictions.json",
+    "method": "Brier score = mean of (forecast - outcome)^2 over resolved-true (1) and resolved-false (0) predictions; forecast = midpoint of the ICD 203 band. 0 is perfect; always answering 0.5 scores 0.25. Void predictions are not scored.",
+    "docs": "docs/PREDICTIONS.md"
+  },
+  "counts": {
+    "total": 16,
+    "open": 16,
+    "resolved-true": 0,
+    "resolved-false": 0,
+    "void": 0,
+    "overdue": 0
+  },
+  "brier": null,
+  "brier_resolved": 0,
+  "buckets": [
+    {
+      "term": "quase sem chance",
+      "band": "01-05%",
+      "forecast": 0.03,
+      "made": 0,
+      "resolved": 0,
+      "came_true": 0,
+      "observed_rate": null,
+      "within_band": null
+    },
+    {
+      "term": "muito improvável",
+      "band": "05-20%",
+      "forecast": 0.125,
+      "made": 0,
+      "resolved": 0,
+      "came_true": 0,
+      "observed_rate": null,
+      "within_band": null
+    },
+    {
+      "term": "improvável",
+      "band": "20-45%",
+      "forecast": 0.325,
+      "made": 1,
+      "resolved": 0,
+      "came_true": 0,
+      "observed_rate": null,
+      "within_band": null
+    },
+    {
+      "term": "chance equilibrada",
+      "band": "45-55%",
+      "forecast": 0.5,
+      "made": 3,
+      "resolved": 0,
+      "came_true": 0,
+      "observed_rate": null,
+      "within_band": null
+    },
+    {
+      "term": "provável",
+      "band": "55-80%",
+      "forecast": 0.675,
+      "made": 8,
+      "resolved": 0,
+      "came_true": 0,
+      "observed_rate": null,
+      "within_band": null
+    },
+    {
+      "term": "muito provável",
+      "band": "80-95%",
+      "forecast": 0.875,
+      "made": 3,
+      "resolved": 0,
+      "came_true": 0,
+      "observed_rate": null,
+      "within_band": null
+    },
+    {
+      "term": "quase certo",
+      "band": "95-99%",
+      "forecast": 0.97,
+      "made": 1,
+      "resolved": 0,
+      "came_true": 0,
+      "observed_rate": null,
+      "within_band": null
+    }
+  ],
+  "by_confidence": [
+    {
+      "confidence": "baixa",
+      "made": 3,
+      "resolved": 0,
+      "brier": null
+    },
+    {
+      "confidence": "moderada",
+      "made": 6,
+      "resolved": 0,
+      "brier": null
+    },
+    {
+      "confidence": "alta",
+      "made": 2,
+      "resolved": 0,
+      "brier": null
+    },
+    {
+      "confidence": null,
+      "made": 5,
+      "resolved": 0,
+      "brier": null
+    }
+  ],
+  "due": [
+    {
+      "resolve_by": "2027-02-18",
+      "open": 5
+    },
+    {
+      "resolve_by": "2027-03-31",
+      "open": 5
+    },
+    {
+      "resolve_by": "2027-06-30",
+      "open": 1
+    },
+    {
+      "resolve_by": "2027-12-31",
+      "open": 5
+    }
+  ],
+  "overdue": []
+}

@@ -46,6 +46,9 @@ FILES = [
     "stats.json",
     "actors-by-country.json",
     "release-notes.json",
+    "predictions.json",
+    "calibration.json",
+    "quality.json",
 ]
 
 

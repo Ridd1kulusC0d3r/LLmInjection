@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLMInjection region code (the `regions` items of actors, campaigns and incidents)",
+  "description": "An ISO 3166-1 alpha-2 country code, or one of the region codes. Enforced in plain Python by scripts/regions.py --check (CI has no jsonschema); the ISO list is ISO_3166_ALPHA2 in scripts/tradecraft.py.",
+  "$defs": {
+    "region_code": {"enum": ["GLOBAL", "LATAM", "SOUTH-AMERICA", "NORTH-AMERICA", "EUROPE", "AFRICA", "WEST-AFRICA", "MIDDLE-EAST", "ASIA-PACIFIC", "SOUTHEAST-ASIA", "EAST-ASIA", "SOUTH-ASIA", "CENTRAL-ASIA"]},
+    "iso_country": {"type": "string", "pattern": "^[A-Z]{2}$"}
+  },
+  "anyOf": [{"$ref": "#/$defs/region_code"}, {"$ref": "#/$defs/iso_country"}]
+}

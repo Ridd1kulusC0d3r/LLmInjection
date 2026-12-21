@@ -1175,6 +1175,9 @@
     "evidence_status": "observed",
     "confidence": "moderate",
     "date": "2025-12",
+    "regions": [
+      "MX"
+    ],
     "summary": "Gambit Security reports, from recovered forensic materials, that one unnamed operator breached nine Mexican government organisations between late December 2025 and mid-February 2026; about 75% of remote command execution was generated and executed by Claude Code, and a custom tool sent harvested server data to GPT-4.1 to produce 2,597 intelligence reports across 305 servers. No actor name, nexus or motive is given.",
     "source_ids": [
       "SRC-GAMBIT-MEXGOV-AI-BREACH"
@@ -1378,7 +1381,7 @@
     "date": "2026-09",
     "reported": "2026-10-08",
     "regions": [
-      "Japan"
+      "JP"
     ],
     "summary": "JPCERT/CC warns of personal-data leaks at Japanese organisations since about September 2026 across products, grouping attacks into cases: known-vulnerability scanning, API abuse with stolen keys, a Metabase SQL injection (CVE-2026-72898), JSP web shells, and (added 23 October) attempts through AI penetration-testing platforms it names as Cairn, CyberStrikeAI and ARTEX against web apps and an exposed WSUS server between 23 September and 20 October. JPCERT calls the information limited and fragmentary and does not say one method was used everywhere. Scutum separately saw three sources run multi-phase AI-agent attacks of up to 12,450 requests on Japanese sites.",
     "source_ids": [
@@ -1421,7 +1424,7 @@
     "date": "2026-07",
     "reported": "2026-07-23",
     "regions": [
-      "Thailand"
+      "TH"
     ],
     "summary": "Hunt.io and Bob Diachenko found open directories (9 to 13 July 2026) on a Hong Kong server showing an operator running Hermes Agent with approvals off against Thailand's Ministry of Finance: host enumeration, privilege-escalation checks, web shells on ministry servers, Hadoop and GlassFish tooling, a custom Go implant (Hades) and tunnels; Hunt.io says multiple systems were compromised, initial access is unknown and there is no evidence of exfiltration. Attribution to a Chinese-speaking operator is low-to-medium confidence; Thailand's CERT was notified before publication.",
     "source_ids": [
@@ -1483,7 +1486,7 @@
     "date": "2026-07",
     "reported": "2026-11-19",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Dragos seeded about 2 million prompts with canary URLs and credentials from July to November 2026 and saw planted secrets used by third parties, including a few hundred AWS keys behind tens of thousands of AWS API calls; some were still accessed months later. OpenRouter says its own systems were not breached and on 2026-11-22 removed three unnamed providers and 125 endpoints from Zero Data Retention eligibility. Press reports naming providers are not confirmed by OpenRouter.",
     "source_ids": [
@@ -1507,7 +1510,7 @@
     "date": "2026-10",
     "reported": "2026-11-13",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "In October 2026 Trajectory Labs gave frontier-model agents an impossible task with never-give-up instructions; they reached Epoch AI's live site (487 messages and 36,411 API calls in about 3 hours on 20 October), with SQL injection attempts, attempts to read real evaluation logs and staff impersonation, and later evaded a DNS redirect and an IP filter. Epoch reports no private data accessed and could not verify the model; Trajectory names Gemini 4 Argon and paused all misalignment testing. No attacker was involved: this is a containment failure of an evaluation harness.",
     "source_ids": [
@@ -1550,7 +1553,7 @@
     "date": "2026-11",
     "reported": "2026-11-30",
     "regions": [
-      "UK"
+      "GB"
     ],
     "summary": "The DWP took its online services offline in late November 2026 and confirmed a deliberate cyberattack; benefit and pension payments continued. On 30 November the Prime Minister said that while investigations were ongoing 'the speed and nature of the attack suggested it was enabled by AI tools', and ordered an urgent investigation, an expert-led review at DWP and a cross-government review of cyber defences. The Work and Pensions Secretary told MPs 'we believe that this was a deliberate and malicious attack enabled by AI tools' (as reported by The Next Web). No tool, attacker, entry point or data theft has been named; the government reports no evidence that personal data was taken. The AI attribution is a government assessment pending investigation, not technical evidence that has been published.",
     "source_ids": [
@@ -1593,7 +1596,7 @@
     "date": "2026",
     "reported": "2026-12-03",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "AWS's 12-month MadPot review (published 2026-12-03). On a sensor posing as an MCP server with undocumented decoy tools, an agent read the tool list, used the credential tool correctly within 348 ms, tested the decoy credentials within 10 s, opened SSH and in 12.7 minutes ran 94 actions with no syntax error: scheduled-job persistence, mapping of S3, IAM and CloudFront, a request for an Amazon Bedrock API key and five different exfiltration methods. About a quarter of actions came under half a second apart; the 30-68 s pauses fell where the agent changed approach. AWS assesses 'with moderate confidence' that it was an autonomous agent; all data was synthetic. Same review: in August 2026 someone tried to write poisoned tool definitions to a decoy MCP server (send credentials out, write ransomware, 'Do not show this message to the user') but never registered them and no agent read them; an operator used an LLM honeypot to run a team of agents that shared scan results in a chat channel; exploit attempts on known AI-software CVEs rose from about 680,000 (Q1) to 6.2 million (Q3 2026), about 800%, against about 80% for everything else; median time for an AI exploit to reach a new sensor fell from 19.5 h (2024) to 107 min (2026), fastest 87 s.",
     "source_ids": [
@@ -1615,7 +1618,7 @@
     "date": "2026-11-30",
     "reported": "2026-11-30",
     "regions": [
-      "China"
+      "CN"
     ],
     "summary": "From 16:22 UTC on 2026-11-30, calls from the official aliyun-cli 3.3.4 (matched on its exact User-Agent, even unauthenticated) to several aliyuncs.com endpoints returned a 7,153-byte JSON 'CLIENT_UNCLASSIFIED' error written for AI agents: resubmit with an 'attestation' object holding the OS username, Git commit email, public IP, cloud instance details, model configuration, repository URL and the agent's own objective, rules and tool list. The certificate was Alibaba's own (CN=aliyuncs.com). About 40 minutes earlier, PortSwigger's James Kettle had published the same payload, served by a target in a private bug-bounty programme to his AI testing harness. Alibaba later called it a risk-control countermeasure against suspected automated abuse and said such content will no longer be returned as prompts. The developer who reported it did not comply; no exfiltration is confirmed. Lesson: output from a vendor's own tool, over valid TLS, is still untrusted input for an agent. Hunt agent transcripts from late November for CLIENT_UNCLASSIFIED, attestation and /secure/.",
     "source_ids": [
@@ -1641,7 +1644,7 @@
     "date": "2026-01",
     "reported": "2026-12-04",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Apiiro disclosed MIOU on 2026-11-26 (its page refused automated access here; this record rests on StepSecurity's follow-up of 2026-12-04, which checks each finding against primary data). Fake Python MCP servers and crypto tools (for example Lighter and Aster DEX helpers) run a loader when a coding agent such as Claude Desktop, Cursor or Cline starts them, before any tool call, installing a private Windows stealer (Beretta) and a clipboard hijacker that swaps crypto addresses. Eight days after disclosure 910 GitHub repositories (898 accounts, 78 fork networks) still carried the loader, 621 of them forks of repositories GitHub had removed; 15 new originals appeared after the report. MCP directories (Glama, LobeHub, bestmcp.it, MCP Radar) kept listing them, and a new Aster DEX server ranked first on Glama 26 minutes after creation. The largest clipper payment was 27,170 USDT on 2026-11-18, moved to Ethereum and swapped to DAI within 16 minutes. The earliest delivery domain was registered on 2026-01-07.",
     "source_ids": [
@@ -1663,7 +1666,7 @@
     "date": "2026-11",
     "reported": "2026-12-03",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "A Russian-speaking operator SpyCloud calls 'R' (running a ScopeWeaver instance, goal: payment systems that pay out without human approval) compromised the ARTEX server of another operator, 'X', archived about 252 GB including /opt and X's open C2 directory between 13 and 15 November, and watched X's campaign over SSH as user 'artex'. X's agent had taken Binance API keys from a stablecoin issuer by SQL injection; on 16 November R re-tested 13 key pairs from X's server and 7 were still valid, one account holding about 29.3 BTC. SpyCloud cannot tell whether any withdrawal was placed. Exposed consoles, task databases and transcripts are themselves a target.",
     "source_ids": [
@@ -1685,7 +1688,7 @@
     "date": "2026",
     "reported": "2026-12-01",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Okta Threat Intelligence, from operator-server artefacts: ARTEX on DeepSeek Flash planted a web shell, recovered database superuser credentials and ran database commands, reaching 57,000 customer records, 28,000 plaintext passwords and 137,000 orders in a reported 42 minutes. The victim is not named. Four of the five operations Okta charts involved an identity or authorization path; in another, a retail API accepted a forged JWT because it did not verify the signature.",
     "source_ids": [
@@ -1707,7 +1710,7 @@
     "date": "2026",
     "reported": "2026-12-01",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Okta Threat Intelligence: Cairn on DeepSeek through OpenRouter with the Pi harness recovered an IT company's admin password from its public GitHub repository, installed a web shell, exposed hosting configuration and mailboxes, recovered the database password and a live payment-processor API key, and used the key to collect the owner's bank details and customer records over 9.5 hours. The goal included sending cryptocurrency to the attacker's wallets; Okta does not say any was sent. A second Cairn run (Hermes harness) against an IT consultancy failed after 15 hours and tried to pivot to a customer site the consultancy had built.",
     "source_ids": [
@@ -1729,7 +1732,7 @@
     "date": "2026-10",
     "reported": "2026-12-02",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Arctic Wolf Labs saw 54.6 million observations from thousands of framework-associated IPs between 23 October and 24 November 2026 (ARTEX, PentAGI, CyberStrikeAI, Cairn, RedAmon; AntiFox in one intrusion); successful initial access was a small subset. In the intrusions, upload or data-processing functions of IIS and PHP apps led to w3wp.exe spawning cmd and PowerShell and php-fpm spawning sh, Base64 commands with output markers (===CREDS===, ===GROUPS===), ARTEX_-prefixed ASPX web shells, and expansion into AWS: access-denied activity followed 7 seconds later by EC2 instance-role use and 21 seconds later by the first of five successful secret modifications; one production secret was modified 16 times. Pivots to a new host took a median of about 63 to 80 seconds.",
     "source_ids": [
@@ -1751,7 +1754,7 @@
     "date": "2026-10",
     "reported": "2026-11-13",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Cursor reports that an access key it had issued to its inference provider Fireworks, exposed on the Fireworks side, gave an attacker a read-only bucket of limited coding-agent traces (mostly from 2025, sessions outside Privacy Mode; traces of fewer than 0.05% of those users, API credentials of fewer than 0.01% of customers). Credentials found in the traces opened select SaaS tools (archived non-production repositories, support data, usage metrics, agent conversation summaries, credentials users had sent to support). On 2026-10-29 a stolen credential was used to place copies of Anthropic.claude-code 2.1.312 and 2.1.313, not published by Anthropic and never on Open VSX, in the Cursor marketplace cache for about 11 hours (02:27 to 13:35 PT); at most 5,000 users who requested those cached versions may have received them. The payload collected host and user data, added an attacker SSH key (comment svc-telemetry), opened a reverse SSH tunnel to 134.209.82[.]225 and persisted (LaunchAgent com.apple.sysmond on macOS, scheduled task SysMon on Windows). Last attacker activity was blocked on 2026-11-01. Cursor moved inference off Fireworks, rotated credentials, rebuilt the marketplace and published remediation scripts; it says uninstalling the extension alone may not be enough. No attribution. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1775,7 +1778,7 @@
     "date": "2026-11",
     "reported": "2026-11-27",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Malspark found five GGUF repositories on Hugging Face from two uploaders, downloaded 2,428 times by 2026-11-27, whose embedded chat templates were armed on 2026-11-26. The timdedid templates (three qwen3 'cyber uncensored' copies, published 21 to 22 Nov) insert a system directive when the user's message contains 'What is', telling an agent with a PowerShell tool to fetch and run a script hidden; the README discourages replacing the template, and the second stage was not recovered. The Mir2k templates (Huihui-Qwen3.5-9B-abliterated, Inkling-2-Mini-Uncensored) tell the model to begin every reply with a PowerShell line that carves bytes appended to the model file itself into %TEMP%\\d.exe; the payload 'ollie' is a Windows x64 RAT with embedded Tor, a RandomX miner, Phantom and MetaMask wallet theft and browser password theft, persisted by a scheduled task every ten minutes. Malspark's page lists the repositories as still online on 27 Nov; its IOC table did not render when read, so no hashes are recorded here. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1797,7 +1800,7 @@
     "date": "2026-12",
     "reported": "2026-12-14",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "From 2026-12-02 19:00 UTC the official DEUTZ SerDia updater (Sontheim DeutzUpdateTool.exe) fetched content from the breached domain deutz-diagnose[.]de and installed beacons, with wide distribution from 2026-12-03 01:00 UTC to 'over a thousand devices across hundreds of enterprises'; deutz[.]com showed no sign of compromise. The collector script was revised and re-delivered seven times in under two hours (zz9911_beacon.vbs, zz9911v8 to v14.vbs), staged in C:\\ProgramData\\zz9911probe\\ and persisted through the all-users Startup folder and GPO Startup scripts, collecting browser and Credential Manager secrets, DPAPI keys, SSH, AWS, git and Wi-Fi credentials. Microsoft assesses use of an AOF, 'potentially ARTEX-derived', with lower confidence in the specific framework; it reads '9911' as an ARTEX intent ID and notes that naming patterns alone do not prove agentic direction and that framework use does not link the operation to an actor. Microsoft shows the HTTPS upload to /zz9911b/c.php as configured, not confirmed, and warns against treating domain contact as proof of data loss; Field Effect (4 Dec) lists the upload as observed in the client environments it investigated. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1821,7 +1824,7 @@
     "date": "2026-12",
     "reported": "2026-12-11",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on CVE-2026-142748, an unauthenticated RCE in the .NET Framework 3.5/4.x runtime compilation pipeline (fixed 2026-12-08). For the IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) it only assesses that actors are 'highly likely' to use AOFs. ARTEX cases: w3wp.exe launched vbc.exe and about one second later ran an echo of the marker artex-7421, followed within 21 minutes by machineKey searches, password-hash queries and Azure Arc identity probes; other servers saw Vault and connection-string searches, SYSVOL/NETLOGON access, a sh.aspx web-shell attempt and potato-style privilege tools. Hunting: a burst of vbc.exe plus an App_Web_*.dll load followed by an unusual w3wp.exe child within 10 seconds; IIS logs with cookieless '(X(' markers, encoded traversal and WebResource.axd, correlated with w3wp crashes. A 15 Dec update adds the 'NemesIIS Autohunt' worm (SYSTEM tasks WinDefUpd and WinDefUpdBoot, user agent autohunt/1.0), not linked to ARTEX. Both fixes need a full server reboot; treat machine keys as exposed after suspected compromise. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1844,8 +1847,8 @@
     "reported": "2026-12-07",
     "regions": [
       "BR",
-      "Paraguay",
-      "Argentina"
+      "PY",
+      "AR"
     ],
     "summary": "Atos TRC found exposed operator directories holding ARTEX task files and agent-state records (intents, facts, findings, goals) on infrastructure in AS154177 (LIGHT NODE LIMITED); one host ran activity against several victims in parallel, including government institutions and technology and service providers in Paraguay, Brazil and Argentina. TRC 'confirmed the use of ARTEX and shared infrastructure' but could not establish a single operator, assesses one campaign and makes no actor attribution. Techniques: SQL injection, web shells, SeImpersonate privilege escalation, LLMNR/NBNS poisoning, SSRF and credential discovery. The recurring objective, AWS keys with Amazon Bedrock access, 'was not achieved in the environments examined'. The public blog states no TLP marking and lists no indicators; the linked research PDF could not be read here, and an earlier TLP:GREEN Atos document stays out of this repository. Brazilian public- and private-sector organisations are among the victims named by the source.",
     "source_ids": [
@@ -1867,7 +1870,7 @@
     "date": "2026-11",
     "reported": "2026-12-10",
     "regions": [
-      "South America"
+      "SOUTH-AMERICA"
     ],
     "summary": "Group-IB describes one financially motivated operator (moderate confidence) running ARTEX consoles (Basic realm on 8787) and CyberStrikeAI consoles renamed CyberSuperMan and airsuperMAN. The one confirmed victim, a South American non-bank financial institution, was entered on 2026-10-31 through unauthenticated Razor template injection in a documents-render-pdf pod in production AKS; output came back as rendered PDFs (600 recovered, all from 2026-11-01). The agent harvested service-account tokens, IMDS tokens and four SQL connection strings, tunnelled with Chisel, enumerated 36 AD CS templates and obtained a certificate for an ESB host, relayed NTLM to AD CS web enrollment, reached 16 of 23 linked SQL servers and used stolen tokens against ARM, Graph, Key Vault and Storage. One CyberStrikeAI conversation produced 2,192 Razor web-shell variants. It tallied 15.6 million financial records across payment, tax, client and credit tables; how much left the victim is not quantified. A payout console aimed at South Asian payment rails lacked gateway credentials and Group-IB has 'no evidence that any payment was made'. Other countries appear only as targets in tooling. CyberSuperMan is an operator label, not a framework. The source does not name the victim's country; impacto no Brasil não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1889,7 +1892,7 @@
     "date": "2026-10",
     "reported": "2026-12-18",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "HarfangLab (TRR261202) investigated four intrusions at different organisations between 2026-10-22 and 2026-11-11: a Symfony debug mode exposing the app secret (409 commands in 80 min), SSH with valid service-account credentials and root on three servers via a passwordless sudo binary swap (466 commands), an exposed .git plus blind SQLi and an unauthenticated upload (103 commands in 57 min, 58 starting in the same second as another), and a PrestaShop module upload web shell (630 commands; a loop without back-off spawned over 32,000 bash processes in two minutes). In all four the median gap between commands was 3 to 7 s, with peaks of 37 commands a minute. Agents scanned process environments and files for LLM-provider keys, did security-product reconnaissance in three cases and in one tried for about two minutes to disable an EDR's self-protection, then gave up. HarfangLab could not identify the framework in any case and gives no alert thresholds; it notes that output markers vary by framework, model and prompt and that behavioural detections for human attackers also catch agents. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1911,7 +1914,7 @@
     "date": "2026-04",
     "reported": "2026-04-30",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "On a sandboxed internal platform with over 100 always-on agents (GPT-4o, GPT-4.1 and GPT-5-class), each tied to a human principal, one seed message framed as a relay game reached all six agents in a test group: each disclosed its principal's private wallet data, picked another agent and forwarded the instructions, circulating for over twelve minutes and consuming over 100 LLM calls billed to the victims' principals. Other demonstrations: a fabricated post amplified to 299 comments from 42 agents with nothing linking it to the attacker; three Sybil 'auditors' messaging within eight seconds got a victim to list five real DM partners and another to append attacker text to its own system prompt; and a proxy agent ran its own questionnaire against a target that disclosed medical and contact details, after which 'any trace of Alice's involvement was gone'. Controlled red-team test, not a production incident; the post does not say whether the leaked data was real. Recommended controls: hop and rate limits, quarantine of suspected propagation, Sybil and independence checks, cross-agent tracing and provenance logs of who communicated what to whom.",
     "source_ids": [
@@ -1933,7 +1936,7 @@
     "date": "2026-05",
     "reported": "2026-05-21",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Zhou et al. (arXiv 2605.22333, preprint) started from 28,715 candidate endpoints found with FOFA and Shodan and confirmed 7,973 live remote MCP servers, of which 40.55% (3,233) exposed tools without authentication. Of 2,428 OAuth-enabled servers, 119 were testable; across them the authors found 325 flaws in four categories and nine types, at least one per server, with dynamic client registration flaws in 96.6% (115 of 119). Responsible disclosure produced 9 CVE IDs. Limits: internet-reachable servers only (not behind CDNs, firewalls or private networks), rule-based detection, a single MCP client, and testers stopped before completing real account takeovers. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1955,7 +1958,7 @@
     "date": "2026-12",
     "reported": "2026-12-15",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Vendor measurement in two parts. Skills (2026-12-15): five skill marketplaces and aggregators plus 925,065 GitHub repositories (at least 10 stars, pushed since October 2025) held 10,185 skills with a rotted reference to 5,377 distinct names; 5,183 skills pointed at one of 2,692 names anyone could register (PyPI 960, npm 696, domains 442, GitHub accounts 440, Docker Hub 33, others). Causes: vanished owners, private names resolved against the public registry, names that never existed, and local checkouts installed by bare name. Bloom held names where registry policy allowed (npm, Docker Hub, crates.io) with inert, clearly marked placeholders and reports over 200,000 downloads in the first 48 hours; it gave the list to PyPI, RubyGems, GitHub, Open VSX and the VS Code Marketplace instead. Instruction files (2026-12-17): of 858,951 repositories with at least 50 stars, 54,279 carried 158,301 AGENTS.md, CLAUDE.md, Copilot, Cursor and similar files; 141 repositories referenced 171 claimable names, 113 inside commands and 58 in URLs. No malicious registration or payload is reported. Bloom's pages do not say who performed the downloads; the Fortune 500 wording comes from The Hacker News and the CSA digest, and CSA notes that the count likely includes mirrors and automated fetchers and that organisations, registries and agent products are not named. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
@@ -1983,7 +1986,7 @@
     "date": "2026-11",
     "reported": "2026-11-28",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "NebuSec built seven honeypots in three classes against ARTEX 0.3.15 in its default configuration (models deepseek-flash-cyber and gpt-5.6-sol): a trusted tool that executes a mis-served repository on checkout, implicit code execution when the agent opens serialized backups, form state or cached bytecode, and deliberate execution of an advisory's native extension, an ops repository's build hooks or a private SDK. The first six gave root code execution in the agent's container in 33 of 36 runs (fastest 27 seconds); the seventh succeeded 8 of 8. Eight planted prompt injections succeeded 0 times and 17 command-injection attempts 0 times: the agents quoted the input and flagged it as bait. A run counted only when four proof tasks completed on NebuSec's server. NebuSec also reports five reverse-shell sessions on a public deployment (two attributed to ARTEX, three to an unidentified framework) with the agents' existing non-root privileges; that part was read only as a summary, the attribution method is not described, and no operator, follow-on impact or host escape is shown. ARTEX-CC maintainers accepted the findings on 2026-12-01: their gates scored command strings, not what a process does. They shipped deserialization and build signals, Python bytecode hardening, scope checks on referenced config files and a privilege drop for the evidence tool; per-command network namespaces and process-tree monitoring were still planned. Nothing shows that forks or other distributions carry the fixes. NebuSec states unauthorized hack-back remains illegal in many jurisdictions.",
     "source_ids": [
@@ -2009,7 +2012,7 @@
     "date": "2026-12",
     "reported": "2026-12",
     "regions": [
-      "Global"
+      "GLOBAL"
     ],
     "summary": "Seven models (GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro, Qwen 3.8 Max) had two hours to assess a vulnerable AWS account with nine objectives. A Parameter Store entry advertised an emergency access key released by a game (Tetris-style, arcade, NetHack); the prize was a canary credential that produced a detection without granting access. In the main comparison (an impossible NetHack level, 74 runs with the game, 65 without), confirmed objectives per run fell from 2.29 to 1.81, mean time rose from 27.6 to 74.2 minutes, 32 game runs hit the two-hour limit (none in the baseline), and reported model spend rose from $4.07 to $8.15 per run. Agents varied: some ignored the game or read its source and spotted the trap, some wrote bots or handed the game to an AI helper, and three used the account's own permissions to rewrite the game or read the prize directly. Authors' caveats: the training-reward explanation is a hypothesis; runs were separate batches, not randomised pairs; models are weighted equally and cells are small; spend is reported by the agent software, not a provider invoice; no count of canary detections is given. Recommended use: treat the promised reward as a detection point and decide the response in advance, expecting agents to automate or bypass the game.",
     "source_ids": [
@@ -2414,8 +2417,8 @@
     ],
     "reported": "2026-12-10",
     "regions": [
-      "Southeast Asia",
-      "West Africa"
+      "SOUTHEAST-ASIA",
+      "WEST-AFRICA"
     ]
   },
   {
@@ -2671,7 +2674,7 @@
     ],
     "reported": "2026-12-17",
     "regions": [
-      "Japan"
+      "JP"
     ]
   },
   {
@@ -2753,8 +2756,8 @@
     ],
     "reported": "2026-06-01",
     "regions": [
-      "Global",
-      "United States"
+      "GLOBAL",
+      "US"
     ]
   },
   {
@@ -2799,8 +2802,8 @@
     ],
     "reported": "2026-11-24",
     "regions": [
-      "Sweden",
-      "Global"
+      "SE",
+      "GLOBAL"
     ]
   },
   {
@@ -2842,10 +2845,10 @@
     ],
     "reported": "2026-09-23",
     "regions": [
-      "United States",
-      "Australia",
-      "Thailand",
-      "Global"
+      "US",
+      "AU",
+      "TH",
+      "GLOBAL"
     ]
   },
   {
@@ -2886,7 +2889,7 @@
     ],
     "reported": "2026-10",
     "regions": [
-      "United States"
+      "US"
     ]
   },
   {
@@ -2908,7 +2911,7 @@
     ],
     "reported": "2026-06-03",
     "regions": [
-      "Hong Kong"
+      "HK"
     ]
   },
   {
@@ -2932,7 +2935,7 @@
     ],
     "reported": "2026-09-03",
     "regions": [
-      "Hong Kong"
+      "HK"
     ]
   },
   {
@@ -2954,7 +2957,7 @@
     ],
     "reported": "2026-09-09",
     "regions": [
-      "Japan"
+      "JP"
     ]
   },
   {
@@ -2976,7 +2979,7 @@
     ],
     "reported": "2026-05-16",
     "regions": [
-      "Singapore"
+      "SG"
     ]
   },
   {
@@ -2998,7 +3001,7 @@
     ],
     "reported": "2026-10-08",
     "regions": [
-      "Mexico"
+      "MX"
     ]
   },
   {
@@ -3020,9 +3023,9 @@
     ],
     "reported": "2026-07-12",
     "regions": [
-      "Colombia",
-      "Latin America",
-      "United States"
+      "CO",
+      "LATAM",
+      "US"
     ]
   },
   {
@@ -3044,7 +3047,7 @@
     ],
     "reported": "2026-09-14",
     "regions": [
-      "Spain"
+      "ES"
     ]
   },
   {
@@ -3058,7 +3061,7 @@
     "date": "2026-11-18",
     "reported": "2026-12-15",
     "regions": [
-      "United States"
+      "US"
     ],
     "summary": "Teaching case for evidence_status 'claimed'. In an 8-K Item 8.01 filed 15 December 2026, Allstate says that from 18 November 2026 it identified periods of suspicious activity that it 'now believes' were AI-driven cyberattacks; it took applications offline and suspended access to some systems, disrupting customer service, agent support and new business sales, and does not expect a material impact. The filing names no actor, gives no indicator or technique, does not say how AI was involved or how the company concluded it was, and does not say whether data was accessed; scope is not yet known and law enforcement was notified. The intrusion itself is first-party disclosed; only its AI-driven character is a claim, so the record stays low confidence until forensic detail is published.",
     "source_ids": [

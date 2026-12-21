@@ -40,7 +40,7 @@ Additional `incident` objects represent observed incidents, research artifacts a
 
 Current relationships include:
 
-- `conducts`: actor → campaign;
+- `conducts`: actor → campaign or incident;
 - `uses`: campaign/incident → technique;
 - `uses-model-family`: campaign → model family;
 - `demonstrates`: incident/research case → technique;

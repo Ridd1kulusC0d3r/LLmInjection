@@ -7,7 +7,7 @@ not registered yet. Manual in Portuguese: [docs/radar/manual.html](radar/manual.
 
 ```text
 data/radar-feeds.json ──► scripts/source_radar.py ──► data/radar.json ──► site: static/radar.html, radar.json, radar.xml
-  30 enabled feeds          fetch · AI gate · dedupe      rolling 45 days       review PR first (automation/source-radar)
+  35 enabled feeds          fetch · AI gate · dedupe      rolling 45 days       review PR first (automation/source-radar)
   8 parked feeds            tags · score · discovery      reports/intake/radar-latest.md
 ```
 
@@ -62,6 +62,19 @@ It cannot create or change actors, campaigns, incidents, vulnerabilities, relati
 cannot add a source to `data/sources.json`. A discovered source is a candidate: grade it with
 [Source grading](SOURCE-GRADING.md) before it is cited. New GitHub repositories are not vetted; several "jailbreak"
 repositories are known malware lures, so read them in a sandbox, never run them.
+
+## Brazil and Latin America feeds
+
+Five feeds cover Brazil and Latin America (F3-19, verified 2026-12-21): CERT.br news, Banco Central do Brasil news
+and press notes, EcuCERT and RNP. They publish in Portuguese or Spanish and mostly on topics other than AI, so each
+carries its own `keywords` list (Portuguese or Spanish terms such as "inteligência artificial", "deepfake",
+"golpe com IA"), which replaces the English strong terms for that feed. RNP uses a narrower list without the bare
+acronym "IA", because the wide list let funding calls and supercomputer news through.
+
+National CERTs and authorities with no working feed on that date (CTIR Gov, ANPD, Febraban, CSIRT Chile, ColCERT,
+CERTuy, CERT-MX, CERT.ar, PeCERT, CERT-PY, CSIRT Panamá) are in `data/research-queue.json` as `source-candidate`
+items `RQ-LATAM-FEED-20261221-*`, with `original_read: false` and the probe result in the summary. Retry them
+before adding a feed. None of these feeds creates intelligence records; items still go through review.
 
 ## Adding a feed
 

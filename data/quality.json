@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "as_of": "2026-12-21",
+    "generated_by": "scripts/data_quality.py",
+    "datasets": [
+      "actors",
+      "campaigns",
+      "incidents",
+      "tools",
+      "vulnerabilities"
+    ],
+    "docs": "docs/DATA-QUALITY.md",
+    "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
+  },
+  "summary": {
+    "records": 641,
+    "single_source_share": 0.691,
+    "single_publisher_share": 0.707,
+    "top5_publisher_share": 0.255,
+    "orphan_share": 0.295,
+    "missing_evidence": 2,
+    "sources_median_verification_age_days": 0,
+    "iocs_past_valid_until": 7
+  },
+  "datasets": {
+    "actors": {
+      "records": 77,
+      "single_source": 68,
+      "single_source_share": 0.883,
+      "single_publisher": 72,
+      "single_publisher_share": 0.935,
+      "orphans": 0,
+      "orphan_share": 0.0,
+      "missing_evidence": 0,
+      "required_evidence_fields": [
+        "evidence_status",
+        "confidence",
+        "attribution_basis",
+        "last_verified"
+      ],
+      "single_source_ids": [
+        "ACTOR-APT28",
+        "ACTOR-APT42",
+        "ACTOR-UNC2970",
+        "ACTOR-KIMSUKY",
+        "ACTOR-FAMOUS-CHOLLIMA",
+        "ACTOR-CORAL-SLEET",
+        "ACTOR-JASPER-SLEET",
+        "ACTOR-ONYX-SLEET",
+        "ACTOR-APT27",
+        "ACTOR-GTG-20006",
+        "ACTOR-GTG-50014",
+        "ACTOR-GTG-10007",
+        "ACTOR-GTG-50020",
+        "ACTOR-GTG-50021",
+        "ACTOR-GTG-50029",
+        "ACTOR-GTG-14021",
+        "ACTOR-GTG-14022",
+        "ACTOR-GTG-15001",
+        "ACTOR-GTG-17002",
+        "ACTOR-GTG-27005",
+        "ACTOR-GTG-30004",
+        "ACTOR-GTG-30005",
+        "ACTOR-GTG-30006",
+        "ACTOR-GTG-34007",
+        "ACTOR-GTG-50027"
+      ],
+      "orphan_ids": [],
+      "missing_evidence_records": []
+    },
+    "campaigns": {
+      "records": 153,
+      "single_source": 133,
+      "single_source_share": 0.869,
+      "single_publisher": 136,
+      "single_publisher_share": 0.889,
+      "orphans": 1,
+      "orphan_share": 0.007,
+      "missing_evidence": 0,
+      "required_evidence_fields": [
+        "evidence_status",
+        "confidence",
+        "ai_role_evidence"
+      ],
+      "single_source_ids": [
+        "CAMPAIGN-GTG1002-AI-ESPIONAGE",
+        "CAMPAIGN-APT28-PROMPTSTEAL",
+        "CAMPAIGN-APT42-GEMINI",
+        "CAMPAIGN-UNC2970-GEMINI",
+        "CAMPAIGN-KIMSUKY-LOCAL-LLM",
+        "CAMPAIGN-SHADOW-AETHER-040",
+        "CAMPAIGN-CL-CRI-1131",
+        "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+        "CAMPAIGN-CORAL-SLEET-REPO-TROJANIZATION",
+        "CAMPAIGN-JASPER-SLEET-AI-PERSONAS",
+        "CAMPAIGN-ONYX-SLEET-AI-LURES",
+        "CAMPAIGN-APT27-ORB-TOOLING",
+        "CAMPAIGN-GTG-20006",
+        "CAMPAIGN-GTG-50014",
+        "CAMPAIGN-GTG-10007",
+        "CAMPAIGN-GTG-50020",
+        "CAMPAIGN-GTG-50021",
+        "CAMPAIGN-GTG-50029",
+        "CAMPAIGN-GTG-14021",
+        "CAMPAIGN-GTG-14022",
+        "CAMPAIGN-GTG-15001",
+        "CAMPAIGN-GTG-17002",
+        "CAMPAIGN-GTG-27005",
+        "CAMPAIGN-GTG-30004",
+        "CAMPAIGN-GTG-30005"
+      ],
+      "orphan_ids": [
+        "CAMPAIGN-GTG-17001-UNDERSEA-FIRE-CONTROL"
+      ],
+      "missing_evidence_records": []
+    },
+    "incidents": {
+      "records": 153,
+      "single_source": 129,
+      "single_source_share": 0.843,
+      "single_publisher": 131,
+      "single_publisher_share": 0.856,
+      "orphans": 8,
+      "orphan_share": 0.052,
+      "missing_evidence": 0,
+      "required_evidence_fields": [
+        "evidence_status",
+        "confidence",
+        "ai_role_evidence"
+      ],
+      "single_source_ids": [
+        "INCIDENT-CLOSEDQUORUM",
+        "INCIDENT-VOIDLINK",
+        "INCIDENT-MASTRA-STARDUST",
+        "INCIDENT-UNIT42-SAFETY-CIRCUITS",
+        "INCIDENT-PROMPTWARE-KILLCHAIN",
+        "INCIDENT-DUSTMAKER",
+        "INCIDENT-GTIG-AUTONOMOUS-HARVEST",
+        "INCIDENT-GTIG-DISTILLATION",
+        "INCIDENT-ATLAS-CS0030",
+        "INCIDENT-ATLAS-CS0031",
+        "INCIDENT-ATLAS-CS0043",
+        "INCIDENT-ATLAS-CS0044",
+        "INCIDENT-ATLAS-CS0047",
+        "INCIDENT-ATLAS-CS0053",
+        "INCIDENT-ATLAS-CS0056",
+        "INCIDENT-ATLAS-CS0057",
+        "INCIDENT-ATLAS-CS0068",
+        "INCIDENT-ATLAS-CS0070",
+        "INCIDENT-ATLAS-CS0071",
+        "INCIDENT-ATLAS-CS0024",
+        "INCIDENT-ATLAS-CS0040",
+        "INCIDENT-ATLAS-CS0041",
+        "INCIDENT-ATLAS-CS0045",
+        "INCIDENT-ATLAS-CS0046",
+        "INCIDENT-ATLAS-CS0055"
+      ],
+      "orphan_ids": [
+        "INCIDENT-UNIT42-SAFETY-CIRCUITS",
+        "INCIDENT-PROMPTWARE-KILLCHAIN",
+        "INCIDENT-FAKEAGENT",
+        "INCIDENT-GXC-TEAM-AI-INVOICE-SWAPPER",
+        "INCIDENT-SESAMEOP-OPENAI-ASSISTANTS-C2",
+        "INCIDENT-TCLBANKER-AI-PROMPT-BUILDER-LURE-2026-05",
+        "INCIDENT-BR-CNABHUNTER-2026-05",
+        "INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03"
+      ],
+      "missing_evidence_records": []
+    },
+    "tools": {
+      "records": 43,
+      "single_source": 2,
+      "single_source_share": 0.047,
+      "single_publisher": 2,
+      "single_publisher_share": 0.047,
+      "orphans": 34,
+      "orphan_share": 0.791,
+      "missing_evidence": 2,
+      "required_evidence_fields": [
+        "malicious_use_evidence"
+      ],
+      "single_source_ids": [
+        "TOOL-BUG-BOUNTY-PLATFORM",
+        "TOOL-JIUTOUNIAO"
+      ],
+      "orphan_ids": [
+        "TOOL-VIPER",
+        "TOOL-DEEPAUDIT",
+        "TOOL-VULNCLAW",
+        "TOOL-REDAMON",
+        "TOOL-STRIKEAGENT-ATKBRAIN",
+        "TOOL-XALGORIX",
+        "TOOL-CYBERSTRIKE",
+        "TOOL-AUTOCVE",
+        "TOOL-DECEPTICON",
+        "TOOL-AIDA",
+        "TOOL-BUGTRACEAI",
+        "TOOL-Z3R0",
+        "TOOL-ARTEX-CC",
+        "TOOL-CHUFENG-AGENT-CORE",
+        "TOOL-PENTESTSWARM",
+        "TOOL-OPENHACK",
+        "TOOL-REDCELL",
+        "TOOL-VULNERATOR-AI",
+        "TOOL-AIRECON",
+        "TOOL-AISCAN-N",
+        "TOOL-HEIMDALL",
+        "TOOL-LUAN1AOAGENT",
+        "TOOL-MUTEKI",
+        "TOOL-NEUROSPLOIT",
+        "TOOL-NYXSTRIKE"
+      ],
+      "missing_evidence_records": [
+        {
+          "id": "TOOL-ANTIFOX",
+          "missing": [
+            "malicious_use_evidence"
+          ]
+        },
+        {
+          "id": "TOOL-SCOPESENTRY",
+          "missing": [
+            "malicious_use_evidence"
+          ]
+        }
+      ]
+    },
+    "vulnerabilities": {
+      "records": 215,
+      "single_source": 111,
+      "single_source_share": 0.516,
+      "single_publisher": 112,
+      "single_publisher_share": 0.521,
+      "orphans": 146,
+      "orphan_share": 0.679,
+      "missing_evidence": 0,
+      "required_evidence_fields": [
+        "confidence"
+      ],
+      "single_source_ids": [
+        "VULN-LITELLM-MALWARE-2026",
+        "VULN-LITELLM-CVE-2026-12773",
+        "VULN-LITELLM-CVE-2026-59821",
+        "VULN-TRIVY-CVE-2026-33634",
+        "VULN-TRIVY-GHSA-MCJ4",
+        "VULN-SK-CVE-2026-26030",
+        "VULN-SK-CVE-2026-25592",
+        "VULN-MCP-STDIO-OX-2026",
+        "VULN-MCP-REMOTE-CVE-2025-6514",
+        "VULN-FLOWISE-CVE-2025-59528",
+        "VULN-CLAUDE-CODE-CVE-2025-59536",
+        "VULN-FLOWISE-CVE-2025-8943",
+        "VULN-MLFLOW-CVE-2023-1177",
+        "VULN-M365-COPILOT-CVE-2025-32711",
+        "VULN-GITHUB-COPILOT-CVE-2025-53773",
+        "VULN-CLAUDE-CODE-CVE-2026-21852",
+        "VULN-EMAILGPT-CVE-2024-5184",
+        "VULN-FLOWISE-CVE-2024-8181",
+        "VULN-MCP-INSPECTOR-CVE-2025-49596",
+        "VULN-RAY-CVE-2023-6021",
+        "VULN-MCP-SERVER-GIT-CVE-2025-68143",
+        "VULN-MCP-SERVER-GIT-CVE-2025-68144",
+        "VULN-CURSOR-CVE-2025-54136",
+        "VULN-NGINX-UI-CVE-2026-33032",
+        "VULN-CHUANHUCHATGPT-CVE-2024-3402"
+      ],
+      "orphan_ids": [
+        "VULN-LITELLM-CVE-2026-59821",
+        "VULN-TRIVY-GHSA-MCJ4",
+        "VULN-CIRCLECI-MCP-CVE-2026-95858",
+        "VULN-LITELLM-GHSA-6G5V-V6MM-QQFV",
+        "VULN-OKTA-MCP-CVE-2026-135413",
+        "VULN-MCP-VIDEO-ANALYZER-CVE-2026-138033",
+        "VULN-MCP-SHELL-SERVER-CVE-2026-85735",
+        "VULN-VITE-CVE-2026-140097",
+        "VULN-ASPNET-CVE-2026-142748",
+        "VULN-CIRCLECI-MCP-CVE-2026-95856",
+        "VULN-CIRCLECI-MCP-CVE-2026-95855",
+        "VULN-CIRCLECI-MCP-CVE-2026-95857",
+        "VULN-CIRCLECI-MCP-CVE-2026-95854",
+        "VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX",
+        "VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ",
+        "VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238",
+        "VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q",
+        "VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545",
+        "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137931",
+        "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137932",
+        "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137933",
+        "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137934",
+        "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137935",
+        "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12957",
+        "VULN-LANGFLOW-CVE-2026-93680"
+      ],
+      "missing_evidence_records": []
+    }
+  },
+  "publisher_concentration": {
+    "citations": 970,
+    "publishers": 307,
+    "hhi": 0.0201,
+    "top": [
+      {
+        "publisher": "Google Threat Intelligence Group",
+        "citations": 78,
+        "share": 0.08
+      },
+      {
+        "publisher": "GitHub Advisory Database",
+        "citations": 47,
+        "share": 0.048
+      },
+      {
+        "publisher": "offensive.agency / ONYPHE",
+        "citations": 47,
+        "share": 0.048
+      },
+      {
+        "publisher": "modelcontextprotocol/servers (GitHub Security Advisory)",
+        "citations": 39,
+        "share": 0.04
+      },
+      {
+        "publisher": "Anthropic Threat Intelligence",
+        "citations": 36,
+        "share": 0.037
+      }
+    ]
+  },
+  "verification_age": {
+    "sources": {
+      "records": 711,
+      "median_days": 0,
+      "max_days": 82,
+      "buckets": {
+        "0-90": 711,
+        "91-180": 0,
+        "181-365": 0,
+        ">365": 0,
+        "missing": 0
+      }
+    },
+    "actors": {
+      "records": 77,
+      "median_days": 41,
+      "max_days": 82,
+      "buckets": {
+        "0-90": 77,
+        "91-180": 0,
+        "181-365": 0,
+        ">365": 0,
+        "missing": 0
+      }
+    }
+  },
+  "iocs": {
+    "total": 172,
+    "by_status": {
+      "active": 165,
+      "expired": 7
+    },
+    "past_valid_until": 7,
+    "past_valid_until_still_active": 0
+  }
+}

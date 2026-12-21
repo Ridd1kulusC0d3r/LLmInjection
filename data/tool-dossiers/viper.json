@@ -2,7 +2,7 @@
  "meta": {
   "slug": "viper",
   "name": "Viper",
-  "tool_id": null,
+  "tool_id": "TOOL-VIPER",
   "hub_id": null,
   "diamond_id": null,
   "as_of": "2026-12-21",
@@ -11,7 +11,7 @@
   "dual_use": true,
   "malicious_use_evidence": "não encontrada",
   "tlp": "CLEAR",
-  "analyst_note": "Código fechado: só documentação e imagem Docker são públicas, então arquitetura e artefatos vêm do fornecedor e do rastreador, não de leitura de código. Fila: RQ-OA-20261202-01 (não promovido a tools.json)."
+  "analyst_note": "Código fechado: só documentação e imagem Docker são públicas, então arquitetura e artefatos vêm do fornecedor e do rastreador, não de leitura de código. Fila: RQ-OA-20261202-01; desde 21/12 tem registro mestre em tools.json (tier B, sem relato de uso malicioso)."
  },
  "bluf_pt": "Viper (FunnyWolf) é uma plataforma de red team e C2 de código fechado sobre o Metasploit, com console web, mais de 100 módulos de pós-exploração, um agente LLM embutido e um servidor MCP que deixa um cliente de IA externo executar comandos em sessões Meterpreter e módulos do Metasploit. Para o defensor importa por dois motivos: é C2 pronto e gratuito, e o fornecedor documenta como esconder o console de scanners. Não encontramos relato público de uso em intrusão; Brandefense chega à mesma conclusão. Os consoles expostos mostram implantação, não abuso, e a contagem é dominada por uma única implantação em Hong Kong.",
  "bluf_en": "Viper (FunnyWolf) is a closed-source red-team and C2 platform built on Metasploit, with a web console, 100+ post-exploitation modules, a built-in LLM agent and an MCP server that lets an external AI client run Meterpreter commands and Metasploit modules. It matters because it is free, ready-made C2 and the vendor documents how to hide the console from scanners. We found no public report of its use in an intrusion, and Brandefense says the same. Exposed consoles show deployment, not abuse, and one Hong Kong deployment dominates the count.",

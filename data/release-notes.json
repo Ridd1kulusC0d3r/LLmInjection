@@ -5,6 +5,96 @@
  },
  "notes": [
   {
+   "id": "RN-2026-12-21-09",
+   "date": "2026-12-21",
+   "kinds": ["assessment", "logic"],
+   "title": {
+    "pt": "Medidas de qualidade da base e três produtos gerados a partir dos dados",
+    "en": "Data-quality measures and three products generated from the data"
+   },
+   "summary": {
+    "pt": "O repositório agora mede onde a base é fraca (fonte única, publicador único, registros soltos) e gera alerta de 24 horas, resumo semanal e julgamentos do trimestre sem inventar estimativas.",
+    "en": "The repository now measures where the base is thin (single source, single publisher, unlinked records) and generates a 24-hour alert, a weekly brief and quarterly key judgments without inventing estimates."
+   },
+   "body": {
+    "pt": "## 1. Qualidade da base\n\nO arquivo `data/quality.json` é recalculado por `scripts/data_quality.py` e mede, para atores, campanhas, incidentes, ferramentas e vulnerabilidades:\n\n- **fonte única:** quantos registros se apoiam numa fonte só (hoje 69% de 633);\n- **publicador único:** quantos têm todas as fontes de uma mesma empresa (70%). Dois textos do mesmo fornecedor não contam como confirmação;\n- **concentração:** quanto das citações está com os cinco maiores publicadores (26%);\n- **idade da verificação:** dias desde `last_verified`;\n- **registros soltos:** os que não aparecem em nenhuma relação (a maioria são vulnerabilidades e ferramentas ainda não ligadas a casos);\n- **campos de evidência faltando** e **indicadores vencidos**.\n\nSão medidas, não reprovações. O `make check` só falha se o arquivo estiver desatualizado, se um registro citar uma fonte que não existe ou se um indicador vencido ainda estiver marcado como ativo.\n\n## 2. Três produtos gerados\n\n`scripts/build_product_lines.py` gera:\n\n| Produto | Para quem | Onde sai |\n|---|---|---|\n| Alerta de 24 horas | quem precisa corrigir ou caçar hoje | `reports/flash/` |\n| Resumo semanal por PIR | liderança e SOC, para decidir o esforço da semana | `reports/weekly/` |\n| Julgamentos-chave do trimestre | diretoria e conselho | `reports/quarterly/` |\n\nTodos abrem com o mesmo cabeçalho: consumidor, decisão que o produto apoia, PIR atendidas, TLP:CLEAR, a legenda do ICD 203 e um BLUF. A regra principal: **o gerador não cria julgamento**. Ele só mostra estimativas que já foram publicadas no repositório (registro de previsões, dossiês, Diamond Model e ACH), cada uma com termo, faixa numérica, confiança e origem. O resto é contagem tirada dos dados e citada pelo ID da fonte.",
+    "en": "## 1. Data quality\n\n`data/quality.json`, rebuilt by `scripts/data_quality.py`, measures for actors, campaigns, incidents, tools and vulnerabilities:\n\n- **single source:** records resting on one source (69% of 633 today);\n- **single publisher:** records whose sources all come from one company (70%). Two posts by the same vendor are not corroboration;\n- **concentration:** share of citations held by the top five publishers (26%);\n- **verification age:** days since `last_verified`;\n- **orphans:** records in no relationship (mostly vulnerabilities and tools not yet linked to cases);\n- **missing evidence fields** and **expired indicators**.\n\nThese are measurements, not gates. `make check` fails only when the file is stale, a record cites a source that does not exist, or an expired indicator is still marked active.\n\n## 2. Three generated products\n\n`scripts/build_product_lines.py` produces:\n\n| Product | For | Output |\n|---|---|---|\n| 24-hour flash alert | whoever must patch or hunt today | `reports/flash/` |\n| Weekly brief by PIR | leadership and SOC, to decide the week's effort | `reports/weekly/` |\n| Quarterly key judgments | executives and board | `reports/quarterly/` |\n\nAll open with the same header: consumer, decision supported, PIRs answered, TLP:CLEAR, the ICD 203 legend and a BLUF. The main rule: **the generator makes no judgment**. It only shows estimates already published in the repository (prediction registry, dossiers, Diamond Model and ACH), each with term, numeric band, confidence and origin. Everything else is counted from the data and cited by source id."
+   },
+   "docs": ["docs/DATA-QUALITY.md", "reports/README.md", "reports/templates/README.md"]
+  },
+  {
+   "id": "RN-2026-12-21-08",
+   "date": "2026-12-21",
+   "kinds": ["assessment", "structure", "logic"],
+   "title": {
+    "pt": "Registro de previsões e placar de calibração",
+    "en": "Prediction registry and calibration score"
+   },
+   "summary": {
+    "pt": "As previsões que o repositório já fez agora ficam num lugar só, com prazo, para serem conferidas quando vencerem. Assim dá para saber, com o tempo, se \"provável\" aqui quer mesmo dizer provável.",
+    "en": "The predictions the repository has already made now live in one place, with a deadline, so they can be checked when they fall due. Over time this shows whether \"likely\" here really means likely."
+   },
+   "body": {
+    "pt": "## 1. O que entrou\n\n`data/predictions.json` reúne **16 previsões** que já estavam publicadas: 11 dos dossiês de ferramentas (ARTEX, ARTEX-CC, Cairn, CyberStrike, CyberStrikeAI, Hermes Agent, HexStrike AI e PentAGI) e 5 da seção de previsões verificáveis do relatório LLMI-RI-2026-11-20. Nenhuma foi inventada ou reescrita: cada uma cita o arquivo e o trecho de onde veio, e o `make check` falha se esse texto sumir do arquivo de origem.\n\nCada previsão tem:\n\n- **o termo do ICD 203 e a faixa numérica** (por exemplo, provável = 55-80%);\n- **a confiança** (baixa, moderada ou alta), que é outra coisa: diz quão boa é a base, não quão provável é o fato;\n- **o prazo** (`resolve_by`): \"1º trimestre de 2027\" vira 31/03/2027, \"em 2027\" vira 31/12/2027;\n- **o critério de resolução:** o que precisa ser observado, e onde, para dizer que acertou ou errou.\n\nTodas estão abertas. Julgamentos sem prazo datável (como \"VAPOR PANDA mantém o uso de frameworks agênticos\") ficaram de fora, porque não há dia em que possam ser conferidos.\n\n## 2. Como se mede o acerto\n\nQuando vence, a previsão vira `resolved-true`, `resolved-false` ou `void` (a pergunta perdeu o sentido), com data, nota e fonte. Ela nunca é reescrita.\n\n`scripts/calibration.py` calcula em `data/calibration.json`:\n\n- **Brier:** a média de (previsão − resultado)², usando o meio da faixa (provável = 0,675). Zero é perfeito; chutar 50% sempre dá 0,25;\n- **baldes por termo:** de tudo que dissemos ser \"provável\", quantos por cento aconteceu. Se der bem abaixo de 55%, estamos otimistas demais.\n\nHoje o Brier está vazio porque nada venceu. As primeiras cinco vencem em 18/02/2027.",
+    "en": "## 1. What went in\n\n`data/predictions.json` holds **16 predictions** that were already published: 11 from the tool dossiers (ARTEX, ARTEX-CC, Cairn, CyberStrike, CyberStrikeAI, Hermes Agent, HexStrike AI and PentAGI) and 5 from the verifiable-predictions section of report LLMI-RI-2026-11-20. None was invented or reworded: each cites the file and passage it came from, and `make check` fails if that text disappears from the origin file.\n\nEach prediction has:\n\n- **the ICD 203 term and numeric band** (for example, likely = 55-80%);\n- **confidence** (low, moderate or high), which is a different thing: it rates the basis, not how likely the event is;\n- **a deadline** (`resolve_by`): \"Q1 2027\" becomes 2027-03-31, \"in 2027\" becomes 2027-12-31;\n- **resolution criteria:** what must be observed, and where, to call it right or wrong.\n\nAll are open. Judgments with no datable horizon (such as \"VAPOR PANDA keeps using agentic frameworks\") were left out, since there is no day on which they could be checked.\n\n## 2. How accuracy is measured\n\nWhen due, a prediction becomes `resolved-true`, `resolved-false` or `void` (the question stopped making sense), with date, note and source. It is never reworded.\n\n`scripts/calibration.py` computes in `data/calibration.json`:\n\n- **Brier:** the mean of (forecast − outcome)², using the band midpoint (likely = 0.675). Zero is perfect; always saying 50% scores 0.25;\n- **buckets per term:** of everything we called \"likely\", what share happened. Well below 55% means we are overconfident.\n\nThe Brier score is empty today because nothing has fallen due. The first five are due on 2027-02-18."
+   },
+   "docs": ["docs/PREDICTIONS.md", "schemas/prediction.schema.json"]
+  },
+  {
+   "id": "RN-2026-12-21-07",
+   "date": "2026-12-21",
+   "kinds": ["structure", "logic"],
+   "title": {
+    "pt": "Registro único de ferramentas ofensivas",
+    "en": "One registry for offensive tools"
+   },
+   "summary": {
+    "pt": "As 41 ferramentas da aba de exposição agora têm registro próprio em data/tools.json, que passa a ser a fonte de referência; dossiês e painel de exposição apontam para ele.",
+    "en": "The 41 tools on the exposure tab now each have a record in data/tools.json, which becomes the master record; dossiers and the exposure panel point to it."
+   },
+   "body": {
+    "pt": "Antes, várias ferramentas existiam só no dossiê ou só no painel de exposição, sem registro em `data/tools.json`. Isso fazia a mesma ferramenta ter nomes e IDs diferentes em cada lugar.\n\nAgora:\n\n- **43 ferramentas** em `data/tools.json` (34 novas), todas com `dossier_slug` e `exposure_slug` (nulo quando a ferramenta não aparece no painel);\n- **`tier`** e **`malicious_use_evidence`** em 41 delas: uso malicioso confirmado em 7, com uma fonte só em 2 e não encontrado em 32. \"Não encontrado\" quer dizer que nenhuma fonte lida relata uso em ataque, não que a ferramenta seja inofensiva;\n- os dossiês e o painel de exposição guardam o `tool_id` do registro;\n- `scripts/check_tool_registry.py` (no `make check`) falha se um dossiê ou agente do painel não tiver registro, ou se os campos discordarem.",
+    "en": "Several tools used to exist only in a dossier or only on the exposure panel, with no record in `data/tools.json`, so the same tool had different names and ids in each place.\n\nNow:\n\n- **43 tools** in `data/tools.json` (34 new), all with `dossier_slug` and `exposure_slug` (null when the tool is not on the panel);\n- **`tier`** and **`malicious_use_evidence`** on 41: malicious use confirmed for 7, single-source for 2 and not found for 32. \"Not found\" means no source read reports use in an attack, not that the tool is harmless;\n- dossiers and the exposure panel store the registry `tool_id`;\n- `scripts/check_tool_registry.py` (in `make check`) fails if a dossier or panel agent has no record, or if fields disagree."
+   },
+   "docs": ["schemas/tool.schema.json", "docs/EXPOSURE-OFFENSIVE-AGENCY.md"]
+  },
+  {
+   "id": "RN-2026-12-21-06",
+   "date": "2026-12-21",
+   "kinds": ["structure", "logic"],
+   "title": {
+    "pt": "Um vocabulário só para regiões e ligação de incidentes a atores por regra",
+    "en": "One region vocabulary, and incidents linked to actors by rule"
+   },
+   "summary": {
+    "pt": "O campo de região misturava códigos e nomes escritos de vários jeitos. Agora só aceita código de país ISO ou uma lista fechada de regiões, e o Panorama Brasil/LATAM é gerado a partir dos dados.",
+    "en": "The region field mixed codes and free-text names. It now accepts only an ISO country code or a closed list of regions, and the Brazil/LATAM Panorama is generated from the data."
+   },
+   "body": {
+    "pt": "## 1. Regiões\n\nO campo `regions` de atores, campanhas e incidentes tinha 62 valores diferentes, como \"Brasil\", \"BR\", \"Latin America\" e \"LATAM\" para a mesma coisa. Agora aceita só:\n\n- **código de país ISO 3166-1** de duas letras (BR, MX, US…);\n- **uma de 13 regiões:** GLOBAL, LATAM, SOUTH-AMERICA, NORTH-AMERICA, EUROPE, AFRICA, WEST-AFRICA, MIDDLE-EAST, ASIA-PACIFIC, SOUTHEAST-ASIA, EAST-ASIA, SOUTH-ASIA, CENTRAL-ASIA.\n\n`scripts/regions.py` converteu 22 campanhas e 37 incidentes (59 erros viraram 0) e o `make check` barra valores fora da lista. O Panorama Brasil/LATAM agora tem tabelas geradas (`scripts/build_panorama.py`), então não pode mais contar um número diferente dos dados.\n\n## 2. Incidentes ligados a atores\n\nAté aqui nenhum incidente apontava para um ator, então a contagem de incidentes por país era zero. Agora `scripts/link_actor_incidents.py` cria a ligação só quando duas condições valem juntas: o incidente **nomeia o ator** (nome ou apelido) **e** os dois compartilham fonte ou o caso. Entraram 2 ligações (APT28 e Knaithe), com evidência \"avaliada\" e confiança moderada. Casos em que só o nome batia, ou só a técnica, foram recusados.",
+    "en": "## 1. Regions\n\nThe `regions` field on actors, campaigns and incidents had 62 distinct values, such as \"Brasil\", \"BR\", \"Latin America\" and \"LATAM\" for the same thing. It now accepts only:\n\n- **an ISO 3166-1 alpha-2 country code** (BR, MX, US…);\n- **one of 13 regions:** GLOBAL, LATAM, SOUTH-AMERICA, NORTH-AMERICA, EUROPE, AFRICA, WEST-AFRICA, MIDDLE-EAST, ASIA-PACIFIC, SOUTHEAST-ASIA, EAST-ASIA, SOUTH-ASIA, CENTRAL-ASIA.\n\n`scripts/regions.py` migrated 22 campaigns and 37 incidents (59 errors to 0) and `make check` rejects anything else. The Brazil/LATAM Panorama now has generated tables (`scripts/build_panorama.py`), so it can no longer state a number the data does not.\n\n## 2. Incidents linked to actors\n\nNo incident pointed to an actor, so incident counts per country were zero. `scripts/link_actor_incidents.py` now links them only when both hold: the incident **names the actor** (name or alias) **and** they share a source or the case. Two links were added (APT28 and Knaithe), with evidence \"assessed\" and moderate confidence. Cases where only the name or only the technique matched were rejected."
+   },
+   "docs": ["schemas/regions.schema.json", "docs/pt-BR/PANORAMA-BRASIL-LATAM.md"]
+  },
+  {
+   "id": "RN-2026-12-21-05",
+   "date": "2026-12-21",
+   "kinds": ["logic", "structure"],
+   "title": {
+    "pt": "Validade dos indicadores e um pacote STIX único com indicadores e incidentes",
+    "en": "Indicator validity, and one STIX bundle with indicators and incidents"
+   },
+   "summary": {
+    "pt": "Cada indicador agora tem primeira e última vez visto, data de validade e estado (ativo ou vencido). Só os ativos podem virar bloqueio. O STIX exportado passou a ser um pacote só.",
+    "en": "Each indicator now has first and last seen, a validity date and a status (active or expired). Only active ones may become blocks. The STIX export is now a single bundle."
+   },
+   "body": {
+    "pt": "## 1. Validade\n\nEndereço IP e domínio de atacante mudam de dono. Um indicador antigo bloqueado para sempre gera falso positivo. Por isso cada linha de `detections/iocs/*.csv` ganhou:\n\n- `first_seen` e `last_seen`, tirados da janela de atividade da fonte, ou da data da fonte quando não há janela (`dates_basis` diz qual);\n- `valid_until`: 90 dias depois do último registro para IP e URL, 180 para domínio; hashes não vencem;\n- `status`: **ativo** ou **vencido**, calculado na data do repositório.\n\nHoje são 172 indicadores: 165 ativos e 7 vencidos. No feed MISP só os ativos saem com `to_ids`; na integração, só eles têm `to_block`. Os vencidos continuam para busca retroativa.\n\n## 2. STIX\n\nAntes havia dois pacotes diferentes. Agora `exports/stix/llminjection-agentic-cti.json` e o do site são o mesmo arquivo, com incidentes como objeto `incident`, 196 indicadores (172 de IOC com `valid_from` e `valid_until`, 24 de regras Sigma) e confiança numérica tirada da nota da fonte. Um validador estrutural (`scripts/stix_validate.py`) roda no `make check`.",
+    "en": "## 1. Validity\n\nAttacker IP addresses and domains change hands. An old indicator blocked forever causes false positives. So each row of `detections/iocs/*.csv` gained:\n\n- `first_seen` and `last_seen`, from the source's activity window, or the source date when there is none (`dates_basis` says which);\n- `valid_until`: 90 days after last seen for IPs and URLs, 180 for domains; hashes do not expire;\n- `status`: **active** or **expired**, computed on the repository date.\n\nThere are 172 indicators today: 165 active and 7 expired. In the MISP feed only active ones carry `to_ids`; in the integration payload only they carry `to_block`. Expired ones stay for retro-hunting.\n\n## 2. STIX\n\nThere used to be two different bundles. `exports/stix/llminjection-agentic-cti.json` and the site bundle are now the same file, with incidents as `incident` objects, 196 indicators (172 IOCs with `valid_from` and `valid_until`, 24 Sigma rules) and numeric confidence from the source grade. A structural validator (`scripts/stix_validate.py`) runs in `make check`."
+   },
+   "docs": ["docs/IOC-LIFECYCLE.md", "docs/STIX-IMPORT-TEST.md"]
+  },
+  {
    "id": "RN-2026-12-21-04",
    "date": "2026-12-21",
    "kinds": ["assessment", "structure", "logic"],
