@@ -2,6 +2,39 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — CVE/GHSA batch: 141 advisories read and scored, 116 recorded
+
+**Method.** Three verifier agents read each candidate in the original (GHSA page, vendor bulletin, maintainer release notes, CVE record or researcher report; aggregators alone did not count) and wrote one evidence record per flaw. Three more agents then scored every record blind and independently on the same 0-100 rubric: source read (40), identifier mapping (20), affected and fixed versions (15), AI relation (15) and agreement with the queue (10). The decision uses the median of the three scores. A record is recorded when the median is 70 or more and it passes the AI-relation gate (AI software, discovered by AI, or exploited by an AI agent per a named source); a `not-ai` record stays out whatever its score. Confidence: `confirmed` when the median is 90 or more and a vendor or maintainer page was read, otherwise `high`; 75-89 by judgment (`high` or `medium`).
+
+**Counts.** 141 evidence records: 116 recorded, 23 not recorded, 2 held in the queue.
+
+- 83 new records (79 AI software, 4 exploited by an AI agent: PrimeFaces CVE-2017-1000486, GitLab CVE-2023-7028 and Adobe Commerce CVE-2025-54236 from Flare's LOLA/Storm-3358 report, and the Linux kernel CVE-2026-52910).
+  - Main groups: Language Servers for AWS (CVE-2026-137931..137935 and CVE-2026-12957), IBM Langflow (4), Microsoft 365 Copilot (3), Visual Studio Copilot, Spring AI MCP (2), vLLM (2), Ray (4), LiteLLM (5), mcp-atlassian (4) and Jupyter MCP Server (3).
+  - Also many single MCP servers and agent tools, two malicious MCP packages (zotero-mcp-server 0.18.1, lighter-points-mcp), the seven other mcp-server-git/server-memory/mcp-server-fetch advisories of the v2.6.0 release, F5 AI Guardrails (KEV 2026-12-09) and GPUStack (KEV 2026-11-09).
+- 27 records split out of `VULN-MCP-SERVERS-V2-7-0-HIGH` and `VULN-MCP-SERVERS-V2-7-0-MODERATE-LOW` now that each GHSA page was read. The two grouped records are removed, and the queue decisions that named them now list the individual records.
+- 7 records enriched:
+  - the five critical mcp-server-git v2.7.0 records get CWE values from their advisory pages;
+  - `VULN-OKTA-MCP-CVE-2026-135413` gets GHSA-rch5-54mr-vxjv, CVSS 3.1 5.9 and severity moderate;
+  - `VULN-VITE-CVE-2026-140097` (see below).
+- 141 new sources, one per page read that backs a record (grade A advisories, CVE records and research; two C press items used for one fact each). Existing sources were reused for the KEV feed, Lupovis and CrowdStrike.
+- 89 queue items updated (84 named by the batch plus 5 whose decision named the grouped records): accepted with the record IDs, rejected as `not-ai`, or held.
+- One relationship: `REL-748` (`VULN-LINUX-KERNEL-CVE-2026-52910` observed in `CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10`).
+
+**Not recorded (not AI).** Adminer, Trend Micro Apex One, three Adobe Commerce/Magento flaws, Veeam, the `@alexa-ai/cli` dependency-confusion package, sdns, Achievo, Linux cgroups CVE-2022-0492, Puppet Enterprise, the orbit-sync stealer, four Convex components without AI function (convex-helpers, workflow, r2, table-history), Fortinet CVE-2025-59718/59719 and CVE-2026-24858, Rails CVE-2019-5418, Zimbra CVE-2025-66376 and two TeamCity flaws.
+
+**Corrections and open points.**
+- **CVE-2026-52910:** it is a Linux kernel BPF reuseport use-after-free (local privilege escalation). CrowdStrike reports the actor attempted a container escape with it during the LLM-agent-run Apereo CAS intrusions. It is not the CAS flaw, which has no CVE. The campaign text and the queue note now say so, confirmed from the CrowdStrike post and the GitHub advisory entry. Recorded as `VULN-LINUX-KERNEL-CVE-2026-52910` (confidence medium: attempted use, kernel versions not stated).
+- **Vite CVE-2026-140097:**
+  - Enriched from the GitHub advisory and the CVE record: GHSA-p4f5-76q4-ffq7, affected and fixed versions, CVSS 4.0 9.1, CWE-116 and KEV 2026-12-11. The published date is now the advisory's (2026-11-30).
+  - Its `exploited-by-ai-agent` label is kept for now but is under review. Lupovis describes an operator-run implant whose payload targets AI coding-agent credentials, not an AI agent doing the exploitation. The schema has no value for "targets AI agents", so the label was not changed silently.
+- **Jupyter MCP Server dates:** CVE-2026-137189 is dated 2026-09-01 from the advisory; the 2026-12-18 date in the queue is a Nuclei template date. CVE-2026-77359 and CVE-2026-77318 have no fixed version on their advisories, so none is recorded (an aggregator's 1.0.3 is unconfirmed).
+- **gsd-core CVE-2026-150804:** the fix (PR 7050) is confirmed, but the fixed release 1.25.0 comes only from a third-party blog, so `patched` is empty.
+- **Kong CVE-2026-92544:** the advisory page has no date; the queue item's date (2026-11-10) is used and the summary says so.
+- **mcp-atlassian:** GHSA-6rrj-86cw-gg9j bundles four issues. It is attached to CVE-2026-77245 (the CVE it shows); CVE-2026-145476 (JQL injection) has its own record without the GHSA, so no identifier is duplicated.
+- **Held in the queue:**
+  - Citrix NetScaler CVE-2026-141110: the flaw is confirmed by Citrix, but the AI-agent exploitation claim was read only through The Hacker News relaying Defused Cyber (honeypot).
+  - ozgurcd/gograph GHSA-6h6w-vhgr-2hp6: the advisory is not public.
+
 ## 2026-12-21 — Pending AI CVEs resolved: CircleCI MCP mapping, MCP servers v2.7.0, Apereo CAS
 
 - **CircleCI MCP server:** the five GHSA pages were read. Each names its CVE, so the mapping is confirmed from the GitHub side; the NVD pages did not render.
@@ -10,7 +43,7 @@ This changelog records material changes to attribution, confidence, external map
   - New source `SRC-CIRCLECI-MCP-ADVISORIES-2026` (A).
 - **modelcontextprotocol/servers v2.7.0 (2026-12-05), from the release notes and advisory list:**
   - The five critical mcp-server-git advisories are recorded individually (`VULN-MCP-SERVER-GIT-GHSA-3R4G-…`, `-72H3-…`, `-CRWJ-…`, `-PJVQ-…`, `-XG98-…`).
-  - The 11 high and 16 moderate/low advisories are grouped as `VULN-MCP-SERVERS-V2-7-0-HIGH` and `-MODERATE-LOW`.
+  - The 11 high and 16 moderate/low advisories are grouped as `VULN-MCP-SERVERS-V2-7-0-HIGH` and `-MODERATE-LOW`. (Superseded the same day: both grouped records were split into individual records; see the batch entry above.)
   - The advisory pages themselves were not read, so no CVSS or CWE is given.
   - Three later low advisories (2026-12-11 and 2026-12-18) are outside v2.7.0 and are not recorded.
 - **Apereo CAS:** CVE-2026-52910 is not the CAS flaw. CrowdStrike says the CAS SpEL injection has no assigned CVE, and the post refers to CVE-2026-52910 as a Linux kernel privilege-escalation attempt. That attribution comes from a summary of the page tail. The queue item is annotated and nothing is promoted.

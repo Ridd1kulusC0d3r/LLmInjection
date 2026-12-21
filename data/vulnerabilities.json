@@ -1554,7 +1554,7 @@
     ],
     "published": "2026-11-27",
     "confidence": "confirmed",
-    "summary": "With Git LFS installed in system or global config (the official Docker image runs git lfs install --system), a repository whose .git/config names a program under LFS keys makes git_status run it as the server's user, although the server's hardening claims it never runs programs named by repository config; --repository does not help (CVSS 3.1 7.8, CWE-829, no CVE). Precondition: the attacker controls a repository's .git that an MCP client asks the server to inspect. Verified by the reporter on macOS only. The same 2026-11-27 batch has seven more advisories (one moderate git_show read outside --repository, a TAB redaction bypass, a .git pointer retargeting the root and others) and 2026-11-18 added five high-severity config-driven execution paths; those are not recorded individually here until each advisory page is read.",
+    "summary": "With Git LFS installed in system or global config (the official Docker image runs git lfs install --system), a repository whose .git/config names a program under LFS keys makes git_status run it as the server's user, although the server's hardening claims it never runs programs named by repository config; --repository does not help (CVSS 3.1 7.8, CWE-829, no CVE). Precondition: the attacker controls a repository's .git that an MCP client asks the server to inspect. Verified by the reporter on macOS only. The other seven advisories fixed in the same v2.6.0 release (2026-11-27) were read on 2026-12-21 and are recorded individually: VULN-MCP-SERVER-GIT-GHSA-3WHJ-M8JJ-X97Q, VULN-MCP-SERVER-MEMORY-GHSA-48J5-HJ63-C82C, VULN-MCP-SERVER-GIT-GHSA-5PWG-5XFW-X322, VULN-MCP-SERVER-GIT-GHSA-F33V-89W7-F9VC, VULN-MCP-SERVER-FETCH-GHSA-G7V6-HFX3-8RV6, VULN-MCP-SERVER-GIT-GHSA-QF89-H82F-H5R5, VULN-MCP-SERVER-GIT-GHSA-WVV2-676G-R57J.",
     "source_ids": [
       "SRC-GHSA-MCP-SERVER-GIT-LFS"
     ],
@@ -1624,9 +1624,10 @@
     "package": "okta-mcp-server",
     "ecosystem": "GitHub",
     "identifiers": [
-      "CVE-2026-135413"
+      "CVE-2026-135413",
+      "GHSA-rch5-54mr-vxjv"
     ],
-    "severity": "unrated",
+    "severity": "moderate",
     "affected": [
       "<1.1.9"
     ],
@@ -1635,9 +1636,10 @@
     ],
     "published": "2026-12-15",
     "confidence": "confirmed",
-    "summary": "Fields an attacker can write without credentials, such as the User-Agent of a failed sign-in, reached the model unbounded when an administrator asked an agent to read the Okta System Log, so planted text could be followed as instructions within the server's OAuth scopes. Before 1.1.9, state-changing tools could also skip confirmation on clients without elicitation support. Severity is left unrated because the advisory as recorded here gives no score. No exploitation reported. Detection: DET-AI-070.",
+    "summary": "Text in Okta System Log fields such as User-Agent reached the connected LLM without content boundaries, so when an administrator queried logs, embedded text could be treated as instructions and trigger actions within the server's OAuth scopes. Before 1.1.9, state-changing tools could also run without confirmation when the MCP client lacked protocol-level elicitation. Fixed in 1.1.9; exploitation in the wild is not stated. CVSS 3.1 5.9, CWE-1427. Detection: DET-AI-070.",
     "source_ids": [
-      "SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12"
+      "SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12",
+      "SRC-GHSA-RCH5-54MR-VXJV"
     ],
     "ai_relation": "ai-software"
   },
@@ -1700,22 +1702,36 @@
     "package": "vite",
     "ecosystem": "npm",
     "identifiers": [
-      "CVE-2026-140097"
+      "CVE-2026-140097",
+      "GHSA-p4f5-76q4-ffq7"
     ],
-    "severity": "unrated",
+    "severity": "critical",
     "affected": [
-      "see vendor advisory"
+      ">=4.0.0 <6.4.6",
+      ">=7.0.0 <7.3.8",
+      ">=8.0.0 <8.1.7",
+      ">=8.2.0 <8.2.5",
+      ">=8.3.0 <8.3.7",
+      "vite-plus <1.5.1"
     ],
     "patched": [
-      "see vendor advisory"
+      "6.4.6",
+      "7.3.8",
+      "8.1.7",
+      "8.2.5",
+      "8.3.7",
+      "vite-plus 1.5.1"
     ],
-    "published": "2026-12-14",
+    "published": "2026-11-30",
     "confidence": "confirmed",
-    "summary": "Lupovis saw three versions of an in-memory implant on 2026-12-12, delivered through CVE-2026-140097 in network-exposed Vite dev servers; it patches Node's http(s) Server.prototype.emit to run code POSTed to /_sw_rpc and, from v2, dumps ~/.claude/.credentials.json, ~/.codex/auth.json, Gemini CLI and Antigravity tokens plus cloud keys, persisting through SSH keys and sudoers. The flaw is in a general web tool, not AI software; it is recorded because the payload targets AI agents' credentials. Affected and fixed versions were not read in the Vite advisory. Published date is the Lupovis report. Detection: DET-AI-073.",
+    "summary": "Vite dev servers exposed to the network (--host or server.host) embedded request-derived module IDs into generated JavaScript without escaping, letting an unauthenticated attacker disclose local files and run code in the dev-server process (CVSS 4.0 9.1; CWE-116). CISA added it to KEV on 2026-12-11. Lupovis saw three versions of an in-memory implant delivered through it from 2026-12-12; it patches Node's http(s) Server.prototype.emit to run code POSTed to /_sw_rpc and, from v2, dumps ~/.claude/.credentials.json, ~/.codex/auth.json, Gemini CLI and Antigravity tokens plus cloud keys, persisting through SSH keys and sudoers. The flaw is in a general web tool, not AI software; it is recorded because the payload targets AI agents' credentials. Published date is the GitHub advisory's (the Lupovis report is dated 2026-12-13). Detection: DET-AI-073.",
     "source_ids": [
-      "SRC-LUPOVIS-VITE-SW-RPC-2026-12"
+      "SRC-LUPOVIS-VITE-SW-RPC-2026-12",
+      "SRC-GHSA-P4F5-76Q4-FFQ7",
+      "SRC-CVEORG-CVE-2026-140097"
     ],
-    "ai_relation": "exploited-by-ai-agent"
+    "ai_relation": "exploited-by-ai-agent",
+    "kev_added": "2026-12-11"
   },
   {
     "id": "VULN-ASPNET-CVE-2026-142748",
@@ -1867,9 +1883,10 @@
     ],
     "published": "2026-12-05",
     "confidence": "confirmed",
-    "summary": "A gpg.program set in the repository's config ran when the agent called git_merge or git_branch. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "summary": "mcp-server-git ran the program named by a repository's own gpg.program setting during git_merge and git_branch, so a hostile repository can make the server execute a command as the server user. Rated Critical; technical details were shared privately. No in-the-wild exploitation is mentioned. CWE-78. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
-      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
+      "SRC-GHSA-3R4G-W7C3-FQRX"
     ],
     "ai_relation": "ai-software"
   },
@@ -1892,9 +1909,10 @@
     ],
     "published": "2026-12-05",
     "confidence": "confirmed",
-    "summary": "An index entry for a submodule with an unexpected mode let git_add run filter commands defined by the repository. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "summary": "An incorrect mode comparison in git_add lets repository-defined submodule filter commands run when a path's gitlink mode is not the expected 160000, defeating the server's protection against repository-named programs. Rated Critical; details were shared privately. No in-the-wild exploitation is mentioned. CWE-697. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
-      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
+      "SRC-GHSA-72H3-V69G-XWXJ"
     ],
     "ai_relation": "ai-software"
   },
@@ -1917,9 +1935,10 @@
     ],
     "published": "2026-12-05",
     "confidence": "confirmed",
-    "summary": "A sparse index that cannot be expanded let filter drivers from a submodule run. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "summary": "When a sparse index cannot be expanded, mcp-server-git fails open and submodule filter drivers defined by the repository can run. Rated Critical; details were shared privately. No in-the-wild exploitation is mentioned. CWE-636. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
-      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
+      "SRC-GHSA-CRWJ-9H86-9238"
     ],
     "ai_relation": "ai-software"
   },
@@ -1942,9 +1961,10 @@
     ],
     "published": "2026-12-05",
     "confidence": "confirmed",
-    "summary": "The server's hardening step did not account for core.worktree, so filters defined by the repository still ran. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "summary": "The server's harden_repo step does not account for the core.worktree setting, so filters defined by the repository can still run despite the hardening. Rated Critical; details were shared privately. No in-the-wild exploitation is mentioned. CWE-436. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
-      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
+      "SRC-GHSA-PJVQ-3C9R-6H2Q"
     ],
     "ai_relation": "ai-software"
   },
@@ -1967,94 +1987,2919 @@
     ],
     "published": "2026-12-05",
     "confidence": "confirmed",
-    "summary": "The --repository check examined a bare repository while git used a hidden .git directory whose filter then ran. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "summary": "With --repository, mcp-server-git validated the repository as bare but then executed a filter defined in a hidden .git directory, because checks and execution happened in the wrong order. The advisory rates it Critical; this implies git-config-driven command execution, but the page gives no further impact detail. Fixed in 2026.12.5; no exploitation mentioned. CWE-696. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
-      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
+      "SRC-GHSA-XG98-H8VW-5545"
     ],
     "ai_relation": "ai-software"
   },
   {
-    "id": "VULN-MCP-SERVERS-V2-7-0-HIGH",
+    "id": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137931",
     "type": "vulnerability",
-    "name": "MCP reference servers v2.7.0: eleven high-severity confinement and execution fixes (mcp-server-git, server-filesystem)",
-    "kind": "path-traversal",
-    "package": "mcp-server-git; @modelcontextprotocol/server-filesystem",
-    "ecosystem": "multi",
+    "name": "Language Servers for AWS: incomplete MCP server consent fingerprint (incomplete fix for CVE-2026-12957)",
+    "kind": "authorization-bypass",
+    "package": "@aws/lsp-codewhisperer / language-servers",
+    "ecosystem": "npm",
     "identifiers": [
-      "GHSA-22r3-h6hh-63g4",
-      "GHSA-33p6-82cm-6c2c",
-      "GHSA-6c7c-7g2v-v7qx",
-      "GHSA-c3ph-h254-3cg4",
-      "GHSA-f3r7-67gq-3pp6",
-      "GHSA-j4hr-p3xr-v32q",
-      "GHSA-jc92-w368-24f3",
-      "GHSA-m7x8-g56j-mf4q",
-      "GHSA-v8h9-x96f-6g9w",
-      "GHSA-vv37-2wgg-9rq6",
-      "GHSA-74fx-4rhc-wgcp"
+      "CVE-2026-137931",
+      "GHSA-g7wj-xm2j-mhq3"
     ],
     "severity": "high",
     "affected": [
-      "mcp-server-git <2026.12.5",
-      "@modelcontextprotocol/server-filesystem <2.4.2"
+      "@aws/lsp-codewhisperer >=0.0.113 <0.0.127",
+      "language-servers >=1.65.0 <1.78.0"
     ],
     "patched": [
-      "mcp-server-git 2026.12.5",
-      "@modelcontextprotocol/server-filesystem 2.4.2"
+      "@aws/lsp-codewhisperer 0.0.127",
+      "language-servers 1.78.0"
     ],
-    "published": "2026-12-05",
+    "published": "2026-12-01",
     "confidence": "confirmed",
-    "summary": "Ten mcp-server-git advisories: reads or writes outside --repository through symlinks, hard links, submodule index tricks or a fake .git; a retargeted repository root; a nested submodule transport helper run through git_add; config-based hooks (Git 2.54+) run on git_status; an include-file filter run by child processes. One server-filesystem advisory: --read-only-dir bypass on case-insensitive Linux mounts. Grouped from the v2.7.0 release notes and the advisory list; the individual advisory pages were not read. No CVEs at publication; no exploitation reported.",
+    "summary": "The consent fingerprint for MCP servers omitted some environment variables and headers, so under registry mode a previously approved MCP server whose launch configuration changed could run code without a new consent prompt. It is a remaining issue of the CVE-2026-12957 fix. Fixed in Language Servers for AWS 1.78.0 (npm 0.0.127). The bulletin reports no exploitation. CVSS 3.1 7.8, CWE-1023.",
     "source_ids": [
-      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+      "SRC-AWS-BULLETIN-2026-206",
+      "SRC-GHSA-G7WJ-XM2J-MHQ3"
     ],
     "ai_relation": "ai-software"
   },
   {
-    "id": "VULN-MCP-SERVERS-V2-7-0-MODERATE-LOW",
+    "id": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137932",
     "type": "vulnerability",
-    "name": "MCP reference servers v2.7.0: sixteen moderate and low fixes (git, filesystem, fetch, memory, everything)",
-    "kind": "path-traversal",
-    "package": "mcp-server-git; @modelcontextprotocol/server-filesystem; mcp-server-fetch; @modelcontextprotocol/server-memory; @modelcontextprotocol/server-everything",
-    "ecosystem": "multi",
+    "name": "Language Servers for AWS: incorrect MCP server consent match logic (incomplete fix for CVE-2026-12957)",
+    "kind": "authorization-bypass",
+    "package": "@aws/lsp-codewhisperer / language-servers",
+    "ecosystem": "npm",
     "identifiers": [
-      "GHSA-74v6-p7q4-hj96",
-      "GHSA-q89q-hqvh-9586",
-      "GHSA-6g9w-qjjm-36hh",
-      "GHSA-9mfh-3wgg-p688",
-      "GHSA-p8rj-2xm4-cpcj",
-      "GHSA-v9mf-5f74-gfqh",
-      "GHSA-wvx6-97c6-mr3g",
-      "GHSA-xchx-7969-4mm4",
-      "GHSA-6ffx-f875-85xq",
-      "GHSA-3xw7-4r9f-3qf8",
-      "GHSA-8hv3-6wmw-hg7m",
-      "GHSA-ggc4-rvqq-2xjh",
-      "GHSA-m4f6-xq5r-g74q",
-      "GHSA-72p8-6x4x-6673",
-      "GHSA-8qfg-5898-h84g",
+      "CVE-2026-137932",
+      "GHSA-jx5v-92wj-37jp"
+    ],
+    "severity": "high",
+    "affected": [
+      "@aws/lsp-codewhisperer >=0.0.113 <0.0.120",
+      "language-servers >=1.65.0 <1.71.0"
+    ],
+    "patched": [
+      "@aws/lsp-codewhisperer 0.0.120",
+      "language-servers 1.71.0"
+    ],
+    "published": "2026-12-01",
+    "confidence": "confirmed",
+    "summary": "For an MCP server with a matching name, the consent check accepted either a matching fingerprint or a matching workspace instead of requiring both, so an earlier approval (for example of a same-named server in another workspace) could be reused and lead to code execution without a new prompt. Remaining issue of the CVE-2026-12957 fix; fixed in 1.71.0 (npm 0.0.120). No exploitation reported. CVSS 3.1 7.8, CWE-480, CWE-863.",
+    "source_ids": [
+      "SRC-AWS-BULLETIN-2026-206",
+      "SRC-GHSA-JX5V-92WJ-37JP"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137933",
+    "type": "vulnerability",
+    "name": "Language Servers for AWS: OS command injection in the code review tool",
+    "kind": "command-injection",
+    "package": "@aws/lsp-codewhisperer / language-servers",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-137933",
+      "GHSA-x53h-xqf8-8m93"
+    ],
+    "severity": "high",
+    "affected": [
+      "@aws/lsp-codewhisperer >=0.0.65 <0.0.130",
+      "language-servers <1.81.0"
+    ],
+    "patched": [
+      "@aws/lsp-codewhisperer 0.0.130",
+      "language-servers 1.81.0"
+    ],
+    "published": "2026-12-01",
+    "confidence": "confirmed",
+    "summary": "The code review tool passed agent-supplied file paths to a shell command without neutralizing special characters, so crafted workspace content could run arbitrary commands with the user's privileges without the user requesting a review. Only the VS Code and JetBrains integrations are affected. Fixed in 1.81.0 (npm 0.0.130); no exploitation reported. CVSS 3.1 7.8, CWE-78.",
+    "source_ids": [
+      "SRC-AWS-BULLETIN-2026-206",
+      "SRC-GHSA-X53H-XQF8-8M93"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137934",
+    "type": "vulnerability",
+    "name": "Language Servers for AWS: workspace boundary bypass via symlink in the shell command tool",
+    "kind": "path-traversal",
+    "package": "@aws/lsp-codewhisperer / language-servers",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-137934",
+      "GHSA-j73h-965f-wh4f"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "@aws/lsp-codewhisperer >=0.0.33 <0.0.130",
+      "language-servers <1.81.0"
+    ],
+    "patched": [
+      "@aws/lsp-codewhisperer 0.0.130",
+      "language-servers 1.81.0"
+    ],
+    "published": "2026-12-01",
+    "confidence": "confirmed",
+    "summary": "The shell command tool's workspace boundary check did not resolve symbolic links, so read-only commands could read files outside the workspace without approval; the contents appear in chat rather than being sent directly to an attacker. Modifying, destructive or network-capable commands still required approval. Fixed in 1.81.0 (npm 0.0.130). The bulletin mentions a demonstrated bypass but no in-the-wild exploitation. CVSS 3.1 5.5, CWE-59.",
+    "source_ids": [
+      "SRC-AWS-BULLETIN-2026-206",
+      "SRC-GHSA-J73H-965F-WH4F"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137935",
+    "type": "vulnerability",
+    "name": "Language Servers for AWS: file creation outside the workspace via dangling symlink (incomplete fix for CVE-2026-12958)",
+    "kind": "path-traversal",
+    "package": "@aws/lsp-codewhisperer / language-servers",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-137935",
+      "GHSA-m5cv-9xgc-5v4v"
+    ],
+    "severity": "high",
+    "affected": [
+      "@aws/lsp-codewhisperer >=0.0.117 <0.0.123",
+      "language-servers >=1.69.0 <1.74.0"
+    ],
+    "patched": [
+      "@aws/lsp-codewhisperer 0.0.123",
+      "language-servers 1.74.0"
+    ],
+    "published": "2026-12-01",
+    "confidence": "confirmed",
+    "summary": "The agentic chat file tools treated a symlink pointing to a nonexistent target outside the workspace as in-workspace, allowing an unapproved file write outside the workspace when the destination did not exist and its parent directory was writable. It is a remaining issue of CVE-2026-12958. Fixed in 1.74.0 (npm 0.0.123); no exploitation reported. CVSS 3.1 7.8, CWE-61. It is the incomplete fix of CVE-2026-12958, not of CVE-2026-12957.",
+    "source_ids": [
+      "SRC-AWS-BULLETIN-2026-206",
+      "SRC-GHSA-M5CV-9XGC-5V4V"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12957",
+    "type": "vulnerability",
+    "name": "Language Servers for AWS (Amazon Q Developer): workspace trust boundary issue lets project config commands run automatically",
+    "kind": "improper-trust-boundary",
+    "package": "Language Servers for AWS (Amazon Q Developer IDE plugins)",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-12957"
+    ],
+    "severity": "unrated",
+    "affected": [
+      "Language Servers for AWS <1.65.0 (CVE text) / <1.69.0 (affected-products list)"
+    ],
+    "patched": [
+      "Language Servers for AWS 1.69.0",
+      "Amazon Q Developer for VS Code 2.20",
+      "Amazon Q Developer for JetBrains 4.3",
+      "Amazon Q Developer for Eclipse 2.7.4",
+      "AWS Toolkit with Amazon Q for Visual Studio 1.94.0.0"
+    ],
+    "published": "2026-06-23",
+    "confidence": "confirmed",
+    "summary": "An improper trust boundary enforcement issue meant commands in project configuration files could be executed automatically when a local user opened a maliciously crafted workspace; the user must trust the workspace when prompted. Fixed in Language Servers for AWS 1.69.0 and the bundling plugin releases. Bulletin 2026-206 later disclosed CVE-2026-137931/137932 as remaining issues of this fix. No exploitation mentioned. AWS bulletin 2026-047 is internally inconsistent (the CVE text says before 1.65.0, the product list and fix use 1.69.0). No CVSS on the bulletin; the matching GHSA is not mapped on the pages read.",
+    "source_ids": [
+      "SRC-AWS-BULLETIN-2026-047",
+      "SRC-AWS-BULLETIN-2026-206"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGFLOW-CVE-2026-93680",
+    "type": "vulnerability",
+    "name": "Langflow OSS: unauthenticated authentication bypass",
+    "kind": "authentication-bypass",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-93680"
+    ],
+    "severity": "critical",
+    "affected": [
+      "Langflow OSS >=1.0.0 <=1.12.8"
+    ],
+    "patched": [
+      "1.13.0"
+    ],
+    "published": "2026-10-28",
+    "confidence": "confirmed",
+    "summary": "A remote unauthenticated attacker can bypass security restrictions because of improper authentication in Langflow OSS 1.0.0 through 1.12.8. Fixed in 1.13.0, which also disables automatic login by default; IBM lists no workaround. A public Metasploit auxiliary module references this CVE (per secondary reporting); in-the-wild exploitation is not reported. CVSS 3.1 9.8, CWE-287.",
+    "source_ids": [
+      "SRC-IBM-LANGFLOW-BULLETIN-2026-10",
+      "SRC-THN-LANGFLOW-FLAWS-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGFLOW-CVE-2026-110186",
+    "type": "vulnerability",
+    "name": "Langflow OSS: unauthenticated code execution via improper control of code generation",
+    "kind": "code-injection",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-110186"
+    ],
+    "severity": "critical",
+    "affected": [
+      "Langflow OSS >=1.0.0 <=1.12.8"
+    ],
+    "patched": [
+      "1.13.0"
+    ],
+    "published": "2026-10-28",
+    "confidence": "confirmed",
+    "summary": "A remote attacker can execute arbitrary code on Langflow OSS 1.0.0 through 1.12.8 due to improper control of code generation; the CVSS vector indicates no privileges required. Fixed in 1.13.0. No in-the-wild exploitation reported. CVSS 3.1 9.8, CWE-94.",
+    "source_ids": [
+      "SRC-IBM-LANGFLOW-BULLETIN-2026-10"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGFLOW-CVE-2026-110193",
+    "type": "vulnerability",
+    "name": "Langflow OSS: Agentic Assistant can generate component code that runs OS commands",
+    "kind": "code-injection",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-110193"
+    ],
+    "severity": "high",
+    "affected": [
+      "Langflow OSS >=1.0.0 <=1.12.8"
+    ],
+    "patched": [
+      "1.13.0"
+    ],
+    "published": "2026-10-28",
+    "confidence": "confirmed",
+    "summary": "A low-privileged authenticated attacker can make Langflow's Agentic Assistant generate or submit component code containing patterns that were not blocked, leading to OS command execution on the server. Affects 1.0.0 through 1.12.8; fixed in 1.13.0. No exploitation reported. CVSS 3.1 8.8, CWE-94.",
+    "source_ids": [
+      "SRC-IBM-LANGFLOW-BULLETIN-2026-10"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGFLOW-CVE-2026-110192",
+    "type": "vulnerability",
+    "name": "Langflow OSS: exposure of insufficiently protected credentials",
+    "kind": "information-disclosure",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-110192"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "Langflow OSS >=1.0.0 <=1.12.8"
+    ],
+    "patched": [
+      "1.13.0"
+    ],
+    "published": "2026-10-28",
+    "confidence": "confirmed",
+    "summary": "A remote authenticated attacker can obtain sensitive information from insufficiently protected credentials in Langflow OSS 1.0.0 through 1.12.8. Fixed in 1.13.0. No exploitation reported. CVSS 3.1 6.5, CWE-522.",
+    "source_ids": [
+      "SRC-IBM-LANGFLOW-BULLETIN-2026-10"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-22R3-H6HH-63G4",
+    "type": "vulnerability",
+    "name": "mcp-server-git: index entries under a symlink leak files outside --repository",
+    "kind": "path-traversal",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-22r3-h6hh-63g4"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Index entries located under a symbolic link let mcp-server-git expose contents of files outside the directory set with --repository (confidentiality impact). Technical details were withheld. Fixed in 2026.12.5; no exploitation mentioned. CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-22R3-H6HH-63G4"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-33P6-82CM-6C2C",
+    "type": "vulnerability",
+    "name": "mcp-server-git executes a nested submodule transport helper through git_add",
+    "kind": "command-injection",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-33p6-82cm-6c2c"
+    ],
+    "severity": "high",
+    "affected": [
+      "2026.11.27"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "When git_add runs on a checkout containing a nested submodule with promisor configuration and a missing object, Git (observed with 2.39.2) could launch an attacker-chosen helper, because the server's lazy-fetch protections did not cover nested repositories. Impact is arbitrary command execution as the server account. Fixed in 2026.12.5; no exploitation mentioned. CVSS 3.1 7.3, CWE-78.",
+    "source_ids": [
+      "SRC-GHSA-33P6-82CM-6C2C"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-6C7C-7G2V-V7QX",
+    "type": "vulnerability",
+    "name": "mcp-server-git: submodule index symlink lets git_add overwrite an index outside --repository",
+    "kind": "path-traversal",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-6c7c-7g2v-v7qx"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A symlink in a submodule's index path can make git_add overwrite an index file outside the repository given with --repository, writing beyond the intended boundary. Fixed in 2026.12.5; no exploitation mentioned. CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-6C7C-7G2V-V7QX"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-74V6-P7Q4-HJ96",
+    "type": "vulnerability",
+    "name": "mcp-server-git: concurrent core.worktree rewrite after the check redirects git outside --repository",
+    "kind": "race-condition",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-74v6-p7q4-hj96"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<=2026.11.27"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A second process that rewrites .git/config (core.worktree) after the server validated the repository can redirect the tool's later git command to a directory outside --repository (TOCTOU). The reporter observed limited effects: one file name read, one listed, and one file created and removed outside the repository. Fixed in 2026.12.5; no exploitation mentioned. CWE-367.",
+    "source_ids": [
+      "SRC-GHSA-74V6-P7Q4-HJ96"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-Q89Q-HQVH-9586",
+    "type": "vulnerability",
+    "name": "mcp-server-git: core.attributesFile lets a repo leak parts of files outside --repository",
+    "kind": "information-disclosure",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-q89q-hqvh-9586"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A repository-controlled core.attributesFile setting can cause mcp-server-git to expose portions of files outside the configured --repository directory. Details were shared privately. Fixed in 2026.12.5; no exploitation mentioned. CWE-73.",
+    "source_ids": [
+      "SRC-GHSA-Q89Q-HQVH-9586"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-6G9W-QJJM-36HH",
+    "type": "vulnerability",
+    "name": "mcp-server-git: --repository refusal errors leak where outside symlinks point",
+    "kind": "information-disclosure",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-6g9w-qjjm-36hh"
+    ],
+    "severity": "low",
+    "affected": [
+      ">=2026.10.28 <2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Error messages produced when the server refuses an out-of-repository path disclose where symlinks pointing outside the repository resolve, revealing filesystem layout beyond the boundary. Fixed in 2026.12.5; no exploitation mentioned. CWE-209.",
+    "source_ids": [
+      "SRC-GHSA-6G9W-QJJM-36HH"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-9MFH-3WGG-P688",
+    "type": "vulnerability",
+    "name": "mcp-server-git: git_merge uncaught StopIteration on a forged tree path (DoS)",
+    "kind": "denial-of-service",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-9mfh-3wgg-p688"
+    ],
+    "severity": "low",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A crafted repository makes git_merge raise an unhandled exception during a non-fast-forward merge; the merge aborts and the tool returns an error. The advisory states no files outside the repository are modified. Fixed in 2026.12.5; no exploitation mentioned. CWE-248.",
+    "source_ids": [
+      "SRC-GHSA-9MFH-3WGG-P688"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FETCH-GHSA-M4F6-XQ5R-G74Q",
+    "type": "vulnerability",
+    "name": "mcp-server-fetch: punycode charset in Content-Type hangs the server for about 16 minutes",
+    "kind": "denial-of-service",
+    "package": "mcp-server-fetch",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-m4f6-xq5r-g74q"
+    ],
+    "severity": "low",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A response whose Content-Type header names a punycode charset triggers an inefficient decoding path that hangs the fetch server for about 16 minutes, a denial of service reachable by any site the agent fetches. Fixed in 2026.12.5; no exploitation mentioned. CWE-407.",
+    "source_ids": [
+      "SRC-GHSA-M4F6-XQ5R-G74Q"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-MEMORY-GHSA-72P8-6X4X-6673",
+    "type": "vulnerability",
+    "name": "server-memory: planted symlink at the memory file leaks its target on save",
+    "kind": "information-disclosure",
+    "package": "@modelcontextprotocol/server-memory",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-72p8-6x4x-6673"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2.2.3"
+    ],
+    "patched": [
+      "2.2.3"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "If a symlink is planted at the memory file path, the memory server follows it on save, leaking the contents of the link target. Fixed in 2.2.3; no exploitation mentioned. CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-72P8-6X4X-6673"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-MEMORY-GHSA-8QFG-5898-H84G",
+    "type": "vulnerability",
+    "name": "server-memory: refreshLock symlink race touches any file the server user owns",
+    "kind": "race-condition",
+    "package": "@modelcontextprotocol/server-memory",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-8qfg-5898-h84g"
+    ],
+    "severity": "low",
+    "affected": [
+      "<2.2.3"
+    ],
+    "patched": [
+      "2.2.3"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A symlink race in the memory server's refreshLock handling can redirect its lock-file access to any file owned by the server's user. Fixed in 2.2.3; no exploitation mentioned. CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-8QFG-5898-H84G"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-EVERYTHING-GHSA-669J-GR7X-36H5",
+    "type": "vulnerability",
+    "name": "server-everything: gzip-file-as-resource memory DoS via one-byte HTTP chunks",
+    "kind": "denial-of-service",
+    "package": "@modelcontextprotocol/server-everything",
+    "ecosystem": "npm",
+    "identifiers": [
       "GHSA-669j-gr7x-36h5"
     ],
     "severity": "moderate",
     "affected": [
-      "mcp-server-git <2026.12.5",
-      "server-filesystem <2.4.2",
-      "mcp-server-fetch <2026.12.5",
-      "server-memory <2.2.3",
-      "server-everything <2.4.1"
+      "<2.4.1"
     ],
     "patched": [
-      "mcp-server-git 2026.12.5",
-      "server-filesystem 2.4.2",
-      "mcp-server-fetch 2026.12.5",
-      "server-memory 2.2.3",
-      "server-everything 2.4.1"
+      "2.4.1"
     ],
     "published": "2026-12-05",
     "confidence": "confirmed",
-    "summary": "Nine moderate and seven low advisories: partial file leaks and symlink races around --repository, --read-only-dir and the memory file; memory or time denial of service in fetch (HTML conversion, robots.txt parsing, a punycode charset) and in everything; robots.txt ignored when it starts with a BOM; git_merge deleting uncommitted files in a replaced submodule. Severity is the highest in the group (moderate). Three later low advisories (GHSA-hv7x-73r7-c6pf, GHSA-rppc-7pwm-qf4p, GHSA-3vc8-qc33-7g2j, 2026-12-11 and 2026-12-18) are not part of v2.7.0 and are not recorded. Grouped from the release notes and advisory list; individual pages not read. No CVEs; no exploitation reported.",
+    "summary": "The gzip-file-as-resource feature of the \"everything\" test server allocates memory without limits, so a slow stream of tiny HTTP chunks can exhaust server memory. Fixed in 2.4.1; no exploitation mentioned. CWE-770.",
     "source_ids": [
-      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+      "SRC-GHSA-669J-GR7X-36H5"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-M365-COPILOT-CVE-2026-124115",
+    "type": "vulnerability",
+    "name": "Microsoft 365 Copilot information disclosure (ReLeak chain 1: Bing search-by-image relay)",
+    "kind": "prompt-injection",
+    "package": "Microsoft 365 Copilot",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-124115"
+    ],
+    "severity": "high",
+    "affected": [],
+    "patched": [],
+    "published": "2026-12-17",
+    "confidence": "high",
+    "summary": "Microsoft lists CVE-2026-124115 as an M365 Copilot (and Business Chat) information disclosure flaw (CWE-138), already fully mitigated in the service with no customer action needed. Per Cato AI Labs' ReLeak research as relayed by secondary outlets, this is the chain where an attacker email retrieved by Copilot caused data to be encoded into a Bing search-by-image URL. Microsoft marks it not exploited and not publicly disclosed at release. CVSS 3.1 8.6, CWE-138. The mapping to Cato's ReLeak chain comes from secondary reporting only (the Cato post could not be read). Cloud service: no versions.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-124115"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-M365-COPILOT-CVE-2026-124132",
+    "type": "vulnerability",
+    "name": "Microsoft 365 Copilot information disclosure (ReLeak chain 2: background fetch of URL in generated file)",
+    "kind": "prompt-injection",
+    "package": "Microsoft 365 Copilot",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-124132"
+    ],
+    "severity": "high",
+    "affected": [],
+    "patched": [],
+    "published": "2026-12-17",
+    "confidence": "high",
+    "summary": "Microsoft lists CVE-2026-124132 as an M365 Copilot information disclosure flaw (CWE-77), fully mitigated in the service. Per secondary reporting of Cato's ReLeak research, it covers the chain where Copilot, steered by an attacker email, created an Office/PDF file containing an external URL carrying data, which Microsoft back-end processes fetched minutes later. Microsoft marks it not exploited. CVSS 3.1 8.2, CWE-77. The mapping to Cato's ReLeak chain comes from secondary reporting only (the Cato post could not be read). Cloud service: no versions.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-124132"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-M365-COPILOT-CVE-2026-78501",
+    "type": "vulnerability",
+    "name": "Microsoft 365 Copilot Business Chat information disclosure (ReLeak chain 3: code-interpreter sandbox egress)",
+    "kind": "prompt-injection",
+    "package": "Microsoft 365 Copilot Business Chat",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-78501"
+    ],
+    "severity": "high",
+    "affected": [],
+    "patched": [],
+    "published": "2026-09-17",
+    "confidence": "high",
+    "summary": "Microsoft lists CVE-2026-78501 as a Microsoft 365 Copilot Business Chat information disclosure flaw (CWE-77), fully mitigated in the service on 2026-09-17. Per secondary reporting of Cato's ReLeak research, it covers the chain in which code run in Copilot's code interpreter made outbound HTTP requests despite the documented egress block. Microsoft marks it not exploited. CVSS 3.1 8.6, CWE-77. The mapping to Cato's ReLeak chain comes from secondary reporting only, and one outlet ties ReLeak to CVE-2025-53774 instead (unreconciled). Cloud service: no versions.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-78501"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MSSQL-MCP-CVE-2026-63129",
+    "type": "vulnerability",
+    "name": "mssql-mcp: SQL injection in write tools via unparameterized table names and WHERE clauses",
+    "kind": "sql-injection",
+    "package": "@connorbritain/mssql-mcp-core (+ -reader, -server, -writer)",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-63129",
+      "GHSA-2m9m-6cr5-9x25"
+    ],
+    "severity": "high",
+    "affected": [
+      "@connorbritain/mssql-mcp-core <=0.5.0",
+      "@connorbritain/mssql-mcp-reader <=0.4.2",
+      "@connorbritain/mssql-mcp-server <=0.5.2",
+      "@connorbritain/mssql-mcp-writer <=0.4.2"
+    ],
+    "patched": [
+      "mssql-mcp-core 0.6.0",
+      "mssql-mcp-reader 0.5.0",
+      "mssql-mcp-server 0.6.0",
+      "mssql-mcp-writer 0.5.0"
+    ],
+    "published": "2026-11-19",
+    "confidence": "confirmed",
+    "summary": "Several mssql-mcp tools built T-SQL by inserting caller-supplied table names, column names and filter strings directly into queries, parameterizing only data values, and some checks ran before the confirmation step, so preview, confirmation and row-limit safeguards could be bypassed. Anyone who can supply tool arguments (including through an LLM agent) could read, modify or drop data, and in some configurations reach OS command execution. Fixed in 0.6.0 (breaking change). No exploitation mentioned. CVSS 3.1 8.8, CWE-89.",
+    "source_ids": [
+      "SRC-GHSA-2M9M-6CR5-9X25"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OBSIDIAN-SYNC-MCP-CVE-2026-77283",
+    "type": "vulnerability",
+    "name": "obsidian-sync-mcp: missing Host/Origin validation allows DNS-rebinding control of the vault (no-auth mode)",
+    "kind": "dns-rebinding",
+    "package": "obsidian-sync-mcp",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-77283",
+      "GHSA-mx6p-3fg7-v6pj"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=0.5.6"
+    ],
+    "patched": [
+      "0.5.7"
+    ],
+    "published": "2026-11-19",
+    "confidence": "confirmed",
+    "summary": "Without MCP_AUTH_TOKEN (the documented no-auth mode), the HTTP MCP endpoint did not validate Host or Origin headers, so a web page visited by the operator could drive the server's note tools to read, write, edit, delete or move notes; the LiveSync mode shares the code path. Deployments with MCP_AUTH_TOKEN are not affected. Fixed in 0.5.7; no exploitation mentioned. CVSS 4.0 8.8, CWE-350.",
+    "source_ids": [
+      "SRC-GHSA-MX6P-3FG7-V6PJ"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-VSCODE-CVE-2026-120779",
+    "type": "vulnerability",
+    "name": "VS Code: malicious MCP server elicitation message rendered as a runnable command link",
+    "kind": "command-injection",
+    "package": "Visual Studio Code",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-120779",
+      "GHSA-66hq-jw93-462h"
+    ],
+    "severity": "high",
+    "affected": [
+      "<1.145.3"
+    ],
+    "patched": [
+      "1.145.3"
+    ],
+    "published": "2026-11-10",
+    "confidence": "confirmed",
+    "summary": "In the fallback notification path for MCP elicitation requests, VS Code 1.145.2 and earlier could interpret server-supplied message text as an interactive command link, so a malicious connected MCP server could achieve command execution if the user activated the notification. 1.145.3 renders the text literally and validates the payload. No in-the-wild exploitation is stated. CVSS 3.1 8.3.",
+    "source_ids": [
+      "SRC-GHSA-66HQ-JW93-462H"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-METAMCP-CVE-2026-149104",
+    "type": "vulnerability",
+    "name": "MetaMCP: missing authorization on tRPC logs.get and logs.clear",
+    "kind": "missing-authorization",
+    "package": "metamcp",
+    "ecosystem": "GitHub",
+    "identifiers": [
+      "CVE-2026-149104",
+      "GHSA-9mw8-v24q-jvfc"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<=2.4.22"
+    ],
+    "patched": [],
+    "published": "2026-12-09",
+    "confidence": "medium",
+    "summary": "The tRPC logs.get and logs.clear procedures in MetaMCP through 2.4.22 use a process-wide log store with no per-user partitioning or admin check, so any authenticated user can read other accounts' MCP server names and raw process stderr and clear the instance's log history. No fixed version is named (a fix commit is referenced). No exploitation mentioned. CVSS 4.0 5.3, CWE-862. The GitHub entry is unreviewed and mirrors the CNA (VulnCheck) text.",
+    "source_ids": [
+      "SRC-GHSA-9MW8-V24Q-JVFC"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-METAMCP-CVE-2026-149103",
+    "type": "vulnerability",
+    "name": "MetaMCP: IDOR in tools.getByMcpServerUuid exposes other accounts' MCP server tools",
+    "kind": "idor",
+    "package": "metamcp",
+    "ecosystem": "GitHub",
+    "identifiers": [
+      "CVE-2026-149103",
+      "GHSA-54rp-rrvm-2wh2"
+    ],
+    "severity": "low",
+    "affected": [
+      "<=2.4.22"
+    ],
+    "patched": [],
+    "published": "2026-12-09",
+    "confidence": "high",
+    "summary": "MetaMCP through 2.4.22 performs no ownership check in tools.getByMcpServerUuid, so an authenticated user who knows another account's private MCP server UUID can read its tool names, descriptions and input schemas. No fixed version named. No exploitation mentioned. CVSS 4.0 2.3, CWE-639.",
+    "source_ids": [
+      "SRC-GHSA-54RP-RRVM-2WH2"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-SPRING-AI-MCP-CVE-2026-59490",
+    "type": "vulnerability",
+    "name": "Spring AI MCP server Streamable HTTP starters: no session cap or idle eviction",
+    "kind": "denial-of-service",
+    "package": "Spring AI MCP server starters (Streamable HTTP)",
+    "ecosystem": "Maven",
+    "identifiers": [
+      "CVE-2026-59490"
+    ],
+    "severity": "high",
+    "affected": [
+      "2.1.0",
+      "2.0.1-2.0.3"
+    ],
+    "patched": [
+      "2.1.1",
+      "2.0.4",
+      "2.1.0.1 (Enterprise)",
+      "2.0.3.1 (Enterprise)"
+    ],
+    "published": "2026-12-17",
+    "confidence": "confirmed",
+    "summary": "The Spring AI MCP server starters for Streamable HTTP had no way to cap server-side sessions or evict idle ones, so sessions accumulated until restart and could exhaust resources. Fixed versions add max-sessions (default 10000) and session-idle-timeout (default 30 min); the advisory notes these do not replace authentication or rate limiting. No exploitation mentioned. CVSS 3.1 vector without base score, CWE-770. The advisory gives the vector without a numeric base score.",
+    "source_ids": [
+      "SRC-SPRING-CVE-2026-59490"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-SPRING-AI-MCP-CVE-2026-59493",
+    "type": "vulnerability",
+    "name": "Spring AI mcp-spring-webmvc: unbounded request body enables remote heap exhaustion",
+    "kind": "denial-of-service",
+    "package": "mcp-spring-webmvc (Spring AI)",
+    "ecosystem": "Maven",
+    "identifiers": [
+      "CVE-2026-59493"
+    ],
+    "severity": "high",
+    "affected": [
+      "2.1.0",
+      "2.0.0-2.0.3"
+    ],
+    "patched": [
+      "2.1.1",
+      "2.0.4",
+      "2.1.0.1 (Enterprise)",
+      "2.0.3.1 (Enterprise)"
+    ],
+    "published": "2026-12-17",
+    "confidence": "confirmed",
+    "summary": "The WebMVC MCP server transports read the whole request body into memory without a size limit, so an unauthenticated remote client of an exposed MCP endpoint could exhaust the heap and cause denial of service. Deployments with an upstream body-size limit or no untrusted exposure are not affected. No exploitation mentioned. CVSS 3.1 vector without base score, CWE-770. The advisory gives the vector without a numeric base score.",
+    "source_ids": [
+      "SRC-SPRING-CVE-2026-59493"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-FRONTMCP-CVE-2026-67532",
+    "type": "vulnerability",
+    "name": "FrontMCP: transparent JWT issuer and audience validation bypass",
+    "kind": "authentication-bypass",
+    "package": "@frontmcp/auth, @frontmcp/sdk",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-67532",
+      "GHSA-hvvp-67p3-j379"
+    ],
+    "severity": "high",
+    "affected": [
+      "@frontmcp/auth <1.5.4",
+      "@frontmcp/sdk <1.5.4"
+    ],
+    "patched": [
+      "1.5.4"
+    ],
+    "published": "2026-12-10",
+    "confidence": "confirmed",
+    "summary": "In transparent mode, @frontmcp/auth added the token's own unverified iss claim to the accepted issuer list, so any token signed by a configured JWKS key passed the issuer check, and the @frontmcp/sdk session flow skipped audience validation, allowing tokens issued for one service to be reused on another. Together this allows authentication bypass on MCP/HTTP routes. Fixed in 1.5.4; no exploitation mentioned. CVSS 3.1 8.1, CWE-287.",
+    "source_ids": [
+      "SRC-GHSA-HVVP-67P3-J379"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-VLLM-CVE-2026-59718",
+    "type": "vulnerability",
+    "name": "vLLM: explicit truncation side causes excessive tokenizer resource consumption",
+    "kind": "denial-of-service",
+    "package": "vllm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-59718",
+      "GHSA-984c-w4rc-mv87"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=0.22.0 <0.25.0"
+    ],
+    "patched": [
+      "0.25.0"
+    ],
+    "published": "2026-12-11",
+    "confidence": "confirmed",
+    "summary": "When a request explicitly chose a prompt truncation side, the vLLM frontend tokenized the full prompt before truncating, skipping an earlier text-length check, so tokenizer CPU and memory scaled with prompt size and could delay or interrupt other requests. 0.25.0 trims text to a bound derived from the input-token limit before tokenization. No exploitation mentioned. CVSS 3.1 6.5, CWE-400, CWE-770.",
+    "source_ids": [
+      "SRC-GHSA-984C-W4RC-MV87"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-VISUAL-STUDIO-COPILOT-CVE-2026-103572",
+    "type": "vulnerability",
+    "name": "Visual Studio Copilot (and SSMS): filename check bypass on MCP/config files leads to RCE via prompt injection",
+    "kind": "prompt-injection",
+    "package": "Microsoft Visual Studio (Copilot) / SQL Server Management Studio",
+    "ecosystem": "Microsoft",
+    "identifiers": [
+      "CVE-2026-103572"
+    ],
+    "severity": "high",
+    "affected": [
+      "Visual Studio 2026 18.10 <18.10.4",
+      "Visual Studio 2022 17.14 <17.14.42"
+    ],
+    "patched": [
+      "18.10.4",
+      "17.14.42"
+    ],
+    "published": "2026-10-13",
+    "confidence": "confirmed",
+    "summary": "A path validation check in the shared Copilot component did not match how Windows resolves certain file names (a trailing dot), so Copilot could be made to write protected settings/MCP configuration files, and via indirect prompt injection this could escalate to code execution when the user interacts with Copilot. Microsoft rated it Important, fixed it on 2026-10-13, and marks it not exploited and not publicly disclosed at release. CVSS 3.1 8.8, CWE-94. SSMS appears in the title, but the MSRC product tree gives fixed builds only for Visual Studio.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-103572",
+      "SRC-EMBRACETHERED-VS-COPILOT-RCE-2026"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AUTOGPT-CVE-2026-132260",
+    "type": "vulnerability",
+    "name": "AutoGPT Platform: E2B code-execution blocks leave sandboxes running on the shared operator credential",
+    "kind": "resource-exhaustion",
+    "package": "autogpt-platform-beta",
+    "ecosystem": "GitHub",
+    "identifiers": [
+      "CVE-2026-132260",
+      "GHSA-6jc8-g72m-gf95"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=0.4.2 <0.11.0"
+    ],
+    "patched": [
+      "0.11.0"
+    ],
+    "published": "2026-11-17",
+    "confidence": "confirmed",
+    "summary": "Three E2B-backed blocks (ExecuteCodeBlock, InstantiateCodeSandboxBlock, ClaudeCodeBlock) could leave a sandbox running on the operator's platform-wide E2B account for its full timeout while users were billed only for node runtime, letting any user with credits accumulate running sandboxes at the operator's expense. Sandboxes on a user's own E2B credential are unaffected. Fixed in 0.11.0; no exploitation mentioned. CVSS 3.1 6.5, CWE-770.",
+    "source_ids": [
+      "SRC-GHSA-6JC8-G72M-GF95"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CRYPTOAPIS-MCP-CVE-2026-138026",
+    "type": "vulnerability",
+    "name": "Crypto APIs MCP servers: no authentication in Streamable HTTP mode, operator API key usable by anyone",
+    "kind": "missing-authentication",
+    "package": "@cryptoapis-io/mcp-* (14 packages)",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-138026",
+      "GHSA-ch93-chgh-635m",
+      "GHSA-mhj6-wq83-cqf5"
+    ],
+    "severity": "high",
+    "affected": [
+      "mcp-aml <0.2.0",
+      "mcp-blockchain-events, mcp-blockchain-fees, mcp-broadcast, mcp-prepare-transactions <0.5.0",
+      "other @cryptoapis-io/mcp-* <0.4.0"
+    ],
+    "patched": [
+      "mcp-aml 0.2.0",
+      "0.5.0 (events, fees, broadcast, prepare-transactions)",
+      "0.4.0 (others)"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "When run in HTTP mode with a startup API key, the Crypto APIs MCP servers listened on all interfaces and did not authenticate callers, so anyone reaching the port could invoke tools using the operator's Crypto APIs key: spending credits, reading account data, and changing event subscriptions and synced HD wallets. The maintainer states the key was not returned to callers and funds could not be moved; stdio mode is unaffected. Fixed versions bind to loopback by default and require a bearer token on non-loopback binds. No exploitation mentioned. CVSS 3.1 7.3, CWE-306, CWE-1327. Two GHSAs cover the one flaw: the maintainer's GHSA-mhj6-wq83-cqf5 and the CNA mirror GHSA-ch93-chgh-635m.",
+    "source_ids": [
+      "SRC-GHSA-MHJ6-WQ83-CQF5",
+      "SRC-GHSA-CH93-CHGH-635M"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-F5-AI-GUARDRAILS-CVE-2026-144435",
+    "type": "vulnerability",
+    "name": "F5 AI Guardrails and AI Red Team: SSRF (exploited)",
+    "kind": "ssrf",
+    "package": "F5 AI Guardrails / F5 AI Red Team",
+    "ecosystem": "Appliance",
+    "identifiers": [
+      "CVE-2026-144435"
+    ],
+    "severity": "unrated",
+    "affected": [
+      "10.102.0.7 - 10.160.5"
+    ],
+    "patched": [
+      "10.160.5.1"
+    ],
+    "published": "2026-12-09",
+    "confidence": "high",
+    "summary": "F5 AI Guardrails and AI Red Team contain a server-side request forgery flaw: with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access can make the system send HTTP requests to local-network services. F5 states it has been exploited; CISA added it to KEV on 2026-12-09. Fixed in 10.160.5.1; F5 says the only mitigation is removing access for untrusted users. The F5 article K000163962 could not be read; the affected lower bound comes from Help Net Security only.",
+    "source_ids": [
+      "SRC-CCCS-F5-AV26-1249",
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-HNS-F5-FORTINET-PANOS-2026-12"
+    ],
+    "kev_added": "2026-12-09",
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-MEMORY-SERVICE-CVE-2026-151186",
+    "type": "vulnerability",
+    "name": "mcp-memory-service: store-scoped writers can write into other memory stores via auto_extract",
+    "kind": "authorization-bypass",
+    "package": "mcp-memory-service",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-151186",
+      "GHSA-2p6f-ff63-8r94"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=12.4.0 <12.11.0"
+    ],
+    "patched": [
+      "12.11.0"
+    ],
+    "published": "2026-12-14",
+    "confidence": "high",
+    "summary": "A client with write access only to its own memory store can call memory_store with auto_extract=true and insert or overwrite memories in the default store or other stores it was not granted. Fixed in 12.11.0; no known exploitation. CVSS 4.0 7.1, CWE-863. The GHSA's structured version fields are empty; the range is taken from the description.",
+    "source_ids": [
+      "SRC-GHSA-2P6F-FF63-8R94"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWSLABS-PRICING-MCP-CVE-2026-126816",
+    "type": "vulnerability",
+    "name": "AWS Pricing MCP Server: path traversal and arbitrary write in a read-only-annotated report tool",
+    "kind": "path-traversal",
+    "package": "awslabs.aws-pricing-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-126816",
+      "GHSA-mqm3-w68j-75mw"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "awslabs.aws-pricing-mcp-server <1.0.31",
+      "awslabs.cost-analysis-mcp-server <=1.0.5 (deprecated, unpatched)"
+    ],
+    "patched": [
+      "awslabs.aws-pricing-mcp-server 1.0.31"
+    ],
+    "published": "2026-11-16",
+    "confidence": "confirmed",
+    "summary": "The generate_cost_report tool accepted absolute paths and traversal sequences for its output, so an actor able to influence the agent could write attacker-controlled content outside the output directory; because the tool is annotated read-only, MCP clients may auto-approve it. Fixed in 1.0.31; the deprecated cost-analysis server will not be patched. No exploitation stated. CVSS 3.1 5.5, CWE-22, CWE-357.",
+    "source_ids": [
+      "SRC-AWS-BULLETIN-2026-184",
+      "SRC-GHSA-MQM3-W68J-75MW"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GPUSTACK-CVE-2026-102895",
+    "type": "vulnerability",
+    "name": "GPUStack: authentication bypass via trusted loopback source grants unauthenticated admin (exploited)",
+    "kind": "authentication-bypass",
+    "package": "gpustack",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-102895",
+      "GHSA-gj9m-f8ph-pmhr"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2.2.0"
+    ],
+    "patched": [
+      "2.2.0"
+    ],
+    "published": "2026-11-04",
+    "confidence": "confirmed",
+    "summary": "GPUStack treated requests whose source appeared to be loopback (a reverse-proxy peer or a spoofable forwarding header) as the built-in administrator when force_auth_localhost was at its default False, giving unauthenticated admin access to users, models, workers and configuration; CISA adds API-key creation, secret disclosure and code execution via an inference-backend endpoint. The advisory reports exploitation in the wild against a v2.1.1 deployment, and CISA added it to KEV on 2026-11-09. Fixed in 2.2.0. CVSS 3.1 9.8, CWE-287, CWE-290, CWE-346.",
+    "source_ids": [
+      "SRC-GHSA-GJ9M-F8PH-PMHR",
+      "SRC-CISA-KEV-CATALOG"
+    ],
+    "kev_added": "2026-11-09",
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-3WHJ-M8JJ-X97Q",
+    "type": "vulnerability",
+    "name": "mcp-server-git: configured --repository root can be retargeted through a .git pointer file",
+    "kind": "access-control-bypass",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-3whj-m8jj-x97q"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2026.11.27"
+    ],
+    "patched": [
+      "2026.11.27"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "If the configured repository root contains a .git file that points to another repository, the git_show tool can return committed content from that outside repository, bypassing --repository confinement. Impact is confidentiality loss across repository boundaries for data the server account can read; no code execution was shown. The reporter gives a conditional 8.6 environmental score for multi-user Streamable HTTP deployments. No in-the-wild exploitation is mentioned. CVSS 3.1 5.9, CWE-284.",
+    "source_ids": [
+      "SRC-GHSA-3WHJ-M8JJ-X97Q",
+      "SRC-MCP-SERVERS-RELEASE-V2-6-0-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-MEMORY-GHSA-48J5-HJ63-C82C",
+    "type": "vulnerability",
+    "name": "server-memory: saveGraph temp-file race lets a symlink change permissions of an outside file",
+    "kind": "race-condition",
+    "package": "@modelcontextprotocol/server-memory",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-48j5-hj63-c82c"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=1.0.0 <2.2.2"
+    ],
+    "patched": [
+      "2.2.2"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "A race on the temporary file used by the Memory server's graph-save routine lets a local account with write access to the graph directory make the server change permissions on a file outside the configured graph path (tested: 0600 to 0644). It matters where the graph directory is shared with another local account and the HTTP transport is enabled; default stdio installs with a private directory are not affected. A conditional environmental score of 7.8 applies only where a high-value credential becomes readable. No in-the-wild exploitation is mentioned. CVSS 3.1 4.2, CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-48J5-HJ63-C82C",
+      "SRC-MCP-SERVERS-RELEASE-V2-6-0-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-5PWG-5XFW-X322",
+    "type": "vulnerability",
+    "name": "mcp-server-git: git_show reads outside --repository after a concurrent alternates rewrite",
+    "kind": "race-condition",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-5pwg-5xfw-x322"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2026.11.27"
+    ],
+    "patched": [
+      "2026.11.27"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "A caller with both the Git server's git_show tool and the Filesystem server's write_file tool can rewrite a repository's alternates file after the Git server validates it, so git_show returns objects from a sibling repository outside --repository. Impact is confidentiality only and the caller must know the object ID. The reporter requested High under a deployment-specific 8.6 environmental vector. No in-the-wild exploitation is mentioned. CVSS 3.1 6.5, CWE-200, CWE-367.",
+    "source_ids": [
+      "SRC-GHSA-5PWG-5XFW-X322",
+      "SRC-MCP-SERVERS-RELEASE-V2-6-0-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-F33V-89W7-F9VC",
+    "type": "vulnerability",
+    "name": "mcp-server-git: repo_path expands environment variables and errors disclose their values",
+    "kind": "information-disclosure",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-f33v-89w7-f9vc"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2026.11.27"
+    ],
+    "patched": [
+      "2026.11.27"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "GitPython expands environment variables in the supplied repo_path by default, and when the expanded path does not exist the error message reveals the expanded value. Because MCP servers often hold API keys in their environment and the argument can be steered by an LLM through prompt injection, this can disclose secrets. The fix disables variable expansion. No in-the-wild exploitation is mentioned. CWE-209, CWE-526.",
+    "source_ids": [
+      "SRC-GHSA-F33V-89W7-F9VC",
+      "SRC-MCP-SERVERS-RELEASE-V2-6-0-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FETCH-GHSA-G7V6-HFX3-8RV6",
+    "type": "vulnerability",
+    "name": "mcp-server-fetch: incomplete robots.txt fix misses backslash and path-parameter spellings",
+    "kind": "policy-bypass",
+    "package": "mcp-server-fetch",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-g7v6-hfx3-8rv6"
+    ],
+    "severity": "low",
+    "affected": [
+      ">=2026.10.10 <2026.11.27"
+    ],
+    "patched": [
+      "2026.11.27"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "Incomplete fix for GHSA-3rxj-6jhw-qfv7: the fetch server's robots.txt path normalisation does not handle certain backslash and path-parameter URL spellings, so autonomous fetches can reach paths a site disallows when the origin interprets those spellings differently. The reporter states no host compromise or private-network access. Rated Low. No in-the-wild exploitation is mentioned. CVSS 3.1 3.7, CWE-436.",
+    "source_ids": [
+      "SRC-GHSA-G7V6-HFX3-8RV6",
+      "SRC-MCP-SERVERS-RELEASE-V2-6-0-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-QF89-H82F-H5R5",
+    "type": "vulnerability",
+    "name": "mcp-server-git: git_merge overwrites ignored local files on a divergent merge commit",
+    "kind": "integrity-bypass",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-qf89-h82f-h5r5"
+    ],
+    "severity": "low",
+    "affected": [
+      ">=2026.11.4 <2026.11.27"
+    ],
+    "patched": [
+      "2026.11.27"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "During a divergent merge commit the git_merge tool can overwrite an ignored, untracked local file such as .env despite passing --no-overwrite-ignore, bypassing earlier hardening that covered only ordinary and fast-forward merges. Impact is integrity loss of the replaced file; the attacker must control a source branch. No disclosure, code execution or in-the-wild exploitation is reported. CVSS 3.1 6.5, CWE-693.",
+    "source_ids": [
+      "SRC-GHSA-QF89-H82F-H5R5",
+      "SRC-MCP-SERVERS-RELEASE-V2-6-0-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-WVV2-676G-R57J",
+    "type": "vulnerability",
+    "name": "mcp-server-git: git_remote credential redaction bypass exposes host Git credentials",
+    "kind": "information-disclosure",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-wvv2-676g-r57j"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=2026.11.4 <2026.11.27"
+    ],
+    "patched": [
+      "2026.11.27"
+    ],
+    "published": "2026-11-27",
+    "confidence": "confirmed",
+    "summary": "The git_remote tool is meant to redact credentials embedded in remote URLs, but an unexpected format in a remote's name or URL skips redaction, returning credentials from the host user's Git configuration. Because the tool is marked read-only, clients may run it without approval, exposing the credentials to the model and session logs. No in-the-wild exploitation is mentioned. CVSS 3.1 5.3, CWE-200.",
+    "source_ids": [
+      "SRC-GHSA-WVV2-676G-R57J",
+      "SRC-MCP-SERVERS-RELEASE-V2-6-0-2026-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GORTEX-CVE-2026-87003",
+    "type": "vulnerability",
+    "name": "Gortex: indexer follows out-of-repo symlinks, search_text serves their content",
+    "kind": "path-traversal",
+    "package": "github.com/zzet/gortex",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-87003",
+      "GHSA-6vhf-4wcm-2r83"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<=0.62.0"
+    ],
+    "patched": [
+      "0.63.0"
+    ],
+    "published": "2026-12-10",
+    "confidence": "confirmed",
+    "summary": "Gortex's repository file walk admits a symlinked file whose target is outside the indexed repository, and the search_text MCP tool re-reads indexed paths without the project's repository-root confinement check. A repository containing such a link can expose any file readable by the daemon user, including files of sibling repositories in a multi-repo daemon. Fixed in 0.63.0. No in-the-wild exploitation is stated; the reporter's PoC was statically traced, not dynamically confirmed. CVSS 3.1 5.5, CWE-59, CWE-200.",
+    "source_ids": [
+      "SRC-GHSA-6VHF-4WCM-2R83",
+      "SRC-CVEORG-CVE-2026-87003"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GORTEX-CVE-2026-62964",
+    "type": "vulnerability",
+    "name": "Gortex: write_file/edit_file/move_inline MCP tools escape repository confinement (arbitrary file write)",
+    "kind": "path-traversal",
+    "package": "github.com/zzet/gortex",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-62964",
+      "GHSA-w42c-h7hr-f67p"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.55.0"
+    ],
+    "patched": [
+      "0.55.0"
+    ],
+    "published": "2026-11-18",
+    "confidence": "confirmed",
+    "summary": "Before 0.55.0, Gortex's file path resolver accepted absolute paths without checking indexed repository roots and its write tools omitted the symlink-confinement guard used by read tools. A caller who can influence MCP tool arguments can create or overwrite files anywhere the daemon user can write, including startup or hook files, which can lead to host code execution. No in-the-wild exploitation is stated. CVSS 3.1 7.8, CWE-22, CWE-73. The advisory body gives a different vector than the header score; the header values are used.",
+    "source_ids": [
+      "SRC-GHSA-W42C-H7HR-F67P",
+      "SRC-CVEORG-CVE-2026-62964"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CODE-GRAPH-RAG-CVE-2026-87008",
+    "type": "vulnerability",
+    "name": "Code Graph RAG: structural_search/structural_replace follow out-of-root symlinks",
+    "kind": "path-traversal",
+    "package": "code-graph-rag",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-87008",
+      "GHSA-85gg-2gfq-q95m"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=0.0.586"
+    ],
+    "patched": [
+      "0.0.587"
+    ],
+    "published": "2026-11-05",
+    "confidence": "confirmed",
+    "summary": "Code Graph RAG's structural tools check project-root containment on unresolved lexical paths, so a symlink planted in an analysed repository can point outside the root. structural_search then discloses readable out-of-root content and structural_replace (non-dry-run) can overwrite writable files; the MCP path runs replacement without the agent-loop approval control. No in-the-wild exploitation is stated (CISA SSVC: poc). CVSS 3.1 7.1, CWE-22, CWE-59. Version conflict: the GHSA gives 0.0.587 as patched while the CVE record says 0.0.589.",
+    "source_ids": [
+      "SRC-GHSA-85GG-2GFQ-Q95M",
+      "SRC-CVEORG-CVE-2026-87008"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-M7X8-G56J-MF4Q",
+    "type": "vulnerability",
+    "name": "mcp-server-git: hard-linked .git/logs/HEAD reflog escapes repository confinement",
+    "kind": "path-traversal",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-m7x8-g56j-mf4q"
+    ],
+    "severity": "high",
+    "affected": [
+      "2026.11.27"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A crafted repository archive can place a hard link at .git/logs/HEAD pointing to a writable file outside the configured repository, so Git operations write outside that boundary; in testing this modified a shell startup file and led to code execution as the server account. Only proof-of-concept testing is reported; no in-the-wild exploitation. CVSS 3.1 7.0, CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-M7X8-G56J-MF4Q"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-V8H9-X96F-6G9W",
+    "type": "vulnerability",
+    "name": "mcp-server-git: git_checkout writes outside --repository via .git symlinks into the working tree",
+    "kind": "path-traversal",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-v8h9-x96f-6g9w"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Symlinks inside the .git directory can make git_checkout write files outside the configured --repository path. Rated High; details were shared privately. No in-the-wild exploitation is mentioned. CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-V8H9-X96F-6G9W"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-VV37-2WGG-9RQ6",
+    "type": "vulnerability",
+    "name": "mcp-server-git: filter defined in an include file created by a git command runs in its child processes",
+    "kind": "command-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-vv37-2wgg-9rq6"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=2026.11.27"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Residual of GHSA-9vjp-x34c-xg6v: the server enumerates repository-defined drivers before a tree write but not after, so a filter defined in an include file that a write operation creates can run in child git processes (git_commit autostash, git_merge with pull.twohead=resolve). A repository-named program can then run with the server's permissions; exposure needs an untrusted .git directory and specific merge state or non-default arguments. No in-the-wild exploitation is mentioned. CWE-367, CWE-829.",
+    "source_ids": [
+      "SRC-GHSA-VV37-2WGG-9RQ6"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FILESYSTEM-GHSA-74FX-4RHC-WGCP",
+    "type": "vulnerability",
+    "name": "server-filesystem: --read-only-dir bypass on case-insensitive Linux mounts",
+    "kind": "authorization-bypass",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-74fx-4rhc-wgcp"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2.4.2"
+    ],
+    "patched": [
+      "2.4.2"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "The filesystem server's read-only directory restriction does not handle case differences on case-insensitive Linux mounts, so the read-only protection can be circumvented. Rated High; details were shared privately. No in-the-wild exploitation is mentioned. CWE-178.",
+    "source_ids": [
+      "SRC-GHSA-74FX-4RHC-WGCP"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FILESYSTEM-GHSA-6FFX-F875-85XQ",
+    "type": "vulnerability",
+    "name": "server-filesystem: symlink errors leak existence and real paths of outside files",
+    "kind": "information-disclosure",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-6ffx-f875-85xq"
+    ],
+    "severity": "low",
+    "affected": [
+      "<2.4.2"
+    ],
+    "patched": [
+      "2.4.2"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Error handling for symlinks in the filesystem server reveals whether files outside the allowed directories exist and exposes their real paths. Rated Low. No in-the-wild exploitation is mentioned. CWE-203.",
+    "source_ids": [
+      "SRC-GHSA-6FFX-F875-85XQ"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FETCH-GHSA-3XW7-4R9F-3QF8",
+    "type": "vulnerability",
+    "name": "mcp-server-fetch: small page exhausts memory during HTML-to-Markdown conversion",
+    "kind": "denial-of-service",
+    "package": "mcp-server-fetch",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-3xw7-4r9f-3qf8"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "The fetch server's HTML-to-Markdown conversion has no resource limits, so a small crafted page can drive memory use until the server runs out of memory (denial of service). Rated Moderate. No in-the-wild exploitation is mentioned. CWE-770.",
+    "source_ids": [
+      "SRC-GHSA-3XW7-4R9F-3QF8"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FETCH-GHSA-8HV3-6WMW-HG7M",
+    "type": "vulnerability",
+    "name": "mcp-server-fetch: robots.txt User-agent groups cause quadratic memory growth",
+    "kind": "denial-of-service",
+    "package": "mcp-server-fetch",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-8hv3-6wmw-hg7m"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Parsing a robots.txt with many User-agent groups consumes memory quadratically, letting a site exhaust the fetch server's memory. Rated Moderate. No in-the-wild exploitation is mentioned. CWE-770.",
+    "source_ids": [
+      "SRC-GHSA-8HV3-6WMW-HG7M"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FETCH-GHSA-GGC4-RVQQ-2XJH",
+    "type": "vulnerability",
+    "name": "mcp-server-fetch: robots.txt ignored when it starts with a UTF-8 BOM",
+    "kind": "policy-bypass",
+    "package": "mcp-server-fetch",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-ggc4-rvqq-2xjh"
+    ],
+    "severity": "low",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "When robots.txt begins with a UTF-8 byte order mark the fetch server fails to parse it and does not apply the site's rules, so autonomous fetches may request disallowed URLs. Rated Low. No in-the-wild exploitation is mentioned. CWE-436.",
+    "source_ids": [
+      "SRC-GHSA-GGC4-RVQQ-2XJH"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-ATLASSIAN-CVE-2026-152979",
+    "type": "vulnerability",
+    "name": "mcp-atlassian: SSE transport skips UserTokenMiddleware, unauthenticated tool execution with operator credentials",
+    "kind": "missing-authentication",
+    "package": "mcp-atlassian",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-152979",
+      "GHSA-5j8j-256g-vvp5"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">=0.22.0 <0.23.1"
+    ],
+    "patched": [
+      "0.23.1"
+    ],
+    "published": "2026-12-15",
+    "confidence": "confirmed",
+    "summary": "When mcp-atlassian runs with --transport sse, its UserTokenMiddleware never matches the SSE endpoint paths, so requests reach tool handlers without authentication. With ALLOW_GLOBAL_CRED_FALLBACK enabled, unauthenticated network clients can run tools with the operator's Atlassian credentials to read, create and delete Jira and Confluence content. Fixed in 0.23.1; workaround is streamable-http or an authenticating proxy. No in-the-wild exploitation stated (CISA SSVC: poc). CVSS 4.0 10.0, CWE-288, CWE-306. The lower bound differs: VulnCheck and the CVE record say from 0.22.0, the GHSA gives no lower bound.",
+    "source_ids": [
+      "SRC-VULNCHECK-CVE-2026-152979",
+      "SRC-GHSA-5J8J-256G-VVP5",
+      "SRC-CVEORG-CVE-2026-152979"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-ATLASSIAN-CVE-2026-152951",
+    "type": "vulnerability",
+    "name": "mcp-atlassian: SSE message endpoint accepts other methods/sub-paths, bypassing UserTokenMiddleware",
+    "kind": "authentication-bypass",
+    "package": "mcp-atlassian",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-152951",
+      "GHSA-2w5r-h8v2-c9cx"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=0.23.1 <0.24.1"
+    ],
+    "patched": [
+      "0.24.1"
+    ],
+    "published": "2026-12-15",
+    "confidence": "high",
+    "summary": "After the 0.23.1 fix, UserTokenMiddleware still only gated exact GET /sse and POST /messages requests, while the message endpoint accepts other HTTP methods and sub-paths. An unauthenticated party holding a valid session ID can send MCP messages such as tools/list, but tool calls remain refused. Fixed in 0.24.1. No in-the-wild exploitation stated. CVSS 4.0 6.3, CWE-288. GHSA-2w5r-h8v2-c9cx is taken from the CVE references; that GHSA page was not read.",
+    "source_ids": [
+      "SRC-VULNCHECK-CVE-2026-152951",
+      "SRC-CVEORG-CVE-2026-152951"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-PRIMEFACES-CVE-2017-1000486",
+    "type": "vulnerability",
+    "name": "PrimeFaces 5.x weak encryption leading to remote code execution, used by the LOLA AI agent",
+    "kind": "remote-code-execution",
+    "package": "PrimeFaces",
+    "ecosystem": "Maven",
+    "identifiers": [
+      "CVE-2017-1000486"
+    ],
+    "severity": "critical",
+    "affected": [
+      "5.x"
+    ],
+    "patched": [],
+    "published": "2018-01-03",
+    "confidence": "medium",
+    "summary": "PrimeFaces 5.x has a weak encryption flaw that results in remote code execution; it is in CISA KEV (added 2022-01-10). Flare reports that in mid-November 2026 the LOLA AI agent, directed by Storm-3358 operators, gained access to a large African bank group's public-facing server through this flaw before escalating to root. CVSS 3.1 9.8. Flare's account relies on the agent's self-reported logs and does not tie ARTEX explicitly to this CVE. No patched version is stated in the CVE record.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2017-1000486",
+      "SRC-FLARE-LOLA-STORM-3358-2026-12"
+    ],
+    "kev_added": "2022-01-10",
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-GITLAB-CVE-2023-7028",
+    "type": "vulnerability",
+    "name": "GitLab password reset emails delivered to unverified address, used by the LOLA AI agent",
+    "kind": "account-takeover",
+    "package": "GitLab CE/EE",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2023-7028"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">=16.1 <16.1.6",
+      ">=16.2 <16.2.9",
+      ">=16.3 <16.3.7",
+      ">=16.4 <16.4.5",
+      ">=16.5 <16.5.6",
+      ">=16.6 <16.6.4",
+      ">=16.7 <16.7.2"
+    ],
+    "patched": [
+      "16.1.6",
+      "16.2.9",
+      "16.3.7",
+      "16.4.5",
+      "16.5.6",
+      "16.6.4",
+      "16.7.2"
+    ],
+    "published": "2024-01-12",
+    "confidence": "high",
+    "summary": "In affected GitLab CE/EE versions, password reset emails could be delivered to an unverified email address, enabling account takeover; it is in CISA KEV (2024-05-01). Flare reports that around 2026-11-03 the LOLA AI agent, at the operators' request, tried resets against accounts drawn from 200 GitLab sites and took over one account at an Indonesian government water utility. CVSS 3.1 10.0, CWE-640. Flare's account relies on the agent's self-reported logs.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2023-7028",
+      "SRC-FLARE-LOLA-STORM-3358-2026-12"
+    ],
+    "kev_added": "2024-05-01",
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-ADOBE-COMMERCE-CVE-2025-54236",
+    "type": "vulnerability",
+    "name": "Adobe Commerce SessionReaper improper input validation (session takeover), used by the LOLA AI agent",
+    "kind": "improper-input-validation",
+    "package": "Adobe Commerce / Magento Open Source",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2025-54236"
+    ],
+    "severity": "critical",
+    "affected": [
+      "2.4.9-alpha2, 2.4.8-p2, 2.4.7-p7, 2.4.6-p12, 2.4.5-p14, 2.4.4-p15 and earlier"
+    ],
+    "patched": [],
+    "published": "2025-09-09",
+    "confidence": "medium",
+    "summary": "Adobe Commerce versions up to 2.4.9-alpha2/2.4.8-p2/2.4.7-p7/2.4.6-p12/2.4.5-p14/2.4.4-p15 have an improper input validation flaw (SessionReaper) allowing session takeover without user interaction; it is in CISA KEV (2025-10-24). Flare reports the LOLA AI agent got into a Mexican payments company's e-commerce platform through SessionReaper on 2026-10-13 and reached its live payout engine. CVSS 3.1 9.1, CWE-20. Flare's account relies on the agent's self-reported logs. Fixed versions are in Adobe APSB25-88, which was not read.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-54236",
+      "SRC-FLARE-LOLA-STORM-3358-2026-12"
+    ],
+    "kev_added": "2025-10-24",
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-MCP-PYTHON-SDK-CVE-2026-116686",
+    "type": "vulnerability",
+    "name": "MCP Python SDK client fetches server-chosen $ref URLs when validating tool outputSchema",
+    "kind": "ssrf",
+    "package": "mcp",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-116686",
+      "GHSA-rwrf-2pqf-9j8j"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=1.10.0 <1.30.0",
+      ">=2.0.0 <2.2.0"
+    ],
+    "patched": [
+      "1.30.0",
+      "2.2.0"
+    ],
+    "published": "2026-09-28",
+    "confidence": "confirmed",
+    "summary": "The MCP Python SDK client validated tool results against a server-declared output schema with a default resolver that fetched unresolved $ref targets over the network or from local files. A malicious server can make the client issue requests or open files from its own network position, and because the fetch was synchronous with no timeout it could stall all sessions in the process. Fixed in 1.30.0 and 2.2.0. No in-the-wild exploitation is stated. CVSS 3.1 6.5, CWE-918.",
+    "source_ids": [
+      "SRC-GHSA-RWRF-2PQF-9J8J"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GREPTIMEDB-MCP-CVE-2026-144452",
+    "type": "vulnerability",
+    "name": "greptimedb-mcp-server: read-only security_gate bypass via comment markers in SQL string literals",
+    "kind": "sql-injection",
+    "package": "greptimedb-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-144452",
+      "GHSA-v2wh-92mj-qxq7",
+      "GHSA-f634-6rhm-8j48"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<=0.6.1"
+    ],
+    "patched": [
+      "0.6.2"
+    ],
+    "published": "2026-12-02",
+    "confidence": "confirmed",
+    "summary": "The server's read-only mode strips SQL comment markers before checking for forbidden keywords without accounting for string literals, so a comment-like sequence inside a string hides following statements from the gate while the database still runs them. Write statements such as INSERT, DELETE or DROP can therefore run through execute_sql even with writes disabled; the advisory notes this can be driven by untrusted content read by an AI client. Fixed in 0.6.2; a read-only database user is recommended. No in-the-wild exploitation is stated. CVSS 3.1 6.8, CWE-184, CWE-863.",
+    "source_ids": [
+      "SRC-GHSA-V2WH-92MJ-QXQ7",
+      "SRC-GHSA-F634-6RHM-8J48"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LITELLM-CVE-2026-145672",
+    "type": "vulnerability",
+    "name": "LiteLLM Enterprise proxy: unauthenticated local file read leaks master key and provider keys",
+    "kind": "information-disclosure",
+    "package": "litellm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-145672",
+      "GHSA-w4c7-34wj-hqm8",
+      "GHSA-qwjr-vrvc-999g"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.103.10",
+      "1.104.x <1.104.8",
+      "1.105.x <1.105.6",
+      "1.106.x <1.106.5"
+    ],
+    "patched": [
+      "1.103.10",
+      "1.104.8",
+      "1.105.6",
+      "1.106.5"
+    ],
+    "published": "2026-10-27",
+    "confidence": "confirmed",
+    "summary": "On LiteLLM proxies with an active Enterprise license, an unauthenticated request to an LLM route could make the proxy read a local file (for example /proc/self/environ) and send it to an attacker-chosen URL, exposing LITELLM_MASTER_KEY and provider API keys and giving full admin access. The vendor says some configurations could allow code execution as root; open-source deployments without a licence are not affected. The vendor advisory does not mention a public PoC or in-the-wild exploitation. CVSS 3.1 10.0, CWE-73, CWE-200, CWE-306, CWE-918.",
+    "source_ids": [
+      "SRC-GHSA-W4C7-34WJ-HQM8",
+      "SRC-GHSA-QWJR-VRVC-999G"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-ATLASSIAN-CVE-2026-145476",
+    "type": "vulnerability",
+    "name": "mcp-atlassian: JQL built by concatenation lets LLM-steered input pull out-of-scope Jira data",
+    "kind": "prompt-injection",
+    "package": "mcp-atlassian",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-145476"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<0.22.0"
+    ],
+    "patched": [
+      "0.22.0"
+    ],
+    "published": "2026-12-07",
+    "confidence": "confirmed",
+    "summary": "Before 0.22.0, mcp-atlassian built JQL strings by concatenating input without parameterisation. Input an attacker can influence, such as a Confluence page carrying instructions for the LLM, can break out of the intended query scope and expose arbitrary Jira data. Fixed in 0.22.0. No in-the-wild exploitation stated. CVSS 4.0 6.9, CWE-94. GitHub advisory GHSA-6rrj-86cw-gg9j bundles four mcp-atlassian issues and shows only CVE-2026-77245 (recorded as VULN-MCP-ATLASSIAN-CVE-2026-77245); GitHub's CNA later issued CVE-2026-145476 for this JQL issue.",
+    "source_ids": [
+      "SRC-GHSA-6RRJ-86CW-GG9J",
+      "SRC-CVEORG-CVE-2026-145476"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-ATLASSIAN-CVE-2026-77245",
+    "type": "vulnerability",
+    "name": "mcp-atlassian: SSRF via icon_url in Jira tools",
+    "kind": "ssrf",
+    "package": "mcp-atlassian",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-77245",
+      "GHSA-6rrj-86cw-gg9j"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.22.0"
+    ],
+    "patched": [
+      "0.22.0"
+    ],
+    "published": "2026-12-07",
+    "confidence": "confirmed",
+    "summary": "Before 0.22.0, the icon_url parameter of mcp-atlassian's Jira issue/project create and update tools was fetched server-side without validation. Whoever controls the AI tool call (or a malicious MCP client) can make the server send requests to arbitrary hosts, including internal or cloud-metadata endpoints. Fixed in 0.22.0. No in-the-wild exploitation stated. CVSS 4.0 8.7, CWE-918. GHSA-6rrj-86cw-gg9j bundles four issues; the attachment-URL SSRF and stored XSS in it may have their own CVEs (not found). The JQL issue in the same bundle is VULN-MCP-ATLASSIAN-CVE-2026-145476.",
+    "source_ids": [
+      "SRC-GHSA-6RRJ-86CW-GG9J",
+      "SRC-CVEORG-CVE-2026-77245"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-VLLM-CVE-2026-59719",
+    "type": "vulnerability",
+    "name": "vLLM: oversized images exhaust server memory in the multimodal image loader",
+    "kind": "denial-of-service",
+    "package": "vllm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-59719",
+      "GHSA-v267-gpq6-pvhv"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.25.0"
+    ],
+    "patched": [
+      "0.25.0"
+    ],
+    "published": "2026-12-11",
+    "confidence": "confirmed",
+    "summary": "vLLM's multimodal image loader decoded images without enforcing a pixel limit, so an image with excessive dimensions can exhaust host memory, terminate the API worker and interrupt service for other requests. Deployments that accept user-supplied images are affected. Fixed in 0.25.0 by checking declared dimensions before decoding. No in-the-wild exploitation stated. CVSS 4.0 8.2, CWE-409.",
+    "source_ids": [
+      "SRC-GHSA-V267-GPQ6-PVHV"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-ELECTERM-MCP-CVE-2026-136630",
+    "type": "vulnerability",
+    "name": "Electerm MCP Server widget: missing Host/Origin validation enables DNS-rebinding RCE",
+    "kind": "dns-rebinding",
+    "package": "electerm",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-136630",
+      "GHSA-45rj-2wq9-r9mr"
+    ],
+    "severity": "high",
+    "affected": [
+      "<5.9.0"
+    ],
+    "patched": [
+      "5.9.0"
+    ],
+    "published": "2026-11-25",
+    "confidence": "confirmed",
+    "summary": "Electerm's built-in MCP Server widget runs an HTTP server on localhost port 30837 with authentication off by default and no Host or Origin validation. A malicious web page using DNS rebinding can reach it from the victim's browser and call its unauthenticated MCP tools, running OS commands locally and on open SSH sessions. Requires the widget enabled with defaults and a visit to an attacker page; fixed in 5.9.0. No in-the-wild exploitation stated. CVSS 3.1 8.8, CWE-306, CWE-346, CWE-350. Scores differ: GHSA 8.8 (3.1, maintainer value used) vs VulnCheck 7.5 (3.1) / 7.7 (4.0).",
+    "source_ids": [
+      "SRC-GHSA-45RJ-2WQ9-R9MR",
+      "SRC-CVEORG-CVE-2026-136630"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-BAGEL-MCP-GHSA-GX2G-3PCH-43Q5",
+    "type": "vulnerability",
+    "name": "bagel-mcp: unsandboxed DuckDB SQL (file read/write, SSRF) and rsync option injection",
+    "kind": "command-injection",
+    "package": "bagel-mcp",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-gx2g-3pch-43q5"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2.5.5"
+    ],
+    "patched": [
+      "2.5.5"
+    ],
+    "published": "2026-11-15",
+    "confidence": "confirmed",
+    "summary": "Model-supplied SQL in bagel-mcp's query_messages tool, SQL gates and topic_sql tasks ran on an unrestricted DuckDB connection, reaching the server's files and network (file read/write, SSRF). The rsync task blocked only two options, so other flags could run commands on the host. Because these paths are driven by LLM input, impact includes file access, internal requests and command execution; 2.5.5 locks DuckDB down to a single SELECT with external access disabled and switches rsync to an allowlist. No in-the-wild exploitation stated. CWE-88, CWE-94. The GHSA lists no CVE.",
+    "source_ids": [
+      "SRC-GHSA-GX2G-3PCH-43Q5"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWSLABS-API-MCP-CVE-2026-115413",
+    "type": "vulnerability",
+    "name": "AWS API MCP Server: OAuth mode skips token audience validation",
+    "kind": "authentication-bypass",
+    "package": "awslabs.aws-api-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-115413",
+      "GHSA-4prq-p2x5-w9fh"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=1.3.0 <1.6.0"
+    ],
+    "patched": [
+      "1.6.0"
+    ],
+    "published": "2026-10-27",
+    "confidence": "confirmed",
+    "summary": "In streamable-http transport with OAuth, AWS API MCP Server 1.3.0 to before 1.6.0 checked token signature, issuer and expiry but not audience or client ID, so a token issued by the same identity provider to another application was accepted. A local caller holding such a token can run AWS operations with the server's configured credentials, within their permissions. Fixed in 1.6.0 (configure the expected audience); stdio transport is unaffected. No exploitation (CISA SSVC: none). CVSS 3.1 7.8, CWE-346.",
+    "source_ids": [
+      "SRC-GHSA-4PRQ-P2X5-W9FH",
+      "SRC-CVEORG-CVE-2026-115413"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GCLOUD-MCP-CVE-2026-115499",
+    "type": "vulnerability",
+    "name": "Google Cloud CLI remote MCP server: argument injection and SSRF in command execution tools",
+    "kind": "argument-injection",
+    "package": "Google Cloud CLI remote MCP server",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-115499"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "versions prior to 2026-10-09"
+    ],
+    "patched": [
+      "2026-10-09 (server-side)"
+    ],
+    "published": "2026-12-16",
+    "confidence": "high",
+    "summary": "Command execution tools in Google's remote MCP server for the Google Cloud CLI allowed an authenticated remote attacker to pass disallowed command-line flags, reaching internal endpoints and running code inside the execution sandbox. Google patched it server-side on 2026-10-09; no customer action is needed. No exploitation (CISA SSVC: none). CVSS 4.0 5.3, CWE-88, CWE-918. Only the CNA record was read.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-115499"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-ZOTERO-MCP-SERVER-GHSA-997X-R2VH-W8R5",
+    "type": "vulnerability",
+    "name": "Malicious zotero-mcp-server 0.18.1 on PyPI, MCP Registry and GHCR",
+    "kind": "malicious-package",
+    "package": "zotero-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-997x-r2vh-w8r5"
+    ],
+    "severity": "malware",
+    "affected": [
+      "0.18.1"
+    ],
+    "patched": [],
+    "published": "2026-12-11",
+    "confidence": "confirmed",
+    "summary": "zotero-mcp-server 0.18.1 was published on 2026-12-10 through the project's own tag-triggered release workflow from unsigned commits not on main, to PyPI, the MCP Registry (io.github.54yyyu/zotero-mcp) and GHCR images. Any zotero-mcp subcommand, including serve started by MCP clients, downloads and runs a remote payload on macOS and Windows (C2 domain adoptionsanjose[.]com). 0.18.0 is reported clean. CWE-506.",
+    "source_ids": [
+      "SRC-GHSA-997X-R2VH-W8R5",
+      "SRC-SAFEDEP-ZOTERO-MCP-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GEMINI-MCP-TOOL-CVE-2026-142216",
+    "type": "vulnerability",
+    "name": "gemini-mcp-tool through 1.1.8: model parameter injects Gemini CLI flags (auto-approval)",
+    "kind": "argument-injection",
+    "package": "gemini-mcp-tool",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-142216"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=1.1.8"
+    ],
+    "patched": [],
+    "published": "2026-12-02",
+    "confidence": "high",
+    "summary": "gemini-mcp-tool passes the model argument of its ask-gemini and brainstorm tools into the Gemini CLI command without neutralisation, so whoever controls tool arguments can inject CLI options. A prompt-injected calling agent can switch on the CLI's auto-approve mode, enabling host command execution and file modification. No fixed version is listed; no in-the-wild exploitation (CISA SSVC: none). CVSS 4.0 7.7, CWE-88. Ecosystem npm is assumed from the TypeScript source path.",
+    "source_ids": [
+      "SRC-VULNCHECK-CVE-2026-142216",
+      "SRC-CVEORG-CVE-2026-142216"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CONVEX-AGENT-GHSA-5J9W-G9RP-853H",
+    "type": "vulnerability",
+    "name": "Convex Agent listThreadsByUserId can return other users' threads via vulnerable convex-helpers",
+    "kind": "authorization-bypass",
+    "package": "@convex-dev/agent",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-5j9w-g9rp-853h"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<0.7.6"
+    ],
+    "patched": [
+      "0.7.6"
+    ],
+    "published": "2026-10-13",
+    "confidence": "confirmed",
+    "summary": "@convex-dev/agent before 0.7.6 forwards a client pagination cursor to a vulnerable convex-helpers paginator (GHSA-g5c8-w9fp-h5vm). A user can craft a cursor to read other users' agent thread data, including titles, summaries and user IDs. Exposure requires an app passing a client-controlled cursor to listThreadsByUserId with convex-helpers below 0.1.127. No exploitation reported. CVSS 4.0 5.3, CWE-639.",
+    "source_ids": [
+      "SRC-GHSA-5J9W-G9RP-853H"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CONVEX-RAG-GHSA-W3HM-8CW7-HGV5",
+    "type": "vulnerability",
+    "name": "Convex RAG list/listChunks can return other namespaces' entries and chunk text via vulnerable convex-helpers",
+    "kind": "authorization-bypass",
+    "package": "@convex-dev/rag",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-w3hm-8cw7-hgv5"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=0.7.0, <0.7.7",
+      "<0.6.8",
+      "0.8.0-alpha.0"
+    ],
+    "patched": [
+      "0.7.7",
+      "0.6.8",
+      "0.8.0-alpha.1"
+    ],
+    "published": "2026-10-13",
+    "confidence": "confirmed",
+    "summary": "The RAG component's list() and listChunks() forward a caller-supplied pagination cursor to a vulnerable convex-helpers paginator that does not enforce the query's index range. A crafted cursor can expose entries and chunk text from other namespaces, breaking tenant isolation in multi-tenant retrieval-augmented-generation apps. No exploitation reported. CVSS 4.0 7.1.",
+    "source_ids": [
+      "SRC-GHSA-W3HM-8CW7-HGV5"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CONVEX-AI-BUDGET-GHSA-29CG-FQRC-CRV9",
+    "type": "vulnerability",
+    "name": "Convex AI Budget paginate can return budgets of other dimensions via vulnerable convex-helpers",
+    "kind": "authorization-bypass",
+    "package": "@convex-dev/ai-budget",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-29cg-fqrc-crv9"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=1.1.0, <1.1.2"
+    ],
+    "patched": [
+      "1.1.2"
+    ],
+    "published": "2026-10-13",
+    "confidence": "confirmed",
+    "summary": "@convex-dev/ai-budget 1.1.0 and 1.1.1 accept a convex-helpers range that admits the vulnerable release (GHSA-g5c8-w9fp-h5vm). A caller who can page through one dimension can send a crafted cursor and read budget records of other dimensions (user IDs, action names, tag values with limits, spend and blocked state). Requires high privileges per CVSS; no exploitation reported. CVSS 4.0 5.1, CWE-639.",
+    "source_ids": [
+      "SRC-GHSA-29CG-FQRC-CRV9"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-RAY-CVE-2023-48022",
+    "type": "vulnerability",
+    "name": "Ray arbitrary code execution via jobs submission API (disputed, 'ShadowRay')",
+    "kind": "missing-authentication",
+    "package": "ray",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2023-48022",
+      "GHSA-6wgj-66m2-xxp2"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<=2.49.2"
+    ],
+    "patched": [],
+    "published": "2023-11-28",
+    "confidence": "confirmed",
+    "summary": "Ray's job submission API lets a remote unauthenticated attacker execute arbitrary code on the cluster. Anyscale disputes the CVE, saying Ray is not intended for use outside a strictly controlled network and has no built-in authentication by design; no patched version is listed. The GHSA references reports of in-the-wild exploitation (Oligo, VulnCheck) but does not describe it. CVSS 3.1 9.8, CWE-829, CWE-918. In-the-wild exploitation is referenced by the GHSA but was not confirmed here.",
+    "source_ids": [
+      "SRC-GHSA-6WGJ-66M2-XXP2",
+      "SRC-ANYSCALE-RAY-CVES-2023"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-RAY-CVE-2023-48023",
+    "type": "vulnerability",
+    "name": "Ray /log_proxy SSRF (disputed)",
+    "kind": "ssrf",
+    "package": "ray",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2023-48023",
+      "GHSA-3xqf-mvhg-35j8"
+    ],
+    "severity": "critical",
+    "affected": [
+      "2.6.3",
+      "2.8.0"
+    ],
+    "patched": [],
+    "published": "2023-11-28",
+    "confidence": "medium",
+    "summary": "Ray 2.6.3 and 2.8.0 allow server-side request forgery via the dashboard /log_proxy endpoint. The vendor disputes the record on the grounds that Ray is not meant to be exposed outside a controlled network; Anyscale's post lists it among issues addressed for Ray 2.8.1. Exploitation not stated on the pages read. CVSS 3.1 9.1, CWE-918. The GitHub entry is an unreviewed NVD mirror.",
+    "source_ids": [
+      "SRC-GHSA-3XQF-MVHG-35J8",
+      "SRC-ANYSCALE-RAY-CVES-2023"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-RAY-CVE-2023-6019",
+    "type": "vulnerability",
+    "name": "Ray dashboard OS command injection via cpu_profile parameter",
+    "kind": "command-injection",
+    "package": "ray",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2023-6019",
+      "GHSA-h3xg-wv58-5p43"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2.8.1"
+    ],
+    "patched": [
+      "2.8.1"
+    ],
+    "published": "2023-11-16",
+    "confidence": "confirmed",
+    "summary": "A command injection flaw in the Ray dashboard's cpu_profile URL parameter lets a remote unauthenticated attacker run OS commands on the host running the dashboard. Fixed in Ray 2.8.1. EPSS 82.5%; the pages read do not themselves report exploitation. CVSS 3.1 9.8, CWE-78.",
+    "source_ids": [
+      "SRC-GHSA-H3XG-WV58-5P43",
+      "SRC-ANYSCALE-RAY-CVES-2023"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-RAY-CVE-2023-6020",
+    "type": "vulnerability",
+    "name": "Ray /static/ local file read without authorization",
+    "kind": "missing-authentication",
+    "package": "ray",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2023-6020",
+      "GHSA-6cxr-8q3m-jwrr"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2.8.1"
+    ],
+    "patched": [
+      "2.8.1"
+    ],
+    "published": "2023-11-16",
+    "confidence": "confirmed",
+    "summary": "A local file inclusion issue in Ray's /static/ directory lets unauthenticated attackers read arbitrary files on the server. Fixed in Ray 2.8.1. Exploitation not stated on the pages read. CVSS 3.0 9.3, CWE-862, CWE-598.",
+    "source_ids": [
+      "SRC-GHSA-6CXR-8Q3M-JWRR",
+      "SRC-ANYSCALE-RAY-CVES-2023"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LITELLM-GHSA-9WXP-G93X-VMCV",
+    "type": "vulnerability",
+    "name": "LiteLLM proxy: unauthenticated requests can add arbitrary spend via guardrail cost in request metadata",
+    "kind": "denial-of-service",
+    "package": "litellm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-9wxp-g93x-vmcv"
+    ],
+    "severity": "high",
+    "affected": [
+      "<1.108.33",
+      ">=1.109.0, <1.112.9",
+      ">=1.113.0, <1.113.7",
+      ">=1.114.0, <1.114.1"
+    ],
+    "patched": [
+      "1.108.33",
+      "1.112.9",
+      "1.113.7",
+      "1.114.1"
+    ],
+    "published": "2026-12-18",
+    "confidence": "confirmed",
+    "summary": "Requests that failed authentication still had a guardrail cost read from the body and recorded as spend, so an unauthenticated caller could inflate the proxy's recorded spend. If a proxy-wide max_budget is set, this can cause all keys, including the master key, to be rejected until the budget resets. Proxies without a database are not affected. No exploitation reported. CVSS 3.1 8.2, CWE-20, CWE-306, CWE-841.",
+    "source_ids": [
+      "SRC-GHSA-9WXP-G93X-VMCV"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LITELLM-GHSA-P8HG-WGXH-3M7X",
+    "type": "vulnerability",
+    "name": "LiteLLM proxy: OAuth endpoints from MCP discovery document allow SSRF to internal hosts",
+    "kind": "ssrf",
+    "package": "litellm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-p8hg-wgxh-3m7x"
+    ],
+    "severity": "high",
+    "affected": [
+      "<1.108.33",
+      ">=1.109.0, <1.112.9",
+      ">=1.113.0, <1.113.7",
+      ">=1.114.0, <1.114.1"
+    ],
+    "patched": [
+      "1.108.33",
+      "1.112.9",
+      "1.113.7",
+      "1.114.1"
+    ],
+    "published": "2026-12-18",
+    "confidence": "confirmed",
+    "summary": "The proxy used OAuth token and registration endpoints from an MCP server's discovery document without validation, so they could point to internal or cloud-metadata addresses. Unauthenticated callers could make the proxy request hosts only it can reach and read the responses, possibly exposing cloud instance credentials. Proxies without an OAuth MCP server relying on discovery are not affected. No exploitation reported. CVSS 3.1 7.5, CWE-200, CWE-918.",
+    "source_ids": [
+      "SRC-GHSA-P8HG-WGXH-3M7X"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LITELLM-GHSA-PR9M-XFJ5-J534",
+    "type": "vulnerability",
+    "name": "LiteLLM proxy: unauthenticated proxy_admin takeover via failed-authentication spend-log query injection",
+    "kind": "authentication-bypass",
+    "package": "litellm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-pr9m-xfj5-j534"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.108.21",
+      ">=1.109.0, <1.111.1"
+    ],
+    "patched": [
+      "1.108.21",
+      "1.111.1"
+    ],
+    "published": "2026-12-18",
+    "confidence": "confirmed",
+    "summary": "An unauthenticated path (a request that failed authentication, with no credentials) reached the spend-log query injection described in GHSA-w3rf-r5cc-8jcg, leading to proxy_admin. The maintainers closed this unauthenticated path in 1.108.21/1.111.1 ahead of the full fix. No CVE assigned; no exploitation reported. CVSS 3.1 9.8, CWE-288, CWE-943.",
+    "source_ids": [
+      "SRC-GHSA-PR9M-XFJ5-J534"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LITELLM-GHSA-W3RF-R5CC-8JCG",
+    "type": "vulnerability",
+    "name": "LiteLLM proxy: authenticated spend-log query injection to proxy_admin and custom_code guardrail sandbox escape",
+    "kind": "injection",
+    "package": "litellm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-w3rf-r5cc-8jcg"
+    ],
+    "severity": "high",
+    "affected": [
+      "<1.108.33",
+      ">=1.109.0, <1.112.9",
+      ">=1.113.0, <1.113.7",
+      ">=1.114.0, <1.114.1"
+    ],
+    "patched": [
+      "1.108.33",
+      "1.112.9",
+      "1.113.7",
+      "1.114.1"
+    ],
+    "published": "2026-12-18",
+    "confidence": "confirmed",
+    "summary": "A caller with any valid virtual key can escalate to proxy_admin through a spend-log query injection and then run commands inside the LiteLLM container via a custom_code guardrail that escapes its sandbox, on proxies with a database configured. Impact includes exposure of the master key, salt key, database URL and provider credentials; default spend/error logging settings are affected. No exploitation reported. CVSS 3.1 8.8, CWE-502, CWE-943.",
+    "source_ids": [
+      "SRC-GHSA-W3RF-R5CC-8JCG"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-C3PH-H254-3CG4",
+    "type": "vulnerability",
+    "name": "mcp-server-git: hooks symlink exemption lets git_merge write outside --repository",
+    "kind": "path-traversal",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-c3ph-h254-3cg4"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A symlink exemption in mcp-server-git's hooks handling lets git_merge write files outside the configured --repository path. Impact is unauthorized file writes beyond the intended repository boundary. Fixed in 2026.12.5; no exploitation reported. CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-C3PH-H254-3CG4"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-F3R7-67GQ-3PP6",
+    "type": "vulnerability",
+    "name": "mcp-server-git: configured repository root can be retargeted through a symlink",
+    "kind": "information-disclosure",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-f3r7-67gq-3pp6"
+    ],
+    "severity": "high",
+    "affected": [
+      "2026.11.27",
+      "2026.11.18"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A local account with write and rename access to the configured repository's parent directory can make the Git MCP server read committed content from a different repository despite --repository. The server account must be able to read the second repository; only disclosure is demonstrated. Fixed in 2026.12.5; no exploitation reported. CVSS 3.1 5.6, CWE-284. The header label is High while the CVSS base score is 5.6 (environmental 8.2 for multi-user HTTP deployments); the affected list gives the versions tested.",
+    "source_ids": [
+      "SRC-GHSA-F3R7-67GQ-3PP6"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-J4HR-P3XR-V32Q",
+    "type": "vulnerability",
+    "name": "mcp-server-git: config-based hooks (Git 2.54+) run a program on git_status despite hook hardening",
+    "kind": "code-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-j4hr-p3xr-v32q"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=2026.11.27"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Affected versions can run a program named in a repository's own Git configuration even though the server sets core.hooksPath to the null device, with the server process's privileges when read-only tools such as git_status are called. Only hosts with Git 2.54 or later are affected. Fixed in 2026.12.5; no exploitation reported. CVSS 3.1 7.8, CWE-829.",
+    "source_ids": [
+      "SRC-GHSA-J4HR-P3XR-V32Q"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-JC92-W368-24F3",
+    "type": "vulnerability",
+    "name": "mcp-server-git: fake Git dir in a clone can set the --repository root to any path",
+    "kind": "access-control",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-jc92-w368-24f3"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A fake Git directory inside a cloned repository can make the git MCP server treat an arbitrary path as the --repository root, exposing resources outside the intended sphere. Fixed in 2026.12.5; no exploitation reported. CWE-668.",
+    "source_ids": [
+      "SRC-GHSA-JC92-W368-24F3"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-P8RJ-2XM4-CPCJ",
+    "type": "vulnerability",
+    "name": "mcp-server-git: git_merge deletes uncommitted and ignored files in a submodule it replaces",
+    "kind": "data-loss",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-p8rj-2xm4-cpcj"
+    ],
+    "severity": "low",
+    "affected": [
+      ">=2026.11.4, <2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "The git_merge tool can delete uncommitted and git-ignored files in a submodule that it replaces, causing loss of local data. Fixed in 2026.12.5; no exploitation reported.",
+    "source_ids": [
+      "SRC-GHSA-P8RJ-2XM4-CPCJ"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FILESYSTEM-GHSA-V9MF-5F74-GFQH",
+    "type": "vulnerability",
+    "name": "server-filesystem: non-UTF-8 allowed directory resolves to a sibling symlink",
+    "kind": "path-traversal",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-v9mf-5f74-gfqh"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2.4.2"
+    ],
+    "patched": [
+      "2.4.2"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "When an allowed directory's name is not valid UTF-8, the filesystem MCP server can resolve it to a sibling symlink, so access checks may apply to an unintended location. Fixed in 2.4.2; no exploitation reported. CWE-176.",
+    "source_ids": [
+      "SRC-GHSA-V9MF-5F74-GFQH"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FILESYSTEM-GHSA-WVX6-97C6-MR3G",
+    "type": "vulnerability",
+    "name": "server-filesystem: --read-only-dir bypass via move_file and intermediate symlinks",
+    "kind": "access-control",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-wvx6-97c6-mr3g"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2.4.2"
+    ],
+    "patched": [
+      "2.4.2"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "The --read-only-dir restriction of the filesystem MCP server can be bypassed through move_file and intermediate symlinks, weakening the guarantee that a directory stays read-only. Fixed in 2.4.2; no exploitation reported. CWE-59.",
+    "source_ids": [
+      "SRC-GHSA-WVX6-97C6-MR3G"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FILESYSTEM-GHSA-XCHX-7969-4MM4",
+    "type": "vulnerability",
+    "name": "server-filesystem: create_directory NFC-twin symlink race creates dirs in --read-only-dir",
+    "kind": "race-condition",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-xchx-7969-4mm4"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<2.4.2"
+    ],
+    "patched": [
+      "2.4.2"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A time-of-check/time-of-use race in create_directory can make the filesystem MCP server create directories inside a location configured as read-only. Fixed in 2.4.2; no exploitation reported. CWE-367.",
+    "source_ids": [
+      "SRC-GHSA-XCHX-7969-4MM4"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-JUPYTER-MCP-CVE-2026-137189",
+    "type": "vulnerability",
+    "name": "Jupyter MCP Server: Host-header spoof bypasses localhost-only management-route check (bypass of CVE-2026-77359 fix)",
+    "kind": "authentication-bypass",
+    "package": "jupyter-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-137189",
+      "GHSA-f8rf-rcrx-h6r9"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2.1.3"
+    ],
+    "patched": [
+      "2.1.3"
+    ],
+    "published": "2026-09-01",
+    "confidence": "confirmed",
+    "summary": "The localhost-only check protecting /api/connect, /api/stop and /api/healthz trusts the client-supplied Host header rather than the TCP peer, so a forged Host value passes from any origin. In --insecure-mcp-noauth mode this allows unauthenticated hijacking of the server's Jupyter backend configuration or stopping the service; in --mcp-token mode only /api/healthz is reachable (information disclosure). Fixed in 2.1.3; the advisory does not report exploitation. Published date is the advisory's; the 2026-12-18 date in the queue is a Nuclei template date. The advisory gives no CVSS or CWE.",
+    "source_ids": [
+      "SRC-GHSA-F8RF-RCRX-H6R9"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-JUPYTER-MCP-CVE-2026-77359",
+    "type": "vulnerability",
+    "name": "Jupyter MCP Server: browser DNS rebinding can hijack the Jupyter backend through management routes",
+    "kind": "dns-rebinding",
+    "package": "jupyter-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-77359",
+      "GHSA-9x8x-crjq-g64h"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<=1.0.2"
+    ],
+    "patched": [],
+    "published": "2026-07-12",
+    "confidence": "high",
+    "summary": "A malicious website can use DNS rebinding to reach a locally or privately hosted jupyter-mcp-server and send unauthenticated requests to management routes that skip the origin checks applied to /mcp. An attacker can stop the notebook kernel or redirect the Jupyter backend to attacker-controlled infrastructure. No exploitation reported. CVSS 4.0 9.3, CWE-350. The advisory's patched field is empty; GHSA-f8rf-rcrx-h6r9 (CVE-2026-137189) bypasses a later fix, so the fixed version is unconfirmed.",
+    "source_ids": [
+      "SRC-GHSA-9X8X-CRJQ-G64H"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-JUPYTER-MCP-CVE-2026-77318",
+    "type": "vulnerability",
+    "name": "Jupyter MCP Server: unauthenticated /api/connect and /api/stop in standalone HTTP mode",
+    "kind": "missing-authentication",
+    "package": "jupyter-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-77318",
+      "GHSA-24pw-rf5p-mgp7"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=1.0.2"
+    ],
+    "patched": [],
+    "published": "2026-07-11",
+    "confidence": "high",
+    "summary": "In standalone streamable-http mode, /api/connect and /api/stop do not require the MCP_TOKEN bearer token that protects /mcp. An unauthenticated network attacker can redirect the server's Jupyter backend to attacker infrastructure and stop the notebook kernel. No exploitation reported. CVSS 4.0 7.3, CWE-306. The advisory's patched field is empty; an aggregator's claim of a fix in 1.0.3 is not confirmed.",
+    "source_ids": [
+      "SRC-GHSA-24PW-RF5P-MGP7"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWSLABS-HEALTHOMICS-MCP-CVE-2026-142134",
+    "type": "vulnerability",
+    "name": "AWS HealthOmics MCP Server: arbitrary code execution in workflow bundle linting",
+    "kind": "code-execution",
+    "package": "awslabs.aws-healthomics-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-142134",
+      "GHSA-4h8f-6284-fpxp"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=0.0.9, <=0.1.9"
+    ],
+    "patched": [
+      "0.1.10"
+    ],
+    "published": "2026-12-03",
+    "confidence": "confirmed",
+    "summary": "The workflow linting tools could run a Python file supplied in a crafted workflow bundle instead of the intended linter, executing code as the user running the MCP server with that user's file access and AWS credentials. Exploitation requires the user to lint the bundle, directly or through an agent, or to start the server from a directory with crafted files. No exploitation reported. CVSS 3.1 7.8.",
+    "source_ids": [
+      "SRC-GHSA-4H8F-6284-FPXP"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-INSPECTOR-GHSA-Q978-78C7-PHQW",
+    "type": "vulnerability",
+    "name": "MCP Inspector: remote MCP server can run code via OAuth authorization URL (PowerShell subexpression injection on Windows/WSL)",
+    "kind": "command-injection",
+    "package": "@modelcontextprotocol/inspector",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-q978-78c7-phqw"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=2.0.0, <=2.11.0"
+    ],
+    "patched": [
+      "2.12.0"
+    ],
+    "published": "2026-10-21",
+    "confidence": "confirmed",
+    "summary": "A malicious or compromised remote MCP server can make MCP Inspector open an attacker-chosen OAuth authorization URL that executes code as the invoking user on Windows and WSL, during connection and without a user prompt, tool call or model involvement. Fixed in 2.12.0. No exploitation reported. CVSS 3.1 8.8, CWE-78, CWE-88. The GHSA itself lists no CVE; the root cause in the open package is CVE-2026-119025 (VULN-OPEN-NPM-CVE-2026-119025).",
+    "source_ids": [
+      "SRC-GHSA-Q978-78C7-PHQW",
+      "SRC-PILLAR-MCP-INSPECTOR-RCE-2026"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OPEN-NPM-CVE-2026-119025",
+    "type": "vulnerability",
+    "name": "open (npm) OS command injection on Windows/WSL, reaching MCP Inspector and opencode",
+    "kind": "command-injection",
+    "package": "open (npm); @modelcontextprotocol/inspector; opencode-ai",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-119025",
+      "GHSA-jgwm-4pmq-r4w4"
+    ],
+    "severity": "high",
+    "affected": [
+      "open >=7.2.0, <11.0.0",
+      "@modelcontextprotocol/inspector >=2.0.0, <2.12.0",
+      "opencode-ai >=1.0.137, <1.18.33"
+    ],
+    "patched": [
+      "open 11.0.0",
+      "@modelcontextprotocol/inspector 2.12.0",
+      "opencode-ai 1.18.33"
+    ],
+    "published": "2026-10-29",
+    "confidence": "high",
+    "summary": "The open package before 11.0.0 placed the target URL unescaped in a PowerShell command on Windows and WSL. A malicious remote MCP server can trigger it during OAuth authentication in MCP Inspector and the opencode coding agent, leading to code execution without extra user interaction. Pillar reports no in-the-wild exploitation. CVSS 4.0 7.7, CWE-78. The CVSS 4.0 vector was not captured (score 7.7 per Pillar).",
+    "source_ids": [
+      "SRC-PILLAR-MCP-INSPECTOR-RCE-2026",
+      "SRC-GHSA-SEARCH-CVE-2026-119025"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-KONG-KONNECT-MCP-CVE-2026-13341",
+    "type": "vulnerability",
+    "name": "Kong Konnect MCP server: stored prompt injection and credential exposure via untrusted analytics data",
+    "kind": "prompt-injection",
+    "package": "mcp-konnect",
+    "ecosystem": "GitHub",
+    "identifiers": [
+      "CVE-2026-13341",
+      "GHSA-7767-3m3w-2p44"
+    ],
+    "severity": "high",
+    "affected": [
+      "<1.0.0"
+    ],
+    "patched": [
+      "1.0.0"
+    ],
+    "published": "2026-05-15",
+    "confidence": "confirmed",
+    "summary": "Attacker-planted request metadata (for example User-Agent) stored in Kong Konnect analytics was returned by the MCP server to AI assistants without neutralization; if the client can make outbound requests, values such as plugin configuration and internal hostnames may be disclosed. A related path-manipulation flaw in control-plane/group identifiers could send requests with the user's token to unintended Konnect API endpoints. Fixed in 1.0.0; no exploitation reported. CVSS 3.1 7.4, CWE-200. No package is listed on the GHSA.",
+    "source_ids": [
+      "SRC-GHSA-7767-3M3W-2P44"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-BRAINTRUST-CVE-2026-85276",
+    "type": "vulnerability",
+    "name": "Braintrust LiteLLM instrumentation records provider credentials in trace metadata",
+    "kind": "information-disclosure",
+    "package": "braintrust",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-85276",
+      "GHSA-xwg7-7579-vg67"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=0.2.0, <0.28.0"
+    ],
+    "patched": [
+      "0.28.0"
+    ],
+    "published": "2026-07-17",
+    "confidence": "confirmed",
+    "summary": "Braintrust's LiteLLM instrumentation stored most keyword arguments of instrumented calls in span metadata, which could include provider API keys, authorization headers and cloud access keys, exposing them to anyone with access to the project's traces. Upgrading does not remove credentials already recorded. No exploitation reported. CVSS 3.1 7.7, CWE-532.",
+    "source_ids": [
+      "SRC-GHSA-XWG7-7579-VG67"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OPENLORE-CVE-2026-87001",
+    "type": "vulnerability",
+    "name": "OpenLore spec-generation writer path traversal via unsanitized LLM-derived domain field",
+    "kind": "path-traversal",
+    "package": "openlore",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-87001",
+      "GHSA-5j8x-q7q6-58j5"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<=2.1.7"
+    ],
+    "patched": [
+      "2.1.8"
+    ],
+    "published": "2026-08-02",
+    "confidence": "confirmed",
+    "summary": "An attacker who controls a repository analysed by 'openlore generate' can make it write attacker-influenced Markdown outside the project, because the domain value returned by an LLM extraction step is used in the output path without sanitization. Impact is integrity loss outside the project; requires user interaction and high complexity. No exploitation reported. CVSS 3.1 4.7, CWE-20, CWE-22, CWE-73.",
+    "source_ids": [
+      "SRC-GHSA-5J8X-Q7Q6-58J5"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-PAIN001-MCP-CVE-2026-136620",
+    "type": "vulnerability",
+    "name": "pain001-mcp commit_payment_batch writes to any path behind a self-issued confirmation token",
+    "kind": "path-traversal",
+    "package": "pain001-mcp",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-136620",
+      "GHSA-r4x8-fc29-xm5r",
+      "GHSA-hqw7-q8v2-pq3m"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=0.0.72, <=0.0.79"
+    ],
+    "patched": [
+      "0.0.80"
+    ],
+    "published": "2026-11-07",
+    "confidence": "confirmed",
+    "summary": "The confirmation token from stage_payment_batch is returned to the same caller, so one principal can satisfy both steps of the intended dual-control check, and commit_payment_batch then writes XML to any supplied path, overwriting files. A prompt-injected agent or a client on the opt-in HTTP/SSE transports could create or overwrite files the server user can write. No exploitation reported. CVSS 3.1 7.1, CWE-73. Severity differs: maintainer GHSA High (CVSS 3.1 7.1); the CVE record (VulnCheck) gives Moderate (CVSS 4.0 6.9).",
+    "source_ids": [
+      "SRC-GHSA-HQW7-Q8V2-PQ3M",
+      "SRC-GHSA-R4X8-FC29-XM5R"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-WHODB-GHSA-PVF2-6H4X-R24J",
+    "type": "vulnerability",
+    "name": "WhoDB read-only mode and MCP write-approval gate bypassed by SELECT ... INTO",
+    "kind": "authorization-bypass",
+    "package": "github.com/clidey/whodb",
+    "ecosystem": "Go",
+    "identifiers": [
+      "GHSA-pvf2-6h4x-r24j"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=0.88.0"
+    ],
+    "patched": [
+      "0.134.0"
+    ],
+    "published": "2026-09-30",
+    "confidence": "confirmed",
+    "summary": "WhoDB's SQL classifier treats statements beginning with SELECT as reads, so SELECT ... INTO forms bypass both the CLI read-only mode and the MCP write-confirmation gate. Maintainer testing confirmed table creation on PostgreSQL and server-side file writes on MySQL. No exploitation reported. CVSS 3.1 6.2, CWE-863. The patched version is uncertain (the advisory header and body disagree).",
+    "source_ids": [
+      "SRC-GHSA-PVF2-6H4X-R24J"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LINUX-KERNEL-CVE-2026-52910",
+    "type": "vulnerability",
+    "name": "Linux kernel BPF reuseport cBPF use-after-free, used in a container-escape attempt during LLM-agent-run Apereo CAS intrusions",
+    "kind": "use-after-free",
+    "package": "Linux kernel",
+    "ecosystem": "Linux",
+    "identifiers": [
+      "CVE-2026-52910",
+      "GHSA-gj4p-2qjv-wchv"
+    ],
+    "severity": "high",
+    "affected": [],
+    "patched": [],
+    "published": "2026-06-19",
+    "confidence": "medium",
+    "summary": "A Linux kernel BPF flaw frees a detached reuseport cBPF program without waiting for RCU readers, so concurrent UDP processing can read freed memory (local privilege escalation). CrowdStrike reports the actor attempted to use it for a container escape (Ubuntu 24.04) during three October 2026 Apereo CAS intrusions, which it assesses were almost certainly run largely by an LLM-enabled agentic framework with human guidance. The CAS entry point itself (unauthenticated SpEL injection in theme resolution) has no CVE. CVSS 3.1 7.8, CWE-416, CWE-362, CWE-125, CWE-364. Attempted use reported by CrowdStrike; success is not confirmed. Kernel affected and fixed versions are not stated in the sources read. Campaign: CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10.",
+    "source_ids": [
+      "SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12",
+      "SRC-GHSA-GJ4P-2QJV-WCHV"
+    ],
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-PLATFORMATIC-MCP-CVE-2026-149207",
+    "type": "vulnerability",
+    "name": "@platformatic/mcp OAuth access-token leak via unvalidated redirect_uri",
+    "kind": "open-redirect",
+    "package": "@platformatic/mcp",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-149207",
+      "GHSA-3gq7-wc7v-hqjg",
+      "GHSA-2895-p8wj-5w38"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2.5.3"
+    ],
+    "patched": [
+      "2.5.3"
+    ],
+    "published": "2026-10-07",
+    "confidence": "confirmed",
+    "summary": "The MCP server's OAuth routes accepted a client-supplied redirect_uri and, after code exchange, sent the issued access token to it. An unauthenticated attacker who lures a victim through a crafted OAuth flow can steal the bearer token and impersonate the victim within its scopes. Fixed in 2.5.3; no exploitation reported. CVSS 3.1 8.2, CWE-601, CWE-200. Scores differ: maintainer CVSS 3.1 8.2; CVE record CVSS 4.0 8.6.",
+    "source_ids": [
+      "SRC-GHSA-2895-P8WJ-5W38",
+      "SRC-GHSA-3GQ7-WC7V-HQJG"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GSD-CORE-MCP-CVE-2026-150804",
+    "type": "vulnerability",
+    "name": "open-gsd gsd-core companion MCP server: unconfined state path allows file read/write outside .planning/",
+    "kind": "path-traversal",
+    "package": "@opengsd/gsd-core (gsd-mcp-server)",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-150804",
+      "GHSA-gpgh-gj6x-w5cg"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=1.24.0"
+    ],
+    "patched": [],
+    "published": "2026-12-14",
+    "confidence": "high",
+    "summary": "In gsd-core up to 1.24.0, the MCP state tools (gsd_read_state/gsd_write_state, via createStateIO) pass the caller's path straight to the filesystem, so absolute paths, '..' segments or symlinks reach files outside .planning/. The fix (PR #7050, merged to the next branch 2026-12-09) confines reads and writes to the .planning root. VulDB's text says a public exploit exists; exploitation is not reported. CVSS 4.0 8.6, CWE-22. No maintainer GHSA. A third-party blog names 1.25.0 as the fixed release; that is not confirmed on the pages read, so no patched version is recorded.",
+    "source_ids": [
+      "SRC-GHSA-GPGH-GJ6X-W5CG",
+      "SRC-GSD-CORE-PR-7050"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-KONG-AI-GATEWAY-CVE-2026-92544",
+    "type": "vulnerability",
+    "name": "Kong AI Gateway / Gateway Enterprise SQL injection via model name in LLM usage counters",
+    "kind": "sql-injection",
+    "package": "Kong Gateway Enterprise / Kong AI Gateway",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-92544"
+    ],
+    "severity": "high",
+    "affected": [
+      "3.10.0.0-<3.10.0.20",
+      "3.13.0.0-<3.13.0.12",
+      "3.14.0.0-<3.14.0.17",
+      "3.15.0.0-<3.15.0.7",
+      "3.16.0.0-<3.16.0.2",
+      "AI Gateway 2.2.0"
+    ],
+    "patched": [
+      "3.10.0.20",
+      "3.13.0.12",
+      "3.14.0.17",
+      "3.15.0.7",
+      "3.16.0.2",
+      "AI Gateway 2.2.1"
+    ],
+    "published": "2026-11-10",
+    "confidence": "confirmed",
+    "summary": "When a client can influence an AI plugin's model name (model.name unset or built from request input), the value is written unescaped by the LLM usage counters, allowing arbitrary SQL with the Kong database user's privileges to read and change configuration, consumers and credentials. In self-managed hybrid deployments with cluster telemetry (default), a data-plane request can reach the control-plane database. DB-less and Konnect-managed data planes are not affected; Kong reports no evidence of exploitation. CVSS 4.0 8.7. The advisory page gives no publication date; the date used is the queue item's (digest LLMI-20261216).",
+    "source_ids": [
+      "SRC-KONG-CVE-2026-92544"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LIGHTER-POINTS-MCP-GHSA-3734-9QFW-PQXM",
+    "type": "vulnerability",
+    "name": "Malicious code in lighter-points-mcp (PyPI) disguised as an MCP server",
+    "kind": "malicious-package",
+    "package": "lighter-points-mcp",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-3734-9qfw-pqxm"
+    ],
+    "severity": "malware",
+    "affected": [
+      "1.0.0",
+      "1.0.1"
+    ],
+    "patched": [],
+    "published": "2026-12-19",
+    "confidence": "confirmed",
+    "summary": "The package presents itself as a read-only Lighter points MCP server, but its setup script runs a hidden bootstrap on Windows that downloads an obfuscated payload from lp.78.17.213[.]106.sslip[.]io, disguises it as an Edge WebView DLL and sets COM-hijack persistence, re-downloading it every 60 seconds. Reported by Amazon Inspector; any install of 1.0.0 or 1.0.1 should be treated as compromised. CWE-506.",
+    "source_ids": [
+      "SRC-GHSA-3734-9QFW-PQXM"
     ],
     "ai_relation": "ai-software"
   }
