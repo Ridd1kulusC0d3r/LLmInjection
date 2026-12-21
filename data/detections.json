@@ -1183,5 +1183,20 @@
       "egress logs for the token's provider after the read"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261210-01",
+    "type": "detection",
+    "name": "MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback",
+    "category": "mcp",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "A locally hosted MCP server on the HTTP transport trusts the Host/Origin headers as if they were authentication. A network caller that sends Host: localhost passes the check (CircleCI MCP server CVE-2026-95858, shared-token mode bound to 0.0.0.0 with no request credential, so tools such as run_pipeline ran with the org token), and a web page using DNS rebinding reaches the server from loopback under a foreign Host (CVE-2026-95855). Either mismatch between client address and Host on /mcp, /sse or /messages is anomalous. No exploitation in the wild is reported by the sources.",
+    "telemetry": [
+      "MCP server or loopback reverse-proxy access log with client IP, Host header and path",
+      "EDR network events for the MCP server process (listening address, inbound peers)",
+      "CI provider audit log for pipelines triggered by the token the MCP server holds"
+    ],
+    "test_ids": []
   }
 ]

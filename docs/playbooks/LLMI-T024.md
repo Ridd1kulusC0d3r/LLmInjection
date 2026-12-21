@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 29 record(s), 13 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 3 rule file(s), 3 specification(s) |
+| Detections | 4 rule file(s), 3 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
@@ -124,6 +124,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR file creation events`, `auditd watches on Python site directories`, `package manager logs (pip, uv, conda)`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-059-python-startup-hook-written-by-ai-service.yml). Experimental and not run against real telemetry.
 
+### DET-AI-068 · MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback
+
+- **Severity:** high
+- **Hypothesis:** A locally hosted MCP server on the HTTP transport trusts the Host/Origin headers as if they were authentication. A network caller that sends Host: localhost passes the check (CircleCI MCP server CVE-2026-95858, shared-token mode bound to 0.0.0.0 with no request credential, so tools such as run_pipeline ran with the org token), and a web page using DNS rebinding reaches the server from loopback under a foreign Host (CVE-2026-95855). Either mismatch between client address and Host on /mcp, /sse or /messages is anomalous. No exploitation in the wild is reported by the sources.
+- **Telemetry:** `MCP server or loopback reverse-proxy access log with client IP, Host header and path`, `EDR network events for the MCP server process (listening address, inbound peers)`, `CI provider audit log for pipelines triggered by the token the MCP server holds`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-068-mcp-http-host-origin-mismatch.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **AI Asset and Service Inventory** (`CTRL-AI-INVENTORY`): Maintain inventory of models, runtimes, agents, gateways, MCP servers and external providers.
@@ -139,7 +146,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 3 of 6 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 3 of 7 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

@@ -1,0 +1,51 @@
+{
+  "rule": "det-ai-prov-20261210-01-mcp-http-host-origin-mismatch.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "c-ip": "10.20.30.40",
+      "cs-host": "localhost:8000",
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp"
+    },
+    {
+      "c-ip": "192.168.1.77",
+      "cs-host": "127.0.0.1",
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp/"
+    },
+    {
+      "c-ip": "127.0.0.1",
+      "cs-host": "rebind.attacker.example.invalid:8000",
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp"
+    }
+  ],
+  "negative": [
+    {
+      "c-ip": "127.0.0.1",
+      "cs-host": "localhost:8000",
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp"
+    },
+    {
+      "c-ip": "127.0.0.1",
+      "cs-host": "mcp.internal.example:8443",
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp"
+    },
+    {
+      "c-ip": "10.20.30.40",
+      "cs-host": "localhost:8000",
+      "cs-method": "GET",
+      "cs-uri-stem": "/healthz"
+    },
+    {
+      "c-ip": "10.20.30.40",
+      "cs-host": "mcp.internal.example",
+      "cs-method": "POST",
+      "cs-uri-stem": "/mcp"
+    }
+  ]
+}
