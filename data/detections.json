@@ -1622,5 +1622,37 @@
       "background_false_positives": 0,
       "result": "fail"
     }
+  },
+  {
+    "id": "DET-AI-083",
+    "type": "detection",
+    "name": "Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk",
+    "category": "inference-api",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "On a model provider's own usage telemetry, a cluster of accounts (linked by shared payment instrument, API key reuse, sign-up fingerprint or shared conversation artefacts) alternates between profiling named people or organisations (OSINT synthesis, role and contact lookups) and producing outreach in the same session: recruitment scripts, job offers, lure emails or cover stories, often translated into several languages and reused with only the recipient changed. The lab abuse reports linked to LLMI-T014 describe this sequence, most recently GTG-23003 (CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT), where the same accounts kept a recruit-scoring CRM and drafted scripts in English, French and Spanish. Hypothesis only (N0): no rule, no fixture and no threshold has been tested. It is written for provider trust-and-safety teams and for enterprises that log their own model gateway, not for endpoint telemetry.",
+    "telemetry": [
+      "provider or gateway usage logs: account id, organisation id, API key id, timestamp, model, request and response token counts",
+      "account-linking signals: payment instrument hash, sign-up fingerprint, key reuse across accounts, shared egress network",
+      "content classifier labels per request (for example target-profiling, outreach or persuasion drafting, translation) and their counts per account per day",
+      "near-duplicate scores between generated messages that differ only in names, recipients or language"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-084",
+    "type": "detection",
+    "name": "Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)",
+    "category": "inference-api",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "On a model provider's or enterprise gateway's usage telemetry, one account or a linked cluster repeatedly asks for code in an offensive tooling class (credential validation, scanning and exploitation scripts, loaders, C2 or implant components, evasion), pastes back the resulting error output or detection result, and asks for a fixed or less detectable version, many times within hours. The lab and vendor reports linked to LLMI-T028 (Anthropic, GTIG, OpenAI and Microsoft threat reports) describe operators compressing development time this way; the endpoint view of the same loop is DET-AI-045, and this specification is its provider-side counterpart. Hypothesis only (N0): no rule, no fixture and no threshold has been tested. The logic counts iterations and classifier labels; it never needs or stores the code itself.",
+    "telemetry": [
+      "provider or gateway usage logs: account id, organisation id, API key id, conversation or thread id, timestamp, model",
+      "code-generation classifier labels per request (offensive tooling class) and a flag when the prompt contains pasted tool output, a stack trace or an antivirus or EDR verdict",
+      "per-thread iteration counts and time between regenerate requests",
+      "account-linking signals shared with DET-AI-083 (payment instrument hash, key reuse, sign-up fingerprint)"
+    ],
+    "test_ids": []
   }
 ]

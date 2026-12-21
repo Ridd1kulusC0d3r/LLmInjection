@@ -46,7 +46,7 @@ MARK = re.compile(r"<!--n:([^>]+?)-->(.*?)<!--/n-->", re.S)
 BLOCK = re.compile(r"(<!-- BEGIN cti:(report-[\w-]+) -->\n)(.*?)(<!-- END cti:\2 -->)", re.S)
 NOUN = re.compile(r"(?<![\w.,/>-])\d[\d.]*\s+(?:atores|campanhas|incidentes|detecções|dossiês|registros|relações|IOCs|indicadores|fontes)\b")
 COUNTRY_PT = {"CN": "China", "KP": "Coreia do Norte", "RU": "Rússia", "IR": "Irã", "KH": "Camboja", "ML": "Mali", "PK": "Paquistão"}
-NEXUS_PT = {"state-sponsored": "patrocinado pelo Estado", "state-aligned": "alinhado ao Estado", "criminal": "criminoso", "hacktivist": "hacktivista",
+NEXUS_PT = {"state-sponsored": "patrocinado pelo Estado", "state-aligned": "alinhado ao Estado", "state-benefiting": "em benefício de um Estado", "criminal": "criminoso", "hacktivist": "hacktivista",
             "other": "outro", "unattributed": "não atribuído"}
 ROLE_PT = {"tooling-development": "desenvolvimento de ferramentas", "offensive-enabler": "apoio ofensivo", "autonomous-operator": "operador autônomo",
            "runtime-enabler": "apoio em execução", "ai-infrastructure-targeting": "alvo: infraestrutura de IA",

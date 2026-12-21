@@ -86,6 +86,7 @@ def build(out: Path) -> None:
     land.setdefault("meta", {})["data_updated"] = max(d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or ""))
     (out / "landscape.json").write_text(json.dumps(land, ensure_ascii=False), encoding="utf-8")
     run("scripts/build_intel_hub.py", "--json", str(out / "hub.json"))
+    run("scripts/build_trends.py", "--json", str(out / "trends.json"))
     run("scripts/build_news.py", "--json", str(out / "news.json"))
     run("scripts/build_case_coverage.py", "--json", str(out / "case-coverage.json"))
     run("scripts/build_detection_matrix.py", "--json", str(out / "detection-matrix.json"))

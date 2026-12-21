@@ -8,8 +8,13 @@ The four columns are computed, never typed by hand. Rules (docs/IOC-LIFECYCLE.md
   last_seen    latest date in `activity_window` (a month alone means its last day). When the window is open-ended
                ("since 2026-10", "active as of ..."), or has no date at all, the citing source's `published` date is
                used if it is later: the source vouches for the indicator up to the day it published.
+               A month alone at the end of the window is capped at the citing source's `published` date (or, without
+               one, its `last_verified` date) and at as_of: the source cannot vouch for days after it was written, and
+               "2026-12" must not push last_seen into the future. An explicit day in the window is kept as written.
   valid_until  last_seen + 90 days for IPv4, IPv6 and URLs, + 180 days for domains; empty for file hashes, which
-               never expire.
+               never expire. Proxy IPs are shorter (QA C-10, 2026-12-21): when the row's context names a residential,
+               ISP or rotating (per-request) proxy, first_seen + 30 days; when it names a proxy of unstated kind,
+               first_seen + 90 days; whichever is earlier than the default.
   status       `active` while as_of <= valid_until (hashes are always active), else `expired`.
   dates_basis  `activity-window`, `open-window+source-date` or `source-date`: where the dates came from.
 
@@ -41,6 +46,10 @@ COMPUTED = ["first_seen", "last_seen", "valid_until", "status", "dates_basis"]
 STATUSES = ("active", "expired")
 _DATE = re.compile(r"\b(20\d\d)-(\d\d)(?:-(\d\d))?\b")
 _OPEN = re.compile(r"^\s*(since|active as of|still)\b|\bstill (active|resolved|seen)\b", re.I)
+# Proxy exits rotate: a residential, ISP or per-request proxy IP is someone else's address within days or hours.
+ROTATING_PROXY = re.compile(r"\bresidential\b|\brotat\w*|\bper[- ]request\b|\bISP prox", re.I)
+PROXY = re.compile(r"\bprox(?:y|ies)\b", re.I)
+PROXY_TTL_DAYS = {"rotating": 30, "proxy": 90}
 
 
 def _bounds(y: int, m: int, d: int | None) -> tuple[date, date]:
@@ -51,14 +60,24 @@ def _bounds(y: int, m: int, d: int | None) -> tuple[date, date]:
 
 
 def window_dates(window: str) -> tuple[date | None, date | None]:
+    lo, hi, _ = window_bounds(window)
+    return lo, hi
+
+
+def window_bounds(window: str) -> tuple[date | None, date | None, bool]:
+    """Earliest and latest date in the window, and whether the latest came from a month alone (no day)."""
     lo = hi = None
+    month_end = False
     for y, m, d in _DATE.findall(window or ""):
         if not 1 <= int(m) <= 12:
             continue
         a, b = _bounds(int(y), int(m), int(d) if d else None)
         lo = a if lo is None or a < lo else lo
-        hi = b if hi is None or b > hi else hi
-    return lo, hi
+        if hi is None or b > hi:
+            hi, month_end = b, not d
+        elif b == hi and d:
+            month_end = False
+    return lo, hi, month_end
 
 
 def source_date(src: dict | None) -> date | None:
@@ -69,8 +88,28 @@ def source_date(src: dict | None) -> date | None:
     return _bounds(int(m.group(1)), int(m.group(2)), int(m.group(3)) if m.group(3) else None)[1]
 
 
+def vouched_until(src: dict | None, as_of: date) -> date:
+    """The latest day the citing source vouches for: its published date (else last_verified), never after as_of."""
+    day = source_date(src) or _day((src or {}).get("last_verified"))
+    return min(as_of, day) if day else as_of
+
+
+def _day(value) -> date | None:
+    try:
+        return date.fromisoformat(str(value or ""))
+    except ValueError:
+        return None
+
+
+def proxy_kind(row: dict) -> str | None:
+    if row.get("type") not in ("ipv4", "ipv6"):
+        return None
+    ctx = row.get("context", "")
+    return "rotating" if ROTATING_PROXY.search(ctx) else "proxy" if PROXY.search(ctx) else None
+
+
 def compute(row: dict, src: dict | None, as_of: date) -> dict:
-    lo, hi = window_dates(row.get("activity_window", ""))
+    lo, hi, month_end = window_bounds(row.get("activity_window", ""))
     pub = source_date(src)
     if lo is None:
         first = last = pub
@@ -79,8 +118,13 @@ def compute(row: dict, src: dict | None, as_of: date) -> dict:
         first, last, basis = lo, pub, "open-window+source-date"
     else:
         first, last, basis = lo, hi, "activity-window"
+    if last and basis == "activity-window" and month_end:
+        last = max(min(last, vouched_until(src, as_of)), first)
     ttl = TTL_DAYS.get(row["type"], 90)
     valid = last + timedelta(days=ttl) if (ttl is not None and last) else None
+    kind = proxy_kind(row)
+    if kind and valid and first:
+        valid = min(valid, first + timedelta(days=PROXY_TTL_DAYS[kind]))
     if ttl is None:
         status = "active"
     elif valid is None:

@@ -8,7 +8,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 |---|---|---|---|---|---|---|---|---|
 | [LLMI-T005](LLMI-T005.md) Model Extraction / Theft | observed in the wild | 6 | 1 | 1 | 0 | 2 | 2 | 0 |
 | [LLMI-T012](LLMI-T012.md) Coding-Agent Dependency Manipulation | observed in the wild | 6 | 6 | 2 | 0 | 2 | 1 | 0 |
-| [LLMI-T014](LLMI-T014.md) AI-Assisted Reconnaissance and Social Engineering | observed in the wild | 6 | 77 | 1 | 0 | 1 | 1 | 0 |
+| [LLMI-T014](LLMI-T014.md) AI-Assisted Reconnaissance and Social Engineering | observed in the wild | 6 | 77 | 1 | 0 | 2 | 1 | 0 |
 | [LLMI-T019](LLMI-T019.md) Model Distillation Campaign | observed in the wild | 6 | 2 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T022](LLMI-T022.md) Agentic Resource Consumption and Cost Harvesting | observed in the wild | 6 | 14 | 2 | 0 | 3 | 1 | 0 |
 | [LLMI-T023](LLMI-T023.md) Crafted AI Assistant Links and Recommendation Poisoning | observed in the wild | 6 | 1 | 1 | 0 | 1 | 2 | 0 |
@@ -23,7 +23,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T021](LLMI-T021.md) Agent Tool Poisoning and Rug Pull | observed in the wild | 4 | 10 | 1 | 1 | 3 | 3 | 0 |
 | [LLMI-T024](LLMI-T024.md) Exposed or Misconfigured AI Services | observed in the wild | 4 | 38 | 1 | 5 | 3 | 2 | 0 |
 | [LLMI-T027](LLMI-T027.md) Unsanctioned AI Runtime (Shadow AI) | observed in the wild | 4 | 4 | 2 | 4 | 1 | 2 | 0 |
-| [LLMI-T028](LLMI-T028.md) AI-Assisted Tooling Development | observed in the wild | 4 | 83 | 1 | 1 | 0 | 1 | 0 |
+| [LLMI-T028](LLMI-T028.md) AI-Assisted Tooling Development | observed in the wild | 4 | 83 | 1 | 1 | 1 | 1 | 0 |
 | [LLMI-T007](LLMI-T007.md) RAG Knowledge Poisoning | demonstrated in research | 3 | 1 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T025](LLMI-T025.md) Multimodal Instruction Triggers | demonstrated in research | 3 | 0 | 2 | 0 | 1 | 2 | 0 |
 | [LLMI-T001](LLMI-T001.md) Direct Prompt Injection | observed in the wild | 2 | 3 | 2 | 0 | 2 | 2 | 6 |
