@@ -5,9 +5,11 @@ title: "Dossiê: ARTEX, framework ofensivo agêntico em uso por vários atores"
 
 ![Masthead](../../assets/reports/artex.svg)
 
-<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.11</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-07</span></p>
+<p class="rpt-head"><span>LLMI-DS-ARTEX · v0.12</span><span class="tlp">TLP:CLEAR</span><span>Corte 2026-12-21</span></p>
 
 <div class="injected" markdown="1">
+v0.12 (2026-12-21): lido o README do **ARTEX Arsenal Kit** (`SRC-GH-ARTEX-ARSENAL-KIT`), um pacote de expansão MIT instalado sem fork do núcleo (`TOOL-ARTEX-ARSENAL-KIT`). Ele liga o ARTEX a Sliver, AdaptixC2 e Cobalt Strike e traz perfis que apagam as marcas autodeclaradas usadas pela `DET-AI-048`. Não há relato de uso malicioso. Detalhes na §7.
+
 v0.11 (2026-12-07): primeiro caso rotulado ARTEX contra instituições brasileiras, o **BRA-01** (§11): servidor exposto com reconhecimento contra o grupo Banco do Brasil e uma lista de instituições de pagamento e BaaS. É preparação observada, de fonte única, sem comprometimento demonstrado. A infraestrutura foi reverificada passivamente aqui; três IOCs entram para caça retroativa (`HUNT-008`, `DET-AI-065`).
 
 v0.10 (2026-12-07): lido o repositório do ArtexPot (`SRC-NEBUSEC-ARTEXPOT-REPO`, grau B), que confirma no código o que o blog descrevia e acrescenta três pontos para o defensor: a cadeia é fechada por *canary* (a variável `ARTEX_CANARY`, no formato `artexcanary-i<n>-<8 hex>`, espelha os IDs de intent `iNNNN` do próprio ARTEX), o ARTEX varre o endereço do próprio alvo e acha portas não anunciadas (a NebuSec teve de mover o *listener* para outro IP), e a licença é PolyForm Noncommercial — nada que aciona a falha está ou será publicado. Detalhes na §6.5 e §7.
@@ -228,6 +230,11 @@ A Endor Labs publicou em 1º de dezembro a primeira vulnerabilidade do próprio 
 - **Pack de terceiros:** MalwareMustDie MMD-072 (`ECO-126`), licença DRL 1.1 com atribuição obrigatória, tiers T1 a T4 (T4 só para hunting) e validade por indicador. Também está integrado ao repositório `detectionrules`, numa branch ainda sem PR.
 - **O FBI mapeia o ARTEX ao ATT&CK** fase a fase (T1595, T1580, T1087.004, T1190, T1078, T1199, T1606.002, T1552.001…) e pede caça em gateways de LLM, escrita e apagamento de blob em menos de um segundo, dry-runs de validação de deploy ARM e abuso de Kudu/SCM (`SRC-FBI-FLASH-20261113-ARTEX`).
 - **Ambientes Microsoft (v0.8):** as seis consultas KQL do blog da Microsoft de 25/11, com limiares, os artefatos de host (`artex-probe-*`, `ArtexProbe`, `C:\ProgramData\artx5v\`, `artx*` em `C:\Windows\Temp`, `MARKER123`/`ARTX123`, `i<intentID>_<propósito>`), o veredito `Behavior:Win64/ArtexAI` e os alertas a confirmar estão em [ARTEX-HUNTING-MICROSOFT.md](../../docs/ARTEX-HUNTING-MICROSOFT.md). A Sophos recomenda desativar o service principal ou revogar as credenciais dele por playbook e só depois confirmar com o analista.
+- **ARTEX Arsenal Kit (v0.12, `TOOL-ARTEX-ARSENAL-KIT`).** Pacote de expansão (licença MIT) que se instala num ARTEX existente sem fork do núcleo, testado pelo autor na BaaRai v0.7.2. Lido só o README (`SRC-GH-ARTEX-ARSENAL-KIT`). O que importa para quem defende:
+  - **A `DET-AI-048` fica menos durável.** Os perfis `stealth` e `opsec`, um comando que apaga as marcas e user agents de navegador comuns tiram os rótulos que a regra procura. Ausência de alerta não prova ausência de ARTEX. O próprio README lista o que continua visível: impressão TLS/JA3, IP de saída, ritmo das requisições e impressão do navegador.
+  - **Do agente ao C2.** Adaptadores para Sliver, AdaptixC2 e Cobalt Strike, uma ponte HTTP genérica que cita Mythic, Havoc e Metasploit, e um redirecionador com modo de túnel reverso. Isso dá um motivo concreto para a `DET-AI-052` (console ofensivo dentro da rede) sair do nível N0.
+  - **Rastros no host do operador**, úteis só em perícia ou diretório aberto (como o BRA-01, §11): bloco gerenciado no `.env`, regras de interceptação com prefixo `[arsenal]` e livros-razão JSONL dos adaptadores e do redirecionador. Nenhum indicador de rede é publicado aqui.
+  - **O que não afirmamos.** O kit traz controles reais (aviso de autorização, escopo no redirecionador, aprovações, auditoria) e é ferramenta de uso duplo. Não há caso, ator nem incidente ligado a ele nas fontes consultadas.
 - **Sinais de comportamento que não dependem de IOC:**
   - cadência de máquina nos logs de autenticação (tentativas espaçadas de forma regular, 24 horas);
   - app OAuth novo ou consentimento logo depois de uma rajada de spraying;

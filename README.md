@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **77** | **153** | **153** | **215** | **28** | **711** |
+| **77** | **153** | **153** | **215** | **28** | **712** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **81** | **32** | **21** | **12** | **931** | **128** |
+| **40** | **81** | **32** | **21** | **12** | **932** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1603,7 +1603,7 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 561 |
+| **A** | Primary or authoritative | 562 |
 | **B** | Strong secondary | 110 |
 | **C** | Reputable press | 33 |
 | **D** | Community | 7 |
@@ -1615,7 +1615,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 |---|---|---|
 | **A** | System of record or first-party disclosure | 298 |
 | **B** | Established primary research or government | 292 |
-| **C** | Secondary or commercial-interest | 81 |
+| **C** | Secondary or commercial-interest | 82 |
 | **D** | Self-published, community or aggregator | 40 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
@@ -1624,7 +1624,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 70 |
 | **2** | Probably true (first-hand) | 542 |
-| **3** | Possibly true (relayed) | 93 |
+| **3** | Possibly true (relayed) | 94 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 5 |

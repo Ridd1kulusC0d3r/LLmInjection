@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — ARTEX Arsenal Kit: expansion pack with C2 adapters and fingerprint stripping
+
+- New tool `TOOL-ARTEX-ARSENAL-KIT` (no dossier of its own; `malicious_use_evidence: not-found`), linked to `TOOL-ARTEX` by `REL-1102` (`integrates-with`, observed, moderate).
+- New source `SRC-GH-ARTEX-ARSENAL-KIT` (repository README, read in the original on 2026-12-21; reliability C, credibility 3).
+- ARTEX dossier v0.12: ecosystem entry, two operator-host artefacts, one hunting hypothesis, one judgment (fingerprint rules lose reach, very likely, moderate confidence) and one gap.
+- `DET-AI-048`: durability note; the kit's stealth and opsec profiles remove the self-declared labels the rule matches.
+
 ## 2026-12-21 — Phase 3 data: IOC lifecycle, one STIX bundle, tool registry, regions, actor-incident links, BR/LATAM feeds, predictions, quality and product lines
 
 No new intelligence record was created from outside the repository. The only facts read from the web are the five radar feed URLs, read on 2026-12-21. TLP:CLEAR only; indicators stay defanged; no credentials or hashes were added.
