@@ -61,6 +61,9 @@ const LAZY={
   exp:["exposure.json",d=>{SP.exp=d}],
   expb:["exposure-brief.json",d=>{SP.expb=d}],
   js_exp:["exposure.js",()=>{}],
+  js_tools:["tools-page.js",()=>{}],
+  js_src:["sources-panel.js",()=>{}],
+  srcpanel:["sources-panel.json",d=>{state.srcPanel=d}],
   dosidx:["dossiers-index.json",d=>{SP.dosIdx=d;SP.dos=new Set((d?.index||[]).map(x=>x.slug))}],
   news:["news.json",d=>{if(typeof NEWS!=="undefined")NEWS.data=d}],
   translations:["translations.json",d=>{state.translations=d}],
@@ -228,7 +231,7 @@ function applyHash(){
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
-  reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
+  reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp","expb","js_tools"],sources:["srcpanel","js_src"],news:["news"],languages:["translations"],
   radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
@@ -528,11 +531,13 @@ function pager(total,page,key){
 const PAGERS={sp:()=>{renderSources();afterRender();$("#sources").scrollIntoView({block:"start"})}};
 function renderSources(){
   const base=visibleNodes().filter(n=>n.type==="source");
-  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel));
+  const sel=typeof srcPanelIds==="function"?srcPanelIds():null;   /* the quality panel above the list (sources-panel.js) narrows it */
+  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel)&&(!sel||sel.has(n.id)));
   const cnt=(k,v)=>base.filter(n=>n.data[k]===v).length;
   const facet=(k,label,vals)=>`<div class="facet"><span class="facet-l">${esc(label)}</span>${vals.filter(v=>cnt(k==="rel"?"reliability":"grade",v)).map(v=>`<button type="button" class="chip${state[k]===v?" on":""}" data-facet="${k}:${v}" aria-pressed="${state[k]===v}">${esc(v)} <b>${nf(cnt(k==="rel"?"reliability":"grade",v))}</b></button>`).join("")}</div>`;
   const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE)),page=Math.min(Math.max(0,+new URLSearchParams(location.hash.slice(1)).get("sp")||0),pages-1);
   const list=rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""}${n.data.reliability?` · Admiralty ${esc(n.data.reliability+(n.data.credibility||""))}`:""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("");
+  if(typeof renderSourcePanel==="function")renderSourcePanel();
   $("#sourceList").innerHTML=`<div class="facets">${facet("rel",t("mx.rel"),["A","B","C","D","E","F"])}${facet("grade",t("pg.grade"),["A","B","C","D","E"])}</div>`+(list?pager(rows.length,page,"sp")+`<div class="src">${list}</div>`+pager(rows.length,page,"sp"):`<p class="empty">${esc(t("common.nothing"))}</p>`);
 }
 /* what's new: the records themselves, each with its own date and the changelog entry that mentions it */

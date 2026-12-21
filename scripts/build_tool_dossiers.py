@@ -298,6 +298,20 @@ def index_body(ds: list[dict], exp: dict) -> str:
             + bp.table(["Ferramenta", "Nível", "Classificação", "Uso malicioso", "IPs ativos", "BLUF"], rows))
 
 
+def _conf(raw: str) -> str:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from report_structure import confidence  # noqa: PLC0415
+    return confidence(raw)
+
+
+def index_extra(d: dict, tool: dict) -> dict:
+    """What the Offensive tools page shows on each card besides the meta fields: the tool's kind and exposure slug from
+    data/tools.json, and the first key judgment (its confidence is the card's confidence)."""
+    j = (d.get("judgments") or [{}])[0]
+    return {"kind": tool.get("kind"), "evidence": tool.get("malicious_use_evidence"), "exposure_slug": tool.get("exposure_slug"), "kj_first": j.get("statement"),
+            "kj_prob": j.get("probability"), "confidence_raw": j.get("confidence"), "confidence": _conf(j.get("confidence") or "") or None, "judgments": len(d.get("judgments") or [])}
+
+
 def build(out: Path) -> list[str]:
     bp = _bp()
     p, exp, ds = bp.Pages(), exposure(), dossiers()
@@ -315,11 +329,14 @@ def build(out: Path) -> list[str]:
                                                    "index": [{"slug": x["meta"]["slug"], "name": x["meta"]["name"], "tier": x["meta"]["tier"],
                                                               "tool_id": x["meta"]["tool_id"], "page": f"static/dossier-{x['meta']['slug']}.html"}
                                                              for x in ds], "dossiers": ds}, ensure_ascii=False), encoding="utf-8")
+    tools = {t["id"]: t for t in _load(ROOT / "data" / "tools.json")}
     # The Explorer loads the small index at start and one dossier at a time, never the 0.5 MB bundle above.
     keep = ("slug", "name", "tier", "classification", "dual_use", "malicious_use_evidence", "tool_id", "hub_id", "diamond_id", "as_of")
     (out / "dossiers-index.json").write_text(json.dumps({"as_of": max((x["meta"]["as_of"] for x in ds), default=""), "index": [
         {**{k: x["meta"].get(k) for k in keep}, "bluf_pt": x["bluf_pt"], "bluf_en": x["bluf_en"], "active": exp.get(x["meta"]["slug"], {}).get("active"),
-         "page": f"static/dossier-{x['meta']['slug']}.html"} for x in ds]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+         "page": f"static/dossier-{x['meta']['slug']}.html", **index_extra(x, tools.get(x["meta"]["tool_id"]) or {})} for x in ds],
+        "no_dossier": sorted(t["id"] for t in tools.values() if t["id"] not in {x["meta"]["tool_id"] for x in ds})},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "dossiers").mkdir(exist_ok=True)
     for x in ds:
         (out / "dossiers" / f"{x['meta']['slug']}.json").write_text(json.dumps({**x, "exposure": exp.get(x["meta"]["slug"])}, ensure_ascii=False,

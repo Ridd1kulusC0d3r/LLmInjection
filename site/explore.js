@@ -57,11 +57,9 @@ function renderDossiers(){
   const box=$("#dosBody");if(!box)return;const I=SP.dosIdx;
   if(!I||!I.index?.length){box.innerHTML=`<p class="empty">${esc(t("dos.none"))}</p>`;return}
   if(EX.dossier&&dosRow(EX.dossier)){renderDossier(EX.dossier);return}
-  const tiers=["A","B","C"],rows=I.index.filter(x=>!EX.tier||x.tier===EX.tier).sort((a,b)=>(b.active||0)-(a.active||0)||a.name.localeCompare(b.name));
-  box.innerHTML=`<p class="note">${esc(t("dos.tiers"))} ${methodLink()}</p>
-    <div class="chips seg" role="group" aria-label="${esc(t("dos.tier"))}"><button type="button" class="chip${EX.tier?"":" on"}" data-dtier="" aria-pressed="${!EX.tier}">${esc(t("dos.all"))}<b>${nf(I.index.length)}</b></button>${tiers.map(k=>`<button type="button" class="chip${EX.tier===k?" on":""}" data-dtier="${k}" aria-pressed="${EX.tier===k}">${esc(t("dos.tier.n",{t:k}))}<b>${nf(I.index.filter(x=>x.tier===k).length)}</b></button>`).join("")}</div>
-    <div class="rcards dcards" style="margin-top:16px">${rows.map(x=>`<a class="rcard" href="${esc(dosHref(x.slug))}" data-nav><span class="eyebrow">${esc(t("dos.tier.n",{t:x.tier}))} · ${esc(t("dos.malicious"))}: ${esc(x.malicious_use_evidence)}</span><b>${esc(x.name)}</b><span class="note">${esc((blufOf(x)||"").slice(0,170))}${(blufOf(x)||"").length>170?"…":""}</span><span class="id">${x.active!=null?esc(t("dos.active",{n:nf(x.active)}))+" · ":""}${esc(x.as_of)}</span></a>`).join("")}</div>`;
-  box.querySelectorAll("[data-dtier]").forEach(b=>b.onclick=()=>{EX.tier=b.dataset.dtier;renderDossiers()});
+  /* the index itself (tiers, evidence order, exposure, table toggle) is in tools-page.js, loaded on first visit */
+  if(typeof renderToolsPage==="function"){renderToolsPage(box);return}
+  box.innerHTML=`<ul class="plain">${I.index.map(x=>`<li><a href="${esc(dosHref(x.slug))}" data-nav>${esc(x.name)}</a> <span class="id">${esc(t("dos.tier.n",{t:x.tier}))}</span></li>`).join("")}</ul>`;
 }
 async function renderDossier(slug){
   const box=$("#dosBody"),row=dosRow(slug);if(!box||!row)return;
