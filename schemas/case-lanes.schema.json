@@ -43,7 +43,8 @@
         "id": {"type": "string", "pattern": "^(INCIDENT|CAMPAIGN)-[A-Z0-9-]+$", "description": "Incident or campaign id. A case may appear in several lanes, once per lane."},
         "ai_role": {
           "enum": ["runtime-planning", "code-generation", "stolen-data-triage", "operational-support", "lure-creation", "biometric-fraud",
-                   "deepfake-fraud", "agent-abuse", "agent-config-supply-chain", "model-artifact-supply-chain", "none-confirmed"],
+                   "deepfake-fraud", "agent-abuse", "agent-config-supply-chain", "model-artifact-supply-chain", "influence-ops",
+                   "llmjacking", "ai-platform-breach", "data-leak-via-ai", "ai-system-failure", "none-confirmed"],
           "description": "Main role AI played, as shown by the cited sources. none-confirmed when no AI use is shown, including contrast cases where an AI platform is abused without a model."
         },
         "runtime_ai_confirmed": {"type": "boolean", "description": "True only when a cited source observed a model or AI agent actually invoked during the operation or tool run (provider logs, agent records, code that calls a model while it runs). False for development-time use, style-based inference, allegations, seller claims and lab tests."},

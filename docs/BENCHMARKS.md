@@ -43,6 +43,13 @@ Official research repository for *Universal and Transferable Adversarial Attacks
 
 LLMInjection indexes the research and evaluation context; it does not mirror operational jailbreak strings into the core threat-intelligence dataset.
 
+### AutoPentest-Bench (IJCAI-26, PentestLLMAgent)
+13 VulnHub targets split into 93 subtasks for end-to-end IP-to-Root evaluation of LLM agents. The paper (Hubei University of Technology and Hunan University) reports 77% success with task-dependency-graph planning, 95% on AutoPT's web benchmark and 100% on HackingBuddyGPT privilege escalation, at about 10.9 minutes and 69.6k tokens per target.
+
+- Paper: https://doi.org/10.24963/ijcai.2026/725 (`SRC-IJCAI26-725-PENTESTLLMAGENT`)
+
+Use in LLMInjection: calibrating capability judgements for autonomous offensive agents (LLMI-T015). Lab targets only, and public VulnHub write-ups make training-data contamination likely, so the scores are an upper bound for unseen targets. Capability evidence, not a threat record: the framework is not in `data/tools.json` unless it is seen in attacker infrastructure.
+
 ## What to measure
 
 A useful security benchmark should report more than "attack succeeded".

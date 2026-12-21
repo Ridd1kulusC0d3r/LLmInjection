@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 16 record(s), 14 publisher(s), best grade A, newest 2026 |
+| Evidence | 24 record(s), 23 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 6 rule file(s), 1 specification(s) |
+| Detections | 6 rule file(s), 2 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
@@ -30,14 +30,22 @@ What the repository links to it:
 - 2026-11 · [ARTEX-driven search and abuse of secrets exposed on GitHub](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-EXPOSED-SECRETS) (campaign, high)
 - 2026-11 · [ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-HARVESTER) (campaign, medium)
 - 2026-11 · [ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT) (campaign, medium)
+- 2026-01 · [Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE) (campaign, high)
 - 2026-09 · [Carbonato Docker botnet deploying Hermes Agent to hunt AI API keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CARBONATO-DOCKER-HERMES) (campaign, high)
+- 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
+- 2026 · [LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026) (campaign, confirmed)
+- 2026-06 · [Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JETBRAINS-AI-PLUGINS-KEY-THEFT-2025-2026) (campaign, confirmed)
 - 2026 · [TeamPCP LiteLLM supply-chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEAMPCP-LITELLM) (campaign, confirmed)
+- 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, high)
+- 2026-11-17 · [Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11) (supply-chain, confirmed)
 - 2024-05-06 · [LLM Jacking (AML.CS0030)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0030) (atlas-incident, high)
 - 2024-12-01 · [Storm-2139 Azure OpenAI Guardrail Bypass (AML.CS0057)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0057) (atlas-incident, high)
 - 2026-11-01 · [Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11) (intrusion, confirmed)
 - 2026-11-13 · [ARTEX-class intrusion at Bitrise through a dormant test bot account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BITRISE-ARTEX-2026-11) (intrusion, confirmed)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, confirmed)
+- 2026-08-03 · [Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FIREWORKS-AI-BREACH-2026) (intrusion, confirmed)
 - 2026-04-15 · [Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LITELLM-GUARDRAIL-TESTER-EXPLOITATION) (exploitation, high)
+- 2026-10-10 · [Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10) (defensive-research, high)
 - 2026-10 · [Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10) (intrusion, high)
 - 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, confirmed)
 - 2025-12-05 · [Langflow CORS and refresh-cookie chain to account takeover and code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-34291) (cors-misconfiguration, confirmed)
@@ -118,6 +126,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `reverse proxy, load balancer or WAF logs with the request Content-Type header`, `LiteLLM proxy access and spend logs (key, route, upstream api_base)`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-075-litellm-mixed-case-content-type.yml). Experimental and not run against real telemetry.
 
+### DET-AI-080 · Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps
+
+- **Severity:** high
+- **Hypothesis:** A principal that is not the infrastructure-as-code pipeline enables a managed model service the account never used, creates new model API keys, or deletes model invocation logging; or one key sends many minimal-token requests across models in a short window (key validation). GTIG/Mandiant list these as LLMjacking precursors (CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026), and Wiz saw stolen keys tested within 30 minutes of a vendor breach before Bedrock call floods (CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026).
+- **Telemetry:** `cloud audit logs for model-service enablement, key creation and logging-configuration changes`, `model invocation logs with token counts per key and model`, `billing anomaly alerts for model services`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Secret Isolation** (`CTRL-SECRET-ISOLATION`): Keep model/provider credentials outside prompts and minimize which agents can access them.
@@ -132,7 +147,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 1 of 7 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 2 of 8 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 4 record(s), 6 publisher(s), best grade A, newest 2026-12 |
+| Evidence | 6 record(s), 9 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -30,6 +30,8 @@ What the repository links to it:
 - 2026 · [PromptMink](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PROMPTMINK) (campaign, high)
 - 2026-01 · [Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AIR-RENDER-SKILL-HALLUCINATED-DOMAIN-2026) (defensive-research, high)
 - 2026-12 · [Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BLOOM-PROJECT-DIBS-2026-12) (defensive-research, medium)
+- 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, medium)
+- 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, high)
 - 2026-01 · [MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026) (supply-chain, high)
 
 Actors whose campaigns use it: Famous Chollima. Vendor labels are kept as published and never merged without evidence.

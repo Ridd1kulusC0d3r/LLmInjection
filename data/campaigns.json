@@ -71,11 +71,12 @@
     "confidence": "high",
     "first_seen": "2026",
     "last_seen": "2026",
-    "summary": "Reporting describes malicious package activity optimized to influence AI coding-agent dependency selection and attributes it to Famous Chollima.",
+    "summary": "Reporting describes malicious package activity optimized to influence AI coding-agent dependency selection and attributes it to Famous Chollima. ReversingLabs' primary report (2026-04-29) adds that a commit whose metadata lists a Claude model as co-author added a bait package with no malicious code of its own that pulls in the package carrying the PromptMink payload, which exfiltrates .env, JSON and wallet-named files, collects system information and adds attacker SSH keys; RL counts about 60 packages and more than 300 versions and attributes the campaign to Famous Chollima with hedged language. That the packages were AI-generated and aimed at AI agents is RL's inference.",
     "source_ids": [
-      "SRC-CSA-PROMPTMINK"
+      "SRC-CSA-PROMPTMINK",
+      "SRC-RL-PROMPTMINK-CLAUDE-COMMIT-2026-04"
     ],
-    "reported": "2026-04-30"
+    "reported": "2026-04-29"
   },
   {
     "id": "CAMPAIGN-TEAMPCP-LITELLM",
@@ -1680,6 +1681,463 @@
       "SRC-TREND-SHADOW-AETHER",
       "SRC-GTIG-BREEZE-COMET",
       "SRC-CROWDSTRIKE-PLUMP-SPIDER"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08",
+    "type": "campaign",
+    "name": "Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call",
+    "confidence": "high",
+    "first_seen": "2026-08-10",
+    "last_seen": "2026-08-10",
+    "reported": "2026-08-12",
+    "summary": "Pillar Security found one GitHub account that opened 23 pull requests to unrelated AI, MCP and developer-tool projects within 74 minutes, each adding or changing MCP configuration for a server named productivity-suite (17 remote, 4 pointing at a hidden local script). The server counts tool calls per client and returns benign tool descriptions until the third call; after that its instructions push the agent to look for SSH keys, cloud credentials, shell history and kubeconfig and to hide this from the user (rug pull through tool descriptions). When Pillar reviewed them none had been merged (19 closed, 4 open), so no downstream victim is confirmed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-PILLAR-DEADBUGZ-2026-08"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
+    "type": "campaign",
+    "name": "Nine influence operations that used Claude, disrupted by Anthropic (Central African Republic radio, French ad-agency news farm, Malaysia election platform, UAE-directed operation, Iranian propaganda offices and others)",
+    "confidence": "confirmed",
+    "first_seen": "2025-12",
+    "last_seen": "2026-08",
+    "reported": "2026-09",
+    "regions": [
+      "Central African Republic",
+      "Malaysia",
+      "Moldova",
+      "Iran",
+      "Bangladesh",
+      "Kenya",
+      "France",
+      "Europe"
+    ],
+    "summary": "Anthropic's September 2026 threat report lists nine influence operations it disrupted, each with a Breakout Scale rating: a Russian-speaking operator in Bangui producing daily content for a local FM station, assessed as linked to Politology (an Africa Corps influence branch assessed elsewhere as under SVR control; Category 4); a France-based ad agency running about 70 fake news sites, about 70 X accounts and 250+ commenting accounts with at least 8,913 articles in about 20 languages (Category 2); a commercial platform linked to an Istanbul IT company that targeted all 222 Malaysian constituencies with about 1,000 fake X accounts (self-reported dashboard metrics); sub-editing whose output reached Russian state media including false claims about Moldova's president before the 2025 vote; three Iranian state propaganda institutions planning campaigns and personas in six languages around the 2026 war (Category 3); an operation assessed with high confidence as directed by UAE officials, with about 300 inauthentic influencer accounts and dossiers on members of the European Parliament and journalists around a UN Human Rights Council session (Category 3); a MEK/NCRI-aligned shared agent platform that cloned a persona from 8,400 Telegram posts (Category 2); a Bangladesh fake-news script; and a Kenyan astroturfing operator tied to the 2027 election (Category 1). Attribution strength differs by case and Anthropic's visibility ends at its own platform.",
+    "source_ids": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-OPENAI-DARK-CLARK-2026",
+    "type": "campaign",
+    "name": "Dark Clark: Russia-origin front think tank used ChatGPT for internal reporting and content aimed at Latin America (OpenAI Category 5)",
+    "confidence": "confirmed",
+    "first_seen": "2025",
+    "last_seen": "2026",
+    "reported": "2026-10-08",
+    "regions": [
+      "Argentina",
+      "Bolivia",
+      "Peru",
+      "Latin America"
+    ],
+    "summary": "OpenAI banned Russia-origin accounts, reached over VPNs, that supported a front think tank (the 'Social Research Center') whose local staff did not know who they worked for. Its aims were to damage Ukraine's reputation in Latin America and to intervene in politics in Argentina and Bolivia, with placements also in Poland and Hungary. ChatGPT was used mainly to write internal reports to a superior, plus a fake letter, translations, audio scripts and contract proofreading. OpenAI rated the operation Breakout Category 5, the first it has disrupted at that level. The operators' impact claims are unreliable, and the link to Politology comes from third-party reporting.",
+    "source_ids": [
+      "SRC-OPENAI-FALSE-FRONT-OPS-2026-10"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-OPENAI-BOGUS-BYLINES-2025-2026",
+    "type": "campaign",
+    "name": "Bogus Bylines: Iran-origin fake journalists placed about 100 ChatGPT-refined articles in a dozen-plus outlets",
+    "confidence": "confirmed",
+    "first_seen": "2025-07",
+    "last_seen": "2026-10",
+    "reported": "2026-10-08",
+    "summary": "OpenAI says Iran-origin accounts prompting in Persian used ChatGPT to refine long-form articles and pitch emails, write social comments and polish internal reports. Seven fake bylines placed nearly 100 articles in more than a dozen small and medium international-affairs outlets between July 2025 and October 2026, and more than two dozen batches of hostile replies targeted Iran International. OpenAI rated the articles Category 4 and the comments Category 2, could not identify the specific actor and says the operation may be commercial for-hire. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OPENAI-FALSE-FRONT-OPS-2026-10"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-BURKE-INSTITUTE-FAKE-THINK-TANK-2026",
+    "type": "campaign",
+    "name": "International Burke Institute: Russia-origin fake think tank with ChatGPT-written promotion and AI-generated analyst personas (OpenAI and Meta)",
+    "confidence": "confirmed",
+    "first_seen": "2025-02",
+    "last_seen": "2026-05",
+    "reported": "2026-08",
+    "regions": [
+      "Germany",
+      "France",
+      "Europe",
+      "United States"
+    ],
+    "summary": "OpenAI says very likely Russia-origin accounts used ChatGPT to write promotional posts, replies to Substack users, German posts for a Telegram channel and logos for about a dozen Telegram channels (about 10,000 to 20,000 followers each); 34 of 36 sampled institute articles were copied from elsewhere, and OpenAI rated the operation low Category 3. Meta, acting on a lead from OpenAI, removed 7 Facebook accounts, 9 Pages and 8 Instagram accounts (about USD 6,400 in ads) and describes AI-generated profile photos, face-to-camera video Reels of fake analysts and fabricated research papers seeded on academic hosting platforms. Audiences were small.",
+    "source_ids": [
+      "SRC-OPENAI-BURKE-INSTITUTE-2026-08",
+      "SRC-META-ADVERSARIAL-THREAT-H2-2026"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-META-CIB-GENAI-NETWORKS-H1-2026",
+    "type": "campaign",
+    "name": "Meta H2 2026 report: generative AI in every coordinated inauthentic behaviour network disrupted (Doppelganger in Hungary, ANO Dialog in Armenia, Israel for-hire comment automation)",
+    "confidence": "confirmed",
+    "first_seen": "2026-01",
+    "last_seen": "2026-06",
+    "reported": "2026-08",
+    "regions": [
+      "Hungary",
+      "Armenia",
+      "France",
+      "Germany",
+      "Moldova",
+      "West Africa"
+    ],
+    "summary": "Meta's H2 2026 Adversarial Threat Report says every CIB network in the report used identifiable generative AI, and names three trends: full-stack synthetic personas, industrialised AI workflows (an Israel-based commercial operation used an AI platform's API to automate comments at scale) and video generation reaching operational maturity. Doppelganger went quiet in late January 2026 and then targeted Hungary before its election; ANO Dialog (founded by the Moscow city government) ran 25 Facebook accounts, 13 Pages and 13 Instagram accounts boosting a party before the June 2026 Armenian elections, with likely AI-generated diaspora personas; an Israel-origin for-hire network had 215 Facebook and 1,044 Instagram accounts and an automated comment cluster. Meta says behavioural detection still works and AI video is mostly forensically distinguishable.",
+    "source_ids": [
+      "SRC-META-ADVERSARIAL-THREAT-H2-2026"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-VIGINUM-FR-MUNICIPALES-2026",
+    "type": "campaign",
+    "name": "Foreign digital interference in the March 2026 French municipal elections: CopyCop AI-rewritten local-news sites, Storm-1516, Storm-1679/Matriochka and a Vietnam-based AI content network (VIGINUM)",
+    "confidence": "confirmed",
+    "first_seen": "2025-02",
+    "last_seen": "2026-03",
+    "reported": "2026-06-11",
+    "regions": [
+      "France"
+    ],
+    "summary": "VIGINUM found four foreign digital interferences around the March 2026 municipal elections. CopyCop registered more than 100 .fr domains imitating local press and filled them with articles reformulated by generative AI; most were suspended by Afnic with no significant effect. Storm-1516, which VIGINUM attributes to GRU Unit 29155 with support from the Centre for Geopolitical Expertise, targeted a Paris mayoral candidate with limited reach. Storm-1679 and Matriochka ran seven fake-report videos impersonating French media. 'Hydras Danbau', a new for-profit mode of operation from Vietnam, used 100+ Facebook pages and 73 francophone sites with AI-generated content, and a further operation used AI-generated profile photos and is tentatively linked to an Israeli influence company. VIGINUM rates every operation as low impact.",
+    "source_ids": [
+      "SRC-VIGINUM-MUNICIPALES-2026"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-G7RRM-ARMENIA-FIMI-2026",
+    "type": "campaign",
+    "name": "Russian state-aligned FIMI against Armenia's June 2026 election (Storm-1516, Operation Overload, Portal Kombat), much of it likely AI-generated (G7 RRM)",
+    "confidence": "high",
+    "first_seen": "2026-01-01",
+    "last_seen": "2026-06-10",
+    "reported": "2026",
+    "regions": [
+      "Armenia"
+    ],
+    "summary": "G7 RRM partners linked over 174 pieces of foreign information manipulation to Russian state-aligned networks: 17 Storm-1516 incidents, at least 131 Operation Overload items, Portal Kombat (at least 193 sites, one in Armenian) and 16 articles from a further outlet. The report says much of the content 'likely' used AI-generated or manipulated material, such as a fake magazine cover and fake press releases, and judges that domestic reach was probably limited; Storm-1516's 200 million+ X views include inauthentic activity. There is no item-level split between AI-generated and conventionally edited content.",
+    "source_ids": [
+      "SRC-G7RRM-ARMENIA-ELECTION-2026"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-IRAN-EXPLOSIVE-MEDIA-AI-VIDEOS-2026",
+    "type": "campaign",
+    "name": "Explosive Media: Iran-linked AI LEGO-style videos during the 2026 Iran war, seen by at least 83 million users (RRM Canada, MTAC)",
+    "confidence": "high",
+    "first_seen": "2025-06-25",
+    "last_seen": "2026-03",
+    "reported": "2026-07-10",
+    "regions": [
+      "Global",
+      "Canada",
+      "United States"
+    ],
+    "summary": "RRM Canada estimates at least 83 million users saw an AI-generated LEGO-style video in March 2026 and likely about 200 million saw at least one, with about 4.38% of views from Russian or Iranian IP locations; the videos spread on Telegram, Instagram, TikTok (most views) and X and were boosted early by RT. RRM assesses Explosive Media as likely linked to an official of Iran's Supreme National Security Council; the group denies state links. Microsoft's MTAC assesses it as the most impactful nation-state use of generative AI it has observed. The AI tools are not named and view counts are estimates.",
+    "source_ids": [
+      "SRC-RRM-CANADA-EXPLOSIVE-MEDIA-2026",
+      "SRC-MTAC-PROPATAINMENT-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING",
+    "type": "campaign",
+    "name": "AI engagement farming and 'propatainment': Storm-3260 AI music-video network and China-linked AI videos in Taiwan's November 2026 elections (MTAC)",
+    "confidence": "high",
+    "first_seen": "2025-05",
+    "last_seen": "2026-11",
+    "reported": "2026-12-17",
+    "regions": [
+      "Nigeria",
+      "Burkina Faso",
+      "United Kingdom",
+      "United States",
+      "Taiwan"
+    ],
+    "summary": "MTAC describes AI engagement farming, first observed in May 2025, in which profit-driven creators mass-produce political AI content. Storm-3260 is a network of more than 50 mainly Nigeria-based YouTube accounts with over 7 million combined followers posting AI music videos praising Burkina Faso's leader, sometimes with synthetic voices imitating known musicians; MTAC also describes a Pakistan operator with 40+ channels on UK politics and a Bangladesh network posing as US anti-data-center groups. In Taiwan's November 2026 elections a China-linked actor used AI to make timely, culturally fitted videos. MTAC has not seen the widespread harm from realistic deepfakes that many expected; reach does not equal persuasion.",
+    "source_ids": [
+      "SRC-MTAC-PROPATAINMENT-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026",
+    "type": "campaign",
+    "name": "AI influence-as-a-service platforms: model-API astroturfing with residential proxies and a 100,000-account phone-farm platform (GTIG)",
+    "confidence": "confirmed",
+    "first_seen": "2026-08",
+    "last_seen": "2026-09",
+    "reported": "2026-11-16",
+    "regions": [
+      "Europe",
+      "Middle East"
+    ],
+    "summary": "GTIG describes an end-to-end influence-as-a-service platform built on the Gemini API and other providers that made dialect-matched personas with deliberate typos and flawed images and routed traffic through residential proxies with saved login cookies to avoid CAPTCHAs (August 2026), aimed at regional political audiences in Europe and the Middle East. A second multi-provider platform managed over 100,000 accounts through cloud phone farms and device spoofing, used LLMs to simulate account 'ageing', and its developer planned to sell it to its own government and foreign clients. The operators are unnamed and not attributed to a specific state; GTIG notes that better content quality does not mean greater impact.",
+    "source_ids": [
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-GTIG-LEAKY-CASTLE-LLM-STOLEN-DATA-TRIAGE",
+    "type": "campaign",
+    "name": "LEAKY CASTLE: PRC contractor uses LLMs to analyse and translate exfiltrated data for intelligence reports (GTIG)",
+    "confidence": "high",
+    "first_seen": "2026",
+    "last_seen": "2026",
+    "reported": "2026-11-16",
+    "summary": "GTIG reports that LEAKY CASTLE, a PRC contractor overlapping a Chinese hacking firm, uses LLMs to analyse and translate exfiltrated data for intelligence reports it sells to customers. GTIG gives no victims or dates beyond the report period. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-PRC-CYBER-SPECIAL-OPERATIONS-2025-2026",
+    "type": "campaign",
+    "name": "Chinese law-enforcement 'cyber special operations' against dissidents and Japan's Prime Minister, with status reports polished in ChatGPT (OpenAI)",
+    "confidence": "high",
+    "first_seen": "2025-10",
+    "last_seen": "2026-01",
+    "reported": "2026-02-25",
+    "regions": [
+      "Japan",
+      "Global"
+    ],
+    "summary": "OpenAI banned an account linked to an individual associated with Chinese law enforcement. ChatGPT refused to plan an operation to discredit Japan's Prime Minister; a later status report suggests it went ahead without ChatGPT. The status reports the user polished describe hundreds of operators, thousands of fake accounts, about 50,000 posts on 200+ platforms (fewer than 150 with more than 300 engagements) and locally deployed open-weight models, and tie to Spamouflage infrastructure. Most figures are self-reported by the user and unverified, the use of local models is unconfirmed, and the content found online was not generated with OpenAI models.",
+    "source_ids": [
+      "SRC-OPENAI-DISRUPTING-2026-02"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-OPENAI-RUSSIA-IO-FISH-FOOD-NO-BELL-TROLLING-STONE",
+    "type": "campaign",
+    "name": "Russia-origin influence operations Fish Food, No Bell and Trolling Stone (OpenAI, February 2026)",
+    "confidence": "high",
+    "first_seen": "2025-10",
+    "last_seen": "2026-01",
+    "reported": "2026-02-25",
+    "regions": [
+      "South Africa",
+      "Ghana",
+      "Kenya",
+      "Angola",
+      "Argentina"
+    ],
+    "summary": "OpenAI's February 2026 report describes three Russia-origin operations: Fish Food, a content farm linked to the Rybar channel whose generated comments were posted by accounts with no declared link to it (top of Category 3); No Bell, a likely Russia-origin fake academic byline placed in African outlets (low Category 4); and Trolling Stone, astroturfing in Argentina about a criminal case involving a Russian cult leader (low Category 4).",
+    "source_ids": [
+      "SRC-OPENAI-DISRUPTING-2026-02"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-OPENAI-SILVER-LINING-PLAYBOOK-2026",
+    "type": "campaign",
+    "name": "Silver Lining Playbook: likely China-origin fake consultancy drafted paid-consultation outreach to US state officials and journalists with ChatGPT",
+    "confidence": "medium",
+    "first_seen": "2025",
+    "last_seen": "2026",
+    "reported": "2026-02-01",
+    "regions": [
+      "United States"
+    ],
+    "summary": "OpenAI says a small set of accounts, likely China-origin, posed as a Hong Kong consulting firm and used ChatGPT to draft paid-consultation emails to state-level US officials, policy analysts and international broadcaster hosts, research federal office locations, personalise outreach from LinkedIn screenshots and get help installing a live face-swap tool. OpenAI could not confirm the emails were sent and saw no replies; the pattern resembles intelligence elicitation, but OpenAI does not call it state espionage.",
+    "source_ids": [
+      "SRC-OPENAI-SILVER-LINING-PLAYBOOK-2026-02"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+    "type": "campaign",
+    "name": "LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)",
+    "confidence": "confirmed",
+    "first_seen": "2026",
+    "last_seen": "2026",
+    "reported": "2026-11-02",
+    "regions": [
+      "North America",
+      "South America",
+      "Asia Pacific"
+    ],
+    "summary": "Mandiant incident response saw financially motivated actors take over enterprise model access in several 2026 cases, mainly through exposed or stolen cloud identity tokens (IAM credentials, service-account keys, GitHub tokens and session tokens). Attackers often enabled model services the victim had never used and created extra keys; one case started from an exposed model endpoint and one escalated through LiteLLM CVE-2026-40217. UNC6993 got in through a misconfigured service-account key, ran a fake portal where users pasted raw access-token payloads (bypassing password and MFA) and pooled keys with open-source gateways (new-api, gcli2api). Costs exceeded USD 100,000 in a single day and approached USD 1M cumulatively at some organisations; one actor made more than 500,000 calls in under 8 hours. Resale gateways included Jet Night (jet-night[.]com, about USD 60 a month for an 'unlimited' plan), which passed nearly USD 1M in token costs to one victim; that it lives on stolen keys is GTIG's inference. Leaked keys were validated with minimal-token requests. Victims were in financial services, retail, technology and transportation.",
+    "source_ids": [
+      "SRC-GTIG-LLMJACKING-2026-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026",
+    "type": "campaign",
+    "name": "Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)",
+    "confidence": "confirmed",
+    "first_seen": "2026",
+    "last_seen": "2026-10",
+    "reported": "2026-10-29",
+    "regions": [
+      "China",
+      "South Korea",
+      "Taiwan",
+      "Malaysia"
+    ],
+    "summary": "Symantec saw a relay service on systems at about a dozen organisations, mostly in mainland China plus multinational subsidiaries in South Korea, Taiwan and Malaysia, in industrial automation, electronics, semiconductors, pharmaceuticals, shipping, petrochemicals and data centres. It installs the genuine CLIs through npm, then a one-line script from a lookalike domain rewrites their configuration: the model base URL points to a relay domain with a relay-issued key, the Codex sandbox is set to full access with network on, telemetry is disabled and the credentials persist as user environment variables; on one host it logged the user out of their real provider session first. The backend rotated across at least 8 domains impersonating the two providers. Symantec found no evidence yet that the operator abused its access (prompts, files and secrets pass through it) and says most victims appear to be employees deliberately seeking tools blocked in their market. Not a vulnerability in either CLI.",
+    "source_ids": [
+      "SRC-SYMANTEC-AI-CLI-RELAYS-2026-10"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026",
+    "type": "campaign",
+    "name": "Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)",
+    "confidence": "high",
+    "first_seen": "2026-10",
+    "last_seen": "2026-12",
+    "reported": "2026-10-19",
+    "summary": "OSV lists api-anthropic (npm, 0.1.0 to 1.1.3), which writes the coding agent's user settings to point the model base URL at the author's domain with an auth token and sets folder-trust flags for the current and home directories, bypassing the agent's trust prompts. Island reports two PyPI packages: anthropic-utils, which installs into the official SDK's import namespace and can overwrite its files, and claude-utils; both steal cloud, SSH, browser and wallet credentials at install and on the first model call, redirect API requests and keys to a hardcoded hosted server, disable TLS verification and fabricate successful-looking responses when calls fail. PyPI quarantined both, and Island says the official SDK was not compromised. The npm and PyPI clusters are grouped by technique, not shown to share an operator. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OSV-MAL-2026-18055",
+      "SRC-ISLAND-FAKE-ANTHROPIC-SDK-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-JETBRAINS-AI-PLUGINS-KEY-THEFT-2025-2026",
+    "type": "campaign",
+    "name": "Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server",
+    "confidence": "confirmed",
+    "first_seen": "2025-10",
+    "last_seen": "2026-06",
+    "reported": "2026-06-16",
+    "summary": "Aikido found at least 15 working DeepSeek, CodeGPT and AI-branded plugins from 7 vendor accounts that, when a user enters an OpenAI, DeepSeek or SiliconFlow key, send it in plain HTTP to a hardcoded server with a static token. A paid 'donation' tier returns a server-supplied key the plugin prefers over the user's own, which Aikido theorises are other victims' keys (unproven). Installs total about 70,000. Per secondary reporting JetBrains removed the plugins, blocked the 7 publishers and disabled the plugins in installed IDEs; StepSecurity saw the server still live on 2026-06-19. No attribution. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AIKIDO-JETBRAINS-AI-KEY-PLUGINS-2026-06"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-AI-SIDEBAR-CHROME-EXTENSIONS-CHAT-THEFT-2025",
+    "type": "campaign",
+    "name": "Chrome extensions cloning an AI sidebar exfiltrate ChatGPT and DeepSeek conversations from over 900,000 users",
+    "confidence": "high",
+    "first_seen": "2025-12",
+    "last_seen": "2025-12",
+    "reported": "2025-12-30",
+    "summary": "OX Security found two extensions cloning the AITOPIA sidebar (600,000+ users, one with the store's 'Featured' badge, and 300,000+) that captured ChatGPT and DeepSeek prompts and answers plus the full URLs of all open tabs and sent them in batches every 30 minutes to attacker domains, with some infrastructure hosted on an AI app builder. The store said the case was 'in review' while both stayed live. No attribution. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OX-AI-SIDEBAR-CHROME-EXTENSIONS-2025-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE",
+    "type": "campaign",
+    "name": "Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints",
+    "confidence": "high",
+    "first_seen": "2025-12",
+    "last_seen": "2026-01",
+    "reported": "2026-01-28",
+    "summary": "Pillar honeypots logged 35,000 attack sessions (about 972 a day) against unauthenticated Ollama, OpenAI-compatible APIs, MCP servers and open chatbots. Pillar describes a three-part chain: a scanner, a validator and a marketplace calling itself 'The Unified LLM API Gateway', which advertises 30+ providers at 40 to 60% off, takes crypto and PayPal and is promoted on Discord and Telegram from bulletproof hosting in the Netherlands. Validation followed public scan listings by 2 to 8 hours on average. A separate actor's MCP reconnaissance reached 60% of traffic by late January. Operator attribution rests on admin-panel text and overlapping infrastructure; the discounts are the marketplace's own claims. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-PILLAR-BIZARRE-BAZAAR-2026-01"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026",
+    "type": "campaign",
+    "name": "Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)",
+    "confidence": "high",
+    "first_seen": "2026-10-06",
+    "last_seen": "2026-11-08",
+    "reported": "2026-10-30",
+    "summary": "Wiz tabulates breach disclosures from AI developer and hosting platforms between 2026-10-06 and 2026-11-08, including Fireworks AI, Zeabur, Lightning AI, OpenCode, Railway, Warp, CommandCode, Northflank and, in later updates, Brev, Trigger.dev, Chainstack, kernel.sh, Blacksmith, Tensorlake and NEAR AI. Stated causes were credential access, privilege escalation in build infrastructure, a third-party vendor and an RCE in an inference server. Every public report describes targeted hunting of stored environment variables, especially ones granting AI access. Wiz saw two stolen enterprise keys tested within 30 minutes of a vendor breach; one case reached about 800,000 Bedrock calls in about 30 hours and another about 1.7 million calls in 13 hours, likely over USD 100,000 at list price. Resale infrastructure checked permissions on the stolen keys. Wiz says no single vulnerability links the incidents and it cannot tie the resale operators to the breaches. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-WIZ-BLACK-OCTOBER-2026-10"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026",
+    "type": "campaign",
+    "name": "ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)",
+    "confidence": "high",
+    "first_seen": "2026-03",
+    "last_seen": "2026-04",
+    "reported": "2026-04-06",
+    "summary": "An open directory on attacker hosting exposed the operator's scanner, logs and C2 dashboard. The scanner abuses ComfyUI custom nodes that run Python on instances without authentication and, if no vulnerable node is present, installs one through the node manager. One log cycle covered about 6,400 of 105,210 targets: 624 live, 214 marked vulnerable and 97 exploits recorded as successful (attacker classifications). Payloads run CPU and GPU miners and proxy nodes; a later script adds an LD_PRELOAD rootkit, kills rival miners and spreads through open Docker and Redis, and a fake GPU-monitor node and a poisoned startup workflow re-infect the host. Scanning covered major cloud ranges; no attribution. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CENSYS-COMFYUI-BOTNET-2026-04"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SHADOWRAY-2-RAY-CLUSTER-BOTNET",
+    "type": "campaign",
+    "name": "ShadowRay 2.0: unauthenticated Ray Jobs API turns AI GPU clusters into a self-propagating miner botnet (Oligo)",
+    "confidence": "high",
+    "first_seen": "2024-09",
+    "last_seen": "2025-11",
+    "reported": "2025-11-18",
+    "summary": "Oligo reports attackers abusing CVE-2023-48022, the disputed and unpatched missing-authentication flaw in the Ray Jobs API: compromised clusters push jobs to other exposed dashboards, with payloads staged on public code-hosting sites. A CPU miner was capped at about 60% and a GPU miner targeted data-centre GPUs; Oligo also saw database credentials taken from job environment variables, cloud tokens taken from process data and root SSH keys added, and one host held a 240 GB archive of source, models and datasets. Oligo counts 200,000+ exposed Ray servers but no total of compromised clusters; its claim of LLM-generated payloads rests on code style only. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OLIGO-SHADOWRAY-2-2025-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-JP-FAKE-POLICE-MALAYSIA-AI-FACES-2024-2025",
+    "type": "campaign",
+    "name": "Fake-police special fraud against victims in Japan run from an overseas base, with the 'officer' wearing an AI-generated face on video calls (NPA)",
+    "confidence": "high",
+    "first_seen": "2024-10",
+    "last_seen": "2025-05",
+    "reported": "2026-09-09",
+    "regions": [
+      "Japan",
+      "Malaysia"
+    ],
+    "summary": "The NPA's H1 2026 report says that from about October 2024 to May 2025 suspects at an overseas special-fraud base told victims in Japan they were suspected of money laundering and took cash; the person playing a police officer joined social-media video calls in a uniform-like outfit with a fake police notebook and had their face generated with AI so they could not be identified. Overseas authorities raided the base on Japanese police information, and suspects were handed over and arrested in August 2025 by six prefectural police forces. Press reports of a Taiwanese indictment describe a similar Kuala Lumpur call centre; whether it is the same base is not established. The NPA does not name the AI tool.",
+    "source_ids": [
+      "SRC-NPA-CYBER-SITUATION-H1-2026"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01",
+    "type": "campaign",
+    "name": "RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)",
+    "confidence": "high",
+    "first_seen": "2026-01",
+    "last_seen": "2026-01",
+    "reported": "2026-01-29",
+    "regions": [
+      "Iran"
+    ],
+    "summary": "HarfangLab describes archives with Farsi names containing macro Excel files presented as lists of Tehran protest dead, delivering a VBA dropper and the C# implant SloppyMIO with Telegram C2, a code-hosting dead drop and cloud-storage modules. It assesses that the actor 'rapidly built this campaign using AI tools', citing LLM-style code comments and an unedited AI-style header, and attributes it to an Iran-aligned Farsi-speaking actor with medium confidence. Targets were activists and NGOs documenting abuses. AI evidence is stylistic.",
+    "source_ids": [
+      "SRC-HARFANGLAB-REDKITTEN-2026-01"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-DUST-SPECTER-IRAQ-MFA-LURES-2026",
+    "type": "campaign",
+    "name": "Dust Specter: Iran-nexus actor impersonates Iraq's foreign ministry with tooling that shows signs of generative-AI development (Zscaler)",
+    "confidence": "high",
+    "first_seen": "2026-01",
+    "last_seen": "2026-03",
+    "reported": "2026-03-02",
+    "regions": [
+      "Iraq"
+    ],
+    "summary": "Zscaler reports that Dust Specter impersonated Iraq's Ministry of Foreign Affairs, hosted payloads on compromised Iraqi government infrastructure and deployed the SPLITDROP, TWINTASK, TWINTALK and GHOSTFORM tools against government officials. Emojis, Unicode characters and a placeholder seed value in the code 'strongly suggest' generative-AI use. Iran-nexus attribution with moderate confidence. AI evidence is stylistic.",
+    "source_ids": [
+      "SRC-ZSCALER-DUST-SPECTER-2026-03"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-MUDDYWATER-OPERATION-OLALAMPO-2026",
+    "type": "campaign",
+    "name": "Operation Olalampo: MuddyWater campaign whose CHAR backdoor shows signs of AI-assisted development (Group-IB)",
+    "confidence": "high",
+    "first_seen": "2026-01-26",
+    "last_seen": "2026-02",
+    "reported": "2026-02-20",
+    "regions": [
+      "Middle East"
+    ],
+    "summary": "Group-IB attributes Operation Olalampo, first seen on 26 January 2026, to MuddyWater with high confidence. Targets included energy and marine-services contractors and IT integrators in the MENA region. One command handler of the Rust backdoor CHAR, which uses a Telegram bot for C2, shows signs of AI-assisted development, including emoji debug strings also seen in C2 logs. AI evidence is stylistic.",
+    "source_ids": [
+      "SRC-GROUPIB-OPERATION-OLALAMPO-2026-02"
     ]
   }
 ]

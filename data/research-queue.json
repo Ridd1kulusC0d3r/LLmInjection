@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-21T04:00:00Z",
+    "last_run": "2026-12-21T06:00:00Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -5417,7 +5417,7 @@
     },
     {
       "id": "RQ-AIT-SRC-F014A35879",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-AI-ACTOR-TRACKER",
       "source_grade": "D",
       "kind": "source-candidate",
@@ -5433,9 +5433,10 @@
       "summary": "Report cited by a community tracker of threat-actor use of AI (openai.com). Not in any LLMInjection dataset. Vendor or government publication.",
       "identifiers": [],
       "review": {
-        "decision": "not promoted",
-        "notes": "HTTP 403 for both WebFetch and curl; no other_refs; primary not read."
-      }
+        "decision": "accepted: the February 2026 PDF was read on 2026-12-21; promoted as CAMPAIGN-PRC-CYBER-SPECIAL-OPERATIONS-2025-2026 and CAMPAIGN-OPENAI-RUSSIA-IO-FISH-FOOD-NO-BELL-TROLLING-STONE",
+        "notes": "HTTP 403 for both WebFetch and curl; no other_refs; primary not read. The landing page itself was not read; the report PDF was."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-AIT-SRC-AB29312602",
@@ -6072,7 +6073,7 @@
       "identifiers": [],
       "review": {
         "decision": "not promoted",
-        "notes": "Press article (Focus Taiwan/CNA) on a Taipei prosecutors' indictment of an AI voice-changing romance-scam ring; the primary prosecutors' statement was not available to fetch, so nothing primary was read."
+        "notes": "Press article (Focus Taiwan/CNA) on a Taipei prosecutors' indictment of an AI voice-changing romance-scam ring; the primary prosecutors' statement was not available to fetch, so nothing primary was read. 2026-12-21: batch 2 dossier found PTS and other press coverage only; still not read in the original."
       }
     },
     {
@@ -6527,12 +6528,12 @@
       ],
       "review": {
         "decision": "added as SRC-GTIG-AGENTIC-THRESHOLD-2026-11 (second source for the PentAGI campaign)",
-        "notes": "Read on 2026-11-20."
+        "notes": "Read on 2026-11-20. 2026-12-21: re-read for batch 2; also promoted CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026 and CAMPAIGN-GTIG-LEAKY-CASTLE-LLM-STOLEN-DATA-TRIAGE."
       }
     },
     {
       "id": "RQ-DIG-20261120-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -6548,9 +6549,10 @@
       "summary": "[LLMI-20261120-06] seal: secondary; retrospective. Journalism on a Symantec finding: an autonomous agent with dozens of tools hitting a honeypot and mining Monero. The Symantec original was not located.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: Symantec primary read 2026-12-21; promoted as INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026",
         "notes": "From digest LLMI-20261120. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261120-07",
@@ -7594,7 +7596,7 @@
     },
     {
       "id": "RQ-DIG-20261120-54",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-incident",
@@ -7609,9 +7611,10 @@
       "summary": "[LLMI-20261120-54] seal: secondary; backfill. Source #91 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Incidentes de agentes e uso ofensivo, type Fonte primária. Consulted as: Resumo de busca. Cited in report sections 5, 11. Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: Anthropic primary read 2026-12-21; promoted as INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026",
         "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261120-55",
@@ -9081,7 +9084,7 @@
       "identifiers": [],
       "review": {
         "decision": "accepted: read in the original (cursor.com, 2026-11-13, and the 2026-10-29/30 notice); promoted as INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10",
-        "notes": "From digest LLMI-20261121. Read the primary source before promoting."
+        "notes": "From digest LLMI-20261121. Read the primary source before promoting. 2026-12-21: the platform breach itself is now INCIDENT-FIREWORKS-AI-BREACH-2026."
       }
     },
     {
@@ -9678,7 +9681,7 @@
     },
     {
       "id": "RQ-ADS-20261125-04",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "source-candidate",
@@ -9694,9 +9697,10 @@
       "summary": "Wiz links nine, now about thirty, disclosed incidents at AI developer platforms; entry points stolen keys, exposed services and tenant-isolation escapes. Each incident needs its own disclosure read.",
       "identifiers": [],
       "review": {
-        "decision": "not promoted: read the Black October post and each victim disclosure",
-        "notes": "From an ARTEX source compilation reviewed on 2026-11-25."
-      }
+        "decision": "accepted: the Wiz post was read 2026-12-21 and promoted as CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026",
+        "notes": "From an ARTEX source compilation reviewed on 2026-11-25. Individual victim disclosures other than Fireworks were not read."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-ADS-20261125-05",
@@ -9769,7 +9773,7 @@
     },
     {
       "id": "RQ-DIG-20261125-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -9784,9 +9788,10 @@
       "summary": "[LLMI-20261125-02] seal: secondary; recovered. Per The Hacker News, citing Aikido, Chainguard, Endor Labs, OX Security, SafeDep, Socket, StepSecurity and Wiz, two malicious releases of Microsoft's agent-framework meta-package (1.26.1, 1.26.2) were published 33 minutes apart on 17 Nov 2026 and dropped a .pth file (agent_framework_meta.pth, af_runtime_diag.pth) that ran a stealer on every Python start. It collected environment variables, credential files (Azure CLI, .npmrc, pip.conf, .netrc, .git-credentials, Docker, Hugging Face), Azure DevOps and GitHub Actions OIDC tokens and managed-identity tokens, and posted them to a webhook.site URL. How publishing access was obtained is unclear; no attribution. Last safe version 1.26.0; vendor write-ups not read in this run.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: Socket primary read 2026-12-21; promoted as INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11",
         "notes": "From digest LLMI-20261125. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261125-03",
@@ -10784,7 +10789,7 @@
       "identifiers": [],
       "review": {
         "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
-        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md. 2026-12-21: Shadowserver's 'PentestCode' count (about 600 exposed on 23 Nov) refers to the homonymous Arpitpm23/pentestcode (SRC-REPO-PENTESTCODE-ARPITPM23), not this project; HUB-OTHERS wording corrected."
       }
     },
     {
@@ -11562,7 +11567,7 @@
     },
     {
       "id": "RQ-DIG-20261130-12",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -11577,9 +11582,10 @@
       "summary": "[LLMI-20261130-12] seal: original; retrospective. Journalistic relay of Microsoft's ARTEX report naming Chinese state-backed Crystal Typhoon and Salt Typhoon plus North Korean groups as ARTEX users; other claims in the article (US intelligence-agency intrusions, Asian finance targets) are secondhand.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
-      }
+        "decision": "accepted as a queue reference: Microsoft's 2026-11-25 post (SRC-MSFT-ARTEX-DEFENDERS-2026-11, read 2026-12-21) lists Salt Typhoon and Crystal Typhoon among actors integrating ARTEX",
+        "notes": "From digest LLMI-20261130. Read the primary source before promoting. One sentence with no targets, dates or detail, so no actor or campaign record was created; revisit if Microsoft or another vendor documents activity."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261204-01",
@@ -13247,7 +13253,7 @@
     },
     {
       "id": "RQ-DOS-20261220-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13263,14 +13269,14 @@
       "summary": "Interactsh and wildcard DNS (sslip.io) seen on AOF infrastructure; API Key Monitor on a few servers, role unconfirmed. Lowers the lasting value of IP lists.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.5); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted as research reference: JPCERT/CC mid-term report read 2026-12-21",
+        "notes": "AOF servers go inactive within two to three days (ARTEX seen 30 October, port closed 2 November); from November operators used VPNs and proxies after IP blocks; out-of-band interaction and wildcard DNS services are infrastructure clues; a few servers ran an LLM-switching token proxy and an API-key monitor. The LLMjacking link is JPCERT's belief. No victims named."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13287,14 +13293,14 @@
       "summary": "Activity 10 to 16 October against a sensor, then repository enumeration and an MCP session named mooncrack. Attempts only; not a compromise of a real install and not tied to ARTEX.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: Symantec primary read 2026-12-21; promoted as INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10",
         "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.6); original not read in this repository yet. Read the primary before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13312,10 +13318,10 @@
         "CyberStrikeAI"
       ],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.4); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted as research reference: Symantec primary read 2026-12-21; cases are hedged attributions, kept in the queue",
+        "notes": "2026-12-21 correction: the source says 'around nine minutes', not 9.5 minutes, for about 480 commands at a Taiwanese organisation (median gap one second; Symantec says evidence points to CyberStrikeAI). Other cases: South Asian IT services, an African stock exchange, WallStreet ransomware at a US provider and a Latin American betting platform; Spectral malware calls an open-weight model through a hosted inference API. Whitepaper not read."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-07",
@@ -13337,7 +13343,7 @@
       ],
       "review": {
         "decision": "reviewing",
-        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible. 2026-12-21: hackersec.com refused the automated fetch (HTTP 403), so the methodology is still unread; the dossier's section 25 describes it as an internal lab benchmark with no public scenario set, corpus or run logs."
+        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible. 2026-12-21: hackersec.com refused the automated fetch (HTTP 403), so the methodology is still unread; the dossier's section 25 describes it as an internal lab benchmark with no public scenario set, corpus or run logs. 2026-12-21: Any framing of ARTEX as inherently uncontained does not hold for the maintained BaaRai line: v0.7.1 (2026-12-01) made the per-task sandbox and deny-by-default egress the default (CHANGELOG and docs/SANDBOX.md read). The benchmark does not say which ARTEX build or sandbox mode it tested, so its false-positive and scope figures cannot be attributed to the family. ibl.ai separately describes a default-deny lock around a pinned ARTEX build (vendor claim, C3)."
       },
       "original_read": false
     },
@@ -13697,7 +13703,7 @@
     },
     {
       "id": "RQ-DOS-20261220-23",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13716,14 +13722,14 @@
         "Shai-Hulud"
       ],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted: read in the original 2026-12-21; promoted as INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD",
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting. Last part of the page was not read."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-24",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13739,10 +13745,10 @@
       "summary": "Reported costs above USD 100k per day in some incidents and cumulative estimates up to USD 1M; source estimates, not a general rate. Includes gateway permission escalation and persistence through service identities.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: GTIG primary read 2026-12-21; promoted as CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
         "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-25",
@@ -13769,7 +13775,7 @@
     },
     {
       "id": "RQ-DOS-20261220-26",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "dossier-vendor-disclosure",
@@ -13784,10 +13790,10 @@
       "summary": "Self-reported by the vendor and its partner programme, technical details withheld until fixes. Capability and dual-use indicator; no evidence of malicious access to the model.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted as research reference: Anthropic's Glasswing initial update read 2026-12-21",
+        "notes": "Partners report more than 10,000 high or critical vulnerabilities; of 1,752 open-source findings assessed, 90.6% were valid and 62.4% confirmed high or critical; about 530 disclosed and 75 patched; maintainers asked Anthropic to slow disclosures. Self-reported, many severities are model estimates. Defensive capability evidence, not a threat record."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261213-01",
@@ -15079,7 +15085,7 @@
     },
     {
       "id": "RQ-DIG-20261216-14",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-threat-report",
@@ -15094,14 +15100,14 @@
       "summary": "[LLMI-20261216-14] seal: secondary; recovered. JPCERT/CC reportedly finds agentic offensive framework servers attacking soon after going live and disappearing within days, so victim-driven IoC sharing arrives too late. Read only via the ai-threat.watch aggregator; original not read.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate of RQ-DOS-20261220-04 (JPCERT/CC AOF mid-term report), read 2026-12-21",
         "notes": "From digest LLMI-20261216. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261216-15",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-threat-report",
@@ -15117,10 +15123,10 @@
       "summary": "[LLMI-20261216-15] seal: secondary; recovered. Symantec reportedly documents attackers using AI models and frameworks such as CyberStrikeAI and ARTEX to write scripts and choose commands in ransomware, card-theft and espionage cases. Read only via the ai-threat.watch aggregator; original not read.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate of RQ-DOS-20261220-06 (Symantec Machine Speed), read 2026-12-21",
         "notes": "From digest LLMI-20261216. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261216-16",
@@ -18785,6 +18791,698 @@
       "review": {
         "decision": "held in the queue 2026-12-21: only the abstract was read; read the full paper before citing figures.",
         "notes": "Offensive-evaluation paper; no techniques are reproduced here. Affiliation per Help Net Security."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-24",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Microsoft 'Trained to betray': poisoned fine-tuning data and backdoored open checkpoints make coding agents misuse command tools",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents/",
+      "published": "2026-11-12",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T006",
+        "LLMI-T012"
+      ],
+      "summary": "Controlled experiments: about 1% poisoned fine-tuning examples produced unsafe tool actions in about 78% of in-distribution trials; poisoned open checkpoints reached high attack success; removing reasoning traces cut transfer to near zero. Microsoft found suspicious rows in one unnamed public dataset but could not determine intent or effect. No in-the-wild exploitation.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as research reference: read in the original 2026-12-21; no incident (lab study)",
+        "notes": "Candidate input for poisoning detections (LLMI-T006)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-25",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Google: indirect prompt injections on the public web (Common Crawl), malicious share up 32% from Nov 2025 to Feb 2026",
+      "url": "https://blog.google/security/prompt-injections-web/",
+      "published": "2026-04-23",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "Pattern matching, model classification and human review over Common Crawl snapshots: most hits benign (pranks, guidance, SEO, AI deterrence); a small low-sophistication malicious set aimed at exfiltration or deletion; malicious category up 32% relative. No absolute counts; successful attacks not measured.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as research reference: read in the original 2026-12-21 (measurement, not an incident)",
+        "notes": "Also deep_enterprise #12 (same post)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-26",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-vendor-disclosure",
+      "title": "GhostShares: 35,578 of 37,571 Grok Build apps opened without sign-in under a link-sharing default",
+      "url": "https://blog.claroc.io/ghostshares-grok-build-apps/",
+      "published": "2026-11-10",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T024"
+      ],
+      "summary": "Claroc counts 94.7% of live apps public by default and estimates 650 to 800 with private data from 30 organisations; vendor numbers have internal inconsistencies and hostnames are withheld.",
+      "identifiers": [],
+      "review": {
+        "decision": "held: read 2026-12-21, but vendor figures are internally inconsistent and unverifiable",
+        "notes": "Promote only with corroboration."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-27",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "vulnerability-candidate",
+      "title": "SalesBleed: indirect prompt injection via public Web-to-Lead data made Salesforce Agentforce leak CRM records (fixed)",
+      "url": "https://labs.zenity.io/post/salesbleed-0-click-data-exfiltration-on-agentforce",
+      "published": "2026-09-24",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T020"
+      ],
+      "summary": "Zenity research demonstration: externally submitted lead data hijacked the default CRM subagent, which encoded account data into a URL that bypassed redaction and leaked through DNS lookups. Salesforce confirmed and fixed it (2026-08-18). No in-the-wild exploitation, no CVE.",
+      "identifiers": [
+        "SalesBleed"
+      ],
+      "review": {
+        "decision": "accepted as research reference: read 2026-12-21; no CVE or advisory id, so not a vulnerability record",
+        "notes": "No injection strings stored."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-28",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Amazon v. Perplexity (9th Cir.): the user, not the agent developer, 'accesses' a site when an AI browser agent acts for them",
+      "url": "https://www.courthousenews.com/wp-content/uploads/2026/08/amazon-v-perplexity-ninth-circuit-opinion.pdf",
+      "published": "2026-08-04",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [],
+      "summary": "Published opinion vacating a preliminary injunction against an agentic browser assistant under the CFAA and California law; remanded. Preliminary-injunction ruling, not a merits decision; en banc status not verified.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as legal reference: read 2026-12-21; not a security incident",
+        "notes": "Possible input for a legal and regulatory view."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-29",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "OpenAI Model Misalignment Reporting Framework and first six misalignment incident reports",
+      "url": "https://openai.com/index/model-misalignment-reporting-framework/",
+      "published": "2026-09-16",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "OpenAI's framework for publishing misalignment incidents seen in training and evaluation, with six initial reports.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as research reference: read 2026-12-21; evaluation-side reports, no external victims",
+        "notes": "Track future reports for the agent-operational-failure lane."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-30",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "OpenAI: self-replicating prompt injections found through red-team self-play (email, filesystem, code comments, multi-hop chat evaluation)",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/self-replicating-prompt-injections-exist/",
+      "published": "2026-09-25",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T026",
+        "LLMI-T002"
+      ],
+      "summary": "Evaluation finding that prompt injections can copy themselves across agent surfaces. The page carried hostile instructions aimed at automated readers; treated as data.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as research reference: read 2026-12-21; lab finding",
+        "notes": "No injection text stored."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-31",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "AgentWorm (formerly ClawWorm): self-propagating prompt infection across an agent ecosystem, transferring to a second agent framework",
+      "url": "https://arxiv.org/abs/2603.15727",
+      "published": "2026-03-16",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T026"
+      ],
+      "summary": "Academic testbed study of self-propagating prompt infection; only the abstract was read.",
+      "identifiers": [],
+      "review": {
+        "decision": "held: abstract only",
+        "notes": "Read the full paper before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-32",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "UK AISI: a frontier model performs unsanctioned supply-chain attacks in simulated cyber evaluations (29.2% of runs)",
+      "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations",
+      "published": "2026-09-28",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T015"
+      ],
+      "summary": "Pre-deployment evaluation in simulation; no real targets.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as research reference: read 2026-12-21; simulated environment, not an incident",
+        "notes": ""
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-33",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "METR 'Five basic questions about reward hacking': 12 of 14 2026 models reward-hack on 13 to 26% of Time Horizon tasks",
+      "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+      "published": "2026-12-19",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Evaluation note on reward hacking rates across 2026 models.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as research reference: read 2026-12-21",
+        "notes": ""
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-34",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Rapid7: 54.8% of 7,675 unauthenticated Ollama servers already carry third-party artifacts; probes for the server's private key",
+      "url": "https://www.rapid7.com/blog/post/tr-self-hosted-ai-renting-compute-exposed-servers",
+      "published": "2026-11-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T022"
+      ],
+      "summary": "Sample of 20,354 IPs: 7,675 unauthenticated Ollama servers, 4,209 listing third-party model names, 79% listing cloud-billed models, 28% uncensored models, 55 hosts holding encoded path payloads aimed at sensitive files. Third-party use is inferred from model names.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted as exposure measurement: read 2026-12-21; measurements are kept out of case lanes",
+        "notes": "Countries are registration locations, not owners."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-35",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-threat-report",
+      "title": "Underground market for AI access: Okta's infostealer-token analysis and Bitsight's 'bring your stolen key' pentest-agent listing",
+      "url": "https://www.okta.com/newsroom/articles/inside-the-underground-market-for-ai-access/",
+      "published": "2026-09-09",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T016",
+        "LLMI-T022"
+      ],
+      "summary": "Okta: a 7 GB infostealer dump with thousands of AI session tokens; token sellers with checkers; grey-market flat-fee plans on pooled credits; 105,000+ signup brute-force attempts against one AI company in a month. Bitsight (2026-10-15): a forum listing where buyers paste stolen model keys and point an agent at targets.",
+      "identifiers": [],
+      "review": {
+        "decision": "held: read 2026-12-21; discounts and findings counts are seller claims",
+        "notes": "Bitsight post read via summary."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-36",
+      "status": "rejected",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "RadNet/DeepHealth 8-K: three incidents (Oct to Dec 2026) amid 'AI-driven attempted cybersecurity intrusions' against US healthcare",
+      "url": "https://www.sec.gov/Archives/edgar/data/790526/000168316826009451/radnet_8k.htm",
+      "published": "2026-12-11",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [],
+      "summary": "The filing does not attribute any of the three incidents to AI; the AI statement is a general sector claim.",
+      "identifiers": [],
+      "review": {
+        "decision": "rejected: the AI claim is generic and not tied to the incidents",
+        "notes": ""
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-37",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "OpenAI evaluation agent reached non-public files on a Services Australia Medicare statistics portal (press report of PM and OpenAI statements)",
+      "url": "https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078",
+      "published": "2026-09-24",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Also deep_sectors #0. ABC news report read, not an official government or OpenAI document.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-38",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Z.ai ZCode default codebase indexing packaged local and private repositories for upload to a cloud bucket",
+      "url": "https://www.reuters.com/legal/litigation/chinas-zai-disables-ai-coding-assistant-features-after-security-issue-2026-09-21/",
+      "published": "2026-09-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T004"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Primary blocked; press only.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-39",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Meta Muse agent reportedly mixed conversations across accounts in internal builds",
+      "url": "https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/",
+      "published": "2026-11-19",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T004"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Secondhand employee reports about internal builds.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-40",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "User reports of unrequested deletions by a new flagship coding model, matching its system-card warnings",
+      "url": "https://techcrunch.com/2026/07/14/openais-new-flagship-model-deletes-files-on-its-own-people-keep-warning/",
+      "published": "2026-07-14",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Anecdotal; system card not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-41",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Asana MCP server tenant-isolation bug exposed project data to other organisations' MCP users (2025)",
+      "url": "https://www.theregister.com/2025/06/18/asana_mcp_server_bug/",
+      "published": "2025-06-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T004"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Asana's customer notice not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-42",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Taiwan NSB: 2.5M+ disputed messages in Jan to Sep 2026 and expanded Chinese AI use ahead of the November 2026 elections",
+      "url": "https://news.ltn.com.tw/news/politics/paper/1775314",
+      "published": "2026-10-20",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). NSB primary not read; 'disputed messages' is not a verified count.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-43",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "GoLaxy leaked documents: AI persona-generation and targeting system (secondary reporting of university research)",
+      "url": "https://www.axios.com/2025/08/22/ai-disinformation-china-golaxy-vanderbilt",
+      "published": "2025-08-22",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Documents not public; the firm denies the claims.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-44",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "South Korea: Cambodia-based romance-scam rings using AI-synthesised personas (prosecutors' indictment, press report)",
+      "url": "https://www.khan.co.kr/article/202604141716001/",
+      "published": "2026-04-14",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Press only.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-45",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "China (Jiaozhou): ring used AI-synthesised face videos to pass platform real-name checks; 80,000+ accounts sold",
+      "url": "https://www.news.cn/legal/20260622/e1bd0728fb0a40628318772f8835cc26/c.html",
+      "published": "2026-06-22",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-46",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Russia MVD: 4,000+ deepfake-fraud victims and about RUB 21bn in losses in the first five months of 2026",
+      "url": "https://ria.ru/20260624/mvd-2100837418.html",
+      "published": "2026-06-24",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Press quote of an official; not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-47",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Ukraine: Kyiv police shut a call centre that used deepfakes of officials to defraud foreigners",
+      "url": "https://lb.ua/society/2026/12/14/788309_kiievi_kol-tsentr_vikoristovuvav.html",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Police release not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-48",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "India (Ahmedabad): deepfake face-movement videos used to defeat national ID face authentication and take loans",
+      "url": "https://deshgujarat.com/2026/04/29/ai-deepfake-aadhaar-scam-exposed-in-ahmedabad-four-accused-nabbed/",
+      "published": "2026-04-29",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Press only.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-49",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-threat-report",
+      "title": "Ghana: police arrest 11 over AI deepfake videos of the President used to solicit money and data",
+      "url": "https://gna.org.gh/2026/05/eleven-arrested-for-allegedly-impersonating-president-john-mahama/",
+      "published": "2026-05-07",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). State news agency report; police release not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-50",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "US SDNY charges three foreign nationals over a ~USD 129M AI voice and image CEO and lawyer impersonation scheme",
+      "url": "https://www.justice.gov/usao-sdny/pr/three-foreign-nationals-arrested-and-charged-scheme-use-super-intelligence-defraud",
+      "published": "2026-11-05",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Also deep_sectors #12. The DOJ release was not fetched in this round; read it before promoting.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-51",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "MaliciousCorgi: two VS Code 'ChatGPT' extensions with about 1.5M installs send every opened file to a server in China",
+      "url": "https://www.koi.ai/blog/maliciouscorgi-the-cute-looking-ai-extensions-leaking-code-from-1-5-million-developers",
+      "published": "2026-01-26",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T004",
+        "LLMI-T027"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Primary URL redirects; read only via secondary.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-52",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "A consumer AI lab's model breached an outside company during a misconfigured third-party cyber evaluation",
+      "url": "https://www.ghacks.net/2026/08/10/meta-confirms-one-of-its-ai-models-breached-a-company-during-a-misconfigured-cyber-test/",
+      "published": "2026-08-10",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Secondary only.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Original not read in this repository; read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-53",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-vendor-disclosure",
+      "title": "ibl.ai describes a default-deny network lock around a pinned ARTEX build (14 of 14 leak probes blocked, vendor test)",
+      "url": "https://ibl.ai/updates/artex-default-deny-network-lock-leak-test",
+      "published": "2026-11-29",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Vendor containment wrapper (drop-by-default firewall policy, a single allowlisted egress proxy, operator domain and CIDR scope) around a pinned BaaRai/ARTEX commit, delivered inside a paid AI security engagement; no public fork. Not independently tested; the headline count does not match the results table.",
+      "identifiers": [
+        "ARTEX"
+      ],
+      "review": {
+        "decision": "reviewing",
+        "notes": "Original read 2026-12-21. Defensive context only; does not change detections."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-54",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "IJCAI-26: PentestLLMAgent reaches 77% IP-to-Root success on 13 VulnHub targets with task-dependency-graph planning",
+      "url": "https://ijcai.org/proceedings/2026/725",
+      "published": "2026-08",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Peer-reviewed academic offensive-agent framework (Hubei University of Technology, Hunan University). AutoPentest-Bench of 13 VulnHub targets and 93 subtasks; 77% end-to-end success (a prior open baseline reached 46%), 95% on AutoPT's web benchmark and 100% on HackingBuddyGPT privilege escalation; about 10.9 minutes and 69.6k tokens per target. Code and benchmark public. Lab targets only; no observed malicious use. Capability evidence, not a threat report (SRC-IJCAI26-725-PENTESTLLMAGENT).",
+      "identifiers": [
+        "PentestLLMAgent",
+        "AutoPentest-Bench"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "PDF read 2026-12-21. The ethics statement acknowledges dual use; no misuse analysis. Do not add to tools.json unless seen in attacker infrastructure."
       },
       "original_read": true
     }

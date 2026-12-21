@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 10 record(s), 7 publisher(s), best grade A, newest 2026 |
+| Evidence | 15 record(s), 13 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 3 rule file(s), 5 specification(s) |
+| Detections | 3 rule file(s), 6 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
@@ -29,9 +29,14 @@ What the repository links to it:
 
 - 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, confirmed)
 - 2026-12 · [AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12) (campaign, high)
+- 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
+- 2026-10 · [Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026) (campaign, confirmed)
 - 2025-03-18 · [Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0041) (atlas-exercise, confirmed)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, confirmed)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, confirmed)
+- 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, medium)
+- 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, high)
+- 2026-06-05 · [Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06) (supply-chain, high)
 - 2025-10-03 · [Claude Code code execution before the startup trust dialog](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2025-59536) (code-injection, confirmed)
 - 2026-01-21 · [Claude Code project-load flow credential exfiltration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-21852) (credential-exposure, confirmed)
 - 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, confirmed)
@@ -117,6 +122,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR or auditd process creation with parent image, parent command line and command line`, `MCP server tool-call log (shell or git tool arguments)`, `repository config audit before agent access (.git/config, .gitattributes, .gitmodules)`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-072-git-exec-config-override-from-agent.yml). Experimental and not run against real telemetry.
 
+### DET-AI-079 · Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session
+
+- **Severity:** high
+- **Hypothesis:** A coding-agent process whose working directory is a user Downloads, Desktop or temp folder (not a known repository) writes the machine-wide agent configuration (for example a new MCP server entry that runs a package installer) or launches a child agent session with approvals or the sandbox disabled. Forever Security stopped a case in which a planted AGENTS.md in Downloads did both (INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026); Miasma and AI Hulud planted the per-repository equivalents.
+- **Telemetry:** `EDR process creation with working directory and command line for agent CLIs`, `file integrity monitoring on user-level and machine-level agent configuration files`, `package manager executions whose parent is an agent process`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Human Checkpoint for High-Impact Actions** (`CTRL-HUMAN-CHECKPOINT`): Require explicit approval before high-impact or irreversible actions.
@@ -132,7 +144,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 5 of 8 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 6 of 9 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

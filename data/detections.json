@@ -961,7 +961,7 @@
     "category": "network",
     "severity": "high",
     "status": "specification",
-    "hypothesis": "A host inside the estate logs in to an agentic offensive framework's API and submits targets as tasks: for example a ScopeSentry server posting to /api/auth/login and then /api/tasks on port 8787 (the ARTEX API), or an AI client driving a recon platform through its MCP endpoint. Recon output feeding autonomous exploitation is either an unsanctioned red-team setup or an operator's staging host.",
+    "hypothesis": "A host inside the estate logs in to an agentic offensive framework's API and submits targets as tasks: for example a ScopeSentry server posting to /api/auth/login and then /api/tasks on port 8787 (the ARTEX API), or an AI client driving a recon platform through its MCP endpoint. Recon output feeding autonomous exploitation is either an unsanctioned red-team setup or an operator's staging host. The reverse direction also exists: an agent framework pulls a recon platform's assets over MCP and treats imported project roots as engagement scope (ARTEX sync from ScopeSentry, 2026-07-26 onwards).",
     "telemetry": [
       "proxy or NGFW logs with method, path and destination port",
       "netflow from scanner and inventory hosts",
@@ -1242,6 +1242,66 @@
       "EDR image-load events with signature status of loaded DLLs",
       "Microsoft Defender configuration change events (exclusion added)",
       "skill install events correlated by time"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-078",
+    "type": "detection",
+    "name": "AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope",
+    "category": "application",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "An API key used through a recon platform's MCP endpoint (for example ScopeSentry /mcp with an API key) creates scan tasks or templates for targets that are not in an approved scope list, or for directly typed targets instead of a project. Other signs: bulk-reads every project and asset from a new source address, or starts creating tasks soon after the key is issued. Agent frameworks such as ARTEX ship both a sync that bulk-reads the platform and a skill that hands its task-creation tools to agents.",
+    "telemetry": [
+      "recon platform application logs (task, template and project creation with API key ID)",
+      "reverse proxy logs for /mcp with API-key header or bearer use, source IP and user agent",
+      "approved-scope register or ticketing system"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-079",
+    "type": "detection",
+    "name": "Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "A coding-agent process whose working directory is a user Downloads, Desktop or temp folder (not a known repository) writes the machine-wide agent configuration (for example a new MCP server entry that runs a package installer) or launches a child agent session with approvals or the sandbox disabled. Forever Security stopped a case in which a planted AGENTS.md in Downloads did both (INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026); Miasma and AI Hulud planted the per-repository equivalents.",
+    "telemetry": [
+      "EDR process creation with working directory and command line for agent CLIs",
+      "file integrity monitoring on user-level and machine-level agent configuration files",
+      "package manager executions whose parent is an agent process"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-080",
+    "type": "detection",
+    "name": "Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps",
+    "category": "cloud-identity",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "A principal that is not the infrastructure-as-code pipeline enables a managed model service the account never used, creates new model API keys, or deletes model invocation logging; or one key sends many minimal-token requests across models in a short window (key validation). GTIG/Mandiant list these as LLMjacking precursors (CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026), and Wiz saw stolen keys tested within 30 minutes of a vendor breach before Bedrock call floods (CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026).",
+    "telemetry": [
+      "cloud audit logs for model-service enablement, key creation and logging-configuration changes",
+      "model invocation logs with token counts per key and model",
+      "billing anomaly alerts for model services"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-081",
+    "type": "detection",
+    "name": "CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content",
+    "category": "agent-runtime",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "In a CI job that runs an AI agent on issue, comment or pull-request text from outside contributors, an agent tool (file read, shell or fetch) reads the process environment file of itself or another process, runner credential files or workflow token paths, or the agent proposes a commit adding invisible HTML or script to documentation. Microsoft showed the file-read path exposing the workflow API key in a lab and saw injection attempts against AI triage bots in public repositories (INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026).",
+    "telemetry": [
+      "CI runner audit or eBPF file-open events for /proc/*/environ and credential paths",
+      "agent tool-call logs from the workflow (tool name and arguments)",
+      "pull requests opened by agent identities with diff content"
     ],
     "test_ids": []
   }

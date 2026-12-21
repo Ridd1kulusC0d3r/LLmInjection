@@ -382,7 +382,7 @@ As três ferramentas somam 53 arestas no grafo do repositório; a quarta, AntiFo
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 43 |
+| 1 | ARTEX | 45 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 9 |
 
@@ -1067,27 +1067,27 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 <!-- BEGIN cti:detection-maturity -->
 | Nível | Significado | Prova exigida no repositório | Regras |
 | --- | --- | --- | --- |
-| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 48 |
+| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 52 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
 | N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 24 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 76 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 80 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 26 | 18 | 17 |
-| Arquivos | 20 | 11 | 10 |
-| Rede, DNS e proxy | 28 | 16 | 15 |
-| Web, WAF e CDN | 12 | 7 | 7 |
-| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 11 | 6 | 4 |
-| Identidade (Entra ID, Okta, IdP) | 18 | 7 | 4 |
+| Processos (EDR, Sysmon, auditd) | 27 | 18 | 17 |
+| Arquivos | 22 | 11 | 10 |
+| Rede, DNS e proxy | 29 | 16 | 15 |
+| Web, WAF e CDN | 13 | 7 | 7 |
+| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
+| Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
 | Gateway e logs de LLM | 9 | 5 | 5 |
-| Agentes e MCP (tool calls) | 38 | 17 | 17 |
-| Código, CI e registros de pacote | 17 | 7 | 7 |
+| Agentes e MCP (tool calls) | 41 | 17 | 17 |
+| Código, CI e registros de pacote | 19 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->
 

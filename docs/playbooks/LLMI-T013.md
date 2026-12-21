@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 18 record(s), 12 publisher(s), best grade A, newest 2026 |
+| Evidence | 19 record(s), 13 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 0 specification(s) |
 | Controls | 2 |
@@ -42,6 +42,7 @@ What the repository links to it:
 - 2025-08 · [PromptLock: ransomware prototype that has a local gpt-oss model write its Lua scripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTLOCK-LOCAL-LLM-RANSOMWARE) (malware, confirmed)
 - 2026 · [PROMPTSPY Android backdoor with a Gemini UI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTSPY) (malware, confirmed)
 - 2025 · [QUIETVAULT: JavaScript credential stealer using on-host AI CLI tools to hunt secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-QUIETVAULT) (malware, confirmed)
+- 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, high)
 - 2026-10 · [VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VOLTA-LLM-VICTIM-TRIAGE-2026-10) (malware, high)
 - 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, confirmed)
 - 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, confirmed)
