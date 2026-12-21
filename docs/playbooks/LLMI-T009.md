@@ -27,8 +27,8 @@ Persistent or session context is manipulated to influence later decisions.
 
 What the repository links to it:
 
-- 2024-02-01 · [Hacking ChatGPT's Memories with Prompt Injection (AML.CS0040)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0040) (atlas-exercise, confirmed)
-- 2025-09-25 · [ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0066) (atlas-exercise, confirmed)
+- 2024-02-01 · [Hacking ChatGPT's Memories with Prompt Injection (AML.CS0040)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0040) (atlas-exercise, moderate)
+- 2025-09-25 · [ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0066) (atlas-exercise, moderate)
 
 ## 2. Test it safely
 

@@ -534,7 +534,7 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
 | 2 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 13 |
+| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 12 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 

@@ -2,7 +2,21 @@
 
 AI threat reporting is noisy. LLMInjection uses two separate dimensions: **source quality** and **analytic confidence**.
 
-## Source grades
+## Source grades (Admiralty, two dimensions)
+
+Every source in `data/sources.json` carries two Admiralty ratings, derived by rule (`scripts/tradecraft.py`; rules in
+[TRADECRAFT.md](TRADECRAFT.md#4-admiralty-grading-reliability-credibility)):
+
+- `reliability` (A to F): how far the source can be trusted, from its role. A is a system of record or a first-party
+  disclosure (frameworks, vulnerability databases, registries, security advisories, incident disclosures); B is
+  established primary research and government reporting; C is secondary or commercial-interest reporting; D is
+  self-published, community or aggregator material; F cannot be judged. A legacy grade lower than the role's letter is
+  kept as a floor. An aggregator is never above D.
+- `credibility` (1 to 6): how far the information is likely true. 1 when every record that cites the source also cites
+  another publisher; 2 for first-hand reporting; 3 for relayed reporting; 4 for vendor demonstrations; 6 for
+  aggregators and unclassified roles.
+
+The legacy single-letter `grade` is kept for backward compatibility and is no longer recalibrated:
 
 | Grade | Source class | Examples |
 |---|---|---|
@@ -14,15 +28,12 @@ AI threat reporting is noisy. LLMInjection uses two separate dimensions: **sourc
 
 A lower-grade source is not automatically false. It simply carries less evidentiary weight.
 
-## Analytic confidence
+## Evidence status and analytic confidence
 
-| Confidence | Meaning |
-|---|---|
-| confirmed | Direct authoritative evidence supports the claim |
-| high | Strong evidence and/or multiple independent credible sources |
-| medium | Plausible and partially supported, but material gaps remain |
-| low | Limited support or meaningful contradictory evidence |
-| unverified | Retained as a research lead, not treated as fact |
+Records carry two fields ([TRADECRAFT.md](TRADECRAFT.md)): `evidence_status` (observed, demonstrated, reported,
+claimed, assessed, disputed) says what kind of evidence exists; `confidence` (ICD 203: high, moderate, low) says how
+sure the judgment is. A record whose sources come from a single publisher cannot be `high` without a
+`confidence_basis`.
 
 ## Claim language
 

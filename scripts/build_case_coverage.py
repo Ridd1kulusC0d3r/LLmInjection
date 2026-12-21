@@ -30,7 +30,7 @@ LANES = ROOT / "data" / "case-lanes.json"
 AI_ROLES = ("runtime-planning", "code-generation", "stolen-data-triage", "operational-support", "lure-creation", "biometric-fraud",
             "deepfake-fraud", "agent-abuse", "agent-config-supply-chain", "model-artifact-supply-chain", "influence-ops",
             "llmjacking", "ai-platform-breach", "data-leak-via-ai", "ai-system-failure", "none-confirmed")
-CONFIDENCE = ("confirmed", "high", "medium", "low", "unverified")
+CONFIDENCE = ("high", "moderate", "low")  # ICD 203, mirrors the record (scripts/tradecraft.py keeps them in step)
 EVIDENCE = ("ai_role", "runtime_ai_confirmed", "observed_in_campaign", "geography", "confidence")
 
 

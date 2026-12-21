@@ -40,7 +40,7 @@ CREDIBILITY = {1: "confirmada", 2: "provavelmente verdadeira", 3: "possivelmente
 RELIABILITY = {"A": "confiável", "B": "geralmente confiável", "C": "razoavelmente confiável", "D": "nem sempre confiável", "E": "não confiável", "F": "não avaliável"}
 ACH_SCALE = {"CC": 1.0, "C": 0.5, "N": 0.0, "I": -1.0, "II": -2.0}
 GRADE_WEIGHT = {"A": 1.0, "B": 0.8, "C": 0.5, "D": 0.3}
-CONF_WEIGHT = {"confirmed": 3, "high": 2, "medium": 1, "low": 0}
+CONF_WEIGHT = {"high": 2, "moderate": 1, "low": 0}  # ICD 203 confidence; +1 more when the evidence is observed first-hand
 IOC_TTL = {"ipv4": 90, "ipv6": 90, "domain": 180, "url": 90, "sha256": None, "sha1": None, "md5": None}
 
 PHASES = ["recon", "initial-access", "execution", "persistence", "privilege-escalation", "defense-evasion",
@@ -113,14 +113,16 @@ def rank_tools(IX: Intel) -> list[tuple[str, int]]:
 
 
 def rank_campaigns(IX: Intel, top_tools: list[str]) -> list[tuple[str, int]]:
-    """3 per top-3 tool used + sources + confidence weight + 2 if an actor conducts it + graph degree."""
+    """3 per top-3 tool used + sources + evidence weight + 2 if an actor conducts it + graph degree.
+
+    Evidence weight: ICD 203 confidence (high 2, moderate 1, low 0) plus 1 when evidence_status is observed."""
     out = []
     for cid, c in IX.campaigns.items():
         tools = {r["target"] for r in IX.rels if r["source"] == cid and r["relationship"] == "uses-tool"}
         actor = any(r["target"] == cid and r["source"].startswith("ACTOR-") for r in IX.rels)
         degree = sum(1 for r in IX.rels if cid in (r["source"], r["target"]))
         s = 3 * len(tools & set(top_tools)) + len(c.get("source_ids", [])) + CONF_WEIGHT.get(c.get("confidence"), 0)
-        s += 2 * actor + degree
+        s += (c.get("evidence_status") == "observed") + 2 * actor + degree
         out.append((cid, s))
     return sorted(out, key=lambda kv: (-kv[1], kv[0]))
 
@@ -619,7 +621,7 @@ def write_doc(IX: Intel, as_of: date) -> None:
              "- **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pelo grau da fonte. O validador falha se a conclusão "
              "escrita divergir da matriz.",
              f"- **Seleção do top 3.** Ferramentas por grau no grafo ({', '.join(tools)}); campanhas por 3 × ferramentas do top 3 usadas + fontes + "
-             f"peso de confiança + 2 se há ator atribuído + grau no grafo ({', '.join(camps)}). O validador falha se os diamantes deixarem de bater com a fórmula.", "",
+             f"peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo ({', '.join(camps)}). O validador falha se os diamantes deixarem de bater com a fórmula.", "",
              "## Diamantes: ferramentas", "", g["diamonds-tools"], "", "## Diamantes: campanhas", "", g["diamonds-campaigns"], "",
              "## Attack path e perfis", "", g["attack-path"], "", "## Hipóteses concorrentes", "", g["ach"], "",
              "## PIRs", "", g["pirs"], "", "## Pacotes de caça", "", g["hunts"], "", "## IOAs e TTPs", "", g["appendix-ioas"], "",
