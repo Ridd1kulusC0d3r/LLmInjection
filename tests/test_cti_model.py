@@ -19,6 +19,16 @@ class CtiModel(unittest.TestCase):
     def test_check_is_clean(self):
         self.assertEqual(cti_model.check(self.IX), [])
 
+    def test_hunt_packs_link_tools_directly(self):
+        dms = [{"id": "DM-T", "kind": "tool", "subject": "TOOL-X"}, {"id": "DM-C", "kind": "campaign", "subject": "CAMPAIGN-Y"}]
+        h = {"id": "HUNT-T", "diamonds": ["DM-T", "DM-C"]}
+        self.assertEqual(cti_model.derived_hunt_tools(dms, h), ["TOOL-X"])  # a campaign Diamond adds no tool
+        self.assertEqual(cti_model.hunt_tools(dms, h), ["TOOL-X"])  # fallback without the field
+        self.assertEqual(cti_model.hunt_tools(dms, {**h, "tools": ["TOOL-Z"]}), ["TOOL-Z"])  # the direct link wins
+        for hunt in self.IX.hunts:
+            self.assertIsInstance(hunt.get("tools"), list, hunt["id"])
+            self.assertTrue(set(cti_model.derived_hunt_tools(self.IX.diamonds, hunt)) <= set(hunt["tools"]), hunt["id"])
+
     def test_six_diamonds_three_per_kind(self):
         kinds = [d["kind"] for d in self.IX.diamonds]
         self.assertEqual(kinds.count("tool"), 3)

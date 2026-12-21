@@ -14,7 +14,11 @@
 
 Indicators are defanged everywhere a person reads them (name, description, CSV, site). They are refanged only
 inside STIX patterns and MISP values, because a defanged pattern is not valid STIX and cannot be matched.
-IDs are deterministic (uuid5 in the graph namespace), so re-running produces the same bundle.
+IDs are deterministic (uuid5 in the graph namespace), so re-running produces the same bundle. They come from natural
+keys, never from list positions: the graph's auto "sourced-by" edges are numbered in order (AUTO-SRC-0001...), so
+stable_edges() re-keys them by source and target before export. Timestamps come from the records themselves (first and
+last seen, Sigma date/modified, the dates of the sources a Diamond cites, the later end of a relationship), not from
+the repository as_of, so a new record changes only the objects that reference it (and the dataset report).
 
     python3 scripts/export_stix.py            # write both files
     python3 scripts/export_stix.py --check    # exit 1 if stale or if the bundle fails validation
@@ -61,6 +65,46 @@ def ts(d: date) -> str:
     return datetime.combine(d, time(0, 0), tzinfo=UTC).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
+def stable_edges(g: dict) -> dict:
+    """A copy of the graph whose auto sourced-by edges are keyed by (record, source), not by their position."""
+    edges = [{**e, "id": f"AUTO-SRC:{e['source']}>{e['target']}"} if e["id"].startswith("AUTO-SRC-") else e
+             for e in g["edges"]]
+    return {**g, "edges": edges}
+
+
+def sigma_dates(text: str) -> tuple[str, str]:
+    """(created, modified) from a Sigma rule's date: and modified: fields."""
+    found = {}
+    for line in text.splitlines():
+        k, _, v = line.partition(":")
+        if k in ("date", "modified") and v.strip():
+            found[k] = build_graph.stix_ts(v.strip().replace("/", "-"))
+    created = found.get("date") or build_graph.EPOCH
+    return created, max(created, found.get("modified") or created)
+
+
+def source_dates(IX, ids) -> str:
+    """Latest published/last_verified date among the given sources (a Diamond note's timestamp)."""
+    out = [build_graph.stix_ts(IX.sources[s].get(k)) for s in ids if s in IX.sources for k in ("published", "last_verified")]
+    return max((d for d in out if d), default=build_graph.EPOCH)
+
+
+def cited_sources(node) -> set[str]:
+    out: set[str] = set()
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in ("source", "source_id") and isinstance(v, str):
+                out.add(v)
+            elif k in ("sources", "source_ids", "ioc_sources") and isinstance(v, list):
+                out.update(x for x in v if isinstance(x, str))
+            else:
+                out |= cited_sources(v)
+    elif isinstance(node, list):
+        for v in node:
+            out |= cited_sources(v)
+    return out
+
+
 def refang(v: str) -> str:
     return v.replace("[.]", ".").replace("hxxp", "http").replace("[:]", ":")
 
@@ -68,8 +112,11 @@ def refang(v: str) -> str:
 def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     """Indicators, ATT&CK patterns, Diamond notes and the report, referencing graph objects by their graph ids."""
     IX = cti_model.Intel()
-    now = ts(as_of)
-    base = {"spec_version": "2.1", "created": now, "modified": now, "created_by_ref": IDENTITY, "object_marking_refs": [TLP]}
+    epoch = build_graph.EPOCH
+    base = {"spec_version": "2.1", "created_by_ref": IDENTITY, "object_marking_refs": [TLP]}
+
+    def stamp(created: str, modified: str | None = None) -> dict:
+        return {"created": created, "modified": max(created, modified or created)}
     objs: list[dict] = []
     rel_keys = {(o["source_ref"], o["relationship_type"], o["target_ref"]) for o in have.values() if o["type"] == "relationship"}
 
@@ -83,7 +130,8 @@ def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict
         if (src, kind, dst) in rel_keys:
             return
         rel_keys.add((src, kind, dst))
-        add({**base, "type": "relationship", "id": sid("relationship", f"{src}|{kind}|{dst}"),
+        when = max(have[src]["created"], have[dst]["created"]) if src in have and dst in have else epoch
+        add({**base, **stamp(when), "type": "relationship", "id": sid("relationship", f"{src}|{kind}|{dst}"),
              "relationship_type": kind, "source_ref": src, "target_ref": dst})
 
     def ext(ids: list[str]) -> list[dict]:
@@ -91,7 +139,7 @@ def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict
                  **({"url": IX.sources[s]["url"]} if IX.sources.get(s, {}).get("url") else {})} for s in ids]
 
     def attack(tid: str) -> str:
-        return add({**base, "type": "attack-pattern", "id": sid("attack-pattern", "mitre:" + tid), "name": tid,
+        return add({**base, **stamp(epoch), "type": "attack-pattern", "id": sid("attack-pattern", "mitre:" + tid), "name": tid,
                     "external_references": [{"source_name": "mitre-attack", "external_id": tid,
                                              "url": "https://attack.mitre.org/techniques/" + tid.replace(".", "/") + "/"}]})
 
@@ -111,7 +159,8 @@ def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict
         for step in cti_model.killchain(IX, d):
             for tid in step.get("attack", []):
                 rel(subj[s], "uses", attack(tid))
-        add({**base, "type": "note", "id": sid("note", d["id"]), "abstract": f"Diamond {d['id']}",
+        when = source_dates(IX, cited_sources(d))
+        add({**base, **stamp(when), "type": "note", "id": sid("note", d["id"]), "abstract": f"Diamond {d['id']}",
              "content": d["bluf"] + "\n\n" + "\n".join(f"- {j['text']} ({j['likelihood']}, confiança {j['confidence']})" for j in d["judgments"]),
              "object_refs": [subj[s]]})
 
@@ -137,7 +186,8 @@ def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict
         value = refang(row["indicator"])
         first = date.fromisoformat(row["first_seen"]) if row["first_seen"] else as_of
         src = IX.sources.get(row["source_id"], {})
-        ind = {**base, "type": "indicator", "id": sid("indicator", row["type"] + ":" + value),
+        last = date.fromisoformat(row["last_seen"]) if row["last_seen"] else first
+        ind = {**base, **stamp(ts(first), ts(max(first, last))), "type": "indicator", "id": sid("indicator", row["type"] + ":" + value),
                "name": row["indicator"], "description": row["context"], "indicator_types": ["malicious-activity"],
                "pattern": f"[{path} = '{value}']", "pattern_type": "stix", "pattern_version": "2.1", "valid_from": ts(first),
                "confidence": REL_CONF.get(src.get("reliability", "F"), 10),
@@ -166,10 +216,12 @@ def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict
             dm_det.setdefault(det, []).append(subj[d["subject"]])
     for p in sorted((ROOT / "detections/sigma").glob("det-ai-*.yml")):
         det_id = "DET-AI-" + p.name[7:10]
-        iid = add({**base, "type": "indicator", "id": sid("indicator", "sigma:" + p.name),
+        text = p.read_text(encoding="utf-8")
+        created, modified = sigma_dates(text)
+        iid = add({**base, **stamp(created, modified), "type": "indicator", "id": sid("indicator", "sigma:" + p.name),
                    "name": f"{det_id} {IX.detections.get(det_id, {}).get('name', '')}".strip(),
-                   "indicator_types": ["malicious-activity"], "pattern": p.read_text(encoding="utf-8"), "pattern_type": "sigma",
-                   "valid_from": now, "external_references": [{"source_name": "llminjection", "external_id": det_id}]})
+                   "indicator_types": ["malicious-activity"], "pattern": text, "pattern_type": "sigma",
+                   "valid_from": created, "external_references": [{"source_name": "llminjection", "external_id": det_id}]})
         if det_id in IX.detections:
             rel(iid, "based-on", gid(det_id, "detection"))
         for t in dm_det.get(det_id, []):
@@ -179,14 +231,14 @@ def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict
 
 def build_bundle(g: dict | None = None, as_of: date | None = None) -> dict:
     as_of = as_of or ioc_lifecycle.repo_as_of()
-    base_bundle = build_graph.stix_bundle(g or build_graph.graph())
+    base_bundle = build_graph.stix_bundle(stable_edges(g or build_graph.graph()))
     have = {o["id"]: o for o in base_bundle["objects"]}
     objects = list(base_bundle["objects"])
     extra, _ = cti_layer(as_of, have)
     objects += extra
     now = ts(as_of)
     refs = [o["id"] for o in objects if o["type"] not in ("identity", "extension-definition", "marking-definition")]
-    objects.append({"type": "report", "spec_version": "2.1", "id": sid("report", "llminjection-dataset"), "created": now,
+    objects.append({"type": "report", "spec_version": "2.1", "id": sid("report", "llminjection-dataset"), "created": build_graph.EPOCH,
                     "modified": now, "created_by_ref": IDENTITY, "object_marking_refs": [TLP],
                     "name": f"LLMInjection AI-threat dataset, {as_of.isoformat()}",
                     "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for "

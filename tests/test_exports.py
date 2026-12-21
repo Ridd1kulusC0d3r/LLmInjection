@@ -48,6 +48,38 @@ class Exports(unittest.TestCase):
             blockable = any(t["name"] == 'llminjection:lifecycle="active"' for t in a["Tag"])
             self.assertEqual(a["to_ids"], blockable, a["value"])
 
+    def test_stix_adding_a_record_changes_only_its_objects(self):
+        """A new record must not renumber or re-date unrelated objects (the old AUTO-SRC-NNNN / as_of churn)."""
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_graph  # noqa: PLC0415
+        import export_stix  # noqa: PLC0415
+
+        def renumber(g):  # what build_graph.graph() does: auto edges numbered by position
+            n = 0
+            for e in g["edges"]:
+                if e["id"].startswith("AUTO-SRC-"):
+                    n += 1
+                    e["id"] = f"AUTO-SRC-{n:04d}"
+            return g
+
+        g = build_graph.graph()
+        src = next(n["id"] for n in g["nodes"] if n["type"] == "source")
+        before = {o["id"]: o for o in export_stix.build_bundle(g)["objects"]}
+        self.assertEqual(before, {o["id"]: o for o in export_stix.build_bundle(g)["objects"]}, "two runs differ")
+        dummy = {"id": "TOOL-ZZ-DUMMY", "type": "tool", "label": "Dummy",
+                 "data": {"id": "TOOL-ZZ-DUMMY", "name": "Dummy", "first_seen": "2026-12", "source_ids": [src]}}
+        first_auto = next(i for i, e in enumerate(g["edges"]) if e["id"].startswith("AUTO-SRC-"))
+        g2 = {**g, "nodes": [dummy, *g["nodes"]],
+              "edges": [dict(e) for e in g["edges"][:first_auto]]
+              + [{"id": "AUTO-SRC-0000", "source": dummy["id"], "target": src, "relationship": "sourced-by",
+                  "confidence": "high", "evidence_sources": [src]}]
+              + [dict(e) for e in g["edges"][first_auto:]]}
+        after = {o["id"]: o for o in export_stix.build_bundle(renumber(g2), as_of=export_stix.ioc_lifecycle.repo_as_of())["objects"]}
+        changed = [i for i in before if i in after and before[i] != after[i] and before[i]["type"] != "report"]
+        self.assertEqual(changed, [])
+        self.assertEqual(len(set(after) - set(before)), 2)  # the tool and its sourced-by relationship
+        self.assertEqual(set(before) - set(after), set())
+
 
 if __name__ == "__main__":
     unittest.main()

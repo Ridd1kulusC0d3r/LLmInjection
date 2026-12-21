@@ -50,7 +50,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-042 · Training Data Provenance Drift
 
-- **Severity:** high
 - **Hypothesis:** A fine-tuning or retrieval-training dataset changes digest, contributor or source mix without an approved review event.
 - **Telemetry:** `dataset-digest`, `contributor-identity`, `source-mix`, `review-state`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

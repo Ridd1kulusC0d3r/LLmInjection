@@ -85,7 +85,8 @@ def next_step(row: dict[str, Any], data: Data) -> str:
     if not row["tests"]:
         return "Write a safe test case: a goal, a benign stimulus, the expected secure behaviour and the telemetry that proves it."
     if row["detections"] and not any(d["implementation"] == "rule-file" for d in row["detections"]):
-        top = max(specs, key=lambda d: ["informational", "low", "medium", "high", "critical"].index(data.detections[d["id"]]["severity"]))
+        # specifications (N0) carry no severity: start with the one the most safe tests can already exercise
+        top = min(specs, key=lambda d: (-len(data.detections[d["id"]].get("test_ids", [])), d["id"]))
         return f"Turn {top['id']} ({top['name']}) from a specification into a rule file, starting with the telemetry listed in section 3."
     if not row["detections"]:
         return "Write a detection hypothesis with the telemetry it needs, then a rule file if the telemetry exists."
@@ -178,7 +179,8 @@ def page(tid: str, data: Data) -> str:
     if row["detections"]:
         for d in row["detections"]:
             rec = data.detections[d["id"]]
-            lines += [f"### {d['id']} · {d['name']}", "", f"- **Severity:** {rec['severity']}", f"- **Hypothesis:** {rec['hypothesis']}", f"- **Telemetry:** {', '.join(f'`{x}`' for x in rec['telemetry'])}"]
+            lines += [f"### {d['id']} · {d['name']}", "", *([f"- **Severity:** {rec['severity']}"] if rec.get("severity") else []),
+                      f"- **Hypothesis:** {rec['hypothesis']}", f"- **Telemetry:** {', '.join(f'`{x}`' for x in rec['telemetry'])}"]
             if d["implementation"] == "rule-file":
                 lines.append("- **Implementation:** rule file(s): " + ", ".join(md_link(p.split("/")[1], "../../" + p) for p in data.rule_paths.get(d["id"], [])) + ". Experimental and not run against real telemetry.")
             else:

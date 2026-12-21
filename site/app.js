@@ -1,7 +1,7 @@
 const state={tlf:"",tech:"",grade:"",graph:null,landscape:null,diff:null,eco:[],cov:null,translations:null,search:"",type:"",confidence:"",evidence:"",region:"",ecoClass:"",ecoSection:""};
 const TYPE_ORDER=["actor","campaign","incident","vulnerability","tool","technique","test-case","detection","control","framework","model","source"];
-/* ICD 203 confidence (high/moderate/low) on actors, campaigns, incidents and relationships; older datasets
-   (vulnerabilities, landscape) still carry the legacy scale. Filters and legends show only the values present. */
+/* ICD 203 confidence (high/moderate/low) on every dataset since 2026-12 (vulnerabilities and the landscape migrated
+   last); the legacy values stay here only so an old snapshot still renders. Filters and legends show only the values present. */
 const CONF_ALL=["confirmed","high","moderate","medium","low","unverified"];
 let CONF_ORDER=CONF_ALL;
 const EVID_ORDER=["observed","demonstrated","reported","claimed","assessed","disputed"];
@@ -317,7 +317,7 @@ function renderMetrics(){
       const lab=v=>src?v:confLabel(v).toLowerCase();
       const tip=v=>src?t("mx.seg.src",{n:nf(cnt[v]),g:v}):t("mx.seg",{type:t("stat."+k),n:nf(cnt[v]),c:lab(v)});
       bar=`<span class="hc-bar" role="group" aria-label="${esc(t(src?"mx.bar.rel":"mx.bar.conf",{type:t("stat."+k)}))}">${segs.map(v=>`<button type="button" data-mx="${ty}:${v}" style="flex-grow:${cnt[v]};--o:${MX_SHADE[v]??.3}" title="${esc(tip(v))}" aria-label="${esc(tip(v))}"></button>`).join("")}</span>`;
-      line=(src?esc(t("mx.rel"))+" ":(ty==="vulnerability"?`<abbr title="${esc(t("mx.legacy.tip"))}">${esc(t("mx.legacy"))}</abbr> `:""))+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
+      line=(src?esc(t("mx.rel"))+" ":"")+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
     }
     if(on.length&&!applies.length)line=esc(t("mx.na"));
     return`<div class="stat hc${applies.length?" hc-f":""}"><b>${big}</b><span>${esc(t("stat."+k))}</span>${bar}<em class="hc-l">${line}</em></div>`;

@@ -29,8 +29,8 @@ What the repository links to it:
 
 - 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, moderate)
 - 2025-08-18 · [Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot (AML.CS0060)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0060) (atlas-exercise, moderate)
-- 2024-06-06 · [ChuanhuChatGPT stored cross-site scripting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CHUANHUCHATGPT-CVE-2024-3402) (improper-output-handling, confirmed)
-- 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, confirmed)
+- 2024-06-06 · [ChuanhuChatGPT stored cross-site scripting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CHUANHUCHATGPT-CVE-2024-3402) (improper-output-handling, high)
+- 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, high)
 
 ## 2. Test it safely
 
@@ -73,14 +73,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-034 · Rendered Model Output References External Image Host
 
-- **Severity:** high
 - **Hypothesis:** A model response that will be rendered in a client contains an image or link to a host outside the allowlist, with a query string that carries data drawn from the conversation or retrieved context.
 - **Telemetry:** `rendered-response`, `url-host`, `query-string-entropy`, `context-source`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-044 · Model Output Reaching an Interpreter Unsanitized
 
-- **Severity:** high
 - **Hypothesis:** Model-generated text is observed at a shell, template, query or HTML sink without passing through the configured sanitizer.
 - **Telemetry:** `output-sink`, `sanitizer-bypass-flag`, `interpreter-event`, `request-id`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
