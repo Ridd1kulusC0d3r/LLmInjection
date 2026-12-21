@@ -62,7 +62,7 @@ class Pages:
 def page(title: str, body: str, path: str, desc: str) -> str:
     nav = " ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in [
         ("index.html", "Índice"), ("hub.html", "Frameworks ofensivos"), ("exposure.html", "Exposição"),
-        ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"),
+        ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"), ("radar.html", "Radar de fontes"),
         ("../", "Explorer interativo")])
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -240,13 +240,21 @@ def integrations(p: Pages) -> str:
     return "\n".join(out)
 
 
+def radar(p: Pages) -> str:
+    from source_radar import empty_state, html_body  # noqa: PLC0415
+
+    path = ROOT / "data" / "radar.json"
+    return html_body(json.loads(path.read_text(encoding="utf-8")) if path.exists() else empty_state(), esc)
+
+
 PAGES = [("hub.html", "Frameworks ofensivos: IOCs, TTPs e IOAs", hub, "Famílias de frameworks ofensivos agênticos com IOCs, IOAs, caminho de ataque e sinais."),
          ("exposure.html", "Exposição", exposure, "Instâncias expostas de agentes ofensivos por agente, país e provedor."),
          ("cases.html", "Malware com IA, Brasil e fraude", cases, "Cobertura defensiva por caso: malware que usa IA, operações contra o Brasil e fraude com IA."),
          ("integrations.html", "Integrações e pivôs", integrations, "Feed MISP, STIX e links de consulta (VirusTotal, FOFA, Censys, urlscan...) para cada IOC."),
          ("vulnerabilities.html", "Vulnerabilidades", vulnerabilities, "CVEs e advisories ligados a IA, com fontes."),
          ("news.html", "Novidades", news, "Novidades correlacionadas com fontes."),
-         ("sources.html", "Fontes", sources, "Registro de fontes com grau e link original.")]
+         ("sources.html", "Fontes", sources, "Registro de fontes com grau e link original."),
+         ("radar.html", "Radar de fontes", radar, "Pistas recentes de blogs, notícias, artigos, CVEs e repositórios sobre ameaças a IA, e fontes ainda não registradas.")]
 
 
 def build(out: Path) -> list[str]:

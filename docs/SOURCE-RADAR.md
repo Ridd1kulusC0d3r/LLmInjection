@@ -1,0 +1,71 @@
+# Source radar
+
+The source radar widens the [living-intelligence intake](LIVING-INTELLIGENCE.md). The intake watches GitHub advisories,
+CISA KEV, MITRE ATLAS, OWASP and tool releases. The radar adds vendor and lab blogs, security news, arXiv, OpenAlex,
+NVD, Hacker News and newly created GitHub repositories, and it points out sources that items cite but the project has
+not registered yet. Manual in Portuguese: [docs/radar/manual.html](radar/manual.html) · [COMECE-AQUI](radar/COMECE-AQUI.md).
+
+```text
+data/radar-feeds.json ──► scripts/source_radar.py ──► data/radar.json ──► site: static/radar.html, radar.json, radar.xml
+  30 enabled feeds          fetch · AI gate · dedupe      rolling 45 days       review PR first (automation/source-radar)
+  8 parked feeds            tags · score · discovery      reports/intake/radar-latest.md
+```
+
+## What it collects
+
+| Kind | Feeds | Gate |
+|---|---|---|
+| `rss` (RSS 2.0, RSS 1.0, Atom) | Embrace The Red, Simon Willison (prompt-injection tag), OWASP GenAI, AI Incident Database, Google GTIG, Google Online Security, Microsoft Security, OpenAI News, Unit 42, Talos, Check Point Research, Securelist, ESET, Trail of Bits, PortSwigger Research, Wiz, Snyk, Hugging Face, NCSC UK, The Hacker News, BleepingComputer, SecurityWeek, Dark Reading, Schneier, arXiv cs.CR, arXiv API query | AI-specialist feeds pass everything; the rest need an AI/LLM/agent term |
+| `nvd` | NVD CVE API 2.0, CVEs published in the last 14 days matching AI terms | AI terms |
+| `openalex` | Papers from the last 30 days on prompt injection, jailbreaks, LLM agents, MCP | query |
+| `hn` | Hacker News stories from the last 7 days (grade D: discovery, not evidence) | AI terms |
+| `github-search-repos` | Repositories created in the last 30 days under AI-security topics, 5+ stars (grade D) | query |
+
+Each feed in `data/radar-feeds.json` records when and how it was verified. Feeds that failed verification, moved,
+went stale or block crawlers stay in the file with `enabled: false` and the reason, so nobody re-adds them blindly.
+
+## Pipeline
+
+1. **Fetch** with a fixed user agent, 30 s timeout, one retry, 6 MB cap, gzip; feeds that declare XML entities are refused.
+2. **AI gate**: a strong term (prompt injection, LLM, MCP server, agentic, deepfake…) anywhere, or the bare acronym
+   "AI" in the title *and* a taxonomy tag. This keeps "AI phishing kit" and drops a ransomware story that mentions AI in passing.
+3. **Deduplicate** by canonical URL (no tracking parameters, `www.`, fragment or trailing slash; arXiv versions folded),
+   then by normalised title, so the same story from two outlets becomes one item with two `sources` (corroboration).
+4. **Tag** with the radar taxonomy (prompt-injection, jailbreak, agents-mcp, ai-supply-chain, ai-vulnerability,
+   data-poisoning, model-extraction-privacy, threat-actor-misuse, deepfake-fraud, defense-detection, incident).
+5. **Score** 0–100: source grade (A 30 · B 22 · C 14 · D 8) + matched terms (6 each, max 30) + identifiers
+   (CVE, GHSA, ATLAS, OWASP; 10) + priority tags (5 each, max 15) + corroboration (8 per extra source, max 24).
+6. **Discover sources**: the item URL and up to eight outbound links cited in its summary are reduced to a host
+   (or `github.com/owner/repo`, `medium.com/@author`…). Anything not in `data/sources.json`, the AI and OT source
+   registries, `data/source-feeds.json` or the radar feeds is listed in `discovered_sources`, split into sites and repositories.
+7. **Keep** a rolling window: items not seen for `window_days` (45) drop out; at most `max_items` (900) are kept.
+
+## Running it
+
+```bash
+make radar                       # live run: updates data/radar.json and reports/intake/radar-latest.md
+make radar-demo                  # canned responses, no network: dist/radar-demo.*
+python scripts/source_radar.py --only RADAR-NVD,RADAR-WIZ --dry-run
+python scripts/source_radar.py --publish _site --no-collect     # what build_site.py does
+```
+
+Optional environment: `GITHUB_TOKEN` (search rate limit), `NVD_API_KEY` (NVD allows 5 requests per 30 s without one;
+the radar waits 7 s between NVD queries), `OPENALEX_MAILTO` (OpenAlex polite pool).
+
+The workflow `.github/workflows/source-radar.yml` runs daily at 09:23 UTC (06:23 in Brasília, before the 07:00 daily
+landscape) and opens or refreshes a review PR on `automation/source-radar`. Merging that PR publishes the leads on
+`static/radar.html` and in `radar.xml`, labelled as unvalidated leads.
+
+## What the radar cannot do
+
+It cannot create or change actors, campaigns, incidents, vulnerabilities, relationships or framework mappings, and it
+cannot add a source to `data/sources.json`. A discovered source is a candidate: grade it with
+[Source grading](SOURCE-GRADING.md) before it is cited. New GitHub repositories are not vetted; several "jailbreak"
+repositories are known malware lures, so read them in a sandbox, never run them.
+
+## Adding a feed
+
+Add an object to `feeds` in `data/radar-feeds.json` with `id` (`RADAR-…`), `name`, `publisher`, `kind`, `url`
+(https), `source_grade`, `category`, `enabled`, `relevance_mode` (`all` for AI-specialist feeds, `keywords` otherwise),
+`max_items` and `verified` (`date`, `result`). API kinds also take `queries` and `lookback_days`. Run
+`python -m unittest tests.test_source_radar` and `python scripts/source_radar.py --only <ID> --dry-run`.
