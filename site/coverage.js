@@ -45,7 +45,7 @@ function applyCoverageHash(p){
   if(dir==="asc"||dir==="desc")COV.dir=dir;
   COV.show=COV_SHOW.includes(show)?show:"";
   COV.view=view==="actors"||view==="cases"?view:"matrix";
-  if(state.cov){buildCoverageControls();renderCoverage()}
+  if(state.cov){buildCoverageControls();if(typeof invalidate==="function")invalidate("coverage");else renderCoverage()}
 }
 function covClick(e){
   const sortBtn=e.target.closest(".sortbtn");

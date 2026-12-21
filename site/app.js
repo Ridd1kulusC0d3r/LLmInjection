@@ -23,20 +23,36 @@ function confShape(c,x=6,y=6,r=4.5){
 }
 const conf=c=>c?`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">${confShape(c)}</svg>${esc(confLabel(c))}</span>`:"";
 
+/* Boot downloads only what the home page needs: the graph, the curated landscape, the diff and a small summary.
+   Everything else is fetched the first time a page that uses it opens (see LAZY and VIEW_NEEDS). */
 async function load(){
-  const [g,l,d,e,tr,cv]=await Promise.all([
-    fetch("graph.json").then(r=>r.json()),
-    fetch("landscape.json").then(r=>r.json()),
-    fetch("intelligence-diff.json").then(r=>r.ok?r.json():null).catch(()=>null),
-    fetch("ecosystem.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
-    fetch("translations.json").then(r=>r.ok?r.json():null).catch(()=>null),
-    fetch("coverage.json").then(r=>r.ok?r.json():null).catch(()=>null)
-  ]);
-  Object.assign(state,{graph:g,landscape:l,diff:d,eco:e,translations:tr,cov:cv});
-  await loadReports();
+  const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [g,l,d,sm]=await Promise.all([fetch("graph.json").then(r=>r.json()),fetch("landscape.json").then(r=>r.json()),opt("intelligence-diff.json"),opt("explorer-summary.json")]);
+  Object.assign(state,{graph:g,landscape:l,diff:d,sum:sm});
   await setLang(detectLang(),{persist:false});
   initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }
+/* ---------- lazy data: one fetch per file, shared by every page that needs it */
+const LAZY={
+  eco:["ecosystem.json",d=>{state.eco=Array.isArray(d)?d:[];fillEcoFilters()}],
+  cov:["coverage.json",d=>{state.cov=d;if(d)buildCoverageControls()}],
+  reports:["reports.json",d=>{SP.reports=d}],
+  sub:["subscribe.json",d=>{SP.sub=d}],
+  vault:["payload-vault.json",d=>{SP.vault=d}],
+  hub:["hub.json",d=>{SP.hub=d}],
+  exp:["exposure.json",d=>{SP.exp=d}],
+  dosidx:["dossiers-index.json",d=>{SP.dosIdx=d;SP.dos=new Set((d?.index||[]).map(x=>x.slug))}],
+  news:["news.json",d=>{if(typeof NEWS!=="undefined")NEWS.data=d}],
+  translations:["translations.json",d=>{state.translations=d}],
+  radar:["radar.json",d=>{EX.radar=d}],
+  analysis:["analysis.json",d=>{EX.analysis=d}],
+  countries:["actors-by-country.json",d=>{EX.countries=d}],
+  whatsnew:["whats-new.json",d=>{EX.whatsnew=d}],
+  search:["search-index.json",d=>{EX.search=d}]
+};
+const loaded={},done=new Set();
+function need(keys){return Promise.all(keys.map(k=>loaded[k]||(loaded[k]=fetch(LAZY[k][0]).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LAZY[k][1](d);done.add(k);return d}))))}
+const have=keys=>keys.every(k=>done.has(k));
 function visibleNodes(){
   const q=norm(state.search);
   return state.graph.nodes.filter(n=>{
@@ -54,8 +70,7 @@ function buildFilters(){
   fillSelect($("#typeFilter"),"filter.type.all",[...new Set(state.graph.nodes.map(n=>n.type))].sort(byLabel(typeLabel)),typeLabel,state.type);
   fillSelect($("#regionFilter"),"filter.region.any",[...new Set(state.graph.nodes.flatMap(n=>n.data.regions||[]))].sort(),x=>x,state.region);
   fillSelect($("#confidenceFilter"),"filter.conf.any",CONF_ORDER,confLabel,state.confidence);
-  fillSelect($("#ecoClass"),"filter.eco.class.all",[...new Set(state.eco.map(e=>e.evidence_class))].sort(byLabel(x=>tOr("ecoclass."+x,x))),x=>tOr("ecoclass."+x,x),state.ecoClass);
-  fillSelect($("#ecoSection"),"filter.eco.section.all",[...new Set(state.eco.map(e=>e.section))].sort(byLabel(x=>tOr("ecosec."+x,x))),x=>tOr("ecosec."+x,x),state.ecoSection);
+  fillEcoFilters();
   const legend=CONF_ORDER.map(c=>`<span title="${esc(t("confnote."+c))}">${conf(c)}</span>`).join("")+`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">${confShape("")}</svg>${esc(t("conf.notrated"))}</span>`;
   $("#confLegend").innerHTML=$("#graphLegend").innerHTML=legend;
   buildCoverageControls();
@@ -63,7 +78,12 @@ function buildFilters(){
   $("#dataNotice").hidden=I18N.lang==="en";
   const sel=$("#lang");sel.innerHTML=LANGS.map(l=>`<option value="${l.code}">${esc(l.name)}</option>`).join("");sel.value=I18N.lang;
 }
+function fillEcoFilters(){
+  fillSelect($("#ecoClass"),"filter.eco.class.all",[...new Set(state.eco.map(e=>e.evidence_class))].sort(byLabel(x=>tOr("ecoclass."+x,x))),x=>tOr("ecoclass."+x,x),state.ecoClass);
+  fillSelect($("#ecoSection"),"filter.eco.section.all",[...new Set(state.eco.map(e=>e.section))].sort(byLabel(x=>tOr("ecosec."+x,x))),x=>tOr("ecosec."+x,x),state.ecoSection);
+}
 function initControls(){
+  if(typeof initSearch==="function")initSearch();
   $("#search").addEventListener("input",e=>{state.search=e.target.value;renderAll()});
   $("#typeFilter").addEventListener("change",e=>{state.type=e.target.value;renderAll()});
   $("#regionFilter").addEventListener("change",e=>{state.region=e.target.value;renderAll()});
@@ -105,7 +125,7 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* ---------- tabs, hash, keyboard */
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
-const TAB_GROUPS={landscape:["landscape","trends","whatsnew"],hub:["hub","exposure","integrations"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],ecosystem:["ecosystem","sources","languages"]};
+const TAB_GROUPS={news:["news","whatsnew","radar"],landscape:["landscape","trends","countries"],hub:["dossiers","hub","exposure","integrations"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],reports:["reports","pirs","ach","diamond"],ecosystem:["ecosystem","sources","method","languages"]};
 const groupOf=name=>Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
 let curPage="overview";
 function renderSubnav(){
@@ -116,13 +136,13 @@ function renderSubnav(){
 function showTab(name,push){
   if(!document.getElementById(name)?.classList.contains("view"))return;
   const tab=document.querySelector(`.tab[data-tab="${groupOf(name)}"]`);if(!tab)return;
-  curPage=name;
+  curPage=name;document.body.classList.toggle("home",name==="overview");
   document.querySelectorAll(".tab").forEach(x=>{const on=x===tab;x.classList.toggle("active",on);x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===name));
   tab.setAttribute("aria-controls",name);renderSubnav();
   {const bar=tab.parentElement;if(bar&&bar.scrollWidth>bar.clientWidth){const l=tab.offsetLeft-bar.offsetLeft,r=l+tab.offsetWidth;if(l<bar.scrollLeft)bar.scrollLeft=l-24;else if(r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=r-bar.clientWidth+24}}
   if(push)patchHash({tab:name});
-  if(name==="integrations"&&typeof renderIntegrations==="function")renderIntegrations();
+  if(dirty.has(name)||name==="integrations")renderView(name);
   /* the graph is laid out while hidden; size the first view once it has real dimensions */
   if(name==="graph"&&G.full&&!G.sized&&$("#graphSvg").clientWidth){G.sized=true;graphStart()}
 }
@@ -144,15 +164,35 @@ function applyHash(){
   applyCoverageHash(p);
   if(p.has("focus")||G.focus){const f=p.get("focus")||null;if(f!==G.focus){G.focus=f;G.view=null;renderGraph();if(f)requestAnimationFrame(()=>graphSelect(f))}}
   if(p.has("pick")||G.pick.length){const k=(p.get("pick")||"").split(",").filter(Boolean);if(k.join()!==G.pick.join()){G.pick=k;renderPick()}}
-  if(p.has("tlf")||state.tlf){const x=p.get("tlf")||"";if(x!==(state.tlf||"")){state.tlf=x;renderTimeline()}}
-  if(p.has("tech")||state.tech){const x=p.get("tech")||"";if(x!==state.tech){state.tech=x;const s=$("#tlTech");if(s)s.value=x;renderTimeline()}}
+  if(p.has("tlf")||state.tlf){const x=p.get("tlf")||"";if(x!==(state.tlf||"")){state.tlf=x;invalidate("timeline")}}
+  if(p.has("tech")||state.tech){const x=p.get("tech")||"";if(x!==state.tech){state.tech=x;const s=$("#tlTech");if(s)s.value=x;invalidate("timeline")}}
   if(p.get("reports")){const r=p.get("reports");requestAnimationFrame(()=>explodeReports(r==="@focus"&&G.focus?[...egoIds(G.focus)]:[r],t("rl.title",{name:nodeById(r==="@focus"?G.focus:r)?.label||r})))}
-  if(p.get("fam")&&p.get("fam")!==SP.hubSel){SP.hubSel=p.get("fam");renderHub();afterRender()}
-  if(p.get("report")&&p.get("report")!==SP.report){SP.report=p.get("report");renderReports()}
+  if(p.get("fam")&&p.get("fam")!==SP.hubSel){SP.hubSel=p.get("fam");invalidate("hub")}
+  if(p.get("report")&&p.get("report")!==SP.report){SP.report=p.get("report");invalidate("reports")}
+  if(typeof applyExploreHash==="function")applyExploreHash(p);
   if(p.get("tab"))showTab(p.get("tab"),false);
+  if(!p.get("node")&&$("#drawer").classList.contains("open"))closeDrawer();
   if(p.get("node")){const tb=nodeTab(p.get("node"));if(tb&&!p.get("tab"))showTab(tb,false);openNode(p.get("node"),false)}
 }
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
+/* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
+const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
+  reports:["reports","sub"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
+  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[]};
+const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
+  graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
+  ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
+  hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
+  news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
+  diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod()};
+const dirty=new Set(Object.keys(VIEW_RENDER));
+function renderView(name){
+  const fn=VIEW_RENDER[name];if(!fn)return;const deps=VIEW_NEEDS[name]||[];
+  if(!have(deps)){const box=document.getElementById(name);if(box&&!box.querySelector(".lazy-note"))box.insertAdjacentHTML("beforeend",`<p class="note lazy-note">${esc(t("common.loading"))}</p>`);
+    need(deps).then(()=>{box?.querySelector(".lazy-note")?.remove();if(curPage===name||dirty.has(name))renderView(name)});return}
+  dirty.delete(name);fn();afterRender();
+}
+function invalidate(name){dirty.add(name);if(curPage===name)renderView(name)}
 /* rows and cards that open a record must be reachable and operable from the keyboard */
 function afterRender(){
   document.querySelectorAll("[data-filter]").forEach(el=>{el.tabIndex=0;el.setAttribute("role","button");if(!el.title)el.title=t("dash.filter.hint")});
@@ -347,7 +387,7 @@ function techStats(){
     const other=e=>e.source===n.id?e.target:e.source;
     const evidence=new Set(es.map(other).filter(o=>EVID.includes(nodes.get(o)?.type)));
     const c=rel=>es.filter(e=>e.relationship===rel).length;
-    return{n,evidence:evidence.size,tests:c("validates"),detections:c("detects"),controls:c("mitigated-by"),tools:state.eco.filter(e=>(e.techniques||[]).includes(n.id)).length};
+    return{n,evidence:evidence.size,tests:c("validates"),detections:c("detects"),controls:c("mitigated-by"),tools:state.eco.length?state.eco.filter(e=>(e.techniques||[]).includes(n.id)).length:(state.sum?.eco?.per_technique?.[n.id]||0)};
   });
 }
 const nodeDate=n=>String(n.data.reported||n.data.first_seen||n.data.date||n.data.published||"");
@@ -367,34 +407,49 @@ function timelineItems(){
 function renderTimeline(){
   const sel=$("#tlTech");
   if(sel){const techs=state.graph.nodes.filter(n=>n.type==="technique");sel.innerHTML=`<option value="">${esc(t("tl.tech.all"))}</option>`+techs.map(n=>`<option value="${esc(n.id)}">${esc(n.id.slice(5))} · ${esc(n.label)}</option>`).join("");sel.value=state.tech||"";
-    sel.onchange=e=>{state.tech=e.target.value;patchHash({tech:state.tech||null});renderTimeline();afterRender()}}
+    sel.onchange=e=>{state.tech=e.target.value;state.tlLimit=0;patchHash({tech:state.tech||null});renderTimeline();afterRender()}}
   const all=visibleNodes().filter(n=>["campaign","incident","vulnerability"].includes(n.type)).map(tlFacets),cnt=k=>all.filter(f=>f[k]).length;
   const fbox=$("#tlFilters");if(fbox){fbox.innerHTML=[["",t("tl.f.all"),all.length],["agent",t("tl.f.agent"),cnt("agent")],["artex",t("tl.f.artex"),cnt("artex")],["kev",t("tl.f.kev"),cnt("kev")],["ai",t("tl.f.ai"),cnt("ai")]].map(([k,l,c])=>`<button type="button" class="chip${(state.tlf||"")===k?" on":""}" data-tlf="${k}" aria-pressed="${(state.tlf||"")===k}">${esc(l)}<b>${nf(c)}</b></button>`).join("");
-    fbox.onclick=e=>{const b=e.target.closest("[data-tlf]");if(!b)return;state.tlf=b.dataset.tlf;patchHash({tlf:state.tlf||null});renderTimeline();afterRender()}}
+    fbox.onclick=e=>{const b=e.target.closest("[data-tlf]");if(!b)return;state.tlf=b.dataset.tlf;state.tlLimit=0;patchHash({tlf:state.tlf||null});renderTimeline();afterRender()}}
   const items=timelineItems(),byM={};items.forEach(({date})=>{const m=/^\d{4}-\d{2}/.test(date)?date.slice(0,7):"";if(m)byM[m]=(byM[m]||0)+1});
-  const ms=Object.keys(byM).sort(),mx=Math.max(1,...Object.values(byM));
-  $("#tlHist").innerHTML=ms.length?`<div class="mchart sm" role="img" aria-label="${esc(t("tl.hist.aria"))}">${ms.map(m=>`<div class="mcol"><div class="mstack"><i style="height:${(100*byM[m]/mx).toFixed(1)}%;background:var(--seq-3)"></i></div><b>${byM[m]}</b><span>${esc(m.slice(2))}</span></div>`).join("")}</div><p class="note">${esc(t("tl.count",{n:nf(items.length)}))}</p>`:"";
+  const ms=Object.keys(byM).sort(),mx=Math.max(1,...Object.values(byM)),step=ms.length>24?4:ms.length>12?2:1;  /* phones show every step-th month label */
+  $("#tlHist").innerHTML=ms.length?`<div class="mchart sm" role="img" aria-label="${esc(t("tl.hist.aria"))}">${ms.map((m,i)=>`<div class="mcol${i%step&&i!==ms.length-1?" lskip":""}"><div class="mstack"><i style="height:${(100*byM[m]/mx).toFixed(1)}%;background:var(--seq-3)"></i></div><b>${byM[m]}</b><span>${esc(m.slice(2))}</span></div>`).join("")}</div><p class="note">${esc(t("tl.count",{n:nf(items.length)}))}</p>`:"";
   const badges=(n,f)=>[f.kev?`<span class="tlb kev" title="CISA KEV">KEV ${esc(n.data.kev_added)}</span>`:"",f.ai?`<span class="tlb ai">${esc(t("tl.b.ai"))}</span>`:"",n.data.ai_relation==="exploited-by-ai-agent"?`<span class="tlb agent">${esc(t("tl.b.agent"))}</span>`:"",n.data.ai_relation==="targets-ai-agents"?`<span class="tlb tool">${esc(t("tl.b.targets"))}</span>`:"",...f.tools.map(x=>`<span class="tlb tool">${esc(state.graph.nodes.find(y=>y.id===x)?.label||x)}</span>`)].join("");
-  $("#timelineList").innerHTML=items.map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
+  const lim=state.tlLimit||60;
+  $("#timelineList").innerHTML=items.slice(0,lim).map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
+  const more=$("#tlMore");if(more){more.hidden=items.length<=lim;more.textContent=t("common.more",{n:nf(Math.max(0,items.length-lim))});more.onclick=()=>{state.tlLimit=lim+100;renderTimeline();afterRender()}}
 }
 function renderSources(){
   $("#sourceList").innerHTML=visibleNodes().filter(n=>n.type==="source"&&(!state.grade||n.data.grade===state.grade)).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
 }
+/* what's new: the records themselves, each with its own date and the changelog entry that mentions it */
 function renderWhatsNew(){
-  const box=$("#diffSummary"),table=$("#diffTable");
-  if(!state.diff){box.innerHTML=stat("–",t("new.nodiff"));table.innerHTML="";return}
-  const s=state.diff.summary||{};
-  box.innerHTML=stat(nf(s.added||0),t("new.added"))+stat(nf(s.removed||0),t("new.removed"))+stat(nf(s.changed||0),t("new.changed"));
-  const rows=Object.entries(state.diff.datasets||{}).filter(([,v])=>v.added.length||v.removed.length||v.changed.length);
-  table.innerHTML=`<thead><tr><th>${esc(t("th.dataset"))}</th><th class="num">${esc(t("th.added"))}</th><th class="num">${esc(t("th.removed"))}</th><th class="num">${esc(t("th.changed"))}</th></tr></thead><tbody>`+
-    (rows.length?rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v.added.length}</td><td class="num">${v.removed.length}</td><td class="num">${v.changed.length}</td></tr>`).join(""):`<tr><td colspan="4">${esc(t("new.nochanges"))}</td></tr>`)+"</tbody>";
+  const box=$("#diffSummary"),body=$("#wnBody"),W=EX.whatsnew;
+  if(!W){box.innerHTML=stat("–",t("new.nodiff"));body.innerHTML="";return}
+  const s=W.summary||{};
+  let last="";try{last=localStorage.getItem("llmi-wn-seen")||""}catch(_){}
+  const newer=last?W.items.filter(r=>(r.changelog?.date||r.date||"")>last).length:0;
+  box.innerHTML=stat(nf(s.added||0),t("new.added"))+stat(nf(s.changed||0),t("new.changed"))+stat(nf(s.removed||0),t("new.removed"))+(last?stat(nf(newer),t("new.since",{date:last})):"");
+  const types=Object.entries(W.counts||{}).filter(([k])=>k!=="relationship").sort((a,b)=>b[1]-a[1]);
+  const rows=W.items.filter(r=>(!EX.wnType||r.type===EX.wnType)&&(!EX.wnStatus||r.status===EX.wnStatus));
+  const lab=r=>r.href?(r.href.startsWith("#node=")?`<a href="#" data-id="${esc(r.id)}">${esc(r.label)}</a>`:`<a href="${esc(r.href)}" data-nav>${esc(r.label)}</a>`):esc(r.label);
+  body.innerHTML=`<p class="note">${esc(t("new.base",{base:W.baseline||"–",cur:(W.current||"").slice(0,10)}))}${W.counts?.relationship?" · "+esc(t("new.rels",{n:nf(W.counts.relationship)})):""}</p>
+    <div class="chips filters" role="group" aria-label="${esc(t("new.filter"))}"><button type="button" class="chip${EX.wnType?"":" on"}" data-wnt="">${esc(t("new.all"))}<b>${nf(W.items.length)}</b></button>${types.map(([k,n])=>`<button type="button" class="chip${EX.wnType===k?" on":""}" data-wnt="${esc(k)}">${esc(tOr("stype."+k,typeLabel(k)))}<b>${nf(n)}</b></button>`).join("")}</div>
+    <div class="chips filters" role="group" aria-label="${esc(t("new.filter.status"))}">${["","added","changed","removed"].map(k=>`<button type="button" class="chip${EX.wnStatus===k?" on":""}" data-wns="${k}">${esc(k?t("new."+k):t("new.all"))}</button>`).join("")}</div>
+    <div class="table-wrap" tabindex="0" style="margin-top:14px"><table class="tbl wn"><thead><tr><th>${esc(t("th.date"))}</th><th>${esc(t("th.status"))}</th><th>${esc(t("th.type"))}</th><th>${esc(t("th.record"))}</th><th>${esc(t("new.th.log"))}</th></tr></thead><tbody>${rows.slice(0,EX.wnLimit).map(r=>`<tr><td class="id">${esc(r.date||"–")}${r.date_kind?`<br><span class="note">${esc(tOr("new.dk."+r.date_kind,r.date_kind))}</span>`:""}</td><td><span class="tlb wn-${esc(r.status)}">${esc(t("new."+r.status))}</span></td><td>${esc(tOr("stype."+r.type,typeLabel(r.type)))}</td><td>${lab(r)}<br><span class="id">${esc(r.id)}</span></td><td>${r.changelog?`<span class="id">${esc(r.changelog.date)}</span> ${esc(r.changelog.title)}`:"–"}</td></tr>`).join("")||`<tr><td colspan="5">${esc(t("new.nochanges"))}</td></tr>`}</tbody></table></div>
+    ${rows.length>EX.wnLimit?`<p><button type="button" class="export" data-wnmore>${esc(t("common.more",{n:nf(rows.length-EX.wnLimit)}))}</button></p>`:""}`;
+  body.querySelectorAll("[data-wnt]").forEach(b=>b.onclick=()=>{EX.wnType=b.dataset.wnt;EX.wnLimit=120;renderWhatsNew();afterRender()});
+  body.querySelectorAll("[data-wns]").forEach(b=>b.onclick=()=>{EX.wnStatus=b.dataset.wns;EX.wnLimit=120;renderWhatsNew();afterRender()});
+  body.querySelector("[data-wnmore]")?.addEventListener("click",()=>{EX.wnLimit+=200;renderWhatsNew();afterRender()});
+  const newest=W.items.reduce((m,r)=>{const d=r.changelog?.date||r.date||"";return d>m?d:m},"");
+  try{if(newest)localStorage.setItem("llmi-wn-seen",newest)}catch(_){}
 }
 const link=(id,text)=>`<a href="#" data-id="${esc(id)}">${esc(text)}</a>`;
 const meter=(label,n,total,cls="",f="")=>`<div class="meter ${cls}"${f?` data-filter="${f}"`:""}><span>${esc(label)}</span><em>${n}/${total}</em><i><b style="width:${total?(100*n/total).toFixed(1):0}%"></b></i></div>`;
 function renderDashboard(){
   const rows=techStats(),N=rows.length;
   const full=rows.filter(r=>r.tests&&r.detections&&r.controls).length;
-  $("#dashCoverage").innerHTML=meter(t("cov.test"),rows.filter(r=>r.tests).length,N)+meter(t("cov.det"),rows.filter(r=>r.detections).length,N)+meter(t("cov.ctl"),rows.filter(r=>r.controls).length,N,"","cov:noctl")+meter(t("cov.full"),full,N,"hero")+meter(t("cov.tool"),rows.filter(r=>r.tools).length,N)+(state.cov?meter(t("cov.rules"),state.cov.summary.detections_with_rule_file,state.cov.summary.detections_total,"","cov:spec")+meter(t("cov.bench"),state.cov.summary.with_benchmark,N,"","cov:nobench"):"")+`<p class="note" style="margin-top:12px"><a href="#tab=coverage&view=cases">${esc(t("cov.cases.link"))}</a></p>`;
+  $("#dashCoverage").innerHTML=meter(t("cov.test"),rows.filter(r=>r.tests).length,N)+meter(t("cov.det"),rows.filter(r=>r.detections).length,N)+meter(t("cov.ctl"),rows.filter(r=>r.controls).length,N,"","cov:noctl")+meter(t("cov.full"),full,N,"hero")+meter(t("cov.tool"),rows.filter(r=>r.tools).length,N)+(cs=>cs?meter(t("cov.rules"),cs.detections_with_rule_file,cs.detections_total,"","cov:spec")+meter(t("cov.bench"),cs.with_benchmark,N,"","cov:nobench"):"")(state.cov?.summary||state.sum?.coverage)+`<p class="note" style="margin-top:12px"><a href="#tab=coverage&view=cases">${esc(t("cov.cases.link"))}</a></p>`;
   const gaps=rows.filter(r=>r.evidence&&(!r.tests||!r.detections)).sort((a,b)=>b.evidence-a.evidence);
   const noCtl=rows.filter(r=>!r.controls).sort((a,b)=>b.evidence-a.evidence);
   const gapRow=(r,txt)=>`<div class="gap-item" data-id="${esc(r.n.id)}"><span class="id">${esc(r.n.id.slice(-4))}</span><span><b>${esc(r.n.label)}</b><span class="tags note">${esc(txt)}</span></span></div>`;
@@ -417,8 +472,9 @@ function renderDashboard(){
   $("#dashMaturity").innerHTML=`<div class="bars sm">${MATURITY_ORDER.map(k=>`<div class="bar" data-filter="maturity:${k}"><span>${esc(matLabel(k))}</span><i style="width:${(100*(mt[k]||0)/Math.max(1,...Object.values(mt))).toFixed(1)}%"></i><b>${mt[k]||0}</b></div>`).join("")}</div><p class="note" style="margin-top:8px">${esc(t("dash.maturity.note"))}</p>`;
   const src=state.graph.nodes.filter(n=>n.type==="source"),gs=["A","B","C","D","E"].map(g=>[g,src.filter(n=>n.data.grade===g).length]),mx=Math.max(1,...gs.map(x=>x[1]));
   $("#dashGrades").innerHTML=`<div class="bars sm">${gs.map(([g,n])=>`<div class="bar" data-filter="grade:${g}"><span>${esc(t("common.grade",{g}))}</span><i style="width:${(100*n/mx).toFixed(1)}%"></i><b>${n}</b></div>`).join("")}</div>`;
-  const cl={};state.eco.forEach(e=>cl[e.evidence_class]=(cl[e.evidence_class]||0)+1);const cm=Math.max(1,...Object.values(cl));
-  $("#dashEco").innerHTML=state.eco.length?`<div class="bars sm">${Object.entries(cl).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="bar" data-filter="eco:${esc(k)}"><span>${esc(tOr("ecoclass."+k,k))}</span><i style="width:${(100*n/cm).toFixed(1)}%"></i><b>${n}</b></div>`).join("")}</div><p class="note" style="margin-top:8px">${esc(t("dash.eco.note",{n:nf(state.eco.length),s:nf(state.eco.filter(e=>e.priority==="start-here").length)}))}</p>`:`<p class="empty">${esc(t("dash.eco.none"))}</p>`;
+  const es=state.eco.length?{total:state.eco.length,start_here:state.eco.filter(e=>e.priority==="start-here").length,by_class:state.eco.reduce((m,e)=>(m[e.evidence_class]=(m[e.evidence_class]||0)+1,m),{})}:(state.sum?.eco||{total:0,start_here:0,by_class:{}});
+  const cl=es.by_class;const cm=Math.max(1,...Object.values(cl));
+  $("#dashEco").innerHTML=es.total?`<div class="bars sm">${Object.entries(cl).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="bar" data-filter="eco:${esc(k)}"><span>${esc(tOr("ecoclass."+k,k))}</span><i style="width:${(100*n/cm).toFixed(1)}%"></i><b>${n}</b></div>`).join("")}</div><p class="note" style="margin-top:8px">${esc(t("dash.eco.note",{n:nf(es.total),s:nf(es.start_here)}))}</p>`:`<p class="empty">${esc(t("dash.eco.none"))}</p>`;
 }
 /* ---------- chart filters: every bar, meter and segment on the dashboard narrows the Explorer */
 const MAT_SHOW={"observed-in-the-wild":"observed","no-linked-evidence":"noev"};
@@ -486,6 +542,8 @@ function closeDrawer(){
 const SKIP=new Set(["id","type","name","summary","source_ids","sources","external_mappings","label","hypothesis","verification"]);
 function openNode(id,push=true){
   const n=state.graph.nodes.find(x=>x.id===id);if(!n)return;
+  if(n.type==="technique"&&!have(["eco"])){need(["eco"]).then(()=>openNode(id,push));return}
+  if(n.type==="tool"&&!have(["dosidx"])){need(["dosidx"]).then(()=>openNode(id,push));return}
   if(push)patchHash({node:id});
   if(!$("#drawer").classList.contains("open"))lastFocus=document.activeElement;
   const nodes=new Map(state.graph.nodes.map(x=>[x.id,x])),groups={};
@@ -500,12 +558,13 @@ function openNode(id,push=true){
   const sources=[...srcIds.map(s=>`<li><a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.label)}</a> <span class="id">${esc(grade(s.data.grade))} · ${esc(s.data.publisher||"")}</span></li>`),...srcObj.map(s=>`<li><a class="out" href="${esc(s.url)}" rel="noopener">${esc(s.title||s.url)}</a> <span class="id">${esc(grade(s.grade||""))} · ${esc(s.publisher||"")}</span></li>`)].join("");
   const mapped=(n.data.external_mappings||[]).map(m=>`<li><a class="out" href="${esc(m.url)}" rel="noopener">${esc(m.framework)} ${esc(m.id)}</a> <span class="id">${esc(m.relation)} · ${esc(m.name)}</span></li>`).join("");
   const tools=n.type==="technique"?state.eco.filter(e=>(e.techniques||[]).includes(id)):[];
-  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${conf(n.data.confidence)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
+  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${n.type==="tool"&&dosLinkFor(id)?`<p><a class="export primary" href="${esc(dosLinkFor(id))}" data-nav>${esc(t("dos.open"))} →</a></p>`:""}${conf(n.data.confidence)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
   const d=$("#drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");
   $("#closeDrawer").focus();
 }
 function renderAll(){
   if(!state.graph)return;
-  renderMetrics();renderDashboard();renderEcosystem();renderActors();renderDomains();renderLandscape();renderWhatsNew();renderGraph();renderPick();renderCoverage();renderTimeline();renderSources();renderLanguages();renderSpaces();afterRender();
+  Object.keys(VIEW_RENDER).forEach(v=>dirty.add(v));
+  renderMetrics();renderView(curPage);afterRender();
 }
 load().catch(e=>{document.body.insertAdjacentHTML("afterbegin",`<p role="alert" style="padding:12px 28px;background:var(--signal);color:var(--signal-ink);margin:0">${esc(t("err.load",{msg:e.message}))}</p>`)});
