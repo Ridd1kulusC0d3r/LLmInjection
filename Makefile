@@ -81,6 +81,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_panorama.py --check
 	python3 scripts/link_actor_incidents.py --check
 	python3 scripts/calibration.py --check
+	python3 scripts/data_quality.py --check
 
 navigator:
 	python3 scripts/build_navigator.py

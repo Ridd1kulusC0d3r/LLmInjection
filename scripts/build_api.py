@@ -43,6 +43,7 @@ FILES = [
     "release-notes.json",
     "predictions.json",
     "calibration.json",
+    "quality.json",
 ]
 
 
