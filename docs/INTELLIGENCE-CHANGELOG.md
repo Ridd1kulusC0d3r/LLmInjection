@@ -2,6 +2,25 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — ARTEX dossier update of 2026-12-20: queued, not promoted
+
+The analyst's ARTEX dossier gained sections 18 to 21 (S55 to S91). The new references not already in `data/` went to the research queue as `RQ-DOS-20261220-01` to `-26`, each with `original_read: false`. Nothing was promoted, because the originals were not read here.
+
+- **Cases:** Microsoft and Field Effect on the DEUTZ SerDia updater supply-chain attack, Microsoft on ASP.NET/IIS exploitation (CVE-2026-142748 with ARTEX, CVE-2026-105519 without attribution), CrowdStrike VAPOR PANDA, Group-IB CyberSuperMan (a South American lender), Huntress and Sophos.
+- **Brazil and LATAM:** the public Atos TRC blog on Brazil, Paraguay and Argentina is queued with `brazil_latam_reason`. The earlier TLP:GREEN Atos document stays out (`RQ-DOS-20261207-03`).
+- **Cadence and infrastructure:** HarfangLab (3 to 7 s median between commands), Symantec Machine Speed (about 480 commands in 9.5 min), JPCERT (servers rotated every two to three days, opencode2api), and Symantec Mooncrack (attempts against a honeypot only).
+- **Detection:** CISA's Sigma rule in `cisagov/Detection_Rules` and Expel's coverage statement, both to check against DET-AI-048/049 and the cadence hunt.
+- **Research:** the TrendAI cross-framework comparison and three preprints: Bellekens (timeline of 51 public AOF events), Gingerbread (honeypot deflection) and Rouxii (deception-aware pentesters).
+- **Section 21, variants, competitors and wider AI risk:**
+  - Trellix on the variants CORVID, ScopeWeaver and TEST.
+  - Offensive Agency and Hunt.io exposure trackers, graded as triage leads only.
+  - Mandiant on a hijacked coding-assistant session followed by a poisoned PyPI package and Shai-Hulud.
+  - Google/Mandiant on LLMjacking.
+  - VirusTotal: 62% of the malicious skills in its sample carried the attack in natural-language instructions.
+  - Anthropic's self-reported Glasswing update.
+- **Already in `data/`, not queued again:** SpyCloud, GTIG (ARTEX and Friends, AI Threat Tracker, AI vulnerability exploitation), Anthropic September 2026, CSA, CISA alert, FBI PSA and Microsoft's 12/01 Linux report.
+- **Grading:** HackerSec's YAGA 3 benchmark is a vendor test of its own product and is graded C. Regional impact beyond the Atos and Group-IB cases is not shown in the sources consulted.
+
 ## 2026-12-21 — Integration of the 12/11, 12/12, 12/17 and 12/18 runs
 
 The scheduled runs could not push, so their bundles and patch series were applied here on top of `main`. Provisional IDs were numbered by `scripts/assign_ids.py --apply` in date order:
