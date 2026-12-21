@@ -45,3 +45,15 @@ class ToolDossierTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_lineage_follows_derived_from_edges():
+    """Every derived-from edge between two tools shows up in the lineage map, with the parent and the chain root."""
+    import build_tool_dossiers as b
+    rels = [r for r in json.loads((ROOT / "data" / "relationships.json").read_text(encoding="utf-8"))
+            if r.get("relationship") == "derived-from" and r["source"].startswith("TOOL-") and r["target"].startswith("TOOL-")]
+    lin = b.lineage(b.dossiers())
+    for r in rels:
+        assert lin[r["source"]]["parent"] == r["target"]
+        assert r["source"] in lin[r["target"]]["children"]
+        assert lin[r["source"]]["root"] == lin[r["target"]]["root"]
