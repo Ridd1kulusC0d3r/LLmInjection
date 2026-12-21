@@ -59,6 +59,8 @@ const LAZY={
   vault:["payload-vault.json",d=>{SP.vault=d}],
   hub:["hub.json",d=>{SP.hub=d}],
   exp:["exposure.json",d=>{SP.exp=d}],
+  expb:["exposure-brief.json",d=>{SP.expb=d}],
+  js_exp:["exposure.js",()=>{}],
   dosidx:["dossiers-index.json",d=>{SP.dosIdx=d;SP.dos=new Set((d?.index||[]).map(x=>x.slug))}],
   news:["news.json",d=>{if(typeof NEWS!=="undefined")NEWS.data=d}],
   translations:["translations.json",d=>{state.translations=d}],
@@ -215,6 +217,7 @@ function applyHash(){
   if(p.get("reports")){const r=p.get("reports");requestAnimationFrame(()=>explodeReports(r==="@focus"&&G.focus?[...egoIds(G.focus)]:[r],t("rl.title",{name:nodeById(r==="@focus"?G.focus:r)?.label||r})))}
   if(p.get("fam")&&p.get("fam")!==SP.hubSel){SP.hubSel=p.get("fam");invalidate("hub")}
   if(p.get("report")&&p.get("report")!==SP.report){SP.report=p.get("report");invalidate("reports")}
+  {const ef=p.get("agent")||(p.get("tab")==="exposure"?p.get("report"):"")||"";if(ef!==(SP.expFocus||"")){SP.expFocus=ef;invalidate("exposure")}}
   if(typeof applyExploreHash==="function")applyExploreHash(p);
   if(p.get("entity")&&p.get("entity")!==state.entity){state.entity=p.get("entity");dirty.add("entity")}
   if(["compare","predictions"].includes(p.get("tab")))dirty.add(p.get("tab"));
@@ -225,7 +228,7 @@ function applyHash(){
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
-  reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
+  reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
   radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
