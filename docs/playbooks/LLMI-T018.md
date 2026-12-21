@@ -109,12 +109,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR or auditd process creation with parent image, parent command line and command line`, `agent harness tool-call log (shell tool arguments)`, `egress proxy or DNS logs for the push destination`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-067-coding-agent-pushes-all-refs-to-new-remote.yml). Experimental and not run against real telemetry.
 
-### DET-AI-PROV-20261214-01 · Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent
+### DET-AI-072 · Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent
 
 - **Severity:** high
 - **Hypothesis:** An MCP git or shell server, or an agent runtime, that starts git with a -c or --config-env override whose value git executes (core.fsmonitor, core.sshCommand, core.pager, diff.external, gpg.program, filter or merge drivers, shell aliases) is running an attacker-chosen program through an allowlisted tool. CVE-2026-85735 (mcp-shell-server before 1.1.2, 2026-12-11) is this on the command line; the five critical mcp-server-git advisories fixed in MCP servers v2.7.0 (2026-12-05) are the same class through repository config, which a command line does not show and examples/git_config_exec_guard.py audits before the agent opens the repository. No exploitation in the wild is reported for either.
 - **Telemetry:** `EDR or auditd process creation with parent image, parent command line and command line`, `MCP server tool-call log (shell or git tool arguments)`, `repository config audit before agent access (.git/config, .gitattributes, .gitmodules)`
-- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-prov-20261214-01-git-exec-config-override-from-agent.yml). Experimental and not run against real telemetry.
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-072-git-exec-config-override-from-agent.yml). Experimental and not run against real telemetry.
 
 ## 4. Prevent it
 

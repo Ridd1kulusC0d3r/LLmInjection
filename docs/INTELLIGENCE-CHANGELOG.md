@@ -2,31 +2,6 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
-## 2026-12-16 — Daily digest: OpenCode task-runner detection and agent-config audit
-
-### Added
-
-- `intake/digests/2026-12-16.json`: 18 items; 17 queued as candidates (`RQ-DIG-20261216-*`), one skipped because its URL is now a source.
-- `DET-AI-PROV-20261216-01` (specification, Sigma experimental, fixtures): a coding-agent CLI (OpenCode) launched unattended by PowerShell, Windows Script Host or mshta, from Microsoft's 2026-12-08 ClickFix campaign. Source `SRC-MSFT-CLICKFIX-OPENCODE-2026-12` (A); provisional relations `REL-PROV-20261216-01/02` (detects LLMI-T013, LLMI-T027).
-- `CAND-PROV-20261216-01` in `data/technique-candidates.json`: legitimate coding agent used as the malware's executor.
-- `examples/agent_config_audit.py` with tests: audits a clone for agent configs that run code on open (AI Hulud shape).
-
-### Changed
-
-- `scripts/detection_maturity.py`, `tests/test_sigma_rules.py` and `scripts/merge_promotions.py` accept provisional `det-ai-prov-…` / `REL-PROV-…` IDs.
-## 2026-12-14 — Daily digest: git config execution through MCP tools
-
-### Added
-
-- `DET-AI-PROV-20261214-01` (specification, Sigma `experimental`, provisional ID): git started by an MCP git or shell server, or an agent runtime, with a `-c` / `--config-env` override that git executes (`core.fsmonitor`, `core.sshCommand`, `diff.external`, `gpg.program`, filter or merge drivers, shell aliases). Grounded on `CVE-2026-85735` (mcp-shell-server < 1.1.2) and the five critical mcp-server-git advisories in MCP servers v2.7.0. Detects `LLMI-T008` and `LLMI-T018` (`REL-PROV-20261214-01/02`, medium). No exploitation in the wild is reported.
-- Source `SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12` (A).
-- `examples/git_config_exec_guard.py` (stdlib) with tests: audits `.git/config`, `.gitmodules`, `.gitattributes` and git command lines for execution-capable settings before an agent or MCP tool runs git.
-- Technique candidate `CAND-PROV-20261214-01` (Malware-Deployed Agent Runtime as Collection Engine), single source (Microsoft, 2026-12-08).
-- Research queue: 12 `RQ-DIG-20261214-*` candidates.
-
-### Changed
-
-- Scripts and tests that derive a detection ID from a rule file name, `detection_maturity.py` and `merge_promotions.py` now accept provisional IDs; `make check` failed on them before.
 ## 2026-12-21 — Promoted from originals: SerDia, ASP.NET/IIS, Atos LATAM, Group-IB, HarfangLab, CISA Sigma
 
 Seven queue items from the 2026-12-20 dossier were read in the original and promoted (`RQ-DOS-20261220-01, -02, -03, -08, -10, -11, -13` are now `accepted`, with `original_read: true`).
@@ -85,6 +60,60 @@ The scheduled runs could not push, so their bundles and patch series were applie
 ### Changed
 
 - Playbooks for `LLMI-T002` and `LLMI-T008`, the coverage matrix and README statistics regenerated.
+
+## 2026-12-16 — Daily digest: OpenCode task-runner detection and agent-config audit
+
+### Added
+
+- `intake/digests/2026-12-16.json`: 18 items; 17 queued as candidates (`RQ-DIG-20261216-*`), one skipped because its URL is now a source.
+- Not applied at integration (2026-12-21), duplicate of DET-AI-068/069: `DET-AI-074` (specification, Sigma experimental, fixtures): a coding-agent CLI (OpenCode) launched unattended by PowerShell, Windows Script Host or mshta, from Microsoft's 2026-12-08 ClickFix campaign. Source `SRC-MSFT-CLICKFIX-OPENCODE-2026-12` (A); provisional relations `REL-729/02` (detects LLMI-T013, LLMI-T027).
+- `CAND-023`: folded into CAND-015 at integration (same campaign, same pattern).
+- `examples/agent_config_audit.py` with tests: audits a clone for agent configs that run code on open (AI Hulud shape).
+
+### Changed
+
+- `scripts/detection_maturity.py`, `tests/test_sigma_rules.py` and `scripts/merge_promotions.py` accept provisional `det-ai-prov-…` / `REL-PROV-…` IDs.
+
+## 2026-12-15 — Digest: AI coding-agent credential theft detection and hidden-class HTML guard
+
+### Added
+
+- `DET-AI-073` (specification, Sigma `experimental`, not tested in production): a read of AI coding-agent token files (`~/.claude/.credentials.json`, `~/.codex/auth.json`, Gemini CLI `oauth_creds.json`, Antigravity and opencode token stores) by a process that is not the agent. Fixtures in `tests/sigma/`. Provisional relationships `REL-727` (detects `LLMI-T016`, medium) and `REL-728` (detects `LLMI-T011`, low).
+- Sources `SRC-LUPOVIS-VITE-SW-RPC-2026-12` and `SRC-STEPSECURITY-ZOTERO-MCP-2026-12` (A), both read in the original on 2026-12-15.
+- `examples/hidden_class_html_guard.py` with tests: DOM-aware removal of HTML hidden by class, style or attribute (GitLab `gl-hidden` `ai-context` block), complementing `hidden_directive_scan.py`.
+- Technique candidates `CAND-021` (legitimate agent installed as a remotely tasked implant) and `CAND-022` (platform-embedded agent directives).
+- 15 research-queue candidates from `intake/digests/2026-12-15.json` (item 08 dropped as a duplicate of arXiv 2612.04309).
+
+### Not changed
+
+- No incident, vulnerability, actor or technique was promoted; see `intake/proposals/2026-12-15.md`.
+
+## 2026-12-14 — Daily digest: git config execution through MCP tools
+
+### Added
+
+- `DET-AI-072` (specification, Sigma `experimental`, provisional ID): git started by an MCP git or shell server, or an agent runtime, with a `-c` / `--config-env` override that git executes (`core.fsmonitor`, `core.sshCommand`, `diff.external`, `gpg.program`, filter or merge drivers, shell aliases). Grounded on `CVE-2026-85735` (mcp-shell-server < 1.1.2) and the five critical mcp-server-git advisories in MCP servers v2.7.0. Detects `LLMI-T008` and `LLMI-T018` (`REL-725/02`, medium). No exploitation in the wild is reported.
+- Source `SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12` (A).
+- `examples/git_config_exec_guard.py` (stdlib) with tests: audits `.git/config`, `.gitmodules`, `.gitattributes` and git command lines for execution-capable settings before an agent or MCP tool runs git.
+- Technique candidate `CAND-020`: folded into CAND-015 at integration.
+- Research queue: 12 `RQ-DIG-20261214-*` candidates.
+
+### Changed
+
+- Scripts and tests that derive a detection ID from a rule file name, `detection_maturity.py` and `merge_promotions.py` now accept provisional IDs; `make check` failed on them before.
+
+## 2026-12-13 — Daily digest: agent-as-task-runner detection and hidden-class defence
+
+### Added
+
+- `intake/digests/2026-12-13.json`: 16 items (15 queued as candidates; the CISA guidance revision was skipped as unconfirmed).
+- Not applied at integration (2026-12-21), duplicate of DET-AI-068/069: `DET-AI-071` (specification, Sigma experimental, not tested on real telemetry): a coding-agent CLI launched by PowerShell or a script host running a script from a user's AppData folder, plus perishable IOCs of Microsoft's 2026-12-08 ClickFix/OpenCode campaign. Relationships `REL-724/02` (detects T013, T027, medium) and source `SRC-MICROSOFT-CLICKFIX-OPENCODE-2026-12` (A).
+- `CAND-019`: folded into CAND-015 at integration (same campaign, same pattern).
+- `examples/hidden_class_directive_scan.py` with tests (the copy from the 12-12 run was kept at integration): hidden-by-class text (GitLab `gl-hidden` AI-context block, `d-none`, `sr-only`) in fetched HTML.
+
+### Changed
+
+- `tests/test_sigma_rules.py` accepts provisional detection IDs in rule file names.
 
 ## 2026-12-12 — Synthetic replay of DET-AI-059, 062, 066 and 067
 
@@ -484,6 +513,7 @@ These digests were produced by scheduled runs that could not push. Each run numb
 - Nothing was added to `actors.json`, `campaigns.json` or `sources.json`. A candidate is a lead from a one-person curation (grade D).
 - Two of the tracker's matches go through an alias (APT43 to our Kimsuky record, UNC6780 to TeamPCP); the crosswalk records the label that matched so it can be reviewed.
 - Two ATT&CK IDs the tracker uses (T1562.001, T1656) are retired in Enterprise ATT&CK 20.1.
+
 ## 2026-10-31 — Automated attribution research, as a research method only
 
 ### Added

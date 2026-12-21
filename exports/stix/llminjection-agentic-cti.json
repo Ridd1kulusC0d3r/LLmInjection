@@ -9859,6 +9859,54 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "type": "indicator",
+      "id": "indicator--9fe7dc6b-550a-5988-af6f-adaf9703c1e1",
+      "name": "DET-AI-072 Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent\nid: d80632e2-af75-4e2e-a332-babec77ff05f\nstatus: experimental\ndescription: >\n  Detects git started by an MCP git or shell server, or by an AI agent runtime, with a command-line config override\n  whose value git executes: core.fsmonitor, core.sshCommand, core.pager, core.editor, core.hooksPath, diff.external,\n  gpg.program, a filter or merge driver, or a shell alias (alias.x=!...), set with -c or --config-env. Overrides\n  passed through GIT_CONFIG_COUNT environment variables do not appear in the command line and are out of scope.\n  CVE-2026-85735 (mcp-shell-server before 1.1.2, published 2026-12-11) lets an allowlisted git run arbitrary\n  commands through unfiltered git -c keys such as core.fsmonitor and diff.external. The MCP reference servers\n  release v2.7.0 (2026-12-05) fixed five critical mcp-server-git advisories of the same class, where the executing\n  setting comes from the repository's own config instead of the command line; that branch is not visible in a\n  command line and needs a pre-flight config audit (examples/git_config_exec_guard.py). Parent names are\n  placeholders: list the MCP servers and agent runtimes you run.\nreferences:\n  - https://github.com/tumf/mcp-shell-server/security/advisories/GHSA-56qh-7rgp-wfgr\n  - https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-14\ntags:\n  - attack.execution\n  - attack.t1059\n  - attack.defense_evasion\n  - attack.t1218\n  - llminjection.det-ai-072\n  - llminjection.llmi-t008\n  - llminjection.llmi-t018\nlogsource:\n  category: process_creation\n  product: linux\n  definition: 'EDR or auditd process creation with parent image, parent command line and full command line; the same logic applies to macOS and Windows (git.exe).'\ndetection:\n  selection_git:\n    Image|endswith:\n      - '/git'\n      - '\\git.exe'\n  selection_mcp_or_agent_parent:\n    ParentCommandLine|re: '(?i)(mcp[-_]server[-_]git|mcp[-_]shell|mcp_shell_server|server-git|claude|codex|cursor|aider|goose|opencode|gemini|copilot|agent)'\n  selection_exec_override:\n    CommandLine|re: '(?i)(\\s-c\\s*|--config-env=)(core\\.(fsmonitor|sshcommand|pager|editor|askpass|gitproxy|hookspath)|diff\\.(external|[^=\\s]+\\.(textconv|command))|gpg(\\.[^=\\s]+)?\\.program|filter\\.[^=\\s]+\\.(clean|smudge|process)|merge\\.[^=\\s]+\\.driver|sequence\\.editor|uploadpack\\.packobjectshook|alias\\.[^=\\s]+=\\s*[''\"]?!)'\n  filter_empty_fsmonitor:\n    # Turning the hook off is the safe setting.\n    CommandLine|re: '(?i)-c\\s*core\\.(fsmonitor|hookspath)=(false|/dev/null)?(\\s|$)'\n  condition: selection_git and selection_mcp_or_agent_parent and selection_exec_override and not filter_empty_fsmonitor\nfalsepositives:\n  - Wrappers that set core.pager=cat or core.editor=true to keep git non-interactive inside an agent; allow-list those exact values for your runtimes.\n  - CI or developer tooling that sets core.sshCommand to a known key path through an agent shell; scope by parent and value.\n  - Shell parents whose command line happens to contain the word agent; tighten ParentCommandLine to your runtimes.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-06T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-072"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--3b8ae5c7-05d8-5804-bb8e-eeff68ad55c7",
+      "name": "DET-AI-073 AI Coding-Agent Credential File Read by a Process That Is Not the Agent",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: AI Coding-Agent Credential File Read by a Process That Is Not the Agent\nid: 941b3861-8b2e-4122-8c32-015b27ed2ec0\nstatus: experimental\ndescription: >\n  Detects a read of the token files that AI coding agents keep in the user's home (Claude Code, Codex, Gemini CLI,\n  Antigravity, opencode) by a process that is not that agent. On 2026-12-12 Lupovis saw the \"_sw_rpc\" implant,\n  planted in exposed Vite dev servers through CVE-2026-140097, dump ~/.claude/.credentials.json, ~/.codex/auth.json,\n  Gemini CLI oauth_creds.json and Antigravity tokens from inside the dev server's Node.js process; StepSecurity's\n  2026-12-10 analysis of the hijacked zotero-mcp-server release and earlier package stealers target the same files.\n  A Node.js process running vite, next, webpack or an MCP server has no reason to open them. Allowed agent runtimes\n  are placeholders: list the ones you run. Needs file-read auditing (auditd -w, eBPF, EDR file access).\nreferences:\n  - https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity\n  - https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-15\ntags:\n  - attack.credential_access\n  - attack.t1552.001\n  - attack.t1528\n  - llminjection.det-ai-073\n  - llminjection.llmi-t016\n  - llminjection.llmi-t011\nlogsource:\n  category: file_access\n  product: linux\n  definition: 'auditd read watch, eBPF or EDR file-open events with Image and CommandLine of the reading process; the same paths exist under %USERPROFILE% on Windows.'\ndetection:\n  selection_files:\n    TargetFilename|endswith:\n      - '/.claude/.credentials.json'\n      - '/.claude.json'\n      - '/.codex/auth.json'\n      - '/.gemini/oauth_creds.json'\n      - '/acp_token.json'\n      - '/Antigravity/User/globalStorage/state.vscdb'\n      - '/.local/share/opencode/auth.json'\n  filter_agent_runtimes:\n    # The agents themselves (and their IDE hosts) read these files at start and on token refresh.\n    CommandLine|re: '(?i)(@anthropic-ai/claude-code|/claude(\\s|$)|@openai/codex|/codex(\\s|$)|@google/gemini-cli|/gemini(\\s|$)|antigravity(\\.exe|\\.app)|/opencode(\\s|$))'\n  selection_suspicious_reader:\n    # Dev servers, MCP servers, package installers and generic shells/utilities are not expected readers.\n    CommandLine|re: '(?i)(vite|next\\s+dev|webpack|mcp|pip\\s+install|npm\\s+(i|install)|postinstall|\\bcat\\b|\\bcp\\b|\\btar\\b|\\bcurl\\b|base64|python)'\n  condition: selection_files and selection_suspicious_reader and not filter_agent_runtimes\nfalsepositives:\n  - Backup or sync agents that copy the whole home directory; exclude them by Image.\n  - A developer inspecting their own token with cat; confirm with the user.\n  - Wrapper scripts that start the agent through python or npm; extend filter_agent_runtimes to your wrappers.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-06T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-073"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "type": "report",
       "id": "report--b6c8dd11-164d-59ef-ad0e-2251f6c69895",
       "name": "LLMI-RI-2026-11-20 v3.0: ameaças a sistemas de IA",
@@ -10317,7 +10365,9 @@
         "indicator--6c92b6a1-f685-520a-b426-cf68927b2714",
         "indicator--bfd2fcbe-3811-5a7f-8a3e-cfa1a971ec14",
         "indicator--07d90154-f803-5c1b-a18f-cbad4b307152",
-        "indicator--1c3716c8-3b0d-5c32-b978-8de3cd70388b"
+        "indicator--1c3716c8-3b0d-5c32-b978-8de3cd70388b",
+        "indicator--9fe7dc6b-550a-5988-af6f-adaf9703c1e1",
+        "indicator--3b8ae5c7-05d8-5804-bb8e-eeff68ad55c7"
       ]
     }
   ]

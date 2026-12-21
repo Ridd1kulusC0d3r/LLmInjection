@@ -298,6 +298,18 @@
         {
           "provisional_id": "LLMI-T037",
           "proposal": "intake/proposals/2026-12-11.md"
+        },
+        {
+          "provisional_id": "CAND-019",
+          "proposal": "intake/proposals/2026-12-13.md"
+        },
+        {
+          "provisional_id": "CAND-020",
+          "proposal": "intake/proposals/2026-12-14.md"
+        },
+        {
+          "provisional_id": "CAND-023",
+          "proposal": "intake/proposals/2026-12-16.md"
         }
       ],
       "overlaps": [
@@ -308,7 +320,7 @@
       "evidence_sources": [
         "SRC-MSFT-CLICKFIX-OPENCODE-2026-12"
       ],
-      "notes": "One campaign (Microsoft, 2026-12-08), no attribution. Differs from T013 (malware calling a model API to generate commands) in that the whole agent runtime is the payload. Propose as a technique only if a second, independent campaign appears.",
+      "notes": "One campaign (Microsoft, 2026-12-08), no attribution. Differs from T013 (malware calling a model API to generate commands) in that the whole agent runtime is the payload. Propose as a technique only if a second, independent campaign appears. The 12-13, 12-14 and 12-16 digests proposed the same pattern from the same Microsoft campaign (CAND-019, -20261214-01, -20261216-01); folded here, still one campaign.",
       "promoted_to": null
     },
     {
@@ -355,39 +367,7 @@
       "promoted_to": null
     },
     {
-      "id": "CAND-PROV-20261213-01",
-      "name": "Legitimate Agent as Malware Task Runner (Living off the Agent)",
-      "status": "candidate",
-      "summary": "Malware installs or reuses a legitimate AI coding agent, writes a permissive config and feeds it attacker prompts so the agent performs collection and exfiltration; the implant ships no malicious logic of its own.",
-      "aliases": [],
-      "overlaps": [
-        "LLMI-T013",
-        "LLMI-T027",
-        "LLMI-T008"
-      ],
-      "evidence_sources": [
-        "SRC-MICROSOFT-CLICKFIX-OPENCODE-2026-12"
-      ],
-      "notes": "One campaign (Microsoft 2026-12-08, OpenCode). Promote only if a second campaign or another agent appears; otherwise fold into LLMI-T013.",
-      "promoted_to": null
-    },
-    {
-      "id": "CAND-PROV-20261214-01",
-      "name": "Malware-Deployed Agent Runtime as Collection Engine",
-      "status": "candidate",
-      "summary": "Commodity malware installs a legitimate open-source coding agent, sets its approvals to allow, and hands it a remotely fetched prompt so the agent performs host discovery, credential or cookie collection and staging; the malicious logic lives in natural-language tasking, not in a binary.",
-      "aliases": [],
-      "overlaps": [
-        "LLMI-T013",
-        "LLMI-T027",
-        "LLMI-T015"
-      ],
-      "evidence_sources": [],
-      "notes": "Single vendor report: Microsoft, ClickFix campaign running OpenCode (2026-12-08, grade A, https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/). May fold into LLMI-T013 unless a second, unrelated family repeats the pattern.",
-      "promoted_to": null
-    },
-    {
-      "id": "CAND-PROV-20261215-01",
+      "id": "CAND-021",
       "name": "Legitimate Agent Installed as a Remotely Tasked Implant",
       "status": "candidate",
       "summary": "After initial access, the attacker installs a legitimate AI coding agent, runs it unattended with auto-approval and feeds it remotely hosted natural-language prompts, so the agent does the collection and the operator retasks hosts without changing any binary.",
@@ -402,7 +382,7 @@
       "promoted_to": null
     },
     {
-      "id": "CAND-PROV-20261215-02",
+      "id": "CAND-022",
       "name": "Platform-Embedded Agent Directives",
       "status": "candidate",
       "summary": "The platform that serves the content, not a third party, embeds hidden instructions for AI agents in its pages or API responses, giving whoever controls the platform text (or a file it points to) a channel to steer every agent that reads it.",
@@ -414,23 +394,6 @@
       ],
       "evidence_sources": [],
       "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B); Alibaba Cloud API attestation prompt (2026-12-02, already queued). Possibly a sub-case of CAND-008/CAND-009: fold if the analyst prefers.",
-      "promoted_to": null
-    },
-    {
-      "id": "CAND-PROV-20261216-01",
-      "name": "Legitimate Coding Agent Used as the Malware's Executor",
-      "status": "candidate",
-      "summary": "Malware installs or reuses a legitimate coding-agent CLI, gives it an allow-all config and feeds it attacker prompts on a schedule, so collection and exfiltration are performed by the agent instead of by shipped code.",
-      "aliases": [],
-      "overlaps": [
-        "LLMI-T013",
-        "LLMI-T027",
-        "LLMI-T008"
-      ],
-      "evidence_sources": [
-        "SRC-MSFT-CLICKFIX-OPENCODE-2026-12"
-      ],
-      "notes": "One campaign (Microsoft 2026-12-08, OpenCode). Differs from T013 (malware calls an LLM API to write commands) because the agent harness, not the implant, holds tools and permissions. Promote only if a second family appears.",
       "promoted_to": null
     }
   ]

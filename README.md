@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **24 of 70** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **26 of 72** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **96** | **60** | **28** | **303** |
+| **75** | **115** | **96** | **60** | **28** | **306** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **70** | **32** | **21** | **12** | **723** | **128** |
+| **40** | **72** | **32** | **21** | **12** | **727** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1209,6 +1209,8 @@ telemetry + detection
 | `DET-AI-070` | **Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents** | identity | high | specification |
 | `DET-AI-069` | **OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path** | endpoint | high | specification |
 | `DET-AI-068` | **Coding Agent Launched by a Hidden or Policy-Bypassing Script Host** | endpoint | high | specification |
+| `DET-AI-072` | **Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent** | endpoint | high | specification |
+| `DET-AI-073` | **AI Coding-Agent Credential File Read by a Process That Is Not the Agent** | endpoint | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1309,7 +1311,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 243 |
+| **A** | Primary or authoritative | 246 |
 | **B** | Strong secondary | 32 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |
