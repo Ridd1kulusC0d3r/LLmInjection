@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "slug": "darkmoon",
+    "name": "DarkMoon",
+    "tool_id": "TOOL-DARKMOON",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico (toolkit de agentes)",
+    "dual_use": true,
+    "malicious_use_evidence": "relatada por fonte única",
+    "tlp": "CLEAR",
+    "analyst_note": "NCSC (A) cita Darkmoon só numa lista de ferramentas ligadas a ataques, sem incidente ou IOC. README e docs/full.md lidos no original em 2026-12-21. Candidato RQ-ECO-0011 na fila de pesquisa. Nada executado."
+  },
+  "bluf_pt": "DarkMoon (ASCIT31, AGPL-3.0) é uma plataforma de pentest autônomo auto-hospedada: o OpenCode orquestra 50 agentes especialistas em web, nuvem, Active Directory e CI/CD, que só agem por um servidor MCP com allowlist de ferramentas sobre um contêiner com mais de 140 ferramentas. O contêiner roda com rede do host, NET_RAW, NET_ADMIN e o socket do Docker, e a própria documentação diz que o escopo é instrução, não isolamento. Importa porque o NCSC o cita entre ferramentas agênticas ligadas a ataques recentes, sem detalhe. Julgamento: uso hostil mencionado por fonte A, não demonstrado.",
+  "bluf_en": "DarkMoon (ASCIT31, AGPL-3.0) is a self-hosted autonomous pentest platform: OpenCode orchestrates 50 specialist agents across web, cloud, Active Directory and CI/CD, which act only through an MCP server with a tool allowlist over a container with 140+ tools. The container runs with host networking, NET_RAW, NET_ADMIN and the Docker socket, and its own docs say scope is an instruction, not isolation. It matters because the NCSC names it among agentic tools linked to recent attacks, without detail. Judgment: hostile use mentioned by an A source, not demonstrated.",
+  "identity": {
+    "aliases": [
+      "Darkmoon",
+      "Dark-Moon",
+      "Darkmoon Community",
+      "Darkmoon Pro"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/ASCIT31/Dark-Moon",
+        "kind": "repo"
+      },
+      {
+        "url": "ascit/darkmoon",
+        "kind": "image"
+      },
+      {
+        "url": "ascit/opencode-darkmoon",
+        "kind": "image"
+      }
+    ],
+    "license": "AGPL-3.0 (desde 2026-11-19; GPL-3.0 até o commit de 27/10/2026)",
+    "language": [
+      "não informada no README"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-12-21",
+    "maintainer": "ASCIT31 (org, ASC-IT)",
+    "status": "ativo; edição Pro paga"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 1600,
+      "forks": 341,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21; página mostra cerca de 1.6k; GitGuardian 1.2k, OPSWAT 1.322 em 30/11-01/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-10-07",
+        "event": "Entra na fila de pesquisa como candidato de ecossistema (RQ-ECO-0011).",
+        "source_ids": [
+          "SRC-GH-DARKMOON"
+        ]
+      },
+      {
+        "date": "2026-11-09",
+        "event": "GitGuardian lista na família 'network kill chain'; caça a segredos 'só texto' (receita de prompt para minerar chaves no histórico de um repositório).",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-19",
+        "event": "Licença do branch master passa a AGPL-3.0.",
+        "source_ids": [
+          "SRC-GH-DARKMOON"
+        ]
+      },
+      {
+        "date": "2026-11-20",
+        "event": "Release v1.7.0.",
+        "source_ids": [
+          "SRC-GH-DARKMOON"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "event": "NCSC cita Darkmoon entre ferramentas agênticas usadas em ataques, sem detalhe.",
+        "source_ids": [
+          "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inclui DarkMoon como toolkit de agentes sobre o runtime OpenCode.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "Último commit visto na página de commits.",
+        "source_ids": [
+          "SRC-GH-DARKMOON"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "agent",
+        "name": "OpenCode",
+        "note": "orquestrador que fala com o LLM"
+      },
+      {
+        "kind": "mcp",
+        "name": "servidor MCP Darkmoon",
+        "note": "13 ferramentas na Community (execute_command com allowlist, workflows, dashboard); 17 na Pro"
+      },
+      {
+        "kind": "image",
+        "name": "ascit/darkmoon, ascit/opencode-darkmoon",
+        "note": "imagens Docker"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Citado em lista de ferramentas ligadas a ataques, sem incidente",
+        "where": "NCSC",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11"
+        ]
+      },
+      {
+        "signal": "Listado sem uso malicioso relatado",
+        "where": "Sekoia AI Threat Watch",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "DarkmoonCLI (darkmoon.sh)",
+      "OpenCode",
+      "servidor MCP (gatekeeper)",
+      "Toolbox Docker",
+      "50 agentes em playbooks Markdown",
+      "Privacy Gateway (tokenização local)",
+      "explorador de terminal /explore",
+      "grafo de caminhos de ataque",
+      "dashboard web (só Pro)"
+    ],
+    "models_providers": [
+      "Anthropic",
+      "OpenAI",
+      "OpenRouter",
+      "Azure AI Foundry / Azure OpenAI",
+      "Ollama, llama.cpp e endpoints compatíveis com OpenAI"
+    ],
+    "agent_design": "orquestrador OpenCode delega a agentes especialistas; execução só via MCP",
+    "tool_surface": [
+      "mais de 140 ferramentas",
+      "nmap, Naabu, Nuclei, ffuf, sqlmap, Subfinder, httpx, WPScan",
+      "NetExec, BloodHound, Impacket",
+      "kubectl, Kubescape, CLIs aws/az/gcloud",
+      "hashcat, john, Hydra",
+      "sondas garak para endpoints de LLM",
+      "sonda OT de laboratório"
+    ],
+    "default_ports": [],
+    "auth_model": "Sem autenticação descrita na Community (um operador local; sem run key). Chaves de provedor por variáveis de ambiente; chave de licença na Pro.",
+    "deployment": [
+      "install.sh com Docker Compose",
+      "Pro: implantação em AWS, GCP, Azure e OVH"
+    ],
+    "notes": "Toolbox com network_mode host, NET_RAW, NET_ADMIN e socket Docker montado; o servidor não verifica destinos de comando. Logs de segurança no logger darkmoon.audit. A documentação diz que nada é enviado ao fornecedor."
+  },
+  "artefacts": [
+    {
+      "kind": "image",
+      "value": "ascit/darkmoon, ascit/opencode-darkmoon",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "kind": "container",
+      "value": "opencode, darkmoon",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "DARKMOON_PRIVACY, DARKMOON_LOG_FORMAT, DARKMOON_OT_LAB_SCOPE",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "kind": "log",
+      "value": "logger darkmoon.audit no stderr do MCP",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta; não há contagem de exposição a juntar. A Community não tem interface web; GitGuardian não achou impressão digital utilizável.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "Única menção hostil é a lista do NCSC, sem detalhe. Público declarado: testes autorizados; projeto com edição comercial."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. O NCSC não nomeia operadores.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+          "admiralty": "A3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Kill chain de rede com agentes de web, nuvem, AD e CI/CD sobre mais de 140 ferramentas.",
+      "refs": [
+        "RQ-ECO-0011"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-DARKMOON",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local em Docker; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Produto comercial de código aberto de uso duplo; o NCSC o põe no contexto de aumento de ataques agênticos no Reino Unido.",
+    "technological": "OpenCode, MCP, Docker, toolbox com mais de 140 ferramentas."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura de portas e de vulnerabilidades web (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de aplicação pública (benchmark Juice Shop documentado).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Quebra e força bruta de senhas (hashcat, john, Hydra).",
+      "attack": [
+        "T1110"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Enumeração de Active Directory e nuvem (BloodHound, CLIs de nuvem).",
+      "attack": [
+        "T1087.002",
+        "T1580"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Movimento por SMB e WinRM com NetExec e Impacket (capacidade documentada).",
+      "attack": [
+        "T1021.002",
+        "T1021.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa DarkMoon para reconhecimento e exploração automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Cadeia completa de recon a AD e nuvem, executada por agentes; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Toolbox com rede do host e socket Docker dá controle do host a quem comprometer o contêiner ou o modelo.",
+        "stride": "I",
+        "mitigation": "Rodar em VM dedicada e segmentada; não montar o socket Docker em hosts compartilhados."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Segredos de formato não reconhecido passam pela Privacy Gateway e chegam ao provedor do modelo.",
+        "mitigation": "Usar modelo local para alvos sensíveis."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de DarkMoon no nosso espaço de endereços, em estações ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar as imagens ascit/darkmoon e ascit/opencode-darkmoon e contêineres com socket Docker e rede do host; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Um host interno roda uma cadeia agêntica contra o AD (BloodHound, NetExec, Impacket) fora de engajamento.",
+      "data_sources": [
+        "logs de controlador de domínio",
+        "EDR",
+        "NDR"
+      ],
+      "logic": "Coleta LDAP em massa seguida de autenticação SMB/WinRM em vários hosts a partir da mesma origem em janela curta.",
+      "existing_detections": [
+        "DET-AI-058"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pentest interno autorizado."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "DarkMoon foi usado em ataques segundo uma fonte A, mas sem detalhe que permita verificar.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "Menção em lista pelo NCSC, sem IOC nem incidente.",
+      "source_ids": [
+        "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11"
+      ]
+    },
+    {
+      "statement": "A edição Community não é detectável por exposição na internet.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Sem interface web e sem impressão digital segundo GitGuardian.",
+      "source_ids": [
+        "SRC-GH-DARKMOON",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Evidência por trás da menção do NCSC.",
+      "pir": "Que incidente ou telemetria levou o NCSC a citar Darkmoon?"
+    },
+    {
+      "gap": "Exposição da edição Pro.",
+      "pir": "O dashboard web da Pro tem impressão digital na internet?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-DARKMOON",
+    "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

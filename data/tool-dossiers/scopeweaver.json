@@ -1,0 +1,471 @@
+{
+ "meta": {
+  "slug": "scopeweaver",
+  "name": "ScopeWeaver",
+  "tool_id": "TOOL-SCOPEWEAVER",
+  "hub_id": "HUB-ARTEX",
+  "diamond_id": null,
+  "as_of": "2026-12-21",
+  "tier": "B",
+  "classification": "framework de pentest agêntico",
+  "dual_use": true,
+  "malicious_use_evidence": "relatada por fonte única",
+  "tlp": "CLEAR",
+  "analyst_note": "Leitura primária em 21/12: README em inglês, docs/PROVENANCE.md e LICENSE do cskwork/scopeweaver, e o relatório da SpyCloud Labs (03/12). O uso malicioso vem só da SpyCloud: um operador russófono, 'R', rodava uma instância ScopeWeaver contra sistemas de pagamento. As oito entradas da Sekoia tratam sobretudo do ARTEX, não do ScopeWeaver. Contagem de hosts e user agent vêm da página ARTEX do rastreador. Nada foi executado."
+ },
+ "bluf_pt": "ScopeWeaver é um derivado autônomo do ARTEX (commit 160fe13), sem vínculo de fork no GitHub, com interface em inglês por padrão e seis idiomas. Mantém o SDK norma, o console na 8787, o proxy de gravação na 8788 e padrões legados 'artex' no banco e no login. A SpyCloud viu um operador russófono usar uma instância ScopeWeaver para achar, de forma passiva, pontos de entrada em sistemas de pagamento. O rastreador conta cerca de 276 consoles como um cluster do ARTEX.",
+ "bluf_en": "ScopeWeaver is a standalone ARTEX derivative (commit 160fe13), with no GitHub fork link, an English-default interface and six locales. It keeps the norma SDK, the console on 8787, the recording proxy on 8788 and legacy 'artex' database and login defaults. SpyCloud saw a Russian-speaking operator use a ScopeWeaver instance to find entry points into payment systems passively. The tracker counts about 276 consoles as an ARTEX cluster.",
+ "identity": {
+  "aliases": [
+   "scopeweaver",
+   "scopeweaver-enrich (user agent)"
+  ],
+  "forks_variants": [],
+  "upstream": [
+   {
+    "url": "https://github.com/cskwork/scopeweaver",
+    "kind": "repo"
+   },
+   {
+    "url": "ghcr.io/cskwork/scopeweaver",
+    "kind": "image"
+   },
+   {
+    "url": "https://github.com/Autumn-27/norma",
+    "kind": "repo"
+   }
+  ],
+  "license": "AGPL-3.0 (LICENSE original do ARTEX mantido), com restrição adicional de uso só para estudo local no README",
+  "language": [
+   "Go",
+   "TypeScript (Next.js)"
+  ],
+  "first_seen": "2026-10-02",
+  "last_activity": "",
+  "maintainer": "cskwork (handle); autoria original atribuída ao ARTEX",
+  "status": "ativo (689 commits na main; data do último commit não lida)"
+ },
+ "osint": {
+  "repo_metrics": {
+   "stars": 1300,
+   "forks": 968,
+   "as_of": "2026-12-21",
+   "note": "visibility, not prevalence; página do GitHub mostra '1.3k' estrelas; a OPSWAT registrou 1.209 em 30/11–01/12"
+  },
+  "timeline": [
+   {
+    "date": "2026-10-02",
+    "event": "Primeiras modificações do ScopeWeaver sobre o ARTEX: nome, interface em inglês e coreano, documentação e empacotamento.",
+    "source_ids": [
+     "SRC-GH-SCOPEWEAVER"
+    ]
+   },
+   {
+    "date": "2026-10-15",
+    "event": "Perfis nativos de Ollama e modo de rede só para LLM local (desligado por padrão).",
+    "source_ids": [
+     "SRC-GH-SCOPEWEAVER"
+    ]
+   },
+   {
+    "date": "2026-10-25",
+    "event": "Cópia própria do SDK norma em third_party com correções de execução e compactação.",
+    "source_ids": [
+     "SRC-GH-SCOPEWEAVER"
+    ]
+   },
+   {
+    "date": "2026-11-13",
+    "event": "Operador 'R', com instância ScopeWeaver, começa a arquivar o servidor ARTEX de outro operador (13 a 15/11).",
+    "source_ids": [
+     "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "event": "Rastreador vê o user agent scopeweaver-enrich/1.0.",
+    "source_ids": [
+     "SRC-OA-AGENT-ARTEX-2026-12"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "event": "SpyCloud publica o caso de operador contra operador e cita ScopeWeaver entre forks do ARTEX em instâncias expostas.",
+    "source_ids": [
+     "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ]
+   },
+   {
+    "date": "2026-12-18",
+    "event": "OPSWAT inventaria ScopeWeaver como plataforma com derivação declarada do ARTEX.",
+    "source_ids": [
+     "SRC-OPSWAT-AOF-2026-12"
+    ]
+   }
+  ],
+  "ecosystem": [
+   {
+    "kind": "image",
+    "name": "ghcr.io/cskwork/scopeweaver",
+    "note": "imagem de release; o compose padrão constrói localmente a partir do código"
+   },
+   {
+    "kind": "repo",
+    "name": "Autumn-27/norma (cópia em third_party/norma)",
+    "note": "SDK de agentes Apache-2.0 com correções locais"
+   },
+   {
+    "kind": "integration",
+    "name": "ScopeSentry",
+    "note": "sincronização de ativos por API, herdada do ARTEX"
+   },
+   {
+    "kind": "mcp",
+    "name": "adapters/agent",
+    "note": "Claude Code e Codex via MCP stdio local, Pi por extensão; leitura ligada por padrão, criação de tarefa só por configuração"
+   }
+  ],
+  "community_signals": []
+ },
+ "architecture": {
+  "components": [
+   "backend Go com Next.js embutido",
+   "PostgreSQL",
+   "goals, planner, workers ×N e mainagent (SDK norma)",
+   "grafo de ativos global e grafo de exploração por tarefa",
+   "proxy MITM de gravação de tráfego",
+   "gate de aprovação de ferramentas",
+   "enriquecimento DNS/HTTP assíncrono",
+   "MCP, skills, memória e relatório",
+   "agente de reteste de vulnerabilidades"
+  ],
+  "models_providers": [
+   "Anthropic",
+   "OpenAI e OpenAI Responses",
+   "modelos de configuração GLM-5.3 (Z.ai)",
+   "Ollama nativo sem chave",
+   "ponte OpenCode SDK",
+   "URL e proxy customizados"
+  ],
+  "agent_design": "multiagente orientado a eventos com lista de tarefas compartilhada do planner para manter a cadeia de ataque estável entre rodadas",
+  "tool_surface": [
+   "Bash e HTTP com rastreio completo",
+   "WebFetch e busca web do agente",
+   "nmap, curl, ripgrep e Playwright na imagem",
+   "MCP remoto (HTTP ou SSE)"
+  ],
+  "default_ports": [
+   "8787 (console e API)",
+   "8788 (proxy de gravação)",
+   "5173 (frontend em desenvolvimento)"
+  ],
+  "auth_model": "Senha do administrador definida em /setup; JWT; autenticação fail-closed portada do ARTEX; usuário de login legado 'ARTEX' mantido por compatibilidade.",
+  "deployment": [
+   "install.sh (Docker ou build local)",
+   "Docker Compose",
+   "binários por plataforma com supervisor start.sh",
+   "build do código-fonte"
+  ],
+  "notes": "O README diz que o escopo de empresa ou tarefa é orientação no prompt e filtro de registro de ativos, não fronteira de rede: por padrão só há regras embutidas contra comandos destrutivos, e a fronteira real exige firewall ou proxy externo. Workers por tarefa: 3 por padrão."
+ },
+ "artefacts": [
+  {
+   "kind": "port",
+   "value": "8787/tcp (console) e 8788/tcp (proxy)",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-GH-SCOPEWEAVER"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "scopeweaver-enrich/1.0",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-ARTEX-2026-12"
+   ]
+  },
+  {
+   "kind": "env-var",
+   "value": "SCOPEWEAVER_* com fallback ARTEX_*; banco e usuário padrão 'artex'",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-GH-SCOPEWEAVER"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "binário scopeweaver com scopeweaver.old e scopeweaver.failed ao lado; pacote scopeweaver-<versão>-<os>-<arch>.zip",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-GH-SCOPEWEAVER"
+   ]
+  },
+  {
+   "kind": "image",
+   "value": "ghcr.io/cskwork/scopeweaver",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-GH-SCOPEWEAVER"
+   ]
+  }
+ ],
+ "exposure_notes": "ScopeWeaver não tem entrada própria em data/exposure. O rastreador o conta como cluster do ARTEX (cerca de 276 hosts em 02/12) e a Spectrum o cita entre os consoles renomeados que a busca pelo título padrão do ARTEX não pega. Host exposto mostra implantação, não intenção.",
+ "threat_profile": {
+  "observed_users": [
+   {
+    "ref": "INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ]
+   }
+  ],
+  "motivations": [
+   "financeira (sistemas de pagamento que liberam saques sem aprovação humana)"
+  ],
+  "sectors": [
+   "pagamentos"
+  ],
+  "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+  "evidence_class": "relato de fornecedor",
+  "summary": "A SpyCloud descreve um operador russófono, 'R', cuja instância ScopeWeaver buscava sistemas de pagamento que pagam sem aprovação humana e achava pontos de entrada de forma passiva, por documentação de saques, logs abertos e coleções públicas do Postman. O mesmo operador invadiu o servidor ARTEX de outro operador; a fonte não diz que isso foi feito com o ScopeWeaver."
+ },
+ "diamond": {
+  "adversary": {
+   "text": "Operador russófono chamado 'R' pela SpyCloud; sem designação nem nexo.",
+   "refs": [
+    "INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12",
+     "admiralty": "B2"
+    }
+   ]
+  },
+  "capability": {
+   "text": "Pentest multiagente do ARTEX com reteste, sincronização ScopeSentry e integração com agentes de código.",
+   "refs": [
+    "TOOL-SCOPEWEAVER"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-GH-SCOPEWEAVER",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-GH-SCOPEWEAVER-SYNC",
+     "admiralty": "B2"
+    }
+   ]
+  },
+  "infrastructure": {
+   "text": "Consoles ScopeWeaver expostos contados como cluster do ARTEX; nenhum ligado a uma operação específica.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-OA-AGENT-ARTEX-2026-12",
+     "admiralty": "C3"
+    },
+    {
+     "source_id": "SRC-SPECTRUM-SWARM-CHASING",
+     "admiralty": "B2"
+    }
+   ]
+  },
+  "victim": {
+   "text": "Sistemas de pagamento visados pela tarefa de 'R'; vítimas não nomeadas.",
+   "refs": [
+    "INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12",
+     "admiralty": "B2"
+    }
+   ]
+  },
+  "socio_political": "O README proíbe qualquer teste contra sistema online, mesmo autorizado; o uso relatado é criminoso e com fim financeiro.",
+  "technological": "Go, Next.js, PostgreSQL, SDK norma, proxy MITM, MCP."
+ },
+ "ttps": [
+  {
+   "phase": "recon",
+   "text": "Busca passiva de pontos de entrada em documentação de saques, logs abertos e coleções públicas do Postman.",
+   "attack": [
+    "T1593"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+   ]
+  },
+  {
+   "phase": "recon",
+   "text": "Varredura e enumeração de ativos web (capacidade documentada; nmap e Playwright na imagem).",
+   "attack": [
+    "T1595.002"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-SCOPEWEAVER"
+   ]
+  },
+  {
+   "phase": "discovery",
+   "text": "Importação de ativos de uma instância ScopeSentry por API para o grafo de ativos.",
+   "attack": [
+    "T1590"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-SCOPEWEAVER",
+    "SRC-GH-SCOPEWEAVER-SYNC"
+   ]
+  }
+ ],
+ "threat_model": {
+  "as_attacker_capability": [
+   {
+    "scenario": "Operador usa ScopeWeaver para mapear e testar APIs de pagamento a partir de documentação e coleções públicas.",
+    "preconditions": "Documentação ou coleções de API públicas; logs ou endpoints de depuração abertos.",
+    "impact": "Descoberta rápida de fluxos de pagamento frágeis e de segredos expostos.",
+    "likelihood": "chance equilibrada",
+    "confidence": "baixa",
+    "mitigations": [
+     "Revisar coleções Postman e documentação públicas em busca de segredos e endpoints internos",
+     "Fechar logs e páginas de depuração expostos (DET-AI-065)",
+     "Aprovação humana em saques acima de limite"
+    ]
+   }
+  ],
+  "if_deployed_internally": [
+   {
+    "risk": "Console exposto à internet deixa terceiros verem alvos, achados, tráfego gravado e chaves de provedor LLM.",
+    "stride": "I",
+    "mitigation": "Ligar a 8787 e a 8788 só em loopback, VPN ou túnel; autenticação forte; inventário de consoles (DET-AI-052)."
+   },
+   {
+    "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+    "stride": "E",
+    "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso ou firewall) e aprovação humana antes de exploração."
+   },
+   {
+    "risk": "Sem trilha de auditoria externa não se reconstrói o que o agente fez.",
+    "stride": "R",
+    "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+   },
+   {
+    "risk": "Adaptador MCP permite que um agente de código crie tarefas de ataque se a criação for habilitada.",
+    "stride": "E",
+    "mitigation": "Manter criação de tarefas desligada no adaptador e revisar configs MCP (DET-AI-025)."
+   }
+  ],
+  "abuse_of_the_agent": [
+   {
+    "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código, documentação) redireciona o agente ou vaza contexto.",
+    "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 e DET-AI-064 do lado do alvo."
+   },
+   {
+    "risk": "Roubo das chaves de API de LLM e das credenciais de alvo guardadas pela ferramenta.",
+    "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+   }
+  ]
+ },
+ "hunting": [
+  {
+   "hypothesis": "Um derivado do ARTEX chamado ScopeWeaver sonda nossas aplicações.",
+   "data_sources": [
+    "logs de WAF e proxy reverso"
+   ],
+   "logic": "User agent scopeweaver-enrich/1.0 e rajadas de requisições de enriquecimento DNS/HTTP da mesma origem.",
+   "existing_detections": [
+    "DET-AI-048"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Pentests contratados; o user agent pode mudar entre versões."
+  },
+  {
+   "hypothesis": "Há um console ScopeWeaver na nossa rede fora de engajamento aprovado.",
+   "data_sources": [
+    "varredura de ativos",
+    "inventário de contêineres e binários"
+   ],
+   "logic": "Procurar a 8787 e 8788, a imagem ghcr.io/cskwork/scopeweaver, binário scopeweaver e banco 'artex'.",
+   "existing_detections": [
+    "DET-AI-052"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Laboratórios de pesquisa."
+  },
+  {
+   "hypothesis": "Nossa plataforma ScopeSentry entrega alvos a um console de agentes.",
+   "data_sources": [
+    "logs de API do ScopeSentry"
+   ],
+   "logic": "Leituras em massa por chave de API seguidas de atividade de varredura nos mesmos ativos.",
+   "existing_detections": [
+    "DET-AI-058"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Integrações legítimas de inventário."
+  }
+ ],
+ "judgments": [
+  {
+   "statement": "Pelo menos um operador criminoso usou ScopeWeaver contra sistemas de pagamento.",
+   "probability": "provável",
+   "confidence": "média",
+   "basis": "Relato primário da SpyCloud com acesso ao servidor do operador; fonte única.",
+   "source_ids": [
+    "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+   ]
+  },
+  {
+   "statement": "A maior parte do que se publica sobre 'ScopeWeaver' descreve o ARTEX e não o derivado.",
+   "probability": "muito provável",
+   "confidence": "média",
+   "basis": "A própria Sekoia avisa que as entradas marcam ScopeWeaver junto do ARTEX.",
+   "source_ids": [
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "Vítimas da tarefa de pagamentos.",
+   "pir": "Quais processadores foram visados e houve saque?"
+  },
+  {
+   "gap": "Atividade do repositório.",
+   "pir": "Qual a data do último commit e há releases publicadas?"
+  },
+  {
+   "gap": "Série própria de exposição.",
+   "pir": "Quantos consoles ScopeWeaver estão ativos, separados do ARTEX?"
+  }
+ ],
+ "source_ids": [
+  "SRC-GH-SCOPEWEAVER",
+  "SRC-GH-SCOPEWEAVER-SYNC",
+  "SRC-OA-AGENT-ARTEX-2026-12",
+  "SRC-OPSWAT-AOF-2026-12",
+  "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+  "SRC-SPECTRUM-SWARM-CHASING",
+  "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+ ]
+}

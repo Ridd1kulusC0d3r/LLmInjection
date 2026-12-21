@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "slug": "cain-agent",
+    "name": "cain-agent",
+    "tool_id": "TOOL-CAIN-AGENT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente de pentest agêntico (CLI)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README lido no original em 2026-12-21; datas pela página de commits. Nada executado."
+  },
+  "bluf_pt": "cain-agent (cdxiaodong, Apache-2.0) é um agente de pentest em Python sobre o Claude Agent SDK, com backend alternativo 'pi' para OpenAI, Gemini, DeepSeek e OpenRouter. Um orquestrador determinístico conduz as fases recon, teste e relatório; um hook PreToolUse bloqueia alvos fora do scope.yaml e o conjunto de ferramentas recusa escrita, exploração e persistência. Tem módulo de nuvem (armazenamento e IAM em AWS, Azure, GCP e nuvens chinesas, SSRF de metadados). Não há evidência de uso malicioso; o último commit visto é de 14/10/2026.",
+  "bluf_en": "cain-agent (cdxiaodong, Apache-2.0) is a Python pentest agent on the Claude Agent SDK, with an alternative 'pi' backend for OpenAI, Gemini, DeepSeek and OpenRouter. A deterministic orchestrator runs recon, test and report stages; a PreToolUse hook blocks targets outside scope.yaml and the toolchain rejects write, exploit and persist operations. It has a cloud module (storage and IAM checks across AWS, Azure, GCP and Chinese clouds, metadata SSRF). There is no evidence of malicious use; the last commit seen is from 2026-10-14.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/cdxiaodong/cain-agent",
+        "kind": "repo"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": [
+      "Python",
+      "TypeScript (ponte pi, Node.js 20+)"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-10-14",
+    "maintainer": "cdxiaodong (handle)",
+    "status": "ativo (sem commits desde 2026-10-14)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 967,
+      "forks": 214,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21; GitGuardian registrou 946 estrelas e último push em 2026-10-14"
+    },
+    "timeline": [
+      {
+        "date": "2026-10-14",
+        "event": "Último commit visto na página de commits.",
+        "source_ids": [
+          "SRC-GH-CAIN-AGENT",
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-09",
+        "event": "GitGuardian lista o projeto na família 'network kill chain'; 66 playbooks que o carregador não lê e biblioteca de nuvem que nenhum agente chama.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inclui cain-agent no inventário de AOFs como CLI/harness.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "sdk",
+        "name": "claude-agent-sdk",
+        "note": "backend padrão 'claude'"
+      },
+      {
+        "kind": "sdk",
+        "name": "pi (toolchain/pi)",
+        "note": "backend opcional multi-provedor via Node.js"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Listado sem descrição e sem uso malicioso relatado",
+        "where": "Sekoia AI Threat Watch",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "scope bootstrap (scope.yaml)",
+      "máquina de estados do orquestrador",
+      "handlers de recon, teste e relatório",
+      "executor SDK com divisão Planner/Executor",
+      "pipeline de achados com sessões separadas de finder e validator",
+      "módulo de nuvem",
+      "executor de benchmark e range vulnerável em Terraform"
+    ],
+    "models_providers": [
+      "Claude (Claude Agent SDK, padrão)",
+      "OpenAI, Gemini, DeepSeek e OpenRouter via backend pi",
+      "gateway compatível com Anthropic Messages"
+    ],
+    "agent_design": "orquestrador determinístico com agente por fase; roteamento de modelo por fase",
+    "tool_surface": [
+      "46 ferramentas embutidas (não nomeadas no README) com lista de flags perigosas",
+      "armazenamento de nuvem (S3, Azure Blob, GCS, OSS, COS, OBS)",
+      "IAM (AWS, Tencent CAM, Aliyun RAM)",
+      "RBAC de Kubernetes e imagens Docker",
+      "SSRF de metadados em sete provedores"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; chaves de provedor por variáveis de ambiente; o README pede credenciais somente leitura e redige credenciais antes de persistir.",
+    "deployment": [
+      "pip/uv (pip install -e .)",
+      "Dockerfile"
+    ],
+    "notes": "Estado em arquivos no workspace, permitindo retomar após falha; evidência persistida só como hash."
+  },
+  "artefacts": [
+    {
+      "kind": "process",
+      "value": "cain-agent run --target",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CAIN-AGENT"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "scope.yaml no workspace do run",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-CAIN-AGENT"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta; não há contagem de exposição a juntar. Não abre porta de serviço; GitGuardian não achou listener.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Os controles de escopo e somente leitura estão no código, mas podem ser removidos por quem fizer fork."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Avaliação autônoma de web e nuvem com ferramentas somente leitura e gate de escopo por hook.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CAIN-AGENT",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "Claude Agent SDK, pi, Python, SDKs de nuvem."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento e varredura de aplicações web (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CAIN-AGENT"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Enumeração de buckets, IAM e RBAC em nuvens públicas (capacidade documentada).",
+      "attack": [
+        "T1619",
+        "T1580"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CAIN-AGENT"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Teste de SSRF contra serviços de metadados de nuvem (capacidade documentada).",
+      "attack": [
+        "T1552.005"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CAIN-AGENT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa cain-agent para reconhecimento e exploração automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura web e de auditoria de nuvem; o desenho somente leitura limita o dano se não for alterado.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Credenciais de nuvem fornecidas ao agente ficam ao alcance do modelo e do workspace.",
+        "stride": "I",
+        "mitigation": "Usar papéis somente leitura dedicados e de curta duração; isolar o workspace."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de cain-agent no nosso espaço de endereços, em estações ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o processo 'cain-agent run' e workspaces com scope.yaml em estações e runners de CI; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Credenciais de nuvem internas estão sendo usadas por um agente para enumerar armazenamento e IAM em massa.",
+      "data_sources": [
+        "CloudTrail, Azure Activity, GCP Audit",
+        "logs de IAM"
+      ],
+      "logic": "Picos de List*/Get* em armazenamento e IAM a partir de uma mesma identidade em janela curta, sem engajamento aprovado.",
+      "existing_detections": [
+        "DET-AI-058"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Ferramentas de CSPM e auditorias de nuvem legítimas."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "cain-agent não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "GitGuardian e Sekoia não relatam uso hostil; nenhuma fonte primária o cita.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "O gate de escopo e o conjunto somente leitura reduzem o valor do projeto para operações hostis sem modificação.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "Controles descritos no README; não testados.",
+      "source_ids": [
+        "SRC-GH-CAIN-AGENT"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Lista das 46 ferramentas embutidas.",
+      "pir": "Quais binários o agente chama e com que assinatura de tráfego?"
+    },
+    {
+      "gap": "Marca no tráfego.",
+      "pir": "As ferramentas usam User-Agent próprio?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CAIN-AGENT",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

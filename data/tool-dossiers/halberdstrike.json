@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "slug": "halberdstrike",
+    "name": "HalberdStrike",
+    "tool_id": "TOOL-HALBERDSTRIKE",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "framework de pentest agêntico derivado do PenTestGPT",
+    "dual_use": true,
+    "malicious_use_evidence": "confirmada",
+    "tlp": "CLEAR",
+    "analyst_note": "Uso malicioso confirmado por fonte única de fornecedor (Acronis TRU, 2026-11-04), que leu mais de 90 mil arquivos recuperados do operador BOSSAI. O relatório não diz que o operador escreveu a ferramenta; trata-a como projeto público de outro autor. README e LICENSE lidos como texto em raw.githubusercontent.com em 2026-12-21; nada foi executado. A Sekoia tem uma entrada, derivada do mesmo relatório."
+  },
+  "bluf_pt": "HalberdStrike (kuaiyelink, GPLv3) é uma ferramenta Python derivada do PenTestGPT com três módulos LLM (raciocínio, geração, parsing), árvore de tarefas e dashboard Flask. A Acronis documentou o operador BOSSAI usando-a como camada de varredura em pelo menos 20 projetos, incluindo um portal de serviços de emergência de Taiwan, com escopo desligado e autoaprovação de todos os riscos. Os relatórios alimentavam outros agentes para exploração. Muitos achados eram falsos.",
+  "bluf_en": "HalberdStrike (kuaiyelink, GPLv3) is a Python tool derived from PenTestGPT with three LLM modules (reasoning, generation, parsing), a task tree and a Flask dashboard. Acronis documented the BOSSAI operator using it as a scanning layer in at least 20 projects, including a Taiwanese emergency-services portal, with scope enforcement disabled and all risk tiers auto-approved. Its reports fed other agents for exploitation. Many findings were false.",
+  "identity": {
+    "aliases": [
+      "快页佚名实验室 HalberdStrike"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/kuaiyelink/HalberdStrike",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/GreyDGL/PentestGPT",
+        "kind": "inspiração (PenTestGPT)"
+      }
+    ],
+    "license": "GPL-3.0",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "kuaiyelink (handle), associado ao 快页佚名实验室 (Kuaiye Anonymous Labs)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-04",
+        "event": "Acronis TRU publica o relatório BOSSAI: HalberdStrike usado como camada de varredura em pelo menos 20 projetos.",
+        "source_ids": [
+          "SRC-ACRONIS-BOSSAI-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "event": "Sekoia AI Threat Watch registra uma entrada para HalberdStrike a partir do relatório da Acronis.",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "framework",
+        "name": "PenTestGPT",
+        "note": "base conceitual declarada no README"
+      },
+      {
+        "kind": "tool",
+        "name": "Hermes Agent, Cursor",
+        "note": "na campanha BOSSAI, recebiam os relatórios do HalberdStrike para exploração (Acronis)"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "Orchestrator",
+      "módulo de raciocínio",
+      "módulo de geração de comandos",
+      "módulo de parsing",
+      "árvore de tarefas PTT com UCB1",
+      "validador de comando e escopo",
+      "CommandRunner",
+      "SQLite e JSON",
+      "dashboard Flask com SSE"
+    ],
+    "models_providers": [
+      "APIs compatíveis com OpenAI (GPT-4o, DeepSeek, Claude citados)",
+      "Ollama local"
+    ],
+    "agent_design": "três módulos LLM com contextos separados sobre uma árvore de tarefas",
+    "tool_surface": [
+      "nmap",
+      "gobuster",
+      "nikto",
+      "sqlmap",
+      "hydra",
+      "metasploit",
+      "searchsploit"
+    ],
+    "default_ports": [
+      "5000 (dashboard Flask, exemplo do README)"
+    ],
+    "auth_model": "Nenhuma autenticação do dashboard descrita no README; aprovação por nível de risco, com 'low' autoaprovado por padrão.",
+    "deployment": [
+      "Python 3.10+ a partir do código, Kali recomendado"
+    ],
+    "notes": "Escopo (network_scope_enforcement) e níveis de autoaprovação ficam em config.yaml e podem ser desligados; foi o que a Acronis observou."
+  },
+  "artefacts": [
+    {
+      "kind": "port",
+      "value": "5000/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-HALBERDSTRIKE"
+      ]
+    },
+    {
+      "kind": "file-path",
+      "value": "data/halberdstrike.db, config/config.yaml",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-HALBERDSTRIKE"
+      ]
+    },
+    {
+      "kind": "command-line",
+      "value": "python -m src.main web / start / interactive (prompt 'halberdstrike >')",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-HALBERDSTRIKE"
+      ]
+    },
+    {
+      "kind": "config",
+      "value": "network_scope_enforcement: false com auto_approve_risk_levels contendo todos os níveis",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-HALBERDSTRIKE",
+        "SRC-ACRONIS-BOSSAI-2026-11"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem série de exposição no rastreador usado pelo repositório. O dashboard Flask não tem título ou porta específicos documentados; a porta 5000 é genérica.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "BOSSAI (operador único, sem identificação pública no relatório)",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-ACRONIS-BOSSAI-2026-11"
+        ]
+      }
+    ],
+    "motivations": [
+      "roubo de dados (dados médicos e PII na campanha, segundo a Acronis)"
+    ],
+    "sectors": [
+      "serviços de emergência (Taiwan)",
+      "sites comerciais (mais de 50, setor não informado)"
+    ],
+    "geography": "Taiwan entre os alvos varridos pelo HalberdStrike; a campanha cobriu onze países. Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "A Acronis documentou o HalberdStrike como camada de reconhecimento e varredura da malha BOSSAI, com escopo desligado. Nenhuma invasão confirmada é atribuída à ferramenta em si; as invasões confirmadas da campanha (universidades e serviços de emergência) foram feitas por outros agentes alimentados pelos seus relatórios."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Operador BOSSAI, um só operador segundo a Acronis; não é o autor declarado da ferramenta.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-ACRONIS-BOSSAI-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Varredura e mapeamento de superfície guiados por LLM local, com Kali; saída frequentemente falsa (CVEs inventados, mais da metade dos achados graves errados).",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-ACRONIS-BOSSAI-2026-11",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GH-HALBERDSTRIKE",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Ambiente do operador recuperado pela Acronis (logs de orquestração e conversas de agentes); LLM local open-source. Nenhum indicador reproduzido aqui.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-ACRONIS-BOSSAI-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Portal de serviços de emergência em Taiwan e mais de 50 sites comerciais varridos; sem invasão atribuída à ferramenta.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-ACRONIS-BOSSAI-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "socio_political": "Projeto aberto em chinês, publicado para teste autorizado, reaproveitado por um operador criminoso como peça de uma malha de 12 agentes.",
+    "technological": "PenTestGPT, Flask, Ollama ou APIs OpenAI, Kali."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Mapeamento de superfície e varredura de vulnerabilidades em pelo menos 20 projetos (observado pela Acronis).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ACRONIS-BOSSAI-2026-11"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração web com sqlmap e metasploit (capacidade documentada; na campanha a exploração coube a outros agentes).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HALBERDSTRIKE",
+        "SRC-ACRONIS-BOSSAI-2026-11"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Força bruta com hydra (capacidade documentada).",
+      "attack": [
+        "T1110"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HALBERDSTRIKE"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador encadeia HalberdStrike como camada de varredura que entrega relatórios a agentes de exploração.",
+        "preconditions": "LLM local ou API, Kali e alvos web alcançáveis; escopo desligado na configuração.",
+        "impact": "Varredura em escala de muitos alvos; achados ruidosos e falsos reduzem a eficácia, mas o tráfego ainda chega.",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura e impressões de frameworks agênticos (DET-AI-036, DET-AI-048)",
+          "Correlacionar varredura seguida de exploração vinda de origens diferentes"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console ou endpoint de controle exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM, ou dirijam o agente.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de HalberdStrike no nosso espaço de endereços, estações ou nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "varredura de ativos externos e internos",
+        "EDR (linha de comando)"
+      ],
+      "logic": "Procurar halberdstrike.db, config.yaml com network_scope_enforcement desligado e processos 'python -m src.main web'; cruzar com engajamentos aprovados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Nossos portais públicos foram varridos por uma malha agêntica em que um scanner entrega achados a outro agente.",
+      "data_sources": [
+        "logs de WAF e servidor web",
+        "NetFlow"
+      ],
+      "logic": "Buscar sequências nikto/gobuster/sqlmap seguidas, horas depois, de tentativas de exploração das mesmas URLs vindas de outra origem.",
+      "existing_detections": [
+        "DET-AI-048",
+        "DET-AI-065"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Scanners de bug bounty e ASM comerciais."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "O operador BOSSAI usou o HalberdStrike para reconhecimento em ataques reais.",
+      "probability": "quase certo",
+      "confidence": "média",
+      "basis": "A Acronis descreve uso em pelo menos 20 projetos a partir de arquivos recuperados do operador; fonte única.",
+      "source_ids": [
+        "SRC-ACRONIS-BOSSAI-2026-11"
+      ]
+    },
+    {
+      "statement": "O autor do HalberdStrike não é o operador BOSSAI.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "A Acronis atribui o desenvolvimento a outro usuário e não afirma ligação com o operador.",
+      "source_ids": [
+        "SRC-ACRONIS-BOSSAI-2026-11",
+        "SRC-GH-HALBERDSTRIKE"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Data de publicação e métricas do repositório.",
+      "pir": "Quando o repositório foi criado e quantos forks tem?"
+    },
+    {
+      "gap": "Outros usuários.",
+      "pir": "Outros operadores usam HalberdStrike além do BOSSAI?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-HALBERDSTRIKE",
+    "SRC-ACRONIS-BOSSAI-2026-11",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

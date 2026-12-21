@@ -1,0 +1,337 @@
+{
+  "meta": {
+    "slug": "cyber-harness",
+    "name": "cyber-harness",
+    "tool_id": "TOOL-CYBER-HARNESS",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "harness agêntico de segurança (CLI e hub web)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README lido no original em 2026-12-21; datas pela página de commits. Nada executado."
+  },
+  "bluf_pt": "cyber-harness (chainreactors, AGPL-3.0) é um harness de agente em Go, binário único, que monta raciocínio do modelo, ferramentas e observação por extensões. Tem três entradas: cyber-scan (varredura, roteamento por proxy, recon passivo, crawler, navegador), cyber-audit (auditoria de código-fonte e binários) e um hub web (127.0.0.1:8080, token) que coordena nós de execução distribuídos lançados por um comando de uma linha. Não há evidência de uso malicioso. GitGuardian achou páginas expostas com o marcador 'cyber-theme'.",
+  "bluf_en": "cyber-harness (chainreactors, AGPL-3.0) is a single-binary Go agent harness that assembles model reasoning, tools and observation through extensions. It has three entry points: cyber-scan (scanning, proxy routing, passive recon, crawling, browser), cyber-audit (source and binary audits) and a web hub (127.0.0.1:8080, token) that coordinates distributed execution nodes started by a one-line command. There is no evidence of malicious use. GitGuardian found exposed pages carrying the 'cyber-theme' marker.",
+  "identity": {
+    "aliases": [
+      "cyber-scan",
+      "cyber-audit"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/chainreactors/cyber-harness",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Go"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-12-19",
+    "maintainer": "chainreactors (org)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 521,
+      "forks": 103,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21; GitGuardian registrou 384 estrelas em 2026-11; OPSWAT, 443 em 30/11-01/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-09",
+        "event": "GitGuardian classifica como harness; Shodan com 75 páginas com 'cyber-theme' e 4 por título mais HTML.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inclui cyber-harness no inventário de AOFs como CLI/harness.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-19",
+        "event": "Último commit visto na página de commits.",
+        "source_ids": [
+          "SRC-GH-CYBER-HARNESS"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "binary",
+        "name": "cyber-scan / cyber-audit / agent",
+        "note": "alvos de build no Makefile, CGO desligado"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Listado como harness sobre agente de código, sem uso malicioso relatado",
+        "where": "Sekoia AI Threat Watch",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "cyber-scan",
+      "cyber-audit",
+      "hub web cyber-harness",
+      "agent local mínimo (arquivos, terminal, Skills, subagentes)",
+      "gravação nativa opcional"
+    ],
+    "models_providers": [
+      "provedor compatível com OpenAI (exemplo com endpoint DeepSeek)",
+      "provedor compatível com Anthropic"
+    ],
+    "agent_design": "agente escolhe chamadas de ferramenta; o pipeline de varredura escolhe trabalho por regras e eventos",
+    "tool_surface": [
+      "scanners",
+      "roteamento por proxy",
+      "recon passivo",
+      "crawler",
+      "automação de navegador",
+      "auditoria de código e binários"
+    ],
+    "default_ports": [
+      "8080 (hub web, em 127.0.0.1 no exemplo)"
+    ],
+    "auth_model": "Hub com token ou chave de acesso; nós se conectam com uma server-url que embute a chave.",
+    "deployment": [
+      "binários em GitHub Releases",
+      "build com Make (Go 1.26)"
+    ],
+    "notes": "O Quick Connect gera um comando que baixa e inicia um nó de varredura ou auditoria; README em inglês, guias principalmente em chinês."
+  },
+  "artefacts": [
+    {
+      "kind": "html",
+      "value": "cyber-theme",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8080/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-CYBER-HARNESS"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.cyber/cyber.yaml",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CYBER-HARNESS"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "CYBER_API_KEY",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CYBER-HARNESS"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta; não há contagem de exposição a juntar. GitGuardian contou 75 páginas com o marcador 'cyber-theme' no Shodan (4 por título mais HTML); o marcador pode colidir com outros temas web.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. A arquitetura de nós distribuídos coordenados por um hub é a característica a vigiar."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Varredura, recon passivo e auditoria de código guiados por agente, com nós distribuídos.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CYBER-HARNESS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Hubs web expostos segundo GitGuardian; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GITGUARDIAN-BEYOND-ARTEX",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo de um coletivo que publica outras ferramentas de segurança; não há contexto de campanha.",
+    "technological": "Go, extensões, hub web, LLM compatível com OpenAI ou Anthropic."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura ativa e crawler (capacidade documentada).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CYBER-HARNESS"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Reconhecimento passivo (capacidade documentada).",
+      "attack": [
+        "T1596"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CYBER-HARNESS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa cyber-harness para reconhecimento e exploração automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Varredura distribuída por vários nós coordenados, o que dispersa a origem do tráfego.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Hub web exposto fora de loopback revela sessões, artefatos e a chave que conecta nós.",
+        "stride": "I",
+        "mitigation": "Manter o hub em loopback ou VPN; trocar o token; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de cyber-harness no nosso espaço de endereços, em estações ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o marcador 'cyber-theme' em respostas HTTP, os binários cyber-scan, cyber-audit e cyber-harness e o arquivo ~/.cyber/cyber.yaml; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Um nó de varredura foi iniciado por comando de uma linha numa máquina interna e responde a um hub externo.",
+      "data_sources": [
+        "EDR (linha de comando)",
+        "logs de proxy e DNS"
+      ],
+      "logic": "Download seguido de execução de binário cyber-scan ou cyber-audit com server-url apontando para fora da empresa.",
+      "existing_detections": [
+        "DET-AI-058"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Equipes de segurança internas que usam a ferramenta."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "cyber-harness não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "GitGuardian e Sekoia não relatam uso hostil; nenhuma fonte primária o cita.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "Hubs expostos indicam implantações acessíveis, não operações hostis.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Contagem do Shodan por marcador genérico; sem atribuição.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Catálogo completo de ferramentas e extensões.",
+      "pir": "Que scanners o cyber-scan embute e com que User-Agent?"
+    },
+    {
+      "gap": "Título HTTP e favicon do hub.",
+      "pir": "Há impressão digital mais específica que 'cyber-theme'?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CYBER-HARNESS",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

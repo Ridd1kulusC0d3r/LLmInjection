@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "slug": "vigilo",
+    "name": "Vigilo",
+    "tool_id": "TOOL-VIGILO",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "plataforma de avaliação de segurança agêntica (defensiva, CERT-EU)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e LICENSE lidos como texto em raw.githubusercontent.com e anúncio no blog do CERT-EU lidos em 2026-12-21; nada foi executado. A OPSWAT inclui o Vigilo no inventário como 'assessment platform' e exemplo de uso autorizado. É ferramenta defensiva; o dossiê existe porque o inventário a conta."
+  },
+  "bluf_pt": "Vigilo é a plataforma do CERT-EU, lançada em 2026-11-13 sob EUPL-1.2, em que agentes LLM revisam código (white-box, com prova contra cópia em execução e patches) ou avaliam uma aplicação em execução (grey-box). No grey-box, escopo, IP e métodos destrutivos são barrados pelo motor, fora do modelo. É exemplo de uso autorizado, não ameaça. Não há evidência de uso malicioso.",
+  "bluf_en": "Vigilo is CERT-EU's platform, released on 2026-11-13 under EUPL-1.2, in which LLM agents review code (white-box, proving findings against a running copy and writing patches) or assess a running application (grey-box). In grey-box mode the engine, not the model, enforces scope, IP policy and blocks destructive methods. It is an example of authorised use, not a threat. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "certeu/vigilo"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/certeu/vigilo",
+        "kind": "repo"
+      }
+    ],
+    "license": "EUPL-1.2",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2026-11-13",
+    "last_activity": "",
+    "maintainer": "CERT-EU (organização GitHub certeu)",
+    "status": "ativo (experimental)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas; OPSWAT reporta 84 estrelas no recorte de 30/11 a 01/12/2026"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-13",
+        "event": "CERT-EU anuncia a abertura do código do Vigilo; cita prova de conceito da ENISA sobre teste de código com modelos de fronteira.",
+        "source_ids": [
+          "SRC-CERTEU-VIGILO-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "Listado no inventário de AOFs da OPSWAT como 'assessment platform'.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "tool",
+        "name": "Temporal",
+        "note": "orquestração de fluxos; servidor dev privado no modo headless"
+      },
+      {
+        "kind": "tool",
+        "name": "bubblewrap",
+        "note": "isola código escrito pelo agente (sem rede, sem arquivos do host)"
+      },
+      {
+        "kind": "tool",
+        "name": "Traefik",
+        "note": "serve a UI por HTTPS no compose completo"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "API",
+      "worker white-box",
+      "greybox-worker",
+      "UI web multiusuário",
+      "PostgreSQL",
+      "Temporal",
+      "ledger de achados append-only",
+      "CLI headless"
+    ],
+    "models_providers": [
+      "Anthropic",
+      "Azure Foundry",
+      "endpoint Codex compatível com OpenAI",
+      "gateway LiteLLM"
+    ],
+    "agent_design": "white-box: agentes paralelos por classe de vulnerabilidade, coordenados por ledger, com crítica adversarial; grey-box: um agente de raciocínio em ciclo observar-hipotetizar-agir-verificar",
+    "tool_surface": [
+      "navegador Playwright",
+      "análise HTTP e API",
+      "inventário de rede (TCP, DNS, TLS)",
+      "analisadores escritos pelo agente em sandbox",
+      "shell no worker white-box"
+    ],
+    "default_ports": [
+      "8080 (compose sem DNS, http://localhost)",
+      "443 (Traefik)"
+    ],
+    "auth_model": "Login com primeiro admin definido no .env, JWT, convites; só dono ou admin redireciona execuções; credenciais de teste cifradas.",
+    "deployment": [
+      "Docker Compose (perfil greybox)",
+      "CLI headless"
+    ],
+    "notes": "No grey-box, cada requisição, DNS e conexão é checada contra o escopo autorizado; PUT, PATCH e DELETE são recusados por padrão. O white-box ainda não isola cada scan."
+  },
+  "artefacts": [
+    {
+      "kind": "env-var",
+      "value": "VIGILO_HOSTNAME, VIGILO_GREYBOX_WEB_ENABLED, VIGILO_EXECUTOR",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-VIGILO"
+      ]
+    },
+    {
+      "kind": "command-line",
+      "value": "python -m src.headless",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-VIGILO"
+      ]
+    }
+  ],
+  "exposure_notes": "Plataforma pensada para ficar atrás de HTTPS com login; sem série de exposição no rastreador usado pelo repositório.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. É ferramenta defensiva publicada por um CERT; o risco relevante é uso indevido de uma cópia, não o projeto."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Revisão de código e avaliação grey-box com prova de achados e guardas de escopo aplicadas pelo motor.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-VIGILO",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-CERTEU-VIGILO-2026-11",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Autohospedado pela organização avaliadora.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Iniciativa de CERT institucional europeu para avaliação dos próprios sistemas; ligada a prova de conceito da ENISA.",
+    "technological": "Temporal, Playwright, bubblewrap, PostgreSQL, Docker, LLMs comerciais."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Descoberta e teste de aplicações e APIs dentro de escopo autorizado (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VIGILO"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Inventário de hosts e serviços num segmento de rede autorizado (capacidade documentada).",
+      "attack": [
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VIGILO"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa uma cópia do Vigilo contra aplicação de terceiros, declarando escopo falso.",
+        "preconditions": "Implantação própria, chave de modelo e contas válidas na aplicação-alvo.",
+        "impact": "Mapeamento de falhas de controle de acesso e configuração; o padrão não destrutivo limita alterações.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)",
+          "Monitorar contas de teste usadas fora do horário previsto"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console ou endpoint de controle exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM, ou dirijam o agente.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agentes white-box rodam no worker com shell e não são isolados por scan; repositório malicioso pode afetar outros scans.",
+        "stride": "T",
+        "mitigation": "Um scan por vez para código não confiável; worker dedicado e descartável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de Vigilo no nosso espaço de endereços, estações ou nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "varredura de ativos externos e internos",
+        "EDR (linha de comando)"
+      ],
+      "logic": "Procurar containers greybox-worker e variáveis VIGILO_*; confirmar que cada alvo grey-box tem autorização registrada.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Vigilo não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato de fornecedor, CERT ou incidente encontrado em busca web em 2026-12-21; o inventário da OPSWAT só lista o projeto.",
+      "source_ids": [
+        "SRC-GH-VIGILO",
+        "SRC-CERTEU-VIGILO-2026-11",
+        "SRC-OPSWAT-AOF-2026-12"
+      ]
+    },
+    {
+      "statement": "Os controles de escopo do grey-box reduzem o valor do Vigilo para uso não autorizado em comparação com frameworks sem guardas.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "O README descreve escopo aplicado no fio, fora do modelo, e bloqueio de métodos destrutivos; não foi testado.",
+      "source_ids": [
+        "SRC-GH-VIGILO"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Uso por terceiros.",
+      "pir": "Quem além do CERT-EU implantou o Vigilo?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-VIGILO",
+    "SRC-CERTEU-VIGILO-2026-11",
+    "SRC-OPSWAT-AOF-2026-12"
+  ]
+}

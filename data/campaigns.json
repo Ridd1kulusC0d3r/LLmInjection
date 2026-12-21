@@ -1808,10 +1808,11 @@
     "first_seen": "2026-11",
     "last_seen": "2026-11",
     "reported": "2026-11-10",
-    "summary": "Per the Cloud Security Alliance's reading of Arctic Wolf Labs (2026-11-10), self-hosted, Chinese-language AntiFox instances on Alibaba Cloud were tied to compromises of internet-facing IIS applications and abuse of valid AWS credentials; in one case hundreds of API calls across a dozen services in about 30 minutes ended in a successful GetSecretValue on a production secret. AntiFox's README calls it secondary development of ARTEX 0.1.1. The Arctic Wolf original was not read.",
+    "summary": "Per the Cloud Security Alliance's reading of Arctic Wolf Labs (2026-11-10), self-hosted, Chinese-language AntiFox instances on Alibaba Cloud were tied to compromises of internet-facing IIS applications and abuse of valid AWS credentials; in one case hundreds of API calls across a dozen services in about 30 minutes ended in a successful GetSecretValue on a production secret. AntiFox's README calls it secondary development of ARTEX 0.1.1. The Arctic Wolf pack alert (2026-11-10) was read in the original on 2026-12-21 and confirms the chain; it gives no victim sector or region and warns that cloud IPs may be reassigned.",
     "source_ids": [
       "SRC-CSA-ANTIFOX",
-      "SRC-BC-ANTIFOX"
+      "SRC-BC-ANTIFOX",
+      "SRC-ARCTICWOLF-ANTIFOX-2026-11"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [

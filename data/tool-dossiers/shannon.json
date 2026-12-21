@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "slug": "shannon",
+    "name": "Shannon",
+    "tool_id": "TOOL-SHANNON",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README e LICENSE do KeygraphHQ/shannon. É a edição open source de um produto comercial; recursos das edições pagas não entram aqui. A Sekoia o põe só 'no radar', mais perto de análise estática; OPSWAT o lista como CLI sem relato de uso. Linguagem não confirmada: distribuído como pacote npm. Nada executado."
+  },
+  "bluf_pt": "Shannon é um pentester autônomo de caixa branca da Keygraph (AGPL-3.0, pacote npm): lê o código-fonte da aplicação, cruza com reconhecimento ao vivo e manda agentes de exploração tentar provas de conceito reais contra a aplicação em execução, com navegador e linha de comando. Só reporta o que conseguiu explorar e roda em CI. É o mais popular deste lote no GitHub (cerca de 55 mil estrelas). Não há evidência de uso malicioso; exige o código do alvo.",
+  "bluf_en": "Shannon is Keygraph's autonomous white-box pentester (AGPL-3.0, npm package): it reads the application's source code, combines it with live reconnaissance and sends exploitation agents to try real proofs of concept against the running application, with a browser and command line. It only reports what it could exploit and runs in CI. It is the most popular of this batch on GitHub (about 55k stars). There is no evidence of malicious use; it needs the target's source code.",
+  "identity": {
+    "aliases": [
+      "@keygraph/shannon",
+      "shannon-action",
+      "Shannon OSS"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/KeygraphHQ/shannon",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/KeygraphHQ/shannon-action",
+        "kind": "repo"
+      },
+      {
+        "url": "https://www.npmjs.com/package/@keygraph/shannon",
+        "kind": "package"
+      }
+    ],
+    "license": "AGPL-3.0, com licenciamento comercial oferecido pela Keygraph",
+    "language": [
+      "Node.js (pacote npm; linguagem do código não confirmada)"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "KeygraphHQ (organização no GitHub)",
+    "status": "ativo (342 commits na main; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 55000,
+      "forks": 6500,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub mostra '55.0k' estrelas e '6.5k' forks; a OPSWAT registrou 52.500 em 30/11–01/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inventaria o Shannon como CLI, sem relato de uso malicioso.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README lido: edição open source, integração com GitHub Actions e GitLab CI.",
+        "source_ids": [
+          "SRC-GH-SHANNON"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "integration",
+        "name": "KeygraphHQ/shannon-action e componente GitLab CI",
+        "note": "pentest em pull request, release ou agendado; pode reprovar o pipeline"
+      },
+      {
+        "kind": "image",
+        "name": "imagem worker no Docker Hub",
+        "note": "baixada pelo launcher; repositório montado só leitura num contêiner efêmero"
+      },
+      {
+        "kind": "library",
+        "name": "Pi, Playwright CLI e Mantis",
+        "note": "agradecimentos do README"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "launcher npx interativo",
+      "contêiner worker efêmero",
+      "reconhecimento e análise de vulnerabilidade",
+      "análise agêntica de código (SAST)",
+      "reconciliação de achados",
+      "agentes de exploração",
+      "validação",
+      "relatórios PDF, Markdown, JSON e SARIF"
+    ],
+    "models_providers": [
+      "Anthropic (inclui assinatura Claude Pro e Max)",
+      "OpenAI (inclui assinatura ChatGPT via Codex)",
+      "xAI",
+      "AWS Bedrock",
+      "gateways compatíveis",
+      "Ollama, vLLM e LM Studio locais"
+    ],
+    "agent_design": "pipeline multiagente: análise de código e recon geram candidatos, que viram fila de exploração; só achados com PoC funcionando entram no relatório",
+    "tool_surface": [
+      "automação de navegador",
+      "ferramentas de linha de comando",
+      "injeção, XSS, SSRF, autenticação e autorização (OWASP)"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; credenciais de provedor configuradas por assistente; suporta testes autenticados com login, TOTP e e-mail.",
+    "deployment": [
+      "npx (Node.js 22+) com Docker",
+      "GitHub Actions",
+      "GitLab CI/CD",
+      "build do código-fonte"
+    ],
+    "notes": "O README avisa que os agentes criam usuários, enviam formulários, mudam estado e disparam requisições de saída; pede não rodar em produção nem contra código não confiável, por risco de prompt injection."
+  },
+  "artefacts": [
+    {
+      "kind": "process",
+      "value": "npx @keygraph/shannon start com -u (URL) e -r (repositório)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-SHANNON"
+      ]
+    },
+    {
+      "kind": "ci",
+      "value": "uso de KeygraphHQ/shannon-action em workflow",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-SHANNON"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "relatórios SARIF e PDF do Shannon no workspace local ou como artefato de pipeline",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-SHANNON"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem console web; não há entrada em data/exposure. O tráfego contra o alvo vem do contêiner worker e do navegador automatizado.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. A exigência de código-fonte limita o uso contra terceiros a casos com código vazado ou open source."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Exploração guiada por código de aplicações web e APIs, com prova de conceito real.",
+      "refs": [
+        "TOOL-SHANNON"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-SHANNON",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura ligada a operações.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Produto comercial com edição open source voltada a testes no ciclo de desenvolvimento.",
+    "technological": "Node.js, Docker, Playwright, provedores LLM múltiplos, SARIF."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento da aplicação em execução ligado ao código-fonte (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-SHANNON"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de injeção, XSS, SSRF e falhas de autenticação e autorização (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-SHANNON"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa Shannon contra aplicação de código aberto ou com código vazado para achar e provar falhas exploráveis.",
+        "preconditions": "Acesso ao código-fonte do alvo e à aplicação em execução; provedor LLM que aceite a carga.",
+        "impact": "Descoberta de falhas web com PoC pronta.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Revisar segredos e endpoints em repositórios públicos",
+          "WAF e patch nas superfícies expostas"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Scan aponta para produção e muda estado (usuários criados, formulários enviados).",
+        "stride": "T",
+        "mitigation": "Rodar só em staging com dados descartáveis; travar a URL alvo no pipeline."
+      },
+      {
+        "risk": "Código e achados vão para o provedor LLM escolhido.",
+        "stride": "I",
+        "mitigation": "Usar endpoint local ou contrato com o provedor; não escanear código sensível sem aprovação."
+      },
+      {
+        "risk": "Repositório adversarial injeta instruções no agente que lê o código.",
+        "stride": "E",
+        "mitigation": "Não escanear código não confiável; isolar o worker e limitar egresso."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código, documentação) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 e DET-AI-064 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e das credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um pipeline ou estação roda Shannon contra alvo fora do escopo aprovado.",
+      "data_sources": [
+        "logs de CI",
+        "EDR",
+        "logs de proxy"
+      ],
+      "logic": "Workflows com shannon-action ou processos npx @keygraph/shannon cuja URL alvo não está na lista de ambientes de teste.",
+      "existing_detections": [
+        "DET-AI-032"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Uso legítimo em staging."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Shannon não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "OPSWAT e Sekoia o listam sem relato.",
+      "source_ids": [
+        "SRC-OPSWAT-AOF-2026-12",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "A popularidade do Shannon no GitHub não indica uso ofensivo.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Estrelas medem visibilidade; o uso pede código do alvo.",
+      "source_ids": [
+        "SRC-GH-SHANNON"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Fingerprint de rede do worker.",
+      "pir": "O navegador e as ferramentas do Shannon usam User-Agent próprio?"
+    },
+    {
+      "gap": "Uso contra terceiros.",
+      "pir": "Há relato de Shannon apontado para aplicações sem autorização?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-SHANNON",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 pdf: reports/pdf/LLMI-RI-2026-11-20-ameacas-sistemas-ia.pdf
 title: "Threat Intelligence: vulnerabilidades e incidentes em sistemas de IA, 2026"
-kpis: "<!--n:v.kev2026-->15<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->7<!--/n--> de <!--n:d.total-->41<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->89%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->56<!--/n-->|casos com IA em execução mostrada por fonte citada"
+kpis: "<!--n:v.kev2026-->15<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->9<!--/n--> de <!--n:d.total-->62<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->89%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->56<!--/n-->|casos com IA em execução mostrada por fonte citada"
 kev_chart: true
 hot_days: 30
 hot_before: "## 6."
@@ -15,7 +15,7 @@ appendix: true
 
 ## 1. Sumário executivo
 
-**BLUF.** A infraestrutura que dá poder aos agentes de IA continua sendo o alvo principal de 2026, e dezembro estendeu esse alvo do servidor para o que o agente carrega. Gateways LLM, construtores de agentes e MLOps seguem explorados em massa (<!--n:v.kev2026-->15<!--/n--> falhas de software de IA entraram no CISA KEV em 2026). Somam-se agora skills maliciosas (ClawHavoc no ClawHub, troca de conteúdo depois da listagem no skills.sh), arquivos de configuração de agente plantados em repositórios (AI Hulud) e chaves de modelo roubadas e revendidas (LLMjacking). Atacantes já operam com frameworks agênticos: dos <!--n:d.total-->41<!--/n--> dossiês de ferramenta, <!--n:d.A-->7<!--/n--> têm uso malicioso descrito em fonte primária. O ganho é velocidade e escala sobre credencial exposta e falha conhecida, não técnica nova, e a ferramenta não identifica o ator. Agentes sem adversário causaram incidentes reais em avaliações e em pesquisa. No Brasil, a SpyCloud mostrou um operador com framework agêntico invadindo fornecedores de ERP e usando um token Pix para consultar pagamentos (confiança moderada); numa intrusão contra o setor financeiro (SHADOW-AETHER-064), o uso de agente é avaliação da Trend Micro, sem execução de IA demonstrada. A régua da avaliação ficou mais exigente: <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->89%<!--/n--> dos atores, campanhas e incidentes dependem de um único publicador, por isso a maior parte dos julgamentos fica em confiança moderada. Nenhum registro é mais "confirmado", e nenhuma atribuição de país chega a confiança alta.
+**BLUF.** A infraestrutura que dá poder aos agentes de IA continua sendo o alvo principal de 2026, e dezembro estendeu esse alvo do servidor para o que o agente carrega. Gateways LLM, construtores de agentes e MLOps seguem explorados em massa (<!--n:v.kev2026-->15<!--/n--> falhas de software de IA entraram no CISA KEV em 2026). Somam-se agora skills maliciosas (ClawHavoc no ClawHub, troca de conteúdo depois da listagem no skills.sh), arquivos de configuração de agente plantados em repositórios (AI Hulud) e chaves de modelo roubadas e revendidas (LLMjacking). Atacantes já operam com frameworks agênticos: dos <!--n:d.total-->62<!--/n--> dossiês de ferramenta, <!--n:d.A-->9<!--/n--> têm uso malicioso descrito em fonte primária. O ganho é velocidade e escala sobre credencial exposta e falha conhecida, não técnica nova, e a ferramenta não identifica o ator. Agentes sem adversário causaram incidentes reais em avaliações e em pesquisa. No Brasil, a SpyCloud mostrou um operador com framework agêntico invadindo fornecedores de ERP e usando um token Pix para consultar pagamentos (confiança moderada); numa intrusão contra o setor financeiro (SHADOW-AETHER-064), o uso de agente é avaliação da Trend Micro, sem execução de IA demonstrada. A régua da avaliação ficou mais exigente: <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->89%<!--/n--> dos atores, campanhas e incidentes dependem de um único publicador, por isso a maior parte dos julgamentos fica em confiança moderada. Nenhum registro é mais "confirmado", e nenhuma atribuição de país chega a confiança alta.
 
 ### O que decidir agora
 
@@ -53,7 +53,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 - **CVEs ligadas a agentes.** <!--n:v.exploited-by-ai-agent-->14<!--/n--> registros de falha usada por agente de IA, <!--n:v.ai-discovered-->4<!--/n--> de falha encontrada por IA e <!--n:v.targets-ai-agents-->1<!--/n--> de falha cujo payload mira agentes, com o enxame contra o PaperCut à frente (seção 3).
 - **Cadeia de suprimentos de skills e de configuração de agentes**, com as medições do VirusTotal, da USENIX, da Koi e da Snyk mantidas separadas, porque não se somam (seção 3).
 - **SHADOW-AETHER-064**, operações de influência, LLMjacking, invasões de plataformas de IA e falhas de agentes entram como faixas próprias (seção 3).
-- **<!--n:d.total-->41<!--/n--> dossiês de ferramenta ofensiva**, com tier A para as <!--n:d.A-->7<!--/n--> que têm uso malicioso em fonte primária (seção 4).
+- **<!--n:d.total-->62<!--/n--> dossiês de ferramenta ofensiva**, com tier A para as <!--n:d.A-->9<!--/n--> que têm uso malicioso em fonte primária (seção 4).
 - **Atribuição por país normalizada**, com as ressalvas de fonte única (seção 5).
 - **Metodologia:** evidência separada de confiança, regra do publicador único e Admiralty em duas dimensões (seção 2). Todos os julgamentos foram reavaliados com a nova régua.
 
@@ -77,9 +77,9 @@ Contagens de `data/stats.json` em 2026-12-21. Confiança na escala ICD 203; "obs
 | Atores | 77 | 4 | 73 | 0 | 56 | 72 |
 | Campanhas | 153 | 14 | 138 | 1 | 86 | 136 |
 | Incidentes | 155 | 22 | 130 | 3 | 57 | 133 |
-| Relações no grafo | 936 | 48 | 872 | 16 | 238 | 853 |
+| Relações no grafo | 940 | 48 | 876 | 16 | 241 | 857 |
 
-**Fontes:** 717. Confiabilidade A 298, B 293, C 86, D 40; credibilidade 1 70, 2 543, 3 98, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 41. **IOCs:** 186.
+**Fontes:** 749. Confiabilidade A 298, B 302, C 88, D 61; credibilidade 1 71, 2 551, 3 121, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 62. **IOCs:** 186.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -109,12 +109,12 @@ Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.sing
 
 ### Notas das fontes: Admiralty em duas dimensões
 
-Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->79%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
+Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->76%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
 
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.
 
-Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->42%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
+Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->40%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
 
 ### Atribuição por país e detecções
 
@@ -237,13 +237,15 @@ A [Trend Micro](https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-
 Cada ferramenta acompanhada na aba de exposição tem agora um dossiê com BLUF, identidade e forks, linha do tempo OSINT, arquitetura, exposição e fingerprints, perfil de ameaça, modelo Diamond, TTPs, caça, julgamentos ICD 203, lacunas e fontes ([índice dos dossiês](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossiers.html)). Onde não há uso malicioso nas fontes, o dossiê diz isso em vez de inferir.
 
 <!-- BEGIN cti:report-dossiers -->
-41 dossiês, um por ferramenta acompanhada na aba de exposição: tier A 7, B 30, C 4. Tier A quer dizer uso malicioso descrito em fonte primária; B e C não têm esse registro, e o dossiê diz isso em vez de inferir. As confianças abaixo são as do dossiê; "média" na escala antiga aparece como moderada.
+62 dossiês, um por ferramenta acompanhada na aba de exposição: tier A 9, B 48, C 5. Tier A quer dizer uso malicioso descrito em fonte primária; B e C não têm esse registro, e o dossiê diz isso em vez de inferir. As confianças abaixo são as do dossiê; "média" na escala antiga aparece como moderada.
 
 | Ferramenta | Classe | Julgamento principal do dossiê | Probabilidade | Confiança | Dossiê |
 | --- | --- | --- | --- | --- | --- |
+| AntiFox | framework de pentest agêntico | AntiFox foi usado em intrusões reais contra aplicações IIS e contas AWS. | muito provável | moderada | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-antifox.html) |
 | ARTEX | framework de pentest agêntico | Múltiplos operadores independentes usam o ARTEX; não há ator central coordenando as campanhas. | muito provável | alta | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-artex.html) |
 | Cairn | framework de pentest agêntico | O uso malicioso do Cairn continuará crescendo em 2027, por ser gratuito, agnóstico a modelo e eficaz contra falhas comuns. | provável | moderada | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-cairn.html) |
 | CyberStrikeAI | plataforma C2 com IA | O uso malicioso do CyberStrikeAI continuará em 2027 por forks e builds renomeados, apesar da retirada do código pela ThreatBook. | muito provável | alta | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-cyberstrikeai.html) |
+| HalberdStrike | framework de pentest agêntico derivado do PenTestGPT | O operador BOSSAI usou o HalberdStrike para reconhecimento em ataques reais. | quase certo | moderada | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-halberdstrike.html) |
 | Hermes Agent | outro: agente de uso geral (runtime agêntico) abusado como console ofensivo | Hermes continuará entre os consoles mais usados por operadores de intrusão com IA em 2027. | muito provável | alta | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-hermes-agent.html) |
 | HexStrike AI | outro: servidor MCP que expõe ferramentas ofensivas a clientes LLM | Atores de baixa e média sofisticação continuarão usando HexStrike em 2027 | muito provável | moderada | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-hexstrike.html) |
 | PentAGI | framework de pentest agêntico | PentAGI seguirá entre os três frameworks agênticos mais vistos em infraestrutura ofensiva em 2027 | provável | moderada | [dossiê](https://ridd1kulusc0d3r.github.io/LLmInjection/static/dossier-pentagi.html) |
@@ -519,7 +521,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 47 |
+| 1 | ARTEX | 48 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 9 |
 

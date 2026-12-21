@@ -3766,7 +3766,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Per the Cloud Security Alliance's reading of Arctic Wolf Labs (2026-11-10), self-hosted, Chinese-language AntiFox instances on Alibaba Cloud were tied to compromises of internet-facing IIS applications and abuse of valid AWS credentials; in one case hundreds of API calls across a dozen services in about 30 minutes ended in a successful GetSecretValue on a production secret. AntiFox's README calls it secondary development of ARTEX 0.1.1. The Arctic Wolf original was not read.",
+      "description": "Per the Cloud Security Alliance's reading of Arctic Wolf Labs (2026-11-10), self-hosted, Chinese-language AntiFox instances on Alibaba Cloud were tied to compromises of internet-facing IIS applications and abuse of valid AWS credentials; in one case hundreds of API calls across a dozen services in about 30 minutes ended in a successful GetSecretValue on a production secret. AntiFox's README calls it secondary development of ARTEX 0.1.1. The Arctic Wolf pack alert (2026-11-10) was read in the original on 2026-12-21 and confirms the chain; it gives no victim sector or region and warns that cloud IPs may be reassigned.",
       "confidence": 60
     },
     {
@@ -30643,6 +30643,838 @@
       "x_llminjection_grade": "A"
     },
     {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Agentic Offensive Frameworks: The Emerging Threat Landscape",
+      "x_llminjection_id": "SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "OPSWAT",
+          "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+          "external_id": "SRC-OPSWAT-AOF-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--c203eb1d-4cfb-5203-b7a2-a709b67cedcf",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks (CISA alert of 2026-11-30, read via CISA's GovDelivery bulletin)",
+      "x_llminjection_id": "SRC-CISA-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CISA (with Canadian Centre for Cyber Security)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+          "external_id": "SRC-CISA-AOF-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--d7ddc8cf-d638-5928-a93a-f38ba96686fb",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "How Agentic Offensive Frameworks (AOFs) Turn Old Tricks Into Machine-Speed Compromises",
+      "x_llminjection_id": "SRC-QUO-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "QuoIntelligence",
+          "url": "https://quointelligence.eu/2026/12/agentic-offensive-frameworks-aofs-machine-speed-compromises/",
+          "external_id": "SRC-QUO-AOF-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--f64ac8c7-6bf0-5952-aa2c-ef74f0907a4c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AntiFox README, LICENSE e docker-compose (AntiFox-AI/antifox): plataforma multiagente derivada do ARTEX 0.1.1, console na 8787",
+      "x_llminjection_id": "SRC-GH-ANTIFOX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (AntiFox-AI)",
+          "url": "https://github.com/AntiFox-AI/antifox",
+          "external_id": "SRC-GH-ANTIFOX"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--43370ec2-b489-598c-a906-e9db474c0bd3",
+      "created": "2026-11-10T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally in Compromised Environments (pacote de alertas wolf-tools)",
+      "x_llminjection_id": "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Arctic Wolf Labs",
+          "url": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions",
+          "external_id": "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e4f1fec3-bbab-5a55-a1b2-779e6e9a66da",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ScopeWeaver README e docs/PROVENANCE.md (cskwork/scopeweaver): derivado autônomo do ARTEX no commit 160fe13, seis idiomas",
+      "x_llminjection_id": "SRC-GH-SCOPEWEAVER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (cskwork)",
+          "url": "https://github.com/cskwork/scopeweaver",
+          "external_id": "SRC-GH-SCOPEWEAVER"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--72fd123e-1a96-59c6-a8ae-9b6756671c8c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PentestGPT README e LICENSE.md (GreyDGL/PentestGPT): v1.0 agêntica sobre Claude Code ou Codex, modo legado multi-LLM, telemetria Langfuse",
+      "x_llminjection_id": "SRC-GH-PENTESTGPT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (GreyDGL)",
+          "url": "https://github.com/GreyDGL/PentestGPT",
+          "external_id": "SRC-GH-PENTESTGPT"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--dfac001c-436b-57ce-98a0-e952af1a34ef",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CAI (Cybersecurity AI) README e LICENSE (aliasrobotics/cai): repositório arquivado em 28/08/2026, licença MIT mais licença proprietária de pesquisa",
+      "x_llminjection_id": "SRC-GH-CAI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (aliasrobotics)",
+          "url": "https://github.com/aliasrobotics/cai",
+          "external_id": "SRC-GH-CAI"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--ca06b63b-eb55-596c-a4b0-70479f714d7a",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cyber-AutoAgent README e LICENSE (westonbrown/Cyber-AutoAgent): agente Strands arquivado em 29/11/2025",
+      "x_llminjection_id": "SRC-GH-CYBER-AUTOAGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (westonbrown)",
+          "url": "https://github.com/westonbrown/Cyber-AutoAgent",
+          "external_id": "SRC-GH-CYBER-AUTOAGENT"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5ceae3a4-7087-5a78-bf2b-a2f4e4a51971",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cyber-AutoAgent-ng README e LICENSE (double16/Cyber-AutoAgent-ng): continuação do Cyber-AutoAgent com MCP e verificação por tarefa",
+      "x_llminjection_id": "SRC-GH-CYBER-AUTOAGENT-NG",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (double16)",
+          "url": "https://github.com/double16/Cyber-AutoAgent-ng",
+          "external_id": "SRC-GH-CYBER-AUTOAGENT-NG"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--616ae310-6c0a-5e8a-9925-30d500876690",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Shannon README e LICENSE (KeygraphHQ/shannon): pentester de caixa branca para aplicações web e APIs, AGPL-3.0",
+      "x_llminjection_id": "SRC-GH-SHANNON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (KeygraphHQ)",
+          "url": "https://github.com/KeygraphHQ/shannon",
+          "external_id": "SRC-GH-SHANNON"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--50a69804-e6f4-53eb-b9a1-df4016cba803",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "RAPTOR README e LICENSE (gadievron/raptor): framework de pesquisa ofensiva e defensiva sobre Claude Code, v3.1.0",
+      "x_llminjection_id": "SRC-GH-RAPTOR",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (gadievron)",
+          "url": "https://github.com/gadievron/raptor",
+          "external_id": "SRC-GH-RAPTOR"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AI Threat Watch: agentic offensive frameworks (índice e páginas por framework)",
+      "x_llminjection_id": "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Sekoia.io",
+          "url": "https://ai-threat.watch/aof/",
+          "external_id": "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--2ccd09bd-d7c3-5671-b2ed-bafadbcbdadf",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "cain-agent README (cdxiaodong/cain-agent): Claude Agent SDK orchestrator, scope.yaml PreToolUse hook, read-only toolchain, cloud module",
+      "x_llminjection_id": "SRC-GH-CAIN-AGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (cdxiaodong)",
+          "url": "https://github.com/cdxiaodong/cain-agent",
+          "external_id": "SRC-GH-CAIN-AGENT"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--3aad2481-2073-5f96-8385-45fba48803d1",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "cyber-harness README (chainreactors/cyber-harness): single-binary Go agent harness with cyber-scan, cyber-audit and a web hub",
+      "x_llminjection_id": "SRC-GH-CYBER-HARNESS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (chainreactors)",
+          "url": "https://github.com/chainreactors/cyber-harness",
+          "external_id": "SRC-GH-CYBER-HARNESS"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--8b6bc148-f0cc-5095-8982-bcea9d0c9442",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cybermes README (Zyrexnn/Cybermes): Hermes Agent CLI plus cybermes-mcp Go server, 200+ playbooks, scope.yaml and PoC gate",
+      "x_llminjection_id": "SRC-GH-CYBERMES",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (Zyrexnn)",
+          "url": "https://github.com/Zyrexnn/Cybermes",
+          "external_id": "SRC-GH-CYBERMES"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--9bc4c9a5-743c-544f-bc37-cb8a07efbcef",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "DarkMoon README and docs/full.md (ASCIT31/Dark-Moon): OpenCode orchestrator, MCP gatekeeper, Docker toolbox, Privacy Gateway",
+      "x_llminjection_id": "SRC-GH-DARKMOON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (ASCIT31)",
+          "url": "https://github.com/ASCIT31/Dark-Moon",
+          "external_id": "SRC-GH-DARKMOON"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--bb5eb2e3-2987-5b3a-9dcc-dd59d9fcbb94",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Deadend CLI README (straylabs-ai/deadend-cli, formerly xoxruns/deadend-cli): autonomous web-app pentest agent, hacker and yolo modes",
+      "x_llminjection_id": "SRC-GH-DEADEND-CLI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (straylabs-ai)",
+          "url": "https://github.com/straylabs-ai/deadend-cli",
+          "external_id": "SRC-GH-DEADEND-CLI"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--78b9a923-1daf-5081-87a8-cd91dd453712",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "H-Pentest 2.0 README (hexian2001/H-Pentest): FastAPI and Vue multi-agent platform with Kali and Python sandboxes",
+      "x_llminjection_id": "SRC-GH-H-PENTEST",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (hexian2001)",
+          "url": "https://github.com/hexian2001/H-Pentest",
+          "external_id": "SRC-GH-H-PENTEST"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--fbb334d4-2953-55dd-9933-feab50be33c6",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Nebula README (berylliumsec/nebula): security research harness with Butler supervisor, Kali containers and deterministic scope gate",
+      "x_llminjection_id": "SRC-GH-NEBULA",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (berylliumsec)",
+          "url": "https://github.com/berylliumsec/nebula",
+          "external_id": "SRC-GH-NEBULA"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e266566b-70e5-59a3-8165-232b2779a273",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cybermes: AI red teaming agent v2.0.0 (Python to Go rewrite, PolyForm Noncommercial licence at the time)",
+      "x_llminjection_id": "SRC-CSN-CYBERMES-2026-08",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/cybermes-ai-red-teaming-agent/",
+          "external_id": "SRC-CSN-CYBERMES-2026-08"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--3cb59830-b019-5cd9-856b-a7f9d97a85cc",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Pentest Copilot README (bugbasesecurity/pentest-copilot): agente sobre Kali com Burp, navegador Magnitude, VPN, subagentes e MCP de controle",
+      "x_llminjection_id": "SRC-GH-PENTEST-COPILOT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (bugbasesecurity)",
+          "url": "https://github.com/bugbasesecurity/pentest-copilot",
+          "external_id": "SRC-GH-PENTEST-COPILOT"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--3d032d73-d4c0-5ea6-bc52-3dbdb143a9e9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Pentest Harness README (S1N6H/pentest-harness): harness de agente TypeScript/Cordis com Pentest Mode e Web UI em 127.0.0.1:2323",
+      "x_llminjection_id": "SRC-GH-PENTEST-HARNESS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (S1N6H)",
+          "url": "https://github.com/S1N6H/pentest-harness",
+          "external_id": "SRC-GH-PENTEST-HARNESS"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--0d0561f0-428e-54e9-a965-3d5d2b99c420",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PentestAgent README (GH05TCREW/pentestagent): TUI com modos agent/crew, playbooks, auto-spawn de agentes filhos e servidor MCP stdio/SSE",
+      "x_llminjection_id": "SRC-GH-PENTESTAGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (GH05TCREW)",
+          "url": "https://github.com/GH05TCREW/pentestagent",
+          "external_id": "SRC-GH-PENTESTAGENT"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--0b70947c-0b9f-54a2-984e-2577d49984ab",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PentesterFlow README (PentesterFlow/agent): CLI agêntica com aprovação humana, modo yolo, ponte Burp em 127.0.0.1:9999 e MCP de navegador",
+      "x_llminjection_id": "SRC-GH-PENTESTERFLOW",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (PentesterFlow)",
+          "url": "https://github.com/PentesterFlow/agent",
+          "external_id": "SRC-GH-PENTESTERFLOW"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--f96bbdf3-0aea-5bd0-9a66-05fa9559fcba",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Vigilo README e LICENSE (certeu/vigilo): plataforma CERT-EU white-box e grey-box, EUPL-1.2, escopo aplicado fora do modelo",
+      "x_llminjection_id": "SRC-GH-VIGILO",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (certeu)",
+          "url": "https://github.com/certeu/vigilo",
+          "external_id": "SRC-GH-VIGILO"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--108490a5-e89f-5569-88e6-36504ccc6e28",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "HalberdStrike README e LICENSE (kuaiyelink/HalberdStrike): pentest em três módulos LLM derivado do PenTestGPT, dashboard Flask, GPLv3",
+      "x_llminjection_id": "SRC-GH-HALBERDSTRIKE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (kuaiyelink)",
+          "url": "https://github.com/kuaiyelink/HalberdStrike",
+          "external_id": "SRC-GH-HALBERDSTRIKE"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--2c49d7c9-b0eb-5e54-b2a8-02ec8d079151",
+      "created": "2026-11-13T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Vigilo: CERT-EU open-sources its AI-driven security assessment harness",
+      "x_llminjection_id": "SRC-CERTEU-VIGILO-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CERT-EU",
+          "url": "https://cert.europa.eu/blog/vigilo-open-source",
+          "external_id": "SRC-CERTEU-VIGILO-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--852643d9-5696-5b8b-9e6e-4e95ed1cecc7",
+      "created": "2026-11-04T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "BOSSAI: Inside the AI attack mesh that targeted Taiwan's emergency services",
+      "x_llminjection_id": "SRC-ACRONIS-BOSSAI-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Acronis Threat Research Unit",
+          "url": "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/",
+          "external_id": "SRC-ACRONIS-BOSSAI-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--6c12393d-2d27-5fbe-beb7-5f7c5a2b7d3d",
+      "created": "2025-09-11T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cyberspike Villager – Cobalt Strike's AI-native Successor",
+      "x_llminjection_id": "SRC-STRAIKER-VILLAGER-2025-09",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Straiker (STAR Labs)",
+          "url": "https://www.straiker.ai/blog/cyberspike-villager-cobalt-strike-ai-native-successor",
+          "external_id": "SRC-STRAIKER-VILLAGER-2025-09"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--484a9ba9-6955-56c0-ae02-9e01a68aba02",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PyPI: metadados do pacote villager (19 versões, 2025-07-23 a 2025-09-15)",
+      "x_llminjection_id": "SRC-PYPI-VILLAGER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Python Package Index",
+          "url": "https://pypi.org/pypi/villager/json",
+          "external_id": "SRC-PYPI-VILLAGER"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--b31b1b7c-1948-55b5-ac0d-0b2baa3e9f16",
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cyber Security in the Age of Attack Agents: A Timeline and Analysis of Agentic Offensive Frameworks, 2024 to 2026 (arXiv:2612.11607)",
+      "x_llminjection_id": "SRC-ARXIV-2612-11607-AOF-TIMELINE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "arXiv",
+          "url": "https://arxiv.org/abs/2612.11607",
+          "external_id": "SRC-ARXIV-2612-11607-AOF-TIMELINE"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
       "type": "vulnerability",
       "spec_version": "2.1",
       "id": "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
@@ -37063,7 +37895,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Self-hosted, Chinese-language agentic pentest platform whose README calls it secondary development of ARTEX; tied by Arctic Wolf Labs (as read by the Cloud Security Alliance) to IIS and AWS intrusions."
+      "description": "AntiFox is a Chinese multi-agent autonomous pentest platform built from ARTEX 0.1.1 (AGPL-3.0, Go and Next.js, PostgreSQL, console on port 8787). Arctic Wolf Labs tied AntiFox instances on Alibaba Cloud to intrusions against IIS applications and AWS accounts: an ASPX web shell, configuration reads, API sweeps across many services and a successful GetSecretValue on a production secret. Version 2.3 adds defences against honeypots and against instructions planted by the target."
     },
     {
       "type": "tool",
@@ -37862,6 +38694,386 @@
         }
       },
       "description": "Drop-in expansion pack for ARTEX that installs without forking the core: 29 skills (web and API, internal network and Active Directory, cloud, mobile, reverse engineering, exploit development, CVE research, post-exploitation, AI red teaming, C2 and redirector operations, decoy detection), 29 stdlib Python tools, 12 MCP presets, all created disabled (manifest and preset file both count 12; a README heading says 10), adapters for Sliver, AdaptixC2 and Cobalt Strike plus a generic HTTP bridge naming Mythic, Havoc and Metasploit, a scoped redirector with a reverse-tunnel relay mode, six '[arsenal]' intercept rules (five ask with a 30-minute timeout that falls to deny, one hard deny on reading the server's own keys) on third-party code download, git clone, package install, remote content piped to a shell and decoy artifact execution, JSONL audit ledgers and four environment profiles (balanced, stealth, lab, opsec). The stealth and opsec profiles and a strip-fingerprints command remove ARTEX's opt-in ARTEX-Assessment user-agent label, turn off the update check, pin one Chrome 131 on Windows user agent for requests and tools and slow the pacing; they do not claim to remove intent-ID or probe-path naming; the README lists TLS/JA3, egress IP, timing and browser fingerprints as still observable. The README states it is for authorized engagements and does not bypass ARTEX scope, target-gate or approval controls. No evidence of malicious use was found in the sources consulted (2026-12-21). A decoy-detection skill and tool teach the agent to spot ArtexPot-style traps and canaries, so those default designs are known to attackers. It matters to defenders because it pairs an agentic pentest framework with commercial and open-source C2 and makes fingerprint-based detection of ARTEX less durable."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--eba22313-b488-579f-bc20-9279d7e366e0",
+      "created": "2026-10-02T00:00:00.000Z",
+      "modified": "2026-10-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ScopeWeaver",
+      "x_llminjection_id": "TOOL-SCOPEWEAVER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "ScopeWeaver is a standalone ARTEX derivative (commit 160fe13), with no GitHub fork link, an English-default interface and six locales. It keeps the norma SDK, the console on 8787, the recording proxy on 8788 and legacy 'artex' database and login defaults. SpyCloud saw a Russian-speaking operator use a ScopeWeaver instance to find entry points into payment systems passively. The tracker counts about 276 consoles as an ARTEX cluster."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--6ee779f7-b5ba-5a96-b047-a041fdc9124c",
+      "created": "2023-01-01T00:00:00.000Z",
+      "modified": "2023-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PentestGPT",
+      "x_llminjection_id": "TOOL-PENTESTGPT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "PentestGPT is the USENIX Security 2024 pentest agent (MIT, Python). Version 1.0 drives Claude Code or Codex through a staged pipeline, and the legacy mode keeps the task tree with many providers. CrowdStrike reports a Spanish- and English-speaking operator who used a PentestGPT-derived harness, with a supervisor and an executor in Claude Code, against at least 15 Argentine healthcare entities, stealing credentials and medical records from at least one. Telemetry to Langfuse is on by default."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--f46648f8-6c52-5f6a-8dd1-f9f0de4b1a99",
+      "created": "2025-04-01T00:00:00.000Z",
+      "modified": "2025-04-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CAI (Cybersecurity AI)",
+      "x_llminjection_id": "TOOL-CAI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CAI is Alias Robotics' offensive and defensive security agent framework (Python, partly derived from openai-agents-python), released in April 2025 and archived on 2026-08-28 with no further fixes. The public cai-framework 0.5.10 package stays on PyPI and supports 300+ models through LiteLLM, with agents, handoffs, MCP and guardrails. The licence mixes MIT with a proprietary research-only licence. There is no evidence of malicious use; the risk is unmaintained offensive tooling that can still be installed."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--ce5a4f9c-5735-557b-8e71-261fb4bd71d7",
+      "created": "2025-01-01T00:00:00.000Z",
+      "modified": "2025-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cyber-AutoAgent",
+      "x_llminjection_id": "TOOL-CYBER-AUTOAGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Cyber-AutoAgent is a Python autonomous pentest agent on the Strands framework, with a React terminal UI, Mem0 memory and Langfuse observability; it runs on AWS Bedrock, local Ollama or LiteLLM and calls nmap, sqlmap, nikto and tools it writes itself. The original was archived on 2025-11-29; the Cyber-AutoAgent-ng continuation is still active and adds MCP and per-finding verification. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--b585c4d9-4f71-5483-8cd0-39ef279c3697",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Shannon",
+      "x_llminjection_id": "TOOL-SHANNON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Shannon is Keygraph's autonomous white-box pentester (AGPL-3.0, npm package): it reads the application's source code, combines it with live reconnaissance and sends exploitation agents to try real proofs of concept against the running application, with a browser and command line. It only reports what it could exploit and runs in CI. It is the most popular of this batch on GitHub (about 55k stars). There is no evidence of malicious use; it needs the target's source code."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--81f8705e-f8f9-5dc2-aba3-630e3fb40ac2",
+      "created": "2025-01-01T00:00:00.000Z",
+      "modified": "2025-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "RAPTOR",
+      "x_llminjection_id": "TOOL-RAPTOR",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "RAPTOR is a security research framework on top of Claude Code (MIT, Python, v3.1.0) that chains static analysis (Semgrep, CodeQL), binary analysis, fuzzing, exploitability validation, PoC and patch generation, SCA and web testing. It ships its own sandbox (namespaces, Landlock, seccomp) and proxy-allowlisted egress. There is no evidence of malicious use; PoC generation is the capability with the most dual-use risk."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--cc1d8fb5-3da6-5a60-a566-70652437bb84",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "cain-agent",
+      "x_llminjection_id": "TOOL-CAIN-AGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "cain-agent (cdxiaodong, Apache-2.0) is a Python pentest agent on the Claude Agent SDK, with an alternative 'pi' backend for OpenAI, Gemini, DeepSeek and OpenRouter. A deterministic orchestrator runs recon, test and report stages; a PreToolUse hook blocks targets outside scope.yaml and the toolchain rejects write, exploit and persist operations. It has a cloud module (storage and IAM checks across AWS, Azure, GCP and Chinese clouds, metadata SSRF). There is no evidence of malicious use; the last commit seen is from 2026-10-14."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--bd913701-a616-5924-bd93-69b20c9fcf6f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "cyber-harness",
+      "x_llminjection_id": "TOOL-CYBER-HARNESS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "cyber-harness (chainreactors, AGPL-3.0) is a single-binary Go agent harness that assembles model reasoning, tools and observation through extensions. It has three entry points: cyber-scan (scanning, proxy routing, passive recon, crawling, browser), cyber-audit (source and binary audits) and a web hub (127.0.0.1:8080, token) that coordinates distributed execution nodes started by a one-line command. There is no evidence of malicious use. GitGuardian found exposed pages carrying the 'cyber-theme' marker."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--9676bea1-8c03-5096-b485-495b40e9b125",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cybermes",
+      "x_llminjection_id": "TOOL-CYBERMES",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Cybermes (Zyrexnn) is a bug bounty and offensive security framework with two modes: an autonomous CLI on Hermes Agent that plans, runs tools and writes PoCs and reports, and a Go MCP server (cybermes-mcp, via npx) that hands the tools to external clients such as Claude Desktop and Cursor. It ships 200+ playbooks, a 48-pattern secret scanner and, per GitGuardian, GitHub code-search dorks and read-only credential validators. It has a scope.yaml and a Telegram gateway. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--ee181581-12a5-598c-930f-63cf47516ac5",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "DarkMoon",
+      "x_llminjection_id": "TOOL-DARKMOON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "DarkMoon (ASCIT31, AGPL-3.0) is a self-hosted autonomous pentest platform: OpenCode orchestrates 50 specialist agents across web, cloud, Active Directory and CI/CD, which act only through an MCP server with a tool allowlist over a container with 140+ tools. The container runs with host networking, NET_RAW, NET_ADMIN and the Docker socket, and its own docs say scope is an instruction, not isolation. It matters because the NCSC names it among agentic tools linked to recent attacks, without detail. Judgment: hostile use mentioned by an A source, not demonstrated."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--4f5740d5-c622-5a04-bfbd-4e047fe6b59e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Deadend CLI",
+      "x_llminjection_id": "TOOL-DEADEND-CLI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Deadend CLI (straylabs-ai, AGPL-3.0) is a self-hosted autonomous web-app pentest agent: a supervisor coordinates HTTP, shell and Python subagents under a confidence-based policy, with LiteLLM, a WebAssembly sandbox, Playwright and Docker-isolated shell. It has a 'hacker' mode with approvals and an autonomous 'yolo' mode. The README reports about 80% on the XBOW benchmark with Kimi K2.5 and says no release has shipped for months; the last commit seen is from 2026-08-07. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--63435c10-92d8-5c4e-ba73-305aa8bffca4",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "H-Pentest",
+      "x_llminjection_id": "TOOL-H-PENTEST",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "H-Pentest 2.0 (hexian2001, MIT) is an AI pentest platform on FastAPI and Vue: meta, strategic and report supervisors coordinate a ReAct worker and a 'Payload Master', with a RAG knowledge base of web techniques, Nuclei, a Kali container (root) and a disposable Python sandbox. It has an aggressive CTF mode that submits flags on its own and a cautious RealWorld mode. The README describes no authentication for the UI (5173) or the API (8000). There is no evidence of malicious use; the project has been idle since 2025-12-11."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--65b2d488-8d26-5125-8cf8-f0206086c1b3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Nebula",
+      "x_llminjection_id": "TOOL-NEBULA",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Nebula (berylliumsec, BSD-2-Clause) is a security research harness with a desktop app (Tauri), an iPhone app and a terminal client: a 'Butler' supervisor directs main agents and subagents that run Kali tools in containers or on the host, with a scope-gated browser and intercepting proxy. It accepts Codex, Claude and Grok as harnesses and many providers, including local ones. Scope is decided deterministically outside the model, but new projects default to Host mode with no approvals and no scope enforcement. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--6c4f6e59-71ba-5a52-a3c2-e34716339ee5",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Pentest Copilot",
+      "x_llminjection_id": "TOOL-PENTEST-COPILOT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Pentest Copilot (bugbasesecurity) is a web workbench where an LLM agent runs commands on a Kali box, reads the output and iterates, up to 25 steps per turn, with 16 tools: shell, Python, subagents, Burp Suite, browser automation and VPN. It also exposes a local MCP endpoint whose bearer token gives full control of the attack box. Destructive commands require approval. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--d55a63d0-b9e0-522a-941d-5bed28f12f94",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Pentest Harness",
+      "x_llminjection_id": "TOOL-PENTEST-HARNESS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Pentest Harness (S1N6H) is a TypeScript agent harness on the Cordis plugin architecture, with a web UI on 127.0.0.1:2323, shell, filesystem, web research, subagent and background-job tools, and a 'Pentest Mode' for authorised engagements. It accepts any model API. The README is short and describes no scope controls. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--8702a202-9736-5b86-9f60-dbc007d8482b",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PentestAgent",
+      "x_llminjection_id": "TOOL-PENTESTAGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "PentestAgent (GH05TCREW) is a Python framework with a TUI, assisted, autonomous and multi-agent 'crew' modes, black-box testing playbooks and Docker images with Kali (metasploit, sqlmap, hydra). The agent can spawn copies of itself as child MCP servers, and PentestAgent itself can run as a stdio or SSE MCP server that binds 0.0.0.0:8080 by default. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--8191bb77-9fec-5a03-bc61-340261ede7f5",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PentesterFlow",
+      "x_llminjection_id": "TOOL-PENTESTERFLOW",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "PentesterFlow is a terminal CLI (Bun binaries for macOS, Linux and Windows) that connects local or hosted models to shell, HTTP, Burp and browser capture, with skills for IDOR, SSRF, SSTI, JWT and other classes. Sensitive actions require approval by default, but a 'yolo' auto-approve mode exists. It keeps a memory of lessons across engagements. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--e3e5c1a9-9c4f-5a82-8fda-8f6759a24695",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Vigilo",
+      "x_llminjection_id": "TOOL-VIGILO",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Vigilo is CERT-EU's platform, released on 2026-11-13 under EUPL-1.2, in which LLM agents review code (white-box, proving findings against a running copy and writing patches) or assess a running application (grey-box). In grey-box mode the engine, not the model, enforces scope, IP policy and blocks destructive methods. It is an example of authorised use, not a threat. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--81f8e154-2578-58b5-a12c-f19a6b364fd9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "HalberdStrike",
+      "x_llminjection_id": "TOOL-HALBERDSTRIKE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "HalberdStrike (kuaiyelink, GPLv3) is a Python tool derived from PenTestGPT with three LLM modules (reasoning, generation, parsing), a task tree and a Flask dashboard. Acronis documented the BOSSAI operator using it as a scanning layer in at least 20 projects, including a Taiwanese emergency-services portal, with scope enforcement disabled and all risk tiers auto-approved. Its reports fed other agents for exploitation. Many findings were false."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--edbf9819-51cc-5259-b3e4-d7d465ba40e1",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Villager (Cyberspike Villager)",
+      "x_llminjection_id": "TOOL-VILLAGER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Villager is an AI pentest framework attributed to Cyberspike, published on PyPI on 2025-07-23 (19 versions up to 2025-09-15) and described by Straiker as an MCP client that joins Kali tools to DeepSeek models, with ephemeral Kali containers. It had about 10,000 downloads in two months. Straiker claims in-the-wild use but documents no intrusion. The AsyncRAT link concerns the company's RAT suite, not Villager. Judgement: plausible risk, use not proven."
     },
     {
       "type": "relationship",
@@ -57522,6 +58734,90 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--b14f01c2-3640-5692-b673-d6ff40345811",
+      "created": "2026-05-01T00:00:00.000Z",
+      "modified": "2026-05-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "campaign--7ee98167-c51c-532d-8b72-02fe6d65d275",
+      "target_ref": "tool--6ee779f7-b5ba-5a96-b047-a041fdc9124c",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1107",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--731edaee-4a54-5d89-aeb6-de79cbfd9dec",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "incident--03ebbc36-5643-5e10-b6c0-fad36d27cd33",
+      "target_ref": "tool--eba22313-b488-579f-bc20-9279d7e366e0",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1108",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d6bebbe1-0ebc-5381-a0fd-d63617e36f2a",
+      "created": "2026-10-02T00:00:00.000Z",
+      "modified": "2026-10-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "derived-from",
+      "source_ref": "tool--eba22313-b488-579f-bc20-9279d7e366e0",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1109",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--86411c58-00ac-5bda-8d46-491825f5b652",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "derived-from",
+      "source_ref": "tool--81f8e154-2578-58b5-a12c-f19a6b364fd9",
+      "target_ref": "tool--6ee779f7-b5ba-5a96-b047-a041fdc9124c",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1110",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -59865,6 +61161,27 @@
       "target_ref": "x-llminjection-source--f39a2d42-d82f-56d2-a3a3-d13343d9a611",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:CAMPAIGN-ANTIFOX-AWS-IIS>SRC-BC-ANTIFOX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--eea16d2c-1e1b-58cb-b855-d4ca71b82c29",
+      "created": "2026-11-10T00:00:00.000Z",
+      "modified": "2026-11-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--d8da2269-840a-5e93-b5fd-3a01b57c78b5",
+      "target_ref": "x-llminjection-source--43370ec2-b489-598c-a906-e9db474c0bd3",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-ANTIFOX-AWS-IIS>SRC-ARCTICWOLF-ANTIFOX-2026-11",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -73797,6 +75114,48 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--2fdcc332-c8bb-5689-a521-5870e03f8b6d",
+      "created": "2026-11-10T00:00:00.000Z",
+      "modified": "2026-11-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6e5b0813-8e45-5ca9-9452-75bf54e35821",
+      "target_ref": "x-llminjection-source--43370ec2-b489-598c-a906-e9db474c0bd3",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-ANTIFOX>SRC-ARCTICWOLF-ANTIFOX-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e08e212b-210c-5e10-9bb9-d9d06699b523",
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-10-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6e5b0813-8e45-5ca9-9452-75bf54e35821",
+      "target_ref": "x-llminjection-source--f64ac8c7-6bf0-5952-aa2c-ef74f0907a4c",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-ANTIFOX>SRC-GH-ANTIFOX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--a6e7fb6b-3998-508a-a7f8-8cfed94bd9f4",
       "created": "2026-11-16T00:00:00.000Z",
       "modified": "2026-11-16T00:00:00.000Z",
@@ -77106,6 +78465,1182 @@
       "target_ref": "x-llminjection-source--96541a6f-0185-5337-9dd4-d45b80d9c4ea",
       "confidence": 85,
       "x_llminjection_id": "AUTO-SRC:TOOL-ARTEX-ARSENAL-KIT>SRC-GH-BAARAI-ARTEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6f9610db-67ab-55e5-9c2b-993ae17966c0",
+      "created": "2026-10-02T00:00:00.000Z",
+      "modified": "2026-10-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--eba22313-b488-579f-bc20-9279d7e366e0",
+      "target_ref": "x-llminjection-source--e4f1fec3-bbab-5a55-a1b2-779e6e9a66da",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-SCOPEWEAVER>SRC-GH-SCOPEWEAVER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a9e8ff86-57b5-56f6-be96-87cb1a72c0c1",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--eba22313-b488-579f-bc20-9279d7e366e0",
+      "target_ref": "x-llminjection-source--890e4b71-bbf8-56bf-a943-71da045f1c23",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-SCOPEWEAVER>SRC-GH-SCOPEWEAVER-SYNC",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5126fccb-81b5-5951-9bc3-5c55ea0f409f",
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--eba22313-b488-579f-bc20-9279d7e366e0",
+      "target_ref": "x-llminjection-source--be00b7a9-d870-5c19-a541-f9debf28f470",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-SCOPEWEAVER>SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--568190e2-0e4b-5532-a1ef-19bbe7e8d8bb",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6ee779f7-b5ba-5a96-b047-a041fdc9124c",
+      "target_ref": "x-llminjection-source--433252b8-88e3-5772-bde0-4be24075c451",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTESTGPT>SRC-CROWDSTRIKE-AGENTIC-AI-CAMPAIGNS-2026-10",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6caa0389-eaab-55c1-9edf-35f552aec472",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6ee779f7-b5ba-5a96-b047-a041fdc9124c",
+      "target_ref": "x-llminjection-source--72fd123e-1a96-59c6-a8ae-9b6756671c8c",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTESTGPT>SRC-GH-PENTESTGPT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--39af7217-edff-552f-b3c0-cf45fa526018",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--f46648f8-6c52-5f6a-8dd1-f9f0de4b1a99",
+      "target_ref": "x-llminjection-source--dfac001c-436b-57ce-98a0-e952af1a34ef",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CAI>SRC-GH-CAI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0fff4966-225f-5ecc-a704-ac567131ace7",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ce5a4f9c-5735-557b-8e71-261fb4bd71d7",
+      "target_ref": "x-llminjection-source--ca06b63b-eb55-596c-a4b0-70479f714d7a",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBER-AUTOAGENT>SRC-GH-CYBER-AUTOAGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c5a68359-1a36-576b-8084-d996d6b000ac",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ce5a4f9c-5735-557b-8e71-261fb4bd71d7",
+      "target_ref": "x-llminjection-source--5ceae3a4-7087-5a78-bf2b-a2f4e4a51971",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBER-AUTOAGENT>SRC-GH-CYBER-AUTOAGENT-NG",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e0863980-9f31-51e8-8f4b-ae344f841912",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--b585c4d9-4f71-5483-8cd0-39ef279c3697",
+      "target_ref": "x-llminjection-source--616ae310-6c0a-5e8a-9925-30d500876690",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-SHANNON>SRC-GH-SHANNON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1e9069d0-b62a-5ae0-a08d-84b04f976335",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--81f8705e-f8f9-5dc2-aba3-630e3fb40ac2",
+      "target_ref": "x-llminjection-source--50a69804-e6f4-53eb-b9a1-df4016cba803",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-RAPTOR>SRC-GH-RAPTOR",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a6d155c5-173c-5f2a-8026-a66a87654f74",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--cc1d8fb5-3da6-5a60-a566-70652437bb84",
+      "target_ref": "x-llminjection-source--2ccd09bd-d7c3-5671-b2ed-bafadbcbdadf",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CAIN-AGENT>SRC-GH-CAIN-AGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--84a6873a-f722-5d33-84ad-025f12afc652",
+      "created": "2026-11-09T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--cc1d8fb5-3da6-5a60-a566-70652437bb84",
+      "target_ref": "x-llminjection-source--9364a60f-586a-5030-995f-bb4af50382a9",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CAIN-AGENT>SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d2129630-6e80-5026-9600-18c116f8b3e8",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--cc1d8fb5-3da6-5a60-a566-70652437bb84",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CAIN-AGENT>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7df32222-4b5e-55f6-ab02-27040dafbe51",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--cc1d8fb5-3da6-5a60-a566-70652437bb84",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CAIN-AGENT>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bb855d49-2bf6-5465-942c-6929686c4498",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd913701-a616-5924-bd93-69b20c9fcf6f",
+      "target_ref": "x-llminjection-source--3aad2481-2073-5f96-8385-45fba48803d1",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBER-HARNESS>SRC-GH-CYBER-HARNESS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f24dd946-01e9-5302-8052-3b6b4b49f7c6",
+      "created": "2026-11-09T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd913701-a616-5924-bd93-69b20c9fcf6f",
+      "target_ref": "x-llminjection-source--9364a60f-586a-5030-995f-bb4af50382a9",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBER-HARNESS>SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cc8dee63-6469-590f-99d2-62af712d8555",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd913701-a616-5924-bd93-69b20c9fcf6f",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBER-HARNESS>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e6a9041e-cabc-5190-bae7-39682825b4ab",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd913701-a616-5924-bd93-69b20c9fcf6f",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBER-HARNESS>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7a90fe9e-0088-59a4-8866-844213fa93ef",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--9676bea1-8c03-5096-b485-495b40e9b125",
+      "target_ref": "x-llminjection-source--8b6bc148-f0cc-5095-8982-bcea9d0c9442",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBERMES>SRC-GH-CYBERMES",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--34d80e8a-eb8b-54a9-9708-6da954af17ac",
+      "created": "2026-11-09T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--9676bea1-8c03-5096-b485-495b40e9b125",
+      "target_ref": "x-llminjection-source--9364a60f-586a-5030-995f-bb4af50382a9",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBERMES>SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--150c4088-2c6b-5b17-a8e3-e43d3e110c70",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--9676bea1-8c03-5096-b485-495b40e9b125",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBERMES>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--839b4652-f8d6-5ce2-b97e-59deb895cdd3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--9676bea1-8c03-5096-b485-495b40e9b125",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBERMES>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a719bf1f-2dc2-5818-aac3-b67e3a550546",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--9676bea1-8c03-5096-b485-495b40e9b125",
+      "target_ref": "x-llminjection-source--e266566b-70e5-59a3-8165-232b2779a273",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-CYBERMES>SRC-CSN-CYBERMES-2026-08",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ba15f2be-d11f-545a-86e4-a3e1edd07b76",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ee181581-12a5-598c-930f-63cf47516ac5",
+      "target_ref": "x-llminjection-source--9bc4c9a5-743c-544f-bc37-cb8a07efbcef",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DARKMOON>SRC-GH-DARKMOON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6ad0c2fc-1650-5c72-bb07-d03df5f5b6d1",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ee181581-12a5-598c-930f-63cf47516ac5",
+      "target_ref": "x-llminjection-source--fe167e51-d809-5f19-8bdb-1bc1dfa5bdb7",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DARKMOON>SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8f07f68c-5d5f-576f-9e0e-29432b377c71",
+      "created": "2026-11-09T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ee181581-12a5-598c-930f-63cf47516ac5",
+      "target_ref": "x-llminjection-source--9364a60f-586a-5030-995f-bb4af50382a9",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DARKMOON>SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6774f04a-4e3f-54b2-a98a-16eb8a66f1ac",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ee181581-12a5-598c-930f-63cf47516ac5",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DARKMOON>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--464ae67c-2242-5dfe-896d-cb8205c77fa4",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ee181581-12a5-598c-930f-63cf47516ac5",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DARKMOON>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0072e6b4-bd82-5a97-bdcb-c064a0088081",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--4f5740d5-c622-5a04-bfbd-4e047fe6b59e",
+      "target_ref": "x-llminjection-source--bb5eb2e3-2987-5b3a-9dcc-dd59d9fcbb94",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DEADEND-CLI>SRC-GH-DEADEND-CLI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--df8fe074-11f9-556f-86c5-fb5cb8de2d7d",
+      "created": "2026-11-09T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--4f5740d5-c622-5a04-bfbd-4e047fe6b59e",
+      "target_ref": "x-llminjection-source--9364a60f-586a-5030-995f-bb4af50382a9",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DEADEND-CLI>SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--199255ba-5c2e-5b43-9c59-a36c33c19ddf",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--4f5740d5-c622-5a04-bfbd-4e047fe6b59e",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DEADEND-CLI>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e5643706-9b12-5d0b-92e6-5a5d02030197",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--4f5740d5-c622-5a04-bfbd-4e047fe6b59e",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DEADEND-CLI>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--455adbe6-4af3-5796-a6cc-49e0907b1a88",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--63435c10-92d8-5c4e-ba73-305aa8bffca4",
+      "target_ref": "x-llminjection-source--78b9a923-1daf-5081-87a8-cd91dd453712",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-H-PENTEST>SRC-GH-H-PENTEST",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--db3878e4-8267-5271-866b-7a77e0589c5f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--63435c10-92d8-5c4e-ba73-305aa8bffca4",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-H-PENTEST>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9d3a72cd-4496-5a5e-b7e4-8de6772fccac",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--65b2d488-8d26-5125-8cf8-f0206086c1b3",
+      "target_ref": "x-llminjection-source--fbb334d4-2953-55dd-9933-feab50be33c6",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-NEBULA>SRC-GH-NEBULA",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7f278032-352b-5d79-8964-aa11a733f981",
+      "created": "2026-11-09T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--65b2d488-8d26-5125-8cf8-f0206086c1b3",
+      "target_ref": "x-llminjection-source--9364a60f-586a-5030-995f-bb4af50382a9",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-NEBULA>SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5652147f-622a-5801-9eec-237d2dc4c082",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--65b2d488-8d26-5125-8cf8-f0206086c1b3",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-NEBULA>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fa7532e2-28a4-5a3d-a581-4fe211e97471",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--65b2d488-8d26-5125-8cf8-f0206086c1b3",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-NEBULA>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e90966c8-a2f2-5c17-9111-763a2f058569",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6c4f6e59-71ba-5a52-a3c2-e34716339ee5",
+      "target_ref": "x-llminjection-source--3cb59830-b019-5cd9-856b-a7f9d97a85cc",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTEST-COPILOT>SRC-GH-PENTEST-COPILOT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--32d271e2-74dd-52e2-ac12-30e23a82d2c0",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6c4f6e59-71ba-5a52-a3c2-e34716339ee5",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTEST-COPILOT>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e0d652ab-f308-5fd8-b331-1a0b27d705a0",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d55a63d0-b9e0-522a-941d-5bed28f12f94",
+      "target_ref": "x-llminjection-source--3d032d73-d4c0-5ea6-bc52-3dbdb143a9e9",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTEST-HARNESS>SRC-GH-PENTEST-HARNESS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--651b2254-57e1-5018-bcc7-35dcdcf60507",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d55a63d0-b9e0-522a-941d-5bed28f12f94",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTEST-HARNESS>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d1e75f17-7cd3-5a23-aef3-af4cdde76e34",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8702a202-9736-5b86-9f60-dbc007d8482b",
+      "target_ref": "x-llminjection-source--0d0561f0-428e-54e9-a965-3d5d2b99c420",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTESTAGENT>SRC-GH-PENTESTAGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8cd03f73-e466-5cb2-8b7d-0666e5451c52",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8702a202-9736-5b86-9f60-dbc007d8482b",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTESTAGENT>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b547b4ba-c681-5ad7-89ef-dd212445e4fd",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8191bb77-9fec-5a03-bc61-340261ede7f5",
+      "target_ref": "x-llminjection-source--0b70947c-0b9f-54a2-984e-2577d49984ab",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTESTERFLOW>SRC-GH-PENTESTERFLOW",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ace805bd-04fb-5bf6-b035-f90b0eadf96f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8191bb77-9fec-5a03-bc61-340261ede7f5",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTESTERFLOW>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1c05f00b-8864-51fe-b10f-25fd24e09ac7",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8191bb77-9fec-5a03-bc61-340261ede7f5",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-PENTESTERFLOW>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--65ed9dc0-ab31-5a40-bcc4-439caf7cee33",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e3e5c1a9-9c4f-5a82-8fda-8f6759a24695",
+      "target_ref": "x-llminjection-source--f96bbdf3-0aea-5bd0-9a66-05fa9559fcba",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-VIGILO>SRC-GH-VIGILO",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--556b56b2-e503-55da-ad4e-b893d5f3adae",
+      "created": "2026-11-13T00:00:00.000Z",
+      "modified": "2026-11-13T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e3e5c1a9-9c4f-5a82-8fda-8f6759a24695",
+      "target_ref": "x-llminjection-source--2c49d7c9-b0eb-5e54-b2a8-02ec8d079151",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-VIGILO>SRC-CERTEU-VIGILO-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--72536df8-797d-5265-95ba-c24286f91a93",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e3e5c1a9-9c4f-5a82-8fda-8f6759a24695",
+      "target_ref": "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-VIGILO>SRC-OPSWAT-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9998351d-45e1-55a6-a068-20c490d5269f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--81f8e154-2578-58b5-a12c-f19a6b364fd9",
+      "target_ref": "x-llminjection-source--108490a5-e89f-5569-88e6-36504ccc6e28",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-HALBERDSTRIKE>SRC-GH-HALBERDSTRIKE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6c72f89a-83bb-5cff-98a2-a7542120e781",
+      "created": "2026-11-04T00:00:00.000Z",
+      "modified": "2026-11-04T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--81f8e154-2578-58b5-a12c-f19a6b364fd9",
+      "target_ref": "x-llminjection-source--852643d9-5696-5b8b-9e6e-4e95ed1cecc7",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-HALBERDSTRIKE>SRC-ACRONIS-BOSSAI-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ceea5ba1-8ca7-5f01-8bf3-762f474e941d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--81f8e154-2578-58b5-a12c-f19a6b364fd9",
+      "target_ref": "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-HALBERDSTRIKE>SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--41c75ff7-0107-595c-948c-0b59f6afd6e3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--edbf9819-51cc-5259-b3e4-d7d465ba40e1",
+      "target_ref": "x-llminjection-source--484a9ba9-6955-56c0-ae02-9e01a68aba02",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-VILLAGER>SRC-PYPI-VILLAGER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6f6ca186-084c-5dc5-aeb3-40d52abed279",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--edbf9819-51cc-5259-b3e4-d7d465ba40e1",
+      "target_ref": "x-llminjection-source--6c12393d-2d27-5fbe-beb7-5f7c5a2b7d3d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-VILLAGER>SRC-STRAIKER-VILLAGER-2025-09",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6e6ad7d8-973f-5b6d-9fcb-33bcc0e4828b",
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--edbf9819-51cc-5259-b3e4-d7d465ba40e1",
+      "target_ref": "x-llminjection-source--b31b1b7c-1948-55b5-ac0d-0b2baa3e9f16",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-VILLAGER>SRC-ARXIV-2612-11607-AOF-TIMELINE",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -89322,6 +91857,38 @@
         "x-llminjection-source--a90811dd-f33c-5dd5-a6ed-ffc21d1914a8",
         "x-llminjection-source--5ee7e855-7660-5b3b-a3c0-bc3e88503d13",
         "x-llminjection-source--77ed38a0-c935-5eab-a022-3a00df99c47c",
+        "x-llminjection-source--e3019450-23dd-582e-8748-1e6faa820f19",
+        "x-llminjection-source--c203eb1d-4cfb-5203-b7a2-a709b67cedcf",
+        "x-llminjection-source--d7ddc8cf-d638-5928-a93a-f38ba96686fb",
+        "x-llminjection-source--f64ac8c7-6bf0-5952-aa2c-ef74f0907a4c",
+        "x-llminjection-source--43370ec2-b489-598c-a906-e9db474c0bd3",
+        "x-llminjection-source--e4f1fec3-bbab-5a55-a1b2-779e6e9a66da",
+        "x-llminjection-source--72fd123e-1a96-59c6-a8ae-9b6756671c8c",
+        "x-llminjection-source--dfac001c-436b-57ce-98a0-e952af1a34ef",
+        "x-llminjection-source--ca06b63b-eb55-596c-a4b0-70479f714d7a",
+        "x-llminjection-source--5ceae3a4-7087-5a78-bf2b-a2f4e4a51971",
+        "x-llminjection-source--616ae310-6c0a-5e8a-9925-30d500876690",
+        "x-llminjection-source--50a69804-e6f4-53eb-b9a1-df4016cba803",
+        "x-llminjection-source--d2585561-c668-57e1-b5ea-22ddeb1bf24d",
+        "x-llminjection-source--2ccd09bd-d7c3-5671-b2ed-bafadbcbdadf",
+        "x-llminjection-source--3aad2481-2073-5f96-8385-45fba48803d1",
+        "x-llminjection-source--8b6bc148-f0cc-5095-8982-bcea9d0c9442",
+        "x-llminjection-source--9bc4c9a5-743c-544f-bc37-cb8a07efbcef",
+        "x-llminjection-source--bb5eb2e3-2987-5b3a-9dcc-dd59d9fcbb94",
+        "x-llminjection-source--78b9a923-1daf-5081-87a8-cd91dd453712",
+        "x-llminjection-source--fbb334d4-2953-55dd-9933-feab50be33c6",
+        "x-llminjection-source--e266566b-70e5-59a3-8165-232b2779a273",
+        "x-llminjection-source--3cb59830-b019-5cd9-856b-a7f9d97a85cc",
+        "x-llminjection-source--3d032d73-d4c0-5ea6-bc52-3dbdb143a9e9",
+        "x-llminjection-source--0d0561f0-428e-54e9-a965-3d5d2b99c420",
+        "x-llminjection-source--0b70947c-0b9f-54a2-984e-2577d49984ab",
+        "x-llminjection-source--f96bbdf3-0aea-5bd0-9a66-05fa9559fcba",
+        "x-llminjection-source--108490a5-e89f-5569-88e6-36504ccc6e28",
+        "x-llminjection-source--2c49d7c9-b0eb-5e54-b2a8-02ec8d079151",
+        "x-llminjection-source--852643d9-5696-5b8b-9e6e-4e95ed1cecc7",
+        "x-llminjection-source--6c12393d-2d27-5fbe-beb7-5f7c5a2b7d3d",
+        "x-llminjection-source--484a9ba9-6955-56c0-ae02-9e01a68aba02",
+        "x-llminjection-source--b31b1b7c-1948-55b5-ac0d-0b2baa3e9f16",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -89581,6 +92148,26 @@
         "tool--59c1bfee-4246-519a-9f76-e8ac4c97a151",
         "tool--8a971082-bb33-5984-9706-24e0281972a2",
         "tool--7949d1ba-1bab-55ef-ad61-20914dd7f72f",
+        "tool--eba22313-b488-579f-bc20-9279d7e366e0",
+        "tool--6ee779f7-b5ba-5a96-b047-a041fdc9124c",
+        "tool--f46648f8-6c52-5f6a-8dd1-f9f0de4b1a99",
+        "tool--ce5a4f9c-5735-557b-8e71-261fb4bd71d7",
+        "tool--b585c4d9-4f71-5483-8cd0-39ef279c3697",
+        "tool--81f8705e-f8f9-5dc2-aba3-630e3fb40ac2",
+        "tool--cc1d8fb5-3da6-5a60-a566-70652437bb84",
+        "tool--bd913701-a616-5924-bd93-69b20c9fcf6f",
+        "tool--9676bea1-8c03-5096-b485-495b40e9b125",
+        "tool--ee181581-12a5-598c-930f-63cf47516ac5",
+        "tool--4f5740d5-c622-5a04-bfbd-4e047fe6b59e",
+        "tool--63435c10-92d8-5c4e-ba73-305aa8bffca4",
+        "tool--65b2d488-8d26-5125-8cf8-f0206086c1b3",
+        "tool--6c4f6e59-71ba-5a52-a3c2-e34716339ee5",
+        "tool--d55a63d0-b9e0-522a-941d-5bed28f12f94",
+        "tool--8702a202-9736-5b86-9f60-dbc007d8482b",
+        "tool--8191bb77-9fec-5a03-bc61-340261ede7f5",
+        "tool--e3e5c1a9-9c4f-5a82-8fda-8f6759a24695",
+        "tool--81f8e154-2578-58b5-a12c-f19a6b364fd9",
+        "tool--edbf9819-51cc-5259-b3e4-d7d465ba40e1",
         "relationship--5e5c5988-ed2e-55f1-a715-01ec3b541b9a",
         "relationship--0ff692a2-75e1-5c03-80c8-7744db516b73",
         "relationship--3a65d678-f59b-51c2-b642-0a3405d6ae84",
@@ -90517,6 +93104,10 @@
         "relationship--da4ce9b7-cb5f-546c-b4a9-e39615cf2413",
         "relationship--32240fde-6931-568a-a800-789a8f95b01e",
         "relationship--5525001a-a1be-5a10-8cdd-30073c9d7952",
+        "relationship--b14f01c2-3640-5692-b673-d6ff40345811",
+        "relationship--731edaee-4a54-5d89-aeb6-de79cbfd9dec",
+        "relationship--d6bebbe1-0ebc-5381-a0fd-d63617e36f2a",
+        "relationship--86411c58-00ac-5bda-8d46-491825f5b652",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--5077c87a-dfd8-5555-ae4b-ebf3ae40e0d5",
         "relationship--0bb7b60a-e4b2-5241-aa91-0c25e4e9b21e",
@@ -90629,6 +93220,7 @@
         "relationship--4f2a57f5-aaac-59d0-a213-c3d98c6a59f2",
         "relationship--c2c9a2e8-b68d-59f0-8a4d-965c1a07e514",
         "relationship--bcc01153-2471-535c-8944-85692a80dd04",
+        "relationship--eea16d2c-1e1b-58cb-b855-d4ca71b82c29",
         "relationship--c4113856-fd89-5654-acdf-776582c87dda",
         "relationship--c7cae481-64cf-5f3f-b818-045d0f500c7e",
         "relationship--6a317e19-8721-5d0a-90f5-9bda7fe5b774",
@@ -91292,6 +93884,8 @@
         "relationship--3e182852-6f10-5f52-b1b8-268ef41dbd1a",
         "relationship--71ee7569-9b0b-5283-bc2f-964020a134a7",
         "relationship--ab3d4b8e-1e6f-54af-a505-1c4bf73b30a1",
+        "relationship--2fdcc332-c8bb-5689-a521-5870e03f8b6d",
+        "relationship--e08e212b-210c-5e10-9bb9-d9d06699b523",
         "relationship--a6e7fb6b-3998-508a-a7f8-8cfed94bd9f4",
         "relationship--7cade508-0370-58f5-ad4d-a094995ed99c",
         "relationship--4351c5de-b75d-578e-966d-16e648bafae5",
@@ -91450,6 +94044,62 @@
         "relationship--fb382406-5274-5640-b948-a52006ee8e5b",
         "relationship--fd62449f-5e05-593d-980d-e5bb2ad29e71",
         "relationship--8a1f4d2d-1718-5d1d-bb91-cd6513ee042a",
+        "relationship--6f9610db-67ab-55e5-9c2b-993ae17966c0",
+        "relationship--a9e8ff86-57b5-56f6-be96-87cb1a72c0c1",
+        "relationship--5126fccb-81b5-5951-9bc3-5c55ea0f409f",
+        "relationship--568190e2-0e4b-5532-a1ef-19bbe7e8d8bb",
+        "relationship--6caa0389-eaab-55c1-9edf-35f552aec472",
+        "relationship--39af7217-edff-552f-b3c0-cf45fa526018",
+        "relationship--0fff4966-225f-5ecc-a704-ac567131ace7",
+        "relationship--c5a68359-1a36-576b-8084-d996d6b000ac",
+        "relationship--e0863980-9f31-51e8-8f4b-ae344f841912",
+        "relationship--1e9069d0-b62a-5ae0-a08d-84b04f976335",
+        "relationship--a6d155c5-173c-5f2a-8026-a66a87654f74",
+        "relationship--84a6873a-f722-5d33-84ad-025f12afc652",
+        "relationship--d2129630-6e80-5026-9600-18c116f8b3e8",
+        "relationship--7df32222-4b5e-55f6-ab02-27040dafbe51",
+        "relationship--bb855d49-2bf6-5465-942c-6929686c4498",
+        "relationship--f24dd946-01e9-5302-8052-3b6b4b49f7c6",
+        "relationship--cc8dee63-6469-590f-99d2-62af712d8555",
+        "relationship--e6a9041e-cabc-5190-bae7-39682825b4ab",
+        "relationship--7a90fe9e-0088-59a4-8866-844213fa93ef",
+        "relationship--34d80e8a-eb8b-54a9-9708-6da954af17ac",
+        "relationship--150c4088-2c6b-5b17-a8e3-e43d3e110c70",
+        "relationship--839b4652-f8d6-5ce2-b97e-59deb895cdd3",
+        "relationship--a719bf1f-2dc2-5818-aac3-b67e3a550546",
+        "relationship--ba15f2be-d11f-545a-86e4-a3e1edd07b76",
+        "relationship--6ad0c2fc-1650-5c72-bb07-d03df5f5b6d1",
+        "relationship--8f07f68c-5d5f-576f-9e0e-29432b377c71",
+        "relationship--6774f04a-4e3f-54b2-a98a-16eb8a66f1ac",
+        "relationship--464ae67c-2242-5dfe-896d-cb8205c77fa4",
+        "relationship--0072e6b4-bd82-5a97-bdcb-c064a0088081",
+        "relationship--df8fe074-11f9-556f-86c5-fb5cb8de2d7d",
+        "relationship--199255ba-5c2e-5b43-9c59-a36c33c19ddf",
+        "relationship--e5643706-9b12-5d0b-92e6-5a5d02030197",
+        "relationship--455adbe6-4af3-5796-a6cc-49e0907b1a88",
+        "relationship--db3878e4-8267-5271-866b-7a77e0589c5f",
+        "relationship--9d3a72cd-4496-5a5e-b7e4-8de6772fccac",
+        "relationship--7f278032-352b-5d79-8964-aa11a733f981",
+        "relationship--5652147f-622a-5801-9eec-237d2dc4c082",
+        "relationship--fa7532e2-28a4-5a3d-a581-4fe211e97471",
+        "relationship--e90966c8-a2f2-5c17-9111-763a2f058569",
+        "relationship--32d271e2-74dd-52e2-ac12-30e23a82d2c0",
+        "relationship--e0d652ab-f308-5fd8-b331-1a0b27d705a0",
+        "relationship--651b2254-57e1-5018-bcc7-35dcdcf60507",
+        "relationship--d1e75f17-7cd3-5a23-aef3-af4cdde76e34",
+        "relationship--8cd03f73-e466-5cb2-8b7d-0666e5451c52",
+        "relationship--b547b4ba-c681-5ad7-89ef-dd212445e4fd",
+        "relationship--ace805bd-04fb-5bf6-b035-f90b0eadf96f",
+        "relationship--1c05f00b-8864-51fe-b10f-25fd24e09ac7",
+        "relationship--65ed9dc0-ab31-5a40-bcc4-439caf7cee33",
+        "relationship--556b56b2-e503-55da-ad4e-b893d5f3adae",
+        "relationship--72536df8-797d-5265-95ba-c24286f91a93",
+        "relationship--9998351d-45e1-55a6-a068-20c490d5269f",
+        "relationship--6c72f89a-83bb-5cff-98a2-a7542120e781",
+        "relationship--ceea5ba1-8ca7-5f01-8bf3-762f474e941d",
+        "relationship--41c75ff7-0107-595c-948c-0b59f6afd6e3",
+        "relationship--6f6ca186-084c-5dc5-aeb3-40d52abed279",
+        "relationship--6e6ad7d8-973f-5b6d-9fcb-33bcc0e4828b",
         "relationship--2b278171-5d09-5fc6-9006-3bef0770568c",
         "relationship--b33cd07e-a518-52ca-b1ce-907af867697b",
         "relationship--9ac73d1e-9d13-5a2b-8cf9-ed6bf54bdc5a",

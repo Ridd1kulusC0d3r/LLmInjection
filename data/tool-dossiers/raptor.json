@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "slug": "raptor",
+    "name": "RAPTOR",
+    "tool_id": "TOOL-RAPTOR",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: harness de pesquisa ofensiva e defensiva sobre Claude Code (código, binário e web)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README e LICENSE do gadievron/raptor (v3.1.0). Mantenedores citados só por handle. OPSWAT o trata como harness que reaproveita o runtime do Claude Code; Sekoia o põe 'no radar' sem descrição. Nada executado."
+  },
+  "bluf_pt": "RAPTOR é um framework de pesquisa de segurança sobre o Claude Code (MIT, Python, v3.1.0) que encadeia análise estática (Semgrep, CodeQL), análise de binário, fuzzing, validação de explorabilidade, geração de PoC e de patch, SCA e testes web. Traz sandbox próprio (namespaces, Landlock, seccomp) e egresso por proxy com allowlist. Não há evidência de uso malicioso; a geração de PoC é a capacidade de maior risco de uso duplo.",
+  "bluf_en": "RAPTOR is a security research framework on top of Claude Code (MIT, Python, v3.1.0) that chains static analysis (Semgrep, CodeQL), binary analysis, fuzzing, exploitability validation, PoC and patch generation, SCA and web testing. It ships its own sandbox (namespaces, Landlock, seccomp) and proxy-allowlisted egress. There is no evidence of malicious use; PoC generation is the capability with the most dual-use risk.",
+  "identity": {
+    "aliases": [
+      "Recursive Autonomous Penetration Testing and Observation Robot"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/gadievron/raptor",
+        "kind": "repo"
+      },
+      {
+        "url": "docker.io/danielcuthbert/raptor",
+        "kind": "image"
+      }
+    ],
+    "license": "MIT (CodeQL e outros componentes com licenças próprias)",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025",
+    "last_activity": "",
+    "maintainer": "gadievron, danielcuthbert, thomasdullien, mbrg, grokjc (handles)",
+    "status": "ativo (release estável v3.1.0; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 4100,
+      "forks": 645,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub mostra '4.1k' estrelas e 16.572 commits; a OPSWAT registrou 4.073 em 30/11–01/12"
+    },
+    "timeline": [
+      {
+        "date": "2025",
+        "event": "Início do projeto (copyright 2025-2026 na licença).",
+        "source_ids": [
+          "SRC-GH-RAPTOR"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inventaria o RAPTOR como harness de agente que reaproveita o runtime do Claude Code.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README lido na v3.1.0.",
+        "source_ids": [
+          "SRC-GH-RAPTOR"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "runtime",
+        "name": "Claude Code",
+        "note": "shell interativo; a análise pode usar outro provedor ou modelo local"
+      },
+      {
+        "kind": "image",
+        "name": "danielcuthbert/raptor (Docker Hub)",
+        "note": "imagem de ferramentas fixada por digest no README"
+      },
+      {
+        "kind": "library",
+        "name": "Semgrep, CodeQL, Frida",
+        "note": "ferramentas embrulhadas"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "comandos /agentic, /audit, /validate, /scan",
+      "/sca com SBOM e SARIF",
+      "/binary, /fuzz e /crash-analysis",
+      "/web e /frida",
+      "/oss-forensics",
+      "sandbox próprio",
+      "despachante de LLM com credenciais no processo pai",
+      "projetos com memória e personas"
+    ],
+    "models_providers": [
+      "Claude Code (assinatura ou chave da Anthropic)",
+      "outros provedores ou modelo local para a análise"
+    ],
+    "agent_design": "harness sobre agente de código com fluxos especializados e validação de explorabilidade em oito estágios",
+    "tool_surface": [
+      "Semgrep",
+      "CodeQL",
+      "fuzzing",
+      "Frida",
+      "testes de endpoints web",
+      "geração de PoC e patch"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; o despachante guarda as chaves de provedor e os workers usam o socket sem receber a chave.",
+    "deployment": [
+      "checkout com uv (Python 3.13+)",
+      "contêiner Docker de ferramentas",
+      "devcontainer"
+    ],
+    "notes": "O README diz que o código é majoritariamente gerado por IA, que prompt injection continua possível e que relatórios não certificam segurança. Teto de custo padrão de US$ 10 no /agentic."
+  },
+  "artefacts": [
+    {
+      "kind": "process",
+      "value": "raptor e python3 raptor.py com subcomandos (agentic, audit, sca, binary, fuzz)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-RAPTOR"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "agentic-report.md e PoCs e patches gerados no diretório de execução",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-RAPTOR"
+      ]
+    },
+    {
+      "kind": "image",
+      "value": "danielcuthbert/raptor (Docker Hub)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-RAPTOR"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem console web; não há entrada em data/exposure.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pesquisa de vulnerabilidade de ponta a ponta: análise de código e binário, fuzzing, validação, PoC e patch.",
+      "refs": [
+        "TOOL-RAPTOR"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-RAPTOR",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura ligada a operações.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto de pesquisadores da comunidade de segurança, publicado para pesquisa e revisão humana.",
+    "technological": "Python, Claude Code, Semgrep, CodeQL, Frida, Landlock, seccomp."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Mapeamento de superfície de ataque de código e de endpoints web (capacidade documentada).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-RAPTOR"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Geração de PoC para vulnerabilidades validadas (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-RAPTOR"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa RAPTOR para achar e validar falhas em software open source e gerar PoC antes do patch.",
+        "preconditions": "Código-fonte ou binário do alvo; conta em provedor LLM.",
+        "impact": "Encurtamento do tempo entre descoberta e exploração.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch rápido e SCA nas dependências",
+          "Monitorar exploração de falhas recém-divulgadas"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "PoCs gerados ficam no disco e podem ser reaproveitados fora do escopo.",
+        "stride": "I",
+        "mitigation": "Diretórios de execução com acesso restrito e expurgo após o engajamento."
+      },
+      {
+        "risk": "Uso do CLI Python direto perde a separação de credenciais do despachante.",
+        "stride": "I",
+        "mitigation": "Usar o launcher e manter as chaves no processo pai."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Repositório analisado ataca o analista por código malicioso, configuração ou prompt injection.",
+        "mitigation": "Manter o sandbox ligado, egresso por allowlist e alvo montado só leitura (README)."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Uma estação roda RAPTOR contra binários ou código de terceiros sem engajamento.",
+      "data_sources": [
+        "EDR",
+        "inventário de software"
+      ],
+      "logic": "Processos raptor ou raptor.py com /fuzz, /binary ou /agentic e arquivos de PoC novos; cruzar com projetos aprovados.",
+      "existing_detections": [
+        "DET-AI-032"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pesquisa de vulnerabilidade legítima."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "RAPTOR não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "OPSWAT e Sekoia o listam sem relato.",
+      "source_ids": [
+        "SRC-OPSWAT-AOF-2026-12",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Uso por terceiros contra software alheio.",
+      "pir": "Há relato de PoC gerada pelo RAPTOR usada em ataque?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-RAPTOR",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

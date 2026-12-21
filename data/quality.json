@@ -13,12 +13,12 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 644,
-    "single_source_share": 0.691,
-    "single_publisher_share": 0.707,
-    "top5_publisher_share": 0.253,
-    "orphan_share": 0.293,
-    "missing_evidence": 2,
+    "records": 664,
+    "single_source_share": 0.675,
+    "single_publisher_share": 0.69,
+    "top5_publisher_share": 0.239,
+    "orphan_share": 0.31,
+    "missing_evidence": 1,
     "sources_median_verification_age_days": 0,
     "iocs_past_valid_until": 7
   },
@@ -168,20 +168,23 @@
       "missing_evidence_records": []
     },
     "tools": {
-      "records": 44,
-      "single_source": 2,
-      "single_source_share": 0.045,
-      "single_publisher": 2,
-      "single_publisher_share": 0.045,
-      "orphans": 34,
-      "orphan_share": 0.773,
-      "missing_evidence": 2,
+      "records": 64,
+      "single_source": 5,
+      "single_source_share": 0.078,
+      "single_publisher": 5,
+      "single_publisher_share": 0.078,
+      "orphans": 51,
+      "orphan_share": 0.797,
+      "missing_evidence": 1,
       "required_evidence_fields": [
         "malicious_use_evidence"
       ],
       "single_source_ids": [
         "TOOL-BUG-BOUNTY-PLATFORM",
-        "TOOL-JIUTOUNIAO"
+        "TOOL-JIUTOUNIAO",
+        "TOOL-CAI",
+        "TOOL-SHANNON",
+        "TOOL-RAPTOR"
       ],
       "orphan_ids": [
         "TOOL-VIPER",
@@ -211,12 +214,6 @@
         "TOOL-NYXSTRIKE"
       ],
       "missing_evidence_records": [
-        {
-          "id": "TOOL-ANTIFOX",
-          "missing": [
-            "malicious_use_evidence"
-          ]
-        },
         {
           "id": "TOOL-SCOPESENTRY",
           "missing": [
@@ -295,44 +292,44 @@
     }
   },
   "publisher_concentration": {
-    "citations": 975,
-    "publishers": 309,
-    "hhi": 0.0199,
+    "citations": 1034,
+    "publishers": 335,
+    "hhi": 0.018,
     "top": [
       {
         "publisher": "Google Threat Intelligence Group",
         "citations": 78,
-        "share": 0.08
+        "share": 0.075
       },
       {
         "publisher": "GitHub Advisory Database",
         "citations": 47,
-        "share": 0.048
+        "share": 0.045
       },
       {
         "publisher": "offensive.agency / ONYPHE",
         "citations": 47,
-        "share": 0.048
+        "share": 0.045
       },
       {
         "publisher": "modelcontextprotocol/servers (GitHub Security Advisory)",
         "citations": 39,
-        "share": 0.04
+        "share": 0.038
       },
       {
         "publisher": "Anthropic Threat Intelligence",
         "citations": 36,
-        "share": 0.037
+        "share": 0.035
       }
     ]
   },
   "verification_age": {
     "sources": {
-      "records": 717,
+      "records": 749,
       "median_days": 0,
       "max_days": 82,
       "buckets": {
-        "0-90": 717,
+        "0-90": 749,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,

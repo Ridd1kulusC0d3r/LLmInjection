@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "slug": "villager",
+    "name": "Villager (Cyberspike Villager)",
+    "tool_id": "TOOL-VILLAGER",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "C",
+    "classification": "framework de pentest agêntico distribuído via PyPI",
+    "dual_use": true,
+    "malicious_use_evidence": "relatada por fonte única",
+    "tlp": "CLEAR",
+    "analyst_note": "Tier C: não há repositório de código público; só os metadados do pacote no PyPI foram lidos (2026-12-21), e a descrição técnica vem da Straiker. Nada foi baixado nem executado. A Straiker afirma uso 'in the wild' via VirusTotal, mas o material que mostra é a suíte RAT da Cyberspike (similar ao AsyncRAT), não uma campanha do Villager; o arXiv:2612.11607 registra 'nenhuma intrusão documentada'."
+  },
+  "bluf_pt": "Villager é um framework de pentest com IA atribuído à Cyberspike, publicado no PyPI em 2025-07-23 (19 versões até 2025-09-15) e descrito pela Straiker como cliente MCP que une ferramentas do Kali a modelos DeepSeek, com contêineres Kali efêmeros. Teve cerca de 10 mil downloads em dois meses. A Straiker alega uso em campo, mas não documenta intrusão. A ligação com AsyncRAT é da suíte RAT da empresa, não do Villager. Julgamento: risco plausível, uso não comprovado.",
+  "bluf_en": "Villager is an AI pentest framework attributed to Cyberspike, published on PyPI on 2025-07-23 (19 versions up to 2025-09-15) and described by Straiker as an MCP client that joins Kali tools to DeepSeek models, with ephemeral Kali containers. It had about 10,000 downloads in two months. Straiker claims in-the-wild use but documents no intrusion. The AsyncRAT link concerns the company's RAT suite, not Villager. Judgement: plausible risk, use not proven.",
+  "identity": {
+    "aliases": [
+      "Cyberspike Villager",
+      "villager (PyPI)"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://pypi.org/project/villager/",
+        "kind": "package"
+      }
+    ],
+    "license": "",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025-07-23",
+    "last_activity": "2025-09-15",
+    "maintainer": "Cyberspike (atribuição da Straiker)",
+    "status": "desconhecido"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; sem repositório público; a Straiker reportou cerca de 10.030 downloads no PyPI em dois meses"
+    },
+    "timeline": [
+      {
+        "date": "2025-07-23",
+        "event": "Primeira versão do pacote villager no PyPI.",
+        "source_ids": [
+          "SRC-PYPI-VILLAGER",
+          "SRC-STRAIKER-VILLAGER-2025-09"
+        ]
+      },
+      {
+        "date": "2025-09-11",
+        "event": "Straiker publica análise do Villager e da suíte Cyberspike.",
+        "source_ids": [
+          "SRC-STRAIKER-VILLAGER-2025-09"
+        ]
+      },
+      {
+        "date": "2025-09-15",
+        "event": "Última versão no PyPI (0.2.1rc1), com resumo 'This was an experimental technology project'.",
+        "source_ids": [
+          "SRC-PYPI-VILLAGER"
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "event": "arXiv:2612.11607 registra o caso como análise de risco, sem intrusão documentada.",
+        "source_ids": [
+          "SRC-ARXIV-2612-11607-AOF-TIMELINE"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "villager",
+        "note": "PyPI, Python >=3.11, sem licença nem URL de projeto nos metadados"
+      },
+      {
+        "kind": "library",
+        "name": "LangChain, Pydantic AI",
+        "note": "segundo a Straiker"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "cliente MCP (coordenação)",
+      "Kali Driver com contêineres sob demanda",
+      "automação de navegador",
+      "interface de tarefas FastAPI com decomposição e replanejamento",
+      "base de recuperação de prompts"
+    ],
+    "models_providers": [
+      "modelos DeepSeek via API compatível com OpenAI (segundo a Straiker)"
+    ],
+    "agent_design": "planejador de tarefas com decomposição, dependências e replanejamento, segundo a Straiker",
+    "tool_surface": [
+      "ferramentas do Kali",
+      "navegador",
+      "execução direta de código"
+    ],
+    "default_ports": [
+      "25989 (cliente MCP)",
+      "1611 (Kali Driver)",
+      "37695 (API de tarefas)",
+      "8080 (navegador)"
+    ],
+    "auth_model": "Desconhecido.",
+    "deployment": [
+      "pip (PyPI)"
+    ],
+    "notes": "Segundo a Straiker, os contêineres Kali se autodestroem após 24 horas e usam portas SSH aleatórias, o que dificulta a perícia. Portas e componentes não foram verificados no código."
+  },
+  "artefacts": [
+    {
+      "kind": "package",
+      "value": "villager (PyPI)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-PYPI-VILLAGER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "25989/tcp, 37695/tcp, 1611/tcp",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-STRAIKER-VILLAGER-2025-09"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem série de exposição no rastreador usado pelo repositório. As portas vêm só da Straiker; o nome do pacote é genérico e pode colidir com outros usos da palavra.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "A Straiker afirma que o framework está em uso em campo, com base no VirusTotal, mas não mostra amostra nem campanha do Villager; o que mostra é a suíte RAT da Cyberspike. O arXiv:2612.11607 classifica o caso como análise de risco sem intrusão documentada."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. A Straiker liga o autor do pacote a uma empresa chinesa sem rastro comercial e a um ex-jogador de CTF, por inferência; não há operador de intrusão nomeado.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-STRAIKER-VILLAGER-2025-09",
+          "admiralty": "C3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Orquestração de ferramentas do Kali por LLM via MCP, com contêineres efêmeros (descrição de fornecedor, não verificada no código).",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-STRAIKER-VILLAGER-2025-09",
+          "admiralty": "C3"
+        },
+        {
+          "source_id": "SRC-PYPI-VILLAGER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Distribuição via PyPI; domínio da Cyberspike registrado em 2023 por empresa chinesa, segundo a Straiker.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-STRAIKER-VILLAGER-2025-09",
+          "admiralty": "C3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Posicionado como ferramenta de red team; a Straiker o compara ao Cobalt Strike como capacidade de baixo custo para atores menos qualificados.",
+    "technological": "PyPI, MCP, Kali em contêiner, DeepSeek, LangChain, FastAPI."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura e enumeração com ferramentas do Kali (capacidade descrita pela Straiker).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-STRAIKER-VILLAGER-2025-09"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Execução direta de código e comandos em contêiner Kali (capacidade descrita pela Straiker).",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-STRAIKER-VILLAGER-2025-09"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Villager para reconhecimento e exploração web automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura e impressões de frameworks agênticos (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Pacote de autor opaco instalado por pip pode trazer código não auditado à estação de pentest.",
+        "stride": "T",
+        "mitigation": "Não instalar; bloquear o pacote no proxy de repositórios; revisar código antes de qualquer uso."
+      },
+      {
+        "risk": "Contêineres efêmeros e portas SSH aleatórias apagam evidência do que o agente fez.",
+        "stride": "R",
+        "mitigation": "Log externo de cada comando e conexão; reter imagens e volumes."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "O pacote villager foi instalado em alguma estação ou servidor.",
+      "data_sources": [
+        "inventário de pacotes Python",
+        "logs do proxy de PyPI",
+        "EDR (linha de comando)"
+      ],
+      "logic": "Procurar 'pip install villager' e o pacote nos ambientes Python; procurar escuta local em 25989 ou 37695; tratar qualquer achado sem dono como incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Outros pacotes ou projetos com nome parecido; confirmar a origem no PyPI."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Há uso malicioso documentado do Villager.",
+      "probability": "improvável",
+      "confidence": "baixa",
+      "basis": "A Straiker afirma uso em campo mas só mostra a suíte RAT da Cyberspike; o arXiv:2612.11607 registra ausência de intrusão documentada.",
+      "source_ids": [
+        "SRC-STRAIKER-VILLAGER-2025-09",
+        "SRC-ARXIV-2612-11607-AOF-TIMELINE"
+      ]
+    },
+    {
+      "statement": "O Villager deixou de ser mantido no PyPI após a exposição pública.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Última versão quatro dias depois do relatório, com resumo 'experimental'; nenhuma versão desde então.",
+      "source_ids": [
+        "SRC-PYPI-VILLAGER",
+        "SRC-STRAIKER-VILLAGER-2025-09"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Código-fonte.",
+      "pir": "O código do pacote corresponde à arquitetura descrita pela Straiker?"
+    },
+    {
+      "gap": "Uso em operações.",
+      "pir": "Há relato de CERT ou de resposta a incidentes com o Villager numa intrusão?"
+    },
+    {
+      "gap": "Atribuição.",
+      "pir": "Qual a relação real entre Cyberspike, a empresa registrante e o autor do pacote?"
+    }
+  ],
+  "source_ids": [
+    "SRC-PYPI-VILLAGER",
+    "SRC-STRAIKER-VILLAGER-2025-09",
+    "SRC-ARXIV-2612-11607-AOF-TIMELINE"
+  ]
+}

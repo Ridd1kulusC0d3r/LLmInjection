@@ -20,7 +20,7 @@ class Registry(unittest.TestCase):
     def test_every_dossier_has_a_record(self):
         tools, dossiers, agents, _ = R.load()
         self.assertEqual({t["dossier_slug"] for t in tools if t["dossier_slug"]}, set(dossiers))
-        self.assertEqual(len(dossiers), 41)
+        self.assertEqual(len(dossiers), 62)
 
     def test_missing_record_and_dangling_slug_fail(self):
         tools = [rec("TOOL-A", "a"), rec("TOOL-B", "ghost")]
