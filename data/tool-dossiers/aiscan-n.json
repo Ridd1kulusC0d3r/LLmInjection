@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "slug": "aiscan-n",
+    "name": "AiScan-N",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "C",
+    "classification": "outro: assistente de pentest e operações de código fechado com MCP e controle remoto",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Repositório distribui binários e README; código não auditável, por isso tier C."
+  },
+  "bluf_pt": "AiScan-N é um assistente de segurança e operações com IA, de código fechado, distribuído como binários. Um agente de chat dirige fscan, nmap, sqlmap e dirsearch, controla hosts por SSH ou agente de terminal, Android e iOS, expõe servidor MCP próprio e pode usar API de modelo do fornecedor. O console web escuta na porta 20000. Não há evidência de uso malicioso; sem código, a capacidade só é conhecida pelo README.",
+  "bluf_en": "AiScan-N is a closed-source AI security and operations assistant shipped as binaries. A chat agent drives fscan, nmap, sqlmap and dirsearch, controls hosts over SSH or a terminal agent, Android and iOS, exposes its own MCP server and can use the vendor's model API. The web console listens on port 20000. There is no evidence of malicious use; without source, capability is known only from the README.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/SecNN/AiScan-N",
+        "kind": "repo"
+      }
+    ],
+    "license": "proprietária",
+    "language": [
+      "desconhecida (binários)"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-09-21",
+    "maintainer": "SecNN (org)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-09-21",
+        "event": "Último commit visto no repositório de distribuição.",
+        "source_ids": [
+          "SRC-GH-AISCAN-N"
+        ]
+      }
+    ],
+    "ecosystem": [],
+    "community_signals": [
+      {
+        "signal": "Divulgação em artigos de WeChat com CTF e modelos locais.",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-GH-AISCAN-N"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "console web",
+      "servidor MCP externo",
+      "Tools API",
+      "agente de terminal implantável",
+      "agendador e canais de notificação"
+    ],
+    "models_providers": [
+      "OpenAI-compatível",
+      "DeepSeek",
+      "Qwen local",
+      "API do fornecedor (api[.]secnn[.]com)"
+    ],
+    "agent_design": "agente de chat único com skills, ferramentas e MCP",
+    "tool_surface": [
+      "fscan, nmap, sqlmap, dirsearch",
+      "ssh_run",
+      "controle Android (adb, scrcpy) e iOS (WDA)",
+      "proxy de captura",
+      "coleta de subdomínios e mapeamento via FOFA/Shodan/ZoomEye/Quake/Hunter"
+    ],
+    "default_ports": [
+      "20000 (web)",
+      "10000 (MCP externo)"
+    ],
+    "auth_model": "Senha de login web e token MCP por parâmetro; auditoria de login no console.",
+    "deployment": [
+      "binários Windows, Linux, macOS"
+    ],
+    "notes": "Notificações por Telegram, DingTalk e WeChat."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "登录 · AiScan-N Web",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "20000/tcp e 10000/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-AISCAN-N"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "api[.]secnn[.]com (API de modelo do fornecedor)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AISCAN-N"
+      ]
+    }
+  ],
+  "exposure_notes": "Título específico, mas só uma instância provável. Ferramenta de código fechado: o rastreador não confirma versão nem configuração.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Varredura, controle remoto de hosts e celulares e MCP, segundo o README.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AISCAN-N",
+          "admiralty": "C3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console em nuvem asiática; tráfego opcional para a API do fornecedor.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "Binários fechados, MCP SSE/stdio/HTTP, ferramentas de varredura chinesas e ocidentais."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Coleta de subdomínios e varredura (capacidade declarada).",
+      "attack": [
+        "T1595",
+        "T1596"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AISCAN-N"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Comandos remotos por SSH (capacidade declarada).",
+      "attack": [
+        "T1021.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AISCAN-N"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa AiScan-N para reconhecimento e exploração web automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      },
+      {
+        "risk": "Binário fechado com acesso SSH e a celulares pode enviar dados ao fornecedor.",
+        "stride": "I",
+        "mitigation": "Avaliar em sandbox e bloquear egresso não aprovado."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um console de AiScan-N no nosso espaço de endereços ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título, favicon)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o título de login 'AiScan-N Web' nos próprios ativos; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Uma estação interna usa AiScan-N com a API do fornecedor.",
+      "data_sources": [
+        "DNS",
+        "proxy"
+      ],
+      "logic": "Procurar resolução e conexões ao domínio da API do fornecedor.",
+      "existing_detections": [],
+      "new_rule_needed": true,
+      "fp_notes": "Usuários legítimos do produto."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "AiScan-N não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; só README e perfil do rastreador.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Código e comportamento real.",
+      "pir": "Os binários fazem o que o README diz e enviam telemetria ao fornecedor?"
+    },
+    {
+      "gap": "Modelo de autenticação padrão.",
+      "pir": "O console exige senha quando não se passa --password?"
+    },
+    {
+      "gap": "Marca no tráfego.",
+      "pir": "As ferramentas embrulhadas usam User-Agent padrão?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-AISCAN-N",
+    "SRC-SGITF-AI-AGENTS"
+  ]
+}

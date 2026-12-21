@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "slug": "ocellus",
+    "name": "Ocellus",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/ocellus. Sem registro na fila de pesquisa: candidato a abrir item."
+  },
+  "bluf_pt": "Ocellus é uma plataforma em Go em que sete papéis de IA mapeiam uma organização, rodam 42 módulos de exploit prontos, coletam senhas, chaves e strings de conexão em servidores comprometidos e as reutilizam para avançar até oito saltos. Segundo o rastreador, todo domínio ou endereço descoberto entra no escopo sem aprovação, e nós de varredura são instalados por um comando que não exige admin, rodam desacoplados e mantêm um túnel WebSocket longo ao console. É o perfil de pós-exploração mais agressivo deste lote; publicado em 2026-12-15, sem instância vista e sem evidência de uso malicioso.",
+  "bluf_en": "Ocellus is a Go platform where seven AI roles map an organisation, run 42 ready-made exploit modules, harvest passwords, keys and connection strings on compromised servers and reuse them to move up to eight hops inward. Per the tracker, every discovered domain or address joins the scope without approval, and scan nodes install with a non-admin one-liner, run detached and hold a long WebSocket tunnel to the console. It is the most aggressive post-exploitation profile in this batch; published 2026-12-15, no instance seen, no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/ccobcode/ocellus",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Go",
+      "TypeScript",
+      "Python"
+    ],
+    "first_seen": "2026-12-03 (primeiro commit datado)",
+    "last_activity": "2026-12-15 (repositório criado e push)",
+    "maintainer": "ccobcode",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-03",
+        "event": "Primeiro commit datado, com 1.575 arquivos (desenvolvimento privado prévio)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "event": "Repositório criado e código enviado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "console web (Go)",
+      "7 papéis de IA sobre quadro compartilhado (Motive)",
+      "Expkit: 42 módulos de exploit em contêiner",
+      "sandbox Docker por organização",
+      "navegador Playwright gerenciado",
+      "nós de varredura com túnel",
+      "ponte SOCKS5/HTTP CONNECT"
+    ],
+    "models_providers": [
+      "não detalhado no trecho lido"
+    ],
+    "agent_design": "planner/worker com revisão independente; escopo que cresce sozinho",
+    "tool_surface": [
+      "exploits Expkit",
+      "SSH",
+      "navegador",
+      "pivô até 8 saltos"
+    ],
+    "default_ports": [
+      "10600 (console e nós, HTTP em claro)",
+      "10680 (ponte SOCKS5/HTTP CONNECT)"
+    ],
+    "auth_model": "Conta admin única com senha aleatória; script de instalação de nó servido sem autenticação; nós com bearer token",
+    "deployment": [
+      "systemd + Docker Compose",
+      "binários Linux/macOS"
+    ],
+    "notes": "Exclusões embutidas apenas para domínios de governo, militares, educação e saúde (segundo o rastreador)."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Ocellus",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 32986290fb6da680be0b4a84f9bff8c2",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "@ocellus/design no corpo da página",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "Basic realm \"Ocellus Bridge\" (porta 10680)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Ocellus-Survey/1.0; ocellus-web-fetch/1.0; Ocellus-Okexpkit/CVE-<id>; ocellus-node/<versão>",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/api/v1/nodes/install.sh, /claim, /heartbeat, /tunnel",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "contas e arquivos com prefixo oke (oke<hex>, /tmp/oke-canary.txt)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "ocellus-node.pid/.log no diretório de execução; ~/.config/ocellus-node/instance-id",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "OCELLUS_NODE_TOKEN, OCELLUS_GATEWAY",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "grep único por variáveis de segredo no ambiente de cada processo, seguido de find por arquivos pequenos via SSH (cliente SSH-2.0-Go)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "exposure_notes": "Quatro famílias de fingerprint (página, título, favicon, realm da ponte); a de página confirma sozinha. Zero hosts vistos desde a publicação; ausência não prova inexistência.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso. Escopo autoexpansivo, coleta de segredos e nó furtivo dão alto potencial de abuso."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Exploração de falhas conhecidas, coleta e reuso de credenciais, pivô de até 8 saltos e túnel TCP por nós.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console 10600 em HTTP; ponte 10680; nós com túnel WebSocket longo ao console.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": "Nó sem serviço instalado deixa poucos rastros em disco; a conexão longa de saída é o melhor sinal."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Survey de portas web abertas",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Módulos de exploit para CVEs conhecidas",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Leitura de variáveis e arquivos com segredos em servidores comprometidos",
+      "attack": [
+        "T1552.001",
+        "T1552.007"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Reuso de credenciais via SSH até 8 saltos",
+      "attack": [
+        "T1021.004",
+        "T1078"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Nó com túnel WebSocket e relay TCP",
+      "attack": [
+        "T1572",
+        "T1090.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Nó instalado em servidor interno abre túnel para o console e permite pivô",
+        "preconditions": "Execução de comando como usuário comum",
+        "impact": "Acesso persistente à rede interna",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Bloquear egress não aprovado",
+          "Alertar conexões WebSocket longas",
+          "Rotacionar segredos em variáveis de ambiente"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Escopo autoexpansivo ataca terceiros descobertos no caminho",
+        "stride": "E",
+        "mitigation": "Lista fechada de alvos na saída de rede"
+      },
+      {
+        "risk": "Console em HTTP em claro e script de nó sem autenticação",
+        "stride": "S",
+        "mitigation": "Somente via túnel SSH, como o README recomenda"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um processo de usuário comum mantém conexão longa a uma porta 10600 externa e faz relay de TCP.",
+      "data_sources": [
+        "EDR rede",
+        "proxy",
+        "NetFlow"
+      ],
+      "logic": "Procurar binário ocellus-node, arquivos pid/log no diretório de execução, variáveis OCELLUS_* e conexão WebSocket persistente.",
+      "existing_detections": [],
+      "new_rule_needed": true,
+      "fp_notes": "Agentes de monitoramento usam WebSocket longo."
+    },
+    {
+      "hypothesis": "Requisições Ocellus-Survey ou Okexpkit chegam ao perímetro.",
+      "data_sources": [
+        "logs web/WAF"
+      ],
+      "logic": "Casar UAs e cabeçalho X-OKE; sequência GET / e /favicon.ico por porta.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Baixo."
+    },
+    {
+      "hypothesis": "Processo lê o ambiente de outros processos procurando segredos e depois varre arquivos pequenos via SSH.",
+      "data_sources": [
+        "EDR (linha de comando)",
+        "auditd"
+      ],
+      "logic": "Correlacionar leitura de /proc/*/environ com grep por nomes de segredo e sessões SSH de cliente Go.",
+      "existing_detections": [
+        "DET-AI-053"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Ferramentas de inventário raramente fazem isso."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Ocellus foi desenvolvido em privado antes da publicação.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "Primeiro commit com 1.575 arquivos.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Ocellus é usado de forma maliciosa hoje.",
+      "probability": "improvável",
+      "confidence": "baixa",
+      "basis": "Sem hosts e sem relatos; publicado há menos de uma semana.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Fila de pesquisa sem registro",
+      "pir": "Abrir item RQ e revisar o código do escopo autoexpansivo"
+    },
+    {
+      "gap": "Provedores de modelo não verificados",
+      "pir": "Quais LLMs o Ocellus usa?"
+    },
+    {
+      "gap": "Sem dados de adoção",
+      "pir": "Forks e estrelas após a publicação?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-REPO-OCELLUS"
+  ]
+}

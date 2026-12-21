@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "slug": "t3mp3st",
+    "name": "T3MP3ST",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/t3mp3st. Fila: RQ-OA-20261202-09. O handle do mantenedor é conhecido por pesquisa de jailbreak; isso não indica uso malicioso."
+  },
+  "bluf_pt": "T3MP3ST é uma plataforma multiagente de red teaming em TypeScript com API e interface 'War Room' na porta 3333, módulos de análise de JavaScript, OSINT e feed de ameaças. Comandos ativos exigem recibo de aprovação do scope guard; a API fica em loopback por padrão e usa agentes de código já instalados como backbone, sem chave. As requisições se identificam no User-Agent. A Shadowserver o inclui nas varreduras; não há evidência de uso malicioso.",
+  "bluf_en": "T3MP3ST is a TypeScript multi-agent red-teaming platform with an API and a 'War Room' UI on port 3333, plus JavaScript-analysis, OSINT and threat-feed modules. Active commands need an approval receipt from its scope guard; the API binds to loopback by default and can use locally installed coding agents as a keyless backbone. Requests identify the tool in the User-Agent. Shadowserver scans for it; there is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [
+      {
+        "name": "d-ufrik/T3MP3ST e outros 15 forks atualizados",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/elder-plinius/T3MP3ST",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "TypeScript"
+    ],
+    "first_seen": "2026",
+    "last_activity": "2026",
+    "maintainer": "elder-plinius",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-25",
+        "event": "Shadowserver lista 'T3MP3ST Dashboard' entre as famílias varridas (grupo com <100 instâncias)",
+        "source_ids": [
+          "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "dist/mcp-server.js expõe security_recon",
+        "note": "README"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "16 forks atualizados entre os 100 mais estrelados",
+        "where": "GitHub (via rastreador)",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "signal": "README publica números de benchmark recomputáveis por script",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-REPO-T3MP3ST"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "API HTTP (missões)",
+      "UI War Room",
+      "scope guard com recibos de aprovação",
+      "operadores mapeados a ATT&CK",
+      "módulos JS, OSINT e threat feed",
+      "servidor MCP"
+    ],
+    "models_providers": [
+      "OpenRouter",
+      "Venice",
+      "Anthropic",
+      "OpenAI",
+      "agentes locais (Claude Code, Codex, Hermes, OpenCode)",
+      "Ollama e servidores compatíveis"
+    ],
+    "agent_design": "multiagente sobre arsenal de ferramentas; recon ativo, fases seguintes parcialmente scaffolded",
+    "tool_surface": [
+      "recon",
+      "análise de JavaScript",
+      "OSINT"
+    ],
+    "default_ports": [
+      "3333 (bind 127.0.0.1 no contêiner)"
+    ],
+    "auth_model": "Loopback por padrão; auth local dos agentes de código reaproveitada",
+    "deployment": [
+      "Node",
+      "Docker"
+    ],
+    "notes": ""
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "T3MP3ST",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "Dashboard (genérico)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "T3MP3ST/1.0; T3MP3ST-JS/1.0; T3MP3ST-OSINT/1.0",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "3333",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-REPO-T3MP3ST"
+      ]
+    }
+  ],
+  "exposure_notes": "O título 'Dashboard' é genérico e só vale junto com 'T3MP3ST'. Hosts listados foram expostos pelo operador contra o padrão loopback. Contagens não são prevalência.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Recon, análise de JS e OSINT com aprovação por recibo para ações ativas.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-T3MP3ST",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "API/War Room em 3333; agentes de código locais como backbone.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": "UAs próprios facilitam detecção; uso de agentes de código locais dispensa chaves de API."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Recon ativo e OSINT",
+      "attack": [
+        "T1595.002",
+        "T1593"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Análise de JavaScript de aplicações alvo",
+      "attack": [
+        "T1592"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Recon automatizado sem custo de API usando agente de código local",
+        "preconditions": "Agente de código autenticado",
+        "impact": "Recon barato e escalável",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "DET-AI-048"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Reuso de credenciais locais de agentes de código (~/.codex etc.) pela plataforma",
+        "stride": "S",
+        "mitigation": "Conta dedicada; monitorar DET-AI-073"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições com UA T3MP3ST chegam ao perímetro.",
+      "data_sources": [
+        "logs web/WAF"
+      ],
+      "logic": "Casar prefixo T3MP3ST no UA.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Baixo."
+    },
+    {
+      "hypothesis": "Um console deste framework roda dentro da nossa rede ou no nosso espaço de endereços sem registro de engajamento autorizado.",
+      "data_sources": [
+        "inventário de ativos",
+        "varredura interna de títulos HTTP e favicons",
+        "EDR (processos e portas)"
+      ],
+      "logic": "Procurar os títulos e hashes de favicon listados nos artefatos e as portas padrão em hosts internos e na nossa faixa pública; cruzar com a lista de testes autorizados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team e laboratórios legítimos; validar com o dono do host antes de agir."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "T3MP3ST é dual-use sem uso malicioso relatado.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Sem relatos de fornecedor; exposição baixa segundo Shadowserver e rastreador.",
+      "source_ids": [
+        "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-T3MP3ST"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Fases além do recon parcialmente scaffolded",
+      "pir": "Quais operadores de exploração já funcionam na versão atual?"
+    },
+    {
+      "gap": "Sem métricas diretas do repositório",
+      "pir": "Estrelas e frequência de releases?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+    "SRC-REPO-T3MP3ST"
+  ]
+}

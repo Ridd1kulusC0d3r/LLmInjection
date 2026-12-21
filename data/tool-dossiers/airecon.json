@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "slug": "airecon",
+    "name": "AIRecon",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "AIRecon é um agente de pentest com TUI que usa qualquer gateway compatível com OpenAI, inclusive modelo local offline, sobre uma sandbox Kali, navegador e Caido. Tem memória persistente de alvos, incluindo bypasses de WAF, e habilidades de pós-exploração segundo o rastreador. A allowlist de escopo vem vazia, o que significa sem restrição. O que aparece online é a instância SearXNG 'AIRecon Search', não o agente; não há evidência de uso malicioso.",
+  "bluf_en": "AIRecon is a TUI pentest agent that uses any OpenAI-compatible gateway, including a fully offline local model, over a Kali sandbox, a browser and Caido. It keeps persistent per-target memory, including WAF bypasses, and post-exploitation skills per the tracker. The scope allowlist ships empty, meaning no restriction. What shows online is its SearXNG instance 'AIRecon Search', not the agent; there is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/pikpikcu/airecon",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-11-12",
+    "maintainer": "pikpikcu (handle)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-12",
+        "event": "Último commit visto; README em v1.7.1-beta.",
+        "source_ids": [
+          "SRC-GH-AIRECON"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "RQ-OA-20261202-13.",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "SRC-SGITF-AI-AGENTS"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "servidores MCP externos como ferramentas mcp_<server>",
+        "note": "cliente MCP"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "README traz patrocínio de provedor de proxies residenciais.",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-GH-AIRECON"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "TUI",
+      "sandbox Kali Docker",
+      "Chromium",
+      "Caido",
+      "SQLite de memória",
+      "SearXNG"
+    ],
+    "models_providers": [
+      "qualquer gateway OpenAI-compatível (LiteLLM, vLLM, Ollama)",
+      "Anthropic Messages"
+    ],
+    "agent_design": "agente único com fases recon, análise, exploração e relatório",
+    "tool_surface": [
+      "execute na Kali",
+      "http_observe",
+      "navegador",
+      "Caido (replay, automate)",
+      "MCP externo"
+    ],
+    "default_ports": [
+      "48080 (Caido local)",
+      "20128 (gateway local de exemplo)",
+      "8080 (observada pelo rastreador)"
+    ],
+    "auth_model": "Ferramenta local; sem console web próprio.",
+    "deployment": [
+      "pip/uv local",
+      "Docker para sandbox"
+    ],
+    "notes": "Memória por alvo em ~/.airecon/memory guarda endpoints, vulns e bypasses de WAF."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "AIRecon Search",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.airecon/memory/airecon.db",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AIRECON"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "48080/tcp em loopback (Caido)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-AIRECON"
+      ]
+    }
+  ],
+  "exposure_notes": "Só o SearXNG auxiliar aparece; o agente em si não tem console exposto. Uma instância provável não diz nada sobre uso; varreduras saem de onde o operador roda a TUI.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest web com reescrita para contornar WAF e pós-exploração, offline se quiser.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AIRECON",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-SGITF-AI-AGENTS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "SearXNG exposto em VPS; o resto é local ao operador.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "Python, Docker, Kali, Caido, modelos locais ou hospedados."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Recon web e busca via SearXNG (capacidade documentada).",
+      "attack": [
+        "T1595.002",
+        "T1593"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AIRECON"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Habilidades de ataque a credenciais AD (segundo o rastreador).",
+      "attack": [
+        "T1110"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-SGITF-AI-AGENTS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa AIRecon para reconhecimento e exploração web automatizados com modelo local offline, sem camada de segurança do provedor.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      },
+      {
+        "risk": "Memória local acumula inteligência sensível de alvos.",
+        "stride": "I",
+        "mitigation": "Cifrar disco e expurgar ~/.airecon após engajamento."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Memória envenenada por um alvo persiste para engajamentos futuros.",
+        "mitigation": "Memória separada por engajamento e revisão antes de reutilizar."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Estação interna roda AIRecon fora de engajamento.",
+      "data_sources": [
+        "EDR (arquivos e processos)"
+      ],
+      "logic": "Procurar ~/.airecon/memory e contêineres Kali iniciados pelo usuário.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pentesters internos."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "AIRecon não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; exposição limitada ao SearXNG auxiliar.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Ligação entre o SearXNG e o agente.",
+      "pir": "O título 'AIRecon Search' vem de config distribuída no repositório?"
+    },
+    {
+      "gap": "Marca no tráfego.",
+      "pir": "O agente usa User-Agent próprio ou só o do navegador?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-AIRECON",
+    "SRC-SGITF-AI-AGENTS"
+  ]
+}

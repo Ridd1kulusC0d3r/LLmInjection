@@ -1,0 +1,282 @@
+{
+  "meta": {
+    "slug": "jiutouniao",
+    "name": "Jiutouniao",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "C",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/jiutouniao. Fila: RQ-OA-20261202-20. Repositório retirado por volta de 2026-12-10."
+  },
+  "bluf_pt": "Jiutouniao (九头鸟) é uma plataforma chinesa que roda pentest em oito fases com agente líder e agentes por fase, usando sqlmap, nuclei, nmap, ffuf, Metasploit, hydra e Impacket. Desde a versão 7.1.0 um árbitro automático aprova ações de risco por padrão, apesar de a documentação prometer aprovação humana. O repositório e todas as contas públicas do autor foram retirados por volta de 2026-12-10; cópias instaladas continuam funcionando. Nenhuma instância vista online; sem evidência de uso malicioso.",
+  "bluf_en": "Jiutouniao (九头鸟) is a Chinese platform that runs a pentest in eight phases with a lead agent and phase agents, using sqlmap, nuclei, nmap, ffuf, Metasploit, hydra and Impacket. Since v7.1.0 an automatic arbiter approves risky actions by default, although the docs promise human approval. The repository and every public repo of the account were withdrawn around 2026-12-10; installed copies keep working. No instance seen online; no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "九头鸟",
+      "鬼車"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/shihao101/jiutouniao",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "Go",
+      "Vue"
+    ],
+    "first_seen": "2026-11",
+    "last_activity": "2026-12-10 (retirada)",
+    "maintainer": "shihao101",
+    "status": "fechado"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-28",
+        "event": "Início do rastreamento; nenhuma instância vista",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "event": "Repositório e demais repositórios da conta retirados (data aproximada)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "agente líder",
+      "8 agentes de fase (ativos, recon, modelagem de ameaças, descoberta, exploração, pós-exploração opcional, fechamento, relatório)",
+      "árbitro automático",
+      "console"
+    ],
+    "models_providers": [],
+    "agent_design": "planner/worker por fases",
+    "tool_surface": [
+      "sqlmap",
+      "nuclei",
+      "nmap",
+      "ffuf",
+      "Metasploit",
+      "hydra",
+      "Impacket"
+    ],
+    "default_ports": [
+      "8787 (publicada em todas as interfaces no Docker)"
+    ],
+    "auth_model": "Não verificado",
+    "deployment": [
+      "Docker",
+      "túnel público opcional (trycloudflare)"
+    ],
+    "notes": "Perfil de produção proíbe implantes, persistência e exportação em massa por padrão."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "九头鸟（鬼車）",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "jt-authz-diff/1.0, jt-authz-roles/1.0, jt-field-exposure/1.0",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8787 (compartilhada com ARTEX e LuaN1aoAgent)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "exposure_notes": "Rastreado só pelo título: match provável. Zero hosts vistos; ausência não prova inexistência. Porta 8787 colide com ARTEX.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso. A retirada do repositório não indica, por si, má intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest em fases com exploração e pós-exploração opcional; teste de controle de acesso multi-papel.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console 8787 e túnel trycloudflare opcional.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": ""
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Recon e varredura",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração web (sqlmap, nuclei)",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Força bruta com hydra",
+      "attack": [
+        "T1110"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Árbitro automático aprova ações de alto risco sem humano",
+        "stride": "E",
+        "mitigation": "Configurar política manual"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "O mesmo recurso é pedido em sequência por contas de papéis diferentes a partir de um endereço, com UA jt-authz.",
+      "data_sources": [
+        "logs de aplicação",
+        "WAF"
+      ],
+      "logic": "Agrupar por origem e recurso; alertar troca rápida de identidade.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Testes de QA de autorização."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Cópias do Jiutouniao continuam em circulação após a retirada.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Forks e instalações não somem com o repositório.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Código indisponível para revisão própria",
+      "pir": "Há espelho ou fork público para revisar?"
+    },
+    {
+      "gap": "Motivo da retirada",
+      "pir": "A conta foi removida pelo autor ou pela plataforma?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

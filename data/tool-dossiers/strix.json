@@ -1,0 +1,569 @@
+{
+  "meta": {
+    "slug": "strix",
+    "name": "Strix",
+    "tool_id": "TOOL-STRIX",
+    "hub_id": "HUB-OTHERS",
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "confirmada",
+    "tlp": "CLEAR",
+    "analyst_note": "Produto comercial de AppSec com núcleo aberto (Apache-2.0) e oferta cloud. Duas fontes primárias independentes documentam uso criminoso e estatal. README e docs foram lidos como texto em 2026-12-21; nada foi executado."
+  },
+  "bluf_pt": "Strix é um CLI Python de pentest autônomo com 'grafo de agentes' que roda num contêiner Kali e valida achados com PoC. O GTIG o viu nas mãos de um ator de nexo chinês para identificar e validar vulnerabilidades. A Gambit documentou um operador de skimming que o rodou 146 vezes contra 138 hosts antes de passar achados ao Cairn, com pelo menos 27 empresas comprometidas. Para defensores, o ponto central é que o Strix não deixa marca própria no tráfego do alvo e o painel exposto quase nunca é o worker: a detecção depende de comportamento.",
+  "bluf_en": "Strix is a Python autonomous pentest CLI with a 'graph of agents' that runs inside a Kali container and validates findings with PoCs. GTIG saw a suspected PRC-nexus actor use it to identify and validate vulnerabilities. Gambit documented a card-skimming operator who ran it 146 times against 138 hosts before handing findings to Cairn, with at least 27 companies compromised. For defenders, Strix leaves no marker of its own in target traffic and the exposed viewer is rarely the worker, so detection rests on behaviour.",
+  "identity": {
+    "aliases": [
+      "strix-agent",
+      "Strix AI"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/usestrix/strix",
+        "kind": "repo"
+      },
+      {
+        "url": "https://docs.strix.ai",
+        "kind": "docs"
+      },
+      {
+        "url": "https://pypi.org/project/strix-agent/",
+        "kind": "package"
+      },
+      {
+        "url": "ghcr.io/usestrix/strix-sandbox",
+        "kind": "image"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025-08-08",
+    "last_activity": "2026-12-21",
+    "maintainer": "usestrix",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 80093,
+      "forks": 9331,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; deps.dev, 739 issues abertas"
+    },
+    "timeline": [
+      {
+        "date": "2025-08-08",
+        "event": "Primeira versão no PyPI (strix-agent 0.1.1)",
+        "source_ids": [
+          "SRC-PYPI-STRIX-AGENT"
+        ]
+      },
+      {
+        "date": "2026-05-11",
+        "event": "GTIG relata ator suspeito de nexo chinês usando Strix com HexStrike no Leste Asiático",
+        "source_ids": [
+          "SRC-GTIG-AI-TRACKER-2026-05"
+        ]
+      },
+      {
+        "date": "2026-08-23",
+        "event": "Início das 146 execuções em modo deep contra 138 hosts (até 31/08), segundo a Gambit",
+        "source_ids": [
+          "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+        ]
+      },
+      {
+        "date": "2026-09-22",
+        "event": "Gambit publica o relatório sobre skimming em varejistas com Strix, Cairn e Hermes",
+        "source_ids": [
+          "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "Versão 1.8.1 no PyPI; 52 versões publicadas",
+        "source_ids": [
+          "SRC-PYPI-STRIX-AGENT"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "strix-agent (PyPI)",
+        "note": "também binário standalone via instalador em strix.ai"
+      },
+      {
+        "kind": "image",
+        "name": "ghcr.io/usestrix/strix-sandbox",
+        "note": "sandbox Kali; padrão documentado 1.4.2"
+      },
+      {
+        "kind": "skill",
+        "name": "usestrix/strix (nove skills SKILL.md)",
+        "note": "instaladas em Claude Code, Cursor ou Codex"
+      },
+      {
+        "kind": "mcp",
+        "name": "~/.strix/mcp-servers.json",
+        "note": "Strix consome servidores MCP de terceiros durante a run"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Recomenda GLM e DeepSeek via OpenRouter, os mesmos modelos que o operador da Gambit usou",
+        "where": "README",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-STRIX-REPO",
+          "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+        ]
+      },
+      {
+        "signal": "Listado entre as famílias que a Shadowserver varre diariamente",
+        "where": "Shadowserver",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "CLI strix (Python ≥3.12)",
+      "agente raiz e subagentes (Graph of Agents)",
+      "contêiner sandbox Kali com proxy Caido, navegador, terminal e runtime Python",
+      "visualizador web local (strix view)",
+      "modo cloud (app.strix.ai) e integração CI"
+    ],
+    "models_providers": [
+      "LiteLLM: OpenRouter, Vercel AI Gateway, OpenAI, Anthropic, Google/Vertex, DeepSeek, Moonshot, Bedrock, Azure, Ollama/LM Studio",
+      "assinatura ChatGPT via OAuth"
+    ],
+    "agent_design": "planner raiz com subagentes especializados (recon, exploração, pós-exploração) que compartilham descobertas",
+    "tool_surface": [
+      "nmap, naabu, subfinder, httpx, katana, ffuf",
+      "nuclei, sqlmap, wapiti, ZAP",
+      "opengrep, ast-grep, bandit",
+      "trufflehog, gitleaks",
+      "shell interativo e runtime de exploit",
+      "servidores MCP configurados pelo operador"
+    ],
+    "default_ports": [
+      "viewer: porta efêmera em 127.0.0.1 por padrão",
+      "8080 aparece quando o operador fixa --port"
+    ],
+    "auth_model": "Viewer imprime link com token que dá acesso aos dados da run e ao 'steering' de uma run viva. Exposição em rede exige --host 0.0.0.0.",
+    "deployment": [
+      "instalador curl em strix.ai ou pipx/uv/pip",
+      "Docker local obrigatório",
+      "GitHub Actions em PR",
+      "Strix Cloud"
+    ],
+    "notes": "Telemetria ligada por padrão (PostHog, Scarf, OTEL) até STRIX_TELEMETRY=0. Toda run grava eventos completos em strix_runs/<run>/events.jsonl, o que deu à Gambit material para reconstruir a campanha."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Strix Results",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "StrixViewer",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 c25fd702de374ec0f0c95d737f50c277",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "ghcr.io/usestrix/strix-sandbox",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-STRIX-DOCS"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "strix_runs/<run>/events.jsonl",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-STRIX-DOCS"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.strix/cli-config.json e ~/.strix/mcp-servers.json",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-STRIX-REPO"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "STRIX_LLM, LLM_API_KEY, STRIX_IMAGE, STRIX_TELEMETRY",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-STRIX-DOCS",
+        "SRC-STRIX-REPO"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "strix -n --target ... (modo headless) ou strix view --host 0.0.0.0",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-STRIX-REPO"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "sem user agent ou marcador próprio no tráfego do alvo",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "exposure_notes": "Os fingerprints pegam só o visualizador de resultados, que por padrão escuta em loopback numa porta aleatória. Um host listado é um operador que escolheu publicar o painel com --host 0.0.0.0; os scans podem sair de outra máquina ou da nuvem. Por isso a contagem é pequena e subestima o uso. O token no link protege os dados, mas o painel exposto confirma superfície administrativa. Nada diz quem opera o IP.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-GTIG-AI-TRACKER-2026-05"
+        ]
+      },
+      {
+        "ref": "INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+        ]
+      }
+    ],
+    "motivations": [
+      "espionagem (nexo chinês)",
+      "financeira (roubo de cartão)"
+    ],
+    "sectors": [
+      "tecnologia",
+      "cibersegurança",
+      "varejo online e e-commerce"
+    ],
+    "geography": "Japão e Leste Asiático (GTIG); varejistas online sem país detalhado (Gambit). Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "incidente confirmado",
+    "summary": "Strix é a etapa de descoberta e validação. Na campanha da Gambit, o operador rodou o Strix em GLM 5.2 e depois DeepSeek v4 Pro, a um custo médio de US$ 25,46 por scan, e passou achados ao Cairn para explorar e ao Hermes para orquestrar. Houve pelo menos 27 empresas comprometidas, skimmer confirmado em 19 e mais de 600 mil cartões roubados. No caso do GTIG, o Strix automatizou identificação e validação."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Operador financeiro com prompts em chinês, sem atribuição (Gambit). Ator suspeito de nexo chinês sem nome (GTIG). Não há ligação demonstrada entre os dois.",
+      "refs": [
+        "INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING",
+        "INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GTIG-AI-TRACKER-2026-05",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Pentest de aplicação com validação por PoC, modo deep, multiagente e SAST junto com DAST. O operador troca de modelo quando um recusa. Os achados alimentam outro framework para a exploração.",
+      "refs": [
+        "TOOL-STRIX",
+        "TOOL-CAIRN",
+        "LLMI-T015"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-STRIX-REPO",
+          "admiralty": "A1"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "OpenRouter como gateway de modelo; sandbox Docker local; 633 horas de scanner em 195 horas de relógio, o que indica execuções paralelas. Nenhum IP de atacante publicado nas fontes lidas.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Varejistas online (138 hosts varridos, 27 comprometidos); empresa de tecnologia japonesa e plataforma de segurança do Leste Asiático.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GTIG-AI-TRACKER-2026-05",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "socio_political": "Ferramenta de AppSec vendida a desenvolvedores; o mesmo produto barateia a descoberta para crime de cartão.",
+    "technological": "Validação automática com PoC reduz falso positivo para o atacante tanto quanto para o defensor; custo por alvo na casa de dezenas de dólares."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Mapeamento de superfície, subdomínios e parâmetros",
+      "attack": [
+        "T1595.002",
+        "T1592"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GTIG-AI-TRACKER-2026-05",
+        "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Identificação e validação de vulnerabilidade web com PoC",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GTIG-AI-TRACKER-2026-05",
+        "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Busca de segredos em código e histórico (trufflehog, gitleaks)",
+      "attack": [
+        "T1552.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-STRIX-DOCS"
+      ]
+    },
+    {
+      "phase": "collection",
+      "text": "Achados repassados ao Cairn e skimmer implantado em checkout",
+      "attack": [
+        "T1059.007",
+        "T1056.003"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador criminoso varre lotes de lojas com Strix e explora só o que foi validado",
+        "preconditions": "chave de modelo via gateway; lista de alvos",
+        "impact": "comprometimento de checkout e roubo de cartão",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "integridade de scripts de checkout (CSP, SRI)",
+          "WAF com limites por origem",
+          "DET-AI-049"
+        ]
+      },
+      {
+        "scenario": "Ator estatal usa Strix para validar vulnerabilidade antes de intrusão discreta",
+        "preconditions": "reconhecimento prévio",
+        "impact": "acesso inicial com baixo ruído",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "redução de superfície",
+          "monitorar sondagem iterativa"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Viewer exposto com link vazado dá leitura de achados e steering da run",
+        "stride": "I",
+        "mitigation": "manter loopback; túnel autenticado; rotacionar o link"
+      },
+      {
+        "risk": "Telemetria padrão envia metadados de uso ao fornecedor",
+        "stride": "I",
+        "mitigation": "STRIX_TELEMETRY=0 em ambiente sensível"
+      },
+      {
+        "risk": "Escopo só por instrução; agente pode atingir alvo fora do acordado",
+        "stride": "T",
+        "mitigation": "allowlist de egress do contêiner"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Repositório ou app alvo contém instruções que desviam o agente (prompt injection)",
+        "mitigation": "rodar em rede isolada sem credenciais reais"
+      },
+      {
+        "risk": "Servidor MCP de terceiros envenenado em mcp-servers.json",
+        "mitigation": "allowed_tools restritivo e servidores fixados"
+      },
+      {
+        "risk": "LLM_API_KEY em cli-config.json lido por terceiros",
+        "mitigation": "chaves de escopo mínimo e cofre"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Uma origem faz sondagem iterativa e validação de PoC contra nossa aplicação durante horas",
+      "data_sources": [
+        "WAF",
+        "logs web",
+        "CDN"
+      ],
+      "logic": "Agrupar por origem ou sessão: crawling, fuzz de parâmetros e repetição de payloads da mesma classe com variações, seguida de requisição que confirma o achado.",
+      "existing_detections": [
+        "DET-AI-049"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Scanner DAST próprio e bug bounty."
+    },
+    {
+      "hypothesis": "Um host interno roda Strix fora de um programa aprovado",
+      "data_sources": [
+        "EDR",
+        "inventário de contêiner",
+        "registry pull logs"
+      ],
+      "logic": "Pull ou execução de ghcr.io/usestrix/strix-sandbox e diretório strix_runs criado.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Uso em CI pelo time de AppSec."
+    },
+    {
+      "hypothesis": "Script de checkout alterado depois de varredura automatizada",
+      "data_sources": [
+        "monitoramento de integridade de página",
+        "logs web"
+      ],
+      "logic": "Mudança em JS de pagamento poucos dias depois de sondagem de alta cadência da mesma faixa.",
+      "existing_detections": [],
+      "new_rule_needed": true,
+      "fp_notes": "Deploy legítimo; comparar com pipeline."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Strix continuará sendo usado como etapa de descoberta em cadeias com outro framework de exploração",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "padrão Strix para Cairn na Gambit e Strix com HexStrike no GTIG",
+      "source_ids": [
+        "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "SRC-GTIG-AI-TRACKER-2026-05"
+      ]
+    },
+    {
+      "statement": "A contagem do rastreador subestima o uso real",
+      "probability": "muito provável",
+      "confidence": "alta",
+      "basis": "viewer em loopback por padrão e workers separados do painel",
+      "source_ids": [
+        "SRC-STRIX-DOCS",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Os dois casos publicados são do mesmo ator",
+      "probability": "improvável",
+      "confidence": "baixa",
+      "basis": "motivação e alvos diferentes; nenhuma fonte liga os dois",
+      "source_ids": [
+        "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "SRC-GTIG-AI-TRACKER-2026-05"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Nenhum indicador de rede do operador da Gambit lido no relatório",
+      "pir": "Existem IPs ou contas de gateway públicas ligadas às runs?"
+    },
+    {
+      "gap": "Versão do Strix usada nos incidentes",
+      "pir": "Qual versão e imagem sandbox aparecem nos events.jsonl recuperados?"
+    },
+    {
+      "gap": "Telemetria do fornecedor como fonte de detecção de abuso",
+      "pir": "A usestrix detecta ou bloqueia uso abusivo pela telemetria ou pelo cloud?"
+    }
+  ],
+  "source_ids": [
+    "SRC-STRIX-REPO",
+    "SRC-STRIX-DOCS",
+    "SRC-PYPI-STRIX-AGENT",
+    "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+    "SRC-GTIG-AI-TRACKER-2026-05",
+    "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+    "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

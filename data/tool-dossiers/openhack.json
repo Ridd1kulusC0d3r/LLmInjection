@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "slug": "openhack",
+    "name": "OpenHack",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente de auditoria de código",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Também faz pentest de apps web em sandbox Docker; classificado como auditoria de código pela função principal."
+  },
+  "bluf_pt": "OpenHack é um scanner local com IA que revisa código-fonte e testa apps web em execução dentro de uma sandbox Docker com proxy de escopo. Para defensores, o ponto forte é que todo pentest envia o cabeçalho X-OpenHack-Engagement, o que facilita reconhecer e bloquear o tráfego. O dashboard escuta em loopback; instâncias públicas atrás de CDN indicam túnel ou proxy reverso configurado pelo usuário. Não há evidência de uso malicioso.",
+  "bluf_en": "OpenHack is a local AI scanner that reviews source code and tests running web apps inside a Docker sandbox behind a scope proxy. For defenders the key point is that every pentest sends the X-OpenHack-Engagement header, which makes its traffic easy to recognise and block. The dashboard listens on loopback; public instances behind a CDN mean the user set up a tunnel or reverse proxy. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/openhackai/OpenHack",
+        "kind": "repo"
+      },
+      {
+        "url": "https://openhack.com",
+        "kind": "docs"
+      }
+    ],
+    "license": "AGPL-3.0-only (v2.0.0 e anteriores sob MIT)",
+    "language": [
+      "TypeScript (Bun)",
+      "Python (motor de pentest em contêiner)"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-12-20",
+    "maintainer": "openhackai (org)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-20",
+        "event": "Último commit visto; instalador aponta v2.1.1.",
+        "source_ids": [
+          "SRC-GH-OPENHACK"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "binários standalone (macOS assinados, Linux)",
+        "note": "GitHub Releases"
+      },
+      {
+        "kind": "image",
+        "name": "três imagens: motor, sandbox do agente, proxy de egresso",
+        "note": "baixadas no primeiro pentest"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Telemetria só de instalação e atualização para o próprio servidor do projeto, desligável.",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-GH-OPENHACK"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "dashboard e assistente",
+      "scanner de código multiagente",
+      "motor de pentest em contêiner",
+      "proxy de egresso com escopo",
+      "workspace em ~/.openhack"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "Anthropic",
+      "Morph",
+      "OpenRouter e outros OpenAI-compatíveis",
+      "Codex CLI",
+      "Claude Code CLI"
+    ],
+    "agent_design": "revisores focados, desafiante e juiz de evidência; no pentest, um agente separado reproduz cada achado",
+    "tool_surface": [
+      "leitura de código (não executa)",
+      "navegador e ferramentas de teste na sandbox",
+      "PoC escrita e executada"
+    ],
+    "default_ports": [
+      "6969 (dashboard em 127.0.0.1)"
+    ],
+    "auth_model": "Sem conta; dashboard só em loopback. Chaves de API em texto claro em credentials.json com permissão de dono.",
+    "deployment": [
+      "binário local",
+      "Docker para pentests"
+    ],
+    "notes": "Limite de gasto padrão por varredura; registro de quem autorizou cada engajamento."
+  },
+  "artefacts": [
+    {
+      "kind": "header",
+      "value": "X-OpenHack-Engagement: <id do pentest>",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-OPENHACK"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "OpenHack · Local",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "6969/tcp em loopback",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-OPENHACK"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.openhack/credentials.json",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-OPENHACK"
+      ]
+    }
+  ],
+  "exposure_notes": "O dashboard escuta só em loopback por padrão; uma instância pública atrás de CDN exige túnel ou proxy reverso criado pelo usuário. Os hosts estão marcados como prováveis e são poucos.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Revisão de código e pentest web com PoC, em sandbox com escopo e cabeçalho identificador.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-OPENHACK",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Dashboards publicados via CDN; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "Bun, Docker, provedores LLM hospedados e CLIs de assinatura."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Teste e PoC contra app web exposta (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-OPENHACK"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa OpenHack para reconhecimento e exploração web automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Bloquear ou alertar no cabeçalho X-OpenHack-Engagement no WAF"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Trechos do código-fonte vão ao provedor LLM escolhido.",
+        "stride": "I",
+        "mitigation": "Usar provedor aprovado pela empresa e endpoint sem retenção."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Comentários maliciosos no código revisado tentam suprimir achados.",
+        "mitigation": "Revisão humana dos achados descartados."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Alguém roda pentest OpenHack contra nossas aplicações.",
+      "data_sources": [
+        "logs de WAF e proxy reverso"
+      ],
+      "logic": "Buscar requisições com o cabeçalho X-OpenHack-Engagement e agrupar por ID de engajamento e origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Testes internos autorizados; o cabeçalho é removível em builds modificados."
+    },
+    {
+      "hypothesis": "Há um console de OpenHack no nosso espaço de endereços ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título, favicon)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o título 'OpenHack · Local' nos próprios ativos; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "OpenHack não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; o projeto marca o próprio tráfego, o que dificulta uso furtivo.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "O cabeçalho X-OpenHack-Engagement aparece em pentests feitos com builds oficiais.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "Documentado no README; não verificado em tráfego.",
+      "source_ids": [
+        "SRC-GH-OPENHACK"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Como as instâncias públicas são publicadas.",
+      "pir": "Os dashboards expostos usam túnel da CDN e sem autenticação?"
+    },
+    {
+      "gap": "Remoção do cabeçalho.",
+      "pir": "Há opção oficial para desligar o cabeçalho de engajamento?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-OPENHACK"
+  ]
+}

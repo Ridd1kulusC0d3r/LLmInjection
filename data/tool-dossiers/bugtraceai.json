@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "slug": "bugtraceai",
+    "name": "BugTraceAI",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "BugTraceAI é uma suíte aberta e auto-hospedada de pentest web e de API com pipeline multiagente, API REST e servidor MCP, e modelos próprios publicados no Hugging Face. Para defensores, importa porque expõe uma API de varredura que clientes MCP podem dirigir, e porque instâncias públicas na porta 8000 aparecem no rastreador. Não há evidência de uso malicioso; o projeto declara CVEs divulgados e palestras em conferências, o que indica uso de pesquisa. Julgamento: exposição de console é o principal risco observável, não abuso.",
+  "bluf_en": "BugTraceAI is an open, self-hosted web and API pentest suite with a multi-agent pipeline, a REST API, an MCP server and its own published model checkpoints. It matters to defenders because MCP clients can drive its scan API and public instances on port 8000 show up in the tracker. There is no evidence of malicious use; the project lists disclosed CVEs and conference talks, which points to research use. Judgement: exposed consoles are the main observable risk, not abuse.",
+  "identity": {
+    "aliases": [
+      "BugTraceAI-CLI",
+      "BugTraceAI-WEB",
+      "BugTraceAI-API",
+      "btai"
+    ],
+    "forks_variants": [
+      {
+        "name": "reconftw-mcp",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-GH-BUGTRACEAI"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/BugTraceAI/BugTraceAI",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/BugTraceAI/BugTraceAI-CLI",
+        "kind": "repo"
+      },
+      {
+        "url": "https://huggingface.co/BugTraceAI",
+        "kind": "package"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-10-19",
+    "maintainer": "BugTraceAI (org)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-10-19",
+        "event": "Último commit do repositório guarda-chuva (clone raso sem checkout).",
+        "source_ids": [
+          "SRC-GH-BUGTRACEAI"
+        ]
+      },
+      {
+        "date": "2026-11-23",
+        "event": "Entra na fila de pesquisa (RQ-OA-20261123-04) via rastreador.",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "BugTraceAI-CLI mcp (stdio ou SSE)",
+        "note": "clientes MCP controlam varreduras"
+      },
+      {
+        "kind": "mcp",
+        "name": "reconftw-mcp",
+        "note": "integração de recon"
+      },
+      {
+        "kind": "package",
+        "name": "Modelos CORE-Fast/Pro/Ultra e Apex no Hugging Face",
+        "note": "checkpoints próprios para pentest"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "README lista CVEs divulgados e palestras (RootedCON, HKOSCon, DEF CON 34).",
+        "where": "README",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-GH-BUGTRACEAI"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "CLI (TUI Textual, REST, MCP)",
+      "WEB (dashboard)",
+      "API (motor de API)",
+      "Launcher",
+      "SQLite e relatórios em disco"
+    ],
+    "models_providers": [
+      "OpenRouter",
+      "Anthropic",
+      "Z.ai",
+      "Amazon Bedrock (beta)",
+      "OpenAI-compatível/local",
+      "Ollama (motor de API)"
+    ],
+    "agent_design": "pipeline multiagente: recon, descoberta, estratégia, exploração, validação e relatório, com especialistas e validação em navegador",
+    "tool_surface": [
+      "ferramentas de varredura web",
+      "navegador para validação",
+      "Kali e ReconFTW via MCP"
+    ],
+    "default_ports": [
+      "8000 (REST, exemplo do README)",
+      "8001 (MCP SSE, exemplo em 127.0.0.1)"
+    ],
+    "auth_model": "Autenticação da API REST não descrita no README; credenciais de alvo (Bearer, YAML com TOTP) configuradas separadamente.",
+    "deployment": [
+      "local Python",
+      "Docker Compose via Launcher"
+    ],
+    "notes": "A API expõe /health e /docs (padrão FastAPI)."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "BugTraceAI",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "BugTraceAI API (corpo da resposta)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8000/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-BUGTRACEAI"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/health e /docs",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-BUGTRACEAI"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "bugtraceaicli.conf e .bugtrace-install.env",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-BUGTRACEAI"
+      ]
+    }
+  ],
+  "exposure_notes": "As impressões digitais combinam título e texto da API, de boa especificidade. A porta 8000 é comum a qualquer FastAPI. Contagens medem instâncias que o coletor viu, não usuários nem atividade; parte pode ser laboratório ou demo.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Varredura web e de API agêntica com geração de PoC e validação; controlável por REST e MCP.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-BUGTRACEAI",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Consoles e APIs auto-hospedados em VPS e nuvem; nada liga essas instâncias a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "Python, FastAPI, MCP stdio/SSE, provedores LLM hospedados ou locais."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Descoberta e varredura de aplicações web (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-BUGTRACEAI"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Validação de falhas em aplicação exposta com PoC (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-BUGTRACEAI"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa BugTraceAI para reconhecimento e exploração web automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      },
+      {
+        "risk": "Servidor MCP em SSE exposto deixa qualquer cliente disparar varreduras.",
+        "stride": "S",
+        "mitigation": "Manter MCP em stdio ou em 127.0.0.1 atrás de autenticação."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um console de BugTraceAI no nosso espaço de endereços ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título, favicon)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o título 'BugTraceAI' e o texto 'BugTraceAI API' nos próprios ativos; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Um cliente MCP interno dispara varreduras BugTraceAI contra alvos fora do escopo.",
+      "data_sources": [
+        "logs de proxy",
+        "logs do servidor MCP"
+      ],
+      "logic": "Correlacionar sessões MCP com alvos de varredura e comparar com a lista de alvos aprovados.",
+      "existing_detections": [
+        "DET-AI-058"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "CI/CD com testes de segurança autorizados."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "BugTraceAI não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato de fornecedor ou governo; o README aponta uso de pesquisa e divulgação coordenada.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "A maioria das instâncias expostas é de pesquisa, demo ou laboratório, não de operação ofensiva.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "Projeto com divulgação pública de CVEs; sem dados sobre operadores.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-BUGTRACEAI"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Modelo de autenticação da API REST na porta 8000.",
+      "pir": "A API do BugTraceAI-CLI exige token por padrão quando exposta fora de loopback?"
+    },
+    {
+      "gap": "User-Agent ou cabeçalho próprio no tráfego de varredura.",
+      "pir": "As requisições do motor carregam marca identificável no alvo?"
+    },
+    {
+      "gap": "Métricas do repositório e data de criação.",
+      "pir": "Qual a adoção do projeto (estrelas, forks, downloads dos modelos)?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-BUGTRACEAI"
+  ]
+}

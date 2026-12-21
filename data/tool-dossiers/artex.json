@@ -1,0 +1,1799 @@
+{
+  "meta": {
+    "slug": "artex",
+    "name": "ARTEX",
+    "tool_id": "TOOL-ARTEX",
+    "hub_id": "HUB-ARTEX",
+    "diamond_id": "DM-TOOL-ARTEX",
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "confirmada",
+    "tlp": "CLEAR",
+    "analyst_note": "Síntese de HUB-ARTEX, DM-TOOL-ARTEX, das campanhas e incidentes ligados a TOOL-ARTEX e do dossiê reports/dossiers/artex.md (v0.11), mais leitura primária de 21/12: repositório BaaRai/ARTEX, registro CVE-2026-151911 (CVE.org, NVD, OSV), deps.dev e a página do rastreador. 'ARTEX' é hoje uma família: o original (Autumn-27, fora do ar desde 08/10), duas linhas mantidas (BaaRai e RuoJi6, segundo fontes diferentes), forks, rebrands e uma edição comercial alegada. O CVE-2026-151911 é do ARTEX (BaaRai), não do ARTEX-CC. Nada aqui foi executado; nenhum host listado foi contatado."
+  },
+  "bluf_pt": "ARTEX é uma plataforma open-source de pentest multiagente (Go com console Next.js, AGPL-3.0): um planejador divide o objetivo em intents e workers rodam ferramentas comuns, guardando tudo em dois grafos. É a ferramenta agêntica com mais uso malicioso documentado: atores de nexo China e Coreia do Norte, grupos financeiros e de extorsão, com vítimas em finanças, nuvem, governo e, desde dezembro, Brasil, Paraguai e Argentina (Atos). O ganho do atacante é velocidade e escala sobre credenciais expostas e falhas conhecidas, não técnica nova. Para o defensor, forks, rebrands e a linha mantida trocam título, porta e user agent: detecte ritmo e comportamento e trate as assinaturas como sinais que envelhecem.",
+  "bluf_en": "ARTEX is an open-source multi-agent penetration-testing platform (Go with a Next.js console, AGPL-3.0): a planner splits a goal into intents and workers run standard tools, recording everything in two graphs. It is the agentic tool with the most documented malicious use: China- and North Korea-nexus actors plus financial and extortion groups, with victims in finance, cloud, government and, since December, Brazil, Paraguay and Argentina (Atos). The attacker gains speed and scale over exposed credentials and known flaws, not new technique. For defenders, forks, rebrands and the maintained line change title, port and user agent: detect cadence and behaviour, and treat signatures as decaying signals.",
+  "identity": {
+    "aliases": [
+      "ARTEX",
+      "ARTeX",
+      "Autonomous Penetration Testing Console (título do console)",
+      "自主渗透测试控制台 (título em chinês)",
+      "ARTEX Gateway (rótulo de honeypot da Shadowserver)"
+    ],
+    "forks_variants": [
+      {
+        "name": "BaaRai/ARTEX: continuação comunitária declarada; 1ª release do fork 0.4.0 em 23/10; mantém o módulo Go github.com/Autumn-27/artex e troca o SDK norma por BaaRai/Norma (replace no go.mod)",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-GH-BAARAI-ARTEX",
+          "SRC-DEPSDEV-AUTUMN27-ARTEX"
+        ]
+      },
+      {
+        "name": "RuoJi6/ARTEX: linha mantida segundo o rastreador; atrás de HTTP Basic responde X-Artex-Auth; user agent aleatório de navegador desde 23/11",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12",
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "name": "AntiFox (AntiFox-AI/antifox): fork do 0.1.1, visto em intrusões contra IIS e AWS",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-CSA-ANTIFOX",
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      },
+      {
+        "name": "ScopeWeaver: reconstrução em inglês e coreano; scopeweaver-enrich/1.0 desde 29/11",
+        "relation": "rebrand",
+        "source_ids": [
+          "SRC-SPECTRUM-SWARM-CHASING",
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "name": "Pojun / POJUN (chu0119/Pojun): fork do 0.3.15 com escalada de privilégio, movimento lateral e listeners de shell reverso; gera certificado 'POJUN Local CA' desde 26/11; Maplisky/qisha deriva dele",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12",
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "name": "Hounded: ARTEX modificado que substituiu um console CyberStrikeAI no mesmo servidor (Microsoft); a Microsoft diz que isso não liga o caso a outras atividades ARTEX",
+        "relation": "rebrand",
+        "source_ids": [
+          "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+        ]
+      },
+      {
+        "name": "ARTEX Pro: edição comercial vendida pela ThreatBook, que reivindicou a autoria em novembro; código não verificado",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+        ]
+      },
+      {
+        "name": "ARTEX-CC (SREsAreHumanToo): servidor MCP com arquivos derivados do ARTEX declarados no NOTICE, sem o motor de agentes; dossiê próprio (artex-cc)",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC",
+          "SRC-OA-AGENT-ARTEX-CC-2026-12"
+        ]
+      },
+      {
+        "name": "ArtexPot (NebuSec): suíte de honeypots contra o ARTEX, não é variante",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-NEBUSEC-ARTEXPOT-2026-11",
+          "SRC-NEBUSEC-ARTEXPOT-REPO"
+        ]
+      },
+      {
+        "name": "月落 (YUELuo) e FORANG: poucos hosts; bypass de WAF, gestão de web shell e C2 próprio",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "name": "Outros derivados listados pelo rastreador: ALKAID (artex-ld), BaiZe, Elenxa, KESTREL, ARTEX-Ultra, PenX, WSARTEX, artex-global, ARTIFEX, cópia XZ, build SQLite e build de agente único",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "name": "Bob Research Labs: consoles ARTEX renomeados concentrados num bloco de rede",
+        "relation": "rebrand",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "name": "HekerAI, artex-mx e outras 47 variantes contadas pela Spectrum",
+        "relation": "rebrand",
+        "source_ids": [
+          "SRC-SPECTRUM-SWARM-CHASING"
+        ]
+      },
+      {
+        "name": "tomicdd/artex e congdonglinux/artex: imagens Docker com backdoor (shell de root sem autenticação)",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-CSA-ARTEX-DOCKER-BACKDOOR-2026-11"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/BaaRai/ARTEX",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/Autumn-27",
+        "kind": "repo"
+      },
+      {
+        "url": "https://pkg.go.dev/github.com/Autumn-27/artex",
+        "kind": "package"
+      },
+      {
+        "url": "https://github.com/BaaRai/Norma",
+        "kind": "repo"
+      },
+      {
+        "url": "ghcr.io/baarai/artex",
+        "kind": "image"
+      }
+    ],
+    "license": "AGPL-3.0, com termos adicionais de uso autorizado no README",
+    "language": [
+      "Go",
+      "TypeScript (Next.js)"
+    ],
+    "first_seen": "2026-07-26",
+    "last_activity": "2026-12-14",
+    "maintainer": "Autumn-27 (original, indisponível desde 08/10); BaaRai (continuação); RuoJi6 (linha mantida segundo o rastreador); a ThreatBook reivindica a autoria (Microsoft)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 48000,
+      "forks": 17000,
+      "as_of": "2026-12-21",
+      "note": "BaaRai/ARTEX via shields.io, arredondado (48k e 17k). O CCCS fala em mais de 12 mil cópias quando o original fechou. Visibilidade, não prevalência."
+    },
+    "timeline": [
+      {
+        "date": "2026-07-26",
+        "event": "v0.1.0 do módulo github.com/Autumn-27/artex no proxy Go",
+        "source_ids": [
+          "SRC-DEPSDEV-AUTUMN27-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-08",
+        "event": "GTIG/Mandiant veem ARTEX em resposta a incidentes: extorsão e clusters de nexo PRC (dia não informado)",
+        "source_ids": [
+          "SRC-GTIG-ARTEX-2026-10"
+        ]
+      },
+      {
+        "date": "2026-08-04",
+        "event": "Início dos prompts recuperados de um operador sinófono em 19 mercados (até 04/10)",
+        "source_ids": [
+          "SRC-ZSCALER-ARTEX-GLOBAL"
+        ]
+      },
+      {
+        "date": "2026-10-07",
+        "event": "v0.3.15, última versão do módulo original no proxy Go; base do Pojun, do Elenxa e do laboratório ArtexPot",
+        "source_ids": [
+          "SRC-DEPSDEV-AUTUMN27-ARTEX",
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "date": "2026-10-08",
+        "event": "Repositório original fica indisponível; leitura de código do gate de aprovação publicada no mesmo dia",
+        "source_ids": [
+          "SRC-FBI-FLASH-20261113-ARTEX",
+          "SRC-0XUKI-ARTEX-DESIGN"
+        ]
+      },
+      {
+        "date": "2026-10-21",
+        "event": "Microsoft: Storm-0940 usa ARTEX; spraying em 327 contas de 8 organizações e comprometimento do ConnectWise Cloud Backup",
+        "source_ids": [
+          "SRC-MSFT-STORM-0940-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-10-23",
+        "event": "BaaRai publica a 0.4.0, 'primeira release deste fork', e reescreve o histórico do repositório",
+        "source_ids": [
+          "SRC-GH-BAARAI-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "event": "BaaRai 0.5.0: token de setup de uso único e porta 8787 em 127.0.0.1 por padrão; antes o primeiro visitante definia a senha",
+        "source_ids": [
+          "SRC-GH-BAARAI-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-05",
+        "event": "Censys e Check Point publicam consoles e bancos expostos; CERT-EU alerta sobre o ARTEX",
+        "source_ids": [
+          "SRC-CENSYS-ARTEX-2026-11",
+          "SRC-CHECKPOINT-ARTEX-2026-11",
+          "SRC-CERTEU-ARTEX-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-13",
+        "event": "FBI FLASH-20261113-001 sobre o ARTEX, com mapeamento ATT&CK e IOCs",
+        "source_ids": [
+          "SRC-FBI-FLASH-20261113-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-18",
+        "event": "Spectrum conta 2.335 consoles ofensivos expostos e 47 variantes de ARTEX",
+        "source_ids": [
+          "SRC-SPECTRUM-SWARM-CHASING"
+        ]
+      },
+      {
+        "date": "2026-11-19",
+        "event": "Bitrise publica o relatório de vítima mais detalhado até então",
+        "source_ids": [
+          "SRC-BITRISE-ARTEX-INCIDENT-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-21",
+        "event": "CCCS: cerca de 46% da infraestrutura ofensiva com IA observada é ARTEX",
+        "source_ids": [
+          "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "event": "Microsoft: ThreatBook reivindica o ARTEX e vende o ARTEX Pro; seis caças KQL",
+        "source_ids": [
+          "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-28",
+        "event": "ArtexPot: honeypots executam código no contêiner do ARTEX 0.3.15 em 33 de 36 execuções, sem prompt injection",
+        "source_ids": [
+          "SRC-NEBUSEC-ARTEXPOT-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "event": "BaaRai 0.7.1 corrige GHSA-9fqx-7xv3-gj58 e torna o sandbox por tarefa o padrão; Endor publica; Microsoft relata o rebrand Hounded",
+        "source_ids": [
+          "SRC-GH-BAARAI-ARTEX",
+          "SRC-ENDOR-ARTEX-GHSA-9FQX",
+          "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Arctic Wolf: 54,6 milhões de observações de IPs de frameworks; intrusões de IIS e PHP até segredos da AWS",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-05",
+        "event": "BRA-01: servidor exposto com reconhecimento contra o grupo Banco do Brasil; preparação, não comprometimento (confiança baixa)",
+        "source_ids": [
+          "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+          "SRC-SEC365-ARTEX-BRA01-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "event": "Atos TRC: diretórios de operador com estado ARTEX; vítimas no Brasil, Paraguai e Argentina",
+        "source_ids": [
+          "SRC-ATOS-ARTEX-LATAM-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "event": "Group-IB: operador 'CyberSuperMan' usa ARTEX e CyberStrikeAI contra credora não bancária sul-americana",
+        "source_ids": [
+          "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "event": "Microsoft observa ARTEX explorando a CVE-2026-142748 do ASP.NET (NemesIIS)",
+        "source_ids": [
+          "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "event": "VulnCheck publica a CVE-2026-151911 para a GHSA-9fqx (CVSS 4.0 9,4); BaaRai lança a 0.7.2; Microsoft liga o caso SerDia a um AOF possivelmente derivado do ARTEX (confiança baixa)",
+        "source_ids": [
+          "SRC-CVEORG-CVE-2026-151911",
+          "SRC-GH-BAARAI-ARTEX",
+          "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "event": "Flare: agente LOLA do Storm-3358 em intrusões bancárias guiadas por ARTEX",
+        "source_ids": [
+          "SRC-FLARE-LOLA-STORM-3358-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "ghcr.io/baarai/artex (+ artex-runner, artex-worker, artex-egress-proxy, artex-jepa)",
+        "note": "multi-arch, pull anônimo desde 0.7.1; releases com SBOM CycloneDX e atestado de proveniência"
+      },
+      {
+        "kind": "image",
+        "name": "autumn27/artex (Docker Hub)",
+        "note": "namespace removido; o changelog da BaaRai avisa que o nome pode ser republicado por terceiros"
+      },
+      {
+        "kind": "image",
+        "name": "tomicdd/artex, congdonglinux/artex",
+        "note": "imagens com backdoor (CSA); cerca de 9.000 pulls não são instalações"
+      },
+      {
+        "kind": "package",
+        "name": "github.com/Autumn-27/artex (Go)",
+        "note": "o mesmo caminho de módulo segue na BaaRai; o CVE cita pkg:golang/github.com/Autumn-27/artex com vendor BaaRai"
+      },
+      {
+        "kind": "package",
+        "name": "github.com/Autumn-27/norma → BaaRai/Norma v0.4.14",
+        "note": "SDK de agentes; seu fetch envia norma/0.4 em todos os derivados"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/scopesentry, nuclei-scan, finding-evidence, bbot-recon, php2shell",
+        "note": "skills da linha BaaRai; a de ScopeSentry liga o ARTEX ao MCP do ScopeSentry (TOOL-SCOPESENTRY)"
+      },
+      {
+        "kind": "mcp",
+        "name": "cliente MCP do ARTEX (HTTP/SSE)",
+        "note": "stdio não sobe no painel com ARTEX_SANDBOX=required (0.7.1); a linha RuoJi6 expõe /mcp com token artex_mcp_"
+      },
+      {
+        "kind": "mcp",
+        "name": "ARTEX-CC",
+        "note": "servidor MCP derivado; ver dossiê artex-cc"
+      },
+      {
+        "kind": "plugin",
+        "name": "lazycat-contrib/artex-lzcapp",
+        "note": "pacote de app que roda a imagem tomicdd/artex por digest, segundo o rastreador (não verificado)"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Mais de 12 mil cópias no fechamento e cerca de 46% da infraestrutura ofensiva com IA observada",
+        "where": "CCCS",
+        "weight": "forte",
+        "source_ids": [
+          "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
+        ]
+      },
+      {
+        "signal": "ARTEX e forks: mais de 60% dos orquestradores vistos pela Cloudflare e perto de 70% dos frameworks expostos na Shadowserver",
+        "where": "Cloudflare, Shadowserver",
+        "weight": "forte",
+        "source_ids": [
+          "SRC-CLOUDFLARE-AI-PENTEST-ORCHESTRATORS-2026-11",
+          "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+        ]
+      },
+      {
+        "signal": "Edição comercial ARTEX Pro vendida pela ThreatBook",
+        "where": "Microsoft",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+        ]
+      },
+      {
+        "signal": "Operador invade o servidor ARTEX de outro; 94% de 1,16 milhão de chamadas de modelo em GLM-5.3-Flash e DeepSeek-V4-Flash num banco recuperado",
+        "where": "SpyCloud",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+        ]
+      },
+      {
+        "signal": "Conteúdo de detecção público dedicado (CISA Sigma, ThreatDefence, rastreador, lista de user agents)",
+        "where": "GitHub, offensive.agency",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-CISA-SIGMA-ARTEX-261455",
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "SRC-OA-AGENT-ARTEX-2026-12",
+          "SRC-AOF-UA-TRACKER-2026-12"
+        ]
+      },
+      {
+        "signal": "Lote de advisories corrigidos na 0.7.1 e programa de relato privado ativo",
+        "where": "BaaRai/ARTEX",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-GH-BAARAI-ARTEX"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "binário Go monolítico com UI Next.js embutida (go:embed), REST /api com JWT e SSE",
+      "PostgreSQL com grafo de ativos (compartilhado) e grafo de exploração (por tarefa)",
+      "engine: um plannerLoop e N workers por tarefa",
+      "agentes goals, planner, worker e mainagent sobre o SDK norma",
+      "proxy MITM de gravação, gate de aprovação e intercept, enriquecimento DNS/HTTP assíncrono",
+      "MCP, skills, memória e relatório",
+      "desde 0.7.1: artex-runner cria artex-worker e artex-egress-proxy por tarefa",
+      "opcionais: navegador compartilhado (Chromium/Playwright), sidecar artex-jepa (15/12), Ghidra"
+    ],
+    "models_providers": [
+      "Anthropic e OpenAI, ou endpoint compatível",
+      "Ollama local",
+      "DeepSeek, GLM, Grok e Kimi citados pelas fontes",
+      "DeepSeek Flash domina nas instâncias de atacantes (FBI)",
+      "rotação e failover entre perfis de LLM por intent"
+    ],
+    "agent_design": "Planejador único gera intents; N workers (três no padrão antigo) executam em paralelo e trocam fatos; mainagent para o humano no loop; o grafo de exploração guarda o que foi tentado e por quê.",
+    "tool_surface": [
+      "Bash e shell interativo",
+      "WebFetch e ferramentas HTTP customizadas",
+      "scripts e ferramentas customizadas",
+      "nuclei, httpx, subfinder, katana, ffuf, dalfox, sqlmap, bbot",
+      "Chromium headless",
+      "clientes MCP",
+      "knowledge_lookup (ATT&CK, WSTG, CWE)",
+      "callbacks DNSLog/Interactsh (BaaRai, 15/12)",
+      "relay Android (artex-adb-relay)"
+    ],
+    "default_ports": [
+      "8787/tcp console e API (BaaRai: 127.0.0.1 por padrão desde 0.5.0)",
+      "8788/tcp proxy de gravação (loopback)",
+      "8790/tcp artex-jepa (rede interna)",
+      "8786, 443, 80 e 8443 aparecem por proxy reverso ou rebuild (rastreador)"
+    ],
+    "auth_model": "Até 0.4.x o primeiro visitante da 8787 definia a senha de admin. Desde 0.5.0 exige token de setup de uso único impresso no log, limita 10 tentativas por minuto por IP e usa JWT. A linha RuoJi6 pode ficar atrás de HTTP Basic (realm ARTEX). Credenciais padrão documentadas existem em integrações de terceiros; não são reproduzidas aqui.",
+    "deployment": [
+      "Docker Compose (postgres, painel, runner)",
+      "imagem GHCR",
+      "install.sh e update.sh",
+      "binários de release",
+      "Kubernetes (pods artex-w-* e artex-p-*)",
+      "overlay para Docker Desktop"
+    ],
+    "notes": "As defesas do produto mudam muito por versão: o gate editável e a regra de exfiltração desligada (0.3.x, 0xuki) deram lugar ao sandbox por tarefa com egress negado por padrão (0.7.1). Incidentes publicados envolvem sobretudo 0.3.x e forks. Nada no produto garante uso autorizado: escopo e regras são do operador."
+  },
+  "artefacts": [
+    {
+      "kind": "port",
+      "value": "8787/tcp (console)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-0XUKI-ARTEX-DESIGN",
+        "SRC-GH-BAARAI-ARTEX"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "ARTEX — 自主渗透测试控制台 e traduções (Autonomous Penetration Testing Console, coreano, japonês, turco, espanhol)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 cd3ebd16437d6d3963592f7365dd3980, e14fa4f2f1f6dfdd606c7267877fb72e, 16bf6c5653291854e8c56c8eff7ca20d, 885700bddad47ba6c1e891db12ad6640",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "401 com realm 'ARTEX' na 8787; X-Artex-Auth: basic (linha RuoJi6)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-SPECTRUM-SWARM-CHASING",
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "Server: artex-c2, artex-oast, artex-drop (servidores escritos para uma operação)",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "cert",
+      "value": "autoassinado com organização ARTEX (AntiFox ou POJUN nos derivados), CN igual ao IP; emissor 'POJUN Local CA'",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "norma/0.4 (fetch do SDK, comum a todos os derivados)",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "artex-enrich/1.0 e variantes antifox-enrich, elenxa-enrich, kestrel-enrich, scopeweaver-enrich, xz-enrich, artifex-enrich",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "ARTEX-Assessment/1.0 (engagement=<ref>), só em tarefa com opt-in; antifox/1.0; Mozilla/5.0 (spa-api-recon)",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12",
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "escolhidos em execução e vistos em intrusões: artex-auth-pentest, artex-sni-scan, Mozilla/5.0 (ARTEX), artex-readonly/1.0, rótulos de 'pentest autorizado'",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-FBI-PSA-20261205-SI",
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+        "SRC-BITRISE-ARTEX-INCIDENT-2026-11"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/_i<n>_probe e nomes i<intentID>[variante]_<propósito>.<ext>; IDs sobem por instalação (Wiz viu até i808807)",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-WIZ-INTENT-IDS",
+        "SRC-SOPHOS-ARTEX-XOPS-2026"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "artex-update-check ao consultar api.github.com/repos/BaaRai/ARTEX/releases/latest (antigo: artex-selfupdate para Autumn-27)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "artex-probe-NNNNN; artex_p2.aspx, artex_sh.aspx, artex_t.aspx; %TEMP%\\artex_*.b64; C:\\ProgramData\\artx5v\\; C:\\Windows\\Temp\\artx*",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GTIG-ARTEX-2026-10",
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+        "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+        "SRC-SOPHOS-ARTEX-XOPS-2026"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "ARTEX_PROBE_UNSET, ===CREDS===, ===GROUPS===, MARKER123/ARTX123, eco de 'artex-<n>' após vbc.exe",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+        "SRC-SOPHOS-ARTEX-XOPS-2026",
+        "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "veredito Defender Behavior:Win64/ArtexAI",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "w3wp.exe ou php-fpm abrindo cmd, PowerShell ou sh em rajada; w3wp.exe → vbc.exe com App_Web_*.dll e filho incomum em 10 s",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+        "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "ghcr.io/baarai/artex, artex-worker, artex-egress-proxy, artex-runner, artex-jepa; tomicdd/artex (backdoor)",
+      "where": "nuvem",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-BAARAI-ARTEX",
+        "SRC-CSA-ARTEX-DOCKER-BACKDOOR-2026-11"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "pods artex-w-<hash> e artex-p-<hash> com label artex.managed_by=artex-runner; processos artex-adb-relay e artex-android-surface",
+      "where": "nuvem",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "keys/jwt.key, keys/secret.key, data/traffic/_ca/mitmproxy-ca-cert.pem; cookie artex_token",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-BAARAI-ARTEX",
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "ARTEX_SANDBOX, ARTEX_ALLOW_UNISOLATED, ARTEX_BIND_ADDR, ARTEX_RUNNER_TOKEN, ARTEX_TARGET_USER_AGENT",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-BAARAI-ARTEX",
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "rótulo DNSLog de 33 caracteres (20 base32hex + 13 z-base-32) num servidor compatível com Interactsh, linha BaaRai desde 15/12",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "strings de binário 'AI autonomous penetration testing system' e 'exp%d-worker-i%d'",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "imagens enviadas a registries Docker abertos: artex-pwn, artex-trap-<n>, artex-probe*, artex-exploit-i<n> (feed de terceiro, não lido no código)",
+      "where": "nuvem",
+      "use": "atribuição fraca",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "zz9911_beacon.vbs e C:\\ProgramData\\zz9911probe\\ (SerDia; '9911' lido como intent ID, framework não confirmado)",
+      "where": "host",
+      "use": "atribuição fraca",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+      ]
+    }
+  ],
+  "exposure_notes": "O rastreador junta título (sete idiomas), quatro favicons, textos de descrição, realm Basic, certificado e a classe 'offensive agent' da ONYPHE; duas famílias no mesmo IP viram 'confirmado', uma só fica 'provável'. Título e favicon pegam instalações padrão: a Spectrum achou 179 consoles que a busca pelo título não pega, e rebuilds (ScopeWeaver, Pojun, Bob Research Labs) entram como clusters próprios. A porta 8787 é só a principal: muitos consoles estão atrás de proxy reverso em 443 e 80, e desde a 0.5.0 da BaaRai a 8787 fica em loopback, então um console público é escolha do operador. Um IP não é uma instalação (a Censys contou 1.465 hosts para cerca de 815 implantações) nem um operador. Há honeypots que imitam o ARTEX, pentesters e estudantes entre os hosts, e consoles dividem IP com outros agentes. A contagem mede exposição, não intrusão nem prevalência de uso malicioso.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "ACTOR-STORM-0940",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-MSFT-STORM-0940-ARTEX",
+          "SRC-WIZ-ARTEX-VENDORS"
+        ]
+      },
+      {
+        "ref": "ACTOR-VAPOR-PANDA",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10"
+        ]
+      },
+      {
+        "ref": "ACTOR-PEARL-SLEET",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-MSFT-DPRK-AI-2026-10"
+        ]
+      },
+      {
+        "ref": "ACTOR-ONYX-SLEET",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-MSFT-DPRK-AI-2026-10"
+        ]
+      },
+      {
+        "ref": "ACTOR-STORM-3358",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-MSFT-STORM-3358-ARTEX",
+          "SRC-FLARE-LOLA-STORM-3358-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-TAG-217-SOUTH-KOREA-FINANCE",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-RECORDEDFUTURE-TAG-217-ARTEX",
+          "SRC-CROWDSTRIKE-ARTEX-SOUTH-KOREA"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-CERTIN-CIAD-2026-0058"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-EXTORTION-AND-PRC-CLUSTERS",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-GTIG-ARTEX-2026-10"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-MULTI-MODEL-OPERATOR",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-ZSCALER-ARTEX-GLOBAL"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-HARVESTER",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-AWS-ARTEX-MADPOT-2026-11"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-AWS-ARTEX-MADPOT-2026-11"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-EXPOSED-SECRETS",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-MSFT-ARTEX-SECRETS-2026-11"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-UNIT42-ARTEX-2026-11"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-AWS",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-DATADOG-ARTEX-AWS"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-IT-SOFTWARE-VENDORS",
+        "relation": "overlaps",
+        "source_ids": [
+          "SRC-WIZ-ARTEX-VENDORS"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-FBI-PSA-20261205-SI"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ANTIFOX-AWS-IIS",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-CSA-ANTIFOX"
+        ]
+      },
+      {
+        "ref": "INCIDENT-BITRISE-ARTEX-2026-11",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-BITRISE-ARTEX-INCIDENT-2026-11"
+        ]
+      },
+      {
+        "ref": "INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-BARRACUDA-ARTEX-2026-11"
+        ]
+      },
+      {
+        "ref": "INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-OKTA-AOF-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-EYE-ARTEX-IR",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-EYE-ARTEX-IR-2026-11"
+        ]
+      },
+      {
+        "ref": "INCIDENT-EC-ARTEX-2026-11",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-CERTEU-ARTEX-2026-11",
+          "SRC-BC-EU-ACADEMY-2026-11"
+        ]
+      },
+      {
+        "ref": "INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-ATOS-ARTEX-LATAM-2026-12",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-ATOS-ARTEX-LATAM-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
+        ]
+      },
+      {
+        "ref": "INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+        "relation": "assessed",
+        "source_ids": [
+          "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-ARTEX-BRA01-BB-OPENDIR",
+        "relation": "assessed",
+        "source_ids": [
+          "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+          "SRC-SEC365-ARTEX-BRA01-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE (pesquisador, sem intenção maliciosa)",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-WORKOS-BULLETIN-2026-10-30"
+        ]
+      },
+      {
+        "ref": "ThreatBook (reivindica a autoria e vende o ARTEX Pro; não é usuário nas intrusões)",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+        ]
+      }
+    ],
+    "motivations": [
+      "espionagem estatal com negação plausível",
+      "ganho financeiro: extorsão, fraude, saque com chaves de pagamento e de exchange",
+      "roubo de chaves de IA para pagar a própria inferência",
+      "pentest e pesquisa autorizados (uso legítimo declarado)"
+    ],
+    "sectors": [
+      "financeiro, pagamentos e cripto",
+      "nuvem e identidade corporativa",
+      "fornecedores de TI, SaaS e CI/CD",
+      "governo e forças de segurança",
+      "telecom e ISP",
+      "educação",
+      "varejo e entretenimento",
+      "manufatura (SerDia, confiança baixa)"
+    ],
+    "geography": "Global. Destaques: Coreia do Sul, Sudeste Asiático, Índia, Japão, Europa (Comissão Europeia), EUA e Canadá. América Latina: órgãos públicos e prestadores no Brasil, Paraguai e Argentina (Atos, confiança média); uma credora não bancária sul-americana de país não nomeado (Group-IB); BRA-01 mostra só preparação contra o grupo Banco do Brasil (confiança baixa).",
+    "evidence_class": "incidente confirmado",
+    "summary": "Ferramenta pública usada por muitos operadores sem ligação comprovada entre si: atores de nexo China e Coreia do Norte, grupos financeiros como o Storm-3358 e operadores sem nome. A entrada típica é credencial válida, segredo exposto, chave de fornecedor esquecida ou falha web conhecida; o agente encadeia em minutos (42 min até 57 mil registros na Okta, menos de 3 h até privilégio em nuvem). Usar ARTEX não identifica o ator, e vender ou manter o ARTEX não é o mesmo que usá-lo em intrusão."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Vários operadores independentes. Com nome: Storm-0940, Storm-3358 (com o agente LOLA, Flare), VAPOR PANDA, Pearl Sleet, Onyx Sleet, TAG-217, CRAFTY FALCON. Sem nome: grupos de extorsão e clusters PRC (GTIG), operador sinófono em 19 mercados (Zscaler), grupos chineses distintos (Amazon), o operador financeiro 'CyberSuperMan' (Group-IB) e uma campanha sem atribuição na América Latina (Atos). A ThreatBook reivindica a autoria e vende o ARTEX Pro, o que não a torna operadora.",
+      "refs": [
+        "ACTOR-STORM-0940",
+        "ACTOR-STORM-3358",
+        "ACTOR-VAPOR-PANDA",
+        "ACTOR-PEARL-SLEET",
+        "ACTOR-ONYX-SLEET",
+        "INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11",
+        "INCIDENT-ATOS-ARTEX-LATAM-2026-12"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+          "admiralty": "B1"
+        },
+        {
+          "source_id": "SRC-GTIG-ARTEX-2026-10",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-AWS-ARTEX-MADPOT-2026-11",
+          "admiralty": "B3"
+        },
+        {
+          "source_id": "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-ATOS-ARTEX-LATAM-2026-12",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-FLARE-LOLA-STORM-3358-2026-12",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Planejador e workers sobre o SDK norma, com dois grafos, pool de modelos e ferramentas comuns de recon e exploração. Nas versões 0.3.x o gate de aprovação era editável, a regra contra exfiltração vinha desligada e a aprovação delegada a LLM liberava a chamada em falha. A linha BaaRai acrescentou sandbox por tarefa com egress negado por padrão (0.7.1), callbacks DNSLog, Kubernetes e navegador compartilhado. O próprio agente é atacável pelo alvo: CVE-2026-151911 e ArtexPot.",
+      "refs": [
+        "TOOL-ARTEX",
+        "TOOL-ANTIFOX",
+        "VULN-ARTEX-GHSA-9FQX-7XV3-GJ58",
+        "LLMI-T015",
+        "LLMI-T016",
+        "LLMI-T028"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-FBI-FLASH-20261113-ARTEX",
+          "admiralty": "A1"
+        },
+        {
+          "source_id": "SRC-0XUKI-ARTEX-DESIGN",
+          "admiralty": "C3"
+        },
+        {
+          "source_id": "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
+          "admiralty": "A1"
+        },
+        {
+          "source_id": "SRC-GH-BAARAI-ARTEX",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-CVEORG-CVE-2026-151911",
+          "admiralty": "A1"
+        },
+        {
+          "source_id": "SRC-NEBUSEC-ARTEXPOT-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console na 8787 ou atrás de proxy reverso; saída por proxies residenciais e de ISP que trocam a cada requisição (mais de 220 IPs num alvo); servidores de operador com diretórios abertos (Sophos, SpyCloud, Okta, Atos em AS154177); pequenos servidores com Server: artex-c2/artex-oast. Contas gratuitas de modelo cultivadas atrás de proxy deram 39,9% dos tokens num caso. Intent IDs ligam atividade de uma mesma instalação entre proxies.",
+      "refs": [
+        "HUNT-006",
+        "DET-AI-052"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-SPECTRUM-SWARM-CHASING",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-WIZ-INTENT-IDS",
+          "admiralty": "B1"
+        },
+        {
+          "source_id": "SRC-WIZ-AGENTIC-ATTACKS-2026-11",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-OA-AGENT-ARTEX-2026-12",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Finanças e ativos digitais lideram (cerca de 100 organizações em um mês, 80% financeiras, Sophos). Também identidade e nuvem corporativa, fornecedores de TI e CI/CD (Bitrise, Barracuda, ConnectWise), governo (Comissão Europeia, órgãos dos EUA, América Latina), ISP, educação e servidores IIS/ASP.NET expostos. Na região: Brasil, Paraguai e Argentina (Atos) e uma credora sul-americana (Group-IB).",
+      "refs": [
+        "INCIDENT-BITRISE-ARTEX-2026-11",
+        "INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11",
+        "INCIDENT-EC-ARTEX-2026-11",
+        "INCIDENT-ATOS-ARTEX-LATAM-2026-12",
+        "CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11",
+          "admiralty": "B1"
+        },
+        {
+          "source_id": "SRC-BARRACUDA-ARTEX-2026-11",
+          "admiralty": "A1"
+        },
+        {
+          "source_id": "SRC-FBI-PSA-20261205-SI",
+          "admiralty": "A1"
+        },
+        {
+          "source_id": "SRC-ATOS-ARTEX-LATAM-2026-12",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "socio_political": "Uso duplo levado ao extremo: projeto público com licença livre, edição comercial alegada e milhares de cópias. Para estados, escala com negação plausível; para o crime, baixa o custo de uma intrusão em nuvem. O mercado não tem dono: operadores atacam servidores uns dos outros e imagens com backdoor miram quem baixa a ferramenta.",
+    "technological": "A capacidade depende do que a vítima já deixou aberto (segredos, contas dormentes, chaves de fornecedor, APIs sem verificação de assinatura, n-days) e de uma chave de provedor de LLM. A telemetria do provedor de modelo e o ritmo de máquina nos logs são as melhores fontes de detecção."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Descoberta de ativos com sondas que se identificam e busca de segredos em código público",
+      "attack": [
+        "T1595.002",
+        "T1593.003"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+        "SRC-MSFT-ARTEX-SECRETS-2026-11"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de apps expostos (upload, SSRF, SQLi, template injection, CVE-2026-142748 do ASP.NET)",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11",
+        "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Contas válidas, spray em cadência de máquina e chave de fornecedor esquecida",
+      "attack": [
+        "T1078",
+        "T1110.003",
+        "T1199"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-MSFT-STORM-0940-ARTEX",
+        "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
+        "SRC-BARRACUDA-ARTEX-2026-11"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Web shell e comandos a partir de w3wp, php-fpm ou do banco (xp_cmdshell), com saída marcada",
+      "attack": [
+        "T1505.003",
+        "T1059.001",
+        "T1059.004"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+        "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11"
+      ]
+    },
+    {
+      "phase": "persistence",
+      "text": "Credencial adicionada a app ou service principal",
+      "attack": [
+        "T1098.001"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "App se concede papel alto; SeImpersonate e ferramentas tipo potato",
+      "attack": [
+        "T1098.003",
+        "T1134.001"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+        "SRC-ATOS-ARTEX-LATAM-2026-12",
+        "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Segredos em arquivos de configuração, Git, Key Vault e CI; tokens de IMDS e service account; machineKey",
+      "attack": [
+        "T1552.001",
+        "T1552.005",
+        "T1555.006"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+        "SRC-BITRISE-ARTEX-INCIDENT-2026-11"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Kerberoasting, envenenamento LLMNR/NBNS, certificado AD CS e relay NTLM",
+      "attack": [
+        "T1558.003",
+        "T1557.001",
+        "T1649"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+        "SRC-ATOS-ARTEX-LATAM-2026-12",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Sondagem de permissões em nuvem em rajadas sub-segundo e enumeração de diretório e Graph",
+      "attack": [
+        "T1580",
+        "T1087.004"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GTIG-ARTEX-2026-10",
+        "SRC-FBI-FLASH-20261113-ARTEX"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Movimento lateral com credenciais colhidas; pivô médio de 63 a 80 s por host",
+      "attack": [
+        "T1021"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+      ]
+    },
+    {
+      "phase": "collection",
+      "text": "Dump em massa de banco e de registros financeiros (57 mil registros em 42 min; 15,6 milhões contados)",
+      "attack": [
+        "T1005",
+        "T1213"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-OKTA-AOF-2026-12",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Túneis (Chisel), relays internos e saída por proxy residencial trocado a cada requisição",
+      "attack": [
+        "T1572",
+        "T1090.003"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+        "SRC-WIZ-AGENTIC-ATTACKS-2026-11",
+        "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+      ]
+    },
+    {
+      "phase": "exfiltration",
+      "text": "Repositórios privados clonados e segredos de CI revelados; volume que saiu nem sempre é quantificado",
+      "attack": [],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ]
+    },
+    {
+      "phase": "impact",
+      "text": "Extorsão por roubo de dados; chaves de pagamento e de exchange testadas para saque (pagamento não confirmado)",
+      "attack": [
+        "T1657"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GTIG-ARTEX-2026-10",
+        "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Do lado do defensor: conteúdo ou artefato do alvo executa código no servidor do agente (CVE-2026-151911; ArtexPot)",
+      "attack": [],
+      "atlas": [
+        "AML.T0051"
+      ],
+      "observed": true,
+      "source_ids": [
+        "SRC-CVEORG-CVE-2026-151911",
+        "SRC-NEBUSEC-ARTEXPOT-2026-11"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Segredo exposto (repositório, CI, chave de fornecedor) vira acesso privilegiado em nuvem",
+        "preconditions": "credencial válida sem segundo fator ou chave de acesso sem rotação",
+        "impact": "privilégio em nuvem em minutos ou horas; roubo de segredos e de código",
+        "likelihood": "muito provável",
+        "confidence": "alta",
+        "mitigations": [
+          "varredura de segredos e rotação",
+          "MFA resistente a phishing",
+          "remover contas dormentes de bot e de teste",
+          "alertar uso de chave fora das faixas esperadas"
+        ]
+      },
+      {
+        "scenario": "n-day em app web exposto (IIS/ASP.NET, PHP, upload, template) seguido de shell e coleta de credenciais",
+        "preconditions": "aplicação sem patch ou com função de upload ou render exposta",
+        "impact": "execução no servidor, machineKey e strings de conexão, pivô para nuvem e AD",
+        "likelihood": "provável",
+        "confidence": "alta",
+        "mitigations": [
+          "patch rápido de borda",
+          "EDR com regra de rajada de shell a partir de processo web (DET-AI-053)",
+          "tratar machineKey como exposta após suspeita"
+        ]
+      },
+      {
+        "scenario": "Spray em ritmo de máquina contra o IdP por proxies residenciais",
+        "preconditions": "autenticação por senha exposta, sem bloqueio por cadência",
+        "impact": "tomada de contas e de service principals",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "bloqueio de autenticação legada",
+          "detecção de cadência (DET-AI-049)",
+          "revisão de service principals (DET-AI-050)"
+        ]
+      },
+      {
+        "scenario": "Cadeia AD local a partir de web shell (Kerberoast, AD CS, DCSync)",
+        "preconditions": "servidor web no domínio, modelos AD CS frouxos, LLMNR ligado",
+        "impact": "administrador de domínio",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "desligar LLMNR/NBNS",
+          "endurecer modelos AD CS e web enrollment",
+          "contas de serviço com senhas longas"
+        ]
+      },
+      {
+        "scenario": "Fornecedor ou atualizador comprometido como caminho até muitas vítimas",
+        "preconditions": "integração de terceiro com acesso amplo ou atualizador que baixa de domínio do fornecedor",
+        "impact": "comprometimento em massa de clientes",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "inventário e escopo mínimo de apps de terceiros",
+          "monitorar atualizadores e scripts de Startup/GPO"
+        ]
+      },
+      {
+        "scenario": "Campanhas contra setor público e financeiro no Brasil e vizinhos",
+        "preconditions": "portais periféricos com .env, debug ou login expostos",
+        "impact": "acesso a órgãos e prestadores; chaves AWS com Bedrock como objetivo recorrente",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "caça retroativa HUNT-008",
+          "meta de detecção em minutos para comportamento automatizado",
+          "não bloquear ASN inteiro por associação"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console em versão anterior à 0.5.0: o primeiro visitante da 8787 assume o admin",
+        "stride": "S",
+        "mitigation": "usar ≥0.7.x, manter bind em loopback e acesso por VPN ou proxy autenticado"
+      },
+      {
+        "risk": "CVE-2026-151911: um site alvo faz o agente rodar comandos e ler credenciais de outros engagements",
+        "stride": "I",
+        "mitigation": "atualizar para ≥0.7.1 e não misturar clientes no mesmo servidor"
+      },
+      {
+        "risk": "Imagem não oficial ou namespace reocupado (tomicdd/artex, autumn27/artex)",
+        "stride": "T",
+        "mitigation": "construir do checkout ou usar ghcr.io/baarai/artex por digest, verificando atestado e SBOM"
+      },
+      {
+        "risk": "ARTEX_SANDBOX=off ou ARTEX_ALLOW_UNISOLATED=1 devolvem a execução ao painel",
+        "stride": "E",
+        "mitigation": "manter sandbox required e alertar essas variáveis"
+      },
+      {
+        "risk": "Gate e logs editáveis pelo operador e aprovação delegada a LLM que libera em falha (0.3.x)",
+        "stride": "R",
+        "mitigation": "enviar trilha de auditoria a um SIEM fora do servidor e não delegar aprovação"
+      },
+      {
+        "risk": "Chaves de LLM, proxies e credenciais de tarefa no banco, cifradas com keys/secret.key no mesmo host",
+        "stride": "I",
+        "mitigation": "proteger e rotacionar a chave (rotate-secrets) e segregar o host"
+      },
+      {
+        "risk": "Escopo ampliado pelo agente antes da exigência de aprovação do operador (0.7.1)",
+        "stride": "E",
+        "mitigation": "allow-list por tarefa e só escopo aprovado pelo operador"
+      },
+      {
+        "risk": "Volume do teste derruba serviço de produção (governor de ruído desligado por padrão)",
+        "stride": "D",
+        "mitigation": "perfil quiet ou balanced e janela acordada"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection indireta em página lida pelo WebFetch (CVE-2026-151911)",
+        "mitigation": "≥0.7.1 com sandbox por tarefa; tratar saída de ferramenta como dado"
+      },
+      {
+        "risk": "Artefato do alvo executa código em passos normais de pentest (git-dumper, pickle, .pyc, hooks de build) — ArtexPot",
+        "mitigation": "worker descartável sem chaves montadas e egress negado por padrão"
+      },
+      {
+        "risk": "Roubo da chave do provedor de LLM ou do pool de modelos",
+        "mitigation": "chaves por tarefa com limite de gasto e alerta de uso anômalo"
+      },
+      {
+        "risk": "Console, banco de tarefas e transcripts expostos atacados por outros operadores",
+        "mitigation": "não expor o console; cifrar e separar dados de engagement"
+      },
+      {
+        "risk": "Saída de scanner confiada como escopo (ingest_bbot, lacuna aceita no SECURITY.md)",
+        "mitigation": "allow-list por tarefa e revisão do output.json"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Agente da família ARTEX está sondando nossas aplicações web",
+      "data_sources": [
+        "logs de web, WAF, CDN e proxy reverso"
+      ],
+      "logic": "Procurar user agents da família e rótulos de 'pentest autorizado', caminhos /_i<n>_probe e user agents com i<n>; agrupar por origem e janela. Fora de teste agendado, tratar como lead.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Pentests contratados e bug bounty. Estender a DET-AI-048 para antifox-enrich, elenxa-enrich, kestrel-enrich, scopeweaver-enrich, xz-enrich, artifex-enrich, antifox/1.0, ARTEX-Assessment/1.0 e Mozilla/5.0 (spa-api-recon); a linha RuoJi6 e o ALKAID já usam user agent aleatório."
+    },
+    {
+      "hypothesis": "Processo web executa comandos em rajada guiado por agente",
+      "data_sources": [
+        "EDR: processos e arquivos",
+        "logs IIS"
+      ],
+      "logic": "w3wp.exe ou php-fpm criando shells 10+ vezes em 5 minutos, saída Base64 com marcadores ===CREDS===/===GROUPS===, ASPX com prefixo artex_ ou eco de 'artex-<n>' logo após vbc.exe.",
+      "existing_detections": [
+        "DET-AI-053"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Aplicações que chamam shell por design; comparar com linha de base."
+    },
+    {
+      "hypothesis": "Spray em cadência de máquina termina em service principal com privilégio",
+      "data_sources": [
+        "logs de entrada do IdP",
+        "auditoria Entra"
+      ],
+      "logic": "Intervalo regular entre falhas, picos por minuto, um IP entrando como vários service principals e a mesma identidade adicionando credencial e papel em uma hora.",
+      "existing_detections": [
+        "DET-AI-049",
+        "DET-AI-050"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Ferramentas de teste de carga e automação de identidade."
+    },
+    {
+      "hypothesis": "Credencial de nuvem nova sondando permissões em ritmo de máquina",
+      "data_sources": [
+        "CloudTrail",
+        "Azure Activity"
+      ],
+      "logic": "DryRun, validate do ARM e escrita e apagamento de blob de teste em menos de um segundo; acesso negado seguido em segundos de uso de role de instância e escritas repetidas de segredo.",
+      "existing_detections": [
+        "DET-AI-046",
+        "DET-AI-047"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Scanners de postura (CSPM) com credencial própria."
+    },
+    {
+      "hypothesis": "Há console ARTEX ou derivado rodando dentro da nossa rede",
+      "data_sources": [
+        "varredura interna",
+        "proxy de saída",
+        "inventário de contêineres e Kubernetes"
+      ],
+      "logic": "Escuta na 8787 com realm ARTEX, consulta diária ao GitHub com user agent artex-update-check, imagens ghcr.io/baarai/artex ou tomicdd/artex, pods artex-w-*/artex-p-* com label artex.managed_by.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Time de red team declarado; a regra de saída artex-update-check ainda não existe no repositório."
+    },
+    {
+      "hypothesis": "Uma mesma instalação ataca a partir de proxies diferentes",
+      "data_sources": [
+        "logs web e de aplicação de vários ativos"
+      ],
+      "logic": "Extrair intent IDs i<n> de nomes de arquivo, contas e caminhos; o mesmo ID alto, ou IDs que só crescem, em origens distintas sugere a mesma instalação.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Liga instalação, não operador; números curtos colidem com nomes comuns."
+    },
+    {
+      "hypothesis": "Plataforma de ativos interna entrega alvos a um ARTEX",
+      "data_sources": [
+        "proxy e firewall de saída",
+        "logs do ScopeSentry"
+      ],
+      "logic": "Hosts internos fazendo login ou criando tarefas numa API ARTEX; servidor MCP do ScopeSentry chamado por um ARTEX (TOOL-SCOPESENTRY).",
+      "existing_detections": [
+        "DET-AI-058"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Integração legítima de red team."
+    },
+    {
+      "hypothesis": "Portais periféricos de instituições brasileiras recebem enumeração automatizada",
+      "data_sources": [
+        "logs web de subdomínios e portais"
+      ],
+      "logic": "Leque de subdomínios seguido de testes de .env, logs, debug e travessia nos mesmos portais em poucos minutos, desde 01/10.",
+      "existing_detections": [
+        "DET-AI-065"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Scanners de bug bounty e de ASM. Ver HUNT-008."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Múltiplos operadores independentes usam o ARTEX; não há ator central coordenando as campanhas.",
+      "probability": "muito provável",
+      "confidence": "alta",
+      "basis": "Atores de nexos diferentes e clusters sem ligação nas fontes; DM-TOOL-ARTEX.",
+      "source_ids": [
+        "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+        "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+        "SRC-GTIG-ARTEX-2026-10"
+      ]
+    },
+    {
+      "statement": "A presença do ARTEX, de um fork ou de um intent ID não identifica o ator.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Ferramenta pública e copiada mais de 12 mil vezes; Microsoft e Wiz dizem o mesmo.",
+      "source_ids": [
+        "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+        "SRC-WIZ-INTENT-IDS",
+        "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+      ]
+    },
+    {
+      "statement": "Detecções por user agent e título do console perdem eficácia até março de 2027.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Já em curso: BaaRai parou de enviar artex-enrich em 12/11, RuoJi6 sorteia user agent desde 23/11, ALKAID desde 15/12.",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "statement": "Finanças e pagamentos seguem como o setor mais atingido por operações com ARTEX no 1º trimestre de 2027.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Sophos, Microsoft, Group-IB, Flare e Recorded Future apontam o setor.",
+      "source_ids": [
+        "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11",
+        "SRC-MSFT-STORM-3358-ARTEX",
+        "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+      ]
+    },
+    {
+      "statement": "Novos casos ARTEX com vítimas no Brasil serão publicados no 1º trimestre de 2027.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Atos já nomeia vítimas brasileiras e o BRA-01 mostra preparação; a cobertura regional ainda é pequena.",
+      "source_ids": [
+        "SRC-ATOS-ARTEX-LATAM-2026-12",
+        "SRC-ARTEXINTEL-BR-BB-OPENDIR"
+      ]
+    },
+    {
+      "statement": "Instalações antigas e forks continuam expostos à execução de código pelo alvo, mesmo com a correção da 0.7.1.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "A correção é da linha BaaRai; nada mostra que forks a levaram, e o ArtexPot pegou agentes reais.",
+      "source_ids": [
+        "SRC-CVEORG-CVE-2026-151911",
+        "SRC-NEBUSEC-ARTEXPOT-2026-11",
+        "SRC-ARTEXCC-HARDENING-2026-12"
+      ]
+    },
+    {
+      "statement": "A operação SerDia foi conduzida com um derivado do ARTEX.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "A Microsoft avalia 'potencialmente derivado do ARTEX' com confiança menor no framework; só padrão de nome.",
+      "source_ids": [
+        "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Nenhum hash de binário ou de imagem maliciosa do ARTEX nas fontes lidas",
+      "pir": "Quais hashes de builds e imagens usados por operadores foram publicados por fornecedores ou CERTs?"
+    },
+    {
+      "gap": "Relação entre as linhas BaaRai e RuoJi6, ambas descritas como continuação",
+      "pir": "As duas linhas compartilham código, releases ou mantenedores, e qual delas os rastreadores contam?"
+    },
+    {
+      "gap": "Código e diferenças do ARTEX Pro da ThreatBook",
+      "pir": "O ARTEX Pro aparece em alguma intrusão e o que muda em relação ao código aberto?"
+    },
+    {
+      "gap": "Advisory GHSA-9fqx no GitHub não lido (403); lidos CVE.org, NVD, OSV e Endor",
+      "pir": "O advisory lista versões de forks afetadas ou variantes do vetor?"
+    },
+    {
+      "gap": "Quanto da exposição é honeypot, pesquisa ou pentest legítimo",
+      "pir": "Qual fração dos consoles listados tem marca de honeypot ou de laboratório?"
+    },
+    {
+      "gap": "PDF de pesquisa da Atos e alerta da CISA de 30/11 não lidos",
+      "pir": "Quais setores e indicadores da campanha LATAM e do alerta da CISA podem ser publicados em TLP:CLEAR?"
+    },
+    {
+      "gap": "Consoles ARTEX em ASNs brasileiros",
+      "pir": "Há consoles ARTEX ou derivados expostos em redes brasileiras e eles se ligam a algum caso?"
+    }
+  ],
+  "source_ids": [
+    "SRC-0XUKI-ARTEX-DESIGN",
+    "SRC-AOF-UA-TRACKER-2026-12",
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+    "SRC-ARTEXCC-HARDENING-2026-12",
+    "SRC-ARTEXINTEL-BR-BB-OPENDIR",
+    "SRC-ATOS-ARTEX-LATAM-2026-12",
+    "SRC-AWS-ARTEX-MADPOT-2026-11",
+    "SRC-BARRACUDA-ARTEX-2026-11",
+    "SRC-BC-EU-ACADEMY-2026-11",
+    "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
+    "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+    "SRC-CENSYS-ARTEX-2026-11",
+    "SRC-CERTEU-ARTEX-2026-11",
+    "SRC-CERTIN-CIAD-2026-0058",
+    "SRC-CHECKPOINT-ARTEX-2026-11",
+    "SRC-CISA-SIGMA-ARTEX-261455",
+    "SRC-CLOUDFLARE-AI-PENTEST-ORCHESTRATORS-2026-11",
+    "SRC-CROWDSTRIKE-ARTEX-SOUTH-KOREA",
+    "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+    "SRC-CSA-ANTIFOX",
+    "SRC-CSA-ARTEX-DOCKER-BACKDOOR-2026-11",
+    "SRC-CVEORG-CVE-2026-151911",
+    "SRC-DATADOG-ARTEX-AWS",
+    "SRC-DEPSDEV-AUTUMN27-ARTEX",
+    "SRC-ENDOR-ARTEX-GHSA-9FQX",
+    "SRC-EYE-ARTEX-IR-2026-11",
+    "SRC-FBI-FLASH-20261113-ARTEX",
+    "SRC-FBI-PSA-20261205-SI",
+    "SRC-FLARE-LOLA-STORM-3358-2026-12",
+    "SRC-GH-ARTEX-CC",
+    "SRC-GH-BAARAI-ARTEX",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+    "SRC-GTIG-ARTEX-2026-10",
+    "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+    "SRC-MSFT-ARTEX-SECRETS-2026-11",
+    "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+    "SRC-MSFT-DPRK-AI-2026-10",
+    "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+    "SRC-MSFT-STORM-0940-ARTEX",
+    "SRC-MSFT-STORM-3358-ARTEX",
+    "SRC-NEBUSEC-ARTEXPOT-2026-11",
+    "SRC-NEBUSEC-ARTEXPOT-REPO",
+    "SRC-OA-AGENT-ARTEX-2026-12",
+    "SRC-OA-AGENT-ARTEX-CC-2026-12",
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-OKTA-AOF-2026-12",
+    "SRC-RECORDEDFUTURE-TAG-217-ARTEX",
+    "SRC-SEC365-ARTEX-BRA01-2026-12",
+    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+    "SRC-SOPHOS-ARTEX-XOPS-2026",
+    "SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11",
+    "SRC-SPECTRUM-SWARM-CHASING",
+    "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+    "SRC-UNIT42-ARTEX-2026-11",
+    "SRC-WIZ-AGENTIC-ATTACKS-2026-11",
+    "SRC-WIZ-ARTEX-VENDORS",
+    "SRC-WIZ-INTENT-IDS",
+    "SRC-WORKOS-BULLETIN-2026-10-30",
+    "SRC-ZSCALER-ARTEX-GLOBAL"
+  ]
+}
