@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 75 record(s), 43 publisher(s), best grade A, newest 2026 |
+| Evidence | 77 record(s), 45 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -81,11 +81,13 @@ What the repository links to it:
 - 2026-03 · [Foreign digital interference in the March 2026 French municipal elections: CopyCop AI-rewritten local-news sites, Storm-1516, Storm-1679/Matriochka and a Vietnam-based AI content network (VIGINUM)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VIGINUM-FR-MUNICIPALES-2026) (campaign, moderate)
 - 2026-07-25 · [Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07) (unintended-access, high)
 - 2026-02 · [ARXON custom MCP server driving LLM-assisted FortiGate intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXON-FORTIGATE-MCP) (intrusion, moderate)
+- 2026-12-18 · [Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12) (fraud, moderate)
 - 2025-10 · [Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES) (fraud, moderate)
 - 2026-04 · [Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-OPERACAO-MIL-FACES-2026-04) (fraud, moderate)
 - 2026-05 · [Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05) (fraud, high)
 - 2026-07 · [Colombia: Ibagué call centres posing as US consulates altered faces and accents on video calls with AI; victims in seven countries (DIJIN-INTERPOL)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07) (fraud, moderate)
 - 2026-02 · [EvilTokens AI-enabled email compromise service disrupted](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-EVILTOKENS-AI-BEC-SERVICE) (fraud, moderate)
+- 2026-12 · [Fake fixes on GitHub issues of OpenAI Codex, Anthropic Claude Code and other projects push a PowerShell in-memory loader (personalisation suggests AI-written replies, unconfirmed)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GITHUB-ISSUES-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12) (malware, moderate)
 - 2026 · [Google December 2026 scams advisory: AI-copiloted romance grooming, live face and voice swaps, AI copycat shops](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GOOGLE-SCAMS-ADVISORY-2026-12) (fraud, moderate)
 - 2026-09 · [Greek gang uses AI voice clones of relatives to steal cash and valuables](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GREECE-VOICE-CLONE-GANG) (fraud, moderate)
 - 2026 · [Hong Kong: AI face-swapped forged identity cards used in 200+ bank and stored-value account-opening attempts, 42 opened; HKMA names deepfakes in remote onboarding](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HK-AI-FORGED-ID-BANK-ACCOUNTS-2026) (fraud, high)

@@ -8,7 +8,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 |---|---|---|---|---|---|---|---|---|
 | [LLMI-T005](LLMI-T005.md) Model Extraction / Theft | observed in the wild | 6 | 1 | 1 | 0 | 2 | 2 | 0 |
 | [LLMI-T012](LLMI-T012.md) Coding-Agent Dependency Manipulation | observed in the wild | 6 | 6 | 2 | 0 | 2 | 1 | 0 |
-| [LLMI-T014](LLMI-T014.md) AI-Assisted Reconnaissance and Social Engineering | observed in the wild | 6 | 75 | 1 | 0 | 1 | 1 | 0 |
+| [LLMI-T014](LLMI-T014.md) AI-Assisted Reconnaissance and Social Engineering | observed in the wild | 6 | 77 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T019](LLMI-T019.md) Model Distillation Campaign | observed in the wild | 6 | 2 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T022](LLMI-T022.md) Agentic Resource Consumption and Cost Harvesting | observed in the wild | 6 | 14 | 2 | 0 | 3 | 1 | 0 |
 | [LLMI-T023](LLMI-T023.md) Crafted AI Assistant Links and Recommendation Poisoning | observed in the wild | 6 | 1 | 1 | 0 | 1 | 2 | 0 |

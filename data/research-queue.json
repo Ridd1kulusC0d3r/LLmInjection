@@ -19566,7 +19566,7 @@
     },
     {
       "id": "RQ-DIG-20261221-04",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-threat-report",
@@ -19581,10 +19581,10 @@
       "summary": "[LLMI-20261221-04] seal: secondary; new. As relayed by AI Weekly from BleepingComputer (original not read, fetch failed): accounts created on December 16 posted fake-fix replies on December 19 that reuse each report's error strings and versions and tell users to paste a PowerShell one-liner that assembles a domain from fragments, runs a loader in memory and launches a binary posing as Sysinternals WinObj. The final payload is unidentified, and at least one Claude Code issue reporter appears to have run it.",
       "identifiers": [],
       "review": {
-        "decision": "reviewing",
-        "notes": "Original BleepingComputer article could not be fetched on 2026-12-21 (HTTP 403); only the AI Weekly relay was read. Not promoted; retry the original before promoting as a campaign with evidence_status reported."
+        "decision": "accepted: promoted as INCIDENT-GITHUB-ISSUES-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
+        "notes": "BleepingComputer original read on 2026-12-21 (HTTP 200). It supports the relay: 50 comments, 36 accounts, 45 repositories (researcher count), comments reviewed on Codex, Claude Code, Bambu Studio and v2rayN, one domain assembled from fragments, ThreatFox-described loader and WinObj-named binary, final payload unidentified, one Claude Code reporter appears to have run it. The account-creation date in the relay is not in the article and is not recorded. AI generation is the researcher's suggestion, unconfirmed, so ai_role_basis label-only and REL-1104 (LLMI-T014) has confidence low. Indicators defanged; the command is not stored."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261221-05",
@@ -19680,7 +19680,7 @@
     },
     {
       "id": "RQ-DIG-20261221-09",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -19696,8 +19696,8 @@
       "summary": "[LLMI-20261221-09] seal: original; new. Mais Goias, citing the Goias Civil Police, reports a preventive arrest on December 18 in Catalao of a woman suspected of an eight-month romance scam in which she showed AI-generated images of babies she claimed were hers and invented illnesses and deaths, leading the victim to make 206 Pix transfers. Police say a tool called 'IA Contra o Crime' supported the arrest; she is a suspect, not convicted.",
       "identifiers": [],
       "review": {
-        "decision": "reviewing",
-        "notes": "Mais Goias page could not be fetched on 2026-12-21 (HTTP 403), so the original was not re-read for promotion. Hold; when promoted: incident, BR, grade C, evidence reported, and never store the suspect's or victim's names."
+        "decision": "accepted: promoted as INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12",
+        "notes": "Owner approved promotion on 2026-12-21. Original read during the digest (Mais Goiás returned HTTP 403 on the later re-fetch, so the record keeps only what the digest read recorded). Promoted as incident BR, source SRC-MAISGOIAS-ROMANCE-SCAM-IA-2026-12 (grade C), evidence reported, ai_role_basis source-stated; brazil and ai-fraud case lanes (deepfake-fraud, runtime AI not confirmed); REL-1103 demonstrates LLMI-T014. Names of the suspect and the victim are not stored."
       },
       "original_read": true,
       "brazil_latam_reason": "Brazilian case: Goias Civil Police arrest in Catalao (GO), losses paid via Pix."
@@ -19982,7 +19982,7 @@
     },
     {
       "id": "RQ-ARSENAL-20261221-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-research",
@@ -20000,14 +20000,14 @@
         "stealth-fingerprint-control"
       ],
       "review": {
-        "decision": "not promoted: original not read",
-        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+        "decision": "accepted: read; recorded in the ARTEX dossier v0.14",
+        "notes": "Read skills/c2-operations/SKILL.md and skills/stealth-fingerprint-control/SKILL.md via raw.githubusercontent.com on 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-CODE). Neither sets default listeners, sleep/jitter values or C2 profiles: the C2 skill tells the operator to keep sleep/jitter, kill dates and user-agent/host headers consistent with the emulated threat inside the chosen framework (Sliver, AdaptixC2, Cobalt Strike), so C2 traffic carries that framework's signature, not a kit signature. The stealth skill pins one realistic UA (ARTEX_TARGET_USER_AGENT), sets ARTEX_UPDATE_CHECK=0, quiet/balanced pacing and per-tool UA overrides, and states that TLS/JA3/JA4, TCP/IP, egress IP, timing and browser fingerprint remain observable. One judgment added (probability muito provável, confidence média). The references/ files were not read and no operational detail was imported."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-ARSENAL-20261221-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-research",
@@ -20026,14 +20026,14 @@
         "allow_private"
       ],
       "review": {
-        "decision": "not promoted: original not read",
-        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+        "decision": "accepted: read; recorded in the ARTEX dossier v0.14",
+        "notes": "Read redirector/core.py, agent.py and relay.py on 2026-12-21. Confirmed in code: the agent and the relay refuse to start without a token and reject requests without the Bearer token (fail-closed authentication); redirects are re-checked hop by hop; private, loopback, link-local and reserved IP literals are refused unless allow_private or scope_cidrs. Not fail-closed on scope: with scope_domains and scope_cidrs empty any public host passes; hostnames are not resolved before the private-address check; targets in exec are extracted only from http(s) URLs and dotted IPv4, so bare hostnames and other address forms are not scope-checked; shell is allowed and the command allowlist is open unless configured; the DNS resolver argument is not scope-checked. Recorded as an artefact, a judgment and a gap at defensive level."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-ARSENAL-20261221-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-research",
@@ -20052,14 +20052,14 @@
         "JA4"
       ],
       "review": {
-        "decision": "not promoted: original not read",
-        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+        "decision": "accepted: read; recorded in the ARTEX dossier v0.14",
+        "notes": "Read the exec.code bodies of 18 of the 29 custom tools on 2026-12-21. All default to the Chrome 131 Windows UA. Twelve (http_probe, cors_check, tech_fingerprint, graphql_introspect, robots_sitemap, open_redirect_check, xss_reflection_check, ssti_probe, subdomain_takeover_check, s3_bucket_check, decoy_detect, cve_lookup) send HTTP through Python urllib (HTTP/1.1, Python ssl/OpenSSL TLS, explicit Connection: close, no sec-ch-ua or Sec-Fetch-*); httpx_probe, nuclei_scan and ffuf_fuzz pass the UA to Go binaries (Go crypto/tls), sqlmap_test to sqlmap (Python); the redirector's /v1/http uses urllib with the same default UA. The earlier inference (Python TLS behind a Chrome UA) is now confirmed for the urllib tools and corrected for the Go wrappers. The other 11 tool bodies were not read."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-ARSENAL-20261221-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-research",
@@ -20076,10 +20076,10 @@
         "third-party-code-review"
       ],
       "review": {
-        "decision": "not promoted: original not read",
-        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+        "decision": "accepted: resolved (skill is an ARTEX built-in)",
+        "notes": "skills/third-party-code-review/SKILL.md returns 404 in the kit and 200 in BaaRai/ARTEX (raw.githubusercontent.com, 2026-12-21; SRC-GH-BAARAI-ARTEX-SKILL-TPCR): it is an ARTEX built-in skill, not part of the kit, which explains why the kit's 29 skills do not list it. The skill itself describes the approval gate as a best-effort tripwire on the command text, not a security boundary, and says it has known bypasses; recorded in the dossier as a judgment input without listing the bypasses."
       },
-      "original_read": false
+      "original_read": true
     }
   ]
 }
