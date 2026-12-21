@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **96** | **60** | **28** | **306** |
+| **75** | **115** | **98** | **60** | **28** | **311** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **72** | **32** | **21** | **12** | **727** | **128** |
+| **40** | **72** | **32** | **21** | **12** | **731** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -757,6 +757,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina** | intrusion | observed | medium |
 | **CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection** | intrusion | observed | high |
 | **Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands** | intrusion | observed | high |
+| **Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks** | defensive-research | research | high |
+| **Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw** | observed-research-case | research | medium |
 
 <!-- gen:incidents:end -->
 
@@ -1335,8 +1337,8 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 246 |
-| **B** | Strong secondary | 32 |
+| **A** | Primary or authoritative | 250 |
+| **B** | Strong secondary | 33 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |

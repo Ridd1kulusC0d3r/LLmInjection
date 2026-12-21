@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 5 record(s), 3 publisher(s), best grade A, newest 2026 |
+| Evidence | 6 record(s), 4 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -32,6 +32,7 @@ What the repository links to it:
 - 2026-07 · [GTG-50029 hacktivist campaign against European political entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50029) (campaign, confirmed)
 - 2026 · [UNC6201 automated premium LLM account registration and cancellation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN) (campaign, medium)
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
+- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, high)
 
 Actors whose campaigns use it: GTG-50014, GTG-50020, GTG-50029, UNC6201. Vendor labels are kept as published and never merged without evidence.
 

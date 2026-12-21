@@ -2,6 +2,24 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Under-monitored agent risks (dossier section 22), read in the original
+
+- **Sources (A unless noted):**
+  - Microsoft Research red team of a network of agents.
+  - Microsoft Defender's AI Recommendation Poisoning report.
+  - Microsoft's "Guarding AI memory".
+  - Microsoft AI Red Team failure taxonomy v2.0.
+  - Zhou et al., arXiv 2605.22333 on remote MCP authentication (B, preprint).
+- **Incidents:**
+  - INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04 (controlled red team): a relay worm across six agents, over 100 billable LLM calls, and a proxy chain where the attacker's trace is gone after the first hop.
+  - INCIDENT-MCP-REMOTE-AUTH-MEASUREMENT-2026-05: 7,973 servers, 40.55% exposing tools without authentication, 325 OAuth flaws across 119 servers.
+- **Updated:** INCIDENT-ATLAS-CS0072 and REL-132 now cite Microsoft's primary report (over 50 prompts from 31 companies).
+- **Relationships:** REL-729 to REL-732 link the new incidents to T026, T022, T004 and T024.
+- **Hunt:** HUNT-010 (proposed) covers authority transferred between agents: a sensitive action whose origin is lost after external content, a peer message or memory. It is the analyst's synthesis; no source describes a criminal campaign with this exact chain.
+- **Queued, not promoted:**
+  - The joint "Careful adoption of agentic AI services" PDF, which returned HTTP 403.
+  - Check Point's OpenClaw memory demo and the Mandiant AI risk report, which stay as already recorded.
+
 ## 2026-12-21 — Digest 2026-12-20 (rebased), DET-AI-070 hardening, empty workflow removed
 
 ### Added

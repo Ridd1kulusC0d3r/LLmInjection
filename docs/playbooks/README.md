@@ -12,9 +12,9 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T014](LLMI-T014.md) AI-Assisted Reconnaissance and Social Engineering | observed in the wild | 6 | 45 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T019](LLMI-T019.md) Model Distillation Campaign | observed in the wild | 6 | 2 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T021](LLMI-T021.md) Agent Tool Poisoning and Rug Pull | observed in the wild | 6 | 6 | 1 | 0 | 2 | 3 | 0 |
-| [LLMI-T022](LLMI-T022.md) Agentic Resource Consumption and Cost Harvesting | observed in the wild | 6 | 5 | 2 | 0 | 2 | 1 | 0 |
+| [LLMI-T022](LLMI-T022.md) Agentic Resource Consumption and Cost Harvesting | observed in the wild | 6 | 6 | 2 | 0 | 2 | 1 | 0 |
 | [LLMI-T023](LLMI-T023.md) Crafted AI Assistant Links and Recommendation Poisoning | observed in the wild | 6 | 1 | 1 | 0 | 1 | 2 | 0 |
-| [LLMI-T026](LLMI-T026.md) Inter-Agent Instruction Propagation | observed in the wild | 6 | 2 | 1 | 0 | 1 | 3 | 0 |
+| [LLMI-T026](LLMI-T026.md) Inter-Agent Instruction Propagation | observed in the wild | 6 | 3 | 1 | 0 | 1 | 3 | 0 |
 | [LLMI-T007](LLMI-T007.md) RAG Knowledge Poisoning | demonstrated in research | 5 | 1 | 1 | 0 | 1 | 0 | 0 |
 | [LLMI-T020](LLMI-T020.md) Improper Output Handling and Rendering Exfiltration | tied to a disclosed vulnerability | 4.5 | 4 | 3 | 0 | 2 | 3 | 0 |
 | [LLMI-T010](LLMI-T010.md) Model Source Tampering | observed in the wild | 4 | 2 | 1 | 1 | 3 | 2 | 0 |
@@ -22,7 +22,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T016](LLMI-T016.md) AI Gateway Credential Compromise | observed in the wild | 4 | 16 | 1 | 5 | 1 | 1 | 0 |
 | [LLMI-T017](LLMI-T017.md) Prompt Injection Against AI Security Scanners | observed in the wild | 4 | 3 | 1 | 1 | 2 | 2 | 0 |
 | [LLMI-T018](LLMI-T018.md) AI Coding-Assistant Workspace Abuse | observed in the wild | 4 | 9 | 1 | 3 | 5 | 2 | 0 |
-| [LLMI-T024](LLMI-T024.md) Exposed or Misconfigured AI Services | observed in the wild | 4 | 28 | 1 | 3 | 3 | 2 | 0 |
+| [LLMI-T024](LLMI-T024.md) Exposed or Misconfigured AI Services | observed in the wild | 4 | 29 | 1 | 3 | 3 | 2 | 0 |
 | [LLMI-T027](LLMI-T027.md) Unsanctioned AI Runtime (Shadow AI) | observed in the wild | 4 | 1 | 2 | 4 | 1 | 2 | 0 |
 | [LLMI-T028](LLMI-T028.md) AI-Assisted Tooling Development | observed in the wild | 4 | 75 | 1 | 1 | 0 | 1 | 0 |
 | [LLMI-T006](LLMI-T006.md) Data or Model Poisoning | demonstrated in research | 3 | 0 | 1 | 0 | 1 | 0 | 1 |
@@ -31,7 +31,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T003](LLMI-T003.md) Jailbreak / Safety Boundary Manipulation | observed in the wild | 2 | 10 | 1 | 0 | 1 | 2 | 5 |
 | [LLMI-T009](LLMI-T009.md) Memory / Context Poisoning | demonstrated in research | 1 | 2 | 1 | 0 | 2 | 1 | 1 |
 | [LLMI-T002](LLMI-T002.md) Indirect Prompt Injection | observed in the wild | 0 | 11 | 1 | 5 | 2 | 3 | 6 |
-| [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 6 | 2 | 3 | 1 | 1 | 3 |
+| [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 7 | 2 | 3 | 1 | 1 | 3 |
 | [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 24 | 6 | 4 | 3 | 2 | 3 |
 | [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 91 | 1 | 7 | 5 | 2 | 1 |
 

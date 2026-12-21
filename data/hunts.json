@@ -2,59 +2,126 @@
   "meta": {
     "as_of": "2026-12-12",
     "method_pt": "Pacotes de caça orientados por hipótese (TaHiTI / PEAK): hipótese ligada a um diamante, fontes de log exigidas, regras do repositório que servem de ponto de partida, esboço de consulta em pseudocódigo (adaptar ao SIEM), falsos positivos conhecidos e passos de triagem. Status: proposta (não executada), executada (com data e resultado) ou convertida (virou detecção).",
-    "statuses": ["proposta", "executada", "convertida"]
+    "statuses": [
+      "proposta",
+      "executada",
+      "convertida"
+    ]
   },
   "hunts": [
     {
       "id": "HUNT-001",
       "title": "Rajada de shells e utilitários a partir de processo web ou de serviço de IA",
       "hypothesis": "Um agente que explorou serviço web ou de IA exposto abre dezenas de comandos curtos (whoami, id, curl, cat de arquivos de config) em poucos minutos, em ritmo que um operador humano não mantém.",
-      "diamonds": ["DM-TOOL-ARTEX", "DM-TOOL-CYBERSTRIKEAI", "DM-CAMP-VAPOR-PANDA", "DM-CAMP-CRAFTY-FALCON"],
+      "diamonds": [
+        "DM-TOOL-ARTEX",
+        "DM-TOOL-CYBERSTRIKEAI",
+        "DM-CAMP-VAPOR-PANDA",
+        "DM-CAMP-CRAFTY-FALCON"
+      ],
       "pir": "PIR-02",
-      "log_sources": ["process_creation (EDR, Sysmon 1, auditd execve)", "container runtime"],
-      "detections": ["DET-AI-053"],
+      "log_sources": [
+        "process_creation (EDR, Sysmon 1, auditd execve)",
+        "container runtime"
+      ],
+      "detections": [
+        "DET-AI-053"
+      ],
       "query_sketch": "process_creation | where parent in (python, uvicorn, gunicorn, node, java, w3wp, php-fpm, nginx) and child in (sh, bash, cmd, powershell, curl, wget, nc) | bin 5m by host, parent | where count >= 20 and dcount(child_cmdline) >= 10",
-      "false_positives": ["Health checks e scripts de deploy que chamam shell", "Jupyter e notebooks"],
-      "triage": ["Ver o primeiro comando da rajada e a requisição web anterior", "Procurar arquivos novos no diretório web (web shell)", "Checar conexões de saída do mesmo processo"],
+      "false_positives": [
+        "Health checks e scripts de deploy que chamam shell",
+        "Jupyter e notebooks"
+      ],
+      "triage": [
+        "Ver o primeiro comando da rajada e a requisição web anterior",
+        "Procurar arquivos novos no diretório web (web shell)",
+        "Checar conexões de saída do mesmo processo"
+      ],
       "status": "proposta"
     },
     {
       "id": "HUNT-002",
       "title": "Password spray em cadência de máquina seguido de service principal que se concede privilégio",
       "hypothesis": "O Storm-0940 e operadores do ARTEX fazem spray com intervalo regular e, depois do primeiro sucesso, criam credencial em aplicação e concedem papel a ela na mesma hora.",
-      "diamonds": ["DM-CAMP-STORM-0940", "DM-TOOL-ARTEX"],
+      "diamonds": [
+        "DM-CAMP-STORM-0940",
+        "DM-TOOL-ARTEX"
+      ],
       "pir": "PIR-03",
-      "log_sources": ["Entra ID SigninLogs e ServicePrincipalSignInLogs", "AuditLogs", "Okta System Log"],
-      "detections": ["DET-AI-049", "DET-AI-050"],
+      "log_sources": [
+        "Entra ID SigninLogs e ServicePrincipalSignInLogs",
+        "AuditLogs",
+        "Okta System Log"
+      ],
+      "detections": [
+        "DET-AI-049",
+        "DET-AI-050"
+      ],
       "query_sketch": "signins | where result in (50126, 7000215, 7000222) | summarize accounts=dcount(user), stdev(delta_seconds) by ip, bin(1h) | where accounts >= 10 and stdev < 2  ->  join audit where operation in ('Add service principal credentials','Add app role assignment') within 1h by app",
-      "false_positives": ["Ferramentas de teste de senha autorizadas", "Automação de provisionamento"],
-      "triage": ["Listar consentimentos e credenciais criados em outubro e novembro de 2026", "Verificar se o app recebeu Global Administrator ou Application.ReadWrite.All"],
+      "false_positives": [
+        "Ferramentas de teste de senha autorizadas",
+        "Automação de provisionamento"
+      ],
+      "triage": [
+        "Listar consentimentos e credenciais criados em outubro e novembro de 2026",
+        "Verificar se o app recebeu Global Administrator ou Application.ReadWrite.All"
+      ],
       "status": "proposta"
     },
     {
       "id": "HUNT-003",
       "title": "Sondagem de permissões em menos de um segundo com credencial de nuvem nova",
       "hypothesis": "Agentes testam o que uma credencial roubada pode fazer com dezenas de chamadas por segundo (escrever e apagar blob de teste, validar deployment, ler user data de instâncias) logo após o primeiro uso de um IP novo.",
-      "diamonds": ["DM-TOOL-ARTEX", "DM-TOOL-CYBERSTRIKEAI", "DM-CAMP-STORM-0940"],
+      "diamonds": [
+        "DM-TOOL-ARTEX",
+        "DM-TOOL-CYBERSTRIKEAI",
+        "DM-CAMP-STORM-0940"
+      ],
       "pir": "PIR-03",
-      "log_sources": ["CloudTrail (com eventos de dados ligados)", "AzureActivity", "StorageBlobLogs"],
-      "detections": ["DET-AI-046", "DET-AI-047"],
+      "log_sources": [
+        "CloudTrail (com eventos de dados ligados)",
+        "AzureActivity",
+        "StorageBlobLogs"
+      ],
+      "detections": [
+        "DET-AI-046",
+        "DET-AI-047"
+      ],
       "query_sketch": "cloud_api | where principal first_seen_ip within 24h | bin 1s by principal | where count >= 20 | join next 10m where errorCode is null and eventName in (SendCommand, PutRolePolicy, CreateAccessKey)",
-      "false_positives": ["Terraform e ferramentas de inventário", "Scanners de postura (CSPM)"],
-      "triage": ["Confirmar se o IP é proxy residencial", "Ver se houve leitura de SecureString ou segredo antes da ação"],
+      "false_positives": [
+        "Terraform e ferramentas de inventário",
+        "Scanners de postura (CSPM)"
+      ],
+      "triage": [
+        "Confirmar se o IP é proxy residencial",
+        "Ver se houve leitura de SecureString ou segredo antes da ação"
+      ],
       "status": "proposta"
     },
     {
       "id": "HUNT-004",
       "title": "Chamada de API de pagamento fora do fluxo da aplicação, com microtransferências",
       "hypothesis": "Como a CRAFTY FALCON, um operador com acesso ao servidor allowlistado chama a API de pagamento diretamente, testa com valores pequenos para um beneficiário novo e só depois move valor alto.",
-      "diamonds": ["DM-CAMP-CRAFTY-FALCON"],
+      "diamonds": [
+        "DM-CAMP-CRAFTY-FALCON"
+      ],
       "pir": "PIR-01",
-      "log_sources": ["Log da API do provedor de pagamento ou do PSP (Pix, Open Finance)", "Log da aplicação com ID de transação", "process_creation no servidor allowlistado"],
+      "log_sources": [
+        "Log da API do provedor de pagamento ou do PSP (Pix, Open Finance)",
+        "Log da aplicação com ID de transação",
+        "process_creation no servidor allowlistado"
+      ],
       "detections": [],
       "query_sketch": "payment_api | where not exists(app_transaction_id) or user_agent not in app_clients | summarize n_small=countif(amount < 10), n_total=count(), first_seen(beneficiary) by beneficiary, bin(6h) | where first_seen(beneficiary) within 24h and n_small >= 3",
-      "false_positives": ["Testes de homologação apontando para produção", "Validação de conta por centavos (alguns provedores fazem isso legitimamente)"],
-      "triage": ["Ver processo que fez a chamada no servidor", "Comparar com o log da aplicação", "Bloquear beneficiário e acionar o provedor"],
+      "false_positives": [
+        "Testes de homologação apontando para produção",
+        "Validação de conta por centavos (alguns provedores fazem isso legitimamente)"
+      ],
+      "triage": [
+        "Ver processo que fez a chamada no servidor",
+        "Comparar com o log da aplicação",
+        "Bloquear beneficiário e acionar o provedor"
+      ],
       "status": "proposta",
       "gap_pt": "Nenhuma regra do repositório cobre o elo de pagamento; candidata a DET nova."
     },
@@ -62,49 +129,100 @@
       "id": "HUNT-005",
       "title": "Sessão longa e insistente contra o mesmo serviço, com segredo vindo do próprio repositório público",
       "hypothesis": "O Cairn trabalha horas no mesmo alvo. Uma origem que mantém sessão por mais de seis horas contra um serviço e depois autentica com credencial que existia em repositório público da vítima indica esse padrão.",
-      "diamonds": ["DM-TOOL-CAIRN"],
+      "diamonds": [
+        "DM-TOOL-CAIRN"
+      ],
       "pir": "PIR-03",
-      "log_sources": ["Logs de proxy reverso ou WAF", "Alertas de varredura de segredos (GitHub secret scanning, gitleaks)", "Log de autenticação"],
-      "detections": ["DET-AI-056"],
+      "log_sources": [
+        "Logs de proxy reverso ou WAF",
+        "Alertas de varredura de segredos (GitHub secret scanning, gitleaks)",
+        "Log de autenticação"
+      ],
+      "detections": [
+        "DET-AI-056"
+      ],
       "query_sketch": "web | summarize duration=max(ts)-min(ts), reqs=count() by src_ip, host | where duration > 6h and reqs > 500  ->  join auth where credential in secret_scanning_findings",
-      "false_positives": ["Crawlers de busca", "Monitoramento sintético"],
-      "triage": ["Rotacionar a credencial achada", "Ver o que a sessão leu depois de autenticar"],
+      "false_positives": [
+        "Crawlers de busca",
+        "Monitoramento sintético"
+      ],
+      "triage": [
+        "Rotacionar a credencial achada",
+        "Ver o que a sessão leu depois de autenticar"
+      ],
       "status": "proposta"
     },
     {
       "id": "HUNT-006",
       "title": "Assinaturas de framework e consoles ofensivos no nosso próprio espaço de endereços",
       "hypothesis": "User agents e rótulos de framework ofensivo chegam aos nossos serviços, ou um console desses frameworks roda em IP nosso (máquina comprometida ou teste não autorizado).",
-      "diamonds": ["DM-TOOL-ARTEX"],
+      "diamonds": [
+        "DM-TOOL-ARTEX"
+      ],
       "pir": "PIR-01",
-      "log_sources": ["Logs web e de WAF", "Inventário de portas expostas (Shodan, Censys, varredura interna)"],
-      "detections": ["DET-AI-048", "DET-AI-052", "DET-AI-058"],
+      "log_sources": [
+        "Logs web e de WAF",
+        "Inventário de portas expostas (Shodan, Censys, varredura interna)"
+      ],
+      "detections": [
+        "DET-AI-048",
+        "DET-AI-052",
+        "DET-AI-058"
+      ],
       "query_sketch": "web | where user_agent matches (norma/0, artex-enrich/, AK47-HTTP-Probe) or uri matches '/i[0-9]{4}/'  +  asset_inventory | where port in (8787, 9999) and http_title in known_console_titles",
-      "false_positives": ["Times de red team internos"],
-      "triage": ["Confirmar com o time de red team", "Isolar o host do console e coletar disco"],
+      "false_positives": [
+        "Times de red team internos"
+      ],
+      "triage": [
+        "Confirmar com o time de red team",
+        "Isolar o host do console e coletar disco"
+      ],
       "status": "proposta"
     },
     {
       "id": "HUNT-007",
       "title": "Web shell, credencial de admin de domínio e movimento lateral em menos de uma hora",
       "hypothesis": "Como o VAPOR PANDA, o agente encadeia web shell, extração de credencial de administrador de domínio e logons em vários hosts num intervalo que um operador humano leva dias.",
-      "diamonds": ["DM-CAMP-VAPOR-PANDA"],
+      "diamonds": [
+        "DM-CAMP-VAPOR-PANDA"
+      ],
       "pir": "PIR-04",
-      "log_sources": ["process_creation", "Security 4624/4648/4662 (DCSync)", "file creation no diretório web"],
-      "detections": ["DET-AI-053"],
+      "log_sources": [
+        "process_creation",
+        "Security 4624/4648/4662 (DCSync)",
+        "file creation no diretório web"
+      ],
+      "detections": [
+        "DET-AI-053"
+      ],
       "query_sketch": "sequence by user within 60m [file_create where path in webroot and ext in (aspx, php, jsp)] [process where cmdline matches (lsass|ntds|DCSync|secretsdump)] [logon where logon_type in (3, 10) and dcount(dest_host) >= 5]",
-      "false_positives": ["Backups de AD", "Ferramentas de auditoria de senha"],
-      "triage": ["Redefinir krbtgt duas vezes se DCSync confirmado", "Varrer webroots por arquivos novos"],
+      "false_positives": [
+        "Backups de AD",
+        "Ferramentas de auditoria de senha"
+      ],
+      "triage": [
+        "Redefinir krbtgt duas vezes se DCSync confirmado",
+        "Varrer webroots por arquivos novos"
+      ],
       "status": "proposta"
     },
     {
       "id": "HUNT-008",
       "title": "Caça retroativa BRA-01: enumeração e sondagem de portais periféricos desde 1º de outubro",
       "hypothesis": "Se o operador do BRA-01 (ou outro com o mesmo roteiro) já testou a organização, os logs de WAF, CDN e servidor web mostram, desde 2026-10-01, um cliente ou poucos proxies que tocam muitos hostnames da organização e repetem a mesma bateria: /.env, logs e depuração do Laravel, travessia até /etc/passwd, WordPress e recuperação de senha, com mais peso em portais de fundação, central de ajuda e governança.",
-      "diamonds": ["DM-TOOL-ARTEX"],
+      "diamonds": [
+        "DM-TOOL-ARTEX"
+      ],
       "pir": "PIR-01",
-      "log_sources": ["web server, WAF e CDN (todos os hostnames públicos)", "DNS autoritativo", "monitoramento de certificate transparency dos próprios domínios"],
-      "detections": ["DET-AI-065", "DET-AI-048"],
+      "log_sources": [
+        "web server, WAF e CDN (todos os hostnames públicos)",
+        "DNS autoritativo",
+        "monitoramento de certificate transparency dos próprios domínios"
+      ],
+      "detections": [
+        "DET-AI-065",
+        "DET-AI-048"
+      ],
       "query_sketch": "web_access | where time >= 2026-10-01 and (path matches /\\.env|laravel\\.log|_ignition|telescope|debug|\\.\\.%2f|\\.\\./|etc/passwd|wp-login|password\\/reset/) | summarize hosts=dcount(host), probes=dcount(path), first=min(time), last=max(time) by client_ip, ua | where hosts >= 5 and probes >= 4 | join kind=leftouter (iocs where source in (BRA-01, FBI FLASH, FBI PSA)) on client_ip",
       "false_positives": [
         "Scanners de pesquisa e de superfície de ataque autorizados (CTEM, bug bounty)",
@@ -123,8 +241,13 @@
       "hypothesis": "Se um operador conduz um agente de LLM dentro do ambiente, como a CrowdStrike descreveu nas intrusões via Apereo CAS (comandos em rajadas sub-segundo, pausas de 5 a 19 minutos no primeiro caso e de até 21 minutos no conjunto), uma sessão interativa num servidor (shell filho de Java, Tomcat ou serviço web, ou SSH de conta de serviço) mostra três ou mais rajadas de comandos com menos de 1 s entre si, separadas por duas ou mais pausas de revisão, ritmo que nem um humano digitando nem um agente sozinho produzem.",
       "diamonds": [],
       "pir": "PIR-04",
-      "log_sources": ["process_creation com linha de comando e horário de alta resolução (EDR, Sysmon 1, auditd execve)", "sessões SSH e TTY (auditd, journald)"],
-      "detections": ["DET-AI-053"],
+      "log_sources": [
+        "process_creation com linha de comando e horário de alta resolução (EDR, Sysmon 1, auditd execve)",
+        "sessões SSH e TTY (auditd, journald)"
+      ],
+      "detections": [
+        "DET-AI-053"
+      ],
       "query_sketch": "process_creation | where parent in (java, tomcat, sh, bash, ash, busybox, sshd) | project ts, session=strcat(host,'/',user,'/',coalesce(tty, parent_pid)), cmd | export jsonl → python examples/cadence_hunt.py eventos.jsonl --json | where label in ('human-guided-agent','autonomous-agent')",
       "false_positives": [
         "Scripts colados no terminal e laços de shell (uma rajada só; a ferramenta devolve human ou indeterminate)",
@@ -136,6 +259,34 @@
         "Comparar o processo pai da primeira rajada com requisições web anteriores (exploração de serviço exposto)",
         "Cruzar o host e a janela com os IOCs de CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10 (84.75.40[.]95, /tmp/poc)",
         "Tratar o rótulo como pista: confirmar com conexões de saída, arquivos novos e chaves SSH adicionadas"
+      ],
+      "status": "proposta"
+    },
+    {
+      "id": "HUNT-010",
+      "title": "Autoridade transferida entre agentes: ação sensível sem origem rastreável depois de conteúdo externo, mensagem de outro agente ou memória",
+      "hypothesis": "Se uma fonte comprometida (documento, e-mail, resposta de ferramenta ou mensagem de outro agente) influencia um agente com permissões amplas, esse agente delega a outro agente ou chama ferramentas com credenciais válidas, e a origem some na cadeia: os logs mostram só chamadas autorizadas. A Microsoft Research demonstrou o mecanismo em ambiente controlado (worm de retransmissão em seis agentes, cadeia por agente intermediário em que o rastro do atacante desaparece após o primeiro salto) e o AI Red Team da Microsoft lista a escalada de confiança entre agentes e a contaminação de memória por XPIA como falhas observadas. É síntese analítica: nenhuma fonte descreve campanha criminosa com exatamente esta cadeia.",
+      "diamonds": [],
+      "pir": "PIR-05",
+      "log_sources": [
+        "logs do orquestrador ou gateway de agentes: remetente, destinatário, profundidade de delegação e ID de correlação ponta a ponta",
+        "escritas e leituras de memória com fonte original (por exemplo MemoryUpdated no Microsoft 365 Copilot)",
+        "chamadas de ferramenta e MCP com identidade do agente, usuário principal e escopo do token",
+        "custo, chamadas e retries por agente e por principal"
+      ],
+      "detections": [],
+      "query_sketch": "agent_events | where action in (tool_call, delegate, memory_write) | join kind=leftouter (agent_events | where event in (external_content_read, peer_message_received, memory_read)) on agent, session within 30m | extend chain=make_list(source) by correlation_id | where sensitive_action and (origin in ('external','peer','memory') or isempty(correlation_id)) | summarize hops=dcount(agent), cost=sum(llm_calls) by correlation_id | where hops>=3 or cost>baseline_p99",
+      "false_positives": [
+        "Orquestradores legítimos que delegam por desenho (planner → workers); estabelecer a linha de base de saltos por fluxo",
+        "Memória pessoal escrita pelo próprio usuário e lida em outra sessão",
+        "Automação agendada que roda com identidade de serviço sem usuário humano na cadeia"
+      ],
+      "triage": [
+        "Reconstruir a cadeia: fonte da entrada → agente que a transformou → quem delegou → ação final",
+        "Comparar o principal do log com o agente, usuário ou fonte que iniciou a cadeia",
+        "Verificar se o agente seguinte validou a identidade do remetente de forma independente ou confiou em papel autodeclarado",
+        "Procurar escrita de memória logo após conteúdo externo e ação sensível em sessão posterior",
+        "Medir custo e chamadas por correlação: ciclos encerrados só por limite de orçamento indicam propagação"
       ],
       "status": "proposta"
     }
