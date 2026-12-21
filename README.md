@@ -1426,61 +1426,61 @@ telemetry + detection
 |---|---|---|---|---|
 | `DET-AI-001` | **Unexpected LLM Provider Egress** | network | medium | rule-written |
 | `DET-AI-002` | **Unauthorized Local LLM Runtime** | endpoint | medium | tested |
-| `DET-AI-003` | **Agent Privilege Boundary Crossing** | agent-runtime | high | specification |
-| `DET-AI-004` | **RAG or Memory Integrity Drift** | rag-memory | high | specification |
-| `DET-AI-005` | **Model Artifact Provenance Drift** | supply-chain | high | specification |
-| `DET-AI-006` | **AI Gateway Credential Anomaly** | identity | high | specification |
-| `DET-AI-007` | **New or Changed MCP Capability** | mcp | medium | specification |
-| `DET-AI-008` | **Agent Loop or Budget Exhaustion** | availability | medium | specification |
-| `DET-AI-009` | **Automated Dependency Admission Without Review** | supply-chain | high | specification |
-| `DET-AI-010` | **Sensitive Canary in Model Output** | data-protection | high | specification |
+| `DET-AI-003` | **Agent Privilege Boundary Crossing** | agent-runtime | — | specification |
+| `DET-AI-004` | **RAG or Memory Integrity Drift** | rag-memory | — | specification |
+| `DET-AI-005` | **Model Artifact Provenance Drift** | supply-chain | — | specification |
+| `DET-AI-006` | **AI Gateway Credential Anomaly** | identity | — | specification |
+| `DET-AI-007` | **New or Changed MCP Capability** | mcp | — | specification |
+| `DET-AI-008` | **Agent Loop or Budget Exhaustion** | availability | — | specification |
+| `DET-AI-009` | **Automated Dependency Admission Without Review** | supply-chain | — | specification |
+| `DET-AI-010` | **Sensitive Canary in Model Output** | data-protection | — | specification |
 | `DET-AI-011` | **Assistant or IDE Config Written by Non-Editor Process** | agent-runtime | high | tested |
-| `DET-AI-012` | **CI Token Read From Runner Process Memory** | identity | high | specification |
-| `DET-AI-013` | **Systematic Prompt Harvesting Pattern** | data-protection | medium | specification |
-| `DET-AI-014` | **Scanner Verdict Despite Refusal** | supply-chain | high | specification |
-| `DET-AI-015` | **MCP Tool Description Changed After Approval (Rug Pull)** | mcp | high | specification |
-| `DET-AI-016` | **Cross-Server Tool Reference in MCP Description (Shadowing)** | mcp | high | specification |
-| `DET-AI-017` | **Hidden Content in Agent-Facing Metadata** | mcp | medium | specification |
-| `DET-AI-018` | **Repository Assistant Settings Grant Broad Pre-Approval** | workspace | high | specification |
-| `DET-AI-019` | **Agent Session Executes Repo Helper Script Referenced by Instruction File** | workspace | high | specification |
-| `DET-AI-020` | **Skill Installs With Remote Fetch-and-Execute or Shipped Bytecode** | supply-chain | high | specification |
-| `DET-AI-021` | **Skill Declared Capabilities Under-Report Observed Behaviour** | supply-chain | medium | specification |
-| `DET-AI-022` | **Unsafe Deserialization Import in Model Artifact** | model | critical | specification |
-| `DET-AI-023` | **Model Load Followed by Unexpected Child Process or Egress** | model | high | specification |
-| `DET-AI-024` | **Sensitive File Read Flows Into Outbound Tool Argument** | agent | high | specification |
-| `DET-AI-025` | **MCP Client Config Server Added With Inline Exec, Privileged Container or Unpinned Package** | mcp | medium | specification |
-| `DET-AI-026` | **Systematic Decision-Boundary Probing via Inference API** | inference-api | critical | specification |
-| `DET-AI-027` | **Assistant Hook Executes Before Workspace Trust** | workspace | critical | specification |
-| `DET-AI-028` | **Model-Provider Base URL Redirected by Repository Config** | workspace | critical | specification |
+| `DET-AI-012` | **CI Token Read From Runner Process Memory** | identity | — | specification |
+| `DET-AI-013` | **Systematic Prompt Harvesting Pattern** | data-protection | — | specification |
+| `DET-AI-014` | **Scanner Verdict Despite Refusal** | supply-chain | — | specification |
+| `DET-AI-015` | **MCP Tool Description Changed After Approval (Rug Pull)** | mcp | — | specification |
+| `DET-AI-016` | **Cross-Server Tool Reference in MCP Description (Shadowing)** | mcp | — | specification |
+| `DET-AI-017` | **Hidden Content in Agent-Facing Metadata** | mcp | — | specification |
+| `DET-AI-018` | **Repository Assistant Settings Grant Broad Pre-Approval** | workspace | — | specification |
+| `DET-AI-019` | **Agent Session Executes Repo Helper Script Referenced by Instruction File** | workspace | — | specification |
+| `DET-AI-020` | **Skill Installs With Remote Fetch-and-Execute or Shipped Bytecode** | supply-chain | — | specification |
+| `DET-AI-021` | **Skill Declared Capabilities Under-Report Observed Behaviour** | supply-chain | — | specification |
+| `DET-AI-022` | **Unsafe Deserialization Import in Model Artifact** | model | — | specification |
+| `DET-AI-023` | **Model Load Followed by Unexpected Child Process or Egress** | model | — | specification |
+| `DET-AI-024` | **Sensitive File Read Flows Into Outbound Tool Argument** | agent | — | specification |
+| `DET-AI-025` | **MCP Client Config Server Added With Inline Exec, Privileged Container or Unpinned Package** | mcp | — | specification |
+| `DET-AI-026` | **Systematic Decision-Boundary Probing via Inference API** | inference-api | — | specification |
+| `DET-AI-027` | **Assistant Hook Executes Before Workspace Trust** | workspace | — | specification |
+| `DET-AI-028` | **Model-Provider Base URL Redirected by Repository Config** | workspace | — | specification |
 | `DET-AI-029` | **Package Install Writes AI Agent Config** | supply-chain | critical | tested |
-| `DET-AI-030` | **Agent-Proposed Package With No Registry Reputation** | supply-chain | high | specification |
-| `DET-AI-031` | **Cross-Scope Memory Write** | rag-memory | critical | specification |
+| `DET-AI-030` | **Agent-Proposed Package With No Registry Reputation** | supply-chain | — | specification |
+| `DET-AI-031` | **Cross-Scope Memory Write** | rag-memory | — | specification |
 | `DET-AI-032` | **Agent Runtime Launched in Unattended Auto-Approve Mode** | agent-runtime | high | tested |
-| `DET-AI-033` | **Agent Widens Own Auto-Approval Policy** | agent-runtime | high | specification |
-| `DET-AI-034` | **Rendered Model Output References External Image Host** | application | high | specification |
-| `DET-AI-035` | **Assistant Deep-Link With Persistence Clause** | email-web | medium | specification |
-| `DET-AI-036` | **Inbound Scan of AI Service Ports** | network | medium | specification |
-| `DET-AI-037` | **Agent Forwards Received Instructions to Peer Agents** | agent-runtime | high | specification |
-| `DET-AI-038` | **Hidden Instruction Text in Image or Audio Input** | multimodal | medium | specification |
-| `DET-AI-039` | **Reasoning or Tool-Loop Cost Spike Per Session** | availability | medium | specification |
-| `DET-AI-040` | **Policy Deviation After Untrusted Content Ingestion** | agent-runtime | high | specification |
-| `DET-AI-041` | **Repeated Refusal-Bypass Sequence** | application | medium | specification |
-| `DET-AI-042` | **Training Data Provenance Drift** | supply-chain | high | specification |
-| `DET-AI-043` | **Agent Outbound Communication Anomaly** | agent-runtime | medium | specification |
-| `DET-AI-044` | **Model Output Reaching an Interpreter Unsanitized** | application | high | specification |
+| `DET-AI-033` | **Agent Widens Own Auto-Approval Policy** | agent-runtime | — | specification |
+| `DET-AI-034` | **Rendered Model Output References External Image Host** | application | — | specification |
+| `DET-AI-035` | **Assistant Deep-Link With Persistence Clause** | email-web | — | specification |
+| `DET-AI-036` | **Inbound Scan of AI Service Ports** | network | — | specification |
+| `DET-AI-037` | **Agent Forwards Received Instructions to Peer Agents** | agent-runtime | — | specification |
+| `DET-AI-038` | **Hidden Instruction Text in Image or Audio Input** | multimodal | — | specification |
+| `DET-AI-039` | **Reasoning or Tool-Loop Cost Spike Per Session** | availability | — | specification |
+| `DET-AI-040` | **Policy Deviation After Untrusted Content Ingestion** | agent-runtime | — | specification |
+| `DET-AI-041` | **Repeated Refusal-Bypass Sequence** | application | — | specification |
+| `DET-AI-042` | **Training Data Provenance Drift** | supply-chain | — | specification |
+| `DET-AI-043` | **Agent Outbound Communication Anomaly** | agent-runtime | — | specification |
+| `DET-AI-044` | **Model Output Reaching an Interpreter Unsanitized** | application | — | specification |
 | `DET-AI-045` | **Rapid Iterative Script Variants on One Host** | endpoint | medium | rule-written |
 | `DET-AI-046` | **Sub-Second Permission Probing With Cloud Credentials** | cloud-identity | high | rule-written |
 | `DET-AI-047` | **Denied-Call Burst Across Services Followed by a Success** | cloud-identity | high | rule-written |
 | `DET-AI-048` | **Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services)** | web-network | high | tested |
-| `DET-AI-049` | **Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst)** | cloud-identity | high | specification |
-| `DET-AI-050` | **Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out)** | cloud-identity | high | specification |
-| `DET-AI-051` | **Self-Service Sign-Up Abuse Followed by Discovery** | cloud-identity | medium | specification |
-| `DET-AI-052` | **Offensive Agent Console or Backdoored Agent Image Inside the Network** | endpoint | high | specification |
+| `DET-AI-049` | **Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst)** | cloud-identity | — | specification |
+| `DET-AI-050` | **Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out)** | cloud-identity | — | specification |
+| `DET-AI-051` | **Self-Service Sign-Up Abuse Followed by Discovery** | cloud-identity | — | specification |
+| `DET-AI-052` | **Offensive Agent Console or Backdoored Agent Image Inside the Network** | endpoint | — | specification |
 | `DET-AI-053` | **AI Service or Gateway Process Spawns a Shell or Network Utility** | endpoint | critical | tested |
 | `DET-AI-054` | **Python Startup .pth File Created Outside a Known Package Install** | endpoint | critical | tested |
-| `DET-AI-055` | **Malformed Host Header Reaching a Starlette or FastAPI AI Service** | network | high | specification |
+| `DET-AI-055` | **Malformed Host Header Reaching a Starlette or FastAPI AI Service** | network | — | specification |
 | `DET-AI-056` | **Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint** | network | high | tested |
-| `DET-AI-057` | **MLflow Webhook Test Followed by Egress to Metadata or Internal Address** | network | critical | specification |
+| `DET-AI-057` | **MLflow Webhook Test Followed by Egress to Metadata or Internal Address** | network | — | specification |
 | `DET-AI-058` | **Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework** | network | high | tested |
 | `DET-AI-059` | **Python sitecustomize or usercustomize Written Outside a Package Install** | endpoint | high | tested |
 | `DET-AI-060` | **Canary Credential That Only Ever Lived in LLM Prompts Is Used** | inference-api | critical | tested |
@@ -1488,7 +1488,7 @@ telemetry + detection
 | `DET-AI-061` | **MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address** | mcp | high | tested |
 | `DET-AI-063` | **Target Response Solicits AI Agent Identity, Prompt or Config** | agent-runtime | high | tested |
 | `DET-AI-064` | **AI Agent Sends Its Own Configuration or Host Identity to a Target** | agent-runtime | high | tested |
-| `DET-AI-065` | **Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals** | network | medium | specification |
+| `DET-AI-065` | **Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals** | network | — | specification |
 | `DET-AI-066` | **CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)** | endpoint | high | tested |
 | `DET-AI-067` | **Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host** | endpoint | high | tested |
 | `DET-AI-070` | **Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents** | identity | high | tested |
@@ -1498,12 +1498,12 @@ telemetry + detection
 | `DET-AI-073` | **AI Coding-Agent Credential File Read by a Process That Is Not the Agent** | endpoint | high | tested |
 | `DET-AI-074` | **MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback** | mcp | high | tested |
 | `DET-AI-075` | **Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy** | network | high | tested |
-| `DET-AI-076` | **Installed Agent Skill Content Diverges From Approved Hash** | supply-chain | high | specification |
-| `DET-AI-077` | **Signed Binary in an Agent Skill or Plugin Directory Side-Loads an Unsigned DLL and Adds an AV Exclusion** | endpoint | high | specification |
-| `DET-AI-078` | **AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope** | application | high | specification |
-| `DET-AI-079` | **Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session** | endpoint | high | specification |
-| `DET-AI-080` | **Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps** | cloud-identity | high | specification |
-| `DET-AI-081` | **CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content** | agent-runtime | high | specification |
+| `DET-AI-076` | **Installed Agent Skill Content Diverges From Approved Hash** | supply-chain | — | specification |
+| `DET-AI-077` | **Signed Binary in an Agent Skill or Plugin Directory Side-Loads an Unsigned DLL and Adds an AV Exclusion** | endpoint | — | specification |
+| `DET-AI-078` | **AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope** | application | — | specification |
+| `DET-AI-079` | **Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session** | endpoint | — | specification |
+| `DET-AI-080` | **Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps** | cloud-identity | — | specification |
+| `DET-AI-081` | **CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content** | agent-runtime | — | specification |
 | `DET-AI-082` | **MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)** | mcp | medium | tested |
 | `DET-AI-083` | **Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk** | inference-api | — | specification |
 | `DET-AI-084` | **Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)** | inference-api | — | specification |

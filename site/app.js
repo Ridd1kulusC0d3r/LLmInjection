@@ -1,7 +1,7 @@
 const state={tlf:"",tech:"",grade:"",graph:null,landscape:null,diff:null,eco:[],cov:null,translations:null,search:"",type:"",confidence:"",evidence:"",region:"",ecoClass:"",ecoSection:""};
 const TYPE_ORDER=["actor","campaign","incident","vulnerability","tool","technique","test-case","detection","control","framework","model","source"];
-/* ICD 203 confidence (high/moderate/low) on actors, campaigns, incidents and relationships; older datasets
-   (vulnerabilities, landscape) still carry the legacy scale. Filters and legends show only the values present. */
+/* ICD 203 confidence (high/moderate/low) on every dataset since 2026-12 (vulnerabilities and the landscape migrated
+   last); the legacy values stay here only so an old snapshot still renders. Filters and legends show only the values present. */
 const CONF_ALL=["confirmed","high","moderate","medium","low","unverified"];
 let CONF_ORDER=CONF_ALL;
 const EVID_ORDER=["observed","demonstrated","reported","claimed","assessed","disputed"];
@@ -82,6 +82,9 @@ const LAZY={
   exp:["exposure.json",d=>{SP.exp=d}],
   expb:["exposure-brief.json",d=>{SP.expb=d}],
   js_exp:["exposure.js",()=>{}],
+  js_tools:["tools-page.js",()=>{}],
+  js_src:["sources-panel.js",()=>{}],
+  srcpanel:["sources-panel.json",d=>{state.srcPanel=d}],
   dosidx:["dossiers-index.json",d=>{SP.dosIdx=d;SP.dos=new Set((d?.index||[]).map(x=>x.slug))}],
   news:["news.json",d=>{if(typeof NEWS!=="undefined")NEWS.data=d}],
   translations:["translations.json",d=>{state.translations=d}],
@@ -94,6 +97,9 @@ const LAZY={
   /* page code loaded on first use, so the home page does not pay for it */
   js_rep:["reportview.js",()=>{}],
   js_p1:["entity.js",()=>{}],
+  js_dm:["detection-matrix.js",()=>{}],
+  dm:["detection-matrix.json",d=>{SP.dm=d}],
+  js_tl:["timeline-lanes.js",()=>{}],
   js_graph:["graph.js",()=>{}],
   gdetail:["graph-detail.json",d=>mergeDetail(d)],
   xref:["entity-xref.json",d=>{state.xref=d||{}}],
@@ -252,14 +258,14 @@ function applyHash(){
 }
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
-const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
-  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
+const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],timeline:["js_tl"],detection:["reports","dm","js_dm"],trends:["reports"],
+  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp","expb","js_tools"],sources:["srcpanel","js_src"],news:["news"],languages:["translations"],
   radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"]};
 VIEW_NEEDS.trends.push("trends"); // QA C-02: event-date series from trends.json (kept off the line above for merge safety)
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
-  hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
+  hunting:()=>renderHunting(),detection:()=>{renderDetection();if(typeof renderDetMatrix==="function")renderDetMatrix()},exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
   news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
   diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
   entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),glossary:()=>renderGlossary(),predictions:()=>renderPredictions()};
@@ -319,7 +325,7 @@ function renderMetrics(){
       const lab=v=>src?v:confLabel(v).toLowerCase();
       const tip=v=>src?t("mx.seg.src",{n:nf(cnt[v]),g:v}):t("mx.seg",{type:t("stat."+k),n:nf(cnt[v]),c:lab(v)});
       bar=`<span class="hc-bar" role="group" aria-label="${esc(t(src?"mx.bar.rel":"mx.bar.conf",{type:t("stat."+k)}))}">${segs.map(v=>`<button type="button" data-mx="${ty}:${v}" style="flex-grow:${cnt[v]};--o:${MX_SHADE[v]??.3}" title="${esc(tip(v))}" aria-label="${esc(tip(v))}"></button>`).join("")}</span>`;
-      line=(src?esc(t("mx.rel"))+" ":(ty==="vulnerability"?`<abbr title="${esc(t("mx.legacy.tip"))}">${esc(t("mx.legacy"))}</abbr> `:""))+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
+      line=(src?esc(t("mx.rel"))+" ":"")+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
     }
     if(on.length&&!applies.length)line=esc(t("mx.na"));
     return`<div class="stat hc${applies.length?" hc-f":""}"><b>${big}</b><span>${esc(t("stat."+k))}</span>${bar}<em class="hc-l">${line}</em></div>`;
@@ -432,6 +438,7 @@ function renderTimeline(){
   const lim=state.tlLimit||60;
   $("#timelineList").innerHTML=items.slice(0,lim).map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}${tradecraft(n.data)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
   const more=$("#tlMore");if(more){more.hidden=items.length<=lim;more.textContent=t("common.more",{n:nf(Math.max(0,items.length-lim))});more.onclick=()=>{state.tlLimit=lim+100;renderTimeline();afterRender()}}
+  if(typeof renderTimelineLanes==="function")renderTimelineLanes(items);
 }
 /* a numbered pager: the page lives in the URL under its own key, so a paged list can be shared */
 const PAGE_SIZE=60;
@@ -445,12 +452,14 @@ function pager(total,page,key){
 const PAGERS={sp:()=>{renderSources();afterRender();$("#sources").scrollIntoView({block:"start"})}};
 function renderSources(){
   const base=visibleNodes().filter(n=>n.type==="source");
-  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel));
+  const sel=typeof srcPanelIds==="function"?srcPanelIds():null;   /* the quality panel above the list (sources-panel.js) narrows it */
+  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel)&&(!sel||sel.has(n.id)));
   const cnt=(k,v)=>base.filter(n=>n.data[k]===v).length;
   /* C-04: the site shows Admiralty reliability only; the legacy grade stays in the JSON for audit, so its facet renders nothing */
   const facet=(k,label,vals)=>k==="grade"?"":`<div class="facet"><span class="facet-l">${esc(label)}</span>${vals.filter(v=>cnt(k==="rel"?"reliability":"grade",v)).map(v=>`<button type="button" class="chip${state[k]===v?" on":""}" data-facet="${k}:${v}" aria-pressed="${state[k]===v}">${esc(v)} <b>${nf(cnt(k==="rel"?"reliability":"grade",v))}</b></button>`).join("")}</div>`;
   const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE)),page=Math.min(Math.max(0,+new URLSearchParams(location.hash.slice(1)).get("sp")||0),pages-1);
   const list=rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""}${n.data.reliability?` · Admiralty ${esc(n.data.reliability+(n.data.credibility||""))}`:""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("");
+  if(typeof renderSourcePanel==="function")renderSourcePanel();
   $("#sourceList").innerHTML=`<div class="facets">${facet("rel",t("mx.rel"),["A","B","C","D","E","F"])}${facet("grade",t("pg.grade"),["A","B","C","D","E"])}</div>`+(list?pager(rows.length,page,"sp")+`<div class="src">${list}</div>`+pager(rows.length,page,"sp"):`<p class="empty">${esc(t("common.nothing"))}</p>`);
 }
 /* what's new: the records themselves, each with its own date and the changelog entry that mentions it */

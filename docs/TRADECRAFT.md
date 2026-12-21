@@ -55,6 +55,18 @@ Actors count the publishers of their inline sources; campaigns and incidents the
 Records already split (they carry `evidence_status`) are never rewritten by the script: from now on the analyst owns
 both fields, within the validator's constraints.
 
+**Vulnerabilities and the 2026 landscape (migrated 2026-12-21).** These were the last datasets on the legacy scale.
+They now use ICD 203 with the same mapping (confirmed and high → `high`; medium → `moderate`; low and unverified →
+`low`) and get no `evidence_status`:
+
+| Dataset | Rule after the mapping | Result |
+|---|---|---|
+| `data/vulnerabilities.json` (215) | The single-publisher rule applies. For a vulnerability the affected party is the vendor or maintainer, so a single publisher keeps `high` when one of its sources is that party's own advisory (role `security-advisory`, `maintainer-fix`, `incident-disclosure` or `victim-incident-report`), with a rule-written `confidence_basis`; otherwise it drops to `moderate`. | confirmed 166 → high 162 (94 with a basis), moderate 4; high 41 → high 38 (9 with a basis), moderate 3; medium 8 → moderate 8. Total: high 200, moderate 15. |
+| `data/threat-landscape-2026.json` (`key_metrics`, `domains`, `notable_cases`, `research_queue`) | Mapping only: each item cites one publisher for that publisher's own figure. | confirmed 32 → high; high 6 → high; medium 4 → moderate; low 6 and unverified 2 → low. |
+
+The validator rejects a legacy value on every dataset, and the vulnerability, landscape and case-lane schemas accept
+only `high`, `moderate` and `low`. The home counters read vulnerability confidence from `data/stats.json`.
+
 ## 3. AI-role evidence (`ai_role_basis`, `ai_role_evidence`)
 
 Campaigns and incidents. Required by the validator.

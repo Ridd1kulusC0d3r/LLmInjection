@@ -59,7 +59,7 @@ def stats(d: dict) -> dict:
     src = {s["id"]: s for s in d["sources"]}
     out = {"as_of": as_of(d), "generated_by": "scripts/build_stats.py",
            "counts": {k: len(d[k]) for k in COUNTED}}
-    out["confidence"] = {k: dist(d[k], "confidence") for k in ("actors", "campaigns", "incidents", "relationships")}
+    out["confidence"] = {k: dist(d[k], "confidence") for k in ("actors", "campaigns", "incidents", "relationships", "vulnerabilities")}
     out["evidence_status"] = {k: dist(d[k], "evidence_status") for k in ("actors", "campaigns", "incidents", "relationships")}
     out["single_publisher"] = {k: sum(single_publisher(r, src) for r in d[k]) for k in ("actors", "campaigns", "incidents", "relationships")}
     out["ai_role_basis"] = {k: dist(d[k], "ai_role_basis") for k in ("campaigns", "incidents")}

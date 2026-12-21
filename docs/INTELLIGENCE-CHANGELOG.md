@@ -2,6 +2,27 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Hunt packs link tools directly
+
+Hunt packs (`data/hunts.json`) reached tools only through their Diamond ids. Each pack now has `tools` (TOOL ids), derived only where unambiguous: a tool Diamond names its own tool; a campaign Diamond names none, because the hunt is about the campaign's behaviour. Result: HUNT-001 and HUNT-003 → ARTEX and CyberStrikeAI; HUNT-002, -006 and -008 → ARTEX; HUNT-005 → Cairn; the other six are empty. `cti_model.py --check` rejects an unknown tool and a tool Diamond whose tool is missing from `tools`. The exposure brief matches hunts to an agent by `tools` (falling back to the Diamond for a pack without the field; same result today) and the hunt table in the CTI model gains a tools column.
+
+## 2026-12-21 — Diamond victim regions stored as codes
+
+No fact changed. The six Diamond victim vertices (`data/diamond-model.json`, `victim.regions`) stored Portuguese names; `scripts/regions.py --migrate` rewrote them to the shared vocabulary (ISO 3166-1 alpha-2 or one of the 13 region codes): Sudeste Asiático → SOUTHEAST-ASIA, Leste Asiático → EAST-ASIA, América Latina → LATAM, Europa → EUROPE, África → AFRICA, global → GLOBAL ("global (14+ países)" in DM-CAMP-VAPOR-PANDA → GLOBAL; the count stays in the vertex text), Estados Unidos → US, Coreia do Sul → KR, Índia → IN, Japão → JP, Austrália → AU. `regions.py --check` now covers the Diamond model; the report blocks and SVGs print Portuguese names with `regions.label_pt()`, and the site shows the victim regions localised (`region.*` strings, country names from the browser).
+
+## 2026-12-21 — N0 detections no longer carry a severity
+
+An N0 detection is an untested hypothesis (no rule file), so a severity rated something that does not exist yet. `severity` was removed from the 52 N0 records in `data/detections.json`; the 29 at N1 or N2 keep theirs. The validator rejects a severity on N0 and requires one from N1 on (`schemas/detection.schema.json` says the same). Playbooks, the README table, the maturity matrix and the site's detection table show none for N0; a playbook's next step now picks the specification with the most linked safe tests instead of the highest severity. Wazuh, Sigma and the other rule exports were not affected: only N1+ detections have rules.
+
+## 2026-12-21 — Vulnerabilities and landscape move to ICD 203 confidence
+
+No fact was added. The last two datasets on the legacy confidence scale (confirmed / high / medium / low / unverified) now use ICD 203 (`high`, `moderate`, `low`), by `scripts/tradecraft.py` and the rules in `docs/TRADECRAFT.md` section 2.
+
+- Mapping: confirmed and high → `high`; medium → `moderate`; low and unverified → `low`.
+- `data/vulnerabilities.json`: the single-publisher rule applies; the vendor's or maintainer's own advisory counts as first-party and writes a `confidence_basis` (103 records). Result: high 200, moderate 15 (was confirmed 166, high 41, medium 8). Seven single-publisher records without an advisory source dropped from confirmed/high to moderate.
+- `data/threat-landscape-2026.json`: mapping only (50 items): high 38, moderate 4, low 8.
+- `data/stats.json` now counts vulnerability confidence for the home counters; the "legacy scale" note under the CVE counter is gone. The validator and schemas reject legacy values.
+
 ## 2026-12-21 — Research queue closures: Goiás romance scam, fake fixes on GitHub issues, ARTEX Arsenal Kit code
 
 Six held queue items closed after the owner's approval; each was read in the original where one exists. TLP:CLEAR; indicators defanged; no command, payload, credential or hash stored; no private names.
