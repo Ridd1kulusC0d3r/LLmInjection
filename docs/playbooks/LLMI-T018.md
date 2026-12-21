@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 15 record(s), 13 publisher(s), best grade A, newest 2026 |
+| Evidence | 16 record(s), 14 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -31,6 +31,7 @@ What the repository links to it:
 - 2026-12 · [AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12) (campaign, moderate)
 - 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
 - 2026-10 · [Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026) (campaign, moderate)
+- 2026-12 · [AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AGENTTRICKSTER-2026-12) (defensive-research, moderate)
 - 2025-03-18 · [Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0041) (atlas-exercise, moderate)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, moderate)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, moderate)

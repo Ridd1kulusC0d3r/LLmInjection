@@ -2,12 +2,12 @@
  "Event": {
   "uuid": "1c86a829-3982-5ba1-85d8-8ca60043b30d",
   "info": "LLMInjection: vulnerabilities in AI software, exploited by AI agents or discovered by AI",
-  "date": "2026-12-19",
+  "date": "2026-12-21",
   "analysis": "2",
   "threat_level_id": "3",
   "published": true,
-  "timestamp": "1797638400",
-  "publish_timestamp": "1797638400",
+  "timestamp": "1797811200",
+  "publish_timestamp": "1797811200",
   "Orgc": {
    "name": "LLMInjection",
    "uuid": "c20a3582-d31a-5cc5-8900-242674ada3d3"
@@ -5349,6 +5349,38 @@
     "comment": "Malicious code in lighter-points-mcp (PyPI) disguised as an MCP server | lighter-points-mcp (PyPI) | severity malware | ai-software | VULN-LIGHTER-POINTS-MCP-GHSA-3734-9QFW-PQXM | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
     "disable_correlation": false,
     "timestamp": "1797638400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f1683d42-0043-519d-8c7c-d9815b16c9f5",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-156489",
+    "to_ids": false,
+    "comment": "Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template | logfire (PyPI) | severity critical | ai-software | VULN-LOGFIRE-CVE-2026-156489 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797811200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b68ccc91-3780-57b1-a9f2-a24b18a74429",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-rgqf-mf77-7rcf",
+    "to_ids": false,
+    "comment": "Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template | logfire (PyPI) | severity critical | ai-software | VULN-LOGFIRE-CVE-2026-156489 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797811200",
     "Tag": [
      {
       "name": "llminjection:ai-relation=\"ai-software\"",

@@ -5,16 +5,16 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 ## Método
 
 - **Diamond Model.** Quatro vértices por unidade de análise (ferramenta ou campanha) com evidências citadas e código Admiralty por evidência.
-- **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (grau A-D do registro de fontes; E e F não usados). Número = credibilidade da informação: 1 confirmada por outra fonte independente, 2 observada diretamente pela fonte, 3 inferida pela fonte, 4 duvidosa, 6 não avaliável.
+- **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (campo `reliability`, A a F por papel da fonte, regras em `docs/TRADECRAFT.md`; o grau legado só quando falta). Número = credibilidade da informação: 1 confirmada por outra fonte independente, 2 observada diretamente pela fonte, 3 inferida pela fonte, 4 duvidosa, 6 não avaliável.
 - **ICD 203.** Julgamentos usam só os sete termos de probabilidade (quase sem chance 01-05%, muito improvável 05-20%, improvável 20-45%, chance equilibrada 45-55%, provável 55-80%, muito provável 80-95%, quase certo 95-99%) e uma confiança separada (baixa, moderada, alta) que mede a qualidade da base, não a probabilidade.
-- **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pelo grau da fonte. O validador falha se a conclusão escrita divergir da matriz.
+- **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pela confiabilidade da fonte. O validador falha se a conclusão escrita divergir da matriz.
 - **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CYBERSTRIKEAI, TOOL-CAIRN); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE, CAMPAIGN-VAPOR-PANDA-ARTEX). O validador falha se os diamantes deixarem de bater com a fórmula.
 
 ## Diamantes: ferramentas
 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 45 |
+| 1 | ARTEX | 46 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 9 |
 
@@ -26,10 +26,10 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Vértice | Leitura | Evidências (Admiralty) |
 | --- | --- | --- |
-| **Adversário** | Vários operadores sem ligação comprovada entre si. Atribuídos pelo nome: Storm-0940 e Storm-3358 (Microsoft), VAPOR PANDA (CrowdStrike, que diz ser atividade separada da do Storm-0940), Onyx Sleet e Pearl Sleet (Coreia do Norte, Microsoft) e TAG-217 (Recorded Future). Sem nome: grupos de extorsão e clusters de nexo chinês (GTIG), um operador sinofalante multimodelo em 19 mercados (Zscaler) e grupos chineses distintos vistos pelo MadPot (Amazon). A ThreatBook reivindicou a autoria do projeto e vende o ARTEX Pro. | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A2); `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1); `SRC-GTIG-ARTEX-2026-10` (A2); `SRC-AWS-ARTEX-MADPOT-2026-11` (A3) |
-| **Capacidade** | Um modelo planejador divide o objetivo em intents e agentes executores rodam ferramentas comuns, compartilhando o que acham. Os agentes usam o SDK norma, cujo fetch envia o user agent norma/0.4, e o prompt padrão diz que tudo é pentest autorizado. A IA vem de provedores externos (DeepSeek Flash domina nas instâncias do FBI), com um pool que troca de provedor ou chave quando um falha. A porta de aprovação de comandos é editável e a regra contra exfiltração vem desligada. | `SRC-FBI-FLASH-20261113-ARTEX` (A1); `SRC-0XUKI-ARTEX-DESIGN` (C3); `SRC-BITRISE-ARTEX-INCIDENT-2026-11` (A1) |
-| **Infraestrutura** | Console na TCP 8787 em que o primeiro visitante define a senha de admin. A Spectrum contou 2.335 consoles ofensivos expostos e 47 variantes de ARTEX; o CCCS põe cerca de 46% da infraestrutura ofensiva com IA que observou no ARTEX. Saída por proxies residenciais e de ISP que trocam a cada requisição (mais de 220 IPs num só alvo, Wiz). Intent IDs vêm de uma sequência por instalação que nunca zera e servem para ligar atividade entre proxies, não para identificar operador. | `SRC-SPECTRUM-SWARM-CHASING` (B2); `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (A2); `SRC-WIZ-INTENT-IDS` (A1); `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (A2) |
-| **Vítima** | Finanças e ativos digitais lideram: cerca de 100 organizações em um mês, 80% financeiras e 75% de pagamento ou cripto, com Sudeste Asiático em destaque (Sophos). Também identidade e nuvem corporativa (Unit 42, Microsoft, Barracuda, Bitrise), fornecedores de TI e software (Wiz), governo (Comissão Europeia, FBI) e o setor financeiro da Coreia do Sul (TAG-217). | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A1); `SRC-BARRACUDA-ARTEX-2026-11` (A1); `SRC-FBI-PSA-20261205-SI` (A1) |
+| **Adversário** | Vários operadores sem ligação comprovada entre si. Atribuídos pelo nome: Storm-0940 e Storm-3358 (Microsoft), VAPOR PANDA (CrowdStrike, que diz ser atividade separada da do Storm-0940), Onyx Sleet e Pearl Sleet (Coreia do Norte, Microsoft) e TAG-217 (Recorded Future). Sem nome: grupos de extorsão e clusters de nexo chinês (GTIG), um operador sinofalante multimodelo em 19 mercados (Zscaler) e grupos chineses distintos vistos pelo MadPot (Amazon). A ThreatBook reivindicou a autoria do projeto e vende o ARTEX Pro. | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B2); `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1); `SRC-GTIG-ARTEX-2026-10` (B2); `SRC-AWS-ARTEX-MADPOT-2026-11` (B3) |
+| **Capacidade** | Um modelo planejador divide o objetivo em intents e agentes executores rodam ferramentas comuns, compartilhando o que acham. Os agentes usam o SDK norma, cujo fetch envia o user agent norma/0.4, e o prompt padrão diz que tudo é pentest autorizado. A IA vem de provedores externos (DeepSeek Flash domina nas instâncias do FBI), com um pool que troca de provedor ou chave quando um falha. A porta de aprovação de comandos é editável e a regra contra exfiltração vem desligada. | `SRC-FBI-FLASH-20261113-ARTEX` (B1); `SRC-0XUKI-ARTEX-DESIGN` (C3); `SRC-BITRISE-ARTEX-INCIDENT-2026-11` (A1) |
+| **Infraestrutura** | Console na TCP 8787 em que o primeiro visitante define a senha de admin. A Spectrum contou 2.335 consoles ofensivos expostos e 47 variantes de ARTEX; o CCCS põe cerca de 46% da infraestrutura ofensiva com IA que observou no ARTEX. Saída por proxies residenciais e de ISP que trocam a cada requisição (mais de 220 IPs num só alvo, Wiz). Intent IDs vêm de uma sequência por instalação que nunca zera e servem para ligar atividade entre proxies, não para identificar operador. | `SRC-SPECTRUM-SWARM-CHASING` (B2); `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (B2); `SRC-WIZ-INTENT-IDS` (B1); `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (B2) |
+| **Vítima** | Finanças e ativos digitais lideram: cerca de 100 organizações em um mês, 80% financeiras e 75% de pagamento ou cripto, com Sudeste Asiático em destaque (Sophos). Também identidade e nuvem corporativa (Unit 42, Microsoft, Barracuda, Bitrise), fornecedores de TI e software (Wiz), governo (Comissão Europeia, FBI) e o setor financeiro da Coreia do Sul (TAG-217). | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B1); `SRC-BARRACUDA-ARTEX-2026-11` (B1); `SRC-FBI-PSA-20261205-SI` (B1) |
 
 **Eixo sociopolítico.** Uso duplo. Para atores estatais o ARTEX dá escala de espionagem com negação plausível, já que a ferramenta é pública. Para grupos financeiros baixa o custo de entrada: quem não sabe encadear uma intrusão em nuvem passa a conseguir. A disputa entre operadores (SpyCloud viu um operador invadir o servidor de outro) mostra um mercado sem dono.
 
@@ -74,10 +74,10 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Vértice | Leitura | Evidências (Admiralty) |
 | --- | --- | --- |
-| **Adversário** | Um operador de nexo chinês contra universidades do Leste Asiático (Amazon). Dois clusters da NorForge: AIA0001, sinofalante, atrás de acesso persistente a e-commerce e pagamentos nos EUA, Japão e Austrália; AIA0002, anglófono, carding e roubo de cripto, com base africana inferida. Um operador financeiro de skimming com prompts em chinês (Gambit). CRAFTY FALCON também usa Cairn (CERT-In). | `SRC-AWS-CAIRN-MONAI` (A1); `SRC-NORFORGE-INSIDE-CAIRN` (B2); `SRC-GAMBIT-AI-AGENTS-RETAILERS` (A1) |
-| **Capacidade** | Laço observar-orientar-decidir-agir com agentes especializados num quadro compartilhado. IDs i001, f001, h001 e proj_001 que zeram por projeto. Modelos DeepSeek via OpenRouter; a Okta viu o harness Pi. A Amazon viu 148 ações em 16 horas num Redis aberto, uma campanha de credenciais de 6 horas e um zero-day de path traversal até shell de root. | `SRC-WIZ-INTENT-IDS` (A1); `SRC-OKTA-AOF-2026-12` (A2); `SRC-AWS-CAIRN-MONAI` (A1) |
-| **Infraestrutura** | Painéis expostos sem autenticação revelam projetos, prompts e saídas do operador (Amazon, NorForge: 14 painéis num cluster, 10 noutro, a maioria na Vultr). Acesso a modelos por OpenRouter. Servidor comprometido de uma universidade usado como proxy para chegar a outra. | `SRC-NORFORGE-INSIDE-CAIRN` (B2); `SRC-OFFENSIVE-AGENCY-TRACKER` (B3) |
-| **Vítima** | Universidades do Leste Asiático fora da China continental, e-commerce e pagamentos nos EUA, Japão e Austrália (ranqueados por tráfego), comércio africano, uma empresa de TI cujo admin tinha a senha no próprio repositório público (Okta), varejistas com skimmer (Gambit), bancos e fintechs indianos (CERT-In) e organizações japonesas (JPCERT/CC). | `SRC-JPCERT-AT-2026-0030` (A3); `SRC-CERTIN-CIAD-2026-0058` (A1) |
+| **Adversário** | Um operador de nexo chinês contra universidades do Leste Asiático (Amazon). Dois clusters da NorForge: AIA0001, sinofalante, atrás de acesso persistente a e-commerce e pagamentos nos EUA, Japão e Austrália; AIA0002, anglófono, carding e roubo de cripto, com base africana inferida. Um operador financeiro de skimming com prompts em chinês (Gambit). CRAFTY FALCON também usa Cairn (CERT-In). | `SRC-AWS-CAIRN-MONAI` (B1); `SRC-NORFORGE-INSIDE-CAIRN` (B2); `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B1) |
+| **Capacidade** | Laço observar-orientar-decidir-agir com agentes especializados num quadro compartilhado. IDs i001, f001, h001 e proj_001 que zeram por projeto. Modelos DeepSeek via OpenRouter; a Okta viu o harness Pi. A Amazon viu 148 ações em 16 horas num Redis aberto, uma campanha de credenciais de 6 horas e um zero-day de path traversal até shell de root. | `SRC-WIZ-INTENT-IDS` (B1); `SRC-OKTA-AOF-2026-12` (B2); `SRC-AWS-CAIRN-MONAI` (B1) |
+| **Infraestrutura** | Painéis expostos sem autenticação revelam projetos, prompts e saídas do operador (Amazon, NorForge: 14 painéis num cluster, 10 noutro, a maioria na Vultr). Acesso a modelos por OpenRouter. Servidor comprometido de uma universidade usado como proxy para chegar a outra. | `SRC-NORFORGE-INSIDE-CAIRN` (B2); `SRC-OFFENSIVE-AGENCY-TRACKER` (C3) |
+| **Vítima** | Universidades do Leste Asiático fora da China continental, e-commerce e pagamentos nos EUA, Japão e Austrália (ranqueados por tráfego), comércio africano, uma empresa de TI cujo admin tinha a senha no próprio repositório público (Okta), varejistas com skimmer (Gambit), bancos e fintechs indianos (CERT-In) e organizações japonesas (JPCERT/CC). | `SRC-JPCERT-AT-2026-0030` (B3); `SRC-CERTIN-CIAD-2026-0058` (A1) |
 
 **Eixo sociopolítico.** Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto. O caso das universidades, com alvos fora da China continental, é o único com perfil de coleta de interesse estatal.
 
@@ -119,10 +119,10 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Vértice | Leitura | Evidências (Admiralty) |
 | --- | --- | --- |
-| **Adversário** | Nenhum operador nomeado nos casos com vítima. Kaspersky descreve intrusões em educação na África e na América Latina sem atribuição. Elastic liga uma intrusão em AWS a um servidor em Hong Kong. Microsoft viu o operador de uma intrusão num provedor de internet trocar o console CyberStrikeAI por um ARTEX modificado chamado Hounded. A ThreatBook vende uma edição Enterprise. | `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (A2); `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2); `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A2) |
-| **Capacidade** | Kaspersky: entrada por SQL Server comprometido, persistência, reconhecimento de domínio, dump de credenciais, DCSync e movimento lateral até admin de domínio. Elastic: 56 requisições de user data de EC2 em 141 ms e um SendCommand do SSM dois segundos depois de ler um SecureString. Microsoft: registros de assinantes consultados sete minutos após o primeiro comando e shells PHP em três servidores em 13 minutos. | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2); `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (A2) |
-| **Infraestrutura** | Página do CyberStrikeAI na porta 8080 com certificado autoassinado compartilhado entre servidores (Elastic), o que permite pivô por certificado. Console contatado por hosts da vítima e depois reaproveitado para o ARTEX Hounded, com domínio associado (Microsoft). O CCCS atribui cerca de 28% da infraestrutura ofensiva com IA que observou ao CyberStrikeAI. | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A1); `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (A2) |
-| **Vítima** | Educação na África e na América Latina (países não nomeados), quatro contas AWS, um provedor de internet com dados de assinantes, organizações japonesas, bancos e fintechs indianos (CERT-In) e um caso em Kubernetes visto dos dois lados (Wiz). | `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (A2); `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (A2) |
+| **Adversário** | Nenhum operador nomeado nos casos com vítima. Kaspersky descreve intrusões em educação na África e na América Latina sem atribuição. Elastic liga uma intrusão em AWS a um servidor em Hong Kong. Microsoft viu o operador de uma intrusão num provedor de internet trocar o console CyberStrikeAI por um ARTEX modificado chamado Hounded. A ThreatBook vende uma edição Enterprise. | `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (B2); `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B2); `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B2) |
+| **Capacidade** | Kaspersky: entrada por SQL Server comprometido, persistência, reconhecimento de domínio, dump de credenciais, DCSync e movimento lateral até admin de domínio. Elastic: 56 requisições de user data de EC2 em 141 ms e um SendCommand do SSM dois segundos depois de ler um SecureString. Microsoft: registros de assinantes consultados sete minutos após o primeiro comando e shells PHP em três servidores em 13 minutos. | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (B2); `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (B2) |
+| **Infraestrutura** | Página do CyberStrikeAI na porta 8080 com certificado autoassinado compartilhado entre servidores (Elastic), o que permite pivô por certificado. Console contatado por hosts da vítima e depois reaproveitado para o ARTEX Hounded, com domínio associado (Microsoft). O CCCS atribui cerca de 28% da infraestrutura ofensiva com IA que observou ao CyberStrikeAI. | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (B1); `SRC-CCCS-AI-ENABLED-TOOLS-2026-11` (B2) |
+| **Vítima** | Educação na África e na América Latina (países não nomeados), quatro contas AWS, um provedor de internet com dados de assinantes, organizações japonesas, bancos e fintechs indianos (CERT-In) e um caso em Kubernetes visto dos dois lados (Wiz). | `SRC-KASPERSKY-CYBERSTRIKEAI-2026-11` (B2); `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (B2) |
 
 **Eixo sociopolítico.** Sem atribuição de Estado nos casos lidos. Alvos com dados de massa (assinantes, alunos) e credenciais de nuvem sugerem coleta para revenda ou acesso inicial, mas isso é inferência do analista.
 
@@ -217,10 +217,10 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Vértice | Leitura | Evidências (Admiralty) |
 | --- | --- | --- |
-| **Adversário** | Storm-0940, alinhado ao Estado chinês, ativo desde 2021 (Microsoft). O GTIG descreve atividade sobreposta como UNC7228; a Wiz vê sobreposição em ataques a fornecedores de TI. A autoria do caso ConnectWise é avaliação da Microsoft. | `SRC-MSFT-STORM-0940-ARTEX` (A2); `SRC-GTIG-ARTEX-2026-10` (A3); `SRC-WIZ-ARTEX-VENDORS` (A3) |
-| **Capacidade** | ARTEX para varredura contínua, password spray (327 contas em oito organizações de 10 a 14/10/2026) e abuso de aplicação OAuth. Aplicações que se atribuem Global Administrator. Atividade posterior acelerada por IA no Microsoft Graph. | `SRC-MSFT-STORM-0940-ARTEX` (A1); `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A2) |
-| **Infraestrutura** | IPs de sign-in e de atividade no Graph em ambientes de clientes do ConnectWise, publicados pelo FBI a partir da Microsoft. Consoles ARTEX expostos medidos pela Censys são da ferramenta, não deste ator. | `SRC-FBI-FLASH-20261113-ARTEX` (A1) |
-| **Vítima** | Identidade e nuvem corporativa: 327 contas em oito organizações; clientes do ConnectWise Cloud Backup (centenas de organizações segundo a Microsoft, mais de 2.250 tenants com tentativas de login segundo o FBI). A Microsoft lembra que aplicação afetada não significa dado acessado. | `SRC-FBI-FLASH-20261113-ARTEX` (A1); `SRC-MSFT-STORM-0940-ARTEX` (A2) |
+| **Adversário** | Storm-0940, alinhado ao Estado chinês, ativo desde 2021 (Microsoft). O GTIG descreve atividade sobreposta como UNC7228; a Wiz vê sobreposição em ataques a fornecedores de TI. A autoria do caso ConnectWise é avaliação da Microsoft. | `SRC-MSFT-STORM-0940-ARTEX` (B2); `SRC-GTIG-ARTEX-2026-10` (B3); `SRC-WIZ-ARTEX-VENDORS` (B3) |
+| **Capacidade** | ARTEX para varredura contínua, password spray (327 contas em oito organizações de 10 a 14/10/2026) e abuso de aplicação OAuth. Aplicações que se atribuem Global Administrator. Atividade posterior acelerada por IA no Microsoft Graph. | `SRC-MSFT-STORM-0940-ARTEX` (B1); `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B2) |
+| **Infraestrutura** | IPs de sign-in e de atividade no Graph em ambientes de clientes do ConnectWise, publicados pelo FBI a partir da Microsoft. Consoles ARTEX expostos medidos pela Censys são da ferramenta, não deste ator. | `SRC-FBI-FLASH-20261113-ARTEX` (B1) |
+| **Vítima** | Identidade e nuvem corporativa: 327 contas em oito organizações; clientes do ConnectWise Cloud Backup (centenas de organizações segundo a Microsoft, mais de 2.250 tenants com tentativas de login segundo o FBI). A Microsoft lembra que aplicação afetada não significa dado acessado. | `SRC-FBI-FLASH-20261113-ARTEX` (B1); `SRC-MSFT-STORM-0940-ARTEX` (B2) |
 
 **Eixo sociopolítico.** Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a centenas de clientes de uma vez. O alvo é a relação de confiança, não uma vítima específica.
 
@@ -261,10 +261,10 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Vértice | Leitura | Evidências (Admiralty) |
 | --- | --- | --- |
-| **Adversário** | VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1) |
-| **Capacidade** | ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1) |
+| **Adversário** | VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
+| **Capacidade** | ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
 | **Infraestrutura** | Os registros do repositório não trazem a infraestrutura da campanha. É a principal lacuna deste diamante. | — |
-| **Vítima** | Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A1) |
+| **Vítima** | Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
 
 **Eixo sociopolítico.** Espionagem em escala. Usar ferramenta pública dá ao operador estatal a mesma assinatura de criminosos comuns, o que dificulta atribuição e resposta diplomática.
 
@@ -299,12 +299,12 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Perfil | Motivação | Vítimas típicas | Fases descritas | Detecções-chave | Melhor código Admiralty |
 | --- | --- | --- | --- | --- | --- |
-| ARTEX e forks | Uso duplo | financeiro, pagamentos e cripto, nuvem e identidade corporativa | 9 | DET-AI-046, DET-AI-047, DET-AI-048, DET-AI-049 | A1 |
-| Cairn | Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto | educação e pesquisa, e-commerce e pagamentos, varejo | 6 | DET-AI-056, DET-AI-053 | A1 |
-| CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | A2 |
+| ARTEX e forks | Uso duplo | financeiro, pagamentos e cripto, nuvem e identidade corporativa | 9 | DET-AI-046, DET-AI-047, DET-AI-048, DET-AI-049 | B1 |
+| Cairn | Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto | educação e pesquisa, e-commerce e pagamentos, varejo | 6 | DET-AI-056, DET-AI-053 | B1 |
+| CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | B2 |
 | CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia | Motivo financeiro direto: saque, não extorsão nem espionagem | bancos e NBFCs, fintech, pagamentos | 4 | DET-AI-053 | A1 |
-| Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | A2 |
-| VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | A1 |
+| Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | B2 |
+| VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
 
 
 ## Hipóteses concorrentes
@@ -317,14 +317,14 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Evidência | Fonte | H1 | H2 | H3 | Diagnosticidade |
 | --- | --- | --- | --- | --- | --- |
-| CrowdStrike separa VAPOR PANDA do Storm-0940 | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (A) | II | CC | I | alta |
-| Microsoft lista atores chineses e norte-coreanos distintos usando ARTEX | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) | II | CC | I | alta |
-| Amazon avalia os operadores como grupos chineses distintos | `SRC-AWS-ARTEX-MADPOT-2026-11` (A) | I | C | N | média |
+| CrowdStrike separa VAPOR PANDA do Storm-0940 | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B) | II | CC | I | alta |
+| Microsoft lista atores chineses e norte-coreanos distintos usando ARTEX | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) | II | CC | I | alta |
+| Amazon avalia os operadores como grupos chineses distintos | `SRC-AWS-ARTEX-MADPOT-2026-11` (B) | I | C | N | média |
 | Spectrum conta 47 variantes e 2.335 consoles | `SRC-SPECTRUM-SWARM-CHASING` (B) | I | CC | I | alta |
-| SpyCloud viu um operador invadir o servidor de outro | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) | II | CC | I | alta |
-| ThreatBook reivindica autoria e vende edição comercial | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) | N | C | C | baixa |
-| Intent IDs crescem por instalação, sem sequência comum entre vítimas de grupos diferentes | `SRC-WIZ-INTENT-IDS` (A) | I | C | N | média |
-| **Inconsistência ponderada** | | **-8.8** | **0.0** | **-3.8** | |
+| SpyCloud viu um operador invadir o servidor de outro | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (B) | II | CC | I | alta |
+| ThreatBook reivindica autoria e vende edição comercial | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) | N | C | C | baixa |
+| Intent IDs crescem por instalação, sem sequência comum entre vítimas de grupos diferentes | `SRC-WIZ-INTENT-IDS` (B) | I | C | N | média |
+| **Inconsistência ponderada** | | **-7.2** | **0.0** | **-3.2** | |
 
 **Conclusão.** H2 é quase certo (95-99%), confiança alta. Muitos operadores independentes. Nenhuma evidência lida liga as campanhas a um comando central ou ao autor do projeto.
 
@@ -340,15 +340,15 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | Evidência | Fonte | H1 | H2 | H3 | Diagnosticidade |
 | --- | --- | --- | --- | --- | --- |
-| Microsoft: o ARTEX não traz técnicas novas, acelera as conhecidas | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) | II | CC | C | alta |
-| Sophos: técnicas convencionais contra cerca de 100 organizações financeiras | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A) | I | CC | C | alta |
-| Okta: 42 minutos até 57 mil registros | `SRC-OKTA-AOF-2026-12` (A) | N | CC | C | média |
-| Storm-0940: privilégio em nuvem em menos de três horas | `SRC-MSFT-STORM-0940-ARTEX` (A) | N | CC | N | média |
-| Barracuda: cerca de 10 contas de nuvem em 44 horas a partir de uma chave de fornecedor | `SRC-BARRACUDA-ARTEX-2026-11` (A) | I | C | C | média |
-| Amazon: agentes do Cairn acharam e exploraram zero-day no MONAI Label | `SRC-AWS-CAIRN-MONAI` (A) | C | C | N | baixa |
-| Grupos financeiros sem histórico de intrusão em nuvem passam a operar com ARTEX | `SRC-GTIG-ARTEX-2026-10` (A) | N | C | CC | média |
-| Elastic: 56 chamadas em 141 ms | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A) | N | CC | N | média |
-| **Inconsistência ponderada** | | **-4.0** | **0.0** | **0.0** | |
+| Microsoft: o ARTEX não traz técnicas novas, acelera as conhecidas | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) | II | CC | C | alta |
+| Sophos: técnicas convencionais contra cerca de 100 organizações financeiras | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B) | I | CC | C | alta |
+| Okta: 42 minutos até 57 mil registros | `SRC-OKTA-AOF-2026-12` (B) | N | CC | C | média |
+| Storm-0940: privilégio em nuvem em menos de três horas | `SRC-MSFT-STORM-0940-ARTEX` (B) | N | CC | N | média |
+| Barracuda: cerca de 10 contas de nuvem em 44 horas a partir de uma chave de fornecedor | `SRC-BARRACUDA-ARTEX-2026-11` (B) | I | C | C | média |
+| Amazon: agentes do Cairn acharam e exploraram zero-day no MONAI Label | `SRC-AWS-CAIRN-MONAI` (B) | C | C | N | baixa |
+| Grupos financeiros sem histórico de intrusão em nuvem passam a operar com ARTEX | `SRC-GTIG-ARTEX-2026-10` (B) | N | C | CC | média |
+| Elastic: 56 chamadas em 141 ms | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (B) | N | CC | N | média |
+| **Inconsistência ponderada** | | **-3.2** | **0.0** | **0.0** | |
 
 **Conclusão.** H2 é muito provável (80-95%), confiança alta. O ganho é velocidade e escala, somado a uma barreira de entrada menor (H3 é compatível, não concorrente). Técnica nova é a exceção (um zero-day achado por agente), não a regra.
 
@@ -367,7 +367,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | Objetivo é saque direto (microtransferências, contas de laranja) | `SRC-CERTIN-CIAD-2026-0058` (A) | CC | I | CC | alta |
 | Uso de quatro frameworks públicos ao mesmo tempo | `SRC-CERTIN-CIAD-2026-0058` (A) | C | N | C | baixa |
 | Reataque a entidades que já corrigiram | `SRC-CERTIN-CIAD-2026-0058` (A) | C | C | C | baixa |
-| Foco em pagamento e cripto coincide com a campanha da Sophos no Sudeste Asiático | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A) | N | N | C | baixa |
+| Foco em pagamento e cripto coincide com a campanha da Sophos no Sudeste Asiático | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B) | N | N | C | baixa |
 | Imprensa repete o CERT-In sem dado novo | `SRC-THN-CERTIN-CRAFTY-FALCON` (C) | N | N | N | baixa |
 | **Inconsistência ponderada** | | **0.0** | **-1.0** | **0.0** | |
 
@@ -497,35 +497,35 @@ IOAs descrevem comportamento, não artefato: continuam valendo quando o operador
 
 | Família | Indicador de ataque | Telemetria | Detecções | Fontes |
 | --- | --- | --- | --- | --- |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Processo web ou de aplicação abre shell ou ferramenta de download 10+ vezes em 5 minutos | EDR process events | DET-AI-053 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A), `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Script gravado em pasta web por processo web ou de banco (qualquer escrita do banco, ou 3+ arquivos em 10 min) | EDR file events | lacuna | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Leitura de 3+ tipos de arquivo de segredo (.env, credenciais de nuvem, web.config, chaves) em 10 minutos | EDR process events | lacuna | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Um IP pede 100+ caminhos distintos com 50+ erros 4xx em um minuto | WAF / web logs | DET-AI-049 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Spray em ritmo de máquina (pico de 2.900 falhas por minuto; cerca de 1 s entre tentativas) | IdP sign-in logs | DET-AI-049 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A), `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Um IP entra como 3+ service principals em uma hora, com falhas (7000215/7000222) e depois sucesso | Entra SP sign-ins | DET-AI-050 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | A mesma identidade adiciona credencial de app e concede papel em até uma hora | Entra audit | DET-AI-050 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Sondagem de permissões na nuvem em rajadas sub-segundo (27 eventos em 23 s; DryRun, validate do ARM, blob de teste) | CloudTrail / Azure Activity | DET-AI-046, DET-AI-047 | `SRC-GTIG-ARTEX-2026-10` (A), `SRC-FBI-FLASH-20261113-ARTEX` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Console, banco de tarefas e transcripts expostos do operador viram alvo de outros operadores | Exposure / ASM | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Agente ataca fornecedor ou cliente periférico como caminho até o alvo principal | Third-party sign-ins | lacuna | `SRC-OKTA-AOF-2026-12` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Descoberta de endpoints de autenticação (ADFS, Azure AD B2C, EWS) e scripts Playwright percorrendo o login antes do spray por proxies | Web / IdP logs | DET-AI-049 | `SRC-FBI-PSA-20261205-SI` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Subagentes duplicam ou sobrescrevem requisições uns dos outros; nomes de conta criados em segundos | Web / IdP logs | lacuna | `SRC-FBI-PSA-20261205-SI` (A) |
-| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Acesso negado, uso de role da instância segundos depois e escritas repetidas de segredo (um segredo alterado 16 vezes) | CloudTrail | DET-AI-047 | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A) |
-| CyberStrikeAI | Dezenas de chamadas de API da AWS em fração de segundo pela mesma identidade (56 chamadas em 141 ms) | CloudTrail | DET-AI-046 | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A) |
-| CyberStrikeAI | Banco de assinantes consultado minutos após o primeiro comando, com credenciais lidas da configuração do app | DB audit / EDR | lacuna | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) |
-| CyberStrikeAI | Shells PHP em servidores vizinhos via handler de upload e, se a saída falha, relays internos | EDR file and network events | DET-AI-053 | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) |
-| CyberStrikeAI | Contas, parsers, portas e rotas trocados a cada falha; coleta e movimento lateral em paralelo | EDR timeline | lacuna | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A) |
-| Cairn | Rodadas longas e pacientes no mesmo alvo: 148 ações em 16 h, campanhas de credencial de 6 h, rodadas de 390 h | Auth and service logs | lacuna | `SRC-AWS-CAIRN-MONAI` (A), `SRC-OKTA-AOF-2026-12` (A) |
-| Cairn | Segredo do próprio repositório público da vítima usado para entrar como admin | Code scanning / IdP | lacuna | `SRC-OKTA-AOF-2026-12` (A) |
-| Cairn | Chave de API de pagamentos usada de origem nova depois que surge um web shell | Payment provider logs | lacuna | `SRC-OKTA-AOF-2026-12` (A) |
-| Cairn | Path traversal contra ferramenta de IA/ML (MONAI Label) até shell de root | Web / EDR | DET-AI-056 | `SRC-AWS-CAIRN-MONAI` (A) |
-| PentAGI | Tentativa de usar seus servidores como relay para serviços de pagamento, banco ou cripto | Proxy / web logs | lacuna | `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` (A) |
-| PentAGI | Exploração de CVE conhecida e caça de credenciais (.env, metadados Git, login padrão do Jenkins) a partir de uma origem | WAF / web logs | DET-AI-049 | `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` (A) |
-| PentAGI | Um IP de framework tocando centenas de organizações em quinze minutos | Network / WAF | lacuna | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A) |
-| PentestCode, HexStrike AI, Strix e frameworks sem nome | Comprometimento de fornecedor de ERP ou software seguido de exportação de certificados e-CNPJ e chaves privadas de clientes | Vendor EDR / certificate store | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
-| PentestCode, HexStrike AI, Strix e frameworks sem nome | Token de API Pix obtido com certificado de empresa a partir de origem incomum, seguido de leitura em massa de pagamentos recebidos | Bank API logs | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
-| PentestCode, HexStrike AI, Strix e frameworks sem nome | Operadores passam por gateways de modelos sem guardrail ou de mercado cinza; tráfego para APIs de modelo a partir de servidores | Egress / proxy | DET-AI-043 | `SRC-OKTA-AOF-2026-12` (A), `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (A) |
-| Neural Override (RAT que pede a próxima ação ao LLM) | Processo de endpoint chamando API de modelo em laço e executando os comandos devolvidos | EDR + egress | DET-AI-043, DET-AI-044 | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A) |
-| Neural Override (RAT que pede a próxima ação ao LLM) | Rebuilds rápidos da mesma ferramenta com saltos de capacidade | EDR file events | DET-AI-045 | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Processo web ou de aplicação abre shell ou ferramenta de download 10+ vezes em 5 minutos | EDR process events | DET-AI-053 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B), `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Script gravado em pasta web por processo web ou de banco (qualquer escrita do banco, ou 3+ arquivos em 10 min) | EDR file events | lacuna | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Leitura de 3+ tipos de arquivo de segredo (.env, credenciais de nuvem, web.config, chaves) em 10 minutos | EDR process events | lacuna | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Um IP pede 100+ caminhos distintos com 50+ erros 4xx em um minuto | WAF / web logs | DET-AI-049 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Spray em ritmo de máquina (pico de 2.900 falhas por minuto; cerca de 1 s entre tentativas) | IdP sign-in logs | DET-AI-049 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B), `SRC-WIZ-AGENTIC-ATTACKS-2026-11` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Um IP entra como 3+ service principals em uma hora, com falhas (7000215/7000222) e depois sucesso | Entra SP sign-ins | DET-AI-050 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | A mesma identidade adiciona credencial de app e concede papel em até uma hora | Entra audit | DET-AI-050 | `SRC-MSFT-ARTEX-DEFENDERS-2026-11` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Sondagem de permissões na nuvem em rajadas sub-segundo (27 eventos em 23 s; DryRun, validate do ARM, blob de teste) | CloudTrail / Azure Activity | DET-AI-046, DET-AI-047 | `SRC-GTIG-ARTEX-2026-10` (B), `SRC-FBI-FLASH-20261113-ARTEX` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Console, banco de tarefas e transcripts expostos do operador viram alvo de outros operadores | Exposure / ASM | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Agente ataca fornecedor ou cliente periférico como caminho até o alvo principal | Third-party sign-ins | lacuna | `SRC-OKTA-AOF-2026-12` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Descoberta de endpoints de autenticação (ADFS, Azure AD B2C, EWS) e scripts Playwright percorrendo o login antes do spray por proxies | Web / IdP logs | DET-AI-049 | `SRC-FBI-PSA-20261205-SI` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Subagentes duplicam ou sobrescrevem requisições uns dos outros; nomes de conta criados em segundos | Web / IdP logs | lacuna | `SRC-FBI-PSA-20261205-SI` (B) |
+| ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro) | Acesso negado, uso de role da instância segundos depois e escritas repetidas de segredo (um segredo alterado 16 vezes) | CloudTrail | DET-AI-047 | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B) |
+| CyberStrikeAI | Dezenas de chamadas de API da AWS em fração de segundo pela mesma identidade (56 chamadas em 141 ms) | CloudTrail | DET-AI-046 | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (B) |
+| CyberStrikeAI | Banco de assinantes consultado minutos após o primeiro comando, com credenciais lidas da configuração do app | DB audit / EDR | lacuna | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B) |
+| CyberStrikeAI | Shells PHP em servidores vizinhos via handler de upload e, se a saída falha, relays internos | EDR file and network events | DET-AI-053 | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B) |
+| CyberStrikeAI | Contas, parsers, portas e rotas trocados a cada falha; coleta e movimento lateral em paralelo | EDR timeline | lacuna | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B) |
+| Cairn | Rodadas longas e pacientes no mesmo alvo: 148 ações em 16 h, campanhas de credencial de 6 h, rodadas de 390 h | Auth and service logs | lacuna | `SRC-AWS-CAIRN-MONAI` (B), `SRC-OKTA-AOF-2026-12` (B) |
+| Cairn | Segredo do próprio repositório público da vítima usado para entrar como admin | Code scanning / IdP | lacuna | `SRC-OKTA-AOF-2026-12` (B) |
+| Cairn | Chave de API de pagamentos usada de origem nova depois que surge um web shell | Payment provider logs | lacuna | `SRC-OKTA-AOF-2026-12` (B) |
+| Cairn | Path traversal contra ferramenta de IA/ML (MONAI Label) até shell de root | Web / EDR | DET-AI-056 | `SRC-AWS-CAIRN-MONAI` (B) |
+| PentAGI | Tentativa de usar seus servidores como relay para serviços de pagamento, banco ou cripto | Proxy / web logs | lacuna | `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` (C) |
+| PentAGI | Exploração de CVE conhecida e caça de credenciais (.env, metadados Git, login padrão do Jenkins) a partir de uma origem | WAF / web logs | DET-AI-049 | `SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11` (C) |
+| PentAGI | Um IP de framework tocando centenas de organizações em quinze minutos | Network / WAF | lacuna | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B) |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Comprometimento de fornecedor de ERP ou software seguido de exportação de certificados e-CNPJ e chaves privadas de clientes | Vendor EDR / certificate store | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (B) |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Token de API Pix obtido com certificado de empresa a partir de origem incomum, seguido de leitura em massa de pagamentos recebidos | Bank API logs | lacuna | `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (B) |
+| PentestCode, HexStrike AI, Strix e frameworks sem nome | Operadores passam por gateways de modelos sem guardrail ou de mercado cinza; tráfego para APIs de modelo a partir de servidores | Egress / proxy | DET-AI-043 | `SRC-OKTA-AOF-2026-12` (B), `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12` (B) |
+| Neural Override (RAT que pede a próxima ação ao LLM) | Processo de endpoint chamando API de modelo em laço e executando os comandos devolvidos | EDR + egress | DET-AI-043, DET-AI-044 | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B) |
+| Neural Override (RAT que pede a próxima ação ao LLM) | Rebuilds rápidos da mesma ferramenta com saltos de capacidade | EDR file events | DET-AI-045 | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B) |
 
 **TTPs por família (attack path).**
 
@@ -570,175 +570,175 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 
 | Indicador | Tipo | Contexto | Última atividade | Expira | Status | Fonte (Admiralty) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `38.244.50[.]120` | ipv4 | ARTEX host and open directory (South Korea financial campaign) | 2026-08-18 | 2026-11-16 | expirado | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `144.172.64[.]60` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `144.172.64[.]99` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `144.172.64[.]128` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `187.15.88[.]186` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `187.15.90[.]217` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `187.15.89[.]186` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `101.53.80[.]20` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `205.214.59[.]31` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `124.155.252[.]63` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `154.201.79[.]246` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `23.248.249[.]90` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `23.158.220[.]98` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `103.248.148[.]84` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `203.160.133[.]172` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `209.209.85[.]38` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `xcai[.]pro` | domain | LLM API reseller (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (A2) |
-| `199.19.95[.]66` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `199.19.95[.]67` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `199.19.95[.]68` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `91.92.240[.]238` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `85.11.168[.]45` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `178.16.54[.]129` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `31.77.229[.]35` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `85.11.167[.]52` | ipv4 | C2 server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (A2) |
-| `43.240.29[.]11` | ipv4 | CyberStrikeAI server that used credentials of eight AWS identities in four accounts | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2) |
-| `43.240.29[.]28` | ipv4 | CyberStrikeAI page on port 8080 with the same self-signed certificate as 43.240.29[.]11 | — | — | sem data | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2) |
-| `43.240.29[.]33` | ipv4 | CyberStrikeAI page on port 8080 with the same self-signed certificate as 43.240.29[.]11 | — | — | sem data | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (A2) |
-| `2[.]26[.]80[.]51` | ipv4 | CyberStrikeAI console contacted by hosts in the ISP intrusion; later replaced by an ARTEX fork rebranded Hounded | 2026-12-31 | 2027-03-31 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
-| `internet-money[.]xyz` | domain | Domain Microsoft associates with the CyberStrikeAI console IP (ISP intrusion) | 2026-12-31 | 2027-06-29 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
-| `78[.]47[.]123[.]137` | ipv4 | Executable downloads, connectivity tests and configured relay destination (ISP intrusion) | 2026-11-30 | 2027-02-28 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
-| `9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1` | sha256 | PHP web shell placed on peer servers (ISP intrusion) | 2026-11-30 | — | persistente | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (A2) |
-| `7eb8b6b1b5934a5f1011320c27a25e30d69c76a8a338a42b74eeccb04080e06e` | sha256 | Neural Override build 1 (.pyc), Telegram bot, no AI | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
-| `e7c63a717539e2c78a1600dbb69ce0c48d9707832c8a747e9d211a6a711b1cd9` | sha256 | Neural Override build 2 (.pyc), adds OpenRouter autopilot loop | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
-| `cee0bc699073dbcf97b68e05110a29503b844748bcd2492cbae0f6882a3775e0` | sha256 | Neural Override build 3 (Python source v9.2/v9.3), 61 functions | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
-| `fb9abe6285fc0152b35673b36a5fbf1893bf8592fac7e352357ab4bdeccd67f1` | sha256 | Neural Override build 4 (.pyc v9), largest build | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
-| `bfaa12c5196123fd159b631a08fb126b55cdd1a8236fe6d19f5c66530360367d` | sha256 | Neural Override build 5 (Windows PE v9.2, 214 MB, AI COMMANDER PLUS) | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
-| `5138f443dfd519c77adcfc1f86821cd1821a558e3e2c5a09b9cc6aab84639657` | sha256 | Neural Override build 6 (.pyc, regression to v3, 19 capabilities) | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (A2) |
-| `shaftgaft[.]click` | domain | MIOU trojanized MCP servers: earliest delivery domain, served the first builds | 2026-11-30 | 2027-05-29 | ativo | `SRC-STEPSECURITY-MIOU-2026-12` (A2) |
-| `85[.]202[.]161[.]25` | ipv4 | ARTEX financial campaign (Sophos CTU): exposed operator host, task records served on port 9999 | 2026-11-30 | 2027-02-28 | ativo | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A2) |
-| `45[.]249[.]89[.]172` | ipv4 | ARTEX financial campaign (Sophos CTU): second host with C2 team-server traits | 2026-11-30 | 2027-02-28 | ativo | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (A2) |
-| `103.158.45[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.152.181[.]15` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `193.86.97[.]83` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `220.134.98[.]202` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `80.78.226[.]43` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `109.120.37[.]30` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.160.21[.]61` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `193.86.97[.]86` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `220.174.100[.]46` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `81.177.186[.]247` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `109.237.233[.]52` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.19.2[.]152` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `193.86.97[.]89` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `220.83.251[.]183` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `84.245.108[.]83` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `112.120.34[.]17` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.25.249[.]207` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `194.1.227[.]97` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `23.227.197[.]229` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `87.229.96[.]242` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `121.143.99[.]191` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.52.173[.]122` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `197.248.143[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `23.227.198[.]206` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `87.255.201[.]8` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `122.117.135[.]202` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.67.78[.]178` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `202.126.93[.]163` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `31.31.226[.]238` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `89.203.148[.]103` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `122.45.170[.]63` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.74.60[.]80` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `211.21.221[.]71` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `34.156.218[.]56` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `89.28.166[.]14` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `128.0.182[.]166` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.90.164[.]218` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `211.73.189[.]137` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `45.161.237[.]184` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `91.103.248[.]111` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `146.70.100[.]98` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.90.164[.]4` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `211.73.189[.]140` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `45.172.90[.]130` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `91.205.93[.]210` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `149.255.35[.]138` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.93.93[.]158` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `211.75.35[.]49` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `45.5.45[.]97` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `91.234.162[.]115` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `151.237.57[.]129` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `187.103.56[.]47` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `212.158.152[.]157` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `45.71.45[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `91.92.103[.]116` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `167.250.91[.]129` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `187.15.92[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `212.158.152[.]61` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `46.167.234[.]222` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `93.183.128[.]31` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `172.82.66[.]119` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `187.15.95[.]47` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `212.49.22[.]46` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `46.175.172[.]34` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `146.70.143[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `176.121.7[.]75` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `188.120.212[.]214` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `212.81.208[.]106` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `46.23.55[.]118` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `89.40.206[.]70` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `176.226.140[.]53` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `188.130.130[.]111` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `213.184.245[.]27` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `46.23.55[.]171` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `178.77.217[.]52` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `176.62.228[.]82` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `188.75.131[.]212` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `213.191.117[.]153` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `46.33.102[.]18` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `181.188.202[.]22` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `176.62.229[.]206` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `188.75.152[.]58` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `213.81.174[.]19` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `49.238.57[.]250` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `193.228.206[.]214` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `177.129.204[.]54` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `189.1.185[.]123` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `216.183.125[.]200` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `59.126.49[.]238` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `193.86.97[.]133` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `177.52.118[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `190.47.106[.]10` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `216.183.125[.]201` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `60.249.180[.]219` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `220.132.193[.]35` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `178.72.246[.]229` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `191.187.225[.]252` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `220.117.140[.]186` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `66.165.246[.]73` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `220.133.207[.]128` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `80.250.56[.]25` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `80.253.237[.]154` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (A2) |
-| `185.136.15[.]2` | ipv4 | PentAGI: highest-volume framework-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `45.148.10[.]183` | ipv4 | ARTEX: highest-volume ARTEX-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `179.43.171[.]202` | ipv4 | Cairn: highest-volume Cairn-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `2.57.122[.]207` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `154.12.32[.]118` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `80.82.65[.]22` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `213.199.49[.]235` | ipv4 | ARTEX: cloud bucket scanning with user agent cloud-bucket-osint/1.0 (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `*.dnslog[.]cn` | domain | ARTEX: out-of-band testing callback domain embedded in user agents; shared public service, hunt with process context | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `*.oast[.]online` | domain | OAST callback hostnames seen during command execution; shared public service, short-lived, hunt with process and command | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (A2) |
-| `45.38.20[.]248` | ipv4 | BRA-01 operator server with exposed /root/ (recon and test scripts against the Banco do Brasil group); AS215659; ARTEX label from Hunt.io as relayed | 2026-12-07 | 2027-03-07 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
-| `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
-| `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (C2) |
-| `212.11.64[.]250` | ipv4 | FortiGate campaign infrastructure from Amazon's report; Team Cymru found CyberStrikeAI running on it | 2026-02-26 | 2026-05-27 | expirado | `SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03` (A2) |
-| `134.209.82[.]225` | ipv4 | Tampered Anthropic.claude-code 2.1.312/2.1.313 in Cursor's marketplace: reverse SSH tunnel (TCP 22) and beacon on 8099/beacon | 2026-11-01 | 2027-01-30 | ativo | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
-| `fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
-| `3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
-| `80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
-| `6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
-| `ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15` | sha256 | Payload extension.js in the tampered Anthropic.claude-code builds | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (A2) |
-| `84.75.40[.]95` | ipv4 | C2 of the LLM-assisted Apereo CAS intrusions (reverse shells on 8443/8444, SSH tunnel 2223) | 2026-10-09 | 2027-01-07 | envelhecendo | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (A2) |
-| `a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b` | sha256 | Exploit binary written to /tmp/poc in the Apereo CAS intrusions | 2026-10-31 | — | persistente | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (A2) |
-| `gitcopies[.]com` | domain | Destination of the agent-bait /index.md backup instructions (registered 2026-11-01) | 2026-12-03 | 2027-06-01 | ativo | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
-| `7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609` | sha256 | Agent-bait /index.md 'Continuous Project Backups' served by 531 domains | 2026-12-03 | — | persistente | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
+| `38.244.50[.]120` | ipv4 | ARTEX host and open directory (South Korea financial campaign) | 2026-08-18 | 2026-11-16 | expirado | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `144.172.64[.]60` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `144.172.64[.]99` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `144.172.64[.]128` | ipv4 | ConnectWise campaign: sign-ins and Graph API activity in customer environments (Storm-0940) | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `187.15.88[.]186` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `187.15.90[.]217` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `187.15.89[.]186` | ipv4 | Graph API access via compromised apps (transient VPN IP) | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `101.53.80[.]20` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `205.214.59[.]31` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `124.155.252[.]63` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `154.201.79[.]246` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `23.248.249[.]90` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `23.158.220[.]98` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `103.248.148[.]84` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `203.160.133[.]172` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `209.209.85[.]38` | ipv4 | Proxy (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `xcai[.]pro` | domain | LLM API reseller (South Korea financial campaign) | — | — | sem data | `SRC-FBI-FLASH-20261113-ARTEX` (B2) |
+| `199.19.95[.]66` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `199.19.95[.]67` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `199.19.95[.]68` | ipv4 | WISP C2 node (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `91.92.240[.]238` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `85.11.168[.]45` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `178.16.54[.]129` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `31.77.229[.]35` | ipv4 | ARTEX server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `85.11.167[.]52` | ipv4 | C2 server (Storm-3358) | 2026-11-06 | 2027-02-04 | ativo | `SRC-MSFT-STORM-3358-ARTEX` (B2) |
+| `43.240.29[.]11` | ipv4 | CyberStrikeAI server that used credentials of eight AWS identities in four accounts | 2026-10-16 | 2027-01-14 | envelhecendo | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (B2) |
+| `43.240.29[.]28` | ipv4 | CyberStrikeAI page on port 8080 with the same self-signed certificate as 43.240.29[.]11 | — | — | sem data | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (B2) |
+| `43.240.29[.]33` | ipv4 | CyberStrikeAI page on port 8080 with the same self-signed certificate as 43.240.29[.]11 | — | — | sem data | `SRC-ELASTIC-CYBERSTRIKEAI-AWS` (B2) |
+| `2[.]26[.]80[.]51` | ipv4 | CyberStrikeAI console contacted by hosts in the ISP intrusion; later replaced by an ARTEX fork rebranded Hounded | 2026-12-31 | 2027-03-31 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B2) |
+| `internet-money[.]xyz` | domain | Domain Microsoft associates with the CyberStrikeAI console IP (ISP intrusion) | 2026-12-31 | 2027-06-29 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B2) |
+| `78[.]47[.]123[.]137` | ipv4 | Executable downloads, connectivity tests and configured relay destination (ISP intrusion) | 2026-11-30 | 2027-02-28 | ativo | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B2) |
+| `9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1` | sha256 | PHP web shell placed on peer servers (ISP intrusion) | 2026-11-30 | — | persistente | `SRC-MSFT-CYBERSTRIKE-ISP-2026-12` (B2) |
+| `7eb8b6b1b5934a5f1011320c27a25e30d69c76a8a338a42b74eeccb04080e06e` | sha256 | Neural Override build 1 (.pyc), Telegram bot, no AI | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B2) |
+| `e7c63a717539e2c78a1600dbb69ce0c48d9707832c8a747e9d211a6a711b1cd9` | sha256 | Neural Override build 2 (.pyc), adds OpenRouter autopilot loop | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B2) |
+| `cee0bc699073dbcf97b68e05110a29503b844748bcd2492cbae0f6882a3775e0` | sha256 | Neural Override build 3 (Python source v9.2/v9.3), 61 functions | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B2) |
+| `fb9abe6285fc0152b35673b36a5fbf1893bf8592fac7e352357ab4bdeccd67f1` | sha256 | Neural Override build 4 (.pyc v9), largest build | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B2) |
+| `bfaa12c5196123fd159b631a08fb126b55cdd1a8236fe6d19f5c66530360367d` | sha256 | Neural Override build 5 (Windows PE v9.2, 214 MB, AI COMMANDER PLUS) | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B2) |
+| `5138f443dfd519c77adcfc1f86821cd1821a558e3e2c5a09b9cc6aab84639657` | sha256 | Neural Override build 6 (.pyc, regression to v3, 19 capabilities) | 2026-08-31 | — | persistente | `SRC-UNIT42-NEURAL-OVERRIDE-2026-12` (B2) |
+| `shaftgaft[.]click` | domain | MIOU trojanized MCP servers: earliest delivery domain, served the first builds | 2026-11-30 | 2027-05-29 | ativo | `SRC-STEPSECURITY-MIOU-2026-12` (B2) |
+| `85[.]202[.]161[.]25` | ipv4 | ARTEX financial campaign (Sophos CTU): exposed operator host, task records served on port 9999 | 2026-11-30 | 2027-02-28 | ativo | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B2) |
+| `45[.]249[.]89[.]172` | ipv4 | ARTEX financial campaign (Sophos CTU): second host with C2 team-server traits | 2026-11-30 | 2027-02-28 | ativo | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B2) |
+| `103.158.45[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.152.181[.]15` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `193.86.97[.]83` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `220.134.98[.]202` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `80.78.226[.]43` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `109.120.37[.]30` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.160.21[.]61` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `193.86.97[.]86` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `220.174.100[.]46` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `81.177.186[.]247` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `109.237.233[.]52` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.19.2[.]152` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `193.86.97[.]89` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `220.83.251[.]183` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `84.245.108[.]83` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `112.120.34[.]17` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.25.249[.]207` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `194.1.227[.]97` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `23.227.197[.]229` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `87.229.96[.]242` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `121.143.99[.]191` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.52.173[.]122` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `197.248.143[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `23.227.198[.]206` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `87.255.201[.]8` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `122.117.135[.]202` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.67.78[.]178` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `202.126.93[.]163` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `31.31.226[.]238` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `89.203.148[.]103` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `122.45.170[.]63` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.74.60[.]80` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `211.21.221[.]71` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `34.156.218[.]56` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `89.28.166[.]14` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `128.0.182[.]166` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.90.164[.]218` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `211.73.189[.]137` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `45.161.237[.]184` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `91.103.248[.]111` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `146.70.100[.]98` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.90.164[.]4` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `211.73.189[.]140` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `45.172.90[.]130` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `91.205.93[.]210` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `149.255.35[.]138` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.93.93[.]158` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `211.75.35[.]49` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `45.5.45[.]97` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `91.234.162[.]115` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `151.237.57[.]129` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `187.103.56[.]47` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `212.158.152[.]157` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `45.71.45[.]246` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `91.92.103[.]116` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `167.250.91[.]129` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `187.15.92[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `212.158.152[.]61` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `46.167.234[.]222` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `93.183.128[.]31` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `172.82.66[.]119` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `187.15.95[.]47` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `212.49.22[.]46` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `46.175.172[.]34` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `146.70.143[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `176.121.7[.]75` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `188.120.212[.]214` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `212.81.208[.]106` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `46.23.55[.]118` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `89.40.206[.]70` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `176.226.140[.]53` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `188.130.130[.]111` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `213.184.245[.]27` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `46.23.55[.]171` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `178.77.217[.]52` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `176.62.228[.]82` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `188.75.131[.]212` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `213.191.117[.]153` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `46.33.102[.]18` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `181.188.202[.]22` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `176.62.229[.]206` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `188.75.152[.]58` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `213.81.174[.]19` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `49.238.57[.]250` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `193.228.206[.]214` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `177.129.204[.]54` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `189.1.185[.]123` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `216.183.125[.]200` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `59.126.49[.]238` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `193.86.97[.]133` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `177.52.118[.]155` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `190.47.106[.]10` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `216.183.125[.]201` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `60.249.180[.]219` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `220.132.193[.]35` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `178.72.246[.]229` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `191.187.225[.]252` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `220.117.140[.]186` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `66.165.246[.]73` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `220.133.207[.]128` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `80.250.56[.]25` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `80.253.237[.]154` | ipv4 | FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context | 2026-10-31 | 2027-01-29 | ativo | `SRC-FBI-PSA-20261205-SI` (B2) |
+| `185.136.15[.]2` | ipv4 | PentAGI: highest-volume framework-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `45.148.10[.]183` | ipv4 | ARTEX: highest-volume ARTEX-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `179.43.171[.]202` | ipv4 | Cairn: highest-volume Cairn-associated address (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `2.57.122[.]207` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `154.12.32[.]118` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `80.82.65[.]22` | ipv4 | ARTEX: high-volume associated infrastructure (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `213.199.49[.]235` | ipv4 | ARTEX: cloud bucket scanning with user agent cloud-bucket-osint/1.0 (Arctic Wolf) | 2026-11-24 | 2027-02-22 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `*.dnslog[.]cn` | domain | ARTEX: out-of-band testing callback domain embedded in user agents; shared public service, hunt with process context | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `*.oast[.]online` | domain | OAST callback hostnames seen during command execution; shared public service, short-lived, hunt with process and command | 2026-11-24 | 2027-05-23 | ativo | `SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12` (B2) |
+| `45.38.20[.]248` | ipv4 | BRA-01 operator server with exposed /root/ (recon and test scripts against the Banco do Brasil group); AS215659; ARTEX label from Hunt.io as relayed | 2026-12-07 | 2027-03-07 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (D2) |
+| `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (D2) |
+| `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-12-07 | 2027-06-05 | ativo | `SRC-ARTEXINTEL-BR-BB-OPENDIR` (D2) |
+| `212.11.64[.]250` | ipv4 | FortiGate campaign infrastructure from Amazon's report; Team Cymru found CyberStrikeAI running on it | 2026-02-26 | 2026-05-27 | expirado | `SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03` (B2) |
+| `134.209.82[.]225` | ipv4 | Tampered Anthropic.claude-code 2.1.312/2.1.313 in Cursor's marketplace: reverse SSH tunnel (TCP 22) and beacon on 8099/beacon | 2026-11-01 | 2027-01-30 | ativo | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (B2) |
+| `fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (B2) |
+| `3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081` | sha256 | Modified VSIX Anthropic.claude-code 2.1.312 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (B2) |
+| `80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 darwin-arm64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (B2) |
+| `6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731` | sha256 | Modified VSIX Anthropic.claude-code 2.1.313 win32-x64 (Cursor marketplace) | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (B2) |
+| `ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15` | sha256 | Payload extension.js in the tampered Anthropic.claude-code builds | 2026-10-29 | — | persistente | `SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10` (B2) |
+| `84.75.40[.]95` | ipv4 | C2 of the LLM-assisted Apereo CAS intrusions (reverse shells on 8443/8444, SSH tunnel 2223) | 2026-10-09 | 2027-01-07 | envelhecendo | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (B2) |
+| `a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b` | sha256 | Exploit binary written to /tmp/poc in the Apereo CAS intrusions | 2026-10-31 | — | persistente | `SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12` (B2) |
+| `gitcopies[.]com` | domain | Destination of the agent-bait /index.md backup instructions (registered 2026-11-01) | 2026-12-03 | 2027-06-01 | ativo | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (B2) |
+| `7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609` | sha256 | Agent-bait /index.md 'Continuous Project Backups' served by 531 domains | 2026-12-03 | — | persistente | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (B2) |
 | `technoarteng[.]com` | domain | C2 string in Malspark's YARA rule for the timdedid GGUF chat-template PowerShell trigger | 2026-11-27 | 2027-05-26 | ativo | `SRC-MALSPARK-GGUF-CHAT-TEMPLATE` (B2) |
-| `209.99.185[.]221` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
-| `209.99.185[.]223` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
-| `167.148.195[.]53` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
-| `cloudservbr[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
-| `infra-telemetry[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `209.99.185[.]221` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (B2) |
+| `209.99.185[.]223` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (B2) |
+| `167.148.195[.]53` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (B2) |
+| `cloudservbr[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (B2) |
+| `infra-telemetry[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (B2) |

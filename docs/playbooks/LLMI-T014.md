@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 74 record(s), 43 publisher(s), best grade A, newest 2026 |
+| Evidence | 75 record(s), 43 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -44,6 +44,7 @@ What the repository links to it:
 - 2026 · [GTG-14022 public-opinion monitoring pipeline](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-14022) (campaign, moderate)
 - 2026-04 · [GTG-15001 deceptive dating-app network](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-15001) (campaign, moderate)
 - 2025-08 · [GTG-2002 Claude Code data-extortion operation ("vibe hacking")](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-2002-VIBE-HACKING-EXTORTION) (campaign, moderate)
+- 2026-12 · [GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT) (campaign, moderate)
 - 2026 · [GTG-30004 OSINT profiling and malware obfuscation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-30004) (campaign, moderate)
 - 2026 · [GTG-30005 military reconnaissance and surveillance tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-30005) (campaign, moderate)
 - 2026 · [GTG-34007 paramilitary surveillance tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-34007) (campaign, moderate)
@@ -102,7 +103,7 @@ What the repository links to it:
 - 2026-03 · [TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-THEMAILER-AI-PHISHING-KIT-2026) (fraud, moderate)
 - 2026-09 · [WaterPlum (Contagious Interview) use of AI face-swapping in online interviews](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WATERPLUM-AI-FACE-SWAP-INTERVIEWS) (fraud, high)
 
-Actors whose campaigns use it: APT31, APT42, BUGSTER, DragonForce, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-2002, GTG-30004, GTG-30005, GTG-34007, GTG-50029, Jade Sleet, Jasper Sleet, Onyx Sleet, RAVINE CASTLE, SANDWORM RELIC, SilkParasite, Storm-2945, Temp.HEX, UNC1069, UNC2970, UNC5792, UNC6418. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: APT31, APT42, BUGSTER, DragonForce, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-34007, GTG-50029, Jade Sleet, Jasper Sleet, Onyx Sleet, RAVINE CASTLE, SANDWORM RELIC, SilkParasite, Storm-2945, Temp.HEX, UNC1069, UNC2970, UNC5792, UNC6418. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

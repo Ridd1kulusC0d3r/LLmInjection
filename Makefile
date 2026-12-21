@@ -1,4 +1,4 @@
-.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
+.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx report-numbers
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -41,6 +41,10 @@ audit:
 cti:
 	python3 scripts/cti_model.py
 
+# report numbers: refresh the counts and generated tables in the 2026 report from data/ (stats.json and friends)
+report-numbers:
+	python3 scripts/build_report_numbers.py
+
 # detection-as-code: Sigma fixtures (needs PyYAML), maturity matrix, STIX 2.1 and MISP exports
 sigma:
 	python3 scripts/sigma_eval.py
@@ -66,6 +70,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_stats.py --check
 	python3 scripts/build_release_notes.py --check
 	python3 scripts/cti_model.py --check
+	python3 scripts/build_report_numbers.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/ioc_lifecycle.py --check
 	python3 scripts/export_stix.py --check

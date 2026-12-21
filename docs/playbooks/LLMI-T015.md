@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 103 record(s), 76 publisher(s), best grade A, newest 2026 |
+| Evidence | 105 record(s), 77 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 7 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -67,6 +67,7 @@ What the repository links to it:
 - 2026-07 · [knaithe autonomous exploitation with DeepSeek and Hermes Agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNAITHE-HERMES-AUTONOMOUS) (campaign, moderate)
 - 2026-10 · [NorForge AIA0001: Chinese-language Cairn operator seeking e-commerce access](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-NORFORGE-AIA0001-CAIRN) (campaign, moderate)
 - 2026-10 · [NorForge AIA0002: English-language Cairn operator after card and crypto theft](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-NORFORGE-AIA0002-CAIRN) (campaign, moderate)
+- 2026-12 · [O-UNC-103: ARTEX and other agentic frameworks against identity tenants of US semiconductor, media and policy organisations (Okta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-O-UNC-103-ARTEX-IDENTITY) (campaign, moderate)
 - 2026-09 · [Onyx Sleet AI-generated lures against South Korea](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ONYX-SLEET-AI-LURES) (campaign, moderate)
 - 2026-10 · [Pearl Sleet operations using the ARTEX agentic penetration-testing framework](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PEARL-SLEET-ARTEX) (campaign, moderate)
 - 2026-10 · [PentAGI-based orchestration against Asian telecoms and system integrators](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PENTAGI-ASIA-TELECOM) (campaign, moderate)
@@ -80,6 +81,7 @@ What the repository links to it:
 - 2026-10 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, moderate)
 - 2026 · [Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026) (intrusion, moderate)
 - 2026-07-25 · [Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07) (unintended-access, high)
+- 2026-11-18 · [Allstate 8-K: insurer 'now believes' suspicious activity from 18 November 2026 was 'artificial intelligence-driven cyberattacks', with no evidence shown](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11) (intrusion, low)
 - 2026-07-24 · [Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)
 - 2026-10 · [Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026) (intrusion, moderate)
 - 2026-11 · [One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11) (intrusion, moderate)
@@ -131,7 +133,7 @@ What the repository links to it:
 - 2026-09-30 · [Zammad session hijack leading to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102489) (session-hijack, confirmed)
 - 2026-09-30 · [Zammad packaged builds allow local escalation to root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102490) (privilege-escalation, confirmed)
 
-Actors whose campaigns use it: Aurora, bandcampro, CyberXero, GTG-10007, GTG-1002, GTG-20006, GTG-2002, GTG-50014, GTG-50020, GTG-50029, JADEPUFFER, knaithe, Onyx Sleet, Pearl Sleet, STAC6994, Storm-0940, Storm-3358, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: Aurora, bandcampro, CyberXero, GTG-10007, GTG-1002, GTG-20006, GTG-2002, GTG-50014, GTG-50020, GTG-50029, JADEPUFFER, knaithe, O-UNC-103, Onyx Sleet, Pearl Sleet, STAC6994, Storm-0940, Storm-3358, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

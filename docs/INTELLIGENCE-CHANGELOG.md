@@ -24,6 +24,53 @@ No new intelligence record was created from outside the repository. The only fac
 
 **Product lines.** `scripts/build_product_lines.py` renders a 24-hour flash alert, a weekly brief by PIR and quarterly key judgments, using only judgments already published. Example editions: `reports/flash/2026-12-21-vuln-vite-cve-2026-140097.md`, `reports/weekly/2026-W51.md`, `reports/quarterly/2026-Q4.md`.
 
+## 2026-12-21 — Daily digest 2026-12-21
+
+Ten candidates from digest `LLMI-20261221` (`intake/digests/2026-12-21.json`) were imported into the research queue as `RQ-DIG-20261221-01..10`. Every promoted item was read again in the original on 2026-12-21. Items whose original could not be fetched stay in the queue.
+
+- **New vulnerability:** `VULN-LOGFIRE-CVE-2026-156489`, from Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVSS 4.0 9.2, CWE-134).
+  - In `instrument_mcp()`, the tool name chosen by the MCP server became a `str.format` span template.
+  - The Claude Agent SDK integration had the same pattern and was fixed in the same commit.
+  - Relation `ai-software`; demonstrates `LLMI-T021` (`REL-917`) and `LLMI-T011` (`REL-918`).
+- **New detection:** `DET-AI-082`, which flags an MCP tool name outside a plain identifier allowlist.
+  - Sigma rule `detections/sigma/det-ai-082-mcp-tool-name-outside-allowlist.yml` (`status: experimental`) and its fixture make it maturity N2 (tested).
+  - It detects `LLMI-T021` (`REL-915`) and `LLMI-T011` (`REL-916`), with evidence `assessed` and confidence moderate.
+- **New guard:** `examples/mcp_tool_name_guard.py`, stdlib only, with tests in `tests/test_mcp_tool_name_guard.py`.
+- **New actor and campaign (Anthropic GTG-23003):** `ACTOR-GTG-23003` and `CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT`.
+  - The operation is deceptive recruitment for Russia's war in Ukraine. Claude was used as its back office: a CRM, scripts, the OneClickVisa app and cover stories.
+  - Attribution: `RU`, `state-aligned`. Anthropic states high confidence, but this record has attribution confidence moderate because only one publisher reports it.
+  - The campaign is observed, with confidence moderate. Regions include Ecuador and Latin America (Meta) beside Southern Africa.
+  - The campaign is added to the `brazil` (Brazil and Latin America) and `ai-fraud` case lanes as `operational-support` with runtime AI confirmed, so its `ai_role_basis` is `runtime-observed`.
+  - The domains are stored defanged, exactly as the report prints them. The YARA rule and the names of private individuals are not stored.
+  - Relationships: `REL-919` to `REL-922`, covering `conducts`, `LLMI-T014`, `LLMI-T028` and `MODEL-FAMILY-CLAUDE`.
+- **New actor and campaign (Okta O-UNC-103):** `ACTOR-O-UNC-103` and `CAMPAIGN-O-UNC-103-ARTEX-IDENTITY`.
+  - ARTEX and other agentic frameworks were used against identity tenants of US semiconductor, media and policy organisations.
+  - Attribution: `CN`, `state-aligned`. Attribution confidence is low, following Okta's "likely".
+  - Okta says the activity is similar to CrowdStrike's VAPOR PANDA reporting. That is recorded only as Okta's statement, and the two actors are not merged.
+  - Relationships: `REL-923` (`conducts`), `REL-924` (`LLMI-T015`) and `REL-925` (`uses-tool` `TOOL-ARTEX`). O-UNC-103 is added to the observed users of the ARTEX dossier.
+- **New incident, the first teaching case for `claimed`:** `INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11`.
+  - In its 8-K, Allstate says it "now believes" the activity was AI-driven but shows no evidence.
+  - The record has evidence `claimed`, confidence low and `ai_role_basis` `label-only`. `REL-926` (demonstrates `LLMI-T015`) is also claimed and low.
+- **Research incidents:** both are `demonstrated`. Their technique ideas stay candidates.
+  - `INCIDENT-ARXIV-AGENTTRICKSTER-2026-12` demonstrates `LLMI-T002` and `LLMI-T018` (`REL-927`, `REL-928`).
+  - `INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12` demonstrates `LLMI-T011` and `LLMI-T021` (`REL-929`, `REL-930`).
+- **Landscape metrics:** each one carries a `caveat`, and no incident was created.
+  - `METRIC-MANDIANT-ARTEX-DEEP-ACCESS`, `METRIC-MANDIANT-AUTONOMOUS-BURSTS` and `METRIC-MANDIANT-RETAIL-LLMJACKING-COST` come from the Google Cloud post that cites Mandiant.
+  - `METRIC-HUDSONROCK-AOF-HOSTS-7D` comes from Hudson Rock Cavalier. These are exposure counts, not proof of malicious use.
+- **New sources:**
+  - `SRC-LOGFIRE-GHSA-RGQF-2026-12`
+  - `SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12`
+  - `SRC-OKTA-O-UNC-103-ARTEX-2026-12`
+  - `SRC-ALLSTATE-8K-2026-12-15`
+  - `SRC-GCLOUD-RETAIL-MACHINE-SPEED-2026-12`
+  - `SRC-HUDSONROCK-CAVALIER-AOF-FEED-2026-12`
+  - `SRC-ARXIV-2612-26660-AGENTTRICKSTER`
+  - `SRC-ARXIV-2612-16868-MALICIOUS-MCP-PACKAGES`
+- **Technique candidates:** `CAND-026` (template or format-string injection through agent-facing metadata) and `CAND-027` (adversarial issue reports that induce coding agents to introduce vulnerabilities). No technique was promoted.
+- **Held in the queue:**
+  - `RQ-DIG-20261221-04`, the fake fixes on Codex and Claude Code issues. The BleepingComputer original returned HTTP 403, so `original_read` stays false.
+  - `RQ-DIG-20261221-09`, the Goiás romance scam. The original returned HTTP 403 on re-read.
+
 ## 2026-12-21 — Tradecraft: evidence status vs ICD 203 confidence, AI-role evidence, two-dimension Admiralty, detection status, single count file and actor attribution
 
 Restructuring only: every value below was derived by documented rule from fields the records already carried (`scripts/tradecraft.py`, rules in `docs/TRADECRAFT.md`). No fact was added from outside the repository and no record text was rewritten.
