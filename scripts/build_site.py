@@ -88,6 +88,7 @@ def build(out: Path) -> None:
     run("scripts/build_intel_hub.py", "--json", str(out / "hub.json"))
     run("scripts/build_news.py", "--json", str(out / "news.json"))
     run("scripts/build_case_coverage.py", "--json", str(out / "case-coverage.json"))
+    run("scripts/build_detection_matrix.py", "--json", str(out / "detection-matrix.json"))
     run("scripts/build_integrations.py", "--json", str(out / "integrations.json"))
     run("scripts/build_exposure_brief.py", "--json", str(out / "exposure-brief.json"))
     shutil.copytree(ROOT / "exports" / "misp-feed", out / "misp-feed")
