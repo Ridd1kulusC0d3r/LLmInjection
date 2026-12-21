@@ -119,6 +119,10 @@ def build(out: Path) -> None:
     shutil.copytree(dist / "navigator", out / "navigator")
     from build_feed import build as build_feed  # noqa: PLC0415
     build_feed(out, index)
+    from source_radar import empty_state  # noqa: PLC0415
+    from source_radar import publish as publish_radar
+    radar_state = ROOT / "data" / "radar.json"
+    publish_radar(out, json.loads(radar_state.read_text(encoding="utf-8")) if radar_state.exists() else empty_state())
     from build_static_pages import build as build_static  # noqa: PLC0415
     build_static(out)
     from build_tool_dossiers import build as build_dossiers  # noqa: PLC0415

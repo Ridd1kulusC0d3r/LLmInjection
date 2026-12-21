@@ -30,6 +30,10 @@ Collection is automated. **Promotion is not.**
 
 The intake pipeline cannot create or modify official actor attribution, campaign intelligence, incidents, technique mappings, vulnerabilities, relationships or landscape metrics by itself.
 
+## Source radar
+
+The [source radar](SOURCE-RADAR.md) runs beside the intake: vendor and lab blogs, news, arXiv, OpenAlex, NVD, Hacker News and new GitHub repositories, with corroboration scoring and a list of cited sources not yet registered. It follows the same rule: collection is automated, promotion is not.
+
 ## Daily intake
 
 Workflow:

@@ -62,6 +62,7 @@ Start with the [README](../README.md#explore-the-project) for the full expandabl
 | Document | Read it to |
 |---|---|
 | [Living intelligence](LIVING-INTELLIGENCE.md) | Operate the feed, queue, snapshot and diff pipeline |
+| [Source radar](SOURCE-RADAR.md) · [manual pt-BR](radar/manual.html) | Collect daily leads from blogs, news, papers, CVEs and new repos, and spot unregistered sources |
 | [Publishing](PUBLISHING.md) | Cut releases and use the static API |
 
 ## References
