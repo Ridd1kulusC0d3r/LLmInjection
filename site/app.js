@@ -66,10 +66,14 @@ const LAZY={
   releases:["release-notes-view.json",d=>{EX.releases=d}],
   countries:["geo-view.json",d=>{EX.countries=d}],
   whatsnew:["whats-new.json",d=>{EX.whatsnew=d}],
-  search:["search-index.json",d=>{EX.search=d}]
+  search:["search-index.json",d=>{EX.search=d}],
+  /* page code loaded on first use, so the home page does not pay for it */
+  js_rep:["reportview.js",()=>{}],
+  js_p1:["entity.js",()=>{}]
 };
+const loadScript=u=>new Promise(res=>{const s=document.createElement("script");s.src=u;s.onload=()=>res(true);s.onerror=()=>res(null);document.head.appendChild(s)});
 const loaded={},done=new Set();
-function need(keys){return Promise.all(keys.map(k=>loaded[k]||(loaded[k]=fetch(LAZY[k][0]).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LAZY[k][1](d);done.add(k);return d}))))}
+function need(keys){return Promise.all(keys.map(k=>loaded[k]||(loaded[k]=(LAZY[k][0].endsWith(".js")?loadScript(LAZY[k][0]):fetch(LAZY[k][0]).then(r=>r.ok?r.json():null).catch(()=>null)).then(d=>{LAZY[k][1](d);done.add(k);return d}))))}
 const have=keys=>keys.every(k=>done.has(k));
 function visibleNodes(){
   const q=norm(state.search);
@@ -200,7 +204,7 @@ function applyHash(){
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
-  reports:["reports","sub"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
+  reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
   radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),

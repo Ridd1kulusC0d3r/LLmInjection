@@ -45,9 +45,12 @@ def slug(s: str) -> str:
 class Linker:
     """Links CVE IDs to Explorer records, outside existing links and code."""
 
-    def __init__(self, vulns: list[dict]):
+    def __init__(self, vulns: list[dict], explorer: str = "../", img_base: str | None = None, rel_link=None):
         self.by_cve = {i: v for v in vulns for i in v["identifiers"] if i.startswith("CVE-")}
         self.seen: set[str] = set()
+        self.explorer = explorer  # where the Explorer is, seen from the page ("../" for relatorios/, "" inside the Explorer)
+        self.img_base = img_base  # None: the module's IMG_BASE at render time
+        self.rel_link = rel_link  # optional callable: relative Markdown link target -> URL (None keeps the text as written)
 
     def __call__(self, h: str) -> str:
         out, in_a, in_code = [], 0, 0
@@ -69,7 +72,7 @@ class Linker:
             return m.group(0)
         self.seen.add(v["id"])
         kev = " kev" if "SRC-CISA-KEV-CATALOG" in v.get("source_ids", []) else ""
-        return f'<a class="cve{kev}" href="../#node={esc(v["id"])}" title="{esc(v["name"])}">{m.group(0)}</a>'
+        return f'<a class="cve{kev}" href="{self.explorer}#node={esc(v["id"])}" title="{esc(v["name"])}">{m.group(0)}</a>'
 
 
 def inline(s: str, link: Linker) -> str:
@@ -82,9 +85,12 @@ def inline(s: str, link: Linker) -> str:
     s = re.sub(r"`([^`]+)`", keep, s)
     s = esc(s).replace("&quot;", '"').replace("&#x27;", "'")
     s = re.sub(r"!\[([^\]]*)\]\(\.\./\.\./assets/(tcem/[\w.-]+\.svg|reports/(?:diamond|attack-path)-[\w.-]+\.svg)\)",
-               lambda m: f'<img class="fig" src="{IMG_BASE}{m.group(2)}" alt="{m.group(1)}" loading="lazy">', s)
+               lambda m: f'<img class="fig" src="{getattr(link, "img_base", None) or IMG_BASE}{m.group(2)}" alt="{m.group(1)}" loading="lazy">', s)
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", "", s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", lambda m: f'<a class="out" href="{m.group(2)}" rel="noopener">{m.group(1)}</a>', s)
+    rel_link = getattr(link, "rel_link", None)
+    if rel_link:
+        s = re.sub(r"\[([^\]]+)\]\(((?![a-z]+:)[\w./#-]+)\)", lambda m: f'<a href="{esc(rel_link(m.group(2)))}">{m.group(1)}</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], s)
@@ -317,161 +323,289 @@ def generated_sections(fm: dict, cut: str) -> tuple[str, str]:
     return hot, app
 
 
-def page(path: Path, vulns: list[dict], index: list[dict]) -> tuple[str, dict]:
-    fm, body = front_matter(path.read_text(encoding="utf-8"))
-    link = Linker(vulns)
+def resolve_rel(rel: str, mode: str):
+    """A relative Markdown link inside report `rel` -> where it opens: the web edition, the Explorer or GitHub."""
+    base = Path(rel).parent
+
+    def go(target: str) -> str:
+        path, _, frag = target.partition("#")
+        if not path:
+            return "#" + frag
+        abs_ = (base / path).as_posix()
+        parts = []
+        for x in abs_.split("/"):
+            if x == "..":
+                if parts:
+                    parts.pop()
+            elif x not in ("", "."):
+                parts.append(x)
+        abs_ = "/".join(parts)
+        if re.fullmatch(r"reports/[\w/-]+\.md", abs_):
+            if mode == "spa":
+                return "#tab=reports&report=" + abs_.replace("/", "%2F")
+            if abs_.split("/")[1] in DIRS:
+                return Path(abs_).stem + ".html" + ("#" + frag if frag else "")
+        return REPO + abs_ + ("#" + frag if frag else "")
+    return go
+
+
+def view(path: Path, vulns: list[dict], rel: str | None = None, mode: str = "page", kind: str | None = None) -> dict:
+    """Everything a reader needs from one report, sorted by weight (see report_structure.py).
+
+    mode "page" is the standalone web edition under relatorios/; mode "spa" is the fragment the Explorer's Reports page
+    loads (links resolve from the site root and relative report links open inside the Explorer)."""
+    import report_structure as rs  # noqa: PLC0415
+
+    rel = rel or path.relative_to(ROOT).as_posix()
+    raw = path.read_text(encoding="utf-8")
+    fm, body = front_matter(raw)
+    link = Linker(vulns, explorer="../" if mode == "page" else "", img_base=IMG_BASE if mode == "page" else "assets/", rel_link=resolve_rel(rel, mode))
     title = fm.get("title") or (re.search(r"^#\s+(.+)$", body, re.M) or [None, path.stem])[1]
-    cutm = re.search(r"Corte (\d{4}-\d{2}-\d{2})", body)
-    hot, app = generated_sections(fm, cutm.group(1) if cutm else "2026-11-20")
+    meta = rs.head_meta(body)
+    hot, app = generated_sections(fm, meta.get("asof") or "2026-11-20")
     if hot:
         marker = "\n## 1."
         body = body.replace(marker, "\n" + hot + "\n" + marker, 1) if marker in body else hot + body
     body = re.sub(r"<!-- (?:BEGIN|END) cti:[\w-]+ -->\n?", "", body)
     marker_c = "\n## Apêndice C"
     body = body.replace(marker_c, app + marker_c, 1) if app and marker_c in body else body + app
-    content, toc = render(body, link)
-    rel = path.relative_to(ROOT).as_posix()
-    kind = {"dossiers": "Dossiê", "trends": "Tendências da semana"}.get(path.parent.name, "Relatório de inteligência")
-    head = re.search(r'<p class="rpt-head">(.*?)</p>', body)
-    meta = re.findall(r"<span[^>]*>(.*?)</span>", head.group(1)) if head else []
-    date = re.search(r"\b(20\d\d-\d\d-\d\d)\b", path.stem + " " + body[:800])
-    kpis = [k.split("|", 1) for k in fm.get("kpis", "").split(";") if "|" in k]
-    toc_html = "".join(f'<a href="#{sid}" class="l{lvl}">{esc(re.sub(r"[*`]", "", text))}</a>' for lvl, sid, text in toc)
-    ids = sorted(link.seen)
-    graph = f'<a class="btn" href="../report.html#ids={",".join(ids[:40])}&depth=1&lang=pt">{"Relatório sob demanda do CVE no grafo" if len(ids) == 1 else f"Relatório sob demanda dos {len(ids)} CVEs no grafo"} ↗</a>' if ids else ""
-    hero_kpis = "".join(f'<div class="kpi"><b>{esc(v.strip())}</b><span>{esc(lbl.strip())}</span></div>' for v, lbl in kpis)
-    chart = kev_chart(vulns) if fm.get("kev_chart") == "true" else ""
+    content, _ = render(body, link)
+    st = rs.structure(content)
+    date = re.search(r"\b(20\d\d-\d\d(?:-\d\d)?)\b", path.stem + " " + body[:800])
+    pdf = fm.get("pdf") if fm.get("pdf") and (ROOT / fm["pdf"]).exists() else ""
+    docx = fm.get("docx") or (f"reports/docx/{Path(pdf).stem}.docx" if pdf else "")
+    docx = docx if docx and (ROOT / docx).exists() else ""
     words = len(re.sub(r"<[^>]+>", " ", content).split())
-    others = "".join(f'<a href="{esc(Path(r["path"]).stem)}.html">{esc(r["title"])}</a>' for r in index if r["path"] != rel)
-    doc = TEMPLATE.format(
-        title=esc(title), kind=esc(kind), kind_up=esc(kind.upper()), code=esc(meta[0] if meta else path.stem.upper()),
-        date=esc(date.group(1) if date else ""), tlp=esc(meta[1] if len(meta) > 1 else "TLP:CLEAR"),
-        minutes=max(1, round(words / 220)), sections=len([t for t in toc if t[0] == 2]), kpis=hero_kpis,
-        pdfbtn=(f'<a class="btn dl" href="../{esc(fm["pdf"])}" download>Baixar PDF</a>' if fm.get("pdf") and (ROOT / fm["pdf"]).exists()
-                else '<button type="button" onclick="print()">Imprimir em PDF</button>'),
-        pdfhero=(f'<a class="btn" href="../{esc(fm["pdf"])}" download>Baixar PDF ↓</a>' if fm.get("pdf") and (ROOT / fm["pdf"]).exists() else ""),
-        chart=chart, toc=toc_html, content=content, github=REPO + rel, graph=graph, others=others,
-        desc=esc(re.sub(r"<[^>]+>|\s+", " ", content)[:220].strip()))
-    return doc, {"path": rel, "title": title}
+    kind = kind or {"dossiers": "dossier", "trends": "trends", "intel": "intel"}.get(path.parent.name, "report")
+    return {"path": rel, "title": title, "kind": kind, "product": rs.product_of(rel, kind, title, fm), "date": meta.get("asof") or (date.group(1) if date else ""),
+            "code": meta.get("code") or path.stem.upper(), "version": meta.get("version", ""), "tlp": meta.get("tlp", "TLP:CLEAR"),
+            "asof": meta.get("asof", ""), "pdf": pdf, "docx": docx, "md": rel, "github": REPO + rel, "minutes": max(1, round(words / 220)),
+            "kpis": [[v.strip(), lbl.strip()] for v, lbl in (k.split("|", 1) for k in fm.get("kpis", "").split(";") if "|" in k)],
+            "chart": kev_chart(vulns) if fm.get("kev_chart") == "true" else "", "cves": sorted(link.seen), **st}
 
+
+# ---- the standalone page: masthead, BLUF, key judgments, then analysis with a side table of contents, appendices collapsed
+KIND_PT = {"intel": "Relatório de inteligência", "alert": "Alerta flash", "weekly": "Tendências da semana", "monthly": "Landscape mensal",
+           "quarterly": "Relatório trimestral", "dossier": "Dossiê", "actor": "Perfil de ator", "threatmodel": "Modelagem de ameaças",
+           "diff": "Diff de inteligência", "platform": "Relatório da plataforma", "report": "Relatório"}
+CONF_WORD = {"high": "alta", "moderate": "moderada", "low": "baixa"}
+
+
+def kj_cards(cards: list[dict], conf_label=lambda c: "confiança " + CONF_WORD.get(c, c), prob_title="Probabilidade (ICD 203)", conf_title="Confiança na evidência",
+             basis_label="Base") -> str:
+    """Ranked key-judgment cards; the top three are larger."""
+    def card(c: dict, top: bool) -> str:
+        p = c.get("probability")
+        scale = ""
+        if p:
+            lo, hi = p["band"]
+            scale = (f'<div class="kj-scale" role="img" aria-label="{esc(prob_title)}: {esc(p["label"])}, {lo}–{hi}%">'
+                     f'<i style="left:{lo}%;width:{max(2, hi - lo)}%"></i></div>')
+        prob = f'<span class="kj-prob p-{esc(p["key"])}" title="{esc(prob_title)}">{esc(p["label"])} <em>{p["band"][0]}–{p["band"][1]}%</em></span>' if p else ""
+        conf = (f'<span class="kj-conf c-{esc(c["confidence"])}" title="{esc(conf_title)}"><svg viewBox="0 0 12 12" aria-hidden="true">'
+                f'<circle cx="6" cy="6" r="4.5"/></svg>{esc(conf_label(c["confidence"]) or c.get("confidence_label", ""))}</span>') if c.get("confidence") else ""
+        return (f'<article class="kj{" kj-lead" if top else ""}"><div class="kj-h"><span class="kj-rank">{c["rank"]}</span><span class="kj-id">{esc(c["id"])}</span>{prob}{conf}</div>'
+                f'{scale}<p class="kj-t">{c["text"]}</p>' + (f'<p class="kj-b"><b>{esc(basis_label)}:</b> {c["basis"]}</p>' if c.get("basis") else "") + "</article>")
+    top, rest = cards[:3], cards[3:]
+    return (f'<div class="kjs kj-first">{"".join(card(c, True) for c in top)}</div>' if top else "") + (f'<div class="kjs rest">{"".join(card(c, False) for c in rest)}</div>' if rest else "")
+
+
+def appendix_html(appx: list[dict], open_label: str = "abrir") -> str:
+    out = []
+    for k, a in enumerate(appx):
+        size = f'{a["rows"]} linhas' if a["rows"] else (f'{a["items"]} itens' if a["items"] else "")
+        out.append(f'<details class="appx" id="{esc(a["id"])}"><summary><span class="ax-l">{chr(65 + k) if k < 26 else k}</span>'
+                   f'<span class="ax-t">{esc(a["title"])}</span>{f"<span class=ax-n>{esc(size)}</span>" if size else ""}'
+                   f'<span class="ax-o">{esc(open_label)}</span></summary><div class="ax-b">{a["html"]}</div></details>')
+    return "".join(out)
+
+
+def toc_html(v: dict) -> str:
+    import report_structure as rs  # noqa: PLC0415
+    links = []
+    if v["bluf"] or v["kj"]:
+        links.append('<a href="#lead" class="l2">Conclusões</a>')
+    for s in v["sections"]:
+        links.append(f'<a href="#{esc(s["id"])}" class="l2">{esc(s["title"])}</a>')
+        links += [f'<a href="#{esc(i)}" class="l3" data-p="{esc(s["id"])}">{esc(t)}</a>' for i, t in rs.subheads(s["html"])]
+    if v["appendices"]:
+        links.append('<div class="h ax">Anexos</div>')
+        links += [f'<a href="#{esc(a["id"])}" class="l2 ax">{esc(a["title"])}</a>' for a in v["appendices"]]
+    return "".join(links)
+
+
+def page(path: Path, vulns: list[dict], index: list[dict]) -> tuple[str, dict]:
+    v = view(path, vulns)
+    rel = v["path"]
+    kind = KIND_PT.get(v["product"], "Relatório")
+    sections = re.sub(r'<summary data-rows="(\d+)">\d+</summary>', r'<summary data-rows="\1">▸ Tabela com \1 linhas · abrir</summary>',
+                      "".join(f'{s["head"]}{s["html"]}' for s in v["sections"]))
+    graph = (f'<a class="btn" href="../report.html#ids={",".join(v["cves"][:40])}&depth=1&lang=pt">'
+             f'{"Relatório sob demanda do CVE no grafo" if len(v["cves"]) == 1 else f"Relatório sob demanda dos {len(v["cves"])} CVEs no grafo"} ↗</a>') if v["cves"] else ""
+    dl = (f'<a class="btn primary" href="../{esc(v["pdf"])}" download>PDF ↓</a>' if v["pdf"] else '<button type="button" class="btn primary" onclick="print()">Imprimir em PDF</button>') \
+        + (f'<a class="btn" href="../{esc(v["docx"])}" download>DOCX ↓</a>' if v["docx"] else "") \
+        + f'<a class="btn" href="../{esc(v["md"])}" download>Markdown ↓</a><a class="btn" href="{esc(v["github"])}" rel="noopener">GitHub ↗</a>{graph}'
+    kpis = "".join(f'<div class="kpi"><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a, b in v["kpis"])
+    lead = ""
+    if v["bluf"]:
+        lead += f'<section class="bluf-box" aria-labelledby="s-lead-bluf"><h2 id="s-lead-bluf" class="lh">BLUF <span>a conclusão em poucas linhas</span></h2><div class="bluf-t">{v["bluf"]}</div></section>'
+    if v["actions"]:
+        lead += f'<section class="do-now" aria-label="O que fazer agora">{v["actions"]}</section>'
+    if v["kj"]:
+        lead += (f'<section class="kj-box" aria-labelledby="s-lead-kj"><h2 id="s-lead-kj" class="lh">Julgamentos-chave <span>{len(v["kj"])}, ordenados por probabilidade e confiança</span></h2>'
+                 f'{kj_cards(v["kj"])}' + (f'<details class="kj-note"><summary>Como ler probabilidade e confiança</summary>{v["kj_note"]}</details>' if v["kj_note"] else "") + "</section>")
+    if v["history"]:
+        lead += (f'<details class="history"><summary>Notas de versão e verificação <span class="n">{v["history_count"]}</span></summary>'
+                 f'<div class="hist-b">{v["history"]}</div></details>')
+    others = "".join(f'<a href="{esc(Path(r["path"]).stem)}.html">{esc(r["title"])}</a>' for r in index if r["path"] != rel)
+    desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", v["bluf"] or sections))[:220].strip()
+    page_url = f"{SITE}relatorios/{path.stem}.html"
+    doc = (TEMPLATE.replace("@@CSS@@", CSS)
+           .replace("@@TITLE@@", esc(v["title"])).replace("@@DESC@@", esc(desc)).replace("@@URL@@", page_url)
+           .replace("@@KIND@@", esc(kind)).replace("@@KIND_UP@@", esc(kind.upper())).replace("@@TLP@@", esc(v["tlp"]))
+           .replace("@@META@@", "".join(x for x in [
+               f'<span><b>{esc(v["code"])}</b>{" · v" + esc(v["version"]) if v["version"] else ""}</span>',
+               f'<span>Corte <b>{esc(v["asof"] or v["date"])}</b></span>' if (v["asof"] or v["date"]) else "",
+               f'<span><b>{len(v["sections"])}</b> seções{f" · <b>{len(v["appendices"])}</b> anexos" if v["appendices"] else ""}</span>',
+               f'<span>Leitura de <b>{v["minutes"]} min</b></span>']))
+           .replace("@@DL@@", dl).replace("@@KPIS@@", f'<div class="kpis">{kpis}</div>' if kpis else "")
+           .replace("@@LEAD@@", lead).replace("@@TOC@@", toc_html(v)).replace("@@CHART@@", v["chart"])
+           .replace("@@SECTIONS@@", sections).replace("@@APPX@@", (f'<h2 class="appx-h" id="s-anexos">Anexos <span>fechados por padrão; abra o que precisar</span></h2>'
+                                                                      f'{appendix_html(v["appendices"])}' if v["appendices"] else ""))
+           .replace("@@OTHERS@@", others).replace("@@PDFTOP@@", f'<a class="dl" href="../{esc(v["pdf"])}" download>PDF</a>' if v["pdf"] else ""))
+    return doc, {"path": rel, "title": v["title"]}
+
+
+SITE = "https://ridd1kulusc0d3r.github.io/LLmInjection/"
+CSS = """
+:root{--w:1240px}
+body{background:var(--paper)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--signal);z-index:20}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,calc((100% - var(--w))/2));background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule-2);font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.top a{color:var(--ink-2);text-decoration:none}.top a:hover{color:var(--signal)}
+.top .acts{display:flex;gap:6px;flex-wrap:wrap}
+.top button,.top a.dl,.btn{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:8px 13px;border-radius:var(--pill);cursor:pointer;text-decoration:none;display:inline-block}
+.top button:hover,.btn:hover{border-color:var(--ink)}
+.hero{position:relative;overflow:hidden;background:#15140f;color:#f3f0e8;padding:40px max(16px,calc((100% - var(--w))/2)) 30px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 88% -10%,rgba(240,136,90,.3),transparent 65%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 80px);pointer-events:none}
+.hero>*{position:relative}
+.hero .wbar{display:flex;justify-content:space-between;gap:12px;font:700 12px var(--mono);letter-spacing:.18em;border-bottom:1px solid rgba(243,240,232,.3);padding-bottom:10px;color:#cfc9ba}
+.hero .wbar .tlp{color:#131210;background:#f3f0e8;padding:2px 8px;border-radius:4px;letter-spacing:.1em}
+.hero h1{font:700 clamp(28px,4.2vw,50px)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:22px 0 14px;max-width:26ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 20px;font:12px var(--mono);color:#bdb8aa}
+.hero .meta b{color:#f3f0e8;font-weight:600}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .btn{background:transparent;color:#f3f0e8;border-color:rgba(243,240,232,.4)}.hero .btn:hover{border-color:#f0885a;color:#f0885a}
+.hero .btn.primary{background:#f0885a;color:#131210;border-color:#f0885a}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;margin-top:24px;background:rgba(243,240,232,.16);border:1px solid rgba(243,240,232,.16);border-radius:12px;overflow:hidden}
+.kpi{background:#1c1b17;padding:12px 16px}
+.kpi b{display:block;font:700 24px/1 var(--display);letter-spacing:-.02em;color:#f0885a}
+.kpi span{display:block;margin-top:6px;font-size:12.5px;color:#cfc9ba;line-height:1.35}
+.lead{max-width:var(--w);margin:0 auto;padding:34px 16px 0}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:var(--w);margin:0 auto;padding:44px 16px 80px}
+nav.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;font-size:13px;border-left:1px solid var(--rule)}
+nav.toc .h{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:0 0 8px 14px}
+nav.toc .h.ax{margin-top:16px;padding-top:10px;border-top:1px dashed var(--rule)}
+nav.toc a{display:block;padding:5px 10px 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none;line-height:1.35}
+nav.toc a.l3{padding-left:26px;font-size:12px;color:var(--ink-3);display:none}nav.toc a.l3.vis{display:block}
+nav.toc a.ax{color:var(--ink-3)}
+nav.toc a.on{border-left-color:var(--signal);color:var(--ink);font-weight:600}
+nav.toc a:hover{color:var(--signal)}
+article{min-width:0;font-size:16px;line-height:1.7}
+article h2{display:flex;align-items:baseline;gap:14px;font:700 clamp(24px,2.6vw,30px)/1.2 Georgia,serif;letter-spacing:-.015em;margin:64px 0 16px;padding-top:16px;border-top:2px solid var(--ink);scroll-margin-top:70px}
+article>h2:first-of-type,article .chart+h2{margin-top:0}
+article h2 .wnum{font:700 13px var(--mono);color:var(--signal);letter-spacing:.08em}
+article h3{font:700 19px/1.3 var(--display);margin:36px 0 10px;scroll-margin-top:70px;padding-left:12px;border-left:3px solid var(--rule)}
+article h4{font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:26px 0 8px;color:var(--ink-2)}
+article p,article li{color:var(--ink-2)}article strong{color:var(--ink)}
+article ol,article ul{padding-left:22px}article li{margin:8px 0}
+article ol li::marker{font:700 14px var(--mono);color:var(--signal)}
+article code{font:13.5px var(--mono);background:var(--paper-2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.injected{font-family:var(--sans)!important;border:1px solid var(--signal);background:var(--signal-soft);border-radius:12px;padding:6px 22px;margin:0 0 32px;font-size:15px}
+.bluf{border-left:4px solid var(--signal);padding:4px 20px;margin:0 0 28px;font-size:18px}
+img.fig{display:block;width:100%;height:auto;margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;background:#f6f5f1}
+blockquote{margin:20px 0;padding:14px 20px;border-left:4px solid var(--signal);background:var(--card);border-radius:0 10px 10px 0}
+.wtbl{margin:20px 0 28px}
+.tscroll{overflow:auto;max-height:78vh;border:1px solid var(--rule-2);border-radius:12px;background:var(--card);box-shadow:var(--shadow-1)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+thead th{position:sticky;top:0;z-index:1;background:var(--paper-2);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule)}
+td{padding:11px 14px;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2);overflow-wrap:break-word}
+tbody tr:hover td{background:var(--paper)}
+tbody tr:last-child td{border-bottom:0}
+table.dated td:first-child{white-space:nowrap}table.dated td:nth-child(2){min-width:170px}
+.tfilter{width:100%;max-width:340px;margin:0 0 10px;padding:9px 14px;border:1px solid var(--rule);border-radius:var(--pill);background:var(--card);color:var(--ink);font:14px var(--sans)}
+.wgrade,.tag,.sev{display:inline-block;font:700 11px var(--mono);padding:2px 8px;border-radius:5px;letter-spacing:.04em;white-space:nowrap}
+.wgrade.g-A{background:var(--ink);color:var(--paper)}.wgrade.g-B{background:var(--paper-2);color:var(--ink);border:1px solid var(--ink-3)}.wgrade.g-C{border:1px dashed var(--ink-3);color:var(--ink-2)}
+.tag{background:var(--paper-2);color:var(--ink)}.tag.t-EXP{background:var(--signal);color:var(--signal-ink)}.tag.t-SC{background:#6b4fbb;color:#fff}.tag.t-PI{background:#1f6f8b;color:#fff}.tag.t-OFF{background:#15140f;color:#f3f0e8}.tag.t-AUT{background:#7a6a2a;color:#fff}.tag.t-ID{background:#2f7a4f;color:#fff}
+.sev.s-crítica{background:var(--signal);color:var(--signal-ink)}.sev.s-alta{background:var(--ink);color:var(--paper)}
+a.cve{font:600 .92em var(--mono);text-decoration:none;border-bottom:1.5px solid var(--rule);white-space:nowrap}
+a.cve:hover{border-color:var(--signal);color:var(--signal)}
+a.cve.kev:after{content:"KEV";font:700 9px var(--mono);margin-left:4px;padding:1px 4px;border-radius:3px;background:var(--signal);color:var(--signal-ink);vertical-align:2px}
+.code{position:relative;margin:18px 0 26px;border-radius:12px;background:#15140f;color:#e8e4d8;overflow:hidden}
+.code pre{margin:0;padding:38px 18px 18px;overflow:auto;font:13px/1.6 var(--mono)}
+.code code{background:none;padding:0;color:inherit}
+.code .lang{position:absolute;top:10px;left:16px;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f0885a}
+.code .copy{position:absolute;top:8px;right:10px;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:transparent;color:#cfc9ba;border:1px solid #45423a;border-radius:6px;padding:4px 8px;cursor:pointer}
+.chart{margin:0 0 40px;padding:22px 24px 14px;background:var(--card);border:1px solid var(--rule-2);border-radius:14px;box-shadow:var(--shadow-1)}
+.chart figcaption{font-size:15px;color:var(--ink-2)}.chart figcaption b{font:700 26px var(--display);color:var(--signal);margin-right:6px}
+.chart svg{width:100%;height:auto;margin-top:8px}
+.chart .g{stroke:var(--rule-2)}.chart .m{font:11px var(--mono);fill:var(--ink-3);text-transform:uppercase}
+.chart .step{fill:none;stroke:var(--signal);stroke-width:2.5}
+.chart .pt circle{fill:var(--card);stroke:var(--signal);stroke-width:2.5}.chart .pt:hover circle{fill:var(--signal)}
+.chart .lbl{font:600 11.5px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}.chart .lbl .d{fill:var(--ink-3);font-weight:400}
+.chart .csrc{font-size:12px;color:var(--ink-3);margin:4px 0 0}
+.end{margin-top:80px;padding:28px;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+.end h3{margin:0 0 10px;font:700 18px var(--display);border:0;padding:0}.end .others a{display:block;margin:6px 0}
+@media (max-width:980px){.layout{grid-template-columns:1fr;gap:0}nav.toc{position:static;max-height:none;border:1px solid var(--rule-2);border-radius:12px;padding:12px 0;margin-bottom:28px;background:var(--card)}
+  .kjs.kj-first,.kjs.rest{grid-template-columns:1fr}.top .acts button:not(.keep){display:none}}
+@media (max-width:640px){.wtbl thead{display:none}.wtbl table,.wtbl tbody,.wtbl tr,.wtbl td{display:block}.wtbl tr{padding:10px 0;border-bottom:1px solid var(--rule)}.wtbl td{border:0;padding:4px 14px}.wtbl td:before{content:attr(data-label);display:block;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}.tscroll{max-height:none}.bluf-box{padding:16px 18px}.hero{padding-top:28px}}
+@media print{nav.toc a.l3{display:none}.top,.progress,nav.toc,.ctas,.tfilter,.copy,.end .others,.ax-o{display:none!important}.layout{display:block;padding:0}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tscroll{max-height:none;overflow:visible;box-shadow:none}article h2{break-before:page}tr,.code,.chart,.kj{break-inside:avoid}a.out:after{content:" (" attr(href) ")";font-size:9px;color:#666;word-break:break-all}td a.out:after,li a.out:after{content:none}table{font-size:9.5px;line-height:1.35}td{padding:5px 7px}thead th{position:static;padding:6px 7px;font-size:8.5px}article{font-size:12.5px;line-height:1.55}.kjs.kj-first,.kjs.rest{grid-template-columns:1fr 1fr}}
+"""
 
 TEMPLATE = """<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · LLMInjection</title>
-<meta name="description" content="{desc}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article">
+<title>@@TITLE@@ · LLMInjection</title>
+<meta name="description" content="@@DESC@@">
+<link rel="canonical" href="@@URL@@">
+<meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESC@@"><meta property="og:type" content="article">
+<meta property="og:url" content="@@URL@@"><meta property="og:site_name" content="LLMInjection"><meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="@@TITLE@@"><meta name="twitter:description" content="@@DESC@@">
 <link rel="stylesheet" href="../style.css">
-<style>
-:root{{--w:1240px}}
-body{{background:var(--paper)}}
-.progress{{position:fixed;top:0;left:0;height:3px;width:0;background:var(--signal);z-index:20}}
-.top{{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,calc((100% - var(--w))/2));background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule-2);font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}}
-.top a{{color:var(--ink-2);text-decoration:none}}.top a:hover{{color:var(--signal)}}
-.top .acts{{display:flex;gap:6px;flex-wrap:wrap}}
-.top button,.top a.dl,.btn{{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:8px 13px;border-radius:var(--pill);cursor:pointer;text-decoration:none;display:inline-block}}
-.top button:hover,.btn:hover{{border-color:var(--ink)}}
-.btn.primary{{background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}}
-.hero{{position:relative;overflow:hidden;background:#15140f;color:#f3f0e8;padding:64px max(16px,calc((100% - var(--w))/2)) 44px}}
-.hero:before{{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 88% -10%,rgba(240,136,90,.35),transparent 65%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 80px);pointer-events:none}}
-.hero>*{{position:relative}}
-.hero .wbar{{display:flex;justify-content:space-between;gap:12px;font:700 12px var(--mono);letter-spacing:.18em;border-bottom:1px solid rgba(243,240,232,.35);padding-bottom:12px;color:#cfc9ba}}
-.hero .wbar .tlp{{color:#f0885a}}
-.hero h1{{font:700 clamp(34px,5.6vw,68px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:28px 0 16px;max-width:20ch}}
-.hero .meta{{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--mono);color:#bdb8aa}}
-.hero .meta b{{color:#f3f0e8;font-weight:600}}
-.hero .ctas{{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}}
-.hero .btn{{background:transparent;color:#f3f0e8;border-color:rgba(243,240,232,.4)}}.hero .btn:hover{{border-color:#f0885a;color:#f0885a}}
-.hero .btn.primary{{background:#f0885a;color:#131210;border-color:#f0885a}}
-.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;margin-top:36px;background:rgba(243,240,232,.18);border:1px solid rgba(243,240,232,.18);border-radius:14px;overflow:hidden}}
-.kpi{{background:#1c1b17;padding:20px 22px}}
-.kpi b{{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--display);letter-spacing:-.03em;color:#f0885a}}
-.kpi span{{display:block;margin-top:8px;font-size:13.5px;color:#cfc9ba;line-height:1.4}}
-.layout{{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;max-width:var(--w);margin:0 auto;padding:40px 16px 80px}}
-nav.toc{{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;font-size:13px;border-left:1px solid var(--rule)}}
-nav.toc .h{{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:0 0 8px 14px}}
-nav.toc a{{display:block;padding:5px 10px 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none;line-height:1.35}}
-nav.toc a.l3{{padding-left:26px;font-size:12px;color:var(--ink-3)}}
-nav.toc a.on{{border-left-color:var(--signal);color:var(--ink);font-weight:600}}
-nav.toc a:hover{{color:var(--signal)}}
-article{{min-width:0;font-size:16.5px;line-height:1.7}}
-article h2{{display:flex;align-items:baseline;gap:14px;font:700 clamp(26px,3vw,34px)/1.15 Georgia,serif;letter-spacing:-.015em;margin:72px 0 18px;padding-top:18px;border-top:2px solid var(--ink);scroll-margin-top:70px}}
-article h2:first-of-type{{margin-top:0}}
-article h2 .wnum{{font:700 13px var(--mono);color:var(--signal);letter-spacing:.08em}}
-article h3{{font:700 20px/1.3 var(--display);margin:40px 0 10px;scroll-margin-top:70px}}
-article h4{{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:28px 0 8px}}
-article p,article li{{color:var(--ink-2)}}article strong{{color:var(--ink)}}
-article ol,article ul{{padding-left:22px}}article li{{margin:8px 0}}
-article ol li::marker{{font:700 14px var(--mono);color:var(--signal)}}
-article code{{font:13.5px var(--mono);background:var(--paper-2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}}
-.injected{{font-family:var(--sans)!important;border:1px solid var(--signal);background:var(--signal-soft);border-radius:12px;padding:6px 22px;margin:0 0 32px;font-size:15px}}
-.injected *{{font-family:inherit}}.injected code,.injected a.cve{{font-family:var(--mono)}}.injected:before{{content:"PROVENIÊNCIA E VERIFICAÇÃO";display:block;font:700 11px var(--mono);letter-spacing:.14em;color:var(--signal);margin:12px 0 -4px}}
-.bluf{{border-left:4px solid var(--signal);padding:4px 20px;margin:0 0 28px;font-size:18px}}
-img.fig{{display:block;width:100%;height:auto;margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;background:#f6f5f1}}
-blockquote{{margin:20px 0;padding:14px 20px;border-left:4px solid var(--signal);background:var(--card);border-radius:0 10px 10px 0}}
-.wtbl{{margin:20px 0 28px}}
-.tscroll{{overflow:auto;max-height:78vh;border:1px solid var(--rule-2);border-radius:12px;background:var(--card);box-shadow:var(--shadow-1)}}
-table{{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}}
-thead th{{position:sticky;top:0;z-index:1;background:var(--paper-2);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule)}}
-td{{padding:11px 14px;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2);overflow-wrap:break-word}}
-tbody tr:hover td{{background:var(--paper)}}
-tbody tr:last-child td{{border-bottom:0}}
-table.dated td:first-child{{white-space:nowrap}}table.dated td:nth-child(2){{min-width:170px}}
-.tfilter{{width:100%;max-width:340px;margin:0 0 10px;padding:9px 14px;border:1px solid var(--rule);border-radius:var(--pill);background:var(--card);color:var(--ink);font:14px var(--sans)}}
-.wgrade,.tag,.sev{{display:inline-block;font:700 11px var(--mono);padding:2px 8px;border-radius:5px;letter-spacing:.04em;white-space:nowrap}}
-.wgrade.g-A{{background:var(--ink);color:var(--paper)}}.wgrade.g-B{{background:var(--paper-2);color:var(--ink);border:1px solid var(--ink-3)}}.wgrade.g-C{{border:1px dashed var(--ink-3);color:var(--ink-2)}}
-.tag{{background:var(--paper-2);color:var(--ink)}}.tag.t-EXP{{background:var(--signal);color:var(--signal-ink)}}.tag.t-SC{{background:#6b4fbb;color:#fff}}.tag.t-PI{{background:#1f6f8b;color:#fff}}.tag.t-OFF{{background:#15140f;color:#f3f0e8}}.tag.t-AUT{{background:#7a6a2a;color:#fff}}.tag.t-ID{{background:#2f7a4f;color:#fff}}
-.sev.s-crítica{{background:var(--signal);color:var(--signal-ink)}}.sev.s-alta{{background:var(--ink);color:var(--paper)}}
-a.cve{{font:600 .92em var(--mono);text-decoration:none;border-bottom:1.5px solid var(--rule);white-space:nowrap}}
-a.cve:hover{{border-color:var(--signal);color:var(--signal)}}
-a.cve.kev:after{{content:"KEV";font:700 9px var(--mono);margin-left:4px;padding:1px 4px;border-radius:3px;background:var(--signal);color:var(--signal-ink);vertical-align:2px}}
-.code{{position:relative;margin:18px 0 26px;border-radius:12px;background:#15140f;color:#e8e4d8;overflow:hidden}}
-.code pre{{margin:0;padding:38px 18px 18px;overflow:auto;font:13px/1.6 var(--mono)}}
-.code code{{background:none;padding:0;color:inherit}}
-.code .lang{{position:absolute;top:10px;left:16px;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f0885a}}
-.code .copy{{position:absolute;top:8px;right:10px;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:transparent;color:#cfc9ba;border:1px solid #45423a;border-radius:6px;padding:4px 8px;cursor:pointer}}
-.chart{{margin:0 0 40px;padding:22px 24px 14px;background:var(--card);border:1px solid var(--rule-2);border-radius:14px;box-shadow:var(--shadow-1)}}
-.chart figcaption{{font-size:15px;color:var(--ink-2)}}.chart figcaption b{{font:700 26px var(--display);color:var(--signal);margin-right:6px}}
-.chart svg{{width:100%;height:auto;margin-top:8px}}
-.chart .g{{stroke:var(--rule-2)}}.chart .m{{font:11px var(--mono);fill:var(--ink-3);text-transform:uppercase}}
-.chart .step{{fill:none;stroke:var(--signal);stroke-width:2.5}}
-.chart .pt circle{{fill:var(--card);stroke:var(--signal);stroke-width:2.5}}.chart .pt:hover circle{{fill:var(--signal)}}
-.chart .lbl{{font:600 11.5px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}}.chart .lbl .d{{fill:var(--ink-3);font-weight:400}}
-.chart .csrc{{font-size:12px;color:var(--ink-3);margin:4px 0 0}}
-.end{{margin-top:80px;padding:28px;border:1px solid var(--rule);border-radius:14px;background:var(--card)}}
-.end h3{{margin:0 0 10px;font:700 18px var(--display)}}.end .others a{{display:block;margin:6px 0}}
-@media (max-width:980px){{.layout{{grid-template-columns:1fr;gap:0}}nav.toc{{position:static;max-height:none;border:1px solid var(--rule-2);border-radius:12px;padding:12px 0;margin-bottom:28px;background:var(--card)}}
-  .top .acts button:not(.keep){{display:none}}}}
-@media (max-width:640px){{thead{{display:none}}table,tbody,tr,td{{display:block}}tr{{padding:10px 0;border-bottom:1px solid var(--rule)}}td{{border:0;padding:4px 14px}}td:before{{content:attr(data-label);display:block;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}}.tscroll{{max-height:none}}}}
-@media print{{.top,.progress,nav.toc,.ctas,.tfilter,.copy,.end .others{{display:none!important}}.layout{{display:block;padding:0}}.hero{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.tscroll{{max-height:none;overflow:visible;box-shadow:none}}article h2{{break-before:page}}tr,.code,.chart{{break-inside:avoid}}a.out:after{{content:" (" attr(href) ")";font-size:9px;color:#666;word-break:break-all}}td a.out:after,li a.out:after{{content:none}}table{{font-size:9.5px;line-height:1.35}}td{{padding:5px 7px;overflow-wrap:break-word}}thead th{{position:static;padding:6px 7px;font-size:8.5px}}article{{font-size:12.5px;line-height:1.55}}article h2{{margin-top:0}}.kpis{{margin-top:18px}}.hero{{padding:36px 28px 26px}}}}
-</style>
+<style>@@CSS@@</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header class="top"><a href="../#tab=reports">← LLMInjection · Relatórios</a><div class="acts">{pdfbtn}<button type="button" class="keep" id="share">Copiar link</button><button type="button" id="theme">Tema</button></div></header>
-<section class="hero">
-  <div class="wbar"><span>LLMINJECTION / {kind_up}</span><span class="tlp">{tlp}</span></div>
-  <h1>{title}</h1>
-  <div class="meta"><span><b>{code}</b></span><span>Corte <b>{date}</b></span><span><b>{sections}</b> seções</span><span>Leitura de <b>{minutes} min</b></span></div>
-  <div class="ctas"><a class="btn primary" href="#conteudo">Ler o relatório</a>{graph}{pdfhero}<a class="btn" href="{github}" rel="noopener">Markdown no GitHub ↗</a></div>
-  <div class="kpis">{kpis}</div>
-</section>
-<div class="layout"><nav class="toc" aria-label="Sumário"><div class="h">Sumário</div>{toc}</nav>
-<article id="conteudo">{chart}{content}
-<section class="end"><h3>Como ler este material</h3><p>Graus de fonte A a E e níveis de confiança seguem a metodologia do repositório. CVEs sublinhados abrem o registro no Explorer; o selo KEV indica entrada confirmada no catálogo da CISA. Nenhuma seção traz payload ou cadeia de exploração reproduzível.</p><div class="others"><h3>Outros produtos</h3>{others}</div></section>
+<header class="top"><a href="../#tab=reports">← LLMInjection · Relatórios</a><div class="acts">@@PDFTOP@@<button type="button" class="keep" id="share">Copiar link</button><button type="button" id="theme">Tema</button></div></header>
+<header class="hero">
+  <div class="wbar"><span>LLMINJECTION / @@KIND_UP@@</span><span class="tlp">@@TLP@@</span></div>
+  <h1>@@TITLE@@</h1>
+  <div class="meta">@@META@@</div>
+  <div class="ctas">@@DL@@</div>
+  @@KPIS@@
+</header>
+<main>
+<div class="lead" id="lead">@@LEAD@@</div>
+<div class="layout"><nav class="toc" aria-label="Sumário"><div class="h">Sumário</div>@@TOC@@</nav>
+<article id="conteudo">@@CHART@@@@SECTIONS@@@@APPX@@
+<section class="end"><h3>Como ler este material</h3><p>Graus de fonte A a E e níveis de confiança seguem a metodologia do repositório; julgamentos usam a escala de probabilidade do ICD 203 e, separada dela, a confiança na evidência. CVEs sublinhados abrem o registro no Explorer; o selo KEV indica entrada confirmada no catálogo da CISA. Nenhuma seção traz payload ou cadeia de exploração reproduzível. <a href="../#tab=method">Método e confiança</a>.</p><div class="others"><h3>Outros produtos</h3>@@OTHERS@@</div></section>
 </article></div>
+</main>
 <script>
-(function(){{
-var p=document.getElementById("progress"),links=[].slice.call(document.querySelectorAll("nav.toc a")),heads=links.map(function(a){{return document.getElementById(a.getAttribute("href").slice(1))}});
-function onScroll(){{var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+"%";var cur=0;heads.forEach(function(el,i){{if(el&&el.getBoundingClientRect().top<120)cur=i}});links.forEach(function(a,i){{a.classList.toggle("on",i===cur)}})}}
-addEventListener("scroll",onScroll,{{passive:true}});onScroll();
-document.querySelectorAll(".tfilter").forEach(function(f){{f.addEventListener("input",function(){{var q=f.value.toLowerCase();f.parentNode.querySelectorAll("tbody tr").forEach(function(r){{r.hidden=q&&r.textContent.toLowerCase().indexOf(q)<0}})}})}});
-document.querySelectorAll("[data-copy]").forEach(function(b){{b.addEventListener("click",function(){{navigator.clipboard&&navigator.clipboard.writeText(b.parentNode.querySelector("code").textContent).then(function(){{b.textContent="Copiado"}})}})}});
-document.getElementById("share").onclick=function(e){{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(function(){{e.target.textContent="Copiado"}})}};
-var root=document.documentElement;try{{var s=localStorage.getItem("llmi-theme");if(s)root.dataset.theme=s}}catch(_){{}}
-document.getElementById("theme").onclick=function(){{var d=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);root.dataset.theme=d?"light":"dark";try{{localStorage.setItem("llmi-theme",root.dataset.theme)}}catch(_){{}}}};
-}})();
+(function(){
+var p=document.getElementById("progress"),links=[].slice.call(document.querySelectorAll("nav.toc a")),heads=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+"%";var cur=0;heads.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<120)cur=i});links.forEach(function(a,i){a.classList.toggle("on",i===cur)});var c=links[cur],sec=c&&(c.dataset.p||c.getAttribute("href").slice(1));links.forEach(function(a){if(a.dataset.p)a.classList.toggle("vis",a.dataset.p===sec)})}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+function reveal(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;for(var d=el;d;d=d.parentElement){if(d.tagName==="DETAILS")d.open=true}el.scrollIntoView()}
+addEventListener("hashchange",reveal);reveal();
+addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+document.querySelectorAll(".tfilter").forEach(function(f){f.addEventListener("input",function(){var q=f.value.toLowerCase();f.parentNode.querySelectorAll("tbody tr").forEach(function(r){r.hidden=q&&r.textContent.toLowerCase().indexOf(q)<0})})});
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText(b.parentNode.querySelector("code").textContent).then(function(){b.textContent="Copiado"})})});
+document.getElementById("share").onclick=function(e){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(function(){e.target.textContent="Copiado"})};
+var root=document.documentElement;try{var s=localStorage.getItem("llmi-theme");if(s)root.dataset.theme=s}catch(_){}
+document.getElementById("theme").onclick=function(){var d=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);root.dataset.theme=d?"light":"dark";try{localStorage.setItem("llmi-theme",root.dataset.theme)}catch(_){}};
+})();
 </script>
 </body>
 </html>
