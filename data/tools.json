@@ -47,14 +47,18 @@
     "kind": "agentic-offensive-framework",
     "origin": "Open-source fork of ARTEX 0.1.1, maintained under the AntiFox-AI GitHub organisation",
     "first_seen": "2026-10",
-    "summary": "Self-hosted, Chinese-language agentic pentest platform whose README calls it secondary development of ARTEX; tied by Arctic Wolf Labs (as read by the Cloud Security Alliance) to IIS and AWS intrusions.",
+    "summary": "AntiFox is a Chinese multi-agent autonomous pentest platform built from ARTEX 0.1.1 (AGPL-3.0, Go and Next.js, PostgreSQL, console on port 8787). Arctic Wolf Labs tied AntiFox instances on Alibaba Cloud to intrusions against IIS applications and AWS accounts: an ASPX web shell, configuration reads, API sweeps across many services and a successful GetSecretValue on a production secret. Version 2.3 adds defences against honeypots and against instructions planted by the target.",
     "source_ids": [
       "SRC-CSA-ANTIFOX",
       "SRC-BC-ANTIFOX",
-      "SRC-OFFENSIVE-AGENCY-TRACKER"
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+      "SRC-GH-ANTIFOX"
     ],
-    "dossier_slug": null,
-    "exposure_slug": null
+    "dossier_slug": "antifox",
+    "exposure_slug": null,
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
   },
   {
     "id": "TOOL-PENTAGI",
@@ -823,5 +827,346 @@
     "dossier_slug": null,
     "exposure_slug": null,
     "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-SCOPEWEAVER",
+    "type": "tool",
+    "name": "ScopeWeaver",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/cskwork/scopeweaver; license: AGPL-3.0; languages: Go, TypeScript. Dossier: data/tool-dossiers/scopeweaver.json (tier B).",
+    "summary": "ScopeWeaver is a standalone ARTEX derivative (commit 160fe13), with no GitHub fork link, an English-default interface and six locales. It keeps the norma SDK, the console on 8787, the recording proxy on 8788 and legacy 'artex' database and login defaults. SpyCloud saw a Russian-speaking operator use a ScopeWeaver instance to find entry points into payment systems passively. The tracker counts about 276 consoles as an ARTEX cluster.",
+    "source_ids": [
+      "SRC-GH-SCOPEWEAVER",
+      "SRC-GH-SCOPEWEAVER-SYNC",
+      "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ],
+    "dossier_slug": "scopeweaver",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "single-source",
+    "first_seen": "2026-10-02"
+  },
+  {
+    "id": "TOOL-PENTESTGPT",
+    "type": "tool",
+    "name": "PentestGPT",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/GreyDGL/PentestGPT; license: MIT; languages: Python. Dossier: data/tool-dossiers/pentestgpt.json (tier B).",
+    "summary": "PentestGPT is the USENIX Security 2024 pentest agent (MIT, Python). Version 1.0 drives Claude Code or Codex through a staged pipeline, and the legacy mode keeps the task tree with many providers. CrowdStrike reports a Spanish- and English-speaking operator who used a PentestGPT-derived harness, with a supervisor and an executor in Claude Code, against at least 15 Argentine healthcare entities, stealing credentials and medical records from at least one. Telemetry to Langfuse is on by default.",
+    "source_ids": [
+      "SRC-CROWDSTRIKE-AGENTIC-AI-CAMPAIGNS-2026-10",
+      "SRC-GH-PENTESTGPT"
+    ],
+    "dossier_slug": "pentestgpt",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "single-source",
+    "first_seen": "2023"
+  },
+  {
+    "id": "TOOL-CAI",
+    "type": "tool",
+    "name": "CAI (Cybersecurity AI)",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/aliasrobotics/cai; license: MIT plus research-only proprietary licence; languages: Python. Dossier: data/tool-dossiers/cai.json (tier B).",
+    "summary": "CAI is Alias Robotics' offensive and defensive security agent framework (Python, partly derived from openai-agents-python), released in April 2025 and archived on 2026-08-28 with no further fixes. The public cai-framework 0.5.10 package stays on PyPI and supports 300+ models through LiteLLM, with agents, handoffs, MCP and guardrails. The licence mixes MIT with a proprietary research-only licence. There is no evidence of malicious use; the risk is unmaintained offensive tooling that can still be installed.",
+    "source_ids": [
+      "SRC-GH-CAI"
+    ],
+    "dossier_slug": "cai",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found",
+    "first_seen": "2025-04"
+  },
+  {
+    "id": "TOOL-CYBER-AUTOAGENT",
+    "type": "tool",
+    "name": "Cyber-AutoAgent",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/westonbrown/Cyber-AutoAgent; license: MIT; languages: Python, TypeScript. Dossier: data/tool-dossiers/cyber-autoagent.json (tier B).",
+    "summary": "Cyber-AutoAgent is a Python autonomous pentest agent on the Strands framework, with a React terminal UI, Mem0 memory and Langfuse observability; it runs on AWS Bedrock, local Ollama or LiteLLM and calls nmap, sqlmap, nikto and tools it writes itself. The original was archived on 2025-11-29; the Cyber-AutoAgent-ng continuation is still active and adds MCP and per-finding verification. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-CYBER-AUTOAGENT",
+      "SRC-GH-CYBER-AUTOAGENT-NG"
+    ],
+    "dossier_slug": "cyber-autoagent",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found",
+    "first_seen": "2025"
+  },
+  {
+    "id": "TOOL-SHANNON",
+    "type": "tool",
+    "name": "Shannon",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/KeygraphHQ/shannon; license: AGPL-3.0; languages: Node.js (npm). Dossier: data/tool-dossiers/shannon.json (tier B).",
+    "summary": "Shannon is Keygraph's autonomous white-box pentester (AGPL-3.0, npm package): it reads the application's source code, combines it with live reconnaissance and sends exploitation agents to try real proofs of concept against the running application, with a browser and command line. It only reports what it could exploit and runs in CI. It is the most popular of this batch on GitHub (about 55k stars). There is no evidence of malicious use; it needs the target's source code.",
+    "source_ids": [
+      "SRC-GH-SHANNON"
+    ],
+    "dossier_slug": "shannon",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-RAPTOR",
+    "type": "tool",
+    "name": "RAPTOR",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/gadievron/raptor; license: MIT; languages: Python. Dossier: data/tool-dossiers/raptor.json (tier B).",
+    "summary": "RAPTOR is a security research framework on top of Claude Code (MIT, Python, v3.1.0) that chains static analysis (Semgrep, CodeQL), binary analysis, fuzzing, exploitability validation, PoC and patch generation, SCA and web testing. It ships its own sandbox (namespaces, Landlock, seccomp) and proxy-allowlisted egress. There is no evidence of malicious use; PoC generation is the capability with the most dual-use risk.",
+    "source_ids": [
+      "SRC-GH-RAPTOR"
+    ],
+    "dossier_slug": "raptor",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found",
+    "first_seen": "2025"
+  },
+  {
+    "id": "TOOL-CAIN-AGENT",
+    "type": "tool",
+    "name": "cain-agent",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/cdxiaodong/cain-agent; license: Apache-2.0; languages: Python, TypeScript. Dossier: data/tool-dossiers/cain-agent.json (tier B).",
+    "summary": "cain-agent (cdxiaodong, Apache-2.0) is a Python pentest agent on the Claude Agent SDK, with an alternative 'pi' backend for OpenAI, Gemini, DeepSeek and OpenRouter. A deterministic orchestrator runs recon, test and report stages; a PreToolUse hook blocks targets outside scope.yaml and the toolchain rejects write, exploit and persist operations. It has a cloud module (storage and IAM checks across AWS, Azure, GCP and Chinese clouds, metadata SSRF). There is no evidence of malicious use; the last commit seen is from 2026-10-14.",
+    "source_ids": [
+      "SRC-GH-CAIN-AGENT",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "SRC-OPSWAT-AOF-2026-12",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ],
+    "dossier_slug": "cain-agent",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-CYBER-HARNESS",
+    "type": "tool",
+    "name": "cyber-harness",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/chainreactors/cyber-harness; license: AGPL-3.0; languages: Go. Dossier: data/tool-dossiers/cyber-harness.json (tier B).",
+    "summary": "cyber-harness (chainreactors, AGPL-3.0) is a single-binary Go agent harness that assembles model reasoning, tools and observation through extensions. It has three entry points: cyber-scan (scanning, proxy routing, passive recon, crawling, browser), cyber-audit (source and binary audits) and a web hub (127.0.0.1:8080, token) that coordinates distributed execution nodes started by a one-line command. There is no evidence of malicious use. GitGuardian found exposed pages carrying the 'cyber-theme' marker.",
+    "source_ids": [
+      "SRC-GH-CYBER-HARNESS",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "SRC-OPSWAT-AOF-2026-12",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ],
+    "dossier_slug": "cyber-harness",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-CYBERMES",
+    "type": "tool",
+    "name": "Cybermes",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/Zyrexnn/Cybermes; license: Apache-2.0; languages: Go, Python. Dossier: data/tool-dossiers/cybermes.json (tier B).",
+    "summary": "Cybermes (Zyrexnn) is a bug bounty and offensive security framework with two modes: an autonomous CLI on Hermes Agent that plans, runs tools and writes PoCs and reports, and a Go MCP server (cybermes-mcp, via npx) that hands the tools to external clients such as Claude Desktop and Cursor. It ships 200+ playbooks, a 48-pattern secret scanner and, per GitGuardian, GitHub code-search dorks and read-only credential validators. It has a scope.yaml and a Telegram gateway. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-CYBERMES",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "SRC-OPSWAT-AOF-2026-12",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+      "SRC-CSN-CYBERMES-2026-08"
+    ],
+    "dossier_slug": "cybermes",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-DARKMOON",
+    "type": "tool",
+    "name": "DarkMoon",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/ASCIT31/Dark-Moon; license: AGPL-3.0; languages: not stated in README. Dossier: data/tool-dossiers/darkmoon.json (tier B).",
+    "summary": "DarkMoon (ASCIT31, AGPL-3.0) is a self-hosted autonomous pentest platform: OpenCode orchestrates 50 specialist agents across web, cloud, Active Directory and CI/CD, which act only through an MCP server with a tool allowlist over a container with 140+ tools. The container runs with host networking, NET_RAW, NET_ADMIN and the Docker socket, and its own docs say scope is an instruction, not isolation. It matters because the NCSC names it among agentic tools linked to recent attacks, without detail. Judgment: hostile use mentioned by an A source, not demonstrated.",
+    "source_ids": [
+      "SRC-GH-DARKMOON",
+      "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "SRC-OPSWAT-AOF-2026-12",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ],
+    "dossier_slug": "darkmoon",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "single-source"
+  },
+  {
+    "id": "TOOL-DEADEND-CLI",
+    "type": "tool",
+    "name": "Deadend CLI",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/straylabs-ai/deadend-cli; license: AGPL-3.0; languages: Python, TypeScript. Dossier: data/tool-dossiers/deadend-cli.json (tier B).",
+    "summary": "Deadend CLI (straylabs-ai, AGPL-3.0) is a self-hosted autonomous web-app pentest agent: a supervisor coordinates HTTP, shell and Python subagents under a confidence-based policy, with LiteLLM, a WebAssembly sandbox, Playwright and Docker-isolated shell. It has a 'hacker' mode with approvals and an autonomous 'yolo' mode. The README reports about 80% on the XBOW benchmark with Kimi K2.5 and says no release has shipped for months; the last commit seen is from 2026-08-07. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-DEADEND-CLI",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "SRC-OPSWAT-AOF-2026-12",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ],
+    "dossier_slug": "deadend-cli",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-H-PENTEST",
+    "type": "tool",
+    "name": "H-Pentest",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/hexian2001/H-Pentest; license: MIT; languages: Python, TypeScript. Dossier: data/tool-dossiers/h-pentest.json (tier B).",
+    "summary": "H-Pentest 2.0 (hexian2001, MIT) is an AI pentest platform on FastAPI and Vue: meta, strategic and report supervisors coordinate a ReAct worker and a 'Payload Master', with a RAG knowledge base of web techniques, Nuclei, a Kali container (root) and a disposable Python sandbox. It has an aggressive CTF mode that submits flags on its own and a cautious RealWorld mode. The README describes no authentication for the UI (5173) or the API (8000). There is no evidence of malicious use; the project has been idle since 2025-12-11.",
+    "source_ids": [
+      "SRC-GH-H-PENTEST",
+      "SRC-OPSWAT-AOF-2026-12"
+    ],
+    "dossier_slug": "h-pentest",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-NEBULA",
+    "type": "tool",
+    "name": "Nebula",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/berylliumsec/nebula; license: BSD-2-Clause; languages: Python, TypeScript, Rust. Dossier: data/tool-dossiers/nebula.json (tier B).",
+    "summary": "Nebula (berylliumsec, BSD-2-Clause) is a security research harness with a desktop app (Tauri), an iPhone app and a terminal client: a 'Butler' supervisor directs main agents and subagents that run Kali tools in containers or on the host, with a scope-gated browser and intercepting proxy. It accepts Codex, Claude and Grok as harnesses and many providers, including local ones. Scope is decided deterministically outside the model, but new projects default to Host mode with no approvals and no scope enforcement. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-NEBULA",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "SRC-OPSWAT-AOF-2026-12",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ],
+    "dossier_slug": "nebula",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-PENTEST-COPILOT",
+    "type": "tool",
+    "name": "Pentest Copilot",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/bugbasesecurity/pentest-copilot; license: MIT; languages: TypeScript. Dossier: data/tool-dossiers/pentest-copilot.json (tier B).",
+    "summary": "Pentest Copilot (bugbasesecurity) is a web workbench where an LLM agent runs commands on a Kali box, reads the output and iterates, up to 25 steps per turn, with 16 tools: shell, Python, subagents, Burp Suite, browser automation and VPN. It also exposes a local MCP endpoint whose bearer token gives full control of the attack box. Destructive commands require approval. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-PENTEST-COPILOT",
+      "SRC-OPSWAT-AOF-2026-12"
+    ],
+    "dossier_slug": "pentest-copilot",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-PENTEST-HARNESS",
+    "type": "tool",
+    "name": "Pentest Harness",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/S1N6H/pentest-harness; license: MIT; languages: JavaScript/TypeScript (Node.js). Dossier: data/tool-dossiers/pentest-harness.json (tier B).",
+    "summary": "Pentest Harness (S1N6H) is a TypeScript agent harness on the Cordis plugin architecture, with a web UI on 127.0.0.1:2323, shell, filesystem, web research, subagent and background-job tools, and a 'Pentest Mode' for authorised engagements. It accepts any model API. The README is short and describes no scope controls. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-PENTEST-HARNESS",
+      "SRC-OPSWAT-AOF-2026-12"
+    ],
+    "dossier_slug": "pentest-harness",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-PENTESTAGENT",
+    "type": "tool",
+    "name": "PentestAgent",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/GH05TCREW/pentestagent; license: MIT; languages: Python. Dossier: data/tool-dossiers/pentestagent.json (tier B).",
+    "summary": "PentestAgent (GH05TCREW) is a Python framework with a TUI, assisted, autonomous and multi-agent 'crew' modes, black-box testing playbooks and Docker images with Kali (metasploit, sqlmap, hydra). The agent can spawn copies of itself as child MCP servers, and PentestAgent itself can run as a stdio or SSE MCP server that binds 0.0.0.0:8080 by default. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-PENTESTAGENT",
+      "SRC-OPSWAT-AOF-2026-12"
+    ],
+    "dossier_slug": "pentestagent",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-PENTESTERFLOW",
+    "type": "tool",
+    "name": "PentesterFlow",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/PentesterFlow/agent; license: Apache-2.0; languages: JavaScript/TypeScript (Node.js). Dossier: data/tool-dossiers/pentesterflow.json (tier B).",
+    "summary": "PentesterFlow is a terminal CLI (Bun binaries for macOS, Linux and Windows) that connects local or hosted models to shell, HTTP, Burp and browser capture, with skills for IDOR, SSRF, SSTI, JWT and other classes. Sensitive actions require approval by default, but a 'yolo' auto-approve mode exists. It keeps a memory of lessons across engagements. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-PENTESTERFLOW",
+      "SRC-OPSWAT-AOF-2026-12",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ],
+    "dossier_slug": "pentesterflow",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-VIGILO",
+    "type": "tool",
+    "name": "Vigilo",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/certeu/vigilo; license: EUPL-1.2; languages: Python. Dossier: data/tool-dossiers/vigilo.json (tier B).",
+    "summary": "Vigilo is CERT-EU's platform, released on 2026-11-13 under EUPL-1.2, in which LLM agents review code (white-box, proving findings against a running copy and writing patches) or assess a running application (grey-box). In grey-box mode the engine, not the model, enforces scope, IP policy and blocks destructive methods. It is an example of authorised use, not a threat. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-VIGILO",
+      "SRC-CERTEU-VIGILO-2026-11",
+      "SRC-OPSWAT-AOF-2026-12"
+    ],
+    "dossier_slug": "vigilo",
+    "exposure_slug": null,
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-HALBERDSTRIKE",
+    "type": "tool",
+    "name": "HalberdStrike",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/kuaiyelink/HalberdStrike; license: GPL-3.0; languages: Python. Dossier: data/tool-dossiers/halberdstrike.json (tier A).",
+    "summary": "HalberdStrike (kuaiyelink, GPLv3) is a Python tool derived from PenTestGPT with three LLM modules (reasoning, generation, parsing), a task tree and a Flask dashboard. Acronis documented the BOSSAI operator using it as a scanning layer in at least 20 projects, including a Taiwanese emergency-services portal, with scope enforcement disabled and all risk tiers auto-approved. Its reports fed other agents for exploitation. Many findings were false.",
+    "source_ids": [
+      "SRC-GH-HALBERDSTRIKE",
+      "SRC-ACRONIS-BOSSAI-2026-11",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ],
+    "dossier_slug": "halberdstrike",
+    "exposure_slug": null,
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
+  },
+  {
+    "id": "TOOL-VILLAGER",
+    "type": "tool",
+    "name": "Villager (Cyberspike Villager)",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project package https://pypi.org/project/villager/; license: not stated; languages: Python. Dossier: data/tool-dossiers/villager.json (tier C).",
+    "summary": "Villager is an AI pentest framework attributed to Cyberspike, published on PyPI on 2025-07-23 (19 versions up to 2025-09-15) and described by Straiker as an MCP client that joins Kali tools to DeepSeek models, with ephemeral Kali containers. It had about 10,000 downloads in two months. Straiker claims in-the-wild use but documents no intrusion. The AsyncRAT link concerns the company's RAT suite, not Villager. Judgement: plausible risk, use not proven.",
+    "source_ids": [
+      "SRC-PYPI-VILLAGER",
+      "SRC-STRAIKER-VILLAGER-2025-09",
+      "SRC-ARXIV-2612-11607-AOF-TIMELINE"
+    ],
+    "dossier_slug": "villager",
+    "exposure_slug": null,
+    "tier": "C",
+    "malicious_use_evidence": "single-source"
   }
 ]

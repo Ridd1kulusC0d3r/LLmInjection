@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "slug": "antifox",
+    "name": "AntiFox",
+    "tool_id": "TOOL-ANTIFOX",
+    "hub_id": "HUB-ARTEX",
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "confirmada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README chinês e LICENSE do AntiFox-AI/antifox e o pacote de alertas da Arctic Wolf Labs de 10/11 no repositório wolf-tools. Fatos de exposição, certificado e user agents vêm da página ARTEX do rastreador, já usada no dossiê artex. O README da campanha CAMPAIGN-ANTIFOX-AWS-IIS dizia que o original da Arctic Wolf não fora lido; agora foi. A Arctic Wolf ressalva que IPs de nuvem podem ser reatribuídos ou compartilhados. Nada foi executado."
+  },
+  "bluf_pt": "AntiFox é uma plataforma chinesa de pentest autônomo multiagente, desenvolvida a partir do ARTEX 0.1.1 (AGPL-3.0, Go e Next.js, PostgreSQL, console na porta 8787). A Arctic Wolf Labs ligou instâncias AntiFox na Alibaba Cloud a intrusões contra aplicações IIS e contas AWS: web shell ASPX, leitura de configuração, varredura de APIs em muitos serviços e um GetSecretValue bem-sucedido num segredo de produção. A v2.3 traz defesas contra honeypots e contra instruções plantadas pelo alvo.",
+  "bluf_en": "AntiFox is a Chinese multi-agent autonomous pentest platform built from ARTEX 0.1.1 (AGPL-3.0, Go and Next.js, PostgreSQL, console on port 8787). Arctic Wolf Labs tied AntiFox instances on Alibaba Cloud to intrusions against IIS applications and AWS accounts: an ASPX web shell, configuration reads, API sweeps across many services and a successful GetSecretValue on a production secret. Version 2.3 adds defences against honeypots and against instructions planted by the target.",
+  "identity": {
+    "aliases": [
+      "antifox",
+      "AntiFox AI 自主渗透测试平台"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/AntiFox-AI/antifox",
+        "kind": "repo"
+      },
+      {
+        "url": "ghcr.io/antifox-ai/antifox",
+        "kind": "image"
+      },
+      {
+        "url": "ghcr.io/antifox-ai/antifox-kali",
+        "kind": "image"
+      },
+      {
+        "url": "https://github.com/Autumn-27",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Go",
+      "TypeScript (Next.js)",
+      "Python (relatórios .docx)"
+    ],
+    "first_seen": "2026-10",
+    "last_activity": "",
+    "maintainer": "AntiFox-AI (organização no GitHub); base declarada: ARTEX de Autumn-27",
+    "status": "ativo (README na v2.3; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 1100,
+      "forks": 684,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub mostra '1.1k' estrelas e 33 commits na main; a OPSWAT registrou 969 estrelas em 30/11–01/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-10",
+        "event": "Arctic Wolf Labs publica o pacote de alertas sobre intrusões com AntiFox hospedado na Alibaba Cloud.",
+        "source_ids": [
+          "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-12",
+        "event": "Nota de pesquisa da Cloud Security Alliance resume o caso e o chama de fork do ARTEX.",
+        "source_ids": [
+          "SRC-CSA-ANTIFOX"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Arctic Wolf cita AntiFox em uma das intrusões do relatório amplo sobre frameworks agênticos.",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "event": "SpyCloud lista AntiFox entre os forks do ARTEX vistos em instâncias expostas desde o início de novembro.",
+        "source_ids": [
+          "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inventaria AntiFox como plataforma; diz que ARTEX e AntiFox são cerca de dois terços das observações de exposição.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "event": "Sekoia AI Threat Watch soma 12 entradas sobre AntiFox (10/11 a 20/12).",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "ghcr.io/antifox-ai/antifox",
+        "note": "imagem principal; o README cita espelho no Docker Hub (antifoxai/antifox)"
+      },
+      {
+        "kind": "image",
+        "name": "ghcr.io/antifox-ai/antifox-kali",
+        "note": "sandbox descartável do modo antihoneypot, baixado no primeiro uso"
+      },
+      {
+        "kind": "repo",
+        "name": "ARTEX (Autumn-27) v0.1.1",
+        "note": "base declarada; o README diz que segue o upstream desde então"
+      },
+      {
+        "kind": "community",
+        "name": "conta oficial no WeChat",
+        "note": "divulgada no README para relatos de uso e novidades"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Guia de hunting 'ARTEX, AntiFox and PentAGI' publicado no X por praticante",
+        "where": "Sekoia AI Threat Watch",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "backend Go monolítico com Next.js embutido (go:embed)",
+      "PostgreSQL com pgvector (RAG global e por tarefa)",
+      "planner, workers ×N e mainagent",
+      "grafo de ativos global e grafo de exploração por tarefa",
+      "proxy MITM que grava todo o tráfego",
+      "interceptação HITL por regras",
+      "sandbox Kali descartável com egresso travado (opcional, v2.3)",
+      "relatório .docx via python-docx"
+    ],
+    "models_providers": [
+      "Anthropic (ANTHROPIC_API_KEY)",
+      "OpenAI (OPENAI_API_KEY)",
+      "configurável na página de LLM da interface"
+    ],
+    "agent_design": "multiagente orientado a eventos: o planner é o único que gera intents, workers executam uma intent cada e gravam de volta, o mainagent é a interface humana",
+    "tool_surface": [
+      "extensões MCP e skills (herdadas do ARTEX)",
+      "requisições HTTP gravadas pelo proxy MITM",
+      "contêiner Kali no modo antihoneypot"
+    ],
+    "default_ports": [
+      "8787 (console e API)"
+    ],
+    "auth_model": "Senha do administrador criada em /setup no primeiro acesso; API com JWT; RBAC com papéis customizáveis e auditoria de login (README).",
+    "deployment": [
+      "Docker Compose",
+      "binários pré-compilados (Linux, macOS, Windows)",
+      "build do código-fonte"
+    ],
+    "notes": "O README manda abrir a 8787 no grupo de segurança da nuvem ou pôr um proxy reverso ao instalar em VPS. A atualização em um clique baixa releases do GitHub com verificação SHA256. A 'separação de origem', sempre ligada, trata todo conteúdo do alvo como dado e assina os comandos de controle da plataforma."
+  },
+  "artefacts": [
+    {
+      "kind": "port",
+      "value": "8787/tcp (console)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-ANTIFOX",
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "cert",
+      "value": "autoassinado com organização AntiFox e CN igual ao IP",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "antifox-enrich e antifox/1.0",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "w3wp.exe cria web shell ASPX e abre cmd ou PowerShell; arquivos de configuração e log copiados para pasta de upload acessível pela web",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "kind": "cloud-log",
+      "value": "uma origem troca de chaves, usuários ou papéis e gera centenas de chamadas List/Get/Describe em cerca de 30 minutos, a maioria negada, até um GetSecretValue",
+      "where": "nuvem",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "kind": "image",
+      "value": "ghcr.io/antifox-ai/antifox, ghcr.io/antifox-ai/antifox-kali, antifoxai/antifox",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ANTIFOX"
+      ]
+    }
+  ],
+  "exposure_notes": "AntiFox não tem entrada própria em data/exposure: o rastreador conta seus consoles dentro do ARTEX, e o certificado com organização AntiFox é uma das pistas. A OPSWAT diz que ARTEX e AntiFox somam cerca de dois terços das observações de exposição e avisa que isso é infraestrutura observada, não adoção maliciosa. Consoles atrás de proxy reverso aparecem em 443 ou 80.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "CAMPAIGN-ANTIFOX-AWS-IIS",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+          "SRC-CSA-ANTIFOX"
+        ]
+      },
+      {
+        "ref": "INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      }
+    ],
+    "motivations": [
+      "roubo de credenciais e segredos de nuvem"
+    ],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "A Arctic Wolf Labs atribui a interfaces AntiFox na Alibaba Cloud intrusões que partiram de aplicações IIS expostas ou de credenciais AWS válidas obtidas por meio desconhecido e chegaram a segredos de produção. O relatório não nomeia operador, setor nem região das vítimas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Operadores de instâncias AntiFox autohospedadas, sem nome nem nexo nas fontes.",
+      "refs": [
+        "CAMPAIGN-ANTIFOX-AWS-IIS"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Pentest multiagente herdado do ARTEX, com gravação de tráfego e relatório; nas intrusões, web shell, leitura de configuração e varredura ampla de APIs AWS.",
+      "refs": [
+        "TOOL-ANTIFOX"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-ANTIFOX",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Interfaces AntiFox na Alibaba Cloud; a Arctic Wolf avisa que IPs de nuvem podem ser reatribuídos ou compartilhados.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Aplicações IIS expostas e contas AWS (IAM, EC2, S3, Lambda, Secrets Manager, KMS, RDS, Bedrock); setores e regiões não informados.",
+      "refs": [
+        "CAMPAIGN-ANTIFOX-AWS-IIS"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "socio_political": "Ferramenta publicada como pentest autorizado, com aviso legal no README; uso criminoso por operadores não identificados.",
+    "technological": "Go, Next.js, PostgreSQL e pgvector, proxy MITM, MCP e skills, contêiner Kali."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Comprometimento de aplicação IIS exposta; vulnerabilidade não identificada.",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Uso de credencial AWS válida obtida por meio desconhecido e de papel de instância EC2.",
+      "attack": [
+        "T1078.004"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "phase": "persistence",
+      "text": "Web shell ASPX gravado pelo processo do IIS.",
+      "attack": [
+        "T1505.003"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Comandos de sistema via cmd e PowerShell a partir do w3wp.exe.",
+      "attack": [
+        "T1059.001",
+        "T1059.003"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Leitura de strings de conexão na configuração da aplicação e tentativa de login no banco de produção.",
+      "attack": [
+        "T1552.001"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Descoberta de identidade, permissões e serviços AWS em rajada, com a maioria das chamadas negada.",
+      "attack": [
+        "T1087.004",
+        "T1526"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "GetSecretValue bem-sucedido num segredo de produção.",
+      "attack": [
+        "T1555.006"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    },
+    {
+      "phase": "collection",
+      "text": "Cópia de configuração e logs para pasta de upload; GetObject, CopyObject e DeleteObject em buckets S3.",
+      "attack": [
+        "T1074.001",
+        "T1530"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa AntiFox contra aplicação web exposta e segue para a nuvem com credenciais achadas na configuração.",
+        "preconditions": "Aplicação com falha de upload ou processamento de dados; credenciais de nuvem ou banco em arquivo de configuração.",
+        "impact": "Acesso a segredos de produção e a dados em S3 em minutos.",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "IMDSv2 e menor privilégio nas identidades de aplicação",
+          "Alerta de GetSecretValue vindo de infraestrutura desconhecida (DET-AI-047)",
+          "Monitorar w3wp.exe gerando shells e arquivos de script novos em pastas de upload (DET-AI-053)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à internet deixa terceiros verem alvos, achados, tráfego gravado e chaves de provedor LLM.",
+        "stride": "I",
+        "mitigation": "Ligar a 8787 só em loopback, VPN ou túnel; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso ou firewall) e aprovação humana antes de exploração."
+      },
+      {
+        "risk": "Sem trilha de auditoria externa não se reconstrói o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código, documentação) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 e DET-AI-064 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e das credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um processo do IIS grava script em pasta de upload e logo abre cmd ou PowerShell.",
+      "data_sources": [
+        "EDR",
+        "logs do IIS",
+        "monitoramento de arquivos"
+      ],
+      "logic": "w3wp.exe criando .aspx ou similar em diretório gravável por usuário, seguido de processo filho de shell e leitura de web.config por classes .NET de configuração.",
+      "existing_detections": [
+        "DET-AI-053"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Implantações legítimas e plugins de CMS; confirmar com o dono da aplicação."
+    },
+    {
+      "hypothesis": "Uma identidade de nuvem varre muitos serviços em minutos, quase tudo negado, e um GetSecretValue passa.",
+      "data_sources": [
+        "CloudTrail (gestão e dados de S3)",
+        "GuardDuty"
+      ],
+      "logic": "Mesma origem com várias chaves ou papéis em janela curta; ASN de hospedagem novo para a identidade; sucesso após rajada de negativas.",
+      "existing_detections": [
+        "DET-AI-046",
+        "DET-AI-047"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Ferramentas de inventário e CSPM; checar o ASN e o agente de usuário do SDK."
+    },
+    {
+      "hypothesis": "Há um console AntiFox na nossa rede ou nuvem fora de engajamento aprovado.",
+      "data_sources": [
+        "varredura de ativos",
+        "certificados TLS",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar a 8787, certificado autoassinado com organização AntiFox e as imagens antifox/antifox-kali; instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Equipes de pentest e laboratórios de pesquisa."
+    },
+    {
+      "hypothesis": "Um agente da família ARTEX/AntiFox sonda nossas aplicações.",
+      "data_sources": [
+        "logs de WAF e proxy reverso"
+      ],
+      "logic": "User agents antifox-enrich e antifox/1.0; correlacionar com rajadas de requisições da mesma origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pentests contratados; versões novas podem trocar o user agent."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "AntiFox foi usado em intrusões reais contra aplicações IIS e contas AWS.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "Relatório primário da Arctic Wolf com cadeia de eventos detalhada; a ligação à ferramenta passa por IPs de nuvem que podem ser reatribuídos.",
+      "source_ids": [
+        "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+        "SRC-CSA-ANTIFOX"
+      ]
+    },
+    {
+      "statement": "As contagens públicas de exposição subestimam o AntiFox porque o somam ao ARTEX.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Rastreador e OPSWAT agregam AntiFox ao ARTEX; não há série própria.",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12",
+        "SRC-OPSWAT-AOF-2026-12"
+      ]
+    },
+    {
+      "statement": "As defesas antihoneypot da v2.3 reduzem o valor de iscas simples contra operadores AntiFox.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "Capacidade documentada no README; não há relato de efeito em campo.",
+      "source_ids": [
+        "SRC-GH-ANTIFOX"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Vulnerabilidade de entrada nas aplicações IIS.",
+      "pir": "Qual falha de upload ou processamento foi explorada e há CVE?"
+    },
+    {
+      "gap": "Setores e regiões das vítimas.",
+      "pir": "Houve vítimas na América Latina ou no Brasil?"
+    },
+    {
+      "gap": "Atividade do repositório.",
+      "pir": "Qual a data do último commit e da última release?"
+    },
+    {
+      "gap": "Efeito da camada antihoneypot.",
+      "pir": "Instâncias AntiFox evitam honeypots como ArtexPot na prática?"
+    }
+  ],
+  "source_ids": [
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+    "SRC-ARCTICWOLF-ANTIFOX-2026-11",
+    "SRC-CSA-ANTIFOX",
+    "SRC-GH-ANTIFOX",
+    "SRC-OA-AGENT-ARTEX-2026-12",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+  ]
+}

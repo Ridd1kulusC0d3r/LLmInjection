@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "slug": "cybermes",
+    "name": "Cybermes",
+    "tool_id": "TOOL-CYBERMES",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "harness agêntico de bug bounty (agente externo)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README lido no original em 2026-12-21; datas pela página de commits. Divergência de licença: a imprensa (ago/2026) citou PolyForm Noncommercial; o README atual diz Apache-2.0. Nada executado."
+  },
+  "bluf_pt": "Cybermes (Zyrexnn) é um framework de bug bounty e segurança ofensiva com dois modos: um CLI autônomo sobre o Hermes Agent, que planeja, roda ferramentas e escreve PoCs e relatórios, e um servidor MCP em Go (cybermes-mcp, via npx) que dá as ferramentas a clientes externos como Claude Desktop e Cursor. Traz mais de 200 playbooks, scanner de segredos com 48 padrões e, segundo GitGuardian, dorks de busca de código do GitHub e validadores de credenciais somente leitura. Tem scope.yaml e gateway de Telegram. Não há evidência de uso malicioso.",
+  "bluf_en": "Cybermes (Zyrexnn) is a bug bounty and offensive security framework with two modes: an autonomous CLI on Hermes Agent that plans, runs tools and writes PoCs and reports, and a Go MCP server (cybermes-mcp, via npx) that hands the tools to external clients such as Claude Desktop and Cursor. It ships 200+ playbooks, a 48-pattern secret scanner and, per GitGuardian, GitHub code-search dorks and read-only credential validators. It has a scope.yaml and a Telegram gateway. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "cybermes-mcp"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/Zyrexnn/Cybermes",
+        "kind": "repo"
+      },
+      {
+        "url": "cybermes-mcp",
+        "kind": "npm"
+      }
+    ],
+    "license": "Apache-2.0 (README atual; PolyForm Noncommercial 1.0.0 segundo a imprensa em 2026-08)",
+    "language": [
+      "Go",
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-11-26",
+    "maintainer": "Zyrexnn (handle)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 1100,
+      "forks": 192,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21; página mostra 1.1k; GitGuardian registrou 1.0k e OPSWAT 1.078 em 30/11-01/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-08",
+        "event": "Imprensa descreve a versão 2.0.0, reescrita de Python para Go, sob licença PolyForm Noncommercial.",
+        "source_ids": [
+          "SRC-CSN-CYBERMES-2026-08"
+        ]
+      },
+      {
+        "date": "2026-11-09",
+        "event": "GitGuardian classifica como harness com caça a segredos 'provisionada'.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "event": "Último commit visto na página de commits.",
+        "source_ids": [
+          "SRC-GH-CYBERMES"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inclui Cybermes como harness de agente externo sobre o Hermes Agent.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "agent",
+        "name": "Hermes Agent",
+        "note": "motor do modo CLI autônomo (TOOL-HERMES-AGENT)"
+      },
+      {
+        "kind": "mcp",
+        "name": "cybermes-mcp",
+        "note": "servidor JSON-RPC stdio em Go distribuído por npm, com auto-instalador para clientes de IA"
+      },
+      {
+        "kind": "gateway",
+        "name": "Telegram",
+        "note": "avaliações remotas por bot"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Listado como harness sobre agente de código, sem uso malicioso relatado",
+        "where": "Sekoia AI Threat Watch",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "CLI autônomo sobre Hermes Agent",
+      "cybermes-mcp",
+      "smart_pipe (filtro de saída)",
+      "secret_scan",
+      "search_knowledge (playbooks offline)",
+      "aggregate_reports",
+      "tools/doctor.py e tools/generate_pdf.py",
+      "skills/ (200+ playbooks)",
+      "app vulnerável de teste"
+    ],
+    "models_providers": [
+      "não especificado no README; cita Claude e GPT como exemplos e clientes MCP como Gemini/Antigravity, Claude Desktop e Cursor"
+    ],
+    "agent_design": "agente único (Hermes) no modo CLI; no modo MCP o raciocínio fica no cliente externo",
+    "tool_surface": [
+      "subfinder",
+      "httpx",
+      "katana",
+      "ffuf",
+      "nuclei",
+      "sqlmap",
+      "secret_scan (48 padrões)",
+      "validadores de credenciais somente leitura (GitGuardian)"
+    ],
+    "default_ports": [
+      "8888 (app vulnerável de teste, loopback)"
+    ],
+    "auth_model": "Chaves de API em .env; o README não descreve autenticação do servidor MCP nem do gateway de Telegram.",
+    "deployment": [
+      "npx/npm (cybermes-mcp)",
+      "setup.sh e setup_windows.ps1",
+      "Docker Compose"
+    ],
+    "notes": "Gate de PoC exige script Python não destrutivo e trace HTTP antes de registrar achado; workspaces isolados por alvo. O README tem banner de patrocínio de um gateway de API multi-modelo (alegações não verificadas)."
+  },
+  "artefacts": [
+    {
+      "kind": "package",
+      "value": "cybermes-mcp (npm)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CYBERMES"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "pocs/poc_<nome>.py, reports/<alvo>/, recon/<alvo>/",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-CYBERMES"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "scope.yaml",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-CYBERMES"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta; não há contagem de exposição a juntar. Sem listener de rede próprio segundo GitGuardian; o MCP roda por stdio.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. A combinação de dorks de código, scanner de segredos e validadores de credenciais é a capacidade mais sensível do ponto de vista de defesa."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Recon web, varredura, caça e validação de segredos, PoC e relatório; ferramentas expostas a qualquer cliente MCP.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CYBERMES",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GITGUARDIAN-BEYOND-ARTEX",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local ou por bot de Telegram; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo voltada a bug bounty; não há contexto de campanha.",
+    "technological": "Hermes Agent, MCP, Go, Python, npm."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Descoberta de subdomínios, crawling e fuzzing (capacidade documentada).",
+      "attack": [
+        "T1595.002",
+        "T1590.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CYBERMES"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Dorks de busca de código no GitHub (capacidade descrita por GitGuardian).",
+      "attack": [
+        "T1593.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Varredura de segredos e validação de credenciais encontradas (capacidade documentada).",
+      "attack": [
+        "T1552.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CYBERMES",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Cybermes para reconhecimento e exploração automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Recon e validação de segredos vazados em escala; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)",
+          "Varredura e rotação de segredos expostos em repositórios públicos"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Bot de Telegram sem autenticação descrita permite que terceiros disparem avaliações.",
+        "stride": "I",
+        "mitigation": "Restringir o bot a IDs conhecidos ou desligá-lo; registrar comandos."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de Cybermes no nosso espaço de endereços, em estações ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o pacote npm cybermes-mcp em configs MCP e diretórios pocs/, reports/ e recon/ por alvo; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-025",
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Credenciais nossas vazadas em código público estão sendo validadas automaticamente por terceiros.",
+      "data_sources": [
+        "logs de autenticação de provedores (GitHub, nuvem, SaaS)",
+        "alertas de secret scanning"
+      ],
+      "logic": "Chamadas somente leitura de verificação de identidade com credencial que só existia em repositório público, logo após a exposição.",
+      "existing_detections": [],
+      "new_rule_needed": true,
+      "fp_notes": "Serviços de secret scanning de terceiros que validam credenciais."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Cybermes não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "GitGuardian, Sekoia e a imprensa não relatam uso hostil; nenhuma fonte primária o cita.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-CSN-CYBERMES-2026-08"
+      ]
+    },
+    {
+      "statement": "A licença do projeto mudou de não comercial para Apache-2.0 entre agosto e dezembro de 2026.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Imprensa citou PolyForm Noncommercial; README atual diz Apache-2.0; o histórico do arquivo LICENSE não foi lido.",
+      "source_ids": [
+        "SRC-CSN-CYBERMES-2026-08",
+        "SRC-GH-CYBERMES"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Autenticação do gateway de Telegram e do MCP.",
+      "pir": "Quem pode disparar avaliações pelo bot?"
+    },
+    {
+      "gap": "Histórico de licença.",
+      "pir": "Quando e por que a licença mudou?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CYBERMES",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-CSN-CYBERMES-2026-08"
+  ]
+}

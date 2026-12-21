@@ -15,7 +15,7 @@ Each data/tool-dossiers/<slug>.json dissects one tool. The sections are:
 - gaps.
 
 <slug> matches agents[].slug in data/exposure/offensive-agency.json, and the exposure counts are joined from that file
-at build time. The dossier never copies them.
+at build time. A framework the tracker does not follow has exposure_slug null in data/tools.json and no counts. The dossier never copies them.
 
     python scripts/build_tool_dossiers.py --check        # validate every dossier (make check)
     python scripts/build_tool_dossiers.py --out _site    # write static/dossier-<slug>.html, static/dossiers.html and dossiers.json
@@ -100,7 +100,7 @@ def check() -> list[str]:
     exp = exposure()
     srcs = {s["id"] for s in _load(ROOT / "data" / "sources.json")}
     dets = {d["id"] for d in _load(ROOT / "data" / "detections.json")}
-    tools = {t["id"] for t in _load(ROOT / "data" / "tools.json")}
+    tools = {t["id"]: t for t in _load(ROOT / "data" / "tools.json")}
     for p in sorted(DIR.glob("*.json")) if DIR.exists() else []:
         n = p.name
         try:
@@ -115,8 +115,9 @@ def check() -> list[str]:
         m = d["meta"]
         if m.get("slug") != p.stem:
             errs.append(f"{n}: meta.slug {m.get('slug')!r} != file name")
-        if p.stem not in exp:
-            errs.append(f"{n}: slug not in data/exposure/offensive-agency.json")
+        if p.stem not in exp and (tools.get(m.get("tool_id")) or {}).get("exposure_slug", p.stem) is not None:
+            # a framework the exposure tracker does not follow declares exposure_slug null in data/tools.json
+            errs.append(f"{n}: slug not in data/exposure/offensive-agency.json (set exposure_slug null in data/tools.json if it is not tracked)")
         if m.get("tier") not in TIERS:
             errs.append(f"{n}: tier must be A, B or C")
         if m.get("tlp") != "CLEAR":

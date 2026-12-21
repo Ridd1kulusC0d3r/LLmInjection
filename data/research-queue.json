@@ -5845,9 +5845,9 @@
     },
     {
       "id": "RQ-DOS-20261202-01",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
+      "source_grade": "A",
       "kind": "source-candidate",
       "title": "CISA alert 'Defending Against Malicious Use of Agentic Offensive Frameworks' (2026-11-30)",
       "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
@@ -5861,9 +5861,10 @@
       "summary": "Cited by an ARTEX dossier compilation: CISA responded to numerous US incidents (federal civilian, SLTT, critical infrastructure) involving ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. The page returned HTTP 403 and a web search did not find it on 2026-12-02. BleepingComputer (2026-11) runs the headline 'CISA warns of hackers using AI tools to target federal agencies'; the CISA page itself still returned HTTP 403 on 2026-12-02. Update 2026-12-03: The Record quotes the alert directly ('As of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across FCEB agencies; SLTT governments; and critical infrastructure organizations') and says CISA declined to give a number; Hackread summarises the mitigations (less exposure, patching, phishing-resistant MFA, least privilege, segmentation, off-host logs, rehearsed containment). The CISA page still returned HTTP 403 on 2026-12-03.",
       "identifiers": [],
       "review": {
-        "decision": "not promoted: original not read",
-        "notes": "From an ARTEX dossier compilation reviewed on 2026-12-02. Corroborated by SRC-RECORD-CISA-AOF-2026-12 (direct quote); still not promoted because the original was not read."
-      }
+        "decision": "accepted: full alert text read on 2026-12-21 through CISA's own GovDelivery bulletin 434989d (cisa.gov still returns 403 to this client); promoted as SRC-CISA-AOF-2026-12.",
+        "notes": null
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261202-03",
@@ -20104,6 +20105,718 @@
         "notes": null
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Straiker: CARLIY0S / CyberCartel attacks on Latin American banks with an agentic platform",
+      "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "PentAGI",
+        "LatAm",
+        "banks"
+      ],
+      "summary": "OPSWAT (2026-12-18) cites a Straiker report on a PentAGI-derived platform used against Latin American financial institutions. The Straiker primary was not read; Brazil or LatAm impact unconfirmed until it is.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "SOCRadar: Strix (and suspected Cairn) against payment processors, about 737,793 cards",
+      "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "Strix",
+        "Cairn",
+        "payments"
+      ],
+      "summary": "Named by OPSWAT (2026-12-18); SOCRadar primary not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "INC/Lynx ransomware affiliate using CyberStrikeAI on FortiGate, then Active Directory and ESXi",
+      "url": "https://quointelligence.eu/2026/12/agentic-offensive-frameworks-aofs-machine-speed-compromises/",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "CyberStrikeAI",
+        "ransomware"
+      ],
+      "summary": "Described by QuoIntelligence (2026-12-09), read in the original; Quo's underlying primary not read, so no incident record yet.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "WhiteArmor operation running ARTEX from the same server as its public website",
+      "url": "https://quointelligence.eu/2026/12/agentic-offensive-frameworks-aofs-machine-speed-compromises/",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Described by QuoIntelligence (2026-12-09); primary not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "VAPOR PANDA reach update: about 290 organisations in nearly 60 countries by 2026-12-10",
+      "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "VAPOR PANDA",
+        "ARTEX"
+      ],
+      "summary": "OPSWAT (2026-12-18) figure; the repo campaign still carries the October source only. Update the campaign once the primary update is read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Railway: about US$740,000 in unauthorized AI usage tied to an AOF campaign",
+      "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMjacking"
+      ],
+      "summary": "OPSWAT (2026-12-18) figure; only a mention inside the Wiz Black October material in the repo. Primary not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Perplexity: about 48,000 requests in 13 minutes from an agentic framework",
+      "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "abuse"
+      ],
+      "summary": "OPSWAT (2026-12-18) figure; primary not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "OPSWAT reference leads not yet read: NVISO ZQAgent, Triple Whale, 93,000 Australian cards, Talos UAT-10147, VULONE, Swiss NCSC, Salt Typhoon using ARTEX",
+      "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "AOF"
+      ],
+      "summary": "Reference titles in the OPSWAT post (235 references); none of the primaries was read. Each needs its own read before any data promotion.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-09",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: ThreatDefence (GitHub repo agentic-attack-detections, formerly artex-detections) (91 frameworks named)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 91 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: already a source in data/sources.json.",
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Hunt.io (30 frameworks named)",
+      "url": "https://hunt.io/blog/hunting-ai-offensive-frameworks",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 30 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: offensive.agency (data by ONYPHE) (12 frameworks named)",
+      "url": "https://offensive.agency/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 12 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-12",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Elastic Security Labs (16 frameworks named)",
+      "url": "https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex",
+      "published": "2026-11-13",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 16 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: already a source in data/sources.json.",
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-13",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Okta Threat Intelligence (6 frameworks named)",
+      "url": "https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/",
+      "published": "2026-12-01",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 6 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: already a source in data/sources.json.",
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: SOCRadar (7 frameworks named)",
+      "url": "https://socradar.io/glossary/agentic-offensive-framework/",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 7 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Center for Internet Security / MS-ISAC CTI (5 frameworks named)",
+      "url": "https://www.cisecurity.org/insights/blog/the-rise-of-agentic-offensive-frameworks-in-threat-campaigns",
+      "published": "2026-12 (u",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 5 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Shadowserver Foundation (via Let's Data Science coverage; primary report not read) (10 frameworks named)",
+      "url": "https://letsdatascience.com/news/shadowserver-finds-4200-exposed-ai-attack-framework-servers-6a1c16da",
+      "published": "2026-11-23",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 10 names. Primary not read; seen only through a secondary.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Threadlinqs (summarising Microsoft, 2026-12-21) (6 frameworks named)",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-8907",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 6 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-18",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Acronis TRU (via secondary coverage; primary not read in full) (3 frameworks named)",
+      "url": "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services",
+      "published": "2026-11-04",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 3 names. Primary not read; seen only through a secondary.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: already a source in data/sources.json.",
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-19",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Yeti-791 (GitHub awesome list, partly Chinese) (60 frameworks named)",
+      "url": "https://github.com/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape",
+      "published": "2026-11-25",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 60 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-20",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "AOF catalog: insidetrust (GitHub awesome list) (50 frameworks named)",
+      "url": "https://github.com/insidetrust/awesome-ai-pentest",
+      "published": "2026-11-27",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 50 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-21",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "AOF catalog: skyvanguard (GitHub awesome list) (46 frameworks named)",
+      "url": "https://github.com/skyvanguard/awesome-ai-pentesting",
+      "published": "2026-12",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 46 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-22",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "AOF catalog: EvanThomasLuke (GitHub awesome list) (94 frameworks named)",
+      "url": "https://github.com/EvanThomasLuke/Awesome-AI-Hacking-Agents",
+      "published": "2026 (late",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 94 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-23",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Peng et al., \"Hackers or Hallucinators?\" (arXiv) (11 frameworks named)",
+      "url": "https://arxiv.org/html/2604.05719",
+      "published": "2026-04-07",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 11 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-24",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "AOF catalog: Mehdi Boutayeb (DarkMoon author), dev.to (9 frameworks named)",
+      "url": "https://dev.to/darkmoonx/open-source-autonomous-ai-pentesting-tools-in-2026-an-honest-field-guide-3ad0",
+      "published": "2026-07-13",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF",
+        "catalog"
+      ],
+      "summary": "Catalog of agentic offensive frameworks; 9 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261221-25",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Uncovered AOF with malicious-use claim: Agent Zero",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "AOF",
+        "Agent Zero"
+      ],
+      "summary": "Agent Zero has no dossier. Catalog claims: Threat-actor experimentation reported by GTIG (no indicators); 113 active / 173 30-day exposed hosts (Shodan); GitGuardian: threat actors have experimented with it. The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-26",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Uncovered AOF with malicious-use claim: OpenClaw",
+      "url": "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "AOF",
+        "OpenClaw"
+      ],
+      "summary": "OpenClaw has no dossier. Catalog claims: Acronis BOSSAI: operator ran OpenClaw (\"Little Claw\", via LINE) for infrastructure tasks in a 12-agent mesh targeting Taiwan emergency services and others; Sekoia AI Threat Watch flags it as abused for exploitation and data theft (BOSSAI); Okta names OpenClaw among agent harnesses used by attackers (not an AOF per Okta). The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-27",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Uncovered AOF with malicious-use claim: CLPZ",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 85,
+      "matched_terms": [
+        "AOF",
+        "CLPZ"
+      ],
+      "summary": "CLPZ has no dossier. Catalog claims: Strings left in one intrusion against a Brazilian government agency (private IR, Oct-Dec 2026). The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-28",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Uncovered AOF with malicious-use claim: exploit_agent",
+      "url": "https://www.helpnetsecurity.com/2026/11/17/ai-powered-cyberattacks-gtig-report/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "AOF",
+        "exploit_agent"
+      ],
+      "summary": "exploit_agent has no dossier. Catalog claims: GTIG found multi-agent exploit_agent on an exposed staging server; patch-diff exploit drafting/execution with no human in loop; interest in French media/entertainment/education sites; no public code. The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-29",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Uncovered AOF with malicious-use claim: Hounded",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-8907",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "AOF",
+        "Hounded"
+      ],
+      "summary": "Hounded has no dossier. Catalog claims: Microsoft (via Threadlinqs): ARTEX-derived rebrand redeployed on infrastructure that hosted a threat-actor CyberStrikeAI console tied to an ISP intrusion. The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-30",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Uncovered AOF with malicious-use claim: ARTEX PRO",
+      "url": "https://socradar.io/glossary/agentic-offensive-framework/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "AOF",
+        "ARTEX PRO"
+      ],
+      "summary": "ARTEX PRO has no dossier. Catalog claims: SOCRadar lists ARTEX PRO as a commercial edition of ARTEX; misuse claims attach to ARTEX generally. The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-31",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Uncovered AOF with malicious-use claim: CyberStrikeAI Pro",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-8907",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "AOF",
+        "CyberStrikeAI Pro"
+      ],
+      "summary": "CyberStrikeAI Pro has no dossier. Catalog claims: Closed-source ThreatBook successor of CyberStrikeAI (RedAgents platform); no misuse claimed for Pro itself. The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
     }
   ]
 }

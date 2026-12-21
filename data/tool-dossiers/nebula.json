@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "slug": "nebula",
+    "name": "Nebula",
+    "tool_id": "TOOL-NEBULA",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "workbench/harness de pesquisa de segurança agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README lido no original em 2026-12-21 (berylliumsec/nebula, confirmado como o Nebula do inventário da OPSWAT pelo GitGuardian). Nome muito comum: cuidado com homônimos. Nada executado."
+  },
+  "bluf_pt": "Nebula (berylliumsec, BSD-2-Clause) é um harness de pesquisa de segurança com app desktop (Tauri), app de iPhone e cliente de terminal: um supervisor 'Butler' dirige agentes principais e subagentes que rodam ferramentas Kali em contêineres ou no host, com navegador e proxy interceptador dentro de escopo. Aceita Codex, Claude e Grok como harnesses e vários provedores, inclusive locais. O escopo é decidido de forma determinística, fora do modelo, mas projetos novos começam em modo Host sem aprovação e sem imposição de escopo. Não há evidência de uso malicioso.",
+  "bluf_en": "Nebula (berylliumsec, BSD-2-Clause) is a security research harness with a desktop app (Tauri), an iPhone app and a terminal client: a 'Butler' supervisor directs main agents and subagents that run Kali tools in containers or on the host, with a scope-gated browser and intercepting proxy. It accepts Codex, Claude and Grok as harnesses and many providers, including local ones. Scope is decided deterministically outside the model, but new projects default to Host mode with no approvals and no scope enforcement. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "nebula-chat"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/berylliumsec/nebula",
+        "kind": "repo"
+      }
+    ],
+    "license": "BSD-2-Clause",
+    "language": [
+      "Python",
+      "TypeScript",
+      "Rust"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-12-21",
+    "maintainer": "berylliumsec (org)",
+    "status": "ativo (prévia Linux x86_64)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 1200,
+      "forks": 190,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21; OPSWAT 1.175 em 30/11-01/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-09",
+        "event": "GitGuardian classifica como harness; consulta Shodan por título 'Nebula 3' sem resultados.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inclui Nebula no inventário de AOFs como workbench.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "Último commit visto na página de commits.",
+        "source_ids": [
+          "SRC-GH-NEBULA"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "harness",
+        "name": "Codex, Claude, Grok",
+        "note": "harnesses de agente suportados"
+      },
+      {
+        "kind": "image",
+        "name": "kali-linux-headless",
+        "note": "base dos contêineres de execução"
+      },
+      {
+        "kind": "mcp",
+        "name": "servidores MCP",
+        "note": "integráveis como ferramentas"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Listado como harness sobre agente de código, sem uso malicioso relatado",
+        "where": "Sekoia AI Threat Watch",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "Core",
+      "supervisor Butler",
+      "UI desktop (Tauri)",
+      "app de iPhone",
+      "nebula-chat (terminal)",
+      "navegador com proxy, Repeater e crawler",
+      "evidências, achados e relatórios PDF"
+    ],
+    "models_providers": [
+      "Claude",
+      "OpenAI",
+      "Gemini",
+      "Bedrock",
+      "OpenRouter",
+      "Ollama",
+      "vLLM"
+    ],
+    "agent_design": "supervisor sobre agentes principais com subagentes; projetos com escopo próprio",
+    "tool_surface": [
+      "programas Kali no PATH do contêiner ou do host",
+      "hosts do ~/.ssh/config",
+      "notebooks Jupyter",
+      "Code Workbench",
+      "servidores MCP",
+      "roteamento OpenVPN opcional"
+    ],
+    "default_ports": [],
+    "auth_model": "Não há esquema geral descrito; cita endpoint autenticado /api/v1/host-pressure e substituição {{credential:nome}} que mantém senhas longe dos agentes.",
+    "deployment": [
+      "repositório APT assinado",
+      "DEB",
+      "AppImage",
+      "build do código (Poetry, Node.js 20, Rust)"
+    ],
+    "notes": "Allowlists de domínio, CIDR, porta e URL por projeto, janelas de tempo, ações proibidas, resolvedor DNS de política e modo 'só local'; o padrão de projeto novo (Host com aprovação 'Never') desliga a imposição de escopo."
+  },
+  "artefacts": [
+    {
+      "kind": "process",
+      "value": "nebula-chat",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-NEBULA"
+      ]
+    },
+    {
+      "kind": "url-path",
+      "value": "/api/v1/host-pressure",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-NEBULA"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta; não há contagem de exposição a juntar. App desktop sem console web público documentado; GitGuardian não achou resultados para o título 'Nebula 3'.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Os controles de escopo são fortes quando ligados, mas o padrão de projeto novo os deixa desligados."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pesquisa de segurança supervisionada com ferramentas Kali, navegador interceptador e gestão de evidências.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-NEBULA",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local em desktop; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta comercial de uso duplo para pentest autorizado; não há contexto de campanha.",
+    "technological": "Tauri, Python, Rust, Kali, MCP, múltiplos LLMs."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura e crawling dentro do escopo do projeto (capacidade documentada).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-NEBULA"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Execução de ferramentas em hosts do ~/.ssh/config (capacidade documentada).",
+      "attack": [
+        "T1021.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-NEBULA"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Nebula para reconhecimento e exploração automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de pesquisa e exploração com ferramentas Kali; sem playbooks de ataque catalogados.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Projeto em modo padrão (Host, sem aprovação) roda ferramentas no host sem imposição de escopo.",
+        "stride": "I",
+        "mitigation": "Exigir modo contêiner e política 'On boundary' ou 'Always' em projetos novos."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Acesso a hosts do ~/.ssh/config amplia o alcance do agente a toda a frota SSH do operador.",
+        "mitigation": "Usar config SSH dedicada e restrita por projeto."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de Nebula no nosso espaço de endereços, em estações ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o pacote Nebula (APT/DEB/AppImage) da berylliumsec e o processo nebula-chat em estações; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "'Nebula' é nome de vários projetos sem relação; confirme o fornecedor (berylliumsec) antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Nebula não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "GitGuardian e Sekoia não relatam uso hostil; nenhuma fonte primária o cita.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "Instalações com o padrão de projeto novo rodam sem imposição de escopo.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "O próprio README diz que Host com 'Never' significa sem prompts e sem imposição de escopo.",
+      "source_ids": [
+        "SRC-GH-NEBULA"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Portas e superfície de rede do Core.",
+      "pir": "O Core escuta em interface de rede além de loopback?"
+    },
+    {
+      "gap": "Relação com versões anteriores 'Nebula 3'.",
+      "pir": "Versões antigas tinham console web identificável?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-NEBULA",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

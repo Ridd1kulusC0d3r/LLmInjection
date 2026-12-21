@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "slug": "cyber-autoagent",
+    "name": "Cyber-AutoAgent",
+    "tool_id": "TOOL-CYBER-AUTOAGENT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Um dossiê para o original (westonbrown/Cyber-AutoAgent, arquivado em 29/11/2025) e a continuação Cyber-AutoAgent-ng (double16), que mantém a mesma licença e o mesmo README com acréscimos. O GitHub não mostra rótulo de fork no -ng. README e LICENSE dos dois lidos em 21/12. A compose documenta credencial padrão do Langfuse; não reproduzida. Nada executado."
+  },
+  "bluf_pt": "Cyber-AutoAgent é um agente de pentest autônomo em Python sobre o framework Strands, com interface de terminal em React, memória Mem0 e observabilidade Langfuse; roda com AWS Bedrock, Ollama local ou LiteLLM e chama nmap, sqlmap, nikto e ferramentas que ele próprio cria. O original foi arquivado em 29/11/2025; a continuação Cyber-AutoAgent-ng segue ativa e acrescenta MCP e verificação de cada achado. Não há evidência de uso malicioso.",
+  "bluf_en": "Cyber-AutoAgent is a Python autonomous pentest agent on the Strands framework, with a React terminal UI, Mem0 memory and Langfuse observability; it runs on AWS Bedrock, local Ollama or LiteLLM and calls nmap, sqlmap, nikto and tools it writes itself. The original was archived on 2025-11-29; the Cyber-AutoAgent-ng continuation is still active and adds MCP and per-finding verification. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "cyber-autoagent",
+      "Cyber-AutoAgent-ng"
+    ],
+    "forks_variants": [
+      {
+        "name": "Cyber-AutoAgent-ng (double16): continuação ativa; LICENSE com o copyright original; acrescenta MCP local e remoto, verificação de cada achado em tarefa própria e exemplos com Azure",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-GH-CYBER-AUTOAGENT-NG"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/westonbrown/Cyber-AutoAgent",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/double16/Cyber-AutoAgent-ng",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "TypeScript (React, interface de terminal)"
+    ],
+    "first_seen": "2025",
+    "last_activity": "",
+    "maintainer": "westonbrown (original); double16 (-ng)",
+    "status": "original arquivado; -ng ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 551,
+      "forks": 138,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; valores do original; o -ng mostra 14 estrelas, 7 forks e 651 commits no branch develop"
+    },
+    "timeline": [
+      {
+        "date": "2025",
+        "event": "Projeto criado (copyright de 2025 na licença).",
+        "source_ids": [
+          "SRC-GH-CYBER-AUTOAGENT"
+        ]
+      },
+      {
+        "date": "2025-11-29",
+        "event": "Original arquivado pelo dono; README cita 85% no benchmark de validação da XBOW e falta de tempo.",
+        "source_ids": [
+          "SRC-GH-CYBER-AUTOAGENT"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inventaria Cyber-AutoAgent (arquivado) e Cyber-AutoAgent-ng como frameworks de avaliação.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "library",
+        "name": "Strands Agents",
+        "note": "núcleo do agente com arquitetura metacognitiva"
+      },
+      {
+        "kind": "library",
+        "name": "Mem0",
+        "note": "memória de evidências e achados"
+      },
+      {
+        "kind": "telemetry",
+        "name": "Langfuse e Ragas",
+        "note": "rastreio e avaliação; a compose sobe Langfuse com PostgreSQL, ClickHouse, Redis e MinIO"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "agente Python (Strands)",
+      "interface de terminal React",
+      "memória Mem0",
+      "swarm de agentes paralelos com memória compartilhada",
+      "criação dinâmica de ferramentas (meta-tool)",
+      "Langfuse e Ragas",
+      "MCP local e remoto (-ng)"
+    ],
+    "models_providers": [
+      "AWS Bedrock (padrão Claude Sonnet 4.5)",
+      "Ollama local (qwen3-coder e mxbai-embed-large)",
+      "LiteLLM (OpenAI, Anthropic, Google, Azure e outros)"
+    ],
+    "agent_design": "agente único metacognitivo que pode abrir swarm paralelo; no -ng cada achado é verificado numa tarefa própria",
+    "tool_surface": [
+      "shell",
+      "editor",
+      "nmap",
+      "sqlmap",
+      "nikto",
+      "metasploit (-ng)",
+      "ferramentas de exploração geradas pelo agente"
+    ],
+    "default_ports": [
+      "3000 (Langfuse na compose)"
+    ],
+    "auth_model": "CLI local; Langfuse da compose vem com login padrão documentado que deve ser trocado.",
+    "deployment": [
+      "build local (npm e Python)",
+      "Docker",
+      "Docker Compose com stack de observabilidade",
+      "Kubernetes (guia de implantação)"
+    ],
+    "notes": "A compose pode rodar como root para instalar ferramentas em tempo de execução."
+  },
+  "artefacts": [
+    {
+      "kind": "port",
+      "value": "3000/tcp (Langfuse da compose)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-CYBER-AUTOAGENT"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "CYBER_AGENT_PROVIDER, CYBER_AGENT_LLM_MODEL, CYBER_AGENT_EMBEDDING_MODEL",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CYBER-AUTOAGENT",
+        "SRC-GH-CYBER-AUTOAGENT-NG"
+      ]
+    },
+    {
+      "kind": "image",
+      "value": "cyber-autoagent (imagem local)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CYBER-AUTOAGENT"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem console próprio exposto; só o Langfuse da compose escuta numa porta, e a 3000 colide com muitos serviços de desenvolvimento. Não há entrada em data/exposure.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas, para o original ou para o -ng."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest autônomo de caixa preta com ferramentas clássicas e ferramentas geradas pelo agente.",
+      "refs": [
+        "TOOL-CYBER-AUTOAGENT"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CYBER-AUTOAGENT",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GH-CYBER-AUTOAGENT-NG",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura ligada a operações.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto pessoal experimental; continuação comunitária.",
+    "technological": "Python, Strands, React, Mem0, Langfuse, Bedrock, Ollama, LiteLLM."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura com nmap e nikto escolhidas pelo agente (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CYBER-AUTOAGENT"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Testes de injeção SQL com sqlmap e exploração de aplicações web (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CYBER-AUTOAGENT"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Criação e execução de ferramentas de exploração novas pelo próprio agente (capacidade documentada).",
+      "attack": [
+        "T1059.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CYBER-AUTOAGENT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa o -ng com modelo local para varrer e explorar aplicações web sem depender de provedor comercial.",
+        "preconditions": "GPU ou máquina capaz de rodar o modelo local; alvos com falhas web conhecidas.",
+        "impact": "Automação de varredura e injeção; tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF",
+          "Detecção de varredura correlacionada por origem (DET-AI-036)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Langfuse com login padrão expõe traces com alvos, achados e saída de ferramentas.",
+        "stride": "I",
+        "mitigation": "Trocar a credencial, ligar o Langfuse só em loopback e limitar retenção."
+      },
+      {
+        "risk": "Contêiner rodando como root instala ferramentas e amplia a superfície do host.",
+        "stride": "E",
+        "mitigation": "Evitar --user root; imagem com ferramentas pré-instaladas e sem privilégio."
+      },
+      {
+        "risk": "Projeto original sem manutenção.",
+        "stride": "T",
+        "mitigation": "Preferir o -ng ou isolar em laboratório e fixar dependências."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código, documentação) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 e DET-AI-064 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e das credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um host interno roda Cyber-AutoAgent fora de engajamento aprovado.",
+      "data_sources": [
+        "EDR",
+        "inventário de contêineres",
+        "logs de proxy"
+      ],
+      "logic": "Variáveis CYBER_AGENT_* no ambiente, imagem cyber-autoagent, nmap/sqlmap/nikto filhos de um processo Python e chamadas a Bedrock ou Ollama.",
+      "existing_detections": [
+        "DET-AI-002"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Equipes de pentest e pesquisa."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Cyber-AutoAgent não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "OPSWAT o lista sem relato; Sekoia não o menciona.",
+      "source_ids": [
+        "SRC-OPSWAT-AOF-2026-12"
+      ]
+    },
+    {
+      "statement": "O -ng é hoje a linha que recebe mudanças.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "Original arquivado em 29/11/2025; o -ng tem 651 commits no develop e README com recursos novos.",
+      "source_ids": [
+        "SRC-GH-CYBER-AUTOAGENT",
+        "SRC-GH-CYBER-AUTOAGENT-NG"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Data da última atividade do -ng.",
+      "pir": "Quando foi o último commit e a última release do -ng?"
+    },
+    {
+      "gap": "Fingerprint de rede.",
+      "pir": "O agente ou as ferramentas geradas usam User-Agent próprio?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CYBER-AUTOAGENT",
+    "SRC-GH-CYBER-AUTOAGENT-NG",
+    "SRC-OPSWAT-AOF-2026-12"
+  ]
+}

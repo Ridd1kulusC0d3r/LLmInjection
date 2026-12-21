@@ -11327,5 +11327,53 @@
       "SRC-ANTHROPIC-TI-REPORT-2026-09",
       "SRC-GTIG-AI-THREATS"
     ]
+  },
+  {
+    "id": "REL-1107",
+    "type": "relationship",
+    "source": "CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE",
+    "relationship": "uses-tool",
+    "target": "TOOL-PENTESTGPT",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-CROWDSTRIKE-AGENTIC-AI-CAMPAIGNS-2026-10"
+    ]
+  },
+  {
+    "id": "REL-1108",
+    "type": "relationship",
+    "source": "INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11",
+    "relationship": "uses-tool",
+    "target": "TOOL-SCOPEWEAVER",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1109",
+    "type": "relationship",
+    "source": "TOOL-SCOPEWEAVER",
+    "relationship": "derived-from",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GH-SCOPEWEAVER"
+    ]
+  },
+  {
+    "id": "REL-1110",
+    "type": "relationship",
+    "source": "TOOL-HALBERDSTRIKE",
+    "relationship": "derived-from",
+    "target": "TOOL-PENTESTGPT",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GH-HALBERDSTRIKE"
+    ]
   }
 ]

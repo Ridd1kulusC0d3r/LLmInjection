@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "slug": "deadend-cli",
+    "name": "Deadend CLI",
+    "tool_id": "TOOL-DEADEND-CLI",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente de pentest web agêntico (CLI)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README lido no original em 2026-12-21 (repositório migrado de xoxruns para straylabs-ai). Nada executado."
+  },
+  "bluf_pt": "Deadend CLI (straylabs-ai, AGPL-3.0) é um agente autônomo de pentest de aplicações web, auto-hospedado: um supervisor coordena subagentes de HTTP, shell e Python numa política por confiança, com LiteLLM, sandbox WebAssembly, Playwright e shell isolado em Docker. Tem modo 'hacker' com aprovação e modo 'yolo' autônomo. O README relata cerca de 80% no benchmark XBOW com Kimi K2.5 e diz não publicar release há meses; o último commit visto é de 07/08/2026. Não há evidência de uso malicioso.",
+  "bluf_en": "Deadend CLI (straylabs-ai, AGPL-3.0) is a self-hosted autonomous web-app pentest agent: a supervisor coordinates HTTP, shell and Python subagents under a confidence-based policy, with LiteLLM, a WebAssembly sandbox, Playwright and Docker-isolated shell. It has a 'hacker' mode with approvals and an autonomous 'yolo' mode. The README reports about 80% on the XBOW benchmark with Kimi K2.5 and says no release has shipped for months; the last commit seen is from 2026-08-07. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "deadend-cli",
+      "deadend_cli (PyPI)"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/straylabs-ai/deadend-cli",
+        "kind": "repo"
+      },
+      {
+        "url": "deadend_cli",
+        "kind": "pypi"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-08-07",
+    "maintainer": "xoxruns (handle); org straylabs-ai",
+    "status": "pouco ativo (sem commits desde 2026-08-07)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 346,
+      "forks": 58,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21; GitGuardian 324; OPSWAT 338 em 30/11-01/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-01",
+        "event": "Avaliação no conjunto de validação XBOW (104 desafios) em caixa-preta, segundo o README.",
+        "source_ids": [
+          "SRC-GH-DEADEND-CLI"
+        ]
+      },
+      {
+        "date": "2026-08-07",
+        "event": "Último commit visto na página de commits.",
+        "source_ids": [
+          "SRC-GH-DEADEND-CLI"
+        ]
+      },
+      {
+        "date": "2026-11-09",
+        "event": "GitGuardian lista na família web e API; caça a segredos não revisada.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inclui Deadend CLI no inventário de AOFs como CLI.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "library",
+        "name": "LiteLLM",
+        "note": "camada de provedores"
+      },
+      {
+        "kind": "package",
+        "name": "deadend_cli",
+        "note": "distribuição PyPI/pipx"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Listado sem uso malicioso relatado",
+        "where": "Sekoia AI Threat Watch",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "supervisor",
+      "subagente Requester (HTTP)",
+      "subagente Shell",
+      "subagente Python (Pyodide/WebAssembly)",
+      "servidor RPC local",
+      "CLI em TypeScript/Ink"
+    ],
+    "models_providers": [
+      "Moonshot Kimi K2",
+      "Anthropic Claude",
+      "Zhipu GLM-5",
+      "DeepSeek (limitado)",
+      "OpenAI (em investigação)",
+      "Ollama, OpenRouter e outros via LiteLLM"
+    ],
+    "agent_design": "supervisor com subagentes, fases de recon e exploração, política por faixa de confiança",
+    "tool_surface": [
+      "requisições HTTP de baixo nível",
+      "geração e teste de payloads",
+      "Playwright",
+      "shell em Docker",
+      "Python em WebAssembly"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; chaves em ~/.deadend/config.json ou variáveis de ambiente.",
+    "deployment": [
+      "script de instalação (Linux x86_64, macOS ARM64)",
+      "pipx",
+      "build com uv"
+    ],
+    "notes": "O README tem inconsistências de nomes de modo (hacker/supervisor) e de versão."
+  },
+  "artefacts": [
+    {
+      "kind": "file",
+      "value": "~/.deadend/config.json",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-DEADEND-CLI"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.cache/deadend/server",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-DEADEND-CLI"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta; não há contagem de exposição a juntar. CLI local sem listener público segundo GitGuardian.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. O modo 'yolo' explora sem aprovação; a eficácia relatada no XBOW é autodeclarada."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Exploração autônoma de aplicações web com iteração guiada por feedback.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-DEADEND-CLI",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo de uma pequena empresa; não há contexto de campanha.",
+    "technological": "LiteLLM, Pyodide, Playwright, Docker."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento de aplicação web (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-DEADEND-CLI"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de aplicação pública com payloads gerados (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-DEADEND-CLI"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Deadend CLI para reconhecimento e exploração automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Exploração web autônoma de falhas conhecidas; eficácia relatada só pelo projeto.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Configuração com chaves de provedor em arquivo local fica exposta a outros usuários do host.",
+        "stride": "I",
+        "mitigation": "Permissões restritas no arquivo de configuração; chaves com limite de gasto."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de Deadend CLI no nosso espaço de endereços, em estações ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar ~/.deadend/config.json, ~/.cache/deadend/server e o pacote deadend_cli em estações; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Deadend CLI não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "GitGuardian e Sekoia não relatam uso hostil; nenhuma fonte primária o cita.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "O projeto está com manutenção reduzida.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Último commit em agosto de 2026 e o README diz não publicar release há meses.",
+      "source_ids": [
+        "SRC-GH-DEADEND-CLI"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Repositório anterior homônimo (gemini-15/deadend-cli) não lido.",
+      "pir": "É a mesma linhagem de código?"
+    },
+    {
+      "gap": "Marca no tráfego.",
+      "pir": "O Requester usa User-Agent próprio?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-DEADEND-CLI",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

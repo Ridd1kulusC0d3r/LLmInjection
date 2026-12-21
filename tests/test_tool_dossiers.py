@@ -16,8 +16,11 @@ class ToolDossierTests(unittest.TestCase):
 
     def test_slugs_match_exposure(self):
         exp = btd.exposure()
+        untracked = {t["dossier_slug"] for t in json.loads((btd.ROOT / "data" / "tools.json").read_text(encoding="utf-8"))
+                     if t.get("dossier_slug") and t.get("exposure_slug", "") is None}
         for d in btd.dossiers():
-            self.assertIn(d["meta"]["slug"], exp)
+            if d["meta"]["slug"] not in untracked:
+                self.assertIn(d["meta"]["slug"], exp)
 
     def test_render_and_index(self):
         with tempfile.TemporaryDirectory() as t:

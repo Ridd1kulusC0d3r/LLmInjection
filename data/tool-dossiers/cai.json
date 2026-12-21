@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "slug": "cai",
+    "name": "CAI (Cybersecurity AI)",
+    "tool_id": "TOOL-CAI",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README e LICENSE do aliasrobotics/cai (arquivado em 28/08/2026). Afirmações de desempenho e de sucessor comercial do README são do próprio fabricante e não foram verificadas nem repetidas. OPSWAT e Sekoia não ligam o CAI a uso malicioso. Nada executado."
+  },
+  "bluf_pt": "CAI é o framework de agentes de segurança ofensiva e defensiva da Alias Robotics (Python, derivado em parte do openai-agents-python), lançado em abril de 2025 e arquivado em 28/08/2026 sem novas correções. O pacote público cai-framework 0.5.10 segue no PyPI e aceita mais de 300 modelos via LiteLLM, com agentes, handoffs, MCP e guardrails. A licença mistura MIT com uma licença proprietária só para pesquisa. Não há evidência de uso malicioso; o risco é ferramenta ofensiva sem manutenção ainda instalável.",
+  "bluf_en": "CAI is Alias Robotics' offensive and defensive security agent framework (Python, partly derived from openai-agents-python), released in April 2025 and archived on 2026-08-28 with no further fixes. The public cai-framework 0.5.10 package stays on PyPI and supports 300+ models through LiteLLM, with agents, handoffs, MCP and guardrails. The licence mixes MIT with a proprietary research-only licence. There is no evidence of malicious use; the risk is unmaintained offensive tooling that can still be installed.",
+  "identity": {
+    "aliases": [
+      "Cybersecurity AI",
+      "cai-framework (PyPI)"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/aliasrobotics/cai",
+        "kind": "repo"
+      },
+      {
+        "url": "https://pypi.org/project/cai-framework/",
+        "kind": "package"
+      },
+      {
+        "url": "https://github.com/openai/openai-agents-python",
+        "kind": "repo"
+      }
+    ],
+    "license": "Mista: componentes MIT derivados do openai-agents-python (src/cai/agents) e adições da Alias Robotics sob licença de pesquisa não comercial",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025-03",
+    "last_activity": "2026-08-28",
+    "maintainer": "aliasrobotics (organização no GitHub)",
+    "status": "arquivado"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 9900,
+      "forks": 1600,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub mostra '9.9k' estrelas e '1.6k' forks; histórico condensado num único commit de arquivamento"
+    },
+    "timeline": [
+      {
+        "date": "2025-03",
+        "event": "Início do desenvolvimento segundo o README.",
+        "source_ids": [
+          "SRC-GH-CAI"
+        ]
+      },
+      {
+        "date": "2025-04",
+        "event": "Lançamento público do framework.",
+        "source_ids": [
+          "SRC-GH-CAI"
+        ]
+      },
+      {
+        "date": "2025-12",
+        "event": "Última versão open source, 0.5.10, no PyPI.",
+        "source_ids": [
+          "SRC-GH-CAI"
+        ]
+      },
+      {
+        "date": "2026-08-28",
+        "event": "Repositório arquivado; histórico condensado num commit; versão profissional v1.1.5 fica no repositório.",
+        "source_ids": [
+          "SRC-GH-CAI"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "OPSWAT inventaria o CAI como framework de agentes arquivado.",
+        "source_ids": [
+          "SRC-OPSWAT-AOF-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "cai-framework (PyPI)",
+        "note": "versões 0.3.9 a 0.5.10 seguem publicadas"
+      },
+      {
+        "kind": "library",
+        "name": "LiteLLM",
+        "note": "camada de acesso a mais de 300 modelos"
+      },
+      {
+        "kind": "repo",
+        "name": "openai-agents-python",
+        "note": "base MIT dos componentes de agente"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "agentes e ferramentas",
+      "handoffs entre agentes e padrões multiagente",
+      "tracing",
+      "human-in-the-loop",
+      "guardrails contra prompt injection",
+      "integração MCP",
+      "REPL de linha de comando"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "Anthropic",
+      "DeepSeek",
+      "Ollama",
+      "outros via LiteLLM"
+    ],
+    "agent_design": "framework de agentes com handoffs (multiagente), derivado do SDK de agentes da OpenAI",
+    "tool_surface": [
+      "ferramentas de segurança ofensiva e defensiva chamadas pelos agentes",
+      "servidores MCP"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; checagem de licença na partida pode ser desligada por variável de ambiente para usar o pacote público.",
+    "deployment": [
+      "pip (Python 3.12 recomendado)",
+      "árvore de código-fonte arquivada"
+    ],
+    "notes": "O README avisa que o framework arquivado é ferramenta de ataque sem manutenção: dependências vão envelhecer e classes de prompt injection documentadas pelos próprios autores não serão corrigidas."
+  },
+  "artefacts": [
+    {
+      "kind": "package",
+      "value": "cai-framework (PyPI)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CAI"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "CAI_LICENSE_OFF, CAI_MODEL, CAI_STREAM",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CAI"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "comando cai em ambiente virtual Python",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-CAI"
+      ]
+    }
+  ],
+  "exposure_notes": "CAI é CLI local sem console web; não há entrada em data/exposure.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. O arquivamento não remove o pacote do PyPI nem os forks."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Framework de agentes para automação de segurança ofensiva e defensiva, com MCP e muitos provedores.",
+      "refs": [
+        "TOOL-CAI"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CAI",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura ligada a operações.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto de pesquisa de uma empresa europeia; arquivado em favor de produto comercial.",
+    "technological": "Python, openai-agents-python, LiteLLM, MCP."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento e varredura conduzidos por agentes (capacidade documentada).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CAI"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de serviços expostos em fluxo de bug bounty e CTF (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CAI"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador instala o cai-framework do PyPI e o usa com modelo permissivo contra alvos expostos.",
+        "preconditions": "Chave de provedor LLM ou modelo local; alvo alcançável.",
+        "impact": "Automação de varredura e exploração de falhas conhecidas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Software ofensivo sem patches de segurança passa a fazer parte do kit da equipe.",
+        "stride": "T",
+        "mitigation": "Retirar de uso ou isolar em laboratório; fixar versão e revisar dependências."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo e aprovação humana antes de exploração."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código, documentação) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 e DET-AI-064 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e das credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um host corporativo instalou o cai-framework fora do laboratório de segurança.",
+      "data_sources": [
+        "inventário de pacotes Python",
+        "logs de proxy (PyPI)",
+        "EDR"
+      ],
+      "logic": "Pacote cai-framework instalado e processo cai com variável de licença desligada; cruzar com a lista de engajamentos.",
+      "existing_detections": [
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pesquisadores e alunos de CTF."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "CAI não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "OPSWAT e Sekoia o listam sem relato de uso.",
+      "source_ids": [
+        "SRC-OPSWAT-AOF-2026-12",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "O pacote público continuará instalável e sem correções de segurança.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "O README diz que não haverá novas releases nem patches.",
+      "source_ids": [
+        "SRC-GH-CAI"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Forks ativos.",
+      "pir": "Algum fork do CAI segue mantido e é usado fora de pesquisa?"
+    },
+    {
+      "gap": "Fingerprint de rede.",
+      "pir": "As ferramentas do CAI deixam User-Agent próprio?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CAI",
+    "SRC-OPSWAT-AOF-2026-12",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}
