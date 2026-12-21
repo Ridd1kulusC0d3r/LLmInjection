@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # confirmed/high/medium/low/unverified scale in 2026-12 (mapping in docs/TRADECRAFT.md); a legacy value is now an error.
 CONFIDENCE = set(ICD_CONFIDENCE)
 LEGACY_CONFIDENCE = {"confirmed", "medium", "unverified"}
+DETECTION_SEVERITY = {"low", "medium", "high", "critical"}  # N1 and up only; an N0 hypothesis has none
 DETECTION_STATUS = {"N0": "specification", "N1": "rule-written", "N2": "tested", "N3": "validated", "N4": "production"}
 GRADES = {"A", "B", "C", "D", "E"}
 LAB_MODES = {"safe-lab", "detection-simulation"}
@@ -83,6 +84,17 @@ def valid_datetime(value: str | None) -> bool:
         return True
     except (TypeError, ValueError):
         return False
+
+def detection_severity_errors(detection: dict) -> list[str]:
+    """An N0 detection is an untested hypothesis: a severity would rate something that does not exist yet. From N1 on
+    the rule exists and must be rated."""
+    level, did = detection.get("maturity_level"), detection.get("id")
+    if level == "N0" and "severity" in detection:
+        return [f"{did} is N0 (untested hypothesis) and must not carry a severity"]
+    if level in DETECTION_STATUS and level != "N0" and detection.get("severity") not in DETECTION_SEVERITY:
+        return [f"{did} is {level}: set severity to one of {sorted(DETECTION_SEVERITY)} (the rule now exists, so it can be rated)"]
+    return []
+
 
 def check_tradecraft(datasets: dict, case_lanes: dict | None = None) -> list[str]:
     """Evidence vs confidence (ICD 203), AI-role evidence, Admiralty grading and actor attribution (docs/TRADECRAFT.md)."""
@@ -302,6 +314,7 @@ def validate():
             errors.append(f"{prefix}: status {detection.get('status')!r} does not match maturity_level {level} ({DETECTION_STATUS[level]})")
         if not detection.get("hypothesis") or not detection.get("telemetry"):
             errors.append(f"{prefix}: hypothesis and telemetry are required")
+        errors += [f"{prefix}: {e}" for e in detection_severity_errors(detection)]
         for test_id in detection.get("test_ids", []):
             if test_id not in index or index[test_id][0] != "test-cases":
                 errors.append(f"{prefix}: unknown test_id {test_id}")

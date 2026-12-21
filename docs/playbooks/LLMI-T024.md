@@ -93,7 +93,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-036 · Inbound Scan of AI Service Ports
 
-- **Severity:** medium
 - **Hypothesis:** External sources probe model-serving, agent-builder or MCP endpoints, for example requesting model lists or agent flow APIs, across several hosts in a short window.
 - **Telemetry:** `network-flow`, `http-request`, `service-inventory`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -107,7 +106,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-055 · Malformed Host Header Reaching a Starlette or FastAPI AI Service
 
-- **Severity:** high
 - **Hypothesis:** A request to an AI service built on Starlette or FastAPI (LiteLLM, MCP servers, model APIs) carries a Host header containing /, ? or # or not matching the expected names: an attempt to desynchronise request.url from the routed path (CVE-2026-48710, BadHost) to bypass path-based authorisation.
 - **Telemetry:** `reverse proxy or WAF logs with the raw Host header`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -121,7 +119,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-057 · MLflow Webhook Test Followed by Egress to Metadata or Internal Address
 
-- **Severity:** critical
 - **Hypothesis:** An MLflow webhook test call is followed within seconds by an outbound connection from the MLflow host to 169.254.169.254, an equivalent metadata address or an internal range: server-side request forgery through redirect following (CVE-2026-64849).
 - **Telemetry:** `MLflow server logs`, `host or VPC flow logs`, `cloud audit logs for instance credential use`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

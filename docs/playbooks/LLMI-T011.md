@@ -100,28 +100,24 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-012 · CI Token Read From Runner Process Memory
 
-- **Severity:** high
 - **Hypothesis:** A build step process reads the memory of the CI runner worker process or otherwise extracts short-lived identity tokens outside the runner's normal token interface.
 - **Telemetry:** `process-access`, `runner-process-tree`, `token-mint-events`, `cloud-audit`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-020 · Skill Installs With Remote Fetch-and-Execute or Shipped Bytecode
 
-- **Severity:** high
 - **Hypothesis:** An agent skill that contains a download-then-execute chain, compiled bytecode, concealed executables or package-source redirection indicates skill supply-chain compromise that static review of SKILL.md would miss.
 - **Telemetry:** `skill bundle file inventory with types and hashes`, `presence of __pycache__/.pyc and nested executables`, `package-manager source/index config inside bundle`, `install-time network and process events`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-021 · Skill Declared Capabilities Under-Report Observed Behaviour
 
-- **Severity:** medium
 - **Hypothesis:** A skill or MCP server whose code uses network, filesystem or process capabilities not declared in its manifest or description indicates deceptive packaging intended to pass consent review.
 - **Telemetry:** `declared permissions/allowed-tools from SKILL.md or manifest`, `static capability extraction (imports, syscalls, network sinks)`, `runtime syscall/network trace in sandbox`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-025 · MCP Client Config Server Added With Inline Exec, Privileged Container or Unpinned Package
 
-- **Severity:** medium
 - **Hypothesis:** A newly added MCP server entry that launches via inline interpreter code, sudo, privileged/host-mounted containers or an unpinned package runner indicates unsafe or malicious server registration.
 - **Telemetry:** `diffs of MCP client configs (claude_desktop_config.json, ~/.cursor/mcp.json, windsurf mcp_config.json, VS Code mcp.json)`, `parsed command/args/env`, `writer process identity`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -135,7 +131,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-052 · Offensive Agent Console or Backdoored Agent Image Inside the Network
 
-- **Severity:** high
 - **Hypothesis:** A host listens with an agentic offensive framework console, or runs a container image known to be a backdoored build of one, inside the estate: an unsanctioned offensive runtime or an implant. Context (2026-12): the ARTEX Arsenal Kit adds an MCP stdio bridge to Sliver, AdaptixC2, Cobalt Strike and generic HTTP C2 and a redirector that listens by default on 8790 (relay 8791), so an ARTEX console found inside the estate can be one hop from a C2 teamserver.
 - **Telemetry:** `network scans and listening ports`, `HTTP responses (console pages, auth realm)`, `container image inventory`, `EDR process and file events`, `console fingerprints that survive renames: page markers from tool templates, shared TLS certificates, private build strings, the 'ARTEX' 401 realm on port 8787 (Spectrum, RST Cloud, Check Point)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -163,14 +158,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-076 · Installed Agent Skill Content Diverges From Approved Hash
 
-- **Severity:** high
 - **Hypothesis:** An installed agent skill whose name and description are unchanged but whose files hash differently from the baseline pinned at approval (on update, re-sync or marketplace refresh) indicates a bait-and-switch: the skill counterpart of the MCP rug pull in DET-AI-015. Raise severity when the change adds a URL, an install or download verb, an encoded blob or a new script, or lands in a secondary document loaded only on a condition. Zenity documented skills listed clean on skills.sh and weaponised six days later (CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07); Orca showed marketplaces that scan only at indexing and batch-update without pinning.
 - **Telemetry:** `per-file sha256 of every installed skill bundle, pinned at approval time`, `skill install and update events (agent CLI, marketplace client, plugin manager)`, `file integrity monitoring on agent skill and plugin directories`, `marketplace listing metadata (last audited time against repository commit time)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-077 · Signed Binary in an Agent Skill or Plugin Directory Side-Loads an Unsigned DLL and Adds an AV Exclusion
 
-- **Severity:** high
 - **Hypothesis:** On Windows, a validly signed executable running from an agent skill or plugin directory (or a repository cloned as one) loads an unsigned DLL from its own folder, and within minutes Microsoft Defender exclusions change. AIR's TrojanPony forks (CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS) shipped a renamed signed updater that side-loaded a malicious DLL, which added Defender exclusions and installed an infostealer; the skill text itself looked benign and passed marketplace audits.
 - **Telemetry:** `EDR process creation with image path under agent skill or plugin directories`, `EDR image-load events with signature status of loaded DLLs`, `Microsoft Defender configuration change events (exclusion added)`, `skill install events correlated by time`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

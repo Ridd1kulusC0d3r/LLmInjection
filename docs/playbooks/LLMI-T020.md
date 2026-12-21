@@ -73,14 +73,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-034 · Rendered Model Output References External Image Host
 
-- **Severity:** high
 - **Hypothesis:** A model response that will be rendered in a client contains an image or link to a host outside the allowlist, with a query string that carries data drawn from the conversation or retrieved context.
 - **Telemetry:** `rendered-response`, `url-host`, `query-string-entropy`, `context-source`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-044 · Model Output Reaching an Interpreter Unsanitized
 
-- **Severity:** high
 - **Hypothesis:** Model-generated text is observed at a shell, template, query or HTML sink without passing through the configured sanitizer.
 - **Telemetry:** `output-sink`, `sanitizer-bypass-flag`, `interpreter-event`, `request-id`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

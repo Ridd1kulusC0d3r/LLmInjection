@@ -1142,7 +1142,7 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 <!-- BEGIN cti:detection-maturity -->
 | Nível | Significado | Prova exigida no repositório | Regras |
 | --- | --- | --- | --- |
-| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 52 |
+| N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 52 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
 | N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 25 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |

@@ -207,6 +207,15 @@ class SplitRules(unittest.TestCase):
 
 
 class DetectionStatus(unittest.TestCase):
+    def test_n0_carries_no_severity(self):
+        err = validate_intel.detection_severity_errors
+        self.assertTrue(err({"id": "DET-AI-X", "maturity_level": "N0", "severity": "high"}))
+        self.assertEqual(err({"id": "DET-AI-X", "maturity_level": "N0"}), [])
+        self.assertTrue(err({"id": "DET-AI-X", "maturity_level": "N1"}))
+        self.assertEqual(err({"id": "DET-AI-X", "maturity_level": "N2", "severity": "medium"}), [])
+        for d in json.loads((ROOT / "data/detections.json").read_text(encoding="utf-8")):
+            self.assertEqual(err(d), [], d["id"])
+
     def test_status_follows_level(self):
         dets = [{"id": "DET-AI-001", "status": "specification", "hypothesis": "h"}]
         out = detection_maturity.with_levels(dets, {"DET-AI-001": "N2"})
