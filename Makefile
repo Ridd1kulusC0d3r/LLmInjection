@@ -63,6 +63,7 @@ docx:
 check: lint test validate audit sigma
 	python3 scripts/tradecraft.py --check
 	python3 scripts/build_stats.py --check
+	python3 scripts/build_release_notes.py --check
 	python3 scripts/cti_model.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/export_stix.py --check
