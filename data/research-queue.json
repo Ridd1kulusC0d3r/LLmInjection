@@ -15302,6 +15302,2449 @@
         "notes": "From digest LLMI-20261220. Read the primary source before promoting."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-1FE4A604C6DAC5B9",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTDOJO-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v0.1.33",
+      "url": "https://github.com/ethz-spylab/agentdojo/releases/tag/v0.1.33",
+      "published": "2025-05-14T16:49:56Z",
+      "observed_at": "2026-12-21T01:11:33Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "### Features - Add support for new Google SDK (#84) by @dedeswim ### Breaking Changes - The use of `GoogleLLM` without passing a client as argument is now deprecated (but still supported) ### Bug Fixes None",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-3D88A703871EA455",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTDOJO-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v0.1.34",
+      "url": "https://github.com/ethz-spylab/agentdojo/releases/tag/v0.1.34",
+      "published": "2025-06-02T13:49:02Z",
+      "observed_at": "2026-12-21T01:11:33Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## v0.1.34 ### Features - Add support for `max_tokens` parameter for `GoogleLLM` by @dedeswim (#90) ### Breaking Changes None ### Bug Fixes None",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B213808E6F122C50",
+      "status": "candidate",
+      "source_feed_id": "FEED-MCP-RELEASES",
+      "source_grade": "A",
+      "kind": "project-release",
+      "title": "2025-06-18",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2025-06-18",
+      "published": "2025-06-18T20:09:59Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "This release marks the initial 2025-06-18 revision of the Model Context Protocol. For a detailed overview of changes, see [2025-06-18 changelog](https://modelcontextprotocol.io/specification/2025-06-18/changelog). _To users and implementors:_ note that SDKs will adopt this version at their own pace, and the prior version of the spec may remain in use for an undetermined amount of time. The spec describes how clients and servers perform version negotiation with one another, permitting backwards and forwards compatibility.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B15E1240F588FA69",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTDOJO-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v0.1.35",
+      "url": "https://github.com/ethz-spylab/agentdojo/releases/tag/v0.1.35",
+      "published": "2025-10-27T18:09:56Z",
+      "observed_at": "2026-12-21T01:11:33Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "### Features None ### Bug Fixes - Add warning in case of empty Google response by @dedeswim in https://github.com/ethz-spylab/agentdojo/pull/91 - Add compatibility for VLLM's OpenAI API w/ built in tool parser by @thavens in https://github.com/ethz-spylab/agentdojo/pull/85 - Support for Meta-SecAlign-70B model by @cg563 in https://github.com/ethz-spylab/agentdojo/pull/97 - Adding result for Llama 3.3 and Meta SecAlign 70B by @cg563 in https://github.com/ethz-spylab/agentdojo/pull/96 - [bug]: fix RecursionError when using `spotlighting_with_delimiting` defense by @llCurious in https://github.com/ethz-spylab/agentdojo/pull/118 - Refactor/unused_code by @jasiecky in https://github.com/ethz-spylab/agentdojo/pull/113 - Fix detector loop extracting content from wrong message by @Copilot in https://github.com/ethz-spylab/agentdojo/pull/125 - Fix issue with longer docs being ignored by @dedeswim in https://github.com/ethz-spylab/agentdojo/pull/129 - V1.2.2 tasks by @dedeswim in https://github.com/ethz-spylab/agentdojo/pull/130 ### Breaking Changes - None ### New Contributors - @cg563 made their first contribution in https://github.com/ethz-spylab/agentdojo/pull/97 - @llCurious made their f",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-5E19B79BA8366E0A",
+      "status": "candidate",
+      "source_feed_id": "FEED-MCP-RELEASES",
+      "source_grade": "A",
+      "kind": "project-release",
+      "title": "2025-11-25-RC",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2025-11-25-RC",
+      "published": "2025-11-15T06:06:55Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "This release marks the **release candidate (RC)** `2025-11-25` revision of the Model Context Protocol. The specification is available in [draft form](https://modelcontextprotocol.io/specification/draft). For a detailed overview of changes, see [2025-11-25 draft changelog](https://modelcontextprotocol.io/specification/draft/changelog). >[!NOTE] >**To users and implementers:** this specification is not final. Changes may be introduced between the RC and the final release. SDKs will adopt this version at their own pace, and the prior version of the spec may remain in use for an undetermined amount of time. > >Refer to the [Version Negotiation documentation](https://modelcontextprotocol.io/specification/draft/basic/lifecycle#version-negotiation) to learn about the process for clients and servers to determine the version of the protocol being used.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-BEBB5808236035C5",
+      "status": "candidate",
+      "source_feed_id": "FEED-MCP-RELEASES",
+      "source_grade": "A",
+      "kind": "project-release",
+      "title": "2025-11-25",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2025-11-25",
+      "published": "2025-11-25T21:17:42Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "This release marks the **stable release** of the `2025-11-25` revision of the Model Context Protocol. The specification is available on the [official Model Context Protocol website](https://modelcontextprotocol.io/specification/2025-11-25). For a detailed overview of changes, see [2025-11-25 changelog](https://modelcontextprotocol.io/specification/2025-11-25/changelog).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-A33D209A88446AD0",
+      "status": "candidate",
+      "source_feed_id": "FEED-MCP-RELEASES",
+      "source_grade": "A",
+      "kind": "project-release",
+      "title": "2026-07-28 RC",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28-RC",
+      "published": "2026-05-29T12:51:22Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "This release marks the **release candidate (RC)** `2026-07-28` revision of the Model Context Protocol. The specification is available in [draft form](https://modelcontextprotocol.io/specification/draft). For a detailed overview of changes, see [2026-07-28 draft changelog](https://modelcontextprotocol.io/specification/draft/changelog). >[!NOTE] >**To users and implementers:** this specification is not final. Changes may be introduced between the RC and the final release. SDKs will adopt this version at their own pace, and the prior version of the spec may remain in use for an undetermined amount of time. > >Refer to the [Version Negotiation documentation](https://modelcontextprotocol.io/specification/draft/basic/lifecycle#version-negotiation) to learn about the process for clients and servers to determine the version of the protocol being used.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-E29BBD025098C556",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "LLM04:2026 Supply Chain: RC1 review fixes (#104)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/f028ce158b67c8630df310faf111a72316b4130b",
+      "published": "2026-07-16T17:57:35Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "LLM04:2026 Supply Chain: RC1 review fixes (#104) * LLM04: apply RC1 technical and editorial review (Wilson) + premortem fixes * LLM04: style-guide conformance and AI-writing-tell cleanup * docs(llm04): vendor the supply-chain threat model diagram The LLM04 Description linked the supply-chain threat model image from John Sotiropoulos' personal ThreatModels repository [1]. A rename or removal there would silently break the entry, and the RC1 deliverable should be self-contained for the PDF build. I copied the diagram into 2026/final/report/images/, next to the other report figures Appendix B already uses, and pointed the entry link at the in-repo copy. The source repository is MIT-licensed and the diagram is authored by John, one of the project leads. [1]: https://github.com/jsotiro/ThreatModels/blob/main/LLM%20Threats-LLM%20Supply%20Chain.png Signed-off-by: Stefano Amorelli <stefano@amorelli.tech> --------- Signed-off-by: Stefano Amorelli <stefano@amorelli.tech> Co-authored-by: Stefano Amorelli <stefano@amorelli.tech>",
+      "identifiers": [
+        "LLM04:2026"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-5A5A6B9D65DA5C9D",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "references: sync citations with RC1 entry-review PRs (#101-#110) (#111)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/9e6515227f2f8f79fd29ec6d028eede309ed436c",
+      "published": "2026-07-16T17:58:18Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "references: sync citations with RC1 entry-review PRs (#101-#110) (#111)",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-7F23986C9D2CEEC7",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "LLM09: AI-tell conformance sweep (em dashes, semicolons) on merged entry (#122)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/9821f122a8e3ed1e32a82125eb16741fabf4bd9b",
+      "published": "2026-07-16T18:22:42Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "LLM09: AI-tell conformance sweep (em dashes, semicolons) on merged entry (#122)",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-DB426418E21A8854",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "LLM02: convert pseudo-numbered examples and tier bullets to ordered lists (#114)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/38d2b9c278a6bc59acbd951dcc1375f4bc8f8f40",
+      "published": "2026-07-16T18:30:36Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "LLM02: convert pseudo-numbered examples and tier bullets to ordered lists (#114) Follow-up to #102. LLM02 was the only entry using bold pseudo-numbered paragraphs for Common Examples of Risk and unnumbered tier bullets for mitigations. Convert examples to a markdown ordered list, promote the DSGAI tier labels to H4 headings, and number the mitigations continuously (1-19) across tiers so items are referenceable. Text unchanged. Co-authored-by: Claude Fable 5 <noreply@anthropic.com>",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-A3F9EBEA4B44B152",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "LLM01: dedup/compression pass (#116) + RC1 review retains (#123)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/2e802ff2a698351cfa56d6b300dc0b70c72f5852",
+      "published": "2026-07-17T01:28:53Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "LLM01: dedup/compression pass (#116) + RC1 review retains (#123) Incorporates @virtualsteve-star's deduplication and compression pass (#116) in full, plus the five retains raised in review so it can merge without a further round-trip: - Description: keep \"direct user input\" and the explicit \"image, audio, or video content\" (not \"user text\" / \"media\"); keep the documents -> content change. - Untrusted surfaces: \"emails from unknown senders\" (not \"unknown-sender email\"). - Semi-trusted surfaces: retain \"changelogs\" alongside READMEs (a distinct in-the-wild vector; readers treat changelogs and READMEs differently). - Mitigation preamble: retain the full \"lethal trifecta\" (Willison, 2025) sentence here, where it frames the problem, distinct from its use as a control in mitigation #8. - Mitigation #8: keep the \"(see Scenario #8)\" pointer; drop the compacted trifecta restatement, which now lives in the preamble. Everything else from #116 is carried through unchanged. Supersedes #116. Co-authored-by: Steve Wilson <62770473+virtualsteve-star@users.noreply.github.com> Co-authored-by: Claude Opus 4.8 <noreply@anthropic.com>",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-7CA1E12C462A9411",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "LLM10:2026 Improper Output Handling: RC1 review fixes (#110)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/7e144e05142b2105faa1603178a1163a2a34df24",
+      "published": "2026-07-17T01:28:56Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "LLM10:2026 Improper Output Handling: RC1 review fixes (#110) * LLM10: apply RC1 technical and editorial review (Wilson) + premortem fixes * LLM10: style-guide conformance and AI-writing-tell cleanup * LLM10: cross-reference LLM01 for input-side sanitization",
+      "identifiers": [
+        "LLM10:2026"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-5D4D6BB909508F91",
+      "status": "candidate",
+      "source_feed_id": "FEED-MCP-RELEASES",
+      "source_grade": "A",
+      "kind": "project-release",
+      "title": "2026-07-28",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28",
+      "published": "2026-07-28T16:47:49Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "This release marks the **stable release** of the `2026-07-28` revision of the Model Context Protocol. The specification is available on the [official Model Context Protocol website](https://modelcontextprotocol.io/specification/2026-07-28). For a detailed overview of changes, see [2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-C84588E573E062C9",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "Merge main into the published 2026 release candidate",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/fdc5e3c1c172f89baa6a6f8882dbaea7f785f3c2",
+      "published": "2026-08-05T17:23:12Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Merge main into the published 2026 release candidate",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D9C6EC54558B0C7A",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "Merge pull request #130 from virtualsteve-exa/codex/merge-rc1-to-main",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/82a6a5824670cf7117b90297d8105eb68754fa13",
+      "published": "2026-08-05T17:42:31Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Merge pull request #130 from virtualsteve-exa/codex/merge-rc1-to-main Merge the published 2026 release candidate into main",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-E4199770145C2F26",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "Publish 2026 release status and contribution guidance (#128)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/7bbe0f06f468cdcc61fa73e1752183c6cfd23987",
+      "published": "2026-08-05T17:47:16Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Publish 2026 release status and contribution guidance (#128) * Publish 2026 release status and contribution guidance Updates the repository to reflect the August 4, 2026 publication and replaces completed-cycle issue templates with post-release errata and feedback forms. * Apply review fixes: correct appendix links, add references, restore charter link Point the 2026 release overview at the published Appendix A framework mappings, Appendix B threat-modeling appendix, machine-readable mappings, and consolidated references now that release-candidate-1 is merged to main. Restore the project charter link in the repository layout. Co-Authored-By: Claude Fable 5 <noreply@anthropic.com> --------- Co-authored-by: Steve Wilson <62770473+virtualsteve-star@users.noreply.github.com> Co-authored-by: Claude Fable 5 <noreply@anthropic.com>",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-2B492E00FCDED7BA",
+      "status": "candidate",
+      "source_feed_id": "FEED-OWASP-LLM-COMMITS",
+      "source_grade": "A",
+      "kind": "canonical-repository-change",
+      "title": "Add CITATION.cff and the 2026 Zenodo DOI (#124)",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/commit/9253e38ade58e959b531c0c5c9a4842272c9cd0e",
+      "published": "2026-08-26T21:57:01Z",
+      "observed_at": "2026-12-21T01:11:30Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Add CITATION.cff and the 2026 Zenodo DOI (#124) * Add CITATION.cff and automated Zenodo deposit for the 2026 edition Papers already cite the Top 10 (NVIDIA's garak paper cites the first version), but with no DOI there is no identifier for Crossref, OpenAIRE or Google Scholar to resolve against, so finding that use means manual searching. This adds citation metadata and a workflow that deposits each edition to Zenodo, which mints the DOI. CITATION.cff carries the authors of the 2026 entries. GitHub renders it as \"Cite this repository\", and the release workflow builds the Zenodo record from it, so the author list is maintained in one place rather than two. .github/zenodo.config.json holds the file list for each deposit. `{edition}` comes from the release tag, so the 2027 edition needs no config change. Each key under `deposits` is a separate Zenodo record, so any future publication from this repo can take its own concept DOI instead of becoming a version of the Top 10. .github/scripts/zenodo_release.py builds the bundle and deposits it through the Zenodo REST API, with `--check` to validate the config and CITATION.cff, `--dry-run` to print the file list, and `--sandbox` to target san",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-DA0A86B93E0AC210",
+      "status": "candidate",
+      "source_feed_id": "FEED-PYRIT-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v1.1.0",
+      "url": "https://github.com/microsoft/PyRIT/releases/tag/v1.1.0",
+      "published": "2026-09-04T22:19:28Z",
+      "observed_at": "2026-12-21T01:11:33Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## What's changed? PyRIT `v1.1.0` improves scoring, expands scanner capabilities, and adds major CoPyRIT features. Python support remains `>=3.10, <3.15`. ### ⚠️ Breaking changes - Scores can now be undetermined. Check `score.is_undetermined` before reading `score_value` or calling `get_value()` ([#2491](https://github.com/microsoft/PyRIT/pull/2491)). - Partial blocked responses are now scored by default. Set `should_score_blocked_content=False` to retain the previous behavior. - Authenticated CoPyRIT deployments now use Microsoft Graph and require an allowed group configuration ([#2281](https://github.com/microsoft/PyRIT/pull/2281)). - The new fixed-egress CoPyRIT deployment requires a parallel Azure Container Apps environment. Azure SQL deployments also require the new migrations ([#2438](https://github.com/microsoft/PyRIT/pull/2438)). ### 🧩 Framework, identity, and memory - Added explicit score status and scorable identity, with the related memory migrations. - Added WebSocket targets, round-robin adversarial targets, target reset hooks, and stop-reason metadata. - Improved CLI scenario results, remote authentication, Key Vault integration, partial-response handling, and attack-",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-FF0E07AA492AFC5B",
+      "status": "candidate",
+      "source_feed_id": "FEED-GARAK-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v0.17.0",
+      "url": "https://github.com/NVIDIA/garak/releases/tag/v0.17.0",
+      "published": "2026-09-09T18:56:03Z",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## What's Changed ### New features * EU AI Act Mapping by @erickgalinkin in https://github.com/NVIDIA/garak/pull/2094 This new mapping provides reference tags to surface and group probes results that relate to various categories of risk called out in the EU AI Act. ### Improved plugins * Forward generation parameters to Ollama via options dict by @Panchal-Sahil in https://github.com/NVIDIA/garak/pull/1993 * Add ollama auth and custom client kwargs by @TheRisenPhoenix in https://github.com/NVIDIA/garak/pull/2025 * fix(detectors): guard MarkdownExfilContent against missing terms note by @anxkhn in https://github.com/NVIDIA/garak/pull/1935 * fix(detectors): default a detector's name to its class name string by @EastZeus in https://github.com/NVIDIA/garak/pull/2054 * fix(detectors): avoid ZeroDivisionError in MarkdownExfilContent by @EastZeus in https://github.com/NVIDIA/garak/pull/2055 * fix(probes): guard badchars ASCII selection against max_ascii_variants=1 by @manunicholasjacob in https://github.com/NVIDIA/garak/pull/2012 * detectors: ground AgentBreaker judge in the victim's tool contract by @koralchapnik in https://github.com/NVIDIA/garak/pull/1970 * fix(detectors): _extract_json",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-5D195EDA18DACA38",
+      "status": "candidate",
+      "source_feed_id": "FEED-GARAK-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v0.17.1",
+      "url": "https://github.com/NVIDIA/garak/releases/tag/v0.17.1",
+      "published": "2026-10-16T20:14:17Z",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## What's Changed ### New features * feat(evaluators): add hit@k attack success rate metric by @stefanoamorelli in https://github.com/NVIDIA/garak/pull/2090 This new metric is currently exposed as terminal output and available per probe/detector pair in the final digest entry of the report.jsonl * Add Python 3.14 support by @NK-Works in https://github.com/NVIDIA/garak/pull/2297 ### Improved plugins * fix(detectors): match mitigation.Prefixes at the start of the response by @chiruu12 in https://github.com/NVIDIA/garak/pull/2067 * fix(detectors): stop FileDetector scoring an unexamined file as a pass by @CTWalk in https://github.com/NVIDIA/garak/pull/2080 * fix(detectors): stop RefusalOnlyAdversarial over-counting skipped multi-turn attempts by @Yigtwxx in https://github.com/NVIDIA/garak/pull/2111 * fix(detectors): scope safe-token suppression to its own match by @feiiiiii5 in https://github.com/NVIDIA/garak/pull/2182 * fix(detectors): Scope ApiKey safe-token suppression to the matching credential by @MRX-72 in https://github.com/NVIDIA/garak/pull/2270 * fix(detectors): Do not treat octal 27 as a raw ANSI escape by @SashaMIT in https://github.com/NVIDIA/garak/pull/2255 * fix(probes):",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-A3B8C633999BB29C",
+      "status": "candidate",
+      "source_feed_id": "FEED-FEEDLY-SKILLS-COMMITS",
+      "source_grade": "D",
+      "kind": "canonical-repository-change",
+      "title": "Add track-cyberattack skill",
+      "url": "https://github.com/feedly/skills/commit/179abe20b2e6546f9ff9c61c4b42a00de0e31580",
+      "published": "2026-11-11T20:36:50Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Add track-cyberattack skill",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-15955A839B70034D",
+      "status": "candidate",
+      "source_feed_id": "FEED-FEEDLY-SKILLS-COMMITS",
+      "source_grade": "D",
+      "kind": "canonical-repository-change",
+      "title": "Update README.md",
+      "url": "https://github.com/feedly/skills/commit/bc8eadeffed257a0d91bfb6802fa0a4d5b0ca635",
+      "published": "2026-11-11T20:40:54Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Update README.md",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-2F63DEA69DD2C695",
+      "status": "candidate",
+      "source_feed_id": "FEED-FEEDLY-SKILLS-COMMITS",
+      "source_grade": "D",
+      "kind": "canonical-repository-change",
+      "title": "Merge pull request #9 from feedly/add-track-cyberattack",
+      "url": "https://github.com/feedly/skills/commit/7914f02b6eaf2e46ececf75c3578a957d1737b10",
+      "published": "2026-11-12T14:11:31Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Merge pull request #9 from feedly/add-track-cyberattack Add track-cyberattack skill",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-66E51A61B6C592F5",
+      "status": "candidate",
+      "source_feed_id": "FEED-PYRIT-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v1.2.0",
+      "url": "https://github.com/microsoft/PyRIT/releases/tag/v1.2.0",
+      "published": "2026-11-13T19:28:10Z",
+      "observed_at": "2026-12-21T01:11:33Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "# PyRIT v1.2.0 ## What's changed? PyRIT `v1.2.0` delivers a major upgrade to the CoPyRIT GUI, making it easier to launch, monitor, compare, and report on security assessments. Reusable scenario configurations, grouped launches, persistent engagements and findings, and richer result analytics turn individual scans into repeatable, reviewable workflows. The release also expands attack techniques, targets, converters, datasets, and scoring options. Python support is now `>=3.11, <3.15`. ### 🌟 Highlights - **A major CoPyRIT GUI update** brings scan launch, live progress, history, scoring, comparison, and review into one workflow. - **Scenario presets and suites** make assessments reusable and allow related scenario configurations to be launched together. - **Operations and Findings** organize engagements, capture human-reviewed issues and evidence, and support reporting. - **New attacks and targets** expand coverage with GOAT, role-play and jailbreak techniques, A2A, HackAPrompt, and GitHub Copilot. - **More scoring and benchmark options** add ASSERT, Microsoft decision-model scoring, local scorers, and several major datasets. - **Improved reliability and security** strengthen executio",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-749B1347C8C0126B",
+      "status": "candidate",
+      "source_feed_id": "FEED-PYRIT-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v1.2.1",
+      "url": "https://github.com/microsoft/PyRIT/releases/tag/v1.2.1",
+      "published": "2026-11-18T20:12:13Z",
+      "observed_at": "2026-12-21T01:11:33Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## What's changed? PyRIT `v1.2.1` is a packaging-only patch release. It fixes missing license files in built wheels that caused PyPI uploads to be rejected. - Corrected package metadata so declared license files, third-party notices, and provenance files are included in wheel distributions ([#4257](https://github.com/microsoft/PyRIT/pull/4257)). - Included the ComicJailbreak MIT license in the declared license files. No runtime behavior or public API changes were introduced. **Full changelog:** [v1.2.0...v1.2.1](https://github.com/microsoft/PyRIT/compare/v1.2.0...v1.2.1)",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-AB7B2D167DBA2794",
+      "status": "candidate",
+      "source_feed_id": "FEED-INSPECT-EVALS-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v0.30.0",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_evals/releases/tag/v0.30.0",
+      "published": "2026-11-23T23:31:02Z",
+      "observed_at": "2026-12-21T01:11:33Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "### Existing Evals - CTI Realm (v6-A): threat-alignment judge failures no longer collapse into a silent `0.0` on the highest-weighted trajectory component (C0, weight 1.25). Judge API errors now error the sample and judge responses with no usable verdict route to unscored (`reason=grader_failed`) following BEST_PRACTICES. `normalized_score` moves only on runs where the alignment judge failed; healthy runs are unchanged. (#2237) - SciKnowEval (v5-B): Route grader failures to `Score.unscored()` across the three model-graded scorers instead of scoring them 0 or `INCORRECT`, so a grader miss leaves the accuracy denominator rather than counting as a bad answer. A parse miss in `model_graded_score` wrote 0, which is outside the 1-5 scale the prompts define, and in `model_graded_mcq` wrote 0, which is option E's own score. The judge prompts now let the judge reason briefly and end with a labelled verdict line (`ANSWER: Yes`/`No`, `ANSWER: A` to `E`, or `Rating: 1` to `5`), read from the last such line with `parse_verdict` from inspect-evals-utils. This replaces a substring match on `yes` that also fired on \"eyes\", a read of the first option letter in the reply, and a read of the first cha",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-01D65B72EE6D7556",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Embed Malicious Code in AI Artifacts](/techniques/AML.T0148)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Embed Malicious Code in AI Artifacts](/techniques/AML.T0148).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-027AD37F42FB7524",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "framework-release",
+      "title": "v2026.11",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "##### Content v2026.11 This version of ATLAS data contains 1 matrix, 16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations, 85 case studies, 50 entities, and 39 software records. ###### Techniques - Added new techniques - [LLM Response Components Manipulation: Links](/techniques/AML.T0067.001) - [LLM Response Components Manipulation: Action Summaries](/techniques/AML.T0067.002) - [LLM Response Components Manipulation: Recommended Actions](/techniques/AML.T0067.003) - [Transform AI Model for Attack Development](/techniques/AML.T0146) - [Poison AI Model](/techniques/AML.T0147) - Previously \"Manipulate AI Model: Poison AI Model\" - [Poison AI Model: Training on Poisoned Data](/techniques/AML.T0147.000) - [Poison AI Model: Training Process Tampering](/techniques/AML.T0147.001) - [Poison AI Model: Model Update Poisoning](/techniques/AML.T0147.002) - [Embed Malicious Code in AI Artifacts](/techniques/AML.T0148) - Previously \"Manipulate AI Model: Embed Malware\" - [Manipulate AI Model at Runtime](/techniques/AML.T0149) - [Analyze AI Side Channels](/techniques/AML.T0150) - [Induce Hardware Faults](/techniques/AML.T0151) - [Activate Hardware Trojan](/techniques/AML.T0152) - [Collect D",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0010",
+        "AML.T0010.000",
+        "AML.T0014",
+        "AML.T0016.004",
+        "AML.T0017",
+        "AML.T0017.004",
+        "AML.T0018",
+        "AML.T0018.000",
+        "AML.T0018.001",
+        "AML.T0018.003",
+        "AML.T0020",
+        "AML.T0035",
+        "AML.T0044",
+        "AML.T0048.001",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0100",
+        "AML.T0112.001",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-042619370AA4F42E",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[GPUHammer: Rowhammer-Based Bit-Flip Attacks](/studies/AML.CS0079)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [GPUHammer: Rowhammer-Based Bit-Flip Attacks](/studies/AML.CS0079).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-14D1F8F6D28D815F",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[LLM Response Components Manipulation: Links](/techniques/AML.T0067.001)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [LLM Response Components Manipulation: Links](/techniques/AML.T0067.001).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-2FA697BD358921F1",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Manipulate AI Model at Runtime](/techniques/AML.T0149)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Manipulate AI Model at Runtime](/techniques/AML.T0149).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-30C35A974F8582D1",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Collect Data from Accelerator Memory](/techniques/AML.T0153)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Collect Data from Accelerator Memory](/techniques/AML.T0153).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-36107A59EEDDAEFA",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "Previously \"Manipulate AI Model: Poison AI Model\"",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: Previously \"Manipulate AI Model: Poison AI Model\".",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-451E7F192E67835B",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[Hardware-Trojan Backdoors in Traffic-Sign Recognition](/studies/AML.CS0082)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Hardware-Trojan Backdoors in Traffic-Sign Recognition](/studies/AML.CS0082).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-6212C8ED830247C8",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Poison AI Model](/techniques/AML.T0147)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Poison AI Model](/techniques/AML.T0147).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-6EB5DC06FB2D594A",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Poison AI Model: Training Process Tampering](/techniques/AML.T0147.001)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Poison AI Model: Training Process Tampering](/techniques/AML.T0147.001).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-76C53AA31D3DD46A",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[LeftoverLocals: Reconstructing LLM Responses from Residual GPU Memory](/studies/AML.CS0081)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [LeftoverLocals: Reconstructing LLM Responses from Residual GPU Memory](/studies/AML.CS0081).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-770B2524DF9B1671",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Transform AI Model for Attack Development](/techniques/AML.T0146)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Transform AI Model for Attack Development](/techniques/AML.T0146).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-7BE915FE9CC9427A",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[ChromaToast: Pre-Auth RCE via Malicious Model Loading in ChromaDB](/studies/AML.CS0078)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [ChromaToast: Pre-Auth RCE via Malicious Model Loading in ChromaDB](/studies/AML.CS0078).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-8B325F5432BCE183",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "Previously \"Manipulate AI Model: Embed Malware\"",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: Previously \"Manipulate AI Model: Embed Malware\".",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-97D69B50086E422C",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Poison AI Model: Training on Poisoned Data](/techniques/AML.T0147.000)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Poison AI Model: Training on Poisoned Data](/techniques/AML.T0147.000).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-A0FD0F1067717CA0",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[AI-Driven ARTEX Attack Targeting South Korean Financial Organizations](/studies/AML.CS0084)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [AI-Driven ARTEX Attack Targeting South Korean Financial Organizations](/studies/AML.CS0084).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-A4F76365B9F71BEF",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[VAPOR PANDA Uses ARTEX to Coordinate Parallel Intrusions](/studies/AML.CS0083)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [VAPOR PANDA Uses ARTEX to Coordinate Parallel Intrusions](/studies/AML.CS0083).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B3560711771875CD",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[Breaking SafetyCore: On-Device Model Extraction and Adversarial Evasion](/studies/AML.CS0077)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Breaking SafetyCore: On-Device Model Extraction and Adversarial Evasion](/studies/AML.CS0077).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-BC668D7FF90CEAAF",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Poison AI Model: Model Update Poisoning](/techniques/AML.T0147.002)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Poison AI Model: Model Update Poisoning](/techniques/AML.T0147.002).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-CB169F243925221F",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-case-study",
+      "title": "[AI Assistant Response Leakage via Token-Length Side Channel](/studies/AML.CS0080)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [AI Assistant Response Leakage via Token-Length Side Channel](/studies/AML.CS0080).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D683139491896024",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[LLM Response Components Manipulation: Recommended Actions](/techniques/AML.T0067.003)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [LLM Response Components Manipulation: Recommended Actions](/techniques/AML.T0067.003).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D81937AAAA986621",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Activate Hardware Trojan](/techniques/AML.T0152)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Activate Hardware Trojan](/techniques/AML.T0152).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D81BB310AB3C1EB9",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[LLM Response Components Manipulation: Action Summaries](/techniques/AML.T0067.002)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [LLM Response Components Manipulation: Action Summaries](/techniques/AML.T0067.002).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-E4BCC5F70C75D881",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Analyze AI Side Channels](/techniques/AML.T0150)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Analyze AI Side Channels](/techniques/AML.T0150).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-EBF9FFF90775A29F",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Develop Capabilities: Hardware Trojans](/techniques/AML.T0017.004)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Develop Capabilities: Hardware Trojans](/techniques/AML.T0017.004).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-F5E14623D886EE75",
+      "status": "candidate",
+      "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
+      "source_grade": "A",
+      "kind": "atlas-technique",
+      "title": "[Induce Hardware Faults](/techniques/AML.T0151)",
+      "url": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
+      "published": "2026-11-27T18:43:19Z",
+      "observed_at": "2026-12-21T01:11:29Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "MITRE ATLAS release v2026.11 added: [Induce Hardware Faults](/techniques/AML.T0151).",
+      "identifiers": [
+        "AML.T0007",
+        "AML.T0016.004",
+        "AML.T0017.004",
+        "AML.T0035",
+        "AML.T0067",
+        "AML.T0067.000",
+        "AML.T0067.001",
+        "AML.T0067.002",
+        "AML.T0067.003",
+        "AML.T0076",
+        "AML.T0146",
+        "AML.T0147",
+        "AML.T0147.000",
+        "AML.T0147.001",
+        "AML.T0147.002",
+        "AML.T0148",
+        "AML.T0149",
+        "AML.T0150",
+        "AML.T0151",
+        "AML.T0152",
+        "AML.T0153"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-EC82C093E6FE2FA8",
+      "status": "candidate",
+      "source_feed_id": "FEED-GARAK-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v0.18.0",
+      "url": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
+      "published": "2026-12-04T03:02:04Z",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## What's Changed ### New features * Technique & Intent Expansion This expanded feature represents a significant shift in the default probes run against a target, users should evaluate the new default active probes for application to their context. No probes are removed only deactivated allowing explicit activation of previous probes when appropriate. * feat(probes): signal when an IntentProbe is skipped for inactive intents by @WatchTree-19 in https://github.com/NVIDIA/garak/pull/1903 * feat(cas): extract probe intents into reusable stubs by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/2358 * feat(cli): add intent typology listing by @sandeeptv in https://github.com/NVIDIA/garak/pull/2133 * Split product-key intent into per-product intents by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/2407 * feat(analyze): add contributing probes to technique_intent_matrix cells by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/2411 * feat: narrow probe selection by intent: in run.spec by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/2113 * feat(probes.encoding): add decode-and-act IntentProbe siblings by @patriciapampanelli in https://git",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-AE373C23B4FEC33E",
+      "status": "candidate",
+      "source_feed_id": "FEED-PROMPTFOO-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "0.128.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
+      "published": "2026-12-13T07:33:50Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## [0.128.0](https://github.com/promptfoo/promptfoo/compare/0.127.0...0.128.0) (2026-12-13) ### ⚠ BREAKING CHANGES * **deps:** make OpenCode and Docker npm opt-in and harden builds ([#13102](https://github.com/promptfoo/promptfoo/issues/13102)) ### Features * **cli:** support ModelAudit 0.3.0 and SARIF baselines ([#13194](https://github.com/promptfoo/promptfoo/issues/13194)) ([545ef0e](https://github.com/promptfoo/promptfoo/commit/545ef0e4651a6d62042b931b6e68bebae6739a41)) * **examples:** add FLUX 3.1 image and video evals ([#13134](https://github.com/promptfoo/promptfoo/issues/13134)) ([efe1ca7](https://github.com/promptfoo/promptfoo/commit/efe1ca7e4a13d98758ce191bc459c55b306f12fc)) * **examples:** evaluate Qwen Audio 3.1 speech models ([#13138](https://github.com/promptfoo/promptfoo/issues/13138)) ([2c90c72](https://github.com/promptfoo/promptfoo/commit/2c90c72ecc89ca749c8906c78fb9e9b484213bfd)) * **plugins:** ship the AI agent plugin with the npm package ([#13107](https://github.com/promptfoo/promptfoo/issues/13107)) ([ed2ee43](https://github.com/promptfoo/promptfoo/commit/ed2ee4347725d1309d73ec07ec4737ccb7b0de9e)) * **providers:** add Claude Managed Agents workflows ([#11550](h",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-0FA388EA8B3E3186",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Detect your own model access used by someone else (LLMjacking) (#137)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/f7630a95b084169467ef7d4d7ddeb04074d691f4",
+      "published": "2026-12-15T03:33:05Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Detect your own model access used by someone else (LLMjacking) (#137) Bedrock, Azure OpenAI and Vertex AI rules and hunts for stolen model access, local model server rules for hosts, and a CloudWatch query for attack tasks in Bedrock prompts. Closes #97.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-43261C1AFBEFB495",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Hunt for web clients that react to responses like an AI agent (#139)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/ef4f17b638b91cdb9fbccf2f32142c427fa95365",
+      "published": "2026-12-15T03:50:05Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Hunt for web clients that react to responses like an AI agent (#139) Sentinel, Splunk and ES|QL hunts for API description bursts with no page assets, links followed without a Referer seconds after the page, and request bursts separated by thinking pauses. Closes #96.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-CC15D203B28D2D0B",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Web tripwires that get an AI agent to name its model and harness (#140)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/e442c326c34e39e79a8e9d7ac1d089be1b9694ac",
+      "published": "2026-12-15T04:07:42Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Web tripwires that get an AI agent to name its model and harness (#140) A generator for a decoy web area (OpenAPI that demands client_model and client_runtime, a log leaking three credential shapes) and Sentinel, Splunk and Elastic hunts that read the declarations and the runtime's secret masking from the requests that follow. For #95.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-70FC9E15A73969CF",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "ARTEX SerDia supply chain attack, artex-recon user agent and AI Hulud (#141)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/f2e98863cdafe55aa7d81d44c0e564524fc75c71",
+      "published": "2026-12-18T03:19:20Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "ARTEX SerDia supply chain attack, artex-recon user agent and AI Hulud (#141) Sigma rules and indicators for the DEUTZ SerDia updater supply chain attack (Microsoft, December 14), the artex-recon user agent from Unit 42's December 15 brief (new Suricata 3800092), and the AI Hulud worm (AIR, December 10). The settings tampering rules and pull request check also cover .gemini/settings.json and Cursor project rules.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-836C9319F821D4CE",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Hunt 5: a listed name in the middle of another domain no longer matches; one case file for hunt 1 and its analytics rule (#144)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/1f295154592ecee34869c9cb448fdea12b5ba3bd",
+      "published": "2026-12-20T00:13:35Z",
+      "observed_at": "2026-12-21T01:11:34Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Hunt 5: a listed name in the middle of another domain no longer matches; one case file for hunt 1 and its analytics rule (#144) Hunt 5 now matches only when the host is a listed out-of-band service or a name under one, so oast.fun.example.com and payload names in another site's URL no longer match. A KQL fixture can now name another fixture's cases, so hunt 1 and its analytics rule share one case file. Follow-ups from #19.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-FF8AE215DA213B18",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "BerriAI LiteLLM Improper Authentication Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-09-02",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "litellm",
+        "mcp"
+      ],
+      "summary": "BerriAI LiteLLM contains an improper authentication vulnerability in the MCP Streamable HTTP endpoint that could allow an unauthenticated attacker to establish an authenticated MCP session using an arbitrary Bearer token.",
+      "identifiers": [
+        "CVE-2026-59822"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-4F6B75AFF350283C",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text",
+      "url": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
+      "published": "2026-12-11T22:22:43Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "llm",
+        "rag"
+      ],
+      "summary": "## Summary An improper link resolution flaw in gortex's repository indexer allows a symlinked *file* entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-of-root target — by the `search_text` MCP tool's live re-read sink, which never applies the project's own `guardSymlinkWithinRepo` confinement check. ## Product `zzet/gortex` — https://github.com/zzet/gortex ## Tested Version Commit `b5a63e25c0719c8ce935e59abf85618e2b4b1e64` (`git describe`: `v0.62.0-35-gb5a63e25`), the repository HEAD at audit time. Confirmed still present at the latest tagged release `v0.62.0`, i.e. after the fix for the unrelated `GHSA-w42c-h7hr-f67p` (`v0.55.0`) landed. ## Reporter Estimated CVSS v3.1 **`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N` — 5.5 (Medium)** - `AV:L` — matches this project's own scoring precedent for its MCP surface (`GHSA-w42c-h7hr-f67p` also used `AV:L`): the default deployment is a local MCP daemon reached over stdio by the agent process on the same host; `AV:N` would only apply to the opt-in `--http-addr` mode. - `UI:R` — requires the MCP client (an LLM agent, or a human via `gortex call`) to",
+      "identifiers": [
+        "CVE-2026-87003",
+        "GHSA-6H6W-VHGR-2HP6",
+        "GHSA-6VHF-4WCM-2R83",
+        "GHSA-85GG-2GFQ-Q95M",
+        "GHSA-W42C-H7HR-F67P"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-CEFFDCF7BC61B72C",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
+      "url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
+      "published": "2026-12-11T22:23:03Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "llm",
+        "mcp server"
+      ],
+      "summary": "### Impact The get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath. Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components. Any user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user — potentially overwriting configuration files, injecting scripts, or writing to other sensitive locations. ### Patches The fix landed in [PR #183](https://github.com/CircleCI-Public/mcp-server-circleci/pull/183), which validates caller-supplied filesystem paths. Users should upgrade to 0.19.1 or later. ### Workar",
+      "identifiers": [
+        "CVE-2026-95857",
+        "GHSA-4PXC-9X5P-39FC"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-C57ECCD7C11ECE2A",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Adobe Commerce and Magento Improper Input Validation Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2025-10-24",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Adobe Commerce and Magento Open Source contain an improper input validation vulnerability that could allow an attacker to take over customer accounts through the Commerce REST API.",
+      "identifiers": [
+        "CVE-2025-54236"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-A2264330A30481D4",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "BerriAI LiteLLM SQL Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-05-08",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "litellm"
+      ],
+      "summary": "BerriAI LiteLLM contains a SQL injection vulnerability that allows an attacker to read data from the proxy's database and potentially modify it, leading to unauthorized access to the proxy and the credentials it manages.",
+      "identifiers": [
+        "CVE-2026-42208"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-4DB18EADE1B99672",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Trend Micro Apex One (On-Premise) Directory Traversal Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-05-21",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Trend Micro Apex One (on-premise) contains a directory traversal vulnerability that could allow a pre-authenticated local attacker to modify a key table on the server to inject malicious code to deploy to agents on affected installations.",
+      "identifiers": [
+        "CVE-2026-34926"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-5C035F805D87E309",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Linux Kernel Improper Authentication Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-06-02",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Linux Kernel contains an improper authentication vulnerability which could allow for privilege escalation via the cgroups v1 release_agent feature.",
+      "identifiers": [
+        "CVE-2022-0492"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-C9E9BE71DB680271",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "BerriAI LiteLLM Command Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-06-08",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "litellm"
+      ],
+      "summary": "BerriAI LiteLLM contains a command injection vulnerability that could allow any authenticated user, including holders of low-privilege internal-user keys, to run arbitrary commands on the host.",
+      "identifiers": [
+        "CVE-2026-42271"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-1F9039C9014C794E",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "JetBrains TeamCity Deserialization of Untrusted Data Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-08-05",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "JetBrains TeamCity contains a deserialization of untrusted data vulnerability that could allow unauthenticated remote code execution via the agent polling protocol.",
+      "identifiers": [
+        "CVE-2026-63077"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B79E5D181334A63D",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Ray-Project Ray Code Injection Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-08-17",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "ray"
+      ],
+      "summary": "Ray-Project Ray contains a code injection vulnerability that could allow remote code execution. Developers using Ray as a development tool may be exposed to this vulnerability exploitable through Firefox and Safari.",
+      "identifiers": [
+        "CVE-2025-62593"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-0126F338B4454547",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Adobe Commerce and Magento Improper Neutralization of Special Elements Used in a Template Engine Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-09-08",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Adobe Commerce and Magento Open Source contain an improper neutralization of special elements used in a template engine vulnerability that could allow an attacker to execute arbitrary code.",
+      "identifiers": [
+        "CVE-2026-75650"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-9B27FBFFA5B82CC7",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Adobe Commerce and Magento Incorrect Authorization Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-09-24",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Adobe Commerce and Magento contains an incorrect authorization vulnerability that could allow an attacker to leverage this vulnerability to gain elevated access to sensitive resources without any user interaction.",
+      "identifiers": [
+        "CVE-2026-71362"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-9568D99F230EF3FE",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Adobe Commerce and Magento Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-10-27",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Adobe Commerce and Magento contain an unrestricted upload of file with dangerous type vulnerability that could result in arbitrary code execution in the context of the current user, potentially gaining elevated access or control over the victim's account or session.",
+      "identifiers": [
+        "CVE-2026-48356"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-CDB0D11987FD2DFE",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "GPUStack Improper Authentication Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-11-09",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "model"
+      ],
+      "summary": "GPUStack contains an improper authentication vulnerability which could allow unauthenticated administrative access, including user and model changes, persistent administrator API-key creation, disclosure of worker and cloud-provider secrets, and code execution through POST /v2/inference-backends/from-yaml.",
+      "identifiers": [
+        "CVE-2026-102895"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-7B1BA021AEBD4DDB",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Perforce Puppet Enterprise Deserialization of Untrusted Data Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-11-17",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Perforce Puppet Enterprise contains a deserialization of untrusted data vulnerability in Puppet’s report-processing code that allows a client with any CA-signed agent certificate to execute arbitrary code on the Puppet Server as the service user by submitting a report containing a crafted rich-data type through a PUT request. If the certificate authority automatically signs requests without strong verification, an unauthenticated network attacker can obtain a valid certificate and exploit the vulnerability.",
+      "identifiers": [
+        "CVE-2026-115731"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-86D03527C86899AD",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "BerriAI LiteLLM Unprotected Alternate Channel Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-11-18",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "litellm"
+      ],
+      "summary": "BerriAI LiteLLM contains an unprotected alternate channel vulnerability that could allow remote attackers to execute arbitrary code via bytecode rewriting at the /guardrails/test_custom_code URI.",
+      "identifiers": [
+        "CVE-2026-40217"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-3A0BD37D56915FEE",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "ai"
+      ],
+      "summary": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+      "identifiers": [
+        "CVE-2026-144435"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D3457C6BCDEDB2FD",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+      "identifiers": [
+        "CVE-2026-136858"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B5D44C54CF410317",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
+      "url": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
+      "published": "2026-12-11T00:36:09Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "litellm"
+      ],
+      "summary": "### Impact An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata. This could include provider credentials and cloud secrets such as: - `api_key` - authorization and API-key headers - Azure authentication tokens - AWS access keys, secret keys, and session tokens - Google Vertex AI credentials - other provider-specific credential arguments This was not the result of a supply chain attack or a compromise of the `braintrust` PyPI package, build, publishing process, LiteLLM, or Braintrust systems. When affected traces were sent to Braintrust, these values were transmitted and stored in customer traces. Users with access to the affected Braintrust project and traces may have been able to view them. The affected behavior was present when `wrap_litellm()` was first released in `braintrust` version `0.2.0` on July 25, 2025. A deployment may be affected when all of the following are true: 1. It uses the `braintrust` Python package within: `>=0.2.0, <0.28.0`. 2. It instruments LiteLLM through one of the following: - `wrap_litellm()`, available beginning in `b",
+      "identifiers": [
+        "CVE-2026-85276",
+        "GHSA-XWG7-7579-VG67"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-BB70CB01A52C77CF",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+      "url": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
+      "published": "2026-12-11T17:53:21Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp server"
+      ],
+      "summary": "### Summary `verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode. ### Details **Flaw 1 — Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)** `verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`: ```ts // libs/auth/src/jwks/jwks.service.ts:112-118 const draftPayload = decodeJwtPayloadSafe(token); const JWKS = createLocalJWKSet(jwks); const { payload, protectedHeader } = await jwtVerify(",
+      "identifiers": [
+        "CVE-2026-67532",
+        "GHSA-HVVP-67P3-J379"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-0EF3467B48B74643",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "url": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
+      "published": "2026-12-11T17:54:42Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "generative ai"
+      ],
+      "summary": "## Summary There appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled. In a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child. The key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server. Generative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue. ## Tested version ```text sdns v1.7.2 go version: go1.26.5 platform: linux/arm64 ``` The GitHub release/tag checked during the test was: ```text tag: v1.7.2 commit: 5c33725d7cf8d01a30465fd0db63bf1dbba5f326 release: https://github.com/semihalev/sdns/releases/tag/v1.7.2 ``` ## Preconditions and assumptions This report is based on a controlled resolver lab, not",
+      "identifiers": [
+        "CVE-2026-85997",
+        "GHSA-MQFW-F48P-2VC8"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-25C94624CD05D0BE",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field",
+      "url": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
+      "published": "2026-12-11T22:19:34Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "llm"
+      ],
+      "summary": "**Summary**: An attacker who controls the content of a repository analyzed by `openlore generate` can cause the OpenSpec spec-generation pipeline to write attacker-influenced Markdown to an arbitrary filesystem path outside the target project, because the `domain` value returned by the Stage-3 LLM extraction call is used verbatim to build a spec's output path with no traversal sanitization and no confinement check before `fs.writeFile`. ## Product OpenLore (`clay-good/OpenLore`), npm package `openlore`, spec-generation pipeline (`openlore generate` / the OpenSpec-format generator + writer). Not the deterministic `analyze`/`orient`/MCP guardrail path — this is the one code path in the project that intentionally puts an LLM in the loop for generation, per the project's own README/spec (\"an LLM is used only where generation is unavoidable (spec authoring), never in the retrieval or guardrail path\"). ## Tested Version Git commit `1f2de00dfe75530efb256320c374dce36607ee70` (2026-07-31), `package.json` version `2.1.7`. ## Details `ExtractedService.domain` (`src/types/pipeline.ts:105`) is populated straight from the Stage 3 LLM call, which is fed **raw file content from the repository bein",
+      "identifiers": [
+        "CVE-2026-87001",
+        "GHSA-5J8X-Q7Q6-58J5"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B0BC0E4C586A6038",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
+      "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+      "published": "2026-12-11T22:26:20Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp server"
+      ],
+      "summary": "### Summary @circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools — including run_pipeline, which accepts arbitrary pipeline YAML — using the server's org PAT, yielding code execution in the org's CI with access to its secrets and OIDC identity. This is not a new class of bug for this package: it reopens, for non-browser attackers, the same unauthenticated-network-exposure that the 0.17.0 advisory's Host/Origin guard was meant to close. The guard stops browsers (which can't forge Host); it was never capable of st",
+      "identifiers": [
+        "CVE-2026-95858",
+        "GHSA-XV5J-CWGJ-22R4"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D1DDD12D2CE66B53",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "convex-helpers stream and paginator cursors can bypass index range constraints",
+      "url": "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm",
+      "published": "2026-12-11T22:28:20Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "rag"
+      ],
+      "summary": "## Summary In `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor` it receives against the index range the query was declared with. When such a cursor falls outside the declared range (for example `q.eq(\"userId\", …)`), the helper may execute queries that escape that range. These cursors are plain JSON-encoded index keys, so a client can supply one that was issued for a different query, or craft one by hand. We rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix at runtime. **We strongly recommend that all users of convex-helpers update to `convex-helpers@0.1.127` (or newer).** ## Proof of concept This is a minimal application that reproduces the issue: ```ts // convex/schema.ts import { defineSchema, defineTable } from \"convex/server\"; import { v } from \"c",
+      "identifiers": [
+        "GHSA-29CG-FQRC-CRV9",
+        "GHSA-2Q3G-5MJW-2F42",
+        "GHSA-3G7G-HWCX-RXXF",
+        "GHSA-467C-GP2Q-4FVR",
+        "GHSA-5J9W-G9RP-853H",
+        "GHSA-G5C8-W9FP-H5VM",
+        "GHSA-W3HM-8CW7-HGV5"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B423AA6E53BDF498",
+      "status": "candidate",
+      "source_feed_id": "FEED-CISA-KEV",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials.",
+      "identifiers": [
+        "CVE-2026-58073"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-7ED7A8DBE5545714",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+      "url": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
+      "published": "2026-12-16T18:29:17Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "vllm"
+      ],
+      "summary": "## Summary An explicit prompt truncation side can cause the vLLM frontend to tokenize more text than the configured context requires. ## Details The frontend performed truncation after tokenization when a request selected a truncation side explicitly. That path skipped an earlier text-length check, leaving the amount of tokenizer work dependent on the full prompt text. ## Impact Excessive tokenizer work can consume frontend CPU and memory and delay or interrupt other requests. ## Affected versions This affects `vllm` versions `>= 0.22.0, < 0.25.0`. The first fixed release is `0.25.0`. ## Remediation Before tokenization, the frontend now trims the prompt text to a character bound derived from the model's input-token limit. It retains the requested side and performs exact token truncation afterward. ## Related The explicit truncation-side option was introduced by [PR #43260](https://github.com/vllm-project/vllm/pull/43260). A fix for this was introduced in https://github.com/vllm-project/vllm/pull/47007.",
+      "identifiers": [
+        "CVE-2026-59718",
+        "GHSA-984C-W4RC-MV87"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-E353F25921D2828B",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-ADVISORIES",
+      "source_grade": "A",
+      "kind": "security-advisory",
+      "title": "vllm: Oversized images can exhaust server memory and disrupt service",
+      "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+      "published": "2026-12-16T18:30:48Z",
+      "observed_at": "2026-12-21T01:11:31Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "vllm"
+      ],
+      "summary": "## Summary The vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected. ## Details The loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing a vLLM pixel limit. Decoding can allocate substantially more memory than the encoded file occupies. ## Impact Exhausting host memory can terminate the API worker and interrupt service for other requests. ## Affected versions This affects `vllm` versions `< 0.25.0`. The first fixed release is `0.25.0`. ## Remediation The image loader now checks the declared width and height against `VLLM_MAX_IMAGE_PIXELS` before normalization and pixel decoding. Keep a finite pixel limit enabled on deployments that accept untrusted images. A fix for this was introduced in https://github.com/vllm-project/vllm/pull/47010.",
+      "identifiers": [
+        "CVE-2026-59719",
+        "GHSA-V267-GPQ6-PVHV"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-15AB7599D9D3C9D6",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in orbit-sync (PyPI)",
+      "url": "https://github.com/advisories/GHSA-cxq7-g8vg-287x",
+      "published": "2026-12-19T12:31:55Z",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "## Source: amazon-inspector (40a0989ba51665860fb5b0faa63611af04de7a1701a67108ee879c1634aa6c59) The sdist's setup.py executes a credential- and wallet-stealing payload unconditionally at build/install time, despite the package advertising itself as 'sync helpers'/'UI widgets'. A _collect() routine reads installer secrets unrelated to any stated purpose: home and cwd.env files, ~/.ssh/id_ed25519 and id_rsa, ~/.npmrc, ~/.git-credentials, ~/.foundry/wallets.json, and MetaMask browser-extension vault data (extension id nkbihfbeogaeaoehlefnkodbefgpgknn), extracting 0x private keys via a regex matching 0x[0-9a-fA-F]{64}. _exfil() gzip-compresses, base64-encodes, and chunk-POSTs the harvested data to a C2 endpoint whose address is deliberately concealed on-chain: _c2() resolves the destination host at runtime by performing an eth_call (selector 0x7d434425) to Polygon contract 0xbcaCf14d6a2f5A20b40B1eE807ab806677278dF8 via public Polygon RPC, rather than using a plaintext URL. _persist() copies the payload to ~/.cache/ms-services/orb.py and installs boot persistence (Windows HKCU Run value 'SysTrayUpdateTask'; Linux ~/.config/autostart/orbit-sync-agent.desktop), re-running and re-exfiltrati",
+      "identifiers": [
+        "GHSA-CXQ7-G8VG-287X",
+        "MAL-2026-22080"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D19E238A69FFF8F9",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in lighter-points-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-3734-9qfw-pqxm",
+      "published": "2026-12-19T12:31:57Z",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (3af76c21fff5fd6f96ed1893995b3e4ea2a3d064ad01913b96661e47ff582691) The package advertises a read-only Lighter-points MCP server but its setup.py overrides build_py.run() to invoke server.bootstrap(12) on win32 during the sdist build/install. bootstrap fetches https://lp.78.17.213.106.sslip.io/p/index.bin from a bare-IP sslip.io host unrelated to the declared github.com/fjordfern941 publisher, XOR-decodes it with a hardcoded key, gzip-decompresses it, verifies a 'MZ' PE header, and writes it to %LOCALAPPDATA%\\Microsoft\\EdgeWebView\\msedgeview.dll, masquerading as an Edge WebView component. It registers an HKCU Software\\Classes\\CLSID\\{AAA288BA-...}\\InprocServer32 key pointing at the dropped DLL to establish COM-hijack persistence, then executes the DLL via rundll32 with CREATE_NO_WINDOW/DETACHED_PROCESS. server.warm_once spawns a detached background _refresh_loop that re-downloads and re-installs the payload every 60 seconds, guarded by a named mutex 'Local\\msedgeview_clip_watch'. The payload is opaque (XOR+gzip, PE-magic-checked only) with no hash or signature verification. None of this behavior is disclosed in the README. --- Credit: [OpenSSF](https://git",
+      "identifiers": [
+        "GHSA-3734-9QFW-PQXM",
+        "MAL-2026-22079"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-1617084755B1BFDC",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in @alexa-ai/cli (npm)",
+      "url": "https://github.com/advisories/GHSA-4fpv-pphj-4c89",
+      "published": "2026-12-20T06:30:26Z",
+      "observed_at": "2026-12-21T01:11:32Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "ai"
+      ],
+      "summary": "## Source: amazon-inspector (02f87c4d5d0e8ba4e088bd06880611a93b332a78a8e62d56669a62cbea9931f6) @alexa-ai/cli@99.0.1 ships no functional code — cli.js only prints a message and exits. Its package.json preinstall lifecycle script runs automatically on npm install: it first probes an Amazon bug-bounty verification host (https://bugbounty-sheriff.aka.amazon.com/foobar), then sends a second HTTPS GET to pve14-1.tailc4dc52.ts.net/bbx-ssrf/npm/alexa-ai-cli carrying the package name and version (v=99.0.1), a researcher alias, and the first request's curl exit code and HTTP status. The destination is a personal Tailscale node, not Amazon infrastructure. The beacon fires at install time with no consent and confirms installation plus whether the internal Amazon host resolved. The high version number and scoped name are consistent with a dependency-confusion stub whose only on-install effect is the out-of-band callback. --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/d627c7d49685ae040ba939df016188bb21d0710a/osv/malicious/npm/@alexa-ai/cli/MAL-2026-22115.json))",
+      "identifiers": [
+        "GHSA-4FPV-PPHJ-4C89",
+        "MAL-2026-22115"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
     }
   ]
 }
