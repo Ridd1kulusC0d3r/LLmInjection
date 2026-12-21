@@ -19,7 +19,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 <a id="hub-artex"></a>
 
-Plataforma open-source multiagente de pentest e C2: um modelo planejador quebra um objetivo em linguagem natural em intents para agentes executores. O repositório original fechou em 08/10/2026; forks, rebrands e uma edição comercial continuam. ARTEX e forks eram mais de 60% dos orquestradores de pentest por IA vistos pela Cloudflare e cerca de 70% dos frameworks expostos nas varreduras diárias da Shadowserver.
+Plataforma open-source multiagente de pentest e C2: um modelo planejador quebra um objetivo em linguagem natural em intents para agentes executores. O repositório original fechou em 08/10/2026; forks, rebrands e uma edição comercial continuam. ARTEX e forks eram mais de 60% dos orquestradores de pentest por IA vistos pela Cloudflare e cerca de 70% dos frameworks expostos nas varreduras diárias da Shadowserver. A contenção depende do build: a linha mantida BaaRai/ARTEX tem sandbox por tarefa e egress deny-by-default por padrão desde a v0.7.1 (01/12/2026); cópias antigas e a maioria dos forks usados em ataques não têm ou desligam isso.
 
 Ferramentas no grafo: `TOOL-ARTEX` · `TOOL-ANTIFOX`
 
@@ -462,7 +462,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 <a id="hub-others"></a>
 
-A categoria cresce mais rápido que os nomes: a Cloudflare viu mais de 50 famílias sondando clientes em três dias, a Shadowserver varre 15 famílias (PentestCode com cerca de 600 expostos em 23/11), e dois dos servidores que a SpyCloud examinou rodavam frameworks que ela não ligou ao ARTEX, entre eles a operação brasileira de e-CNPJ e Pix.
+A categoria cresce mais rápido que os nomes: a Cloudflare viu mais de 50 famílias sondando clientes em três dias, a Shadowserver varre 15 famílias (a contagem 'PentestCode', cerca de 600 expostos em 23/11, é do homônimo Arpitpm23/pentestcode, não do s0ld13rr/pentestcode acompanhado aqui), e dois dos servidores que a SpyCloud examinou rodavam frameworks que ela não ligou ao ARTEX, entre eles a operação brasileira de e-CNPJ e Pix.
 
 Ferramentas no grafo: `TOOL-HEXSTRIKE-AI` · `TOOL-STRIX`
 

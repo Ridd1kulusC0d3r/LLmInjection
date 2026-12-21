@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 2 record(s), 2 publisher(s), best grade A, newest 2026 |
+| Evidence | 4 record(s), 4 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 4 rule file(s), 1 specification(s) |
 | Controls | 2 |
@@ -27,7 +27,9 @@ AI runtimes, local models or provider endpoints are used outside the approved in
 
 What the repository links to it:
 
+- 2025-12 · [Chrome extensions cloning an AI sidebar exfiltrate ChatGPT and DeepSeek conversations from over 900,000 users](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-SIDEBAR-CHROME-EXTENSIONS-CHAT-THEFT-2025) (campaign, high)
 - 2026-12 · [ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12) (campaign, confirmed)
+- 2026-10 · [Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026) (campaign, confirmed)
 - 2026 · [UNC6508 targeting of proprietary AI research](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6508-AI-RESEARCH-TARGETING) (campaign, confirmed)
 
 Actors whose campaigns use it: UNC6508. Vendor labels are kept as published and never merged without evidence.

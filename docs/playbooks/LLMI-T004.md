@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 7 record(s), 11 publisher(s), best grade A, newest 2026-11-30 |
+| Evidence | 16 record(s), 21 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
-| Detections | 3 rule file(s), 1 specification(s) |
+| Detections | 3 rule file(s), 2 specification(s) |
 | Controls | 1 |
 | Benchmarks | 3 |
 
@@ -27,12 +27,21 @@ Model or application reveals sensitive information beyond authorization.
 
 What the repository links to it:
 
+- 2025-12 · [Chrome extensions cloning an AI sidebar exfiltrate ChatGPT and DeepSeek conversations from over 900,000 users](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-SIDEBAR-CHROME-EXTENSIONS-CHAT-THEFT-2025) (campaign, high)
+- 2026-08-10 · [Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08) (campaign, high)
 - 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, confirmed)
+- 2026-10 · [Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026) (campaign, confirmed)
 - 2026-11-30 · [Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12) (unintended-access, high)
 - 2025-09-25 · [ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0066) (atlas-exercise, confirmed)
+- 2026-11 · [ChatPlus (Japan): breach of the ChatPlus, AI AgentPlus and FAQPlus chatbot SaaS exposes client and end-user chat histories](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CHATPLUS-AI-CHATBOT-SAAS-BREACH-2026-11) (intrusion, confirmed)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, confirmed)
+- 2026-08-03 · [Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FIREWORKS-AI-BREACH-2026) (intrusion, confirmed)
+- 2026-07 · [Coding agents publish about 13,000 internal review screenshots from 300+ organisations to public GitHub repositories (Glow Labs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GLOW-CODING-AGENT-SCREENSHOT-REPOS-2026) (unintended-access, medium)
 - 2026-07 · [Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026) (supply-chain, high)
+- 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, confirmed)
 - 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, high)
+- 2026 · [Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026) (intrusion, confirmed)
+- 2026 · [Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UPGUARD-EXPOSED-AGENT-MEMORY-STORES-2026) (intrusion, high)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, confirmed)
 
 Actors whose campaigns use it: GTG-50020. Vendor labels are kept as published and never merged without evidence.
@@ -96,6 +105,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `agent egress proxy request bodies (TLS inspection)`, `harness HTTP tool-call log (destination, method, body)`, `model-provider and tracing host allowlist`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-064-agent-sends-own-configuration-to-target.yml). Experimental and not run against real telemetry.
 
+### DET-AI-081 · CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content
+
+- **Severity:** high
+- **Hypothesis:** In a CI job that runs an AI agent on issue, comment or pull-request text from outside contributors, an agent tool (file read, shell or fetch) reads the process environment file of itself or another process, runner credential files or workflow token paths, or the agent proposes a commit adding invisible HTML or script to documentation. Microsoft showed the file-read path exposing the workflow API key in a lab and saw injection attempts against AI triage bots in public repositories (INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026).
+- **Telemetry:** `CI runner audit or eBPF file-open events for /proc/*/environ and credential paths`, `agent tool-call logs from the workflow (tool name and arguments)`, `pull requests opened by agent identities with diff content`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Privileged-Context Canary Tokens** (`CTRL-CONTEXT-CANARY`): Insert unique per-session canaries into system prompts/secret-bearing context and alert when they appear in output, tool arguments or egress (pairs with DET-AI-010).
@@ -110,7 +126,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 1 of 4 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 2 of 5 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

@@ -12,7 +12,9 @@ class CaseCoverageTest(unittest.TestCase):
 
     def test_status_matches_links(self):
         data = build_case_coverage.build()
-        self.assertEqual({lane["id"] for lane in data["lanes"]}, {"ai-malware", "brazil", "ai-fraud", "skill-supply-chain"})
+        self.assertEqual({lane["id"] for lane in data["lanes"]}, {"ai-malware", "brazil", "ai-fraud", "skill-supply-chain",
+                          "agent-config-supply-chain", "influence-ops", "model-access-hijack", "ai-infrastructure-compromise",
+                          "agent-operational-failure", "ot-ai-capability", "biometric-kyc-bypass", "asia-scam-compounds"})
         for lane in data["lanes"]:
             for c in lane["cases"]:
                 expected = "direct" if c["direct"] else ("technique" if c["via_technique"] else "gap")

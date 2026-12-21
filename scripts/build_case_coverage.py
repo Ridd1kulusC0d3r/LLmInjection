@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Defensive coverage for curated case lanes (AI malware, Brazil and Latin America, AI fraud, agent skill supply chain).
+"""Defensive coverage for curated case lanes (AI malware, Brazil and Latin America, AI fraud, agent skill supply chain,
+agent configuration supply chain, influence operations, model access hijacking, AI infrastructure compromise, agent
+operational failures, AI against OT, biometric and KYC bypass, Asian scam compounds).
 
 Reads data/case-lanes.json (schema: schemas/case-lanes.schema.json). Each case carries evidence fields, passed through
 as they are: ai_role (enum AI_ROLES), runtime_ai_confirmed (a cited source shows a model or agent actually invoked during
@@ -26,7 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LANES = ROOT / "data" / "case-lanes.json"
 AI_ROLES = ("runtime-planning", "code-generation", "stolen-data-triage", "operational-support", "lure-creation", "biometric-fraud",
-            "deepfake-fraud", "agent-abuse", "agent-config-supply-chain", "model-artifact-supply-chain", "none-confirmed")
+            "deepfake-fraud", "agent-abuse", "agent-config-supply-chain", "model-artifact-supply-chain", "influence-ops",
+            "llmjacking", "ai-platform-breach", "data-leak-via-ai", "ai-system-failure", "none-confirmed")
 CONFIDENCE = ("confirmed", "high", "medium", "low", "unverified")
 EVIDENCE = ("ai_role", "runtime_ai_confirmed", "observed_in_campaign", "geography", "confidence")
 

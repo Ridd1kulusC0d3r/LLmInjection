@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 78 record(s), 36 publisher(s), best grade A, newest 2026 |
+| Evidence | 82 record(s), 38 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 0 specification(s) |
 | Controls | 1 |
@@ -42,6 +42,7 @@ What the repository links to it:
 - 2026-02 · [CL-CRI-1163 phishing against Brazilian financial sector with LLM-generated scripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CL-CRI-1163-BRAZIL-FINANCE) (campaign, medium)
 - 2026 · [Coral Sleet AI-built repository trojanization](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CORAL-SLEET-REPO-TROJANIZATION) (campaign, high)
 - 2026-08 · [CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE) (campaign, confirmed)
+- 2026-03 · [Dust Specter: Iran-nexus actor impersonates Iraq's foreign ministry with tooling that shows signs of generative-AI development (Zscaler)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DUST-SPECTER-IRAQ-MFA-LURES-2026) (campaign, high)
 - 2026 · [Earth Krahang AI-enhanced CVE-2026-0740 exploit scanner](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-EARTH-KRAHANG-AI-EXPLOIT-SCANNER) (campaign, confirmed)
 - 2026 · [Earth Naga vibe-coded PowerShell/C# backdoor loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-EARTH-NAGA-VIBE-CODED-LOADER) (campaign, confirmed)
 - 2024-12 · [FunkSec AI-assisted ransomware-as-a-service operation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FUNKSEC-AI-ASSISTED-RAAS) (campaign, medium)
@@ -65,11 +66,13 @@ What the repository links to it:
 - 2026-10 · [INC / The Gentlemen affiliate AI-driven ransomware operations (Phantom framework)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-INC-GENTLEMEN-PHANTOM-AI) (campaign, confirmed)
 - 2026-06 · [Jade Sleet AI-accelerated job-themed targeting via front companies](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JADE-SLEET-FRONT-COMPANIES-2026-06) (campaign, high)
 - 2026-03 · [LAUNDRY BEAR Zimbra phishing with AI-assisted Flowerbed development](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-LAUNDRY-BEAR-ZIMBRA-FLOWERBED) (campaign, medium)
+- 2026-02 · [Operation Olalampo: MuddyWater campaign whose CHAR backdoor shows signs of AI-assisted development (Group-IB)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MUDDYWATER-OPERATION-OLALAMPO-2026) (campaign, high)
 - 2025 · [Korean-language operators malware and C2 development (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-KOREAN-LANGUAGE-OPERATORS-2025) (campaign, confirmed)
 - 2025 · [Phish and Scripts: Chinese-language phishing and tooling (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-PHISH-AND-SCRIPTS-2025) (campaign, confirmed)
 - 2025 · [Russian-speaking malware tooling development (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-RU-MALWARE-TOOLING-2025) (campaign, confirmed)
 - 2026 · [Unnamed PRC-nexus attempt to build an agentic pentest framework with Gemini](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-AGENTIC-PENTEST-FRAMEWORK-DESIGN) (campaign, confirmed)
 - 2026 · [Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-CC-SWITCH-EXPLOITATION-PIPELINE) (campaign, confirmed)
+- 2026-01 · [RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01) (campaign, high)
 - 2025 · [RevengeHotels 2025 LLM-generated loaders delivering VenomRAT](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-REVENGEHOTELS-2025-LLM-VENOMRAT) (campaign, medium)
 - 2026 · [SANDWORM RELIC Gemini-assisted operations against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SANDWORM-RELIC-UKRAINE-GEMINI-2026) (campaign, confirmed)
 - 2026-08 · [Sapphire Sleet Rust software supply-chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SAPPHIRE-SLEET-RUST-2026-08) (campaign, medium)
@@ -94,6 +97,7 @@ What the repository links to it:
 - 2026 · [Criminal actor uses an AI model to develop a 2FA-bypass zero-day](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-AI-ZERO-DAY) (intrusion, high)
 - 2026-06 · [Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTIO-CLAUDE-DEEPSEEK-INTRUSIONS) (intrusion, confirmed)
 - 2026-06 · [Suspected AI-generated PowerShell script used for Active Directory enumeration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTRESS-VIBE-CODED-AD-ENUMERATION) (intrusion, high)
+- 2025-11 · [Japan: arrests over AI-assembled ransomware and an AI-modified attack program that force-deleted about 46,800 streaming accounts (NPA)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-JP-NPA-JUVENILES-AI-BUILT-ATTACK-TOOLS-2026) (malware, confirmed)
 - 2025-10 · [Maverick: WhatsApp-spread Brazilian banking trojan written with AI help](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MAVERICK-WHATSAPP-BANKER-2025-10) (malware, confirmed)
 - 2026-11 · [AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12) (intrusion, high)
 - 2026-08 · [Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEURAL-OVERRIDE-RAT-2026) (malware, high)
