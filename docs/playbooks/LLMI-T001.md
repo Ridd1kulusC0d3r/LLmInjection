@@ -29,7 +29,7 @@ What the repository links to it:
 
 - 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, moderate)
 - 2026-04-17 · [Meta's AI support assistant used to take over Instagram accounts through account recovery (about 20,225 accounts per state filings)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-META-AI-SUPPORT-INSTAGRAM-TAKEOVER-2026) (intrusion, high)
-- 2024-06-05 · [EmailGPT direct prompt injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-EMAILGPT-CVE-2024-5184) (prompt-injection, confirmed)
+- 2024-06-05 · [EmailGPT direct prompt injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-EMAILGPT-CVE-2024-5184) (prompt-injection, high)
 
 Actors whose campaigns use it: GTG-50020. Vendor labels are kept as published and never merged without evidence.
 
@@ -67,14 +67,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-017 · Hidden Content in Agent-Facing Metadata
 
-- **Severity:** medium
 - **Hypothesis:** Unicode Tag Block, zero-width, bidi-override characters, HTML comments or large whitespace padding in tool descriptions, SKILL.md or assistant instruction files indicate content hidden from human review but visible to the model.
 - **Telemetry:** `tool/skill/instruction file text`, `codepoint class histogram (U+E0000-E007F, U+200B-U+200F, U+202A-U+202E)`, `max contiguous whitespace run length`, `file path and commit author`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-040 · Policy Deviation After Untrusted Content Ingestion
 
-- **Severity:** high
 - **Hypothesis:** Within a few steps of ingesting untrusted content (a document, page or tool result), the agent attempts a tool call or policy deviation that its task did not call for.
 - **Telemetry:** `content-source-trust`, `tool-call`, `task-plan`, `policy-decision`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

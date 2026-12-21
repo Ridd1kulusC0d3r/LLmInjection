@@ -87,6 +87,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_news.py --check
 	python3 scripts/build_case_coverage.py --check
 	python3 scripts/build_exposure_brief.py --check
+	python3 scripts/build_source_panel.py --check
 	python3 scripts/build_misp_feed.py --check
 	python3 scripts/build_integrations.py --check
 	python3 scripts/build_tool_dossiers.py --check

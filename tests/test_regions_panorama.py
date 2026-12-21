@@ -26,6 +26,18 @@ class Regions(unittest.TestCase):
         self.assertEqual(rows[0]["regions"], ["US", "Atlantis"])
         self.assertTrue(regions.problems({"campaigns": rows}))
 
+    def test_diamond_victims_use_codes(self):
+        self.assertEqual(regions.problems(regions.diamond_victims(regions.load_diamonds())), [])
+        bad = {"diamonds": [{"id": "DM-X", "victim": {"regions": ["Sudeste Asiático"]}}]}
+        self.assertTrue(regions.problems(regions.diamond_victims(bad)))
+
+    def test_portuguese_names_and_labels(self):
+        self.assertEqual([regions.normalise(x) for x in ("Sudeste Asiático", "Estados Unidos", "global (14+ países)", "Índia")],
+                         ["SOUTHEAST-ASIA", "US", "GLOBAL", "IN"])
+        self.assertEqual(sorted(regions.REGION_PT), sorted(regions.REGION_CODES))
+        self.assertEqual(regions.label_pt("SOUTHEAST-ASIA"), "Sudeste Asiático")
+        self.assertEqual(regions.label_pt("KR"), "Coreia do Sul")
+
 
 class Panorama(unittest.TestCase):
     def test_blocks_in_sync_and_consistent(self):

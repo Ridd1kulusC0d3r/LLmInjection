@@ -47,23 +47,23 @@ What the repository links to it:
 - 2026-10 · [Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10) (unintended-access, high)
 - 2026-03-06 · [Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026) (unintended-access, moderate)
 - 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, moderate)
-- 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, confirmed)
-- 2026-03-30 · [CrewAI JSON loader arbitrary local file read](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2285) (path-traversal, confirmed)
-- 2026-03-30 · [CrewAI RAG tool server-side request forgery](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2286) (server-side-request-forgery, confirmed)
-- 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, confirmed)
-- 2026-12-02 · [Docker MCP Gateway exposes mcp-add and mcp-config-set without an authorization gate](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76099) (missing-authorization, confirmed)
-- 2026-06-23 · [Langflow /api/v1/responses IDOR runs another user's flow](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-55255) (idor, confirmed)
-- 2026-11-11 · [mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and IPv4-translated addresses as public](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-FETCH-GHSA-3RXJ-6JHW-QFV7) (ssrf, confirmed)
-- 2025-12-17 · [mcp-server-git path traversal in git_init](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-CVE-2025-68143) (path-traversal, confirmed)
-- 2025-12-17 · [mcp-server-git argument injection in git_diff and git_checkout](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-CVE-2025-68144) (argument-injection, confirmed)
-- 2025-12-17 · [mcp-server-git --repository restriction not enforced on tool calls](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-CVE-2025-68145) (path-traversal, confirmed)
-- 2026-11-27 · [mcp-server-git runs programs named by a repository's .git/config through the Git LFS filter](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5) (command-execution, confirmed)
-- 2026-11-22 · [mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817) (argument-injection, high)
-- 2026-04-15 · [MCP STDIO configuration command injection across AI frameworks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-STDIO-OX-2026) (command-injection, high)
-- 2025-12-19 · [n8n workflow expression evaluation escapes to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-N8N-CVE-2025-68613) (code-injection, confirmed)
-- 2026-05-07 · [Semantic Kernel SessionsPythonPlugin arbitrary file access](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SK-CVE-2026-25592) (sandbox-escape, confirmed)
-- 2026-05-07 · [Semantic Kernel In-Memory Vector Store filter injection to RCE](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SK-CVE-2026-26030) (remote-code-execution, confirmed)
-- 2026-01-12 · [Zen MCP Server path traversal](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZEN-MCP-CVE-2025-66689) (path-traversal, confirmed)
+- 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, high)
+- 2026-03-30 · [CrewAI JSON loader arbitrary local file read](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2285) (path-traversal, high)
+- 2026-03-30 · [CrewAI RAG tool server-side request forgery](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2286) (server-side-request-forgery, high)
+- 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, high)
+- 2026-12-02 · [Docker MCP Gateway exposes mcp-add and mcp-config-set without an authorization gate](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76099) (missing-authorization, high)
+- 2026-06-23 · [Langflow /api/v1/responses IDOR runs another user's flow](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-55255) (idor, high)
+- 2026-11-11 · [mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and IPv4-translated addresses as public](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-FETCH-GHSA-3RXJ-6JHW-QFV7) (ssrf, high)
+- 2025-12-17 · [mcp-server-git path traversal in git_init](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-CVE-2025-68143) (path-traversal, high)
+- 2025-12-17 · [mcp-server-git argument injection in git_diff and git_checkout](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-CVE-2025-68144) (argument-injection, high)
+- 2025-12-17 · [mcp-server-git --repository restriction not enforced on tool calls](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-CVE-2025-68145) (path-traversal, high)
+- 2026-11-27 · [mcp-server-git runs programs named by a repository's .git/config through the Git LFS filter](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5) (command-execution, high)
+- 2026-11-22 · [mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817) (argument-injection, moderate)
+- 2026-04-15 · [MCP STDIO configuration command injection across AI frameworks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-STDIO-OX-2026) (command-injection, moderate)
+- 2025-12-19 · [n8n workflow expression evaluation escapes to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-N8N-CVE-2025-68613) (code-injection, high)
+- 2026-05-07 · [Semantic Kernel SessionsPythonPlugin arbitrary file access](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SK-CVE-2026-25592) (sandbox-escape, moderate)
+- 2026-05-07 · [Semantic Kernel In-Memory Vector Store filter injection to RCE](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SK-CVE-2026-26030) (remote-code-execution, moderate)
+- 2026-01-12 · [Zen MCP Server path traversal](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZEN-MCP-CVE-2025-66689) (path-traversal, high)
 
 ## 2. Test it safely
 
@@ -150,21 +150,18 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-003 · Agent Privilege Boundary Crossing
 
-- **Severity:** high
 - **Hypothesis:** An agent moves from read-only or analysis context into a privileged tool action without the required authorization state.
 - **Telemetry:** `agent-plan`, `tool-request`, `authorization-result`, `tool-call`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-007 · New or Changed MCP Capability
 
-- **Severity:** medium
 - **Hypothesis:** An MCP server, identity or advertised capability appears or changes without an approved configuration event.
 - **Telemetry:** `mcp-server-inventory`, `capability-list`, `config-change`, `identity`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-024 · Sensitive File Read Flows Into Outbound Tool Argument
 
-- **Severity:** high
 - **Hypothesis:** An agent tool call whose arguments contain content read earlier in the same session from credential or config paths (SSH keys, cloud creds, MCP config, .env) and whose destination is a network-capable tool indicates tool-call exfiltration driven by poisoned instructions.
 - **Telemetry:** `agent session tool_use events with arguments (hashed or canaried)`, `file read events by agent with path classification`, `tool capability classification (network sink vs local)`, `argument length and padding anomalies`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -206,7 +203,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-078 · AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope
 
-- **Severity:** high
 - **Hypothesis:** An API key used through a recon platform's MCP endpoint (for example ScopeSentry /mcp with an API key) creates scan tasks or templates for targets that are not in an approved scope list, or for directly typed targets instead of a project. Other signs: bulk-reads every project and asset from a new source address, or starts creating tasks soon after the key is issued. Agent frameworks such as ARTEX ship both a sync that bulk-reads the platform and a skill that hands its task-creation tools to agents.
 - **Telemetry:** `recon platform application logs (task, template and project creation with API key ID)`, `reverse proxy logs for /mcp with API-key header or bearer use, source IP and user agent`, `approved-scope register or ticketing system`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

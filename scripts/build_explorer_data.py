@@ -87,6 +87,17 @@ def _rows(name: str) -> list[dict]:
     return [x for x in d if isinstance(x, dict)]
 
 
+def _all_rows(name: str) -> list[dict]:
+    """Like _rows, but a dict dataset contributes every list it holds (the landscape keeps ids in several sections)."""
+    p = DATA / name
+    if not p.exists():
+        return []
+    d = load(name)
+    if isinstance(d, dict):
+        return [x for v in d.values() if isinstance(v, list) for x in v if isinstance(x, dict)]
+    return [x for x in d if isinstance(x, dict)]
+
+
 def dossiers() -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((DATA / "tool-dossiers").glob("*.json"))]
 
@@ -139,6 +150,8 @@ def analysis() -> dict:
             v = d.get(k) or {}
             vx[k] = {"text": v.get("text", ""), "refs": [{"id": r, "name": label.get(r, r)} for r in v.get("refs", [])],
                      "evidence": [{"admiralty": IX.admiralty(e), "claim": e.get("claim", ""), **src(e["source"])} for e in v.get("evidence", [])]}
+            if k == "victim" and v.get("regions"):
+                vx[k]["regions"] = v["regions"]  # codes (scripts/regions.py); the site localises them
         diamonds.append({"id": d["id"], "kind": d["kind"], "subject": d["subject"], "title": d["title"], "bluf": d.get("bluf", ""),
                          "rank": d.get("rank"), "hub": d.get("hub"), **vx, "socio_political": d.get("socio_political", ""),
                          "technological": d.get("technological", ""), "judgments": d.get("judgments", []), "hunts": d.get("hunts", []),
@@ -218,7 +231,7 @@ def whats_new(diff: dict) -> dict:
     mentions = changelog_mentions()
     index: dict[str, tuple[str, dict]] = {}
     for name in diff.get("datasets", {}):
-        for r in _rows(name):
+        for r in _all_rows(name):
             if "id" in r:
                 index[r["id"]] = (name, r)
     items, counts = [], Counter()
@@ -427,7 +440,7 @@ def check(diff: dict | None = None) -> list[str]:
             err.append(f"{r['id']}: nexus_country without attribution_basis")
     if diff:
         w = whats_new(diff)
-        known = {r["id"] for n in diff["datasets"] for r in _rows(n) if "id" in r}
+        known = {r["id"] for n in diff["datasets"] for r in _all_rows(n) if "id" in r}
         # build_snapshot.py keys id-less rows (threat-landscape sections) as "<section>:<index>"; those are positional, not dangling
         positional = re.compile(r"^[a-z_]+:\d+$")
         err += [f"what's new: {r['id']} not in data" for r in w["items"]

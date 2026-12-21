@@ -2,7 +2,7 @@
 """Detection maturity and log-source coverage, generated from the repository itself.
 
 Levels (no level is claimed without an artefact in the repo that proves it):
-  N0  especificação  hypothesis and telemetry in data/detections.json only
+  N0  especificação  hypothesis and telemetry in data/detections.json only; no severity (validate_intel.py rejects one)
   N1  regra escrita  at least one rule file (Sigma, KQL, SPL, ESQL or YARA-L)
   N2  testada        Sigma rule with positive and negative fixtures passing in CI
   N3  validada       replayed against real telemetry (field "validation" in the record)
@@ -148,7 +148,7 @@ def build() -> str:
         replay = {True: "passou", False: "falhou"}.get(det.get("replay_validated"), "—")
         replay_pass += det.get("replay_validated") is True
         replay_run += "replay_validated" in det
-        rows.append(f"| {did} | {det['name'].replace('|', '/')} | {det['category']} | {det['severity']} | **{lv}** | {fmts} | "
+        rows.append(f"| {did} | {det['name'].replace('|', '/')} | {det['category']} | {det.get('severity') or '—'} | **{lv}** | {fmts} | "
                     f"{'sim' if did in tested_ids_ else 'não'} | {replay} | {meta['author']} | {meta['version']} | "
                     f"{', '.join(sorted(set(used_by[did]))) or '—'} |")
 
@@ -158,7 +158,7 @@ def build() -> str:
          "Não edite à mão: rode `make maturity`.", "",
          "## Níveis", "",
          "| Nível | Significado | Prova exigida no repositório | Regras |", "| --- | --- | --- | --- |",
-         f"| N0 | Especificação | hipótese e telemetria em `data/detections.json` | {levels['N0']} |",
+         f"| N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | {levels['N0']} |",
          f"| N1 | Regra escrita | arquivo em `detections/<formato>/` | {levels['N1']} |",
          f"| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | {levels['N2']} |",
          f"| N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | {levels['N3']} |",
