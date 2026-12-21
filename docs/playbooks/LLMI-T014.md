@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 77 record(s), 45 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 0 rule file(s), 1 specification(s) |
+| Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
@@ -137,6 +137,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `recipient`, `new-domain-flag`, `message-volume`, `approval-state`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-083 · Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk
+
+- **Hypothesis:** On a model provider's own usage telemetry, a cluster of accounts (linked by shared payment instrument, API key reuse, sign-up fingerprint or shared conversation artefacts) alternates between profiling named people or organisations (OSINT synthesis, role and contact lookups) and producing outreach in the same session: recruitment scripts, job offers, lure emails or cover stories, often translated into several languages and reused with only the recipient changed. The lab abuse reports linked to LLMI-T014 describe this sequence, most recently GTG-23003 (CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT), where the same accounts kept a recruit-scoring CRM and drafted scripts in English, French and Spanish. Hypothesis only (N0): no rule, no fixture and no threshold has been tested. It is written for provider trust-and-safety teams and for enterprises that log their own model gateway, not for endpoint telemetry.
+- **Telemetry:** `provider or gateway usage logs: account id, organisation id, API key id, timestamp, model, request and response token counts`, `account-linking signals: payment instrument hash, sign-up fingerprint, key reuse across accounts, shared egress network`, `content classifier labels per request (for example target-profiling, outreach or persuasion drafting, translation) and their counts per account per day`, `near-duplicate scores between generated messages that differ only in names, recipients or language`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Human Checkpoint for High-Impact Actions** (`CTRL-HUMAN-CHECKPOINT`): Require explicit approval before high-impact or irreversible actions.
@@ -151,7 +157,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 1 of 1 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

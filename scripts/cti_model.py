@@ -162,6 +162,19 @@ def last_seen(window: str) -> date | None:
 
 
 def ioc_lifecycle(row: dict, as_of: date) -> dict:
+    if row.get("valid_until") or row.get("last_seen"):
+        # Columns computed by scripts/ioc_lifecycle.py (proxy rule, month-end cap): use them, do not re-derive.
+        seen = date.fromisoformat(row["last_seen"]) if row.get("last_seen") else None
+        exp = date.fromisoformat(row["valid_until"]) if row.get("valid_until") else None
+        if exp is None:
+            return {"last_seen": seen, "expires": None, "status": "persistente" if seen else "sem data"}
+        if as_of > exp:
+            status = "expirado"
+        elif seen and (as_of - seen).days > (exp - seen).days // 2:
+            status = "envelhecendo"
+        else:
+            status = "ativo"
+        return {"last_seen": seen, "expires": exp, "status": status}
     seen = last_seen(row.get("activity_window", ""))
     ttl = IOC_TTL.get(row["type"], 90)
     if ttl is None:
@@ -195,8 +208,14 @@ def check(IX: Intel) -> list[str]:
         need(d["subject"], w)
         if d["kind"] == "tool" and d.get("hub") not in IX.hub:
             err.append(f"{w}: unknown hub {d.get('hub')}")
+        # Every Portuguese text has an English counterpart (QA F-04); the Portuguese stays the record of reference.
+        for k in ("title", "short", "bluf", "socio_political", "technological"):
+            if str(d.get(k, "")).strip() and not str(d.get(k + "_en", "")).strip():
+                err.append(f"{w}: {k} has no {k}_en")
         for key, _ in VERTICES:
             v = d[key]
+            if str(v.get("text", "")).strip() and not str(v.get("text_en", "")).strip():
+                err.append(f"{w}.{key}: text has no text_en")
             for ev in v.get("evidence", []):
                 if ev["source"] not in IX.sources:
                     err.append(f"{w}.{key}: unknown source {ev['source']}")
@@ -570,10 +589,13 @@ def block_iocs(IX: Intel, as_of: date) -> str:
     from collections import Counter
     st = Counter(lc["status"] for _, lc in rows)
     ty = Counter(r["type"] for r, _ in rows)
-    L = [f"{len(rows)} indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: " +
+    defanged = sum(1 for r, _ in rows if "[.]" in r["indicator"] or r["type"] in ("sha256", "sha1", "md5"))
+    nsrc = len({r["source_id"] for r, _ in rows})
+    L = [f"{len(rows)} indicadores, {defanged} desarmados (`[.]`) ou hashes, de {nsrc} fontes públicas. Tipos: " +
          ", ".join(f"{k} {v}" for k, v in ty.most_common()) + ". Ciclo de vida em " + as_of.isoformat() + ": " +
          ", ".join(f"{k} {v}" for k, v in st.most_common()) + ".", "",
-         f"Regra de validade: IP e URL valem {IOC_TTL['ipv4']} dias depois da última atividade, domínio {IOC_TTL['domain']} dias, hash não expira. "
+         f"Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem {IOC_TTL['ipv4']} dias depois da última atividade, domínio {IOC_TTL['domain']} dias, hash não expira; "
+         "IP de proxy vale no máximo 90 dias desde a primeira observação, e IP de proxy residencial ou rotativo, 30. "
          "Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). "
          "Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).", "",
          "| Indicador | Tipo | Contexto | Última atividade | Expira | Status | Fonte (Admiralty) |", "| --- | --- | --- | --- | --- | --- | --- |"]

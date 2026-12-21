@@ -11,8 +11,8 @@ columns by hand: to change a date, change the `activity_window` text that came f
 | Column | Rule |
 |---|---|
 | `first_seen` | Earliest date in `activity_window`. A month alone ("2026-10") means its first day. With no date in the window, the citing source's `published` date. |
-| `last_seen` | Latest date in `activity_window`. A month alone means its last day. When the window is open-ended ("since 2026-10", "active as of", "still resolved"), the citing source's `published` date is used if it is later, because the source vouches for the indicator up to the day it published. With no date in the window, the source's `published` date. |
-| `valid_until` | `last_seen` + **90 days** for IPv4, IPv6 and URLs; + **180 days** for domains; empty for file hashes (**never expire**). |
+| `last_seen` | Latest date in `activity_window`. A month alone means its last day, capped at the citing source's `published` date (or `last_verified` when it has none) and at the repository date: a source cannot vouch for days after it was written, and "2026-12" must not put `last_seen` in the future. An explicit day in the window is kept as written. When the window is open-ended ("since 2026-10", "active as of", "still resolved"), the citing source's `published` date is used if it is later, because the source vouches for the indicator up to the day it published. With no date in the window, the source's `published` date. |
+| `valid_until` | `last_seen` + **90 days** for IPv4, IPv6 and URLs; + **180 days** for domains; empty for file hashes (**never expire**). **Proxy IPs are shorter** (2026-12-21, QA C-10): when the row's `context` names a residential, ISP or rotating (per-request) proxy, `first_seen` + **30 days**; when it names a proxy of unstated kind, `first_seen` + **90 days**; the earlier of that and the default wins. |
 | `status` | `active` while the repository date is on or before `valid_until` (hashes are always active); otherwise `expired`. An expiring type with no date at all is `expired`. |
 | `dates_basis` | `activity-window`, `open-window+source-date` or `source-date`: where the dates came from. |
 
@@ -20,7 +20,9 @@ The repository date is `as_of` in `data/stats.json`, the newest dated fact in th
 reproducible and moves only when the data moves.
 
 Why these windows: VPS and proxy IPs change hands within weeks, domains last longer, and a file hash identifies the
-same file forever. The windows are deliberately generous because every indicator here is for **retro-hunting**
+same file forever. A residential or ISP proxy exit that rotates per request is someone else's address within hours, so it gets
+the shortest window; the FBI PSA I-120526-PSA list (no per-IP role, but the PSA says the password spraying ran through proxies) takes
+the unqualified proxy rule. The windows are deliberately generous because every indicator here is for **retro-hunting**
 (`use=retro-hunt`): an expired indicator is still useful to search old logs, never to block.
 
 ## What each export does with an expired indicator

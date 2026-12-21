@@ -19,7 +19,7 @@
 | Controls | 1 |
 | Benchmarks | 0 |
 
-**Next step:** Turn DET-AI-080 (Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** Turn DET-AI-008 (Agent Loop or Budget Exhaustion) from a specification into a rule file, starting with the telemetry listed in section 3.
 
 ## 1. Understand it
 

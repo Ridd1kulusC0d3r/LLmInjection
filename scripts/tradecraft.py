@@ -40,7 +40,7 @@ EVIDENCE_STATUS = ("observed", "demonstrated", "reported", "claimed", "assessed"
 CONFIDENCE = ("high", "moderate", "low")  # ICD 203
 LEGACY_CONFIDENCE = {"confirmed": "high", "high": "high", "medium": "moderate", "low": "low", "unverified": "low"}
 AI_ROLE_BASIS = ("runtime-observed", "source-stated", "not-shown", "label-only")
-NEXUS_TYPES = ("state-sponsored", "state-aligned", "criminal", "hacktivist", "unattributed", "other")
+NEXUS_TYPES = ("state-sponsored", "state-aligned", "state-benefiting", "criminal", "hacktivist", "unattributed", "other")
 RELIABILITY = ("A", "B", "C", "D", "E", "F")
 CREDIBILITY = (1, 2, 3, 4, 5, 6)
 

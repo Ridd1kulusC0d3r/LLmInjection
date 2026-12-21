@@ -19,7 +19,7 @@
 | Controls | 2 |
 | Benchmarks | 0 |
 
-**Next step:** Turn DET-AI-026 (Systematic Decision-Boundary Probing via Inference API) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** Turn DET-AI-013 (Systematic Prompt Harvesting Pattern) from a specification into a rule file, starting with the telemetry listed in section 3.
 
 ## 1. Understand it
 

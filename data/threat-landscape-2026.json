@@ -1,13 +1,16 @@
 {
   "meta": {
     "title": "AI / LLM Threat Landscape 2026",
-    "as_of": "2026-10-07",
+    "as_of": "2026-12-20",
     "scope": "Cyber threat intelligence focused on AI, LLM, GenAI and agentic systems",
     "methodology": "Evidence-first synthesis using primary vendor, standards-body and research sources. Metrics retain their original population/time window and are not generalized beyond it."
   },
   "key_metrics": [
     {
       "id": "METRIC-WEF-AI-DRIVER",
+      "metric_kind": "survey",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "AI expected to be the biggest force shaping cybersecurity in 2026",
       "value": 94,
       "unit": "percent of survey respondents",
@@ -21,6 +24,9 @@
     },
     {
       "id": "METRIC-WEF-AI-VULNS",
+      "metric_kind": "survey",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Respondents identifying AI-related vulnerabilities as the fastest-growing cyber risk during 2025",
       "value": 87,
       "unit": "percent of respondents",
@@ -34,6 +40,9 @@
     },
     {
       "id": "METRIC-CP-WEEKLY-ATTACKS",
+      "metric_kind": "telemetry",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Average weekly cyber attacks per organization",
       "value": 1968,
       "unit": "attacks per organization per week",
@@ -47,6 +56,9 @@
     },
     {
       "id": "METRIC-CS-AGENT-LEADS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Growth rate of AI-agent-triggered detection leads relative to human-triggered leads",
       "value": 2.5,
       "unit": "times",
@@ -60,6 +72,9 @@
     },
     {
       "id": "METRIC-CS-CLOUD-ECRIME",
+      "metric_kind": "telemetry",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Increase in cloud-conscious eCrime activity",
       "value": 171,
       "unit": "percent increase",
@@ -73,6 +88,9 @@
     },
     {
       "id": "METRIC-CS-NPM",
+      "metric_kind": "telemetry",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Share of identified software registry threats involving malicious npm packages",
       "value": 87,
       "unit": "percent",
@@ -81,11 +99,15 @@
       "source": {
         "publisher": "CrowdStrike",
         "grade": "A",
-        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-2026-threat-hunting-report/"
+        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-2026-threat-hunting-report/",
+        "source_id": "SRC-CROWDSTRIKE-THR2026"
       }
     },
     {
       "id": "METRIC-CS-EXPLOIT-48H",
+      "metric_kind": "telemetry",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Observed exploitation of vulnerabilities with public PoC occurring within 48 hours",
       "value": 88,
       "unit": "percent",
@@ -99,6 +121,9 @@
     },
     {
       "id": "METRIC-FORTINET-RANSOMWARE-VICTIMS",
+      "metric_kind": "incident-count",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Confirmed ransomware victims identified by FortiRecon",
       "value": 7831,
       "unit": "victims",
@@ -112,6 +137,9 @@
     },
     {
       "id": "METRIC-FORTINET-RANSOMWARE-YOY",
+      "metric_kind": "incident-count",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Increase in confirmed ransomware victims in Fortinet dataset",
       "value": 389,
       "unit": "percent YoY",
@@ -125,6 +153,9 @@
     },
     {
       "id": "METRIC-ZSCALER-EXFIL",
+      "metric_kind": "telemetry",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Ransomware-associated data theft measured by Zscaler",
       "value": 896.2,
       "unit": "terabytes",
@@ -138,6 +169,9 @@
     },
     {
       "id": "METRIC-ZSCALER-PAYMENTS",
+      "metric_kind": "estimate",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Blockchain transactions associated with ransomware payments",
       "value": 328,
       "unit": "USD millions",
@@ -151,6 +185,9 @@
     },
     {
       "id": "METRIC-CP-HIGHRISK-PROMPTS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Share of GenAI prompts classified high-risk by Check Point",
       "value": {
         "from": 2,
@@ -167,6 +204,9 @@
     },
     {
       "id": "METRIC-CP-AI-APPS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Average AI applications used by an organization per month",
       "value": 10,
       "unit": "applications per month",
@@ -180,6 +220,9 @@
     },
     {
       "id": "METRIC-CP-IPI",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Increase in detections of longer malicious prompt-injection payloads",
       "value": 5,
       "unit": "approximately times",
@@ -193,6 +236,9 @@
     },
     {
       "id": "METRIC-IBM-SUPPLYCHAIN",
+      "metric_kind": "incident-count",
+      "ai_specific": false,
+      "citation_status": "verified",
       "name": "Increase in major supply-chain and third-party incidents since 2020",
       "value": 4,
       "unit": "nearly times",
@@ -206,6 +252,9 @@
     },
     {
       "id": "METRIC-GTIG-6H-HARVEST",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Time for an autonomous multi-agent framework to plan, build and run a mass credential harvest (upper bound)",
       "value": 6,
       "unit": "hours (less than)",
@@ -214,11 +263,15 @@
       "source": {
         "publisher": "Google Threat Intelligence Group",
         "grade": "A",
-        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
+        "source_id": "SRC-GTIG-PROMPTING-TO-AUTONOMY"
       }
     },
     {
       "id": "METRIC-GTIG-DISTILL",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Size of the largest observed distillation campaigns against Google models",
       "value": 100000000,
       "unit": "prompts (some campaigns exceed)",
@@ -227,11 +280,15 @@
       "source": {
         "publisher": "Google Threat Intelligence Group",
         "grade": "A",
-        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
+        "source_id": "SRC-GTIG-PROMPTING-TO-AUTONOMY"
       }
     },
     {
       "id": "METRIC-GTIG-RECON-SECRETS",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Harvested secrets managed in an exposed attacker 'Recon' dashboard",
       "value": 23800,
       "unit": "secrets (over), incl. cloud and AI API keys",
@@ -240,11 +297,15 @@
       "source": {
         "publisher": "Google Threat Intelligence Group",
         "grade": "A",
-        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
+        "source_id": "SRC-GTIG-PROMPTING-TO-AUTONOMY"
       }
     },
     {
       "id": "METRIC-MANDIANT-ARTEX-DEEP-ACCESS",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "relayed",
       "name": "Time for observed ARTEX intrusions to go from one compromised account to deep access",
       "value": {
         "from": 15,
@@ -256,12 +317,16 @@
       "source": {
         "publisher": "Google Cloud (citing Mandiant investigations)",
         "grade": "B",
-        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions"
+        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions",
+        "source_id": "SRC-GCLOUD-RETAIL-MACHINE-SPEED-2026-12"
       },
       "caveat": "Vendor thought-leadership post; no sample size, victim set or linked underlying report for this figure."
     },
     {
       "id": "METRIC-MANDIANT-AUTONOMOUS-BURSTS",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "relayed",
       "name": "Duration of activity bursts of autonomous offensive frameworks seen by Mandiant",
       "value": {
         "from": 2,
@@ -273,12 +338,16 @@
       "source": {
         "publisher": "Google Cloud (citing Mandiant investigations)",
         "grade": "B",
-        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions"
+        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions",
+        "source_id": "SRC-GCLOUD-RETAIL-MACHINE-SPEED-2026-12"
       },
       "caveat": "No methodology or underlying report is linked; the frameworks behind the bursts are not separated."
     },
     {
       "id": "METRIC-MANDIANT-RETAIL-LLMJACKING-COST",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "relayed",
       "name": "Unauthorized model charges in a single LLMjacking incident (upper bound)",
       "value": 1000000,
       "unit": "USD (up to)",
@@ -287,12 +356,16 @@
       "source": {
         "publisher": "Google Cloud (citing Mandiant investigations)",
         "grade": "B",
-        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions"
+        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions",
+        "source_id": "SRC-GCLOUD-RETAIL-MACHINE-SPEED-2026-12"
       },
       "caveat": "An 'up to' figure for 'some incidents'; neither the number of incidents nor a typical value is given."
     },
     {
       "id": "METRIC-HUDSONROCK-AOF-HOSTS-7D",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
       "name": "Active hosts of offensive agentic frameworks (ARTEX, CyberStrikeAI, PentAGI, HexStrikeAI and others) across 56 countries and 69 families",
       "value": 2990,
       "unit": "hosts",
@@ -301,7 +374,8 @@
       "source": {
         "publisher": "Hudson Rock (Cavalier)",
         "grade": "B",
-        "url": "https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/"
+        "url": "https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/",
+        "source_id": "SRC-HUDSONROCK-CAVALIER-AOF-FEED-2026-12"
       },
       "caveat": "Exposure counts of consoles and C2: defenders also run these frameworks for authorised testing, so a host is not proof of malicious use (Hudson Rock: 'a match alone doesn't establish a compromise'). No per-framework totals are given."
     }
@@ -539,19 +613,22 @@
       "sector": "Manufacturing",
       "metric": "ransomware victims",
       "value": 1284,
-      "source": "Fortinet 2026 Global Threat Landscape Report"
+      "source": "Fortinet 2026 Global Threat Landscape Report",
+      "ai_specific": false
     },
     {
       "sector": "Business Services",
       "metric": "ransomware victims",
       "value": 824,
-      "source": "Fortinet 2026 Global Threat Landscape Report"
+      "source": "Fortinet 2026 Global Threat Landscape Report",
+      "ai_specific": false
     },
     {
       "sector": "Retail",
       "metric": "ransomware victims",
       "value": 682,
-      "source": "Fortinet 2026 Global Threat Landscape Report"
+      "source": "Fortinet 2026 Global Threat Landscape Report",
+      "ai_specific": false
     },
     {
       "sector": "Business Services",
@@ -559,7 +636,8 @@
       "value": 5.91,
       "unit": "percent",
       "timeframe": "Jan-May 2026",
-      "source": "Check Point AI Security Report 2026"
+      "source": "Check Point AI Security Report 2026",
+      "ai_specific": false
     },
     {
       "sector": "Wholesale & Distribution",
@@ -567,7 +645,8 @@
       "value": 5.47,
       "unit": "percent",
       "timeframe": "Jan-May 2026",
-      "source": "Check Point AI Security Report 2026"
+      "source": "Check Point AI Security Report 2026",
+      "ai_specific": false
     },
     {
       "sector": "Telecommunications",
@@ -575,7 +654,8 @@
       "value": 4.06,
       "unit": "percent",
       "timeframe": "Jan-May 2026",
-      "source": "Check Point AI Security Report 2026"
+      "source": "Check Point AI Security Report 2026",
+      "ai_specific": false
     }
   ],
   "notable_cases": [
@@ -588,7 +668,8 @@
       "source": {
         "publisher": "Cisco Talos",
         "grade": "A",
-        "url": "https://blog.talosintelligence.com/the-closed-quorum-inside-the-first-reported-autonomous-ai-c2-implant/"
+        "url": "https://blog.talosintelligence.com/the-closed-quorum-inside-the-first-reported-autonomous-ai-c2-implant/",
+        "source_id": "SRC-CISCO-CLOSEDQUORUM"
       }
     },
     {
@@ -600,7 +681,8 @@
       "source": {
         "publisher": "Check Point Research",
         "grade": "A",
-        "url": "https://research.checkpoint.com/2026/voidlink-early-ai-generated-malware-framework/"
+        "url": "https://research.checkpoint.com/2026/voidlink-early-ai-generated-malware-framework/",
+        "source_id": "SRC-CHECKPOINT-VOIDLINK"
       }
     },
     {
@@ -612,7 +694,8 @@
       "source": {
         "publisher": "arXiv / academic authors",
         "grade": "A",
-        "url": "https://arxiv.org/abs/2601.09625"
+        "url": "https://arxiv.org/abs/2601.09625",
+        "source_id": "SRC-PROMPTWARE-PAPER"
       }
     },
     {
@@ -624,7 +707,8 @@
       "source": {
         "publisher": "CrowdStrike",
         "grade": "A",
-        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-2026-threat-hunting-report/"
+        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-2026-threat-hunting-report/",
+        "source_id": "SRC-CROWDSTRIKE-THR2026"
       }
     },
     {
@@ -636,7 +720,8 @@
       "source": {
         "publisher": "Palo Alto Networks Unit 42",
         "grade": "A",
-        "url": "https://unit42.paloaltonetworks.com/perturbation-probing-llm-safety/"
+        "url": "https://unit42.paloaltonetworks.com/perturbation-probing-llm-safety/",
+        "source_id": "SRC-UNIT42-PERTURBATION"
       }
     },
     {
@@ -648,7 +733,8 @@
       "source": {
         "publisher": "Google Threat Intelligence Group",
         "grade": "A",
-        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
+        "source_id": "SRC-GTIG-PROMPTING-TO-AUTONOMY"
       }
     },
     {
@@ -660,7 +746,8 @@
       "source": {
         "publisher": "Microsoft Security",
         "grade": "A",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/05/07/prompts-become-shells-rce-vulnerabilities-ai-agent-frameworks/"
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/05/07/prompts-become-shells-rce-vulnerabilities-ai-agent-frameworks/",
+        "source_id": "SRC-MSFT-SK-RCE"
       }
     }
   ],

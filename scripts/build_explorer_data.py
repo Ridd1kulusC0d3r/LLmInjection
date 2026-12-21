@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 
-NEXUS_TYPES = {"state-sponsored", "state-aligned", "criminal", "hacktivist", "unattributed", "other"}
+NEXUS_TYPES = {"state-sponsored", "state-aligned", "state-benefiting", "criminal", "hacktivist", "unattributed", "other"}
 ATTR_CONF = {"low", "moderate", "high"}
 NO_REGIONAL = "Impacto regional não demonstrado nas fontes consultadas."
 CAVEAT_PT = ("A atribuição de origem é a avaliação dos fornecedores citados, não nossa. Este mapa não é um ranking de ameaça "
@@ -87,6 +87,17 @@ def _rows(name: str) -> list[dict]:
     return [x for x in d if isinstance(x, dict)]
 
 
+def _all_rows(name: str) -> list[dict]:
+    """Like _rows, but a dict dataset contributes every list it holds (the landscape keeps ids in several sections)."""
+    p = DATA / name
+    if not p.exists():
+        return []
+    d = load(name)
+    if isinstance(d, dict):
+        return [x for v in d.values() if isinstance(v, list) for x in v if isinstance(x, dict)]
+    return [x for x in d if isinstance(x, dict)]
+
+
 def dossiers() -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((DATA / "tool-dossiers").glob("*.json"))]
 
@@ -137,11 +148,12 @@ def analysis() -> dict:
         vx = {}
         for k in ("adversary", "capability", "infrastructure", "victim"):
             v = d.get(k) or {}
-            vx[k] = {"text": v.get("text", ""), "refs": [{"id": r, "name": label.get(r, r)} for r in v.get("refs", [])],
+            vx[k] = {"text": v.get("text", ""), "text_en": v.get("text_en", ""), "refs": [{"id": r, "name": label.get(r, r)} for r in v.get("refs", [])],
                      "evidence": [{"admiralty": IX.admiralty(e), "claim": e.get("claim", ""), **src(e["source"])} for e in v.get("evidence", [])]}
         diamonds.append({"id": d["id"], "kind": d["kind"], "subject": d["subject"], "title": d["title"], "bluf": d.get("bluf", ""),
                          "rank": d.get("rank"), "hub": d.get("hub"), **vx, "socio_political": d.get("socio_political", ""),
-                         "technological": d.get("technological", ""), "judgments": d.get("judgments", []), "hunts": d.get("hunts", []),
+                         "technological": d.get("technological", ""),
+                         **{k + "_en": d.get(k + "_en", "") for k in ("title", "short", "bluf", "socio_political", "technological")}, "judgments": d.get("judgments", []), "hunts": d.get("hunts", []),
                          "detections": d.get("detections", []), "gaps": d.get("gaps", []), "svg": f"assets/reports/diamond-{d['id'].lower()}.svg",
                          "dossier": next((x["meta"]["slug"] for x in ds if x["meta"].get("diamond_id") == d["id"]), None)})
     tool_dm = [{"slug": x["meta"]["slug"], "name": x["meta"]["name"], "tier": x["meta"]["tier"], "diamond_id": x["meta"].get("diamond_id"),
@@ -218,7 +230,7 @@ def whats_new(diff: dict) -> dict:
     mentions = changelog_mentions()
     index: dict[str, tuple[str, dict]] = {}
     for name in diff.get("datasets", {}):
-        for r in _rows(name):
+        for r in _all_rows(name):
             if "id" in r:
                 index[r["id"]] = (name, r)
     items, counts = [], Counter()
@@ -427,7 +439,7 @@ def check(diff: dict | None = None) -> list[str]:
             err.append(f"{r['id']}: nexus_country without attribution_basis")
     if diff:
         w = whats_new(diff)
-        known = {r["id"] for n in diff["datasets"] for r in _rows(n) if "id" in r}
+        known = {r["id"] for n in diff["datasets"] for r in _all_rows(n) if "id" in r}
         # build_snapshot.py keys id-less rows (threat-landscape sections) as "<section>:<index>"; those are positional, not dangling
         positional = re.compile(r"^[a-z_]+:\d+$")
         err += [f"what's new: {r['id']} not in data" for r in w["items"]

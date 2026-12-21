@@ -24,12 +24,14 @@ Read as deep as you need: the numbers first, then where the threat is moving, th
 
 <!-- gen:landscape-headlines:start -->
 
-| | What it measures | Window | Source |
-|---|---|---|---|
-| **94%** | AI expected to be the biggest force shaping cybersecurity in 2026 | WEF Global Cybersecurity Outlook 2026 | [World Economic Forum](https://www.weforum.org/publications/global-cybersecurity-outlook-2026/in-full/executive-summary-6efae97d74/), grade A |
-| **&lt; 6 h** | Time for an autonomous multi-agent framework to plan, build and run a mass credential harvest (upper bound) | GTIG AI Threat Tracker, 2026-09-08 | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai), grade A |
-| **100M+** | Size of the largest observed distillation campaigns against Google models | Feb-Sep 2026 | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai), grade A |
-| **≈ 4×** | Increase in major supply-chain and third-party incidents since 2020 | 2020-2025 | [IBM X-Force](https://www.ibm.com/think/x-force/threat-intelligence-index-2026-securing-identities-ai-detection-risk-management), grade A |
+| | What it measures | Kind | Window | Source |
+|---|---|---|---|---|
+| **94%** | AI expected to be the biggest force shaping cybersecurity in 2026 | survey | WEF Global Cybersecurity Outlook 2026 | [World Economic Forum](https://www.weforum.org/publications/global-cybersecurity-outlook-2026/in-full/executive-summary-6efae97d74/), grade A |
+| **&lt; 6 h** | Time for an autonomous multi-agent framework to plan, build and run a mass credential harvest (upper bound) | other | GTIG AI Threat Tracker, 2026-09-08 | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai), grade A |
+| **100M+** | Size of the largest observed distillation campaigns against Google models | telemetry | Feb-Sep 2026 | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai), grade A |
+| **≈ 4×** | Increase in major supply-chain and third-party incidents since 2020 | incident-count, context: not AI-specific | 2020-2025 | [IBM X-Force](https://www.ibm.com/think/x-force/threat-intelligence-index-2026-securing-identities-ai-detection-risk-management), grade A |
+
+A figure here is a verified citation: the source states it as written. A survey measures opinion, not attacks.
 
 <!-- gen:landscape-headlines:end -->
 
@@ -62,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **29 of 81** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **29 of 83** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -126,7 +128,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **81** | **32** | **21** | **12** | **934** | **128** |
+| **40** | **83** | **32** | **21** | **12** | **936** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1503,6 +1505,8 @@ telemetry + detection
 | `DET-AI-080` | **Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps** | cloud-identity | high | specification |
 | `DET-AI-081` | **CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content** | agent-runtime | high | specification |
 | `DET-AI-082` | **MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)** | mcp | medium | tested |
+| `DET-AI-083` | **Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk** | inference-api | — | specification |
+| `DET-AI-084` | **Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)** | inference-api | — | specification |
 
 <!-- gen:detections:end -->
 

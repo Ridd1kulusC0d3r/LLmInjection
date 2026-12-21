@@ -19,7 +19,7 @@
 | Controls | 1 |
 | Benchmarks | 1 |
 
-**Next step:** Turn DET-AI-031 (Cross-Scope Memory Write) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** Turn DET-AI-004 (RAG or Memory Integrity Drift) from a specification into a rule file, starting with the telemetry listed in section 3.
 
 ## 1. Understand it
 
