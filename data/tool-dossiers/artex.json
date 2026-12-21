@@ -387,6 +387,11 @@
         "kind": "plugin",
         "name": "lazycat-contrib/artex-lzcapp",
         "note": "pacote de app que roda a imagem tomicdd/artex por digest, segundo o rastreador (não verificado)"
+      },
+      {
+        "kind": "plugin",
+        "name": "JoasASantos/artex-arsenal-kit (ARTEX Arsenal Kit, MIT)",
+        "note": "pacote de expansão sem fork do núcleo, testado na BaaRai v0.7.2: 29 skills, 29 ferramentas, 12 presets MCP desligados por padrão, adaptadores para Sliver, AdaptixC2 e Cobalt Strike, redirecionador com escopo e perfis stealth/opsec que apagam as marcas do ARTEX; ver TOOL-ARTEX-ARSENAL-KIT"
       }
     ],
     "community_signals": [
@@ -748,6 +753,26 @@
       "fp_risk": "médio",
       "source_ids": [
         "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+      ]
+    },
+    {
+      "kind": "config",
+      "value": "bloco gerenciado do Arsenal Kit no .env do ARTEX e regras de interceptação com prefixo [arsenal]",
+      "where": "host do operador",
+      "use": "perícia em infraestrutura apreendida ou diretório aberto: indica que o operador usava o kit",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "livros-razão de auditoria em JSONL dos adaptadores de C2 e do redirecionador, e o livro de limpeza",
+      "where": "host do operador",
+      "use": "perícia: registram as ações de C2 e o que foi limpo depois",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT"
       ]
     }
   ],
@@ -1634,6 +1659,19 @@
       ],
       "new_rule_needed": false,
       "fp_notes": "Scanners de bug bounty e de ASM. Ver HUNT-008."
+    },
+    {
+      "hypothesis": "Um console ARTEX exposto (diretório aberto, painel ou backup) traz o Arsenal Kit instalado e, com ele, ligação a um C2",
+      "data_sources": [
+        "varreduras de diretórios abertos e de consoles expostos",
+        "material de infraestrutura apreendida"
+      ],
+      "logic": "Procurar o bloco gerenciado do kit no .env, regras [arsenal] e livros-razão JSONL de C2 ou redirecionador junto de artefatos do ARTEX. Se existirem, cruzar com servidores Sliver, AdaptixC2 ou Cobalt Strike do mesmo operador.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team autorizados usam o mesmo kit; o achado diz que o kit estava ali, não que houve intrusão."
     }
   ],
   "judgments": [
@@ -1708,6 +1746,15 @@
       "source_ids": [
         "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
       ]
+    },
+    {
+      "statement": "Regras que dependem das marcas autodeclaradas do ARTEX (user agents de pentest, caminhos _i<n>_probe, rótulos artex-i<n>) vão perder alcance contra operadores que usam o Arsenal Kit.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "O README do kit documenta perfis stealth e opsec, um comando que apaga as marcas e user agents de navegador comuns. Não há relato de uso malicioso do kit; o julgamento é sobre capacidade, não sobre uso observado.",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT"
+      ]
     }
   ],
   "gaps": [
@@ -1738,6 +1785,10 @@
     {
       "gap": "Consoles ARTEX em ASNs brasileiros",
       "pir": "Há consoles ARTEX ou derivados expostos em redes brasileiras e eles se ligam a algum caso?"
+    },
+    {
+      "gap": "Uso do ARTEX Arsenal Kit fora de engajamentos autorizados",
+      "pir": "Algum caso ou infraestrutura maliciosa ligada ao ARTEX mostra o Arsenal Kit, seus adaptadores de C2 ou o redirecionador?"
     }
   ],
   "source_ids": [
@@ -1804,6 +1855,7 @@
     "SRC-WIZ-ARTEX-VENDORS",
     "SRC-WIZ-INTENT-IDS",
     "SRC-WORKOS-BULLETIN-2026-10-30",
-    "SRC-ZSCALER-ARTEX-GLOBAL"
+    "SRC-ZSCALER-ARTEX-GLOBAL",
+    "SRC-GH-ARTEX-ARSENAL-KIT"
   ]
 }

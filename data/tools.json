@@ -805,5 +805,22 @@
     "exposure_slug": "pentestcode",
     "tier": "B",
     "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-ARTEX-ARSENAL-KIT",
+    "type": "tool",
+    "name": "ARTEX Arsenal Kit",
+    "kind": "other",
+    "origin": "Project repository https://github.com/JoasASantos/artex-arsenal-kit; license: MIT for the kit's scripts, docs and tools (bundled playbooks keep their MIT attribution); ARTEX itself (AGPL-3.0) is not redistributed. Tested by the author against upstream BaaRai/ARTEX v0.7.2. Read on 2026-12-21: README only.",
+    "models": "None of its own; it runs inside an existing ARTEX installation and uses ARTEX's model configuration.",
+    "first_seen": "2026-12",
+    "summary": "Drop-in expansion pack for ARTEX that installs without forking the core: 29 skills (web and API, internal network and Active Directory, cloud, mobile, reverse engineering, exploit development, CVE research, post-exploitation, AI red teaming, C2 and redirector operations, decoy detection), 29 stdlib Python tools, 12 MCP presets created disabled (the README heading says 10), adapters for Sliver, AdaptixC2 and Cobalt Strike plus a generic HTTP bridge naming Mythic, Havoc and Metasploit, a scoped redirector with a reverse-tunnel relay mode, six '[arsenal]' intercept rules that ask or deny on risky actions, JSONL audit ledgers and four environment profiles (balanced, stealth, lab, opsec). The stealth and opsec profiles, a strip-fingerprints command, realistic browser user agents and pacing settings remove the self-declared labels that ARTEX-family detections rely on; the README lists TLS/JA3, egress IP, timing and browser fingerprints as still observable. The README states it is for authorized engagements and does not bypass ARTEX scope, target-gate or approval controls. No evidence of malicious use was found in the sources consulted (2026-12-21). It matters to defenders because it pairs an agentic pentest framework with commercial and open-source C2 and makes fingerprint-based detection of ARTEX less durable.",
+    "source_ids": [
+      "SRC-GH-ARTEX-ARSENAL-KIT",
+      "SRC-GH-BAARAI-ARTEX"
+    ],
+    "dossier_slug": null,
+    "exposure_slug": null,
+    "malicious_use_evidence": "not-found"
   }
 ]

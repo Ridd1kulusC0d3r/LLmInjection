@@ -77,9 +77,9 @@ Contagens de `data/stats.json` em 2026-12-21. Confiança na escala ICD 203; "obs
 | Atores | 77 | 4 | 73 | 0 | 56 | 72 |
 | Campanhas | 153 | 14 | 138 | 1 | 86 | 136 |
 | Incidentes | 153 | 22 | 128 | 3 | 57 | 131 |
-| Relações no grafo | 931 | 48 | 870 | 13 | 237 | 850 |
+| Relações no grafo | 932 | 48 | 871 | 13 | 238 | 851 |
 
-**Fontes:** 711. Confiabilidade A 298, B 292, C 81, D 40; credibilidade 1 70, 2 542, 3 93, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 81 (N0 52, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 139 casos distintos. **Dossiês de ferramenta:** 41. **IOCs:** 172.
+**Fontes:** 712. Confiabilidade A 298, B 292, C 82, D 40; credibilidade 1 70, 2 542, 3 94, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 81 (N0 52, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 139 casos distintos. **Dossiês de ferramenta:** 41. **IOCs:** 172.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -519,7 +519,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 46 |
+| 1 | ARTEX | 47 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 9 |
 
