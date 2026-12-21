@@ -428,7 +428,10 @@ def check(diff: dict | None = None) -> list[str]:
     if diff:
         w = whats_new(diff)
         known = {r["id"] for n in diff["datasets"] for r in _rows(n) if "id" in r}
-        err += [f"what's new: {r['id']} not in data" for r in w["items"] if r["status"] != "removed" and r["id"] not in known]
+        # build_snapshot.py keys id-less rows (threat-landscape sections) as "<section>:<index>"; those are positional, not dangling
+        positional = re.compile(r"^[a-z_]+:\d+$")
+        err += [f"what's new: {r['id']} not in data" for r in w["items"]
+                if r["status"] != "removed" and r["id"] not in known and not positional.match(r["id"])]
     return err
 
 

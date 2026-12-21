@@ -76,7 +76,6 @@ check: lint test validate audit sigma
 	python3 scripts/build_misp_feed.py --check
 	python3 scripts/build_integrations.py --check
 	python3 scripts/build_tool_dossiers.py --check
-	python3 scripts/build_explorer_data.py --check
 	python3 scripts/check_tool_registry.py
 	python3 scripts/regions.py --check
 	python3 scripts/build_panorama.py --check
@@ -84,6 +83,7 @@ check: lint test validate audit sigma
 	python3 scripts/calibration.py --check
 	python3 scripts/data_quality.py --check
 	python3 scripts/build_product_lines.py --check
+	python3 scripts/build_explorer_data.py --check
 
 navigator:
 	python3 scripts/build_navigator.py
