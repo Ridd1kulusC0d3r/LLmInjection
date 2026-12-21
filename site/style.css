@@ -950,3 +950,22 @@ a.tp-exp:hover{outline:1px solid var(--signal)}.tp-exp-n b{font:700 15px var(--m
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sq-c.h3 .sq-cell,:root:not([data-theme="light"]) .sq-c.h4 .sq-cell{color:#131210}}
 :root[data-theme="dark"] .sq-c.h3 .sq-cell,:root[data-theme="dark"] .sq-c.h4 .sq-cell{color:#131210}
 #graphFocus .chip:not(.on){opacity:1;text-decoration:none;color:var(--ink-2)}#graphFocus .note{font-size:12px}
+
+/* analytic registers: I&W, key assumptions, collection gaps, victimology (site/cti-*.js) */
+.cti-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.cti-kpis>div{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius);padding:10px 14px;min-width:96px}
+.cti-kpis b{display:block;font:600 22px var(--mono);color:var(--ink)}.cti-kpis span{font-size:12px;color:var(--ink-3)}
+.cti-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.cti-card header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.cti-card h3{font-size:16px;margin:4px 0 8px}.cti-card .facts{margin:8px 0}
+.cti-card.st-observed{border-left:3px solid var(--signal)}.cti-card.st-partially{border-left:3px dashed var(--signal)}
+.cti-kj{margin:10px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--paper-2)}
+.cti-method{margin:6px 0 10px}.cti-method p{max-width:80ch}
+.cti-basis{margin-top:6px}.cti-tbl td{vertical-align:top}.cti-group{margin:18px 0}
+.tlb.sol-ok{border-color:var(--ink)}.tlb.sol-weak{border-style:dashed}
+.chips.seg .id{align-self:center;margin-right:4px}
+.vic-wrap .tbl.vic-tbl{width:auto;min-width:0}
+.vic-tbl th[scope=col]{font-size:12px;min-width:84px;vertical-align:bottom}.vic-tbl th[scope=row]{white-space:nowrap;font-weight:600}
+.vic-tbl button.heat{cursor:pointer;border:0}.vic-tbl button.heat.on{outline:2px solid var(--ink);outline-offset:1px}
+.vic-sel{margin-top:16px}.ent-attr{margin-top:16px}.dp.ent-attr .table-wrap .tbl{min-width:680px}
+.fb-link{margin-left:auto}

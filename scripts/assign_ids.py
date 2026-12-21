@@ -37,8 +37,12 @@ KINDS = {
     "REL": ("relationships.json", "relationships", 3),
     "CAND": ("technique-candidates.json", "items", 3),
     "LLMI-T": ("techniques.json", "techniques", 3),
+    # analytic registers (scripts/cti_products.py): hand-numbered, checked here for collisions like the others
+    "IW": ("indicators-warnings.json", "indicators", 3),
+    "KA": ("key-assumptions.json", "assumptions", 3),
+    "CG": ("collection-gaps.json", "gaps", 3),
 }
-SEP = {"DET-AI": "-", "REL": "-", "CAND": "-", "LLMI-T": ""}  # LLMI-T001 has no dash before the number
+SEP = {"DET-AI": "-", "REL": "-", "CAND": "-", "LLMI-T": "", "IW": "-", "KA": "-", "CG": "-"}  # LLMI-T001 has no dash before the number
 PROV = re.compile(r"\b(DET-AI|REL|CAND)-PROV-(\d{8})-(\d{2})\b")
 PROV_LOWER = re.compile(r"\b(det-ai)-prov-(\d{8})-(\d{2})\b")
 TECH_REF = re.compile(r"\bLLMI-T(\d{3})\b")
@@ -215,7 +219,7 @@ def main() -> int:
     for e in errors:
         print(f"ERROR {e}")
     if not errors:
-        print(f"assign_ids: OK (next free: {next_id('DET-AI')}, {next_id('REL')}, {next_id('CAND')}, {next_id('LLMI-T')})")
+        print(f"assign_ids: OK (next free: {', '.join(next_id(k) for k in KINDS)})")
     return 1 if errors else 0
 
 

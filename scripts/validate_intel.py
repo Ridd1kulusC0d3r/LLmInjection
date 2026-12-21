@@ -514,6 +514,11 @@ def validate():
                 if "confidence" in item and item["confidence"] not in CONFIDENCE:
                     errors.append(f"threat-landscape-2026.{section}[{i}]: confidence must be high, moderate or low (ICD 203)")
 
+    # analytic registers: I&W, key assumptions, collection gaps, victimology, attribution history, feedback form
+    import cti_products  # noqa: PLC0415
+
+    errors.extend(f"cti-products: {e}" for e in cti_products.validate_all())
+
     if errors:
         print("LLMInjection intelligence validation FAILED")
         for error in errors:

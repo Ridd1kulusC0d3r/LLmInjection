@@ -1,4 +1,4 @@
-.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers
+.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -40,6 +40,15 @@ audit:
 # CTI analytic layer: diamonds, ACH, PIRs, hunts, IOC/IOA appendices (report blocks + SVGs)
 cti:
 	python3 scripts/cti_model.py
+
+# analytic registers: I&W, key assumptions, collection gaps, victimology, attribution history, reader feedback form
+cti-products:
+	python3 scripts/build_indicators_warnings.py
+	python3 scripts/build_key_assumptions.py
+	python3 scripts/build_collection_gaps.py
+	python3 scripts/build_victimology.py
+	python3 scripts/build_attribution_history.py
+	python3 scripts/build_feedback_form.py
 
 # report numbers: refresh the counts and generated tables in the 2026 report from data/ (stats.json and friends)
 report-numbers:
@@ -100,6 +109,12 @@ check: lint test validate audit sigma
 	python3 scripts/data_quality.py --check
 	python3 scripts/build_product_lines.py --check
 	python3 scripts/build_explorer_data.py --check
+	python3 scripts/build_indicators_warnings.py --check
+	python3 scripts/build_key_assumptions.py --check
+	python3 scripts/build_collection_gaps.py --check
+	python3 scripts/build_victimology.py --check
+	python3 scripts/build_attribution_history.py --check
+	python3 scripts/build_feedback_form.py --check
 	python3 scripts/build_cadence.py --check
 
 # activity cadence per actor and tool from incident, campaign and source dates: data/cadence.json and docs/CADENCE-HUNT.md

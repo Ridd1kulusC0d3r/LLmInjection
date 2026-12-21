@@ -53,7 +53,8 @@ function renderEntity(id){
     <p class="links ent-acts"><button type="button" class="export${watched?" primary":""}" data-wl="${esc(id)}" aria-pressed="${watched}">${esc(t(watched?"wl.remove":"wl.add"))}</button>
       <a class="export" href="#tab=compare&ids=${encodeURIComponent(id)}" data-nav>${esc(t("cmp.start"))}</a>
       <a class="export" href="#tab=graph&focus=${encodeURIComponent(id)}" data-nav>${esc(t("ent.graph"))}</a>
-      <a class="out" href="${esc(entStatic(id))}">${esc(t("ent.static"))}</a></p></header>
+      <a class="out" href="${esc(entStatic(id))}">${esc(t("ent.static"))}</a>
+      <a class="out fb-link" href="${esc(fbHref(`${n.label} (${id})`))}" rel="noopener">${esc(t("fb.link"))}</a></p></header>
   <div class="ent-grid">
     <section class="dp"><h3>${esc(t("ent.timeline"))}</h3><p class="note">${esc(t("ent.timeline.sub"))}</p>
       ${timeline.length?`<ol class="ent-tl">${timeline.map(r=>`<li><time datetime="${esc(r.date)}">${esc(r.date)}</time><span>${entLink(r)} <span class="id">${esc(typeLabel(r.type))} · ${esc(tOr("rel."+r.rel,r.rel))}</span></span></li>`).join("")}</ol>`:`<p class="empty">${esc(t("ent.empty"))}</p>`}</section>
@@ -62,7 +63,7 @@ function renderEntity(id){
     <section class="dp"><h3>${esc(t("drawer.evidence"))}</h3><p class="note">${esc(t("ent.adm"))}</p>
       ${sources.length?`<ul class="ent-src">${sources.map(s=>`<li>${s.data.url?`<a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.label)}</a>`:esc(s.label)} <span class="id">${esc(s.data.publisher||"")}${adm(s)?` · Admiralty ${esc(adm(s))}`:""}</span></li>`).join("")}</ul>`:`<p class="empty">${esc(t("ent.empty"))}</p>`}</section>
     <section class="dp"><h3>${esc(t("ent.also"))}</h3>${also.length?`<ul>${also.map(a=>`<li><a href="${esc(alsoHref(a))}"${a.h&&a.h.endsWith(".html")&&a.k==="report"?"":" data-nav"}>${esc(a.t)}</a> <span class="id">${esc(t("ent.k."+a.k))}</span></li>`).join("")}</ul>`:`<p class="empty">${esc(t("ent.empty"))}</p>`}</section>
-  </div>`;
+  </div>${typeof ctiAttrib==="function"?ctiAttrib(id):""}`;
   if(curPage==="entity")$("#entity").scrollIntoView({block:"start"});
 }
 

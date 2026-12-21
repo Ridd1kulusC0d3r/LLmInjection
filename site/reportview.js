@@ -72,7 +72,7 @@ async function openReport(path,push){
     view.innerHTML=`${back}<div class="rv">
       <header class="rv-mast"><div class="rv-mbar"><span>LLMINJECTION / ${esc(t("rep.prod."+(r.product||v.product)).toUpperCase())}</span>${tlpBadge(v.tlp)}</div>
         <h2 class="rv-title">${esc(repTitle({...v,product:r.product}))}</h2><p class="rl-meta">${repMeta({...r,...v,kj:v.kj.length})}<span>${esc(t("rep.sections",{n:nf(v.sections.length)}))}${v.appendices.length?" · "+esc(t("rep.appxn",{n:nf(v.appendices.length)})):""}</span></p>
-        <div class="rl-acts">${dlLinks({...r,docx:v.docx||r.docx})}${r.pdf?"":`<button type="button" class="export" data-print-report>${esc(t("rep.print"))}</button>`}</div>
+        <div class="rl-acts">${dlLinks({...r,docx:v.docx||r.docx})}${r.pdf?"":`<button type="button" class="export" data-print-report>${esc(t("rep.print"))}</button>`}<a class="out fb-link" href="${esc(fbHref(r.path))}" rel="noopener">${esc(t("fb.link"))}</a></div>
         ${v.kpis.length?`<div class="rv-kpis">${v.kpis.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`:""}
         ${I18N.lang!=="pt"&&/[ãçõê]/.test(v.title+v.bluf)?`<p class="note rv-lang">${esc(t("rep.lang.note"))}</p>`:""}</header>
       <div class="rv-lead" id="rv-lead">${v.bluf?`<section class="bluf-box"><h3 class="lh">BLUF <span>${esc(t("rep.bluf.sub"))}</span></h3><div class="bluf-t">${v.bluf}</div></section>`:""}
@@ -93,7 +93,7 @@ async function openReport(path,push){
   }catch(e){
     /* no structured view (older build): fall back to the Markdown, rendered flat */
     try{const text=await fetch(path).then(x=>{if(!x.ok)throw new Error(x.status);return x.text()});
-      view.innerHTML=`${back}<div class="rl-acts" style="margin:12px 0">${dlLinks(r)}</div><article class="md-doc">${md(text,path)}</article>`}
+      view.innerHTML=`${back}<div class="rl-acts" style="margin:12px 0">${dlLinks(r)}<a class="out fb-link" href="${esc(fbHref(path))}" rel="noopener">${esc(t("fb.link"))}</a></div><article class="md-doc">${md(text,path)}</article>`}
     catch(e2){view.innerHTML=`${back}<p class="empty">${esc(t("rep.fail",{msg:e2.message}))}</p>`}
   }
   view.querySelector("[data-close-report]").onclick=()=>{SP.report=null;patchHash({report:null});showReportList(true);$("#reports").scrollIntoView({block:"start"})};
