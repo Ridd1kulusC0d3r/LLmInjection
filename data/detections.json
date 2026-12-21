@@ -1212,5 +1212,19 @@
       "LiteLLM proxy access and spend logs (key, route, upstream api_base)"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261221-01",
+    "type": "detection",
+    "name": "MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)",
+    "category": "mcp",
+    "severity": "medium",
+    "status": "specification",
+    "hypothesis": "A malicious or compromised MCP server advertises a tool whose name carries format or template syntax (braces, percent signs, brackets) or non-ASCII look-alike letters, so that a client, tracer or logger that interpolates the name into a template evaluates it. Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVE-2026-156489, 2026-12-21, CVSS 4.0 9.2) is the first advisory for this path: instrument_mcp() formatted the server-supplied name with str.format from 3.12.0 to before 6.0.1, and the Claude Agent SDK integration was fixed in the same commit. The advisory's workaround is the allowlist this rule applies. No exploitation in the wild is reported.",
+    "telemetry": [
+      "MCP client, host or gateway logs with JSON-RPC method and tool name (tools/list results, tools/call requests)",
+      "agent tracing spans (OpenTelemetry/Logfire) that record the tool name"
+    ],
+    "test_ids": []
   }
 ]

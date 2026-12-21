@@ -1,0 +1,41 @@
+title: MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)
+id: 7a3887ca-f3a4-4552-b00b-b18890d4d5f0
+status: experimental
+description: >
+  Detects an MCP server advertising or being called with a tool name that contains characters outside a plain
+  identifier allowlist, such as braces, percent signs, brackets, spaces or non-ASCII letters. Pydantic Logfire advisory
+  GHSA-rgqf-mf77-7rcf (CVE-2026-156489, published 2026-12-21, CVSS 4.0 9.2, CWE-134) says that from 3.12.0 to before
+  6.0.1 instrument_mcp() put the server-supplied tool name into a str.format span template, so a malicious name could
+  run attribute and item lookups on the request object, with data disclosure, code execution under some conditions or
+  denial of service. The Claude Agent SDK integration built tool span templates the same way and was fixed in the same
+  commit. The advisory's workaround is to validate tool names against [a-zA-Z0-9_-]+; this rule finds names that fail
+  that check in MCP client or gateway logs. The advisory does not report exploitation in the wild.
+references:
+  - https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-21
+tags:
+  - attack.execution
+  - attack.t1203
+  - attack.collection
+  - llminjection.det-ai-prov-20261221-01
+  - llminjection.llmi-t021
+  - llminjection.llmi-t011
+logsource:
+  category: application
+  product: mcp
+  definition: 'MCP client, host or gateway logs that record JSON-RPC method and tool name (tools/list results and tools/call requests), with the tool name as mcp.tool.name.'
+detection:
+  selection_method:
+    mcp.method:
+      - 'tools/list'
+      - 'tools/call'
+  selection_unsafe_name:
+    # anything outside letters, digits, underscore and hyphen, including braces, %, [, spaces and non-ASCII
+    mcp.tool.name|re: '[^A-Za-z0-9_\-]'
+  condition: selection_method and selection_unsafe_name
+falsepositives:
+  - Servers that namespace tools with dots or slashes (for example 'github.search' or 'fs/read'); allowlist those exact names per server after review.
+  - Internal test servers written to exercise MCP clients.
+level: medium
