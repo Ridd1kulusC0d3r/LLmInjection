@@ -130,7 +130,8 @@ def build() -> dict:
             "name": a["name"], "tool_id": a.get("tool_id"), "tier": tool.get("tier"), "evidence": tool.get("malicious_use_evidence"),
             "active": a["active"], "confirmed": a["confirmed"], "new": a["new"], "all_time": a["all_time"],
             "share": round(100 * a["active"] / active_total, 1),
-            "d7": _delta(hist, ref, 7, agents=[slug]), "d30": _delta(hist, ref, 30, agents=[slug]),
+            "d7": _delta(hist, ref, 7, agents=[slug]), "d28": _delta(hist, ref, 28, agents=[slug]), "d30": _delta(hist, ref, 30, agents=[slug]),
+            "s28": [hist[d].get(slug, {}).get("active") for d in list(hist)[-28:]],
             "campaigns": len(c["campaigns"]), "incidents": len(c["incidents"]),
             "kj": _top_judgment(dossier), "detections": dets, "hunts": hs, "dossier": dpath.exists(),
         }
