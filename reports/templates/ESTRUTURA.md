@@ -54,7 +54,7 @@ Mapa de quais blocos cada produto leva. São seis produtos: relatório de inteli
 ## Regras de preenchimento
 
 - Número sem script ou sem `SRC-…` não entra.
-- Cada julgamento leva probabilidade (quase certo, provável, possível, improvável, remoto) **e** confiança (alta, média, baixa). São coisas diferentes.
+- Cada julgamento leva probabilidade nos termos do ICD 203 (quase sem chance, muito improvável, improvável, chance equilibrada, provável, muito provável, quase certo, cada um com sua faixa numérica) **e** confiança (alta, moderada, baixa). São coisas diferentes. Julgamento com prazo entra também em `data/predictions.json`.
 - Alegação de fornecedor sobre o próprio produto entra ao lado de uma checagem de terceiros.
 - Seção obrigatória sem conteúdo fica com a frase "sem evidência nas fontes consultadas", não some.
 - Antes de publicar: nenhuma caixa `.injected`, nenhum `A VERIFICAR`, nenhum `A PREENCHER`.

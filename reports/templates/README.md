@@ -4,7 +4,7 @@ title: Modelos de produtos de inteligência
 
 <p class="rpt-kicker">reports / templates</p>
 
-Seis esqueletos, um para cada produto, e o mapa [`ESTRUTURA.md`](ESTRUTURA.md), que diz quais dos 33 blocos cada produto leva. Todos usam a mesma mesa de analista do site: papel, tinta, uma cor de sinal, títulos em serifa e rótulos em mono.
+Nove esqueletos, um para cada produto, e o mapa [`ESTRUTURA.md`](ESTRUTURA.md), que diz quais dos 33 blocos cada produto leva. Todos usam a mesma mesa de analista do site: papel, tinta, uma cor de sinal, títulos em serifa e rótulos em mono.
 
 | Produto | Cadência | Arquivo | Masthead | Vai para |
 |---|---|---|---|---|
@@ -13,7 +13,9 @@ Seis esqueletos, um para cada produto, e o mapa [`ESTRUTURA.md`](ESTRUTURA.md), 
 | Tendências da semana | quarta, 8h (gerado por `build_weekly.py`) | [`tendencias-semana.md`](tendencias-semana.md) | `masthead-trends.svg` | `reports/trends/AAAA-Www.md` |
 | Dossiê | sob demanda | [`dossie.md`](dossie.md) | `masthead-dossier.svg` | `reports/dossiers/slug.md` |
 | Perfil de ator | sob demanda | [`perfil-de-ator.md`](perfil-de-ator.md) | `masthead-dossier.svg` | `reports/dossiers/ator-slug.md` |
-| Alerta rápido | no mesmo dia | [`alerta-rapido.md`](alerta-rapido.md) | `masthead-report.svg` | `reports/intel/AAAA-MM-DD-alerta-slug.md` |
+| Alerta rápido (24 h) | no mesmo dia (gerado por `build_product_lines.py flash`) | [`alerta-rapido.md`](alerta-rapido.md) | `masthead-report.svg` | `reports/flash/AAAA-MM-DD-registro.md` |
+| Resumo semanal por PIR | semanal (gerado por `build_product_lines.py weekly`) | [`resumo-semanal.md`](resumo-semanal.md) | – | `reports/weekly/AAAA-Www.md` |
+| Julgamentos-chave do trimestre | trimestral (gerado por `build_product_lines.py quarterly`) | [`julgamentos-trimestrais.md`](julgamentos-trimestrais.md) | – | `reports/quarterly/AAAA-Qn.md` |
 
 ## Como usar
 
