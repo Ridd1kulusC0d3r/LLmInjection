@@ -2,6 +2,19 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Digest 2026-12-20 (rebased), DET-AI-070 hardening, empty workflow removed
+
+### Added
+
+- `intake/digests/2026-12-20.json`: 5 new research-queue candidates (LiteLLM proxy advisories GHSA-6g5v-v6mm-qqfv and siblings, Spring AI MCP CVE-2026-59490/59493, PL 2.338/2023, Brazilian AI-scam survey, mcp-atlassian CVE-2026-145476); nothing promoted. Edition in `intake/editions/2026-12-20.md`, proposals in `intake/proposals/2026-12-20.md`.
+
+### Changed
+
+- `DET-AI-070`: new `selection_evasion` branch for zero-width/bidi characters and chat-template tokens in `client.userAgent.rawUserAgent`; two positive and one negative fixture.
+
+### Removed
+
+- `.github/workflows/main.yml` (empty file that failed on every push).
 ## 2026-12-21 — Promoted from originals: SerDia, ASP.NET/IIS, Atos LATAM, Group-IB, HarfangLab, CISA Sigma
 
 Seven queue items from the 2026-12-20 dossier were read in the original and promoted (`RQ-DOS-20261220-01, -02, -03, -08, -10, -11, -13` are now `accepted`, with `original_read: true`).
