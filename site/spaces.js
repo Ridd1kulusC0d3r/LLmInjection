@@ -180,6 +180,14 @@ function hubTTPs(f){
   if(!seen.size)return`<p class="note">${esc(t("hub.ttp.none"))}</p>`;
   return`<div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.ttp.id"))}</th><th>${esc(t("hub.ttp.phase"))}</th></tr></thead><tbody>${[...seen].map(([id,p])=>`<tr><td>${attackChip(id)}</td><td class="id">${esc(t("hub.phase."+p))}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("hub.ttp.note"))}</p>`;
 }
+/* IOC validity, when the record carries it: first/last seen, valid until (expired once past) and status */
+function iocValidity(r){
+  const out=[],today=new Date().toISOString().slice(0,10);
+  if(r.first_seen||r.last_seen)out.push(`${esc(r.first_seen||"?")} → ${esc(r.last_seen||"?")}`);
+  if(r.valid_until)out.push(r.valid_until<today?`<span class="tcb ioc-exp">${esc(t("ioc.expired",{d:r.valid_until}))}</span>`:esc(t("ioc.until",{d:r.valid_until})));
+  if(r.status)out.push(`<span class="tcb">${esc(tOr("ioc.st."+r.status,r.status))}</span>`);
+  return out.length?`<br>${out.join(" · ")}`:"";
+}
 function renderHub(){
   const box=$("#hubBody");if(!box)return;const H=SP.hub;
   if(!H){box.innerHTML=`<p class="note">${esc(t("hub.none"))}</p>`;return}
@@ -196,7 +204,7 @@ function renderHub(){
       return ds.length?`<span class="id">${esc(t("hub.dossiers"))}</span> `+ds.map(d=>`<a class="tchip" href="${esc(dosHref(d.slug))}" data-nav>${esc(d.name)} →</a>`).join(" "):(f.tool_ids||[]).map(chipLink).join(" ")})()}</p>
     <nav class="hubnav" aria-label="${esc(f.name)}"><a href="#hub-iocs" data-nav>1 · ${esc(t("hub.iocs"))}</a><a href="#hub-ttps" data-nav>2 · TTPs</a><a href="#hub-ioas" data-nav>3 · ${esc(t("hub.ioas"))}</a><a href="#hub-path" data-nav>4 · ${esc(t("hub.path"))}</a><a href="#hub-sig" data-nav>5 · ${esc(t("hub.signals"))}</a></nav>
     <div class="strip" style="grid-template-columns:repeat(6,1fr)">${stat(nf(f.iocs.length),t("hub.iocs"))}${stat(nf((f.artefacts||[]).length),t("hub.artefacts"))}${stat(nf(nT),"TTPs")}${stat(nf(f.ioas.length),t("hub.ioas"))}${stat(nf(f.attack_path.length),t("hub.path"))}${stat(nf(f.signals.length),t("hub.signals"))}</div>
-    <h3 class="sect" id="hub-iocs">1 · ${esc(t("hub.iocs"))}</h3>${f.iocs.length?`<div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.ind"))}</th><th>${esc(t("hub.type"))}</th><th>${esc(t("hub.ctx"))}</th><th>${esc(t("hub.window"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.iocs.map(r=>`<tr><td><code>${esc(r.indicator)}</code></td><td class="id">${esc(r.type)}</td><td>${esc(r.context)}</td><td class="id">${esc(r.activity_window)}</td><td>${srcChips([r.source_id])}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("hub.ioc.note"))}</p>`:`<p class="note">${esc(t("hub.ioc.none"))}</p>`}
+    <h3 class="sect" id="hub-iocs">1 · ${esc(t("hub.iocs"))}</h3>${f.iocs.length?`<div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.ind"))}</th><th>${esc(t("hub.type"))}</th><th>${esc(t("hub.ctx"))}</th><th>${esc(t("hub.window"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.iocs.map(r=>`<tr><td><code>${esc(r.indicator)}</code></td><td class="id">${esc(r.type)}</td><td>${esc(r.context)}</td><td class="id">${esc(r.activity_window||"")}${iocValidity(r)}</td><td>${srcChips([r.source_id])}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("hub.ioc.note"))}</p>`:`<p class="note">${esc(t("hub.ioc.none"))}</p>`}
     ${(f.artefacts||[]).length?`<h3 class="sect">${esc(t("hub.artefacts"))}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.ind"))}</th><th>${esc(t("hub.type"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.artefacts.map(a=>`<tr><td><code>${esc(a.value)}</code></td><td class="id">${esc(a.kind)}</td><td>${srcChips(a.source_ids)}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("hub.art.note"))}</p>`:""}
     <h3 class="sect" id="hub-ttps">2 · TTPs (MITRE ATT&amp;CK)</h3>${hubTTPs(f)}
     <h3 class="sect" id="hub-ioas">3 · ${esc(t("hub.ioas"))}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.behaviour"))}</th><th>${esc(t("hub.tele"))}</th><th>${esc(t("hub.det"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.ioas.map(i=>`<tr><td>${esc(hubTx(i))}</td><td class="id">${esc(i.telemetry||"")}</td><td>${detChips(i.detections)||"–"}</td><td>${srcChips(i.source_ids)}</td></tr>`).join("")}</tbody></table></div>

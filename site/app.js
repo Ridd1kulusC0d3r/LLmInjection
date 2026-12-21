@@ -70,7 +70,10 @@ const LAZY={
   /* page code loaded on first use, so the home page does not pay for it */
   js_rep:["reportview.js",()=>{}],
   js_p1:["entity.js",()=>{}],
-  xref:["entity-xref.json",d=>{state.xref=d||{}}]
+  xref:["entity-xref.json",d=>{state.xref=d||{}}],
+  quality:["quality.json",d=>{state.quality=d}],
+  preds:["predictions.json",d=>{state.preds=d}],
+  calib:["calibration.json",d=>{state.calib=d}]
 };
 const loadScript=u=>new Promise(res=>{const s=document.createElement("script");s.src=u;s.onload=()=>res(true);s.onerror=()=>res(null);document.head.appendChild(s)});
 const loaded={},done=new Set();
@@ -157,7 +160,7 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
 /* seven top-level groups; every older #tab= value is still a page and lands in its group */
-const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","graph","compare"],ecosystem:["ecosystem","sources","method","releases","languages"]};
+const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","graph","compare"],ecosystem:["ecosystem","sources","quality","method","releases","languages"]};
 const GROUP_LABEL={overview:"tab.overview",news:"tab.news",hub:"grp.threats",ttps:"grp.techniques",hunting:"grp.defend",reports:"grp.analysis",ecosystem:"tabgrp.reference"};
 /* phone: the tab row becomes a menu, so nothing scrolls sideways */
 function renderNavMenu(){
@@ -212,7 +215,7 @@ function applyHash(){
   if(p.get("report")&&p.get("report")!==SP.report){SP.report=p.get("report");invalidate("reports")}
   if(typeof applyExploreHash==="function")applyExploreHash(p);
   if(p.get("entity")&&p.get("entity")!==state.entity){state.entity=p.get("entity");dirty.add("entity")}
-  if(p.get("tab")==="compare")dirty.add("compare");
+  if(["compare","predictions"].includes(p.get("tab")))dirty.add(p.get("tab"));
   if(p.get("tab"))showTab(p.get("tab"),false);else if(p.get("entity"))showTab("entity",false);
   if(!p.get("node")&&$("#drawer").classList.contains("open"))closeDrawer();
   if(p.get("node")){const tb=nodeTab(p.get("node"));if(tb&&!p.get("tab"))showTab(tb,false);openNode(p.get("node"),false)}
@@ -221,14 +224,14 @@ function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{techniq
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
   reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
-  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"]};
+  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],predictions:["js_p1","preds","calib"]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
   hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
   news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
   diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
-  entity:()=>renderEntity(state.entity),compare:()=>renderCompare()};
+  entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),predictions:()=>renderPredictions()};
 const dirty=new Set(Object.keys(VIEW_RENDER));
 function renderView(name){
   const fn=VIEW_RENDER[name];if(!fn)return;const deps=VIEW_NEEDS[name]||[];

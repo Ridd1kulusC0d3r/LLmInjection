@@ -97,3 +97,61 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-ent-back]");if(b){history.length>1?history.back():showTab("overview",true);return}
   const r=e.target.closest("[data-cmp-rm]");if(r){const ids=(new URLSearchParams(location.hash.slice(1)).get("ids")||"").split(",").filter(x=>x&&x!==r.dataset.cmpRm);location.hash=`#tab=compare&ids=${encodeURIComponent(ids.join(","))}`}
 });
+
+/* ---------- data quality (data/quality.json from the data pipeline) and what stats.json already says */
+const qLabel=k=>tOr("q.k."+k,String(k).replace(/[_-]/g," "));
+function qValue(k,v){
+  if(typeof v==="number")return`<div class="stat"><b>${Number.isInteger(v)?nf(v):nf(v,{maximumFractionDigits:2})}</b><span>${esc(qLabel(k))}</span></div>`;
+  return"";
+}
+function qBlock(k,v){
+  if(v==null||typeof v==="number"||typeof v==="boolean")return"";
+  if(typeof v==="string")return`<p><b>${esc(qLabel(k))}:</b> ${esc(v)}</p>`;
+  if(Array.isArray(v)){
+    if(!v.length)return`<h3 class="sect">${esc(qLabel(k))}</h3><p class="empty">${esc(t("ent.empty"))}</p>`;
+    if(typeof v[0]!=="object")return`<h3 class="sect">${esc(qLabel(k))} · ${nf(v.length)}</h3><p class="id">${v.slice(0,60).map(x=>esc(x)).join(", ")}${v.length>60?" …":""}</p>`;
+    const cols=[...new Set(v.slice(0,50).flatMap(o=>Object.keys(o)))].slice(0,6);
+    return`<h3 class="sect">${esc(qLabel(k))} · ${nf(v.length)}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(qLabel(c))}</th>`).join("")}</tr></thead><tbody>${v.slice(0,50).map(o=>`<tr>${cols.map(c=>{const x=o[c];const id=typeof x==="string"&&state.graph.nodes.some(n=>n.id===x);return`<td>${id?`<a href="#" data-id="${esc(x)}">${esc(x)}</a>`:esc(Array.isArray(x)?x.join(", "):typeof x==="object"&&x?JSON.stringify(x):x??"")}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>${v.length>50?`<p class="note">${esc(t("q.more",{n:nf(v.length-50)}))}</p>`:""}`;
+  }
+  const nums=Object.entries(v).filter(([,x])=>typeof x==="number");
+  if(nums.length&&nums.length===Object.keys(v).length){const mx=Math.max(1,...nums.map(([,x])=>x));const pct=nums.every(([,x])=>x<=1);
+    return`<h3 class="sect">${esc(qLabel(k))}</h3><div class="bars sm">${nums.map(([a,x])=>`<div class="bar"><span>${esc(qLabel(a))}</span><i style="width:${(100*x/(pct?1:mx)).toFixed(1)}%"></i><b>${pct?nf(x,{style:"percent",maximumFractionDigits:0}):nf(x)}</b></div>`).join("")}</div>`}
+  return`<div class="dp q-sub"><h3>${esc(qLabel(k))}</h3><div class="strip q-strip">${Object.entries(v).map(([a,x])=>qValue(a,x)).join("")}</div>${Object.entries(v).map(([a,x])=>qBlock(a,x)).join("")}</div>`;
+}
+function renderQuality(){
+  const box=$("#qualityBody");if(!box)return;
+  const Q=state.quality,st=state.sum?.stats;
+  const fromStats=st?`<div class="dp"><h3>${esc(t("q.stats"))}</h3><p class="note">${esc(t("q.stats.sub",{date:st.as_of||""}))}</p>
+    <div class="bars sm">${["actors","campaigns","incidents","relationships"].filter(k=>st.single_publisher?.[k]!=null&&st.counts?.[k]).map(k=>`<div class="bar"><span>${esc(t("q.single",{type:tOr("stat."+k,k)}))}</span><i style="width:${(100*st.single_publisher[k]/st.counts[k]).toFixed(1)}%"></i><b>${nf(st.single_publisher[k]/st.counts[k],{style:"percent",maximumFractionDigits:0})}</b></div>`).join("")}</div>
+    ${st.sources?.reliability?`<h3 class="sect">${esc(t("q.rel"))}</h3><div class="bars sm">${Object.entries(st.sources.reliability).map(([g,n])=>`<div class="bar"><span>${esc(g)}</span><i style="width:${(100*n/Math.max(...Object.values(st.sources.reliability))).toFixed(1)}%"></i><b>${nf(n)}</b></div>`).join("")}</div>`:""}
+    <p class="links"><a href="#tab=method" data-nav>${esc(t("method.link"))}</a><a href="#tab=releases&rn=RN-2026-12-21-04" data-nav>${esc(t("mx.rn",{id:"RN-2026-12-21-04"}))}</a></p></div>`:"";
+  if(!Q||Q.available===false){box.innerHTML=`<p class="caveat">${esc(t("q.none"))}</p>${fromStats}`;return}
+  const meta=["as_of","generated_by","generated","version"],top=Object.entries(Q).filter(([k])=>!meta.includes(k));
+  box.innerHTML=`${Q.as_of?`<p class="note">${esc(t("stat.asof",{date:Q.as_of}).replace("stats.json","quality.json"))}</p>`:""}
+    <div class="strip q-strip">${top.map(([k,v])=>qValue(k,v)).join("")}</div>${top.map(([k,v])=>qBlock(k,v)).join("")}${fromStats}`;
+}
+
+/* ---------- predictions and calibration (data/predictions.json, data/calibration.json) */
+const pList=P=>Array.isArray(P)?P:(P?.predictions||P?.items||[]);
+function predCell(p,...keys){for(const k of keys)if(p[k]!=null&&p[k]!=="")return p[k];return""}
+function renderPredictions(){
+  const box=$("#predBody");if(!box)return;
+  const P=state.preds,C=state.calib,list=pList(P);
+  if(!P||P.available===false||!list.length){box.innerHTML=`<p class="caveat">${esc(t("pred.none"))}</p>`;return}
+  const status=p=>String(predCell(p,"status","outcome_status","state")||"open");
+  const counts={};list.forEach(p=>{const s=status(p);counts[s]=(counts[s]||0)+1});
+  const want=new URLSearchParams(location.hash.slice(1)).get("pst")||"";
+  const rows=list.filter(p=>!want||status(p)===want);
+  const prob=p=>{const v=predCell(p,"probability","p","likelihood");return typeof v==="number"?nf(v,{style:"percent",maximumFractionDigits:0}):esc(v)};
+  const bins=Array.isArray(C?.bins)?C.bins:Array.isArray(C?.buckets)?C.buckets:[];
+  const pt=b=>[+predCell(b,"predicted","p","forecast","bin_mid","mean_probability"),+predCell(b,"observed","hit_rate","frequency","actual"),+predCell(b,"n","count")||0];
+  const pts=bins.map(pt).filter(([x,y])=>isFinite(x)&&isFinite(y));
+  const W=260,H=260,sx=x=>20+x*(W-30),sy=y=>H-20-y*(H-30);
+  const diag=pts.length?`<svg class="calib" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("pred.calib.aria"))}"><title>${esc(t("pred.calib.aria"))}</title><rect x="20" y="10" width="${W-30}" height="${H-30}" fill="none" stroke="var(--rule-2)"/><line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="var(--ink-3)" stroke-dasharray="4 4"/>${pts.map(([x,y,n])=>`<circle cx="${sx(x).toFixed(1)}" cy="${sy(y).toFixed(1)}" r="${Math.max(3,Math.min(10,2+Math.sqrt(n)))}" fill="var(--signal)" fill-opacity=".75"><title>${esc(`${nf(x,{style:"percent"})} → ${nf(y,{style:"percent"})} (n=${n})`)}</title></circle>`).join("")}<text x="${W/2}" y="${H-4}" font-size="10" text-anchor="middle" fill="var(--ink-3)">${esc(t("pred.calib.x"))}</text><text x="8" y="${H/2}" font-size="10" text-anchor="middle" fill="var(--ink-3)" transform="rotate(-90 8 ${H/2})">${esc(t("pred.calib.y"))}</text></svg>`:"";
+  const brier=C&&typeof (C.brier??C.brier_score)==="number"?C.brier??C.brier_score:null;
+  box.innerHTML=`<div class="strip q-strip">${stat(nf(list.length),t("pred.total"))}${Object.entries(counts).map(([k,n])=>stat(nf(n),tOr("pred.st."+k,k))).join("")}${brier!=null?stat(nf(brier,{maximumFractionDigits:3}),t("pred.brier")):""}</div>
+    ${diag?`<div class="dp pred-cal"><h3>${esc(t("pred.calib"))}</h3>${diag}<p class="note">${esc(t("pred.calib.note"))}</p></div>`:C&&C.available!==false?"":`<p class="note">${esc(t("pred.nocalib"))}</p>`}
+    <div class="tlf chips seg" role="group">${[["",t("tl.f.all"),list.length],...Object.entries(counts).map(([k,n])=>[k,tOr("pred.st."+k,k),n])].map(([k,l,n])=>`<a class="chip${want===k?" on":""}" href="#tab=predictions${k?`&pst=${encodeURIComponent(k)}`:""}" data-nav>${esc(l)} <b>${nf(n)}</b></a>`).join("")}</div>
+    <div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>ID</th><th>${esc(t("pred.statement"))}</th><th>${esc(t("rep.kj.prob"))}</th><th>${esc(t("th.conf"))}</th><th>${esc(t("pred.made"))}</th><th>${esc(t("pred.due"))}</th><th>${esc(t("pred.status"))}</th></tr></thead>
+    <tbody>${rows.map(p=>`<tr><td class="id">${esc(predCell(p,"id"))}</td><td>${esc(predCell(p,"statement","claim","title","text"))}</td><td>${prob(p)}</td><td>${conf(predCell(p,"confidence"))}</td><td class="id">${esc(predCell(p,"made","created","date","issued"))}</td><td class="id">${esc(predCell(p,"resolve_by","due","deadline","horizon"))}</td><td>${esc(tOr("pred.st."+status(p),status(p)))}${predCell(p,"outcome")?` · ${esc(predCell(p,"outcome"))}`:""}</td></tr>`).join("")}</tbody></table></div>`;
+}

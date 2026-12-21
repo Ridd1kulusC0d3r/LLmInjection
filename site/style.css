@@ -781,3 +781,9 @@ table.cmp thead th{font-weight:600}table.cmp tbody th{font:600 11px var(--sans);
 .pager button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.pager button:disabled{opacity:.4;cursor:default}
 .pg-info{font:500 12px var(--mono);color:var(--ink-3);margin-right:8px;flex-basis:100%}.pg-gap{color:var(--ink-3);padding:0 2px}
 @media (min-width:641px){.pg-info{flex-basis:auto}}
+.tcb.ioc-exp{color:var(--signal);border-color:currentColor}
+/* 18. data quality and predictions */
+.q-strip{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;margin:12px 0 20px}
+.q-strip:empty{display:none}
+.q-sub{margin:16px 0}
+.pred-cal{max-width:420px;margin:0 0 18px}.calib{width:100%;max-width:300px;height:auto;display:block}

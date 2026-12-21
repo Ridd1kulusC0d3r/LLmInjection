@@ -135,6 +135,10 @@ def build(out: Path) -> None:
     graph = json.loads(g.read_text(encoding="utf-8"))
     g.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "graph-site.json").write_text(json.dumps(site_graph(graph), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # published by the data pipeline when available; the Explorer shows an empty state for {"available": false}
+    for name in ("quality.json", "predictions.json", "calibration.json"):
+        src = ROOT / "data" / name
+        (out / name).write_text(src.read_text(encoding="utf-8") if src.exists() else '{"available": false}', encoding="utf-8")
     from build_entity_pages import build as build_entities  # noqa: PLC0415
     build_entities(out, index)
 
