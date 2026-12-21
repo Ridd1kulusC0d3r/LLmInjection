@@ -19,7 +19,7 @@
 | Controls | 1 |
 | Benchmarks | 1 |
 
-**Next step:** Turn DET-AI-031 (Cross-Scope Memory Write) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** Turn DET-AI-004 (RAG or Memory Integrity Drift) from a specification into a rule file, starting with the telemetry listed in section 3.
 
 ## 1. Understand it
 
@@ -55,14 +55,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-004 · RAG or Memory Integrity Drift
 
-- **Severity:** high
 - **Hypothesis:** Trusted RAG content or persistent agent memory changes from an unapproved source or outside the expected ingestion path.
 - **Telemetry:** `document-provenance`, `vector-store-write`, `memory-write`, `identity`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-031 · Cross-Scope Memory Write
 
-- **Severity:** critical
 - **Hypothesis:** If an agent memory write targets a conversation or tenant ID different from the active trace, isolation has been bypassed, likely via injection or a scoping bug.
 - **Telemetry:** `agent-trace-spans-with-tenant-and-session`, `memory-and-vector-store-writes`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

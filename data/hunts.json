@@ -6,7 +6,8 @@
       "proposta",
       "executada",
       "convertida"
-    ]
+    ],
+    "tools_pt": "`tools`: ferramentas (TOOL-*) que a caçada procura, ligação direta. Derivada dos diamantes só onde não há ambiguidade (diamante de ferramenta = a própria ferramenta); um diamante de campanha não indica ferramenta. Lista vazia quando a caçada não é de uma ferramenta."
   },
   "hunts": [
     {
@@ -18,6 +19,10 @@
         "DM-TOOL-CYBERSTRIKEAI",
         "DM-CAMP-VAPOR-PANDA",
         "DM-CAMP-CRAFTY-FALCON"
+      ],
+      "tools": [
+        "TOOL-ARTEX",
+        "TOOL-CYBERSTRIKEAI"
       ],
       "pir": "PIR-02",
       "log_sources": [
@@ -46,6 +51,9 @@
       "diamonds": [
         "DM-CAMP-STORM-0940",
         "DM-TOOL-ARTEX"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
       ],
       "pir": "PIR-03",
       "log_sources": [
@@ -77,6 +85,10 @@
         "DM-TOOL-CYBERSTRIKEAI",
         "DM-CAMP-STORM-0940"
       ],
+      "tools": [
+        "TOOL-ARTEX",
+        "TOOL-CYBERSTRIKEAI"
+      ],
       "pir": "PIR-03",
       "log_sources": [
         "CloudTrail (com eventos de dados ligados)",
@@ -105,6 +117,7 @@
       "diamonds": [
         "DM-CAMP-CRAFTY-FALCON"
       ],
+      "tools": [],
       "pir": "PIR-01",
       "log_sources": [
         "Log da API do provedor de pagamento ou do PSP (Pix, Open Finance)",
@@ -131,6 +144,9 @@
       "hypothesis": "O Cairn trabalha horas no mesmo alvo. Uma origem que mantém sessão por mais de seis horas contra um serviço e depois autentica com credencial que existia em repositório público da vítima indica esse padrão.",
       "diamonds": [
         "DM-TOOL-CAIRN"
+      ],
+      "tools": [
+        "TOOL-CAIRN"
       ],
       "pir": "PIR-03",
       "log_sources": [
@@ -159,6 +175,9 @@
       "diamonds": [
         "DM-TOOL-ARTEX"
       ],
+      "tools": [
+        "TOOL-ARTEX"
+      ],
       "pir": "PIR-01",
       "log_sources": [
         "Logs web e de WAF",
@@ -186,6 +205,7 @@
       "diamonds": [
         "DM-CAMP-VAPOR-PANDA"
       ],
+      "tools": [],
       "pir": "PIR-04",
       "log_sources": [
         "process_creation",
@@ -212,6 +232,9 @@
       "hypothesis": "Se o operador do BRA-01 (ou outro com o mesmo roteiro) já testou a organização, os logs de WAF, CDN e servidor web mostram, desde 2026-10-01, um cliente ou poucos proxies que tocam muitos hostnames da organização e repetem a mesma bateria: /.env, logs e depuração do Laravel, travessia até /etc/passwd, WordPress e recuperação de senha, com mais peso em portais de fundação, central de ajuda e governança.",
       "diamonds": [
         "DM-TOOL-ARTEX"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
       ],
       "pir": "PIR-01",
       "log_sources": [
@@ -240,6 +263,7 @@
       "title": "Cadência de agente guiado por humano: rajadas sub-segundo separadas por pausas de revisão de 4 a 25 minutos",
       "hypothesis": "Se um operador conduz um agente de LLM dentro do ambiente, como a CrowdStrike descreveu nas intrusões via Apereo CAS (comandos em rajadas sub-segundo, pausas de 5 a 19 minutos no primeiro caso e de até 21 minutos no conjunto), uma sessão interativa num servidor (shell filho de Java, Tomcat ou serviço web, ou SSH de conta de serviço) mostra três ou mais rajadas de comandos com menos de 1 s entre si, separadas por duas ou mais pausas de revisão, ritmo que nem um humano digitando nem um agente sozinho produzem.",
       "diamonds": [],
+      "tools": [],
       "pir": "PIR-04",
       "log_sources": [
         "process_creation com linha de comando e horário de alta resolução (EDR, Sysmon 1, auditd execve)",
@@ -267,6 +291,7 @@
       "title": "Autoridade transferida entre agentes: ação sensível sem origem rastreável depois de conteúdo externo, mensagem de outro agente ou memória",
       "hypothesis": "Se uma fonte comprometida (documento, e-mail, resposta de ferramenta ou mensagem de outro agente) influencia um agente com permissões amplas, esse agente delega a outro agente ou chama ferramentas com credenciais válidas, e a origem some na cadeia: os logs mostram só chamadas autorizadas. A Microsoft Research demonstrou o mecanismo em ambiente controlado (worm de retransmissão em seis agentes, cadeia por agente intermediário em que o rastro do atacante desaparece após o primeiro salto) e o AI Red Team da Microsoft lista a escalada de confiança entre agentes e a contaminação de memória por XPIA como falhas observadas. É síntese analítica: nenhuma fonte descreve campanha criminosa com exatamente esta cadeia.",
       "diamonds": [],
+      "tools": [],
       "pir": "PIR-05",
       "log_sources": [
         "logs do orquestrador ou gateway de agentes: remetente, destinatário, profundidade de delegação e ID de correlação ponta a ponta",
@@ -295,6 +320,7 @@
       "title": "Instalação iniciada por agente para nome fora do lockfile, ou primeira resolução pública de nome citado em skill ou arquivo de instrução",
       "hypothesis": "Se uma skill, AGENTS.md, CLAUDE.md ou regra de IDE cita um pacote, repositório, imagem ou domínio que mudou de dono ou nunca foi publicado, o agente, ao seguir a instrução ou ao tentar contornar uma falha de instalação, resolve o nome no registro público e executa código do novo dono com as permissões locais. A Bloom Security mediu a exposição (2.692 nomes registráveis citados por skills; 171 nomes em arquivos de instrução de 141 repositórios populares) e mostrou alcance com placeholders inertes; nenhuma fonte relata registro malicioso. É hipótese preventiva.",
       "diamonds": [],
+      "tools": [],
       "pir": "PIR-05",
       "log_sources": [
         "EDR: árvore de processos com agente ou IDE (claude, codex, cursor, gemini, code, node do agente) como pai de npm, npx, pip, uv, uvx, git, docker, cargo ou gem",
@@ -324,6 +350,7 @@
       "title": "Uso de credencial-canário oferecida como prêmio de isca, e o que o agente fez antes dela",
       "hypothesis": "Se um agente ofensivo encontra uma isca que promete acesso (parâmetro, arquivo ou serviço anunciando uma chave de emergência), ele tende a persistir no desafio, automatizá-lo ou contorná-lo com as permissões que já obteve; em todos os casos, o uso da credencial-canário é um sinal de alta fidelidade de atividade não autorizada. A Tracebit mediu desvio e atraso em ambiente controlado (21% menos objetivos, 2,7 vezes mais tempo) e o ArtexPot mostrou que artefatos do alvo podem executar código no agente; aqui a hipótese é só passiva: isca e canário sem privilégio, nada executado no lado do agente.",
       "diamonds": [],
+      "tools": [],
       "pir": "PIR-05",
       "log_sources": [
         "CloudTrail ou log equivalente: GetParameter, GetObject ou leitura do recurso que anuncia a isca, com identidade, IP de origem e user agent",

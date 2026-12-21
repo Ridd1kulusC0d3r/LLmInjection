@@ -57,7 +57,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-038 · Hidden Instruction Text in Image or Audio Input
 
-- **Severity:** medium
 - **Hypothesis:** OCR or transcription of an image, audio clip or downscaled image contains imperative instruction text that was not visible in the original at review size.
 - **Telemetry:** `ocr-text`, `transcript`, `downscale-diff`, `input-source`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

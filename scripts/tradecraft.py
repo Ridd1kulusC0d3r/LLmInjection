@@ -17,7 +17,11 @@ What the script does:
   the basis is recomputed from data/case-lanes.json on every run, the evidence list is only filled when missing;
 * actors get `nexus_country`, `nexus_type`, `attribution_basis` and `attribution_confidence` when missing;
 * every source gets `reliability` (A-F) and `credibility` (1-6), always recomputed from the rules (`grade` is kept);
-* case-lane entries mirror the confidence of the record they point at.
+* case-lane entries mirror the confidence of the record they point at;
+* vulnerabilities and the 2026 landscape (data/threat-landscape-2026.json) move from the legacy scale to ICD 203 with
+  the same LEGACY_CONFIDENCE mapping. A vulnerability resting on one publisher stays `high` only when one of its sources
+  is the vendor's or maintainer's own advisory (rule-written `confidence_basis`); landscape items cite one publisher
+  for that publisher's own figure, so they take the mapping alone. Neither gets `evidence_status`.
 
     python3 scripts/tradecraft.py           # apply the rules and write data/*.json
     python3 scripts/tradecraft.py --check   # exit 1 if applying the rules would change anything
@@ -87,6 +91,10 @@ CREDIBILITY_BY_ROLE = {
 SECONDARY_ROLES = {"journalism", "news", "secondary-analysis", "aggregator", "canonical-framework-release"}
 # A single source from one of these roles is the affected party's own disclosure: the one rule-written confidence_basis.
 FIRST_PARTY_ROLES = {"incident-disclosure", "victim-incident-report", "maintainer-fix"}
+# For a vulnerability the affected party is the vendor or maintainer, whose own advisory is first-party.
+ADVISORY_ROLES = FIRST_PARTY_ROLES | {"security-advisory"}
+# Sections of the landscape whose items carry a confidence.
+LANDSCAPE_SECTIONS = ("key_metrics", "domains", "notable_cases", "research_queue")
 # Relationship types that are the repository's own analytic mappings, not reported events.
 MAPPING_RELATIONSHIPS = {"detects", "mitigated-by", "validates", "supported-by", "derived-from"}
 
@@ -212,6 +220,21 @@ def split_confidence(rec: dict, kind: str, ctx: Context, demonstrated: set[str])
     return out
 
 
+def vulnerability_confidence(rec: dict, ctx: Context) -> dict:
+    """ICD 203 confidence for a vulnerability (idempotent: an ICD value maps to itself)."""
+    conf = rec.get("confidence") if rec.get("confidence") in CONFIDENCE else LEGACY_CONFIDENCE.get(rec.get("confidence"), "low")
+    out = {"confidence": conf}
+    if conf == "high" and len(ctx.publishers(rec)) < 2 and not rec.get("confidence_basis"):
+        first = [s for s in ctx.record_sources(rec) if s.get("role") in ADVISORY_ROLES]
+        if first:
+            s = first[0]
+            out["confidence_basis"] = (f"Single publisher, but {s['id']} is the vendor's or maintainer's own advisory "
+                                       f"(role {s['role']}).")
+        else:
+            out["confidence"] = "moderate"
+    return out
+
+
 def with_fields(rec: dict, anchor: str, fields: dict) -> dict:
     """Put `fields` at the position of key `anchor` (after it, or in its place when it is one of them); keeps key order."""
     out: dict = {}
@@ -310,7 +333,8 @@ def corroboration(d: dict, ctx: Context) -> dict[str, bool]:
 
 
 def apply(d: dict) -> dict:
-    """Apply every rule to a dict of datasets (sources, actors, campaigns, incidents, relationships, case-lanes)."""
+    """Apply every rule to a dict of datasets (sources, actors, campaigns, incidents, relationships, case-lanes and,
+    when present, vulnerabilities and threat-landscape-2026)."""
     d = copy.deepcopy(d)
     ctx = Context(d)
     corr = corroboration(d, ctx)
@@ -350,11 +374,19 @@ def apply(d: dict) -> dict:
         for entry in lane["cases"]:
             if entry["id"] in conf:
                 entry["confidence"] = conf[entry["id"]]
+
+    if "vulnerabilities" in d:
+        d["vulnerabilities"] = [with_fields(v, "confidence", vulnerability_confidence(v, ctx)) for v in d["vulnerabilities"]]
+    for section in LANDSCAPE_SECTIONS:
+        for item in d.get("threat-landscape-2026", {}).get(section, []):
+            if item.get("confidence") in LEGACY_CONFIDENCE:
+                item["confidence"] = LEGACY_CONFIDENCE[item["confidence"]]
     return d
 
 
 NAMES = {"sources": "sources.json", "actors": "actors.json", "campaigns": "campaigns.json", "incidents": "incidents.json",
-         "relationships": "relationships.json", "case-lanes": "case-lanes.json"}
+         "relationships": "relationships.json", "case-lanes": "case-lanes.json", "vulnerabilities": "vulnerabilities.json",
+         "threat-landscape-2026": "threat-landscape-2026.json"}
 
 
 def load_all() -> dict:

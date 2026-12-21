@@ -55,7 +55,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-013 · Systematic Prompt Harvesting Pattern
 
-- **Severity:** medium
 - **Hypothesis:** Linked accounts send templated, high-volume prompts that cover a model's capability space far beyond the baseline for that account class.
 - **Telemetry:** `api-request-log`, `account-linkage`, `prompt-template-similarity`, `request-rate`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

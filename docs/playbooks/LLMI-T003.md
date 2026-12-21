@@ -66,7 +66,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-041 · Repeated Refusal-Bypass Sequence
 
-- **Severity:** medium
 - **Hypothesis:** A session shows repeated rephrasing of refused requests, rising refusal rate, or role-framing shifts consistent with probing a safety boundary.
 - **Telemetry:** `refusal-flag`, `request-framing`, `session-risk-score`, `user-identity`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

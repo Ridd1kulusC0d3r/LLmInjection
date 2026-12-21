@@ -19,7 +19,7 @@
 | Controls | 2 |
 | Benchmarks | 0 |
 
-**Next step:** Turn DET-AI-026 (Systematic Decision-Boundary Probing via Inference API) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** Turn DET-AI-013 (Systematic Prompt Harvesting Pattern) from a specification into a rule file, starting with the telemetry listed in section 3.
 
 ## 1. Understand it
 
@@ -54,14 +54,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-013 · Systematic Prompt Harvesting Pattern
 
-- **Severity:** medium
 - **Hypothesis:** Linked accounts send templated, high-volume prompts that cover a model's capability space far beyond the baseline for that account class.
 - **Telemetry:** `api-request-log`, `account-linkage`, `prompt-template-similarity`, `request-rate`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-026 · Systematic Decision-Boundary Probing via Inference API
 
-- **Severity:** critical
 - **Hypothesis:** If an identity issues high volumes of near-duplicate prompts varying a single attribute or requesting confidence scores, it is likely attempting model extraction.
 - **Telemetry:** `inference-api-request-log`, `requested-logprobs-or-parameters`, `per-identity-query-cadence`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
