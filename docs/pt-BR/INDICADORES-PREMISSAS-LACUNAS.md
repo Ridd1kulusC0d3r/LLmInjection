@@ -487,13 +487,15 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attribution_history.py` a partir do histórico git de `data/actors.json` e das entradas de `docs/INTELLIGENCE-CHANGELOG.md`.
 
 <!-- BEGIN cti:attribution -->
-304 entradas para 77 atores: 2 mudanças de valor, 5 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
+308 entradas para 77 atores: 4 mudanças de valor, 7 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
 
 **Mudanças de valor.**
 
 | Ator | Data | Campo | De | Para | Motivo | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ACTOR-APT42` | 2026-11-10 | aliases | — | CALANQUE ION | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
+| `ACTOR-GTG-23003` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | alteração ainda sem commit | — |
+| `ACTOR-O-UNC-103` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | alteração ainda sem commit | — |
 | `ACTOR-TEAMPCP` | 2026-11-10 | aliases | — | UNC6780 | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
 
 **Notas do changelog.**
@@ -502,7 +504,9 @@ Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attrib
 | --- | --- | --- | --- |
 | `ACTOR-APT28` | 2026-12-21 | Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two l… | 562ab6051bb2 |
 | `ACTOR-BREEZE-COMET` | 2026-12-21 | `ACTOR-BREEZE-COMET` now cites CrowdStrike's PLUMP SPIDER profile, which lists SHADOW-AETHER-064, BREEZE COMET and CL-CRI-1163. The labels are not merged. | c6223b70f233 |
+| `ACTOR-GTG-23003` | 2026-12-21 | C-05, nexus type.** New `nexus_type` `state-benefiting` (analyst-set; the actor benefits a state but the source states no direction or declared alignment). Reclassified from `state-aligned`: `ACTOR-GTG-23003` (the tie to the Russian state i… | a612a31df3ec |
 | `ACTOR-GTG-23003` | 2026-12-21 | Attribution: `RU`, `state-aligned`. Anthropic states high confidence, but this record has attribution confidence moderate because only one publisher reports it. | c4bc61f18aa4 |
 | `ACTOR-KNAITHE` | 2026-12-21 | Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two l… | 562ab6051bb2 |
+| `ACTOR-O-UNC-103` | 2026-12-21 | C-05, nexus type.** New `nexus_type` `state-benefiting` (analyst-set; the actor benefits a state but the source states no direction or declared alignment). Reclassified from `state-aligned`: `ACTOR-GTG-23003` (the tie to the Russian state i… | a612a31df3ec |
 | `ACTOR-O-UNC-103` | 2026-12-21 | Attribution: `CN`, `state-aligned`. Attribution confidence is low, following Okta's "likely". | c4bc61f18aa4 |
 <!-- END cti:attribution -->

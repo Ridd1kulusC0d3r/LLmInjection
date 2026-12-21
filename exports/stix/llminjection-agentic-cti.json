@@ -11963,6 +11963,44 @@
       "description": "A malicious or compromised MCP server advertises a tool whose name carries format or template syntax (braces, percent signs, brackets) or non-ASCII look-alike letters, so that a client, tracer or logger that interpolates the name into a template evaluates it. Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVE-2026-156489, 2026-12-21, CVSS 4.0 9.2) is the first advisory for this path: instrument_mcp() formatted the server-supplied name with str.format from 3.12.0 to before 6.0.1, and the Claude Agent SDK integration was fixed in the same commit. The advisory's workaround is the allowlist this rule applies. No exploitation in the wild is reported."
     },
     {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--b5889b68-f72c-5f39-ad37-555d0908397f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk",
+      "x_llminjection_id": "DET-AI-083",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "On a model provider's own usage telemetry, a cluster of accounts (linked by shared payment instrument, API key reuse, sign-up fingerprint or shared conversation artefacts) alternates between profiling named people or organisations (OSINT synthesis, role and contact lookups) and producing outreach in the same session: recruitment scripts, job offers, lure emails or cover stories, often translated into several languages and reused with only the recipient changed. The lab abuse reports linked to LLMI-T014 describe this sequence, most recently GTG-23003 (CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT), where the same accounts kept a recruit-scoring CRM and drafted scripts in English, French and Spanish. Hypothesis only (N0): no rule, no fixture and no threshold has been tested. It is written for provider trust-and-safety teams and for enterprises that log their own model gateway, not for endpoint telemetry."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)",
+      "x_llminjection_id": "DET-AI-084",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "On a model provider's or enterprise gateway's usage telemetry, one account or a linked cluster repeatedly asks for code in an offensive tooling class (credential validation, scanning and exploitation scripts, loaders, C2 or implant components, evasion), pastes back the resulting error output or detection result, and asks for a fixed or less detectable version, many times within hours. The lab and vendor reports linked to LLMI-T028 (Anthropic, GTIG, OpenAI and Microsoft threat reports) describe operators compressing development time this way; the endpoint view of the same loop is DET-AI-045, and this specification is its provider-side counterpart. Hypothesis only (N0): no rule, no fixture and no threshold has been tested. The logic counts iterations and classifier labels; it never needs or stores the code itself."
+    },
+    {
       "type": "x-llminjection-source",
       "spec_version": "2.1",
       "id": "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
@@ -57442,6 +57480,48 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--32240fde-6931-568a-a800-789a8f95b01e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--b5889b68-f72c-5f39-ad37-555d0908397f",
+      "target_ref": "attack-pattern--ee25ef7a-a1ef-5c2b-b46a-f8261a1c9560",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1105",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5525001a-a1be-5a10-8cdd-30073c9d7952",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
+      "target_ref": "attack-pattern--43a736bd-09ac-5013-98dc-c022b465aa0d",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1106",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -79809,7 +79889,7 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "created": "2026-11-01T00:00:00.000Z",
-      "modified": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
       "type": "indicator",
       "id": "indicator--86f66509-f6f2-5979-80f1-bc0ca0c8d8fc",
       "name": "2[.]26[.]80[.]51",
@@ -79834,7 +79914,7 @@
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
         }
       ],
-      "valid_until": "2027-03-31T00:00:00.000Z"
+      "valid_until": "2027-03-01T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -79857,7 +79937,7 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "created": "2026-11-01T00:00:00.000Z",
-      "modified": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
       "type": "indicator",
       "id": "indicator--b152e387-3d20-5d89-8ed8-854d44117acd",
       "name": "internet-money[.]xyz",
@@ -79882,7 +79962,7 @@
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
         }
       ],
-      "valid_until": "2027-06-29T00:00:00.000Z"
+      "valid_until": "2027-05-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80332,7 +80412,7 @@
       "type": "indicator",
       "id": "indicator--2f0e6b58-6474-541c-9245-19ab9e892441",
       "name": "103.158.45[.]246",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80353,7 +80433,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80380,7 +80460,7 @@
       "type": "indicator",
       "id": "indicator--2b8d11e6-1dc2-5838-8606-11d8e3f8cb91",
       "name": "185.152.181[.]15",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80401,7 +80481,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80428,7 +80508,7 @@
       "type": "indicator",
       "id": "indicator--e84adfab-c513-5a53-b617-78008036ebff",
       "name": "193.86.97[.]83",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80449,7 +80529,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80476,7 +80556,7 @@
       "type": "indicator",
       "id": "indicator--75cca556-9b82-5444-a6eb-83f7cfc49d81",
       "name": "220.134.98[.]202",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80497,7 +80577,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80524,7 +80604,7 @@
       "type": "indicator",
       "id": "indicator--ee6020da-a7ea-5b6a-b729-449cca974d41",
       "name": "80.78.226[.]43",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80545,7 +80625,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80572,7 +80652,7 @@
       "type": "indicator",
       "id": "indicator--6d74d682-54b5-5dbb-ab81-cd818a3dcd20",
       "name": "109.120.37[.]30",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80593,7 +80673,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80620,7 +80700,7 @@
       "type": "indicator",
       "id": "indicator--f43bbb40-cc04-5935-8edc-7f402dd8c7ce",
       "name": "185.160.21[.]61",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80641,7 +80721,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80668,7 +80748,7 @@
       "type": "indicator",
       "id": "indicator--fa607ee7-90de-5f40-87c4-24389180826c",
       "name": "193.86.97[.]86",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80689,7 +80769,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80716,7 +80796,7 @@
       "type": "indicator",
       "id": "indicator--ac834403-d9bf-536b-96c7-c103af19005f",
       "name": "220.174.100[.]46",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80737,7 +80817,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80764,7 +80844,7 @@
       "type": "indicator",
       "id": "indicator--037ca59c-c135-5096-bc56-21434e297d12",
       "name": "81.177.186[.]247",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80785,7 +80865,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80812,7 +80892,7 @@
       "type": "indicator",
       "id": "indicator--da81890f-d9e6-5e77-a9e6-6d02a7b92e85",
       "name": "109.237.233[.]52",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80833,7 +80913,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80860,7 +80940,7 @@
       "type": "indicator",
       "id": "indicator--2dc2d4b4-4d9d-51fb-8655-9a69dcf2689f",
       "name": "185.19.2[.]152",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80881,7 +80961,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80908,7 +80988,7 @@
       "type": "indicator",
       "id": "indicator--22670b8d-8e79-5e1a-9395-e6996303ccdb",
       "name": "193.86.97[.]89",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80929,7 +81009,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -80956,7 +81036,7 @@
       "type": "indicator",
       "id": "indicator--4cdd7d70-430f-5fbc-946a-5b15a359911f",
       "name": "220.83.251[.]183",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -80977,7 +81057,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81004,7 +81084,7 @@
       "type": "indicator",
       "id": "indicator--75db98f1-3e1a-5b36-b372-fe24055db9f2",
       "name": "84.245.108[.]83",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81025,7 +81105,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81052,7 +81132,7 @@
       "type": "indicator",
       "id": "indicator--0fb45471-fdd8-519c-943a-31346ae81477",
       "name": "112.120.34[.]17",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81073,7 +81153,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81100,7 +81180,7 @@
       "type": "indicator",
       "id": "indicator--63612052-db3c-5bb4-9fca-a3919ecce7ce",
       "name": "185.25.249[.]207",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81121,7 +81201,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81148,7 +81228,7 @@
       "type": "indicator",
       "id": "indicator--a71413cf-296b-579c-a75f-c42e5e8ba34f",
       "name": "194.1.227[.]97",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81169,7 +81249,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81196,7 +81276,7 @@
       "type": "indicator",
       "id": "indicator--50cbe5a2-1518-5acf-a9e3-79d1d05374db",
       "name": "23.227.197[.]229",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81217,7 +81297,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81244,7 +81324,7 @@
       "type": "indicator",
       "id": "indicator--2ad6c415-581f-55ed-8775-e0c65f192360",
       "name": "87.229.96[.]242",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81265,7 +81345,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81292,7 +81372,7 @@
       "type": "indicator",
       "id": "indicator--8bf504a0-2418-5a58-a26e-8b723951fe72",
       "name": "121.143.99[.]191",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81313,7 +81393,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81340,7 +81420,7 @@
       "type": "indicator",
       "id": "indicator--f37f2dc9-4bd0-5787-bf1d-e5e9eb0718aa",
       "name": "185.52.173[.]122",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81361,7 +81441,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81388,7 +81468,7 @@
       "type": "indicator",
       "id": "indicator--05be5367-7257-5a18-a85e-35a73662087e",
       "name": "197.248.143[.]246",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81409,7 +81489,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81436,7 +81516,7 @@
       "type": "indicator",
       "id": "indicator--f32ef094-8ff6-5302-a8ea-8f7def0b8ea6",
       "name": "23.227.198[.]206",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81457,7 +81537,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81484,7 +81564,7 @@
       "type": "indicator",
       "id": "indicator--d39daa6d-9338-5ae5-b199-5019507875a2",
       "name": "87.255.201[.]8",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81505,7 +81585,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81532,7 +81612,7 @@
       "type": "indicator",
       "id": "indicator--8bcbdf45-ae54-57db-b3ae-ff9e2d6a75cc",
       "name": "122.117.135[.]202",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81553,7 +81633,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81580,7 +81660,7 @@
       "type": "indicator",
       "id": "indicator--27ded6dc-b0c9-5af4-ba27-91e0d23adf35",
       "name": "185.67.78[.]178",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81601,7 +81681,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81628,7 +81708,7 @@
       "type": "indicator",
       "id": "indicator--798e2b04-3ad3-538a-b884-8976dac425ce",
       "name": "202.126.93[.]163",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81649,7 +81729,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81676,7 +81756,7 @@
       "type": "indicator",
       "id": "indicator--4eecbc0e-f4e0-5d5f-9ecb-ba92ddc169d9",
       "name": "31.31.226[.]238",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81697,7 +81777,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81724,7 +81804,7 @@
       "type": "indicator",
       "id": "indicator--26342f85-cda8-5402-b346-fd1e6a21cba8",
       "name": "89.203.148[.]103",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81745,7 +81825,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81772,7 +81852,7 @@
       "type": "indicator",
       "id": "indicator--55c5e978-f90d-5b86-8403-f924d9340a27",
       "name": "122.45.170[.]63",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81793,7 +81873,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81820,7 +81900,7 @@
       "type": "indicator",
       "id": "indicator--71f38ae8-a6c2-503b-8aee-cca9fcdb054b",
       "name": "185.74.60[.]80",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81841,7 +81921,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81868,7 +81948,7 @@
       "type": "indicator",
       "id": "indicator--56f66f4e-82bb-573b-9e48-3c8374e06ad1",
       "name": "211.21.221[.]71",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81889,7 +81969,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81916,7 +81996,7 @@
       "type": "indicator",
       "id": "indicator--76a55da4-c583-5849-b781-a80c44c84fec",
       "name": "34.156.218[.]56",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81937,7 +82017,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -81964,7 +82044,7 @@
       "type": "indicator",
       "id": "indicator--02470d04-0b46-5373-b2b6-87dc097e0249",
       "name": "89.28.166[.]14",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -81985,7 +82065,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82012,7 +82092,7 @@
       "type": "indicator",
       "id": "indicator--22006714-aefb-52ca-a661-91cb9ffdea42",
       "name": "128.0.182[.]166",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82033,7 +82113,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82060,7 +82140,7 @@
       "type": "indicator",
       "id": "indicator--523bd018-bbaf-5649-a1e6-3b3a63ab4fdf",
       "name": "185.90.164[.]218",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82081,7 +82161,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82108,7 +82188,7 @@
       "type": "indicator",
       "id": "indicator--349cb6ba-10cb-58ed-8270-e9545397cb12",
       "name": "211.73.189[.]137",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82129,7 +82209,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82156,7 +82236,7 @@
       "type": "indicator",
       "id": "indicator--559589c1-bae6-5cdc-a90a-7e6481189f38",
       "name": "45.161.237[.]184",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82177,7 +82257,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82204,7 +82284,7 @@
       "type": "indicator",
       "id": "indicator--69b74809-ceb3-5a91-9266-c4e37c1bfad0",
       "name": "91.103.248[.]111",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82225,7 +82305,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82252,7 +82332,7 @@
       "type": "indicator",
       "id": "indicator--febc48ae-b308-5741-be63-d89870a36699",
       "name": "146.70.100[.]98",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82273,7 +82353,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82300,7 +82380,7 @@
       "type": "indicator",
       "id": "indicator--2c7dc378-626b-5bf0-8594-f25dd916c035",
       "name": "185.90.164[.]4",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82321,7 +82401,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82348,7 +82428,7 @@
       "type": "indicator",
       "id": "indicator--48d3c89e-983d-55d9-92b3-e0941dae166e",
       "name": "211.73.189[.]140",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82369,7 +82449,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82396,7 +82476,7 @@
       "type": "indicator",
       "id": "indicator--ae01fa98-deeb-5c21-8089-ca063e1181ad",
       "name": "45.172.90[.]130",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82417,7 +82497,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82444,7 +82524,7 @@
       "type": "indicator",
       "id": "indicator--53655621-4621-586f-a7e5-8c3ac0ffbb92",
       "name": "91.205.93[.]210",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82465,7 +82545,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82492,7 +82572,7 @@
       "type": "indicator",
       "id": "indicator--e9be5885-f065-5c98-9a6f-a2d85a44c8e3",
       "name": "149.255.35[.]138",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82513,7 +82593,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82540,7 +82620,7 @@
       "type": "indicator",
       "id": "indicator--b0ec91ad-95f9-5d29-a4be-905762ef408d",
       "name": "185.93.93[.]158",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82561,7 +82641,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82588,7 +82668,7 @@
       "type": "indicator",
       "id": "indicator--657207fd-2439-5bb2-96df-8c2619648ca2",
       "name": "211.75.35[.]49",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82609,7 +82689,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82636,7 +82716,7 @@
       "type": "indicator",
       "id": "indicator--3a604cf8-715b-5c6c-8492-7cb8c5ea1a10",
       "name": "45.5.45[.]97",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82657,7 +82737,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82684,7 +82764,7 @@
       "type": "indicator",
       "id": "indicator--500717aa-2c8c-51c0-a8fb-f76376167308",
       "name": "91.234.162[.]115",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82705,7 +82785,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82732,7 +82812,7 @@
       "type": "indicator",
       "id": "indicator--6fcebc4b-cf74-5038-bd75-deaf0529e99c",
       "name": "151.237.57[.]129",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82753,7 +82833,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82780,7 +82860,7 @@
       "type": "indicator",
       "id": "indicator--4dffd125-383e-5d72-bd54-a4e4027653b4",
       "name": "187.103.56[.]47",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82801,7 +82881,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82828,7 +82908,7 @@
       "type": "indicator",
       "id": "indicator--d028d040-036f-52cc-9c4c-5d2c7238f3ec",
       "name": "212.158.152[.]157",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82849,7 +82929,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82876,7 +82956,7 @@
       "type": "indicator",
       "id": "indicator--117541a0-5059-5402-be96-d8ad9db176f3",
       "name": "45.71.45[.]246",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82897,7 +82977,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82924,7 +83004,7 @@
       "type": "indicator",
       "id": "indicator--b3c6f55c-f037-548e-b95f-f6f73ee5a81a",
       "name": "91.92.103[.]116",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82945,7 +83025,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -82972,7 +83052,7 @@
       "type": "indicator",
       "id": "indicator--98e593df-4d53-54b3-a5a0-d7458e7560e6",
       "name": "167.250.91[.]129",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -82993,7 +83073,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83020,7 +83100,7 @@
       "type": "indicator",
       "id": "indicator--8f120708-07ea-5a1b-9e89-6c80b0b9d416",
       "name": "187.15.92[.]155",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83041,7 +83121,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83068,7 +83148,7 @@
       "type": "indicator",
       "id": "indicator--42067555-c846-56d5-949b-37b49dc76e0a",
       "name": "212.158.152[.]61",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83089,7 +83169,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83116,7 +83196,7 @@
       "type": "indicator",
       "id": "indicator--ec262829-f8c7-59cc-b54a-1c60b5a4e807",
       "name": "46.167.234[.]222",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83137,7 +83217,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83164,7 +83244,7 @@
       "type": "indicator",
       "id": "indicator--4d24ce85-56bb-5d00-b0a1-2a76bad161e9",
       "name": "93.183.128[.]31",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83185,7 +83265,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83212,7 +83292,7 @@
       "type": "indicator",
       "id": "indicator--57772bce-64b2-5648-98de-268d122acb3e",
       "name": "172.82.66[.]119",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83233,7 +83313,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83260,7 +83340,7 @@
       "type": "indicator",
       "id": "indicator--dea06b43-ce9f-5856-8203-9898f31be123",
       "name": "187.15.95[.]47",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83281,7 +83361,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83308,7 +83388,7 @@
       "type": "indicator",
       "id": "indicator--5d07e3be-eb09-57c7-8ad1-1973ef662fdd",
       "name": "212.49.22[.]46",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83329,7 +83409,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83356,7 +83436,7 @@
       "type": "indicator",
       "id": "indicator--b21d9242-4580-5b93-8281-9e1ec002318e",
       "name": "46.175.172[.]34",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83377,7 +83457,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83404,7 +83484,7 @@
       "type": "indicator",
       "id": "indicator--ecb875ca-77e0-5543-9e0b-47a2119fe18e",
       "name": "146.70.143[.]155",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83425,7 +83505,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83452,7 +83532,7 @@
       "type": "indicator",
       "id": "indicator--3569fd7c-31da-5f06-bfb0-af05ae91c6ad",
       "name": "176.121.7[.]75",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83473,7 +83553,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83500,7 +83580,7 @@
       "type": "indicator",
       "id": "indicator--290d72bc-d791-5f36-b4dc-de65ca7acaac",
       "name": "188.120.212[.]214",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83521,7 +83601,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83548,7 +83628,7 @@
       "type": "indicator",
       "id": "indicator--0c15f8a1-2025-5e61-a2c6-7f9925ca554b",
       "name": "212.81.208[.]106",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83569,7 +83649,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83596,7 +83676,7 @@
       "type": "indicator",
       "id": "indicator--91bd54d9-bb87-5096-b4f3-a97f2efeb84c",
       "name": "46.23.55[.]118",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83617,7 +83697,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83644,7 +83724,7 @@
       "type": "indicator",
       "id": "indicator--781bb62c-1408-5b44-a49f-3099792d47d7",
       "name": "89.40.206[.]70",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83665,7 +83745,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83692,7 +83772,7 @@
       "type": "indicator",
       "id": "indicator--dd8c01e3-464d-5f2b-ae64-2250ff0682fa",
       "name": "176.226.140[.]53",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83713,7 +83793,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83740,7 +83820,7 @@
       "type": "indicator",
       "id": "indicator--f0aa8b81-99f3-5c5f-aef4-3543c7579397",
       "name": "188.130.130[.]111",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83761,7 +83841,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83788,7 +83868,7 @@
       "type": "indicator",
       "id": "indicator--16a8a9cf-3635-5990-9b13-5660bd6008ec",
       "name": "213.184.245[.]27",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83809,7 +83889,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83836,7 +83916,7 @@
       "type": "indicator",
       "id": "indicator--e953d647-206b-5d6a-802c-715d34a30abd",
       "name": "46.23.55[.]171",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83857,7 +83937,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83884,7 +83964,7 @@
       "type": "indicator",
       "id": "indicator--b6f7c7f3-a3eb-5794-9471-e3b9834612ec",
       "name": "178.77.217[.]52",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83905,7 +83985,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83932,7 +84012,7 @@
       "type": "indicator",
       "id": "indicator--1290e897-9f9f-5848-acf1-f2d893eeb924",
       "name": "176.62.228[.]82",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -83953,7 +84033,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -83980,7 +84060,7 @@
       "type": "indicator",
       "id": "indicator--b6ba9aa9-4979-5dbe-b73d-f84feb4766bf",
       "name": "188.75.131[.]212",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84001,7 +84081,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84028,7 +84108,7 @@
       "type": "indicator",
       "id": "indicator--2c9f6e4e-4a4b-53e5-9d58-65c87496c0c6",
       "name": "213.191.117[.]153",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84049,7 +84129,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84076,7 +84156,7 @@
       "type": "indicator",
       "id": "indicator--b06055fe-bdde-5282-9c26-bd051450add0",
       "name": "46.33.102[.]18",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84097,7 +84177,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84124,7 +84204,7 @@
       "type": "indicator",
       "id": "indicator--2eb7da45-9254-5c61-854e-9c138378c5c8",
       "name": "181.188.202[.]22",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84145,7 +84225,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84172,7 +84252,7 @@
       "type": "indicator",
       "id": "indicator--8e913422-be99-51d5-85fa-25a177b96603",
       "name": "176.62.229[.]206",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84193,7 +84273,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84220,7 +84300,7 @@
       "type": "indicator",
       "id": "indicator--3e310bf6-9585-584e-952f-6d447b446767",
       "name": "188.75.152[.]58",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84241,7 +84321,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84268,7 +84348,7 @@
       "type": "indicator",
       "id": "indicator--35d44d34-6978-5b7d-a71b-e250c1d31955",
       "name": "213.81.174[.]19",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84289,7 +84369,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84316,7 +84396,7 @@
       "type": "indicator",
       "id": "indicator--d7c1a21b-564c-5a09-9312-3d8342da1cfd",
       "name": "49.238.57[.]250",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84337,7 +84417,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84364,7 +84444,7 @@
       "type": "indicator",
       "id": "indicator--1bb59136-40b3-5ba9-92f2-5b97594d8b0f",
       "name": "193.228.206[.]214",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84385,7 +84465,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84412,7 +84492,7 @@
       "type": "indicator",
       "id": "indicator--9a54bd1c-8df3-53c2-9e44-0b95131eb38a",
       "name": "177.129.204[.]54",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84433,7 +84513,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84460,7 +84540,7 @@
       "type": "indicator",
       "id": "indicator--154ba37a-481f-53de-972b-e62226b16041",
       "name": "189.1.185[.]123",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84481,7 +84561,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84508,7 +84588,7 @@
       "type": "indicator",
       "id": "indicator--180067d6-7d45-54a4-8614-6c89654891b6",
       "name": "216.183.125[.]200",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84529,7 +84609,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84556,7 +84636,7 @@
       "type": "indicator",
       "id": "indicator--38644e6c-4374-571a-bf30-c46263518350",
       "name": "59.126.49[.]238",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84577,7 +84657,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84604,7 +84684,7 @@
       "type": "indicator",
       "id": "indicator--2ca586da-68bc-57c9-b811-20e45bded3c2",
       "name": "193.86.97[.]133",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84625,7 +84705,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84652,7 +84732,7 @@
       "type": "indicator",
       "id": "indicator--f81a1425-5a32-58bb-9bc9-d3b546d48586",
       "name": "177.52.118[.]155",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84673,7 +84753,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84700,7 +84780,7 @@
       "type": "indicator",
       "id": "indicator--38eb9377-a0b8-53ad-a621-75bd68c763fa",
       "name": "190.47.106[.]10",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84721,7 +84801,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84748,7 +84828,7 @@
       "type": "indicator",
       "id": "indicator--61cbea8a-c737-5416-bf7b-e522fbb59b3a",
       "name": "216.183.125[.]201",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84769,7 +84849,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84796,7 +84876,7 @@
       "type": "indicator",
       "id": "indicator--568af9ec-c956-5846-9dae-0358c975290c",
       "name": "60.249.180[.]219",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84817,7 +84897,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84844,7 +84924,7 @@
       "type": "indicator",
       "id": "indicator--afc4ed53-e60d-514b-8626-f6c6ec7f2ef4",
       "name": "220.132.193[.]35",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84865,7 +84945,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84892,7 +84972,7 @@
       "type": "indicator",
       "id": "indicator--b9424a08-af67-52f2-94cc-10567cb649a7",
       "name": "178.72.246[.]229",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84913,7 +84993,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84940,7 +85020,7 @@
       "type": "indicator",
       "id": "indicator--2b809be7-4ff2-5801-b553-6bfd40cc5959",
       "name": "191.187.225[.]252",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -84961,7 +85041,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -84988,7 +85068,7 @@
       "type": "indicator",
       "id": "indicator--0984b95d-0d33-56af-bb98-c922cc1b3125",
       "name": "220.117.140[.]186",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -85009,7 +85089,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -85036,7 +85116,7 @@
       "type": "indicator",
       "id": "indicator--bf5d3344-2384-5cfc-9339-d7fff93fa0c4",
       "name": "66.165.246[.]73",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -85057,7 +85137,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -85084,7 +85164,7 @@
       "type": "indicator",
       "id": "indicator--b7eb93d0-65fc-56e0-9779-a91aa9864acc",
       "name": "220.133.207[.]128",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -85105,7 +85185,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -85132,7 +85212,7 @@
       "type": "indicator",
       "id": "indicator--4b45303d-edbc-5202-90df-2bf6689c0d6c",
       "name": "80.250.56[.]25",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -85153,7 +85233,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -85180,7 +85260,7 @@
       "type": "indicator",
       "id": "indicator--647a6c10-2f33-53aa-86e2-7c4524738b3e",
       "name": "80.253.237[.]154",
-      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context",
+      "description": "FBI PSA I-120526-PSA: infrastructure of SI-enabled automated intrusions (ARTEX and other frameworks); listed without per-IP context; the PSA says password spraying ran through proxies, so an address may be a proxy exit",
       "indicator_types": [
         "malicious-activity"
       ],
@@ -85201,7 +85281,7 @@
           "url": "https://www.ic3.gov/PSA/2026/PSA261205"
         }
       ],
-      "valid_until": "2027-03-05T00:00:00.000Z"
+      "valid_until": "2026-12-30T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -85675,6 +85755,20 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "created": "2026-12-05T00:00:00.000Z",
+      "modified": "2026-12-05T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--8f1afdce-0c89-5bfa-8dc5-614fd2fae245",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--33b57298-94d4-5b25-a5da-2eab556b3daf",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "created": "2026-11-05T00:00:00.000Z",
       "modified": "2026-12-07T00:00:00.000Z",
       "type": "indicator",
@@ -85702,6 +85796,20 @@
         }
       ],
       "valid_until": "2027-06-05T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-11-05T00:00:00.000Z",
+      "modified": "2026-11-05T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--8f5005dc-3936-5c3e-9ac8-d24095f07a7c",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--bb302005-208e-5591-b352-ed0513cd891d",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea"
     },
     {
       "spec_version": "2.1",
@@ -85743,6 +85851,20 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "created": "2026-11-05T00:00:00.000Z",
+      "modified": "2026-11-05T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--b7868178-509a-5d8d-84a4-bb99c2eecd40",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--36ade4d0-7953-5c19-9d57-bc464c1b3a8f",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "created": "2026-01-20T00:00:00.000Z",
       "modified": "2026-02-26T00:00:00.000Z",
       "type": "indicator",
@@ -85770,6 +85892,20 @@
         }
       ],
       "valid_until": "2026-05-27T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--8c3eed5f-7af9-54d2-8321-4ccdc19b0c88",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--01520b28-d6b5-520d-a3c1-b2572dd2fb4a",
+      "target_ref": "tool--4baf41f7-72af-52c9-8823-48fd07af45bb"
     },
     {
       "spec_version": "2.1",
@@ -86307,6 +86443,496 @@
         }
       ],
       "valid_until": "2026-10-27T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--0f0ede4c-4857-5bd1-a158-18446cba2afd",
+      "name": "deutz-diagnose[.]de",
+      "description": "Breached DEUTZ diagnostics domain the official SerDia updater fetched credential-stealing VBS beacons from; Microsoft assesses an agentic offensive framework, potentially ARTEX-derived (lower confidence in the framework). A legitimate business domain: coordinate before blocking",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'deutz-diagnose.de']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-02T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Microsoft Security Research",
+          "external_id": "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+        }
+      ],
+      "valid_until": "2027-06-01T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--f797595a-9481-537c-ab4d-436f5b3efa18",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0f0ede4c-4857-5bd1-a158-18446cba2afd",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-19T00:00:00.000Z",
+      "modified": "2026-12-19T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--8fae6c40-1dbe-5099-a9ba-8fff5b0fa724",
+      "name": "syslog[.]sbs",
+      "description": "Fake-fix comments on GitHub issues (openai/codex, anthropics/claude-code and others): the pasted PowerShell command assembles this domain, which serves an in-memory loader (BleepingComputer, citing a ThreatFox entry)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'syslog.sbs']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T00:00:00.000Z",
+      "confidence": 50,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "BleepingComputer",
+          "external_id": "SRC-BC-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+        }
+      ],
+      "valid_until": "2027-06-17T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-19T00:00:00.000Z",
+      "modified": "2026-12-19T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--65eb4771-d89d-55a9-b29a-33b922f0d98c",
+      "name": "135.126.63[.]96",
+      "description": "Fake-fix comments on GitHub issues: the loader downloads a ZIP from this address and starts runtime.exe posing as Sysinternals WinObj (BleepingComputer, citing a ThreatFox entry)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '135.126.63.96']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T00:00:00.000Z",
+      "confidence": 50,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "BleepingComputer",
+          "external_id": "SRC-BC-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+        }
+      ],
+      "valid_until": "2027-03-19T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--5a3f4db0-fa4b-5d0c-a68a-f9c9039f71b9",
+      "name": "oneclickvisa[.]pro",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (OneClickVisa app)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'oneclickvisa.pro']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--ff93c177-990b-52d6-99d1-1f61fc325c19",
+      "name": "oneclickvisa-app[.]pro",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (OneClickVisa app)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'oneclickvisa-app.pro']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--18ce1830-7609-5f7b-9f00-922f5bee298b",
+      "name": "oneclickvisa[.]net",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (OneClickVisa app)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'oneclickvisa.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--cdbda569-08ef-50fb-94ff-0400d10c2cf5",
+      "name": "relocare[.]app",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (ReloCare, the later name of the OneClickVisa app)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'relocare.app']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--095beb31-9c97-5402-b8b5-468276e0eed8",
+      "name": "crmocv[.]ru",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'crmocv.ru']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--5d5860c7-2b87-58a7-9441-6bcf270a29db",
+      "name": "skalafoundation[.]com",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'skalafoundation.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--54434bc2-a8e2-5d3d-983c-46fb60e7e3ed",
+      "name": "skalafoundation[.]ru",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'skalafoundation.ru']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--ce62b1d1-bf8b-5efa-a005-3280e315cbfb",
+      "name": "skala-tech[.]com",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'skala-tech.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--e2fef8bd-d6d2-5686-a053-e0f9b3cd38f2",
+      "name": "zw-today[.]com",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (fake news site)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'zw-today.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--3887d0a0-97ca-58ee-a4fa-658348c31201",
+      "name": "zim-daily[.]com",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (fake news site)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'zim-daily.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--a0c5b319-f3f6-5320-bf5a-bc9c57f15f88",
+      "name": "afri-beat[.]com",
+      "description": "GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (fake news site)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'afri-beat.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "external_id": "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        }
+      ],
+      "valid_until": "2027-06-13T00:00:00.000Z"
     },
     {
       "spec_version": "2.1",
@@ -87977,6 +88603,8 @@
         "x-llminjection-detection--7c325eca-62bb-5741-97d7-ff4fa6adef3b",
         "x-llminjection-detection--b11ebd04-93bf-5782-9981-0b0daf4710c5",
         "x-llminjection-detection--b4843e74-faa5-5e84-846a-60499a41455f",
+        "x-llminjection-detection--b5889b68-f72c-5f39-ad37-555d0908397f",
+        "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -89887,6 +90515,8 @@
         "relationship--23bfca9f-0706-5b02-acdb-2c0cc710ebfb",
         "relationship--6aa26724-a951-5966-8ddf-8a22c69e7f37",
         "relationship--da4ce9b7-cb5f-546c-b4a9-e39615cf2413",
+        "relationship--32240fde-6931-568a-a800-789a8f95b01e",
+        "relationship--5525001a-a1be-5a10-8cdd-30073c9d7952",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--5077c87a-dfd8-5555-ae4b-ebf3ae40e0d5",
         "relationship--0bb7b60a-e4b2-5241-aa91-0c25e4e9b21e",
@@ -91208,9 +91838,13 @@
         "indicator--f49f8b94-8832-59fe-b54d-323997dc188f",
         "relationship--d94b6875-9589-5581-8943-a80a43ac42ba",
         "indicator--33b57298-94d4-5b25-a5da-2eab556b3daf",
+        "relationship--8f1afdce-0c89-5bfa-8dc5-614fd2fae245",
         "indicator--bb302005-208e-5591-b352-ed0513cd891d",
+        "relationship--8f5005dc-3936-5c3e-9ac8-d24095f07a7c",
         "indicator--36ade4d0-7953-5c19-9d57-bc464c1b3a8f",
+        "relationship--b7868178-509a-5d8d-84a4-bb99c2eecd40",
         "indicator--01520b28-d6b5-520d-a3c1-b2572dd2fb4a",
+        "relationship--8c3eed5f-7af9-54d2-8321-4ccdc19b0c88",
         "indicator--45cda390-cffd-5fab-bbd0-e8163d7d3340",
         "indicator--28b39596-241c-5285-b328-b6a8db6522a6",
         "indicator--91e206cd-d0ce-5edf-bc97-9eee9fc4f090",
@@ -91227,6 +91861,21 @@
         "indicator--7544c7f2-7c80-5aa7-b8f9-c956a44a0cfa",
         "indicator--180d2d39-9962-590e-9f36-a1459e4d41d6",
         "indicator--593e15a3-0411-5ffb-85bd-6f56d4ae3719",
+        "indicator--0f0ede4c-4857-5bd1-a158-18446cba2afd",
+        "relationship--f797595a-9481-537c-ab4d-436f5b3efa18",
+        "indicator--8fae6c40-1dbe-5099-a9ba-8fff5b0fa724",
+        "indicator--65eb4771-d89d-55a9-b29a-33b922f0d98c",
+        "indicator--5a3f4db0-fa4b-5d0c-a68a-f9c9039f71b9",
+        "indicator--ff93c177-990b-52d6-99d1-1f61fc325c19",
+        "indicator--18ce1830-7609-5f7b-9f00-922f5bee298b",
+        "indicator--cdbda569-08ef-50fb-94ff-0400d10c2cf5",
+        "indicator--095beb31-9c97-5402-b8b5-468276e0eed8",
+        "indicator--5d5860c7-2b87-58a7-9441-6bcf270a29db",
+        "indicator--54434bc2-a8e2-5d3d-983c-46fb60e7e3ed",
+        "indicator--ce62b1d1-bf8b-5efa-a005-3280e315cbfb",
+        "indicator--e2fef8bd-d6d2-5686-a053-e0f9b3cd38f2",
+        "indicator--3887d0a0-97ca-58ee-a4fa-658348c31201",
+        "indicator--a0c5b319-f3f6-5320-bf5a-bc9c57f15f88",
         "indicator--091b333c-0569-5ae0-9abc-402c40cc807c",
         "relationship--70270181-1b1f-51e7-acf5-889684db2a17",
         "indicator--6e9d497f-dc70-5d15-b22e-efe04c125256",

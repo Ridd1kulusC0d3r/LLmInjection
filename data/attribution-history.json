@@ -14,10 +14,10 @@
     "method_pt": "Mudanças de atribuição por ator, lidas do histórico git de data/actors.json (cada commit comparado com o anterior nos campos de atribuição; from nulo quando o registro ou o campo nasce) e dos parágrafos de docs/INTELLIGENCE-CHANGELOG.md que citam o ator com um termo de atribuição. Nada é inferido.",
     "method_en": "Attribution changes per actor from the git history of data/actors.json (each commit compared with the previous one on the attribution fields; from is null when the record or the field is born) and from changelog paragraphs that name the actor with an attribution term. Nothing is inferred.",
     "counts": {
-      "changes": 304,
+      "changes": 308,
       "actors": 77,
-      "value_changes": 2,
-      "changelog_entries": 5
+      "value_changes": 4,
+      "changelog_entries": 7
     }
   },
   "changes": [
@@ -1466,6 +1466,31 @@
     {
       "actor": "ACTOR-GTG-23003",
       "date": "2026-12-21",
+      "field": "nexus_type",
+      "from": "state-aligned",
+      "to": "state-benefiting",
+      "reason": "alteração ainda sem commit",
+      "basis": "Vendor attribution (Anthropic, with sections contributed by Meta and OpenAI): Anthropic assesses with high confidence that a Moscow front company ran the operation; the link to the Russian state is its recruitment for the war, not a stated state sponsor. Single publisher, so moderate.",
+      "source": "data/actors.json",
+      "commit": null,
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-23003",
+      "date": "2026-12-21",
+      "field": "changelog",
+      "from": null,
+      "to": null,
+      "reason": "C-05, nexus type.** New `nexus_type` `state-benefiting` (analyst-set; the actor benefits a state but the source states no direction or declared alignment). Reclassified from `state-aligned`: `ACTOR-GTG-23003` (the tie to the Russian state is recruitment for the war, not a stated sponsor) and `ACTOR-O-UNC-103` (\"likely\" aligned with PRC interests from the targeting pattern, not tied to a named entity). The other 37 `state-aligned` actors were re-read and kept: their basis is a vendor country-nexus label, a contractor tie or a state-institution tie. Schema, validator (country still required),…",
+      "basis": null,
+      "source": "docs/INTELLIGENCE-CHANGELOG.md#2026-12-21",
+      "section": "QA fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English",
+      "commit": "a612a31df3ec",
+      "origin": "changelog"
+    },
+    {
+      "actor": "ACTOR-GTG-23003",
+      "date": "2026-12-21",
       "field": "changelog",
       "from": null,
       "to": null,
@@ -2389,6 +2414,31 @@
       "source": "data/actors.json",
       "commit": "c4bc61f18aa4",
       "origin": "git"
+    },
+    {
+      "actor": "ACTOR-O-UNC-103",
+      "date": "2026-12-21",
+      "field": "nexus_type",
+      "from": "state-aligned",
+      "to": "state-benefiting",
+      "reason": "alteração ainda sem commit",
+      "basis": "Vendor attribution (Okta Threat Intelligence): 'likely' (55-80%) aligned with PRC interests, from targeting pattern and interest in applications used by Chinese users; clustered on Okta's own visibility, not tied to a named entity.",
+      "source": "data/actors.json",
+      "commit": null,
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-O-UNC-103",
+      "date": "2026-12-21",
+      "field": "changelog",
+      "from": null,
+      "to": null,
+      "reason": "C-05, nexus type.** New `nexus_type` `state-benefiting` (analyst-set; the actor benefits a state but the source states no direction or declared alignment). Reclassified from `state-aligned`: `ACTOR-GTG-23003` (the tie to the Russian state is recruitment for the war, not a stated sponsor) and `ACTOR-O-UNC-103` (\"likely\" aligned with PRC interests from the targeting pattern, not tied to a named entity). The other 37 `state-aligned` actors were re-read and kept: their basis is a vendor country-nexus label, a contractor tie or a state-institution tie. Schema, validator (country still required),…",
+      "basis": null,
+      "source": "docs/INTELLIGENCE-CHANGELOG.md#2026-12-21",
+      "section": "QA fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English",
+      "commit": "a612a31df3ec",
+      "origin": "changelog"
     },
     {
       "actor": "ACTOR-O-UNC-103",
