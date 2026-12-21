@@ -43,28 +43,28 @@ What the repository links to it:
 - 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
 - 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, moderate)
 - 2026 · [Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UPGUARD-EXPOSED-AGENT-MEMORY-STORES-2026) (intrusion, moderate)
-- 2026-12-02 · [Docker MCP Gateway serves its HTTP MCP endpoints without authentication in container mode](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76092) (missing-authentication, confirmed)
-- 2024-08-27 · [Flowise 1.8.2 authentication bypass](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2024-8181) (authentication-bypass, confirmed)
-- 2025-09-22 · [Flowise CustomMCP remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2025-59528) (remote-code-execution, confirmed)
-- 2025-08-14 · [Flowise Custom MCP OS command execution without authentication](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2025-8943) (remote-code-execution, confirmed)
-- 2025-04-07 · [Langflow unauthenticated code injection in /api/v1/validate/code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-3248) (code-injection, confirmed)
-- 2025-12-05 · [Langflow CORS and refresh-cookie chain to account takeover and code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-34291) (cors-misconfiguration, confirmed)
-- 2026-01-23 · [Langflow exec_globals inclusion leads to unauthenticated code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-0770) (code-injection, confirmed)
-- 2026-03-20 · [Langflow public flow build endpoint runs attacker-supplied flow data](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-33017) (code-injection, confirmed)
-- 2026-06-23 · [Langflow /api/v1/responses IDOR runs another user's flow](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-55255) (idor, confirmed)
-- 2026-07-17 · [IBM Langflow OSS auto_login and validate/code chain to unauthenticated code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-9198) (missing-authentication, confirmed)
-- 2026-04-10 · [LiteLLM guardrail tester sandbox escape to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-40217) (sandbox-escape, confirmed)
-- 2026-05-08 · [LiteLLM proxy command injection in two endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42271) (command-injection, confirmed)
-- 2025-06-13 · [MCP Inspector unauthenticated proxy remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-INSPECTOR-CVE-2025-49596) (remote-code-execution, confirmed)
-- 2026-11-22 · [mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817) (argument-injection, high)
-- 2023-03-24 · [MLflow path traversal](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2023-1177) (path-traversal, confirmed)
-- 2026-08-17 · [MLflow webhook test endpoint follows redirects past URL validation (SSRF)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2026-64849) (ssrf, confirmed)
-- 2026-11-18 · [MONAI Label path traversal in datastore upload endpoints (arbitrary file write), found and exploited by attacker AI agents](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MONAILABEL-GHSA-QC22-RMGC-VG94) (path-traversal, confirmed)
-- 2025-12-19 · [n8n workflow expression evaluation escapes to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-N8N-CVE-2025-68613) (code-injection, confirmed)
-- 2026-03-30 · [nginx-ui MCP integration exposed without authentication](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-NGINX-UI-CVE-2026-33032) (missing-authentication, confirmed)
-- 2023-11-16 · [Ray log API local file inclusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-RAY-CVE-2023-6021) (path-traversal, confirmed)
-- 2025-11-26 · [Ray dashboard browser-origin guard bypass to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-RAY-CVE-2025-62593) (csrf, confirmed)
-- 2026-05-26 · [Starlette Host header desynchronises request.url from the routed path (BadHost)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-STARLETTE-CVE-2026-48710) (request-smuggling, confirmed)
+- 2026-12-02 · [Docker MCP Gateway serves its HTTP MCP endpoints without authentication in container mode](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76092) (missing-authentication, high)
+- 2024-08-27 · [Flowise 1.8.2 authentication bypass](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2024-8181) (authentication-bypass, high)
+- 2025-09-22 · [Flowise CustomMCP remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2025-59528) (remote-code-execution, high)
+- 2025-08-14 · [Flowise Custom MCP OS command execution without authentication](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2025-8943) (remote-code-execution, high)
+- 2025-04-07 · [Langflow unauthenticated code injection in /api/v1/validate/code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-3248) (code-injection, high)
+- 2025-12-05 · [Langflow CORS and refresh-cookie chain to account takeover and code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-34291) (cors-misconfiguration, high)
+- 2026-01-23 · [Langflow exec_globals inclusion leads to unauthenticated code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-0770) (code-injection, high)
+- 2026-03-20 · [Langflow public flow build endpoint runs attacker-supplied flow data](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-33017) (code-injection, high)
+- 2026-06-23 · [Langflow /api/v1/responses IDOR runs another user's flow](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-55255) (idor, high)
+- 2026-07-17 · [IBM Langflow OSS auto_login and validate/code chain to unauthenticated code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-9198) (missing-authentication, high)
+- 2026-04-10 · [LiteLLM guardrail tester sandbox escape to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-40217) (sandbox-escape, high)
+- 2026-05-08 · [LiteLLM proxy command injection in two endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42271) (command-injection, high)
+- 2025-06-13 · [MCP Inspector unauthenticated proxy remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-INSPECTOR-CVE-2025-49596) (remote-code-execution, high)
+- 2026-11-22 · [mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817) (argument-injection, moderate)
+- 2023-03-24 · [MLflow path traversal](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2023-1177) (path-traversal, high)
+- 2026-08-17 · [MLflow webhook test endpoint follows redirects past URL validation (SSRF)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2026-64849) (ssrf, high)
+- 2026-11-18 · [MONAI Label path traversal in datastore upload endpoints (arbitrary file write), found and exploited by attacker AI agents](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MONAILABEL-GHSA-QC22-RMGC-VG94) (path-traversal, high)
+- 2025-12-19 · [n8n workflow expression evaluation escapes to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-N8N-CVE-2025-68613) (code-injection, high)
+- 2026-03-30 · [nginx-ui MCP integration exposed without authentication](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-NGINX-UI-CVE-2026-33032) (missing-authentication, high)
+- 2023-11-16 · [Ray log API local file inclusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-RAY-CVE-2023-6021) (path-traversal, high)
+- 2025-11-26 · [Ray dashboard browser-origin guard bypass to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-RAY-CVE-2025-62593) (csrf, high)
+- 2026-05-26 · [Starlette Host header desynchronises request.url from the routed path (BadHost)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-STARLETTE-CVE-2026-48710) (request-smuggling, high)
 
 Actors whose campaigns use it: JADEPUFFER, knaithe. Vendor labels are kept as published and never merged without evidence.
 
@@ -93,7 +93,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-036 · Inbound Scan of AI Service Ports
 
-- **Severity:** medium
 - **Hypothesis:** External sources probe model-serving, agent-builder or MCP endpoints, for example requesting model lists or agent flow APIs, across several hosts in a short window.
 - **Telemetry:** `network-flow`, `http-request`, `service-inventory`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -107,7 +106,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-055 · Malformed Host Header Reaching a Starlette or FastAPI AI Service
 
-- **Severity:** high
 - **Hypothesis:** A request to an AI service built on Starlette or FastAPI (LiteLLM, MCP servers, model APIs) carries a Host header containing /, ? or # or not matching the expected names: an attempt to desynchronise request.url from the routed path (CVE-2026-48710, BadHost) to bypass path-based authorisation.
 - **Telemetry:** `reverse proxy or WAF logs with the raw Host header`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -121,7 +119,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-057 · MLflow Webhook Test Followed by Egress to Metadata or Internal Address
 
-- **Severity:** critical
 - **Hypothesis:** An MLflow webhook test call is followed within seconds by an outbound connection from the MLflow host to 169.254.169.254, an equivalent metadata address or an internal range: server-side request forgery through redirect following (CVE-2026-64849).
 - **Telemetry:** `MLflow server logs`, `host or VPC flow logs`, `cloud audit logs for instance credential use`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

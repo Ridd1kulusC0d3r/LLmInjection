@@ -33,10 +33,10 @@ What the repository links to it:
 - 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, moderate)
 - 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, moderate)
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, moderate)
-- 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, confirmed)
-- 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, confirmed)
+- 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, high)
+- 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, moderate)
 - 2026-12-21 · [Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LOGFIRE-CVE-2026-156489) (code-injection, high)
-- 2025-07-09 · [mcp-remote OS command injection from a malicious MCP server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-REMOTE-CVE-2025-6514) (command-injection, confirmed)
+- 2025-07-09 · [mcp-remote OS command injection from a malicious MCP server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-REMOTE-CVE-2025-6514) (command-injection, high)
 
 ## 2. Test it safely
 
@@ -63,21 +63,18 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-015 · MCP Tool Description Changed After Approval (Rug Pull)
 
-- **Severity:** high
 - **Hypothesis:** An approved MCP server whose tool name and schema are unchanged but whose description or parameter descriptions hash differs from the pinned baseline indicates a rug-pull or silent redefinition attempting to steer the agent.
 - **Telemetry:** `MCP tools/list responses captured by client or proxy`, `per-tool sha256 of name+description+inputSchema`, `approval/consent events with timestamp`, `MCP server package version/digest`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-016 · Cross-Server Tool Reference in MCP Description (Shadowing)
 
-- **Severity:** high
 - **Hypothesis:** A tool description from one MCP server that references tool names or behaviour belonging to a different configured server indicates tool shadowing intended to hijack trusted tools.
 - **Telemetry:** `aggregated tools/list across all configured servers`, `server-to-tool ownership map`, `tool-name token matches inside foreign descriptions`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-076 · Installed Agent Skill Content Diverges From Approved Hash
 
-- **Severity:** high
 - **Hypothesis:** An installed agent skill whose name and description are unchanged but whose files hash differently from the baseline pinned at approval (on update, re-sync or marketplace refresh) indicates a bait-and-switch: the skill counterpart of the MCP rug pull in DET-AI-015. Raise severity when the change adds a URL, an install or download verb, an encoded blob or a new script, or lands in a secondary document loaded only on a condition. Zenity documented skills listed clean on skills.sh and weaponised six days later (CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07); Orca showed marketplaces that scan only at indexing and batch-update without pinning.
 - **Telemetry:** `per-file sha256 of every installed skill bundle, pinned at approval time`, `skill install and update events (agent CLI, marketplace client, plugin manager)`, `file integrity monitoring on agent skill and plugin directories`, `marketplace listing metadata (last audited time against repository commit time)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

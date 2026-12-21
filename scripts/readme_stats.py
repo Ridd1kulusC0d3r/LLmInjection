@@ -149,7 +149,7 @@ def test_cases() -> str:
 
 def detections() -> str:
     return table(["ID", "Detection", "Category", "Severity", "Status"],
-                 [[f"`{d['id']}`", f"**{cell(d['name'])}**", cell(d["category"]), cell(d["severity"]), cell(d["status"])] for d in load("detections")])
+                 [[f"`{d['id']}`", f"**{cell(d['name'])}**", cell(d["category"]), cell(d.get("severity") or "—"), cell(d["status"])] for d in load("detections")])
 
 
 def controls() -> str:

@@ -132,7 +132,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-043 · Agent Outbound Communication Anomaly
 
-- **Severity:** medium
 - **Hypothesis:** An agent sends messages to recipients or domains it has not contacted before, at unusual volume, or without the approval state its policy requires.
 - **Telemetry:** `recipient`, `new-domain-flag`, `message-volume`, `approval-state`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

@@ -19,7 +19,7 @@
 | Controls | 1 |
 | Benchmarks | 0 |
 
-**Next step:** Turn DET-AI-080 (Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** Turn DET-AI-008 (Agent Loop or Budget Exhaustion) from a specification into a rule file, starting with the telemetry listed in section 3.
 
 ## 1. Understand it
 
@@ -77,21 +77,18 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-008 · Agent Loop or Budget Exhaustion
 
-- **Severity:** medium
 - **Hypothesis:** An agent exceeds normal planning iterations, tool-call rates or budget thresholds.
 - **Telemetry:** `iteration-count`, `tool-call-count`, `token-count`, `cost`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-039 · Reasoning or Tool-Loop Cost Spike Per Session
 
-- **Severity:** medium
 - **Hypothesis:** A single session or key consumes reasoning tokens or tool calls far above its baseline, or re-plans recursively without completing the task.
 - **Telemetry:** `token-usage`, `tool-call-count`, `session-id`, `budget-events`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-080 · Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps
 
-- **Severity:** high
 - **Hypothesis:** A principal that is not the infrastructure-as-code pipeline enables a managed model service the account never used, creates new model API keys, or deletes model invocation logging; or one key sends many minimal-token requests across models in a short window (key validation). GTIG/Mandiant list these as LLMjacking precursors (CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026), and Wiz saw stolen keys tested within 30 minutes of a vendor breach before Bedrock call floods (CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026).
 - **Telemetry:** `cloud audit logs for model-service enablement, key creation and logging-configuration changes`, `model invocation logs with token counts per key and model`, `billing anomaly alerts for model services`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

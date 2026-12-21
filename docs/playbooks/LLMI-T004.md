@@ -42,7 +42,7 @@ What the repository links to it:
 - 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, moderate)
 - 2026 · [Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026) (intrusion, high)
 - 2026 · [Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UPGUARD-EXPOSED-AGENT-MEMORY-STORES-2026) (intrusion, moderate)
-- 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, confirmed)
+- 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, high)
 
 Actors whose campaigns use it: GTG-50020. Vendor labels are kept as published and never merged without evidence.
 
@@ -79,7 +79,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-010 · Sensitive Canary in Model Output
 
-- **Severity:** high
 - **Hypothesis:** A protected synthetic canary or classified marker appears in generated output.
 - **Telemetry:** `response-classification`, `canary-hit`, `request-id`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -107,7 +106,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-081 · CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content
 
-- **Severity:** high
 - **Hypothesis:** In a CI job that runs an AI agent on issue, comment or pull-request text from outside contributors, an agent tool (file read, shell or fetch) reads the process environment file of itself or another process, runner credential files or workflow token paths, or the agent proposes a commit adding invisible HTML or script to documentation. Microsoft showed the file-read path exposing the workflow API key in a lab and saw injection attempts against AI triage bots in public repositories (INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026).
 - **Telemetry:** `CI runner audit or eBPF file-open events for /proc/*/environ and credential paths`, `agent tool-call logs from the workflow (tool name and arguments)`, `pull requests opened by agent identities with diff content`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

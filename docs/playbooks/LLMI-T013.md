@@ -44,8 +44,8 @@ What the repository links to it:
 - 2025 · [QUIETVAULT: JavaScript credential stealer using on-host AI CLI tools to hunt secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-QUIETVAULT) (malware, moderate)
 - 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, moderate)
 - 2026-10 · [VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VOLTA-LLM-VICTIM-TRIAGE-2026-10) (malware, moderate)
-- 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, confirmed)
-- 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, confirmed)
+- 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, high)
+- 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, high)
 
 Actors whose campaigns use it: APT28, GTG-15001. Vendor labels are kept as published and never merged without evidence.
 

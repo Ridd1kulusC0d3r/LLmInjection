@@ -91,6 +91,7 @@ def build(out: Path) -> None:
     run("scripts/build_detection_matrix.py", "--json", str(out / "detection-matrix.json"))
     run("scripts/build_integrations.py", "--json", str(out / "integrations.json"))
     run("scripts/build_exposure_brief.py", "--json", str(out / "exposure-brief.json"))
+    run("scripts/build_source_panel.py", "--json", str(out / "sources-panel.json"))
     shutil.copytree(ROOT / "exports" / "misp-feed", out / "misp-feed")
     shutil.copytree(dist / "api", out / "api")
     shutil.copytree(ROOT / "reports", out / "reports")
