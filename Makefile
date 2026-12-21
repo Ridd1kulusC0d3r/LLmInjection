@@ -47,6 +47,7 @@ maturity:
 
 stix:
 	python3 scripts/export_stix.py
+	python3 scripts/build_misp_feed.py
 
 # editable DOCX of the 2026 report (needs pandoc and Playwright)
 docx:
@@ -61,6 +62,8 @@ check: lint test validate audit sigma
 	python3 scripts/assign_ids.py --check
 	python3 scripts/build_news.py --check
 	python3 scripts/build_case_coverage.py --check
+	python3 scripts/build_misp_feed.py --check
+	python3 scripts/build_integrations.py --check
 
 navigator:
 	python3 scripts/build_navigator.py

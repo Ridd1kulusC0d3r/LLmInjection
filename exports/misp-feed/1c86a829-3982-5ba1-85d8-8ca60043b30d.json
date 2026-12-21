@@ -1,0 +1,4561 @@
+{
+ "Event": {
+  "uuid": "1c86a829-3982-5ba1-85d8-8ca60043b30d",
+  "info": "LLMInjection: vulnerabilities in AI software, exploited by AI agents or discovered by AI",
+  "date": "2026-12-19",
+  "analysis": "2",
+  "threat_level_id": "3",
+  "published": true,
+  "timestamp": "1797638400",
+  "publish_timestamp": "1797638400",
+  "Orgc": {
+   "name": "LLMInjection",
+   "uuid": "c20a3582-d31a-5cc5-8900-242674ada3d3"
+  },
+  "Tag": [
+   {
+    "name": "tlp:clear",
+    "colour": "#ffffff",
+    "local": false
+   },
+   {
+    "name": "llminjection:dataset=\"data/vulnerabilities.json\"",
+    "local": false
+   },
+   {
+    "name": "type:OSINT",
+    "local": false
+   }
+  ],
+  "Attribute": [
+   {
+    "uuid": "121b0e4b-895a-5ada-9ab1-62e95ca06b79",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2017-1000486",
+    "to_ids": false,
+    "comment": "PrimeFaces 5.x weak encryption leading to remote code execution, used by the LOLA AI agent | PrimeFaces (Maven) | severity critical | exploited-by-ai-agent | VULN-PRIMEFACES-CVE-2017-1000486 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1514937600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1644a380-c953-5838-9ed2-108b4b62e68b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2023-1177",
+    "to_ids": false,
+    "comment": "MLflow path traversal | mlflow (PyPI) | severity critical | ai-software | VULN-MLFLOW-CVE-2023-1177 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1679616000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0a45b52f-ba22-50a2-bccd-3ab3c984c4af",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-xg73-94fp-g449",
+    "to_ids": false,
+    "comment": "MLflow path traversal | mlflow (PyPI) | severity critical | ai-software | VULN-MLFLOW-CVE-2023-1177 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1679616000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1a59b885-832e-5543-8103-01b44bb5f519",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2023-6019",
+    "to_ids": false,
+    "comment": "Ray dashboard OS command injection via cpu_profile parameter | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-6019 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1700092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e2b32f71-7fea-5fff-b13c-84febf611ba9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-h3xg-wv58-5p43",
+    "to_ids": false,
+    "comment": "Ray dashboard OS command injection via cpu_profile parameter | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-6019 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1700092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4c89ee1f-0c5a-5be4-8451-78adb71a16de",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2023-6020",
+    "to_ids": false,
+    "comment": "Ray /static/ local file read without authorization | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-6020 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1700092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "151909a0-b0c0-5fef-a0bf-f855e1822847",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6cxr-8q3m-jwrr",
+    "to_ids": false,
+    "comment": "Ray /static/ local file read without authorization | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-6020 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1700092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e6dfd83b-760f-55d4-9ee3-d2702fbf631c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2023-6021",
+    "to_ids": false,
+    "comment": "Ray log API local file inclusion | ray (PyPI) | severity high | ai-software | VULN-RAY-CVE-2023-6021 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1700092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "63643d39-9310-507b-8fad-40b24e5c21b7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3pww-qvr8-6mhp",
+    "to_ids": false,
+    "comment": "Ray log API local file inclusion | ray (PyPI) | severity high | ai-software | VULN-RAY-CVE-2023-6021 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1700092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cbb7fdc4-72bf-5a05-8226-491a6e355457",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2023-48022",
+    "to_ids": false,
+    "comment": "Ray arbitrary code execution via jobs submission API (disputed, 'ShadowRay') | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-48022 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1701129600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bae71ea7-e8eb-5a81-90a6-f73983fcbc71",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6wgj-66m2-xxp2",
+    "to_ids": false,
+    "comment": "Ray arbitrary code execution via jobs submission API (disputed, 'ShadowRay') | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-48022 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1701129600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9b883bdd-472a-5ea9-a2d9-157b7e1837e6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2023-48023",
+    "to_ids": false,
+    "comment": "Ray /log_proxy SSRF (disputed) | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-48023 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1701129600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "16740149-acf5-54d1-83da-34f9f4bbc05a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3xqf-mvhg-35j8",
+    "to_ids": false,
+    "comment": "Ray /log_proxy SSRF (disputed) | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2023-48023 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1701129600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "11496104-23b3-53dd-8b5a-773fa4268865",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2023-7028",
+    "to_ids": false,
+    "comment": "GitLab password reset emails delivered to unverified address, used by the LOLA AI agent | GitLab CE/EE (Application) | severity critical | exploited-by-ai-agent | VULN-GITLAB-CVE-2023-7028 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1705017600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7668ceb9-2147-597d-bf7d-ed862834d748",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2024-5184",
+    "to_ids": false,
+    "comment": "EmailGPT direct prompt injection | EmailGPT (service) | severity moderate | ai-software | VULN-EMAILGPT-CVE-2024-5184 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1717545600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2248e161-b010-5b5c-8317-8d6d3e4ea6c4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2024-3402",
+    "to_ids": false,
+    "comment": "ChuanhuChatGPT stored cross-site scripting | chuanhuchatgpt (GitHub) | severity moderate | ai-software | VULN-CHUANHUCHATGPT-CVE-2024-3402 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1717632000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "23c0cbdb-0dc7-5ddc-bdb3-a4794ad6fcdb",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2024-8181",
+    "to_ids": false,
+    "comment": "Flowise 1.8.2 authentication bypass | flowise (npm) | severity critical | ai-software | VULN-FLOWISE-CVE-2024-8181 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1724716800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "90b2868e-4b78-55ab-9743-bb8643b806ec",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-2q4w-x8h2-2fvh",
+    "to_ids": false,
+    "comment": "Flowise 1.8.2 authentication bypass | flowise (npm) | severity critical | ai-software | VULN-FLOWISE-CVE-2024-8181 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1724716800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7b3f7397-1715-5813-8195-472c8f3bd64d",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-3248",
+    "to_ids": false,
+    "comment": "Langflow unauthenticated code injection in /api/v1/validate/code | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2025-3248 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1743984000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "39b828db-e408-53dc-b019-cce8acca22c9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-rvqx-wpfh-mfx7",
+    "to_ids": false,
+    "comment": "Langflow unauthenticated code injection in /api/v1/validate/code | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2025-3248 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1743984000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bb101adf-c780-5e0a-b300-0e68e6e60c3f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-32711",
+    "to_ids": false,
+    "comment": "Microsoft 365 Copilot AI command injection (information disclosure) | Microsoft 365 Copilot (SaaS) | severity critical | ai-software | VULN-M365-COPILOT-CVE-2025-32711 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1749600000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a8678dc1-1fb7-5f59-86de-40e4602ce7e7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-49596",
+    "to_ids": false,
+    "comment": "MCP Inspector unauthenticated proxy remote code execution | @modelcontextprotocol/inspector (npm) | severity critical | ai-software | VULN-MCP-INSPECTOR-CVE-2025-49596 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1749772800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "93f403da-7883-5e32-88f5-56c953762c9e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-7f8r-222p-6f5g",
+    "to_ids": false,
+    "comment": "MCP Inspector unauthenticated proxy remote code execution | @modelcontextprotocol/inspector (npm) | severity critical | ai-software | VULN-MCP-INSPECTOR-CVE-2025-49596 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1749772800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "21883217-6857-5583-bca3-0aeee63b4175",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-6514",
+    "to_ids": false,
+    "comment": "mcp-remote OS command injection from a malicious MCP server | mcp-remote (npm) | severity critical | ai-software | VULN-MCP-REMOTE-CVE-2025-6514 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1752019200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c668b24b-69b4-589c-96d0-2344d250e07a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6xpm-ggf7-wc3p",
+    "to_ids": false,
+    "comment": "mcp-remote OS command injection from a malicious MCP server | mcp-remote (npm) | severity critical | ai-software | VULN-MCP-REMOTE-CVE-2025-6514 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1752019200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3023eacb-036a-550f-884e-1dee6dc15f35",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-54136",
+    "to_ids": false,
+    "comment": "Cursor MCP configuration persistent code execution | Cursor (desktop) | severity high | ai-software | VULN-CURSOR-CVE-2025-54136 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1754092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "98af30af-9b19-516d-8ed8-aab5338394c8",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-24mc-g4xr-4395",
+    "to_ids": false,
+    "comment": "Cursor MCP configuration persistent code execution | Cursor (desktop) | severity high | ai-software | VULN-CURSOR-CVE-2025-54136 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1754092800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7b40d024-d967-582d-a69b-80915fbb86e7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-54135",
+    "to_ids": false,
+    "comment": "Cursor creates new workspace dotfiles without approval (CurXecute) | cursor (Application) | severity high | ai-software | VULN-CURSOR-CVE-2025-54135 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1754352000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2d905c44-3076-5367-8f2e-cc04b0646dc6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-4cxx-hrm3-49rm",
+    "to_ids": false,
+    "comment": "Cursor creates new workspace dotfiles without approval (CurXecute) | cursor (Application) | severity high | ai-software | VULN-CURSOR-CVE-2025-54135 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1754352000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "03da423f-227f-5c08-8617-2fd4bbabe150",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-53773",
+    "to_ids": false,
+    "comment": "GitHub Copilot and Visual Studio command injection | Visual Studio 2022 / GitHub Copilot (Microsoft) | severity high | ai-software | VULN-GITHUB-COPILOT-CVE-2025-53773 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1754956800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1911d85f-995f-54e4-a689-dbac2b65d585",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-8943",
+    "to_ids": false,
+    "comment": "Flowise Custom MCP OS command execution without authentication | flowise (npm) | severity critical | ai-software | VULN-FLOWISE-CVE-2025-8943 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1755129600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f1d793a0-7097-56e3-8b89-7e491c38fbc3",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-2vv2-3x8x-4gv7",
+    "to_ids": false,
+    "comment": "Flowise Custom MCP OS command execution without authentication | flowise (npm) | severity critical | ai-software | VULN-FLOWISE-CVE-2025-8943 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1755129600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "d908f4d9-743f-5163-b9f8-f17ef287f3db",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-54236",
+    "to_ids": false,
+    "comment": "Adobe Commerce SessionReaper improper input validation (session takeover), used by the LOLA AI agent | Adobe Commerce / Magento Open Source (Application) | severity critical | exploited-by-ai-agent | VULN-ADOBE-COMMERCE-CVE-2025-54236 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1757376000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2093d197-8e4d-54c3-92f7-769d0d224250",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-59528",
+    "to_ids": false,
+    "comment": "Flowise CustomMCP remote code execution | flowise (npm) | severity critical | ai-software | VULN-FLOWISE-CVE-2025-59528 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1758499200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c08c3948-44a0-5ed1-81c1-8f65dfe18004",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3gcm-f6qx-ff7p",
+    "to_ids": false,
+    "comment": "Flowise CustomMCP remote code execution | flowise (npm) | severity critical | ai-software | VULN-FLOWISE-CVE-2025-59528 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1758499200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e7c20c9e-6778-5b53-b43f-edbafd03f6d4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-59536",
+    "to_ids": false,
+    "comment": "Claude Code code execution before the startup trust dialog | @anthropic-ai/claude-code (npm) | severity high | ai-software | VULN-CLAUDE-CODE-CVE-2025-59536 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1759449600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9304ef11-7d1c-5f4e-ac1d-e9b5c91e6b84",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-4fgq-fpq9-mr3g",
+    "to_ids": false,
+    "comment": "Claude Code code execution before the startup trust dialog | @anthropic-ai/claude-code (npm) | severity high | ai-software | VULN-CLAUDE-CODE-CVE-2025-59536 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1759449600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9a1a3ad2-ad70-566f-a41f-6607240e34d2",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-62593",
+    "to_ids": false,
+    "comment": "Ray dashboard browser-origin guard bypass to code execution | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2025-62593 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1764115200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a2cb395f-7c34-5e74-b610-ac08ecf5fc03",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-q279-jhrf-cc6v",
+    "to_ids": false,
+    "comment": "Ray dashboard browser-origin guard bypass to code execution | ray (PyPI) | severity critical | ai-software | VULN-RAY-CVE-2025-62593 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1764115200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "98eee989-4330-5fb6-847c-711d93a8d124",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-34291",
+    "to_ids": false,
+    "comment": "Langflow CORS and refresh-cookie chain to account takeover and code execution | langflow (PyPI) | severity high | ai-software | VULN-LANGFLOW-CVE-2025-34291 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1764892800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b4585918-ea5f-53f6-95e1-81b0ef5f312e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-577h-p2hh-v4mv",
+    "to_ids": false,
+    "comment": "Langflow CORS and refresh-cookie chain to account takeover and code execution | langflow (PyPI) | severity high | ai-software | VULN-LANGFLOW-CVE-2025-34291 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1764892800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "00e0c662-0ad2-564a-893e-dbe4d3417105",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-68143",
+    "to_ids": false,
+    "comment": "mcp-server-git path traversal in git_init | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-CVE-2025-68143 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1765929600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c7a7c8fe-dea7-5be4-87cd-cc0e7267717a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-5cgr-j3jf-jw3v",
+    "to_ids": false,
+    "comment": "mcp-server-git path traversal in git_init | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-CVE-2025-68143 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1765929600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a303023f-b3dd-575d-9852-55d8f68e36e6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-68144",
+    "to_ids": false,
+    "comment": "mcp-server-git argument injection in git_diff and git_checkout | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-CVE-2025-68144 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1765929600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cf03f39f-5a95-5b69-8787-d1b73f84df24",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-9xwc-hfwc-8w59",
+    "to_ids": false,
+    "comment": "mcp-server-git argument injection in git_diff and git_checkout | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-CVE-2025-68144 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1765929600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cad2560f-ec12-598c-8301-eedd738cdcef",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-68145",
+    "to_ids": false,
+    "comment": "mcp-server-git --repository restriction not enforced on tool calls | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-CVE-2025-68145 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1765929600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b8cacf5b-afa8-579a-a2dd-554687a87a29",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-j22h-9j4x-23w5",
+    "to_ids": false,
+    "comment": "mcp-server-git --repository restriction not enforced on tool calls | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-CVE-2025-68145 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1765929600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "62a07a26-1fb2-55eb-a886-faf69f1fa9bc",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-68613",
+    "to_ids": false,
+    "comment": "n8n workflow expression evaluation escapes to code execution | n8n (npm) | severity critical | ai-software | VULN-N8N-CVE-2025-68613 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1766102400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f0a07a65-dfa3-53b6-88f8-e236fa9186f4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-v98v-ff95-f3cp",
+    "to_ids": false,
+    "comment": "n8n workflow expression evaluation escapes to code execution | n8n (npm) | severity critical | ai-software | VULN-N8N-CVE-2025-68613 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1766102400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "371fd043-b99e-581d-bffa-0cee3d8aacc9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2025-66689",
+    "to_ids": false,
+    "comment": "Zen MCP Server path traversal | zen-mcp-server (GitHub) | severity moderate | ai-software | VULN-ZEN-MCP-CVE-2025-66689 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1768176000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1e832309-ebfc-52da-a559-adb4ca2d3964",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-21852",
+    "to_ids": false,
+    "comment": "Claude Code project-load flow credential exfiltration | @anthropic-ai/claude-code (npm) | severity high | ai-software | VULN-CLAUDE-CODE-CVE-2026-21852 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1768953600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "820342c7-ead3-5538-b280-153da2a60ab4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-jh7p-qr78-84p7",
+    "to_ids": false,
+    "comment": "Claude Code project-load flow credential exfiltration | @anthropic-ai/claude-code (npm) | severity high | ai-software | VULN-CLAUDE-CODE-CVE-2026-21852 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1768953600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "549f2e16-536f-5517-a300-278c8825b965",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-0770",
+    "to_ids": false,
+    "comment": "Langflow exec_globals inclusion leads to unauthenticated code execution | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2026-0770 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1769126400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "42bcfe8d-b469-524f-ae06-0e6c53c6d89e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-g22f-v6f7-2hrh",
+    "to_ids": false,
+    "comment": "Langflow exec_globals inclusion leads to unauthenticated code execution | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2026-0770 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1769126400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3aef0f8a-34c9-5a45-ba30-79f3b6705c3e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-1731",
+    "to_ids": false,
+    "comment": "BeyondTrust Remote Support and PRA pre-authentication OS command injection | BeyondTrust Remote Support / Privileged Remote Access (Appliance) | severity critical | ai-discovered | VULN-BEYONDTRUST-CVE-2026-1731 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1770336000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-discovered\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "475c405e-d2a3-5dc4-94d3-4ac8ad43a35d",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-33017",
+    "to_ids": false,
+    "comment": "Langflow public flow build endpoint runs attacker-supplied flow data | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2026-33017 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1773964800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e1c498ba-d99b-58df-98a9-c6006d7d4cce",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-vwmf-pq79-vjvx",
+    "to_ids": false,
+    "comment": "Langflow public flow build endpoint runs attacker-supplied flow data | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2026-33017 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1773964800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "69930aed-65d7-5eee-a13e-3506bee1079a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-33634",
+    "to_ids": false,
+    "comment": "Trivy Ecosystem Supply-Chain Compromise | aquasecurity/trivy ecosystem (GitHub Actions / releases) | severity critical | ai-software | VULN-TRIVY-CVE-2026-33634 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774051200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bc8a67f5-5fa0-5641-9253-7b0b470bb2a8",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-69fq-xp46-6x23",
+    "to_ids": false,
+    "comment": "Trivy Ecosystem Supply-Chain Compromise | aquasecurity/trivy ecosystem (GitHub Actions / releases) | severity critical | ai-software | VULN-TRIVY-CVE-2026-33634 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774051200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "09c973cf-3563-5520-8c58-b7d991013813",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-4747",
+    "to_ids": false,
+    "comment": "FreeBSD NFS RPCSEC_GSS stack overflow leading to remote root | FreeBSD kernel (NFS server, RPCSEC_GSS) (Operating system) | severity high | ai-discovered | VULN-FREEBSD-CVE-2026-4747 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774483200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-discovered\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "853a1943-cb52-520b-88b7-68ee4fff0560",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-2275",
+    "to_ids": false,
+    "comment": "CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable | crewai (PyPI) | severity critical | ai-software | VULN-CREWAI-CVE-2026-2275 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774828800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "abfb68ab-0b9a-5b1c-99c2-f1ae3442ed72",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-2285",
+    "to_ids": false,
+    "comment": "CrewAI JSON loader arbitrary local file read | crewai (PyPI) | severity high | ai-software | VULN-CREWAI-CVE-2026-2285 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774828800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4907f71e-b6c7-5c84-b5d7-a66117667a9a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-2286",
+    "to_ids": false,
+    "comment": "CrewAI RAG tool server-side request forgery | crewai (PyPI) | severity critical | ai-software | VULN-CREWAI-CVE-2026-2286 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774828800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4c142760-c48b-519c-8edc-55ed3db7d192",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-2287",
+    "to_ids": false,
+    "comment": "CrewAI does not re-check Docker at runtime before falling back to the sandbox | crewai (PyPI) | severity critical | ai-software | VULN-CREWAI-CVE-2026-2287 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774828800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "35afc69f-c2e1-56ae-95cd-5b33d83a3ad2",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-33032",
+    "to_ids": false,
+    "comment": "nginx-ui MCP integration exposed without authentication | nginx-ui (Go) | severity critical | ai-software | VULN-NGINX-UI-CVE-2026-33032 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774828800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2b86a893-73d9-5438-851a-2f3a95ffdf0f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-h6c2-x2m2-mwhf",
+    "to_ids": false,
+    "comment": "nginx-ui MCP integration exposed without authentication | nginx-ui (Go) | severity critical | ai-software | VULN-NGINX-UI-CVE-2026-33032 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1774828800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4b46595c-701b-553a-813e-bb6f732ee982",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-40217",
+    "to_ids": false,
+    "comment": "LiteLLM guardrail tester sandbox escape to code execution | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-CVE-2026-40217 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1775779200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8d50b1cd-ef1c-51c6-9488-44c16f3a8d7c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-wxxx-gvqv-xp7p",
+    "to_ids": false,
+    "comment": "LiteLLM guardrail tester sandbox escape to code execution | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-CVE-2026-40217 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1775779200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1eaa7528-e73d-5dbe-83f5-ead012c5e6c1",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "PYSEC-2026-2601",
+    "to_ids": false,
+    "comment": "LiteLLM guardrail tester sandbox escape to code execution | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-CVE-2026-40217 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1775779200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8d601337-0789-558b-930c-119c4b80ae60",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-30623",
+    "to_ids": false,
+    "comment": "MCP STDIO configuration command injection across AI frameworks | mcp-stdio-transport (multi) | severity unrated | ai-software | VULN-MCP-STDIO-OX-2026 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1776211200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "83ae94a1-09dd-5aa2-92d6-16ef2526f64f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-30615",
+    "to_ids": false,
+    "comment": "MCP STDIO configuration command injection across AI frameworks | mcp-stdio-transport (multi) | severity unrated | ai-software | VULN-MCP-STDIO-OX-2026 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1776211200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c5b6ec63-5093-5f85-bcc4-877ff224e3de",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-25592",
+    "to_ids": false,
+    "comment": "Semantic Kernel SessionsPythonPlugin arbitrary file access | Microsoft.SemanticKernel (NuGet) | severity unrated | ai-software | VULN-SK-CVE-2026-25592 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778112000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b35f4cf6-3a0b-586d-a3b3-0b097f18469d",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-26030",
+    "to_ids": false,
+    "comment": "Semantic Kernel In-Memory Vector Store filter injection to RCE | semantic-kernel (PyPI) | severity unrated | ai-software | VULN-SK-CVE-2026-26030 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778112000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "27cc717c-bb8e-5991-88db-87391a6f7e51",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-42208",
+    "to_ids": false,
+    "comment": "LiteLLM proxy SQL injection via authorization header | litellm (PyPI) | severity critical | ai-software | VULN-LITELLM-CVE-2026-42208 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778198400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "779de050-c1a6-59e6-b098-0d65ee4961ae",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-r75f-5x8p-qvmc",
+    "to_ids": false,
+    "comment": "LiteLLM proxy SQL injection via authorization header | litellm (PyPI) | severity critical | ai-software | VULN-LITELLM-CVE-2026-42208 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778198400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1728d1ba-30b1-5698-b25c-8764fa0a81cc",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-42271",
+    "to_ids": false,
+    "comment": "LiteLLM proxy command injection in two endpoints | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-CVE-2026-42271 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778198400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "baee778b-a9a2-52c1-8a40-85b6b4d469d2",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-v4p8-mg3p-g94g",
+    "to_ids": false,
+    "comment": "LiteLLM proxy command injection in two endpoints | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-CVE-2026-42271 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778198400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1a38b1aa-b618-5e30-a4b4-b457c18608f5",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-13341",
+    "to_ids": false,
+    "comment": "Kong Konnect MCP server: stored prompt injection and credential exposure via untrusted analytics data | mcp-konnect (GitHub) | severity high | ai-software | VULN-KONG-KONNECT-MCP-CVE-2026-13341 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778803200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "78536fd5-78fe-5289-8f78-96b547181c4a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-7767-3m3w-2p44",
+    "to_ids": false,
+    "comment": "Kong Konnect MCP server: stored prompt injection and credential exposure via untrusted analytics data | mcp-konnect (GitHub) | severity high | ai-software | VULN-KONG-KONNECT-MCP-CVE-2026-13341 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1778803200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7928ab73-8c5a-545e-b8e8-486ccc081f56",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-48710",
+    "to_ids": false,
+    "comment": "Starlette Host header desynchronises request.url from the routed path (BadHost) | starlette (PyPI) | severity medium | ai-software | VULN-STARLETTE-CVE-2026-48710 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1779753600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "dbe331ab-0c08-53b5-a74a-01d0a12713e6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-86qp-5c8j-p5mr",
+    "to_ids": false,
+    "comment": "Starlette Host header desynchronises request.url from the routed path (BadHost) | starlette (PyPI) | severity medium | ai-software | VULN-STARLETTE-CVE-2026-48710 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1779753600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2074abb3-cbba-5d41-8268-e946c9934978",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-mcj4-mphf-j9ff",
+    "to_ids": false,
+    "comment": "Trivy Crafted OCI Artifact Path Traversal | github.com/aquasecurity/trivy (Go) | severity high | ai-software | VULN-TRIVY-GHSA-MCJ4 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1781481600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "249be243-213b-552c-855b-34502a558237",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-52910",
+    "to_ids": false,
+    "comment": "Linux kernel BPF reuseport cBPF use-after-free, used in a container-escape attempt during LLM-agent-run Apereo CAS intrusions | Linux kernel (Linux) | severity high | exploited-by-ai-agent | VULN-LINUX-KERNEL-CVE-2026-52910 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1781827200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8906f6e7-a62c-51c8-8c16-d52b93ea579e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-gj4p-2qjv-wchv",
+    "to_ids": false,
+    "comment": "Linux kernel BPF reuseport cBPF use-after-free, used in a container-escape attempt during LLM-agent-run Apereo CAS intrusions | Linux kernel (Linux) | severity high | exploited-by-ai-agent | VULN-LINUX-KERNEL-CVE-2026-52910 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1781827200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a16fa8a1-926f-5998-bfba-93170103129f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-12773",
+    "to_ids": false,
+    "comment": "LiteLLM MCP Proxy Improper Authentication | litellm (PyPI) | severity moderate | ai-software | VULN-LITELLM-CVE-2026-12773 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782000000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e24f0f86-cb97-5b35-b8e4-7990da630645",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-4jcj-7x88-m979",
+    "to_ids": false,
+    "comment": "LiteLLM MCP Proxy Improper Authentication | litellm (PyPI) | severity moderate | ai-software | VULN-LITELLM-CVE-2026-12773 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782000000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cf96dbaa-db63-5eee-8260-c030be095b39",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-12957",
+    "to_ids": false,
+    "comment": "Language Servers for AWS (Amazon Q Developer): workspace trust boundary issue lets project config commands run automatically | Language Servers for AWS (Amazon Q Developer IDE plugins) (npm) | severity unrated | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12957 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782172800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "822c6a93-a1fc-5400-88e5-933634f7849d",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-55255",
+    "to_ids": false,
+    "comment": "Langflow /api/v1/responses IDOR runs another user's flow | langflow (PyPI) | severity high | ai-software | VULN-LANGFLOW-CVE-2026-55255 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782172800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "45bb704f-35cc-57d7-b862-1980d2172d23",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-qrpv-q767-xqq2",
+    "to_ids": false,
+    "comment": "Langflow /api/v1/responses IDOR runs another user's flow | langflow (PyPI) | severity high | ai-software | VULN-LANGFLOW-CVE-2026-55255 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782172800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "6dcbff2b-c7f0-5fd4-b010-fe24d62e4f2f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-59821",
+    "to_ids": false,
+    "comment": "LiteLLM Custom Code Guardrails Production Safety-Check Bypass | litellm (PyPI) | severity low | ai-software | VULN-LITELLM-CVE-2026-59821 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782777600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "96f10739-a4f3-50f3-b3c7-e66abbe45adb",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-72m8-9m7m-h278",
+    "to_ids": false,
+    "comment": "LiteLLM Custom Code Guardrails Production Safety-Check Bypass | litellm (PyPI) | severity low | ai-software | VULN-LITELLM-CVE-2026-59821 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782777600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "996f912a-0815-5310-a081-40efb4d3c040",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-59822",
+    "to_ids": false,
+    "comment": "LiteLLM MCP OAuth2 Passthrough Authentication Bypass | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-CVE-2026-59822 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782777600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ebb6dcda-8a60-5216-8af0-e3d692bfa13c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-7488-6r32-c95q",
+    "to_ids": false,
+    "comment": "LiteLLM MCP OAuth2 Passthrough Authentication Bypass | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-CVE-2026-59822 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1782777600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "33bb8e56-147a-51fe-ba11-92551a1945cf",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-77318",
+    "to_ids": false,
+    "comment": "Jupyter MCP Server: unauthenticated /api/connect and /api/stop in standalone HTTP mode | jupyter-mcp-server (PyPI) | severity high | ai-software | VULN-JUPYTER-MCP-CVE-2026-77318 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1783728000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "edce02ce-9351-5e50-a535-b5325a8fbeb5",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-24pw-rf5p-mgp7",
+    "to_ids": false,
+    "comment": "Jupyter MCP Server: unauthenticated /api/connect and /api/stop in standalone HTTP mode | jupyter-mcp-server (PyPI) | severity high | ai-software | VULN-JUPYTER-MCP-CVE-2026-77318 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1783728000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3c94df7e-7084-5768-ba60-6149557b3a11",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-77359",
+    "to_ids": false,
+    "comment": "Jupyter MCP Server: browser DNS rebinding can hijack the Jupyter backend through management routes | jupyter-mcp-server (PyPI) | severity critical | ai-software | VULN-JUPYTER-MCP-CVE-2026-77359 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1783814400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a48e4056-5e52-524f-afdf-d10f2c8545ad",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-9x8x-crjq-g64h",
+    "to_ids": false,
+    "comment": "Jupyter MCP Server: browser DNS rebinding can hijack the Jupyter backend through management routes | jupyter-mcp-server (PyPI) | severity critical | ai-software | VULN-JUPYTER-MCP-CVE-2026-77359 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1783814400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "35c0638a-8b71-5120-ba59-585661b516ec",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-85276",
+    "to_ids": false,
+    "comment": "Braintrust LiteLLM instrumentation records provider credentials in trace metadata | braintrust (PyPI) | severity high | ai-software | VULN-BRAINTRUST-CVE-2026-85276 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784246400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "6c76c787-9203-57ee-b218-3b990924308a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-xwg7-7579-vg67",
+    "to_ids": false,
+    "comment": "Braintrust LiteLLM instrumentation records provider credentials in trace metadata | braintrust (PyPI) | severity high | ai-software | VULN-BRAINTRUST-CVE-2026-85276 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784246400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9cb4fea5-7cfa-55d5-95dc-41282c87599d",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-9198",
+    "to_ids": false,
+    "comment": "IBM Langflow OSS auto_login and validate/code chain to unauthenticated code execution | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2026-9198 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784246400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "71c20836-6413-5641-903c-6715525ae91a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-85735",
+    "to_ids": false,
+    "comment": "mcp-shell-server allowlisted git runs arbitrary commands through unfiltered git -c config keys | mcp-shell-server (PyPI) | severity unrated | ai-software | VULN-MCP-SHELL-SERVER-CVE-2026-85735 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784332800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ad88c81a-014c-54e7-a6e9-f533fc6d6054",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-56qh-7rgp-wfgr",
+    "to_ids": false,
+    "comment": "mcp-shell-server allowlisted git runs arbitrary commands through unfiltered git -c config keys | mcp-shell-server (PyPI) | severity unrated | ai-software | VULN-MCP-SHELL-SERVER-CVE-2026-85735 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784332800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5ddda98a-f263-5d2f-ad90-9112db05a9e1",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-95854",
+    "to_ids": false,
+    "comment": "CircleCI MCP server destructive tools lack destructiveHint annotations | @circleci/mcp-server-circleci (npm) | severity moderate | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95854 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784505600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "aec1dcb5-fa6f-51d2-95e2-ce2a71227ae9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-8xjg-jpfh-5257",
+    "to_ids": false,
+    "comment": "CircleCI MCP server destructive tools lack destructiveHint annotations | @circleci/mcp-server-circleci (npm) | severity moderate | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95854 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784505600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c28d0beb-8f9c-5033-b2b7-9fe300726471",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-92x9-889m-jgmw",
+    "to_ids": false,
+    "comment": "Malicious LiteLLM PyPI releases 1.82.7 and 1.82.8 | litellm (PyPI) | severity malware | ai-software | VULN-LITELLM-MALWARE-2026 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784592000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "99d65324-913a-5453-9ef1-06c4c172252e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "MAL-2026-2144",
+    "to_ids": false,
+    "comment": "Malicious LiteLLM PyPI releases 1.82.7 and 1.82.8 | litellm (PyPI) | severity malware | ai-software | VULN-LITELLM-MALWARE-2026 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784592000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f32d5a4d-5390-5cb4-a6b5-5fb7473a7c8c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-95855",
+    "to_ids": false,
+    "comment": "CircleCI MCP server DNS rebinding lets a web page call tools with the server-held token | @circleci/mcp-server-circleci (npm) | severity high | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95855 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784678400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "49875068-0b96-58e7-8627-d1ab7a8af391",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-jwj7-74jh-p5c4",
+    "to_ids": false,
+    "comment": "CircleCI MCP server DNS rebinding lets a web page call tools with the server-held token | @circleci/mcp-server-circleci (npm) | severity high | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95855 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784678400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "101aae0c-b954-5292-89d9-81942dd08871",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-95856",
+    "to_ids": false,
+    "comment": "CircleCI MCP server unauthenticated command injection in run_evaluation_tests | @circleci/mcp-server-circleci (npm) | severity critical | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95856 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784678400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "15c955d9-5543-586c-a56f-f464a4a27cde",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-m9x7-h9px-p447",
+    "to_ids": false,
+    "comment": "CircleCI MCP server unauthenticated command injection in run_evaluation_tests | @circleci/mcp-server-circleci (npm) | severity critical | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95856 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1784678400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "df9a76a8-fd94-50c6-af5a-6cc1a90d1f6d",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-87001",
+    "to_ids": false,
+    "comment": "OpenLore spec-generation writer path traversal via unsanitized LLM-derived domain field | openlore (npm) | severity moderate | ai-software | VULN-OPENLORE-CVE-2026-87001 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1785628800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "42036f59-499a-58db-8031-c2b700783e16",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-5j8x-q7q6-58j5",
+    "to_ids": false,
+    "comment": "OpenLore spec-generation writer path traversal via unsanitized LLM-derived domain field | openlore (npm) | severity moderate | ai-software | VULN-OPENLORE-CVE-2026-87001 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1785628800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "21668f08-59c8-56a9-a434-aa6c8467725d",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-95857",
+    "to_ids": false,
+    "comment": "CircleCI MCP server path traversal and arbitrary file write through outputDir | @circleci/mcp-server-circleci (npm) | severity high | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95857 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1786060800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cf6bfc1c-5407-5e3e-906a-cb900263a82b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-4pxc-9x5p-39fc",
+    "to_ids": false,
+    "comment": "CircleCI MCP server path traversal and arbitrary file write through outputDir | @circleci/mcp-server-circleci (npm) | severity high | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95857 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1786060800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0ae00ff1-22cc-5a3e-adac-d8bb5a8ab3ec",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-95858",
+    "to_ids": false,
+    "comment": "CircleCI MCP server remote transport serves unauthenticated non-browser clients in shared-token mode | @circleci/mcp-server-circleci (npm) | severity critical | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95858 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1786320000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bd00f888-7817-54b4-8f16-f079a7a96c61",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-xv5j-cwgj-22r4",
+    "to_ids": false,
+    "comment": "CircleCI MCP server remote transport serves unauthenticated non-browser clients in shared-token mode | @circleci/mcp-server-circleci (npm) | severity critical | ai-software | VULN-CIRCLECI-MCP-CVE-2026-95858 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1786320000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3cf6e500-6e42-5232-a010-cd8a4f3b4c22",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-64849",
+    "to_ids": false,
+    "comment": "MLflow webhook test endpoint follows redirects past URL validation (SSRF) | mlflow (PyPI) | severity critical | ai-software | VULN-MLFLOW-CVE-2026-64849 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1786924800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b8362437-34eb-5d7a-894b-0d16c7bc6382",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-7gwp-5pfp-969j",
+    "to_ids": false,
+    "comment": "MLflow webhook test endpoint follows redirects past URL validation (SSRF) | mlflow (PyPI) | severity critical | ai-software | VULN-MLFLOW-CVE-2026-64849 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1786924800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f0b8fb70-d307-5b05-a215-4c8c19bcc672",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-137189",
+    "to_ids": false,
+    "comment": "Jupyter MCP Server: Host-header spoof bypasses localhost-only management-route check (bypass of CVE-2026-77359 fix) | jupyter-mcp-server (PyPI) | severity critical | ai-software | VULN-JUPYTER-MCP-CVE-2026-137189 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1788220800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cfe0bc1d-c4c0-5648-beb6-2b630cd6427f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-f8rf-rcrx-h6r9",
+    "to_ids": false,
+    "comment": "Jupyter MCP Server: Host-header spoof bypasses localhost-only management-route check (bypass of CVE-2026-77359 fix) | jupyter-mcp-server (PyPI) | severity critical | ai-software | VULN-JUPYTER-MCP-CVE-2026-137189 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1788220800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3f3e9887-af3f-5cd6-8145-428fe3f9e2e5",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-78501",
+    "to_ids": false,
+    "comment": "Microsoft 365 Copilot Business Chat information disclosure (ReLeak chain 3: code-interpreter sandbox egress) | Microsoft 365 Copilot Business Chat (SaaS) | severity high | ai-software | VULN-M365-COPILOT-CVE-2026-78501 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1789603200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c064a2c7-548e-50fc-9dff-83eda9d50597",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-116686",
+    "to_ids": false,
+    "comment": "MCP Python SDK client fetches server-chosen $ref URLs when validating tool outputSchema | mcp (PyPI) | severity moderate | ai-software | VULN-MCP-PYTHON-SDK-CVE-2026-116686 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790553600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "72878e69-420a-52e4-b091-673da0885eed",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-rwrf-2pqf-9j8j",
+    "to_ids": false,
+    "comment": "MCP Python SDK client fetches server-chosen $ref URLs when validating tool outputSchema | mcp (PyPI) | severity moderate | ai-software | VULN-MCP-PYTHON-SDK-CVE-2026-116686 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790553600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bd242324-57bf-5c22-8fe5-319d766e443f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-pvf2-6h4x-r24j",
+    "to_ids": false,
+    "comment": "WhoDB read-only mode and MCP write-approval gate bypassed by SELECT ... INTO | github.com/clidey/whodb (Go) | severity moderate | ai-software | VULN-WHODB-GHSA-PVF2-6H4X-R24J | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790726400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c3b4f856-2bca-5ddc-8232-d7b06cca7ba3",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-102489",
+    "to_ids": false,
+    "comment": "Zammad session hijack leading to code execution | zammad (Application) | severity critical | exploited-by-ai-agent | VULN-ZAMMAD-CVE-2026-102489 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790726400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e21b13b5-bbca-53bb-bc60-1d612b057149",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-102490",
+    "to_ids": false,
+    "comment": "Zammad packaged builds allow local escalation to root | zammad (DEB/RPM packages) (Application) | severity high | exploited-by-ai-agent | VULN-ZAMMAD-CVE-2026-102490 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790726400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "6450fe42-4c6e-57c1-b5da-a133180ddc76",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-149207",
+    "to_ids": false,
+    "comment": "@platformatic/mcp OAuth access-token leak via unvalidated redirect_uri | @platformatic/mcp (npm) | severity high | ai-software | VULN-PLATFORMATIC-MCP-CVE-2026-149207 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1791331200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "471addfa-04e8-5c66-8f46-376ddfa4f354",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3gq7-wc7v-hqjg",
+    "to_ids": false,
+    "comment": "@platformatic/mcp OAuth access-token leak via unvalidated redirect_uri | @platformatic/mcp (npm) | severity high | ai-software | VULN-PLATFORMATIC-MCP-CVE-2026-149207 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1791331200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8e207ad3-991a-5521-9afa-21500d3f85b2",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-2895-p8wj-5w38",
+    "to_ids": false,
+    "comment": "@platformatic/mcp OAuth access-token leak via unvalidated redirect_uri | @platformatic/mcp (npm) | severity high | ai-software | VULN-PLATFORMATIC-MCP-CVE-2026-149207 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1791331200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f10033f3-c454-53d1-b491-d5717fb622bd",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-5j9w-g9rp-853h",
+    "to_ids": false,
+    "comment": "Convex Agent listThreadsByUserId can return other users' threads via vulnerable convex-helpers | @convex-dev/agent (npm) | severity moderate | ai-software | VULN-CONVEX-AGENT-GHSA-5J9W-G9RP-853H | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1791849600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5199f096-f32f-576c-8948-9793a8ec6159",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-29cg-fqrc-crv9",
+    "to_ids": false,
+    "comment": "Convex AI Budget paginate can return budgets of other dimensions via vulnerable convex-helpers | @convex-dev/ai-budget (npm) | severity moderate | ai-software | VULN-CONVEX-AI-BUDGET-GHSA-29CG-FQRC-CRV9 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1791849600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "d145d29c-f20e-5235-be93-46d62cc1ed77",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-w3hm-8cw7-hgv5",
+    "to_ids": false,
+    "comment": "Convex RAG list/listChunks can return other namespaces' entries and chunk text via vulnerable convex-helpers | @convex-dev/rag (npm) | severity high | ai-software | VULN-CONVEX-RAG-GHSA-W3HM-8CW7-HGV5 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1791849600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "684cff57-05d1-5a0c-bdeb-f4fddd2dc1e6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-103572",
+    "to_ids": false,
+    "comment": "Visual Studio Copilot (and SSMS): filename check bypass on MCP/config files leads to RCE via prompt injection | Microsoft Visual Studio (Copilot) / SQL Server Management Studio (Microsoft) | severity high | ai-software | VULN-VISUAL-STUDIO-COPILOT-CVE-2026-103572 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1791849600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "619b21e7-4b73-5a0b-8803-82260eed94fa",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-q978-78c7-phqw",
+    "to_ids": false,
+    "comment": "MCP Inspector: remote MCP server can run code via OAuth authorization URL (PowerShell subexpression injection on Windows/WSL) | @modelcontextprotocol/inspector (npm) | severity high | ai-software | VULN-MCP-INSPECTOR-GHSA-Q978-78C7-PHQW | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1792540800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "74a15b86-662f-571a-a826-a7e74cc56611",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-115413",
+    "to_ids": false,
+    "comment": "AWS API MCP Server: OAuth mode skips token audience validation | awslabs.aws-api-mcp-server (PyPI) | severity high | ai-software | VULN-AWSLABS-API-MCP-CVE-2026-115413 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793059200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "6644a1ca-5a58-5657-897a-1e2dcf7ae19f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-4prq-p2x5-w9fh",
+    "to_ids": false,
+    "comment": "AWS API MCP Server: OAuth mode skips token audience validation | awslabs.aws-api-mcp-server (PyPI) | severity high | ai-software | VULN-AWSLABS-API-MCP-CVE-2026-115413 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793059200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9385e9fe-a55c-5160-9adb-043a920e35da",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-145672",
+    "to_ids": false,
+    "comment": "LiteLLM Enterprise proxy: unauthenticated local file read leaks master key and provider keys | litellm (PyPI) | severity critical | ai-software | VULN-LITELLM-CVE-2026-145672 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793059200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ead7855e-4d65-5c40-9d11-1b22d15a2a98",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-w4c7-34wj-hqm8",
+    "to_ids": false,
+    "comment": "LiteLLM Enterprise proxy: unauthenticated local file read leaks master key and provider keys | litellm (PyPI) | severity critical | ai-software | VULN-LITELLM-CVE-2026-145672 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793059200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e2288429-9f3a-564b-a34e-00677986e857",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-qwjr-vrvc-999g",
+    "to_ids": false,
+    "comment": "LiteLLM Enterprise proxy: unauthenticated local file read leaks master key and provider keys | litellm (PyPI) | severity critical | ai-software | VULN-LITELLM-CVE-2026-145672 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793059200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "207ad9a1-f78d-5811-a20e-669295bcf83b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-110186",
+    "to_ids": false,
+    "comment": "Langflow OSS: unauthenticated code execution via improper control of code generation | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2026-110186 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793145600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "82954d6b-06e3-5e2e-add0-675bdfe60743",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-110192",
+    "to_ids": false,
+    "comment": "Langflow OSS: exposure of insufficiently protected credentials | langflow (PyPI) | severity moderate | ai-software | VULN-LANGFLOW-CVE-2026-110192 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793145600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "52555f77-3903-5dcf-bfd8-8defd50ce4cb",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-110193",
+    "to_ids": false,
+    "comment": "Langflow OSS: Agentic Assistant can generate component code that runs OS commands | langflow (PyPI) | severity high | ai-software | VULN-LANGFLOW-CVE-2026-110193 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793145600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4b89face-e214-5cb6-ba5e-5b89d96e9716",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-93680",
+    "to_ids": false,
+    "comment": "Langflow OSS: unauthenticated authentication bypass | langflow (PyPI) | severity critical | ai-software | VULN-LANGFLOW-CVE-2026-93680 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793145600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "792fe030-2b3a-5fd7-8026-554bccb1fb3c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-119025",
+    "to_ids": false,
+    "comment": "open (npm) OS command injection on Windows/WSL, reaching MCP Inspector and opencode | open (npm); @modelcontextprotocol/inspector; opencode-ai (npm) | severity high | ai-software | VULN-OPEN-NPM-CVE-2026-119025 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793232000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "26ddc677-133c-5932-b9af-690ec8183e0f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-jgwm-4pmq-r4w4",
+    "to_ids": false,
+    "comment": "open (npm) OS command injection on Windows/WSL, reaching MCP Inspector and opencode | open (npm); @modelcontextprotocol/inspector; opencode-ai (npm) | severity high | ai-software | VULN-OPEN-NPM-CVE-2026-119025 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793232000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2f7999f4-1fb2-56ad-8ab5-772b5d79aacb",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-102895",
+    "to_ids": false,
+    "comment": "GPUStack: authentication bypass via trusted loopback source grants unauthenticated admin (exploited) | gpustack (PyPI) | severity critical | ai-software | VULN-GPUSTACK-CVE-2026-102895 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793750400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2a8f522d-6e27-51c8-8b0a-70b4c0016712",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-gj9m-f8ph-pmhr",
+    "to_ids": false,
+    "comment": "GPUStack: authentication bypass via trusted loopback source grants unauthenticated admin (exploited) | gpustack (PyPI) | severity critical | ai-software | VULN-GPUSTACK-CVE-2026-102895 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793750400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b32a803a-900b-5682-a647-882add5531e8",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-87008",
+    "to_ids": false,
+    "comment": "Code Graph RAG: structural_search/structural_replace follow out-of-root symlinks | code-graph-rag (PyPI) | severity high | ai-software | VULN-CODE-GRAPH-RAG-CVE-2026-87008 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793836800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "62460c2d-10fb-52a8-9b8e-36592e790012",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-85gg-2gfq-q95m",
+    "to_ids": false,
+    "comment": "Code Graph RAG: structural_search/structural_replace follow out-of-root symlinks | code-graph-rag (PyPI) | severity high | ai-software | VULN-CODE-GRAPH-RAG-CVE-2026-87008 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1793836800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "018dca7a-6a0d-5de7-83fc-0accff552883",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-136620",
+    "to_ids": false,
+    "comment": "pain001-mcp commit_payment_batch writes to any path behind a self-issued confirmation token | pain001-mcp (PyPI) | severity high | ai-software | VULN-PAIN001-MCP-CVE-2026-136620 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794009600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a660f1c7-bca7-5421-ae06-c619cff5f5d9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-r4x8-fc29-xm5r",
+    "to_ids": false,
+    "comment": "pain001-mcp commit_payment_batch writes to any path behind a self-issued confirmation token | pain001-mcp (PyPI) | severity high | ai-software | VULN-PAIN001-MCP-CVE-2026-136620 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794009600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3ba75d6d-156f-544f-88e2-3aa8458cf68c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-hqw7-q8v2-pq3m",
+    "to_ids": false,
+    "comment": "pain001-mcp commit_payment_batch writes to any path behind a self-issued confirmation token | pain001-mcp (PyPI) | severity high | ai-software | VULN-PAIN001-MCP-CVE-2026-136620 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794009600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2e413a2b-a5e6-53c5-9dcf-0c4544ccc134",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-92544",
+    "to_ids": false,
+    "comment": "Kong AI Gateway / Gateway Enterprise SQL injection via model name in LLM usage counters | Kong Gateway Enterprise / Kong AI Gateway (Application) | severity high | ai-software | VULN-KONG-AI-GATEWAY-CVE-2026-92544 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794268800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "88ef118c-28dd-5f81-825e-7fd77bdb68e4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-120779",
+    "to_ids": false,
+    "comment": "VS Code: malicious MCP server elicitation message rendered as a runnable command link | Visual Studio Code (Application) | severity high | ai-software | VULN-VSCODE-CVE-2026-120779 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794268800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "057e7788-c4f7-589b-bdb9-cd7ebafee88c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-66hq-jw93-462h",
+    "to_ids": false,
+    "comment": "VS Code: malicious MCP server elicitation message rendered as a runnable command link | Visual Studio Code (Application) | severity high | ai-software | VULN-VSCODE-CVE-2026-120779 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794268800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7bb5b6b1-87d0-5fe8-9474-76a0eeef874f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3rxj-6jhw-qfv7",
+    "to_ids": false,
+    "comment": "mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and IPv4-translated addresses as public | mcp-server-fetch (PyPI) | severity low | ai-software | VULN-MCP-SERVER-FETCH-GHSA-3RXJ-6JHW-QFV7 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794355200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0025992f-72f7-5977-b6ab-6ca914a98c24",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-134492",
+    "to_ids": false,
+    "comment": "mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and IPv4-translated addresses as public | mcp-server-fetch (PyPI) | severity low | ai-software | VULN-MCP-SERVER-FETCH-GHSA-3RXJ-6JHW-QFV7 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794355200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "25deb47c-9b8f-52b5-a59f-af40d4d973d5",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-gx2g-3pch-43q5",
+    "to_ids": false,
+    "comment": "bagel-mcp: unsandboxed DuckDB SQL (file read/write, SSRF) and rsync option injection | bagel-mcp (PyPI) | severity critical | ai-software | VULN-BAGEL-MCP-GHSA-GX2G-3PCH-43Q5 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794700800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c4e73f87-e3e0-5f82-8d2f-f6ba32ff36b5",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-126816",
+    "to_ids": false,
+    "comment": "AWS Pricing MCP Server: path traversal and arbitrary write in a read-only-annotated report tool | awslabs.aws-pricing-mcp-server (PyPI) | severity moderate | ai-software | VULN-AWSLABS-PRICING-MCP-CVE-2026-126816 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794787200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2cd36019-2088-54a0-928d-520fb20ee1cd",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-mqm3-w68j-75mw",
+    "to_ids": false,
+    "comment": "AWS Pricing MCP Server: path traversal and arbitrary write in a read-only-annotated report tool | awslabs.aws-pricing-mcp-server (PyPI) | severity moderate | ai-software | VULN-AWSLABS-PRICING-MCP-CVE-2026-126816 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794787200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "36cecbc6-1898-5acd-a557-f56ff781c267",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-132260",
+    "to_ids": false,
+    "comment": "AutoGPT Platform: E2B code-execution blocks leave sandboxes running on the shared operator credential | autogpt-platform-beta (GitHub) | severity moderate | ai-software | VULN-AUTOGPT-CVE-2026-132260 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794873600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ce782a60-073b-5e36-b48c-32802a6f89cd",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6jc8-g72m-gf95",
+    "to_ids": false,
+    "comment": "AutoGPT Platform: E2B code-execution blocks leave sandboxes running on the shared operator credential | autogpt-platform-beta (GitHub) | severity moderate | ai-software | VULN-AUTOGPT-CVE-2026-132260 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794873600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0f74fb8f-fc88-5ced-a671-2da45092c895",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-62964",
+    "to_ids": false,
+    "comment": "Gortex: write_file/edit_file/move_inline MCP tools escape repository confinement (arbitrary file write) | github.com/zzet/gortex (Go) | severity high | ai-software | VULN-GORTEX-CVE-2026-62964 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794960000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1b054a37-621e-5005-a88a-af5e00307667",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-w42c-h7hr-f67p",
+    "to_ids": false,
+    "comment": "Gortex: write_file/edit_file/move_inline MCP tools escape repository confinement (arbitrary file write) | github.com/zzet/gortex (Go) | severity high | ai-software | VULN-GORTEX-CVE-2026-62964 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794960000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0b46ff75-bd86-50d7-94fe-6ef9cb73a3e7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-133968",
+    "to_ids": false,
+    "comment": "MONAI Label path traversal in datastore upload endpoints (arbitrary file write), found and exploited by attacker AI agents | monailabel (PyPI) | severity critical | ai-discovered | VULN-MONAILABEL-GHSA-QC22-RMGC-VG94 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794960000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-discovered\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "d99ad726-3bb8-5f6e-9ec2-2137ba3f65c4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-qc22-rmgc-vg94",
+    "to_ids": false,
+    "comment": "MONAI Label path traversal in datastore upload endpoints (arbitrary file write), found and exploited by attacker AI agents | monailabel (PyPI) | severity critical | ai-discovered | VULN-MONAILABEL-GHSA-QC22-RMGC-VG94 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1794960000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-discovered\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c38160ab-f680-54e2-8692-4e193576b93a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-63129",
+    "to_ids": false,
+    "comment": "mssql-mcp: SQL injection in write tools via unparameterized table names and WHERE clauses | @connorbritain/mssql-mcp-core (+ -reader, -server, -writer) (npm) | severity high | ai-software | VULN-MSSQL-MCP-CVE-2026-63129 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795046400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "25cb9ae8-38e0-5bce-80a1-2dcab4dbec94",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-2m9m-6cr5-9x25",
+    "to_ids": false,
+    "comment": "mssql-mcp: SQL injection in write tools via unparameterized table names and WHERE clauses | @connorbritain/mssql-mcp-core (+ -reader, -server, -writer) (npm) | severity high | ai-software | VULN-MSSQL-MCP-CVE-2026-63129 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795046400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "48d46fab-75e4-50af-a574-daddad4a3f85",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-77283",
+    "to_ids": false,
+    "comment": "obsidian-sync-mcp: missing Host/Origin validation allows DNS-rebinding control of the vault (no-auth mode) | obsidian-sync-mcp (npm) | severity high | ai-software | VULN-OBSIDIAN-SYNC-MCP-CVE-2026-77283 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795046400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f4bb6273-513e-52ca-817f-3279abccf2a3",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-mx6p-3fg7-v6pj",
+    "to_ids": false,
+    "comment": "obsidian-sync-mcp: missing Host/Origin validation allows DNS-rebinding control of the vault (no-auth mode) | obsidian-sync-mcp (npm) | severity high | ai-software | VULN-OBSIDIAN-SYNC-MCP-CVE-2026-77283 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795046400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8d0b11b2-6517-5d42-ae27-f6880f87bb2f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-134817",
+    "to_ids": false,
+    "comment": "mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host | mcp-server-kubernetes (npm) | severity high | ai-software | VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795305600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f70f8841-fad6-58bf-a269-fbbd357a9d81",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-135614",
+    "to_ids": false,
+    "comment": "Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent | awslabs.ecs-mcp-server (PyPI) | severity medium | ai-software | VULN-AWSLABS-ECS-MCP-CVE-2026-135614 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795478400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "559777db-7172-5854-a421-4280dd182627",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-ppc7-5jf2-gcfc",
+    "to_ids": false,
+    "comment": "Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent | awslabs.ecs-mcp-server (PyPI) | severity medium | ai-software | VULN-AWSLABS-ECS-MCP-CVE-2026-135614 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795478400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e45122ac-81f5-5acf-8708-0b322ce99a73",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-136630",
+    "to_ids": false,
+    "comment": "Electerm MCP Server widget: missing Host/Origin validation enables DNS-rebinding RCE | electerm (npm) | severity high | ai-software | VULN-ELECTERM-MCP-CVE-2026-136630 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795564800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b059529f-8e20-5a4b-ae47-51b07bbcde22",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-45rj-2wq9-r9mr",
+    "to_ids": false,
+    "comment": "Electerm MCP Server widget: missing Host/Origin validation enables DNS-rebinding RCE | electerm (npm) | severity high | ai-software | VULN-ELECTERM-MCP-CVE-2026-136630 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795564800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "71899abb-e45b-5aff-84e7-e5773197be01",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-138026",
+    "to_ids": false,
+    "comment": "Crypto APIs MCP servers: no authentication in Streamable HTTP mode, operator API key usable by anyone | @cryptoapis-io/mcp-* (14 packages) (npm) | severity high | ai-software | VULN-CRYPTOAPIS-MCP-CVE-2026-138026 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "d5ae205e-fc91-56bd-915a-23db1aad048a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-ch93-chgh-635m",
+    "to_ids": false,
+    "comment": "Crypto APIs MCP servers: no authentication in Streamable HTTP mode, operator API key usable by anyone | @cryptoapis-io/mcp-* (14 packages) (npm) | severity high | ai-software | VULN-CRYPTOAPIS-MCP-CVE-2026-138026 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "d6f2a8ff-d89e-509d-aa21-28d4c20d3cb4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-mhj6-wq83-cqf5",
+    "to_ids": false,
+    "comment": "Crypto APIs MCP servers: no authentication in Streamable HTTP mode, operator API key usable by anyone | @cryptoapis-io/mcp-* (14 packages) (npm) | severity high | ai-software | VULN-CRYPTOAPIS-MCP-CVE-2026-138026 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "eec7cf5b-138d-5aee-b841-180643bca915",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-g7v6-hfx3-8rv6",
+    "to_ids": false,
+    "comment": "mcp-server-fetch: incomplete robots.txt fix misses backslash and path-parameter spellings | mcp-server-fetch (PyPI) | severity low | ai-software | VULN-MCP-SERVER-FETCH-GHSA-G7V6-HFX3-8RV6 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "accc697d-1bb0-5a03-9095-4b6b8fa8dff7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3whj-m8jj-x97q",
+    "to_ids": false,
+    "comment": "mcp-server-git: configured --repository root can be retargeted through a .git pointer file | mcp-server-git (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-GIT-GHSA-3WHJ-M8JJ-X97Q | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b79670e9-7f5f-5153-bf6f-840cdaf56586",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-5pwg-5xfw-x322",
+    "to_ids": false,
+    "comment": "mcp-server-git: git_show reads outside --repository after a concurrent alternates rewrite | mcp-server-git (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-GIT-GHSA-5PWG-5XFW-X322 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b4cd64fa-5568-5a27-8ea4-5721eb394e7e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6663-fm5v-gqm5",
+    "to_ids": false,
+    "comment": "mcp-server-git runs programs named by a repository's .git/config through the Git LFS filter | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "751b9938-56bd-5d29-9f2e-1a56f368a9ab",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-f33v-89w7-f9vc",
+    "to_ids": false,
+    "comment": "mcp-server-git: repo_path expands environment variables and errors disclose their values | mcp-server-git (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-GIT-GHSA-F33V-89W7-F9VC | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ce20876d-1b12-5aeb-975e-e5715b17a592",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-qf89-h82f-h5r5",
+    "to_ids": false,
+    "comment": "mcp-server-git: git_merge overwrites ignored local files on a divergent merge commit | mcp-server-git (PyPI) | severity low | ai-software | VULN-MCP-SERVER-GIT-GHSA-QF89-H82F-H5R5 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "549ab27f-3da1-5f9b-97d0-8af9703b7ea6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-wvv2-676g-r57j",
+    "to_ids": false,
+    "comment": "mcp-server-git: git_remote credential redaction bypass exposes host Git credentials | mcp-server-git (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-GIT-GHSA-WVV2-676G-R57J | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cbc7f08e-1ba4-52ff-a4bb-a2bb93b2f905",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-48j5-hj63-c82c",
+    "to_ids": false,
+    "comment": "server-memory: saveGraph temp-file race lets a symlink change permissions of an outside file | @modelcontextprotocol/server-memory (npm) | severity moderate | ai-software | VULN-MCP-SERVER-MEMORY-GHSA-48J5-HJ63-C82C | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5bbc2871-edd9-5031-8e0b-4122d8893874",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-138033",
+    "to_ids": false,
+    "comment": "mcp-video-analyzer SSRF via prompt injection: get_frames fetches loopback, private and metadata addresses | mcp-video-analyzer (GitHub) | severity unrated | ai-software | VULN-MCP-VIDEO-ANALYZER-CVE-2026-138033 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795737600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "6d041a3d-2e14-56e2-9618-08dd5317cffa",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-140097",
+    "to_ids": false,
+    "comment": "Vite dev server vulnerability used to plant the '_sw_rpc' implant that steals AI coding-agent credentials | vite (npm) | severity critical | exploited-by-ai-agent | VULN-VITE-CVE-2026-140097 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795996800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0cd31060-1e79-5ad2-a033-052e51863949",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-p4f5-76q4-ffq7",
+    "to_ids": false,
+    "comment": "Vite dev server vulnerability used to plant the '_sw_rpc' implant that steals AI coding-agent credentials | vite (npm) | severity critical | exploited-by-ai-agent | VULN-VITE-CVE-2026-140097 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1795996800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "78ba094f-0736-51e5-87f7-2186e95285d3",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-9fqx-7xv3-gj58",
+    "to_ids": false,
+    "comment": "ARTEX follows instructions planted in a scanned site and runs them on the operator's server | github.com/Autumn-27/artex (BaaRai fork, Norma agent runtime) (Go) | severity critical | ai-software | VULN-ARTEX-GHSA-9FQX-7XV3-GJ58 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0cf41e60-711a-5670-a667-6478f1d543ce",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "ENDOR-VUL-2026-3011",
+    "to_ids": false,
+    "comment": "ARTEX follows instructions planted in a scanned site and runs them on the operator's server | github.com/Autumn-27/artex (BaaRai fork, Norma agent runtime) (Go) | severity critical | ai-software | VULN-ARTEX-GHSA-9FQX-7XV3-GJ58 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ef0e0361-403c-571a-9c7b-04653699473b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-137931",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: incomplete MCP server consent fingerprint (incomplete fix for CVE-2026-12957) | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137931 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3927ec50-3074-547f-8d43-55c7da88e758",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-g7wj-xm2j-mhq3",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: incomplete MCP server consent fingerprint (incomplete fix for CVE-2026-12957) | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137931 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bdae3295-654f-5409-a13b-0a766fb975f4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-137932",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: incorrect MCP server consent match logic (incomplete fix for CVE-2026-12957) | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137932 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "22b73ef8-2a06-52d7-9140-f3e77c8ec49e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-jx5v-92wj-37jp",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: incorrect MCP server consent match logic (incomplete fix for CVE-2026-12957) | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137932 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "48ecebe2-381f-5049-8fb0-eb8bb6e1d199",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-137933",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: OS command injection in the code review tool | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137933 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9aa4aca6-3ce9-5928-941f-442fcfdc3837",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-x53h-xqf8-8m93",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: OS command injection in the code review tool | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137933 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "67fcdb4e-56fa-5ce3-b3b0-6fde27ae316b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-137934",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: workspace boundary bypass via symlink in the shell command tool | @aws/lsp-codewhisperer / language-servers (npm) | severity moderate | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137934 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b254f8a6-7226-5938-b188-e3e398773868",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-j73h-965f-wh4f",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: workspace boundary bypass via symlink in the shell command tool | @aws/lsp-codewhisperer / language-servers (npm) | severity moderate | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137934 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "70cf7353-4769-55dc-836a-ff755d9fefea",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-137935",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: file creation outside the workspace via dangling symlink (incomplete fix for CVE-2026-12958) | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137935 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f1d2bbab-7f14-579b-8063-581d9f104a40",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-m5cv-9xgc-5v4v",
+    "to_ids": false,
+    "comment": "Language Servers for AWS: file creation outside the workspace via dangling symlink (incomplete fix for CVE-2026-12958) | @aws/lsp-codewhisperer / language-servers (npm) | severity high | ai-software | VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137935 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5e3bbb39-52a4-5068-84d2-f86bbb295cea",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-136998",
+    "to_ids": false,
+    "comment": "Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names | Docker Sandboxes (sbx CLI and sandboxd) (Docker) | severity high | ai-software | VULN-DOCKER-SANDBOXES-CVE-2026-136998 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9152b6bd-9c95-5e3e-9b27-0a73bc55777f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "ENDOR-VUL-2026-21091",
+    "to_ids": false,
+    "comment": "Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names | Docker Sandboxes (sbx CLI and sandboxd) (Docker) | severity high | ai-software | VULN-DOCKER-SANDBOXES-CVE-2026-136998 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796083200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "214b6d1b-5fb1-5dbf-bb4a-4b5a9a22b848",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-76092",
+    "to_ids": false,
+    "comment": "Docker MCP Gateway serves its HTTP MCP endpoints without authentication in container mode | docker/mcp-gateway (Go) | severity critical | ai-software | VULN-DOCKER-MCP-GATEWAY-CVE-2026-76092 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796169600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "afd04f3b-f535-5d90-8312-8753d963f22a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-76094",
+    "to_ids": false,
+    "comment": "Docker MCP Gateway runs MCP server images without signature verification | docker/mcp-gateway (Go) | severity high | ai-software | VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796169600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2ee29cce-eda0-5aa7-8f86-3811e4fce92f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-76099",
+    "to_ids": false,
+    "comment": "Docker MCP Gateway exposes mcp-add and mcp-config-set without an authorization gate | docker/mcp-gateway (Go) | severity critical | ai-software | VULN-DOCKER-MCP-GATEWAY-CVE-2026-76099 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796169600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1a36a72c-6193-576f-a091-bb89be8169ef",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-142216",
+    "to_ids": false,
+    "comment": "gemini-mcp-tool through 1.1.8: model parameter injects Gemini CLI flags (auto-approval) | gemini-mcp-tool (npm) | severity high | ai-software | VULN-GEMINI-MCP-TOOL-CVE-2026-142216 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796169600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b95aacc6-a0d5-50e9-8ce9-7e4177ae45a8",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-144452",
+    "to_ids": false,
+    "comment": "greptimedb-mcp-server: read-only security_gate bypass via comment markers in SQL string literals | greptimedb-mcp-server (PyPI) | severity moderate | ai-software | VULN-GREPTIMEDB-MCP-CVE-2026-144452 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796169600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bb130e00-3aea-52fc-9023-162d9bf915d0",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-v2wh-92mj-qxq7",
+    "to_ids": false,
+    "comment": "greptimedb-mcp-server: read-only security_gate bypass via comment markers in SQL string literals | greptimedb-mcp-server (PyPI) | severity moderate | ai-software | VULN-GREPTIMEDB-MCP-CVE-2026-144452 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796169600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "28ac7815-702a-5dba-8efb-395dc0c8251f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-f634-6rhm-8j48",
+    "to_ids": false,
+    "comment": "greptimedb-mcp-server: read-only security_gate bypass via comment markers in SQL string literals | greptimedb-mcp-server (PyPI) | severity moderate | ai-software | VULN-GREPTIMEDB-MCP-CVE-2026-144452 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796169600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f89298be-b65f-5c95-9ee7-2ccc849b7826",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-142134",
+    "to_ids": false,
+    "comment": "AWS HealthOmics MCP Server: arbitrary code execution in workflow bundle linting | awslabs.aws-healthomics-mcp-server (PyPI) | severity high | ai-software | VULN-AWSLABS-HEALTHOMICS-MCP-CVE-2026-142134 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796256000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "79329da0-4d10-53f1-9a4d-4589bf38d0ca",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-4h8f-6284-fpxp",
+    "to_ids": false,
+    "comment": "AWS HealthOmics MCP Server: arbitrary code execution in workflow bundle linting | awslabs.aws-healthomics-mcp-server (PyPI) | severity high | ai-software | VULN-AWSLABS-HEALTHOMICS-MCP-CVE-2026-142134 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796256000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "be809aa8-233f-538d-a70b-b59985e0af57",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-669j-gr7x-36h5",
+    "to_ids": false,
+    "comment": "server-everything: gzip-file-as-resource memory DoS via one-byte HTTP chunks | @modelcontextprotocol/server-everything (npm) | severity moderate | ai-software | VULN-MCP-SERVER-EVERYTHING-GHSA-669J-GR7X-36H5 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "15efcd0c-84d6-5855-a03e-50a5fdb76b97",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3xw7-4r9f-3qf8",
+    "to_ids": false,
+    "comment": "mcp-server-fetch: small page exhausts memory during HTML-to-Markdown conversion | mcp-server-fetch (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-FETCH-GHSA-3XW7-4R9F-3QF8 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e9f95d37-6ac5-5d6c-abb1-3a56bb263057",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-8hv3-6wmw-hg7m",
+    "to_ids": false,
+    "comment": "mcp-server-fetch: robots.txt User-agent groups cause quadratic memory growth | mcp-server-fetch (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-FETCH-GHSA-8HV3-6WMW-HG7M | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "40cf930c-282c-5c57-a340-df4ff1f29d68",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-ggc4-rvqq-2xjh",
+    "to_ids": false,
+    "comment": "mcp-server-fetch: robots.txt ignored when it starts with a UTF-8 BOM | mcp-server-fetch (PyPI) | severity low | ai-software | VULN-MCP-SERVER-FETCH-GHSA-GGC4-RVQQ-2XJH | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "84987803-9c06-585c-a756-6495048e4de1",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-m4f6-xq5r-g74q",
+    "to_ids": false,
+    "comment": "mcp-server-fetch: punycode charset in Content-Type hangs the server for about 16 minutes | mcp-server-fetch (PyPI) | severity low | ai-software | VULN-MCP-SERVER-FETCH-GHSA-M4F6-XQ5R-G74Q | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e21a0f78-7617-52af-a5c2-bd6374aa798c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6ffx-f875-85xq",
+    "to_ids": false,
+    "comment": "server-filesystem: symlink errors leak existence and real paths of outside files | @modelcontextprotocol/server-filesystem (npm) | severity low | ai-software | VULN-MCP-SERVER-FILESYSTEM-GHSA-6FFX-F875-85XQ | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "35fad0ae-16e1-529d-ae9b-365753fbea39",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-74fx-4rhc-wgcp",
+    "to_ids": false,
+    "comment": "server-filesystem: --read-only-dir bypass on case-insensitive Linux mounts | @modelcontextprotocol/server-filesystem (npm) | severity high | ai-software | VULN-MCP-SERVER-FILESYSTEM-GHSA-74FX-4RHC-WGCP | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f8b27ac6-708a-59f0-863c-7a21ecc816c7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-v9mf-5f74-gfqh",
+    "to_ids": false,
+    "comment": "server-filesystem: non-UTF-8 allowed directory resolves to a sibling symlink | @modelcontextprotocol/server-filesystem (npm) | severity moderate | ai-software | VULN-MCP-SERVER-FILESYSTEM-GHSA-V9MF-5F74-GFQH | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "df96864d-ee7c-5560-849f-e8845305addf",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-wvx6-97c6-mr3g",
+    "to_ids": false,
+    "comment": "server-filesystem: --read-only-dir bypass via move_file and intermediate symlinks | @modelcontextprotocol/server-filesystem (npm) | severity moderate | ai-software | VULN-MCP-SERVER-FILESYSTEM-GHSA-WVX6-97C6-MR3G | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e56e0828-3219-5df1-b895-50b31ba48661",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-xchx-7969-4mm4",
+    "to_ids": false,
+    "comment": "server-filesystem: create_directory NFC-twin symlink race creates dirs in --read-only-dir | @modelcontextprotocol/server-filesystem (npm) | severity moderate | ai-software | VULN-MCP-SERVER-FILESYSTEM-GHSA-XCHX-7969-4MM4 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "15a8d1bf-441a-5d55-a024-9ef7b8c2a15e",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-22r3-h6hh-63g4",
+    "to_ids": false,
+    "comment": "mcp-server-git: index entries under a symlink leak files outside --repository | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-22R3-H6HH-63G4 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4def1c19-de78-5aa6-b669-c3694beafc39",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-33p6-82cm-6c2c",
+    "to_ids": false,
+    "comment": "mcp-server-git executes a nested submodule transport helper through git_add | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-33P6-82CM-6C2C | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "365d2731-444a-5be1-abfb-0951659c5f9b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3r4g-w7c3-fqrx",
+    "to_ids": false,
+    "comment": "mcp-server-git runs a repository's gpg.program through git_merge and git_branch | mcp-server-git (PyPI) | severity critical | ai-software | VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "414fbbed-4ca9-5519-a41a-ea297fe6c165",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6c7c-7g2v-v7qx",
+    "to_ids": false,
+    "comment": "mcp-server-git: submodule index symlink lets git_add overwrite an index outside --repository | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-6C7C-7G2V-V7QX | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "739ac67d-ba77-5c5f-bf4c-3f34e5ce973f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6g9w-qjjm-36hh",
+    "to_ids": false,
+    "comment": "mcp-server-git: --repository refusal errors leak where outside symlinks point | mcp-server-git (PyPI) | severity low | ai-software | VULN-MCP-SERVER-GIT-GHSA-6G9W-QJJM-36HH | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "788e0382-4375-5d3f-9f55-58801cc8774b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-72h3-v69g-xwxj",
+    "to_ids": false,
+    "comment": "mcp-server-git git_add runs submodule filter commands when the gitlink mode is not 160000 | mcp-server-git (PyPI) | severity critical | ai-software | VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5fb94277-3fca-56e0-a372-57341c8a3ddb",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-74v6-p7q4-hj96",
+    "to_ids": false,
+    "comment": "mcp-server-git: concurrent core.worktree rewrite after the check redirects git outside --repository | mcp-server-git (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-GIT-GHSA-74V6-P7Q4-HJ96 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "897c6d6e-b2d2-5540-8c05-6618ba12246c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-9mfh-3wgg-p688",
+    "to_ids": false,
+    "comment": "mcp-server-git: git_merge uncaught StopIteration on a forged tree path (DoS) | mcp-server-git (PyPI) | severity low | ai-software | VULN-MCP-SERVER-GIT-GHSA-9MFH-3WGG-P688 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "64f511fb-5df0-544d-804b-7fb7474d0ef8",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-c3ph-h254-3cg4",
+    "to_ids": false,
+    "comment": "mcp-server-git: hooks symlink exemption lets git_merge write outside --repository | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-C3PH-H254-3CG4 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e453a9eb-9b49-5029-9aa3-f7462e894a1a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-crwj-9h86-9238",
+    "to_ids": false,
+    "comment": "mcp-server-git: an unexpandable sparse index lets submodule filter drivers run | mcp-server-git (PyPI) | severity critical | ai-software | VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "49641649-1c92-5e71-86a0-f2e0e69591cd",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-f3r7-67gq-3pp6",
+    "to_ids": false,
+    "comment": "mcp-server-git: configured repository root can be retargeted through a symlink | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-F3R7-67GQ-3PP6 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c9dbfcf2-86eb-567c-8da3-0ea2c827e570",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-j4hr-p3xr-v32q",
+    "to_ids": false,
+    "comment": "mcp-server-git: config-based hooks (Git 2.54+) run a program on git_status despite hook hardening | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-J4HR-P3XR-V32Q | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "352b43c9-924c-537f-b02c-8af7425e788c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-jc92-w368-24f3",
+    "to_ids": false,
+    "comment": "mcp-server-git: fake Git dir in a clone can set the --repository root to any path | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-JC92-W368-24F3 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4e335563-34a4-5943-9a18-d27f9f12df28",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-m7x8-g56j-mf4q",
+    "to_ids": false,
+    "comment": "mcp-server-git: hard-linked .git/logs/HEAD reflog escapes repository confinement | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-M7X8-G56J-MF4Q | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "14350ef2-2d36-5048-baf8-8d4a184a96a5",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-p8rj-2xm4-cpcj",
+    "to_ids": false,
+    "comment": "mcp-server-git: git_merge deletes uncommitted and ignored files in a submodule it replaces | mcp-server-git (PyPI) | severity low | ai-software | VULN-MCP-SERVER-GIT-GHSA-P8RJ-2XM4-CPCJ | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4d7e71fb-bc7c-5400-b220-68314db3a44c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-pjvq-3c9r-6h2q",
+    "to_ids": false,
+    "comment": "mcp-server-git harden_repo ignores core.worktree, so repository-defined filters run | mcp-server-git (PyPI) | severity critical | ai-software | VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a6835b5e-c81c-51c9-a4a7-2b3db794d6dd",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-q89q-hqvh-9586",
+    "to_ids": false,
+    "comment": "mcp-server-git: core.attributesFile lets a repo leak parts of files outside --repository | mcp-server-git (PyPI) | severity moderate | ai-software | VULN-MCP-SERVER-GIT-GHSA-Q89Q-HQVH-9586 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e9d97430-b7a4-5239-a272-63045ffe66b0",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-v8h9-x96f-6g9w",
+    "to_ids": false,
+    "comment": "mcp-server-git: git_checkout writes outside --repository via .git symlinks into the working tree | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-V8H9-X96F-6G9W | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "58fae4cc-4d83-5ed3-b330-c768c3e2f7a0",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-vv37-2wgg-9rq6",
+    "to_ids": false,
+    "comment": "mcp-server-git: filter defined in an include file created by a git command runs in its child processes | mcp-server-git (PyPI) | severity high | ai-software | VULN-MCP-SERVER-GIT-GHSA-VV37-2WGG-9RQ6 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3dfa3dbe-9715-5239-a728-ff3501fe52db",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-xg98-h8vw-5545",
+    "to_ids": false,
+    "comment": "mcp-server-git checks a bare repository but runs the filter of a hidden .git | mcp-server-git (PyPI) | severity critical | ai-software | VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "3feef2f7-c9bc-5315-a557-3de3adec8d07",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-72p8-6x4x-6673",
+    "to_ids": false,
+    "comment": "server-memory: planted symlink at the memory file leaks its target on save | @modelcontextprotocol/server-memory (npm) | severity moderate | ai-software | VULN-MCP-SERVER-MEMORY-GHSA-72P8-6X4X-6673 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "2f74f6a6-4c8b-549e-a608-686048ea1459",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-8qfg-5898-h84g",
+    "to_ids": false,
+    "comment": "server-memory: refreshLock symlink race touches any file the server user owns | @modelcontextprotocol/server-memory (npm) | severity low | ai-software | VULN-MCP-SERVER-MEMORY-GHSA-8QFG-5898-H84G | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796428800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5aac1adb-a8ad-5290-a105-4727c8f8c015",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-145476",
+    "to_ids": false,
+    "comment": "mcp-atlassian: JQL built by concatenation lets LLM-steered input pull out-of-scope Jira data | mcp-atlassian (PyPI) | severity moderate | ai-software | VULN-MCP-ATLASSIAN-CVE-2026-145476 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796601600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "badf58cd-b672-5e93-8456-487a8e841a93",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-77245",
+    "to_ids": false,
+    "comment": "mcp-atlassian: SSRF via icon_url in Jira tools | mcp-atlassian (PyPI) | severity high | ai-software | VULN-MCP-ATLASSIAN-CVE-2026-77245 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796601600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "238742c9-f0c3-54b1-a788-59680edc1fea",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6rrj-86cw-gg9j",
+    "to_ids": false,
+    "comment": "mcp-atlassian: SSRF via icon_url in Jira tools | mcp-atlassian (PyPI) | severity high | ai-software | VULN-MCP-ATLASSIAN-CVE-2026-77245 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796601600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f80b3342-26c6-59d4-93ee-215890cb0274",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-142748",
+    "to_ids": false,
+    "comment": "ASP.NET runtime compilation unauthenticated RCE (NemesIIS) exploited with the ARTEX agentic framework | .NET Framework 3.5/4.x (ASP.NET on IIS) (Microsoft) | severity critical | exploited-by-ai-agent | VULN-ASPNET-CVE-2026-142748 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796688000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"exploited-by-ai-agent\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "03a7469d-a2fb-5cf0-b9b6-047c3e01a11f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-144435",
+    "to_ids": false,
+    "comment": "F5 AI Guardrails and AI Red Team: SSRF (exploited) | F5 AI Guardrails / F5 AI Red Team (Appliance) | severity unrated | ai-software | VULN-F5-AI-GUARDRAILS-CVE-2026-144435 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796774400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ac243aa8-6216-5c1e-a18e-af0967417ff9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-149103",
+    "to_ids": false,
+    "comment": "MetaMCP: IDOR in tools.getByMcpServerUuid exposes other accounts' MCP server tools | metamcp (GitHub) | severity low | ai-software | VULN-METAMCP-CVE-2026-149103 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796774400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "49175b6f-06cf-5c5f-9afe-d8f506be5493",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-54rp-rrvm-2wh2",
+    "to_ids": false,
+    "comment": "MetaMCP: IDOR in tools.getByMcpServerUuid exposes other accounts' MCP server tools | metamcp (GitHub) | severity low | ai-software | VULN-METAMCP-CVE-2026-149103 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796774400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "64f8b175-91e3-502a-97f7-9abdcdae1ec0",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-149104",
+    "to_ids": false,
+    "comment": "MetaMCP: missing authorization on tRPC logs.get and logs.clear | metamcp (GitHub) | severity moderate | ai-software | VULN-METAMCP-CVE-2026-149104 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796774400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "14b356c0-3bff-5788-bb27-60cdfea8f483",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-9mw8-v24q-jvfc",
+    "to_ids": false,
+    "comment": "MetaMCP: missing authorization on tRPC logs.get and logs.clear | metamcp (GitHub) | severity moderate | ai-software | VULN-METAMCP-CVE-2026-149104 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796774400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5e9d32fd-a9cf-5323-8a9b-2b50334d477a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-67532",
+    "to_ids": false,
+    "comment": "FrontMCP: transparent JWT issuer and audience validation bypass | @frontmcp/auth, @frontmcp/sdk (npm) | severity high | ai-software | VULN-FRONTMCP-CVE-2026-67532 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796860800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9df1d820-f22b-5d74-96a1-92564174ffcf",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-hvvp-67p3-j379",
+    "to_ids": false,
+    "comment": "FrontMCP: transparent JWT issuer and audience validation bypass | @frontmcp/auth, @frontmcp/sdk (npm) | severity high | ai-software | VULN-FRONTMCP-CVE-2026-67532 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796860800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "dd52e09b-11a8-590c-a3fa-2a5b6dbc9e58",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-87003",
+    "to_ids": false,
+    "comment": "Gortex: indexer follows out-of-repo symlinks, search_text serves their content | github.com/zzet/gortex (Go) | severity moderate | ai-software | VULN-GORTEX-CVE-2026-87003 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796860800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0bf31214-db98-5ced-a6b7-46533beb9e57",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6vhf-4wcm-2r83",
+    "to_ids": false,
+    "comment": "Gortex: indexer follows out-of-repo symlinks, search_text serves their content | github.com/zzet/gortex (Go) | severity moderate | ai-software | VULN-GORTEX-CVE-2026-87003 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796860800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "dd78a58e-9372-5120-9546-0dab948ad58c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-59718",
+    "to_ids": false,
+    "comment": "vLLM: explicit truncation side causes excessive tokenizer resource consumption | vllm (PyPI) | severity moderate | ai-software | VULN-VLLM-CVE-2026-59718 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796947200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "264499cd-a62a-54cd-85c9-46c54c120ecb",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-984c-w4rc-mv87",
+    "to_ids": false,
+    "comment": "vLLM: explicit truncation side causes excessive tokenizer resource consumption | vllm (PyPI) | severity moderate | ai-software | VULN-VLLM-CVE-2026-59718 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796947200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "128a6ea6-ef3f-51b5-af23-c2ff675b5198",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-59719",
+    "to_ids": false,
+    "comment": "vLLM: oversized images exhaust server memory in the multimodal image loader | vllm (PyPI) | severity high | ai-software | VULN-VLLM-CVE-2026-59719 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796947200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "194d9b7b-db4d-5401-8e98-5311267233e8",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-v267-gpq6-pvhv",
+    "to_ids": false,
+    "comment": "vLLM: oversized images exhaust server memory in the multimodal image loader | vllm (PyPI) | severity high | ai-software | VULN-VLLM-CVE-2026-59719 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796947200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "6e869748-520e-54e9-b76b-401b8d6773d6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-997x-r2vh-w8r5",
+    "to_ids": false,
+    "comment": "Malicious zotero-mcp-server 0.18.1 on PyPI, MCP Registry and GHCR | zotero-mcp-server (PyPI) | severity malware | ai-software | VULN-ZOTERO-MCP-SERVER-GHSA-997X-R2VH-W8R5 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1796947200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0e8b7b62-018c-51fc-b859-0bc5a62277cc",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-150804",
+    "to_ids": false,
+    "comment": "open-gsd gsd-core companion MCP server: unconfined state path allows file read/write outside .planning/ | @opengsd/gsd-core (gsd-mcp-server) (npm) | severity high | ai-software | VULN-GSD-CORE-MCP-CVE-2026-150804 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7ff985d3-9dc1-5c0d-ab8e-2c4ea38f93db",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-gpgh-gj6x-w5cg",
+    "to_ids": false,
+    "comment": "open-gsd gsd-core companion MCP server: unconfined state path allows file read/write outside .planning/ | @opengsd/gsd-core (gsd-mcp-server) (npm) | severity high | ai-software | VULN-GSD-CORE-MCP-CVE-2026-150804 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1a555a94-608a-54c3-9bfc-032d75f63efd",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-151186",
+    "to_ids": false,
+    "comment": "mcp-memory-service: store-scoped writers can write into other memory stores via auto_extract | mcp-memory-service (PyPI) | severity high | ai-software | VULN-MCP-MEMORY-SERVICE-CVE-2026-151186 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9415f447-1845-5000-a924-5f0b0d441a7f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-2p6f-ff63-8r94",
+    "to_ids": false,
+    "comment": "mcp-memory-service: store-scoped writers can write into other memory stores via auto_extract | mcp-memory-service (PyPI) | severity high | ai-software | VULN-MCP-MEMORY-SERVICE-CVE-2026-151186 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8401e1ca-a3fa-53a4-b1e0-db270b7a88df",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-152951",
+    "to_ids": false,
+    "comment": "mcp-atlassian: SSE message endpoint accepts other methods/sub-paths, bypassing UserTokenMiddleware | mcp-atlassian (PyPI) | severity moderate | ai-software | VULN-MCP-ATLASSIAN-CVE-2026-152951 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797292800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "9bd2df1e-ef20-54e4-ac36-836ba74c80d1",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-2w5r-h8v2-c9cx",
+    "to_ids": false,
+    "comment": "mcp-atlassian: SSE message endpoint accepts other methods/sub-paths, bypassing UserTokenMiddleware | mcp-atlassian (PyPI) | severity moderate | ai-software | VULN-MCP-ATLASSIAN-CVE-2026-152951 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797292800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5d688b3c-bfa3-5914-a772-1e82917f90e6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-152979",
+    "to_ids": false,
+    "comment": "mcp-atlassian: SSE transport skips UserTokenMiddleware, unauthenticated tool execution with operator credentials | mcp-atlassian (PyPI) | severity critical | ai-software | VULN-MCP-ATLASSIAN-CVE-2026-152979 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797292800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ce2c3c4e-54a0-5e5b-9405-3481ff98f4e9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-5j8j-256g-vvp5",
+    "to_ids": false,
+    "comment": "mcp-atlassian: SSE transport skips UserTokenMiddleware, unauthenticated tool execution with operator credentials | mcp-atlassian (PyPI) | severity critical | ai-software | VULN-MCP-ATLASSIAN-CVE-2026-152979 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797292800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "c0af5fd1-6ea7-588e-a2e2-cb7ac70066e0",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-135413",
+    "to_ids": false,
+    "comment": "Okta open-source MCP server passes System Log fields to the model as instructions (indirect prompt injection) | okta-mcp-server (GitHub) | severity moderate | ai-software | VULN-OKTA-MCP-CVE-2026-135413 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797292800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "877509ae-875e-53aa-911c-03824249e4af",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-rch5-54mr-vxjv",
+    "to_ids": false,
+    "comment": "Okta open-source MCP server passes System Log fields to the model as instructions (indirect prompt injection) | okta-mcp-server (GitHub) | severity moderate | ai-software | VULN-OKTA-MCP-CVE-2026-135413 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797292800",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1d10e9d8-f45e-5cd7-af5d-5df573003faa",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-115499",
+    "to_ids": false,
+    "comment": "Google Cloud CLI remote MCP server: argument injection and SSRF in command execution tools | Google Cloud CLI remote MCP server (SaaS) | severity moderate | ai-software | VULN-GCLOUD-MCP-CVE-2026-115499 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797379200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "d1d19219-0f7c-58c5-beb2-53819d610c52",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-124115",
+    "to_ids": false,
+    "comment": "Microsoft 365 Copilot information disclosure (ReLeak chain 1: Bing search-by-image relay) | Microsoft 365 Copilot (SaaS) | severity high | ai-software | VULN-M365-COPILOT-CVE-2026-124115 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797465600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "6c23039c-231f-5edf-a2f4-a0b704e97ce9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-124132",
+    "to_ids": false,
+    "comment": "Microsoft 365 Copilot information disclosure (ReLeak chain 2: background fetch of URL in generated file) | Microsoft 365 Copilot (SaaS) | severity high | ai-software | VULN-M365-COPILOT-CVE-2026-124132 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797465600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "054a273a-5eca-58dd-b53d-6b83d72656fe",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-59490",
+    "to_ids": false,
+    "comment": "Spring AI MCP server Streamable HTTP starters: no session cap or idle eviction | Spring AI MCP server starters (Streamable HTTP) (Maven) | severity high | ai-software | VULN-SPRING-AI-MCP-CVE-2026-59490 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797465600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "eccc34cc-66d4-5006-a2ed-d5f05f7340d7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-59493",
+    "to_ids": false,
+    "comment": "Spring AI mcp-spring-webmvc: unbounded request body enables remote heap exhaustion | mcp-spring-webmvc (Spring AI) (Maven) | severity high | ai-software | VULN-SPRING-AI-MCP-CVE-2026-59493 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797465600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "eb8e465e-5438-5429-a9e7-85ecded742a0",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-6g5v-v6mm-qqfv",
+    "to_ids": false,
+    "comment": "LiteLLM proxy mixed-case Content-Type lets any virtual key bypass request body checks and read the master key | litellm (PyPI) | severity critical | ai-software | VULN-LITELLM-GHSA-6G5V-V6MM-QQFV | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797552000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "226b4fb3-6f01-5c2f-b826-a0f832c810a4",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-9wxp-g93x-vmcv",
+    "to_ids": false,
+    "comment": "LiteLLM proxy: unauthenticated requests can add arbitrary spend via guardrail cost in request metadata | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-GHSA-9WXP-G93X-VMCV | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797552000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "93f0dfac-614b-513e-acd8-3ae5ca3b458a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-p8hg-wgxh-3m7x",
+    "to_ids": false,
+    "comment": "LiteLLM proxy: OAuth endpoints from MCP discovery document allow SSRF to internal hosts | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-GHSA-P8HG-WGXH-3M7X | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797552000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0048ae5f-913d-55a4-94bc-4ca672c911da",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-pr9m-xfj5-j534",
+    "to_ids": false,
+    "comment": "LiteLLM proxy: unauthenticated proxy_admin takeover via failed-authentication spend-log query injection | litellm (PyPI) | severity critical | ai-software | VULN-LITELLM-GHSA-PR9M-XFJ5-J534 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797552000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "17ac05c4-fa4f-55d7-b696-72bc5ba29daf",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-w3rf-r5cc-8jcg",
+    "to_ids": false,
+    "comment": "LiteLLM proxy: authenticated spend-log query injection to proxy_admin and custom_code guardrail sandbox escape | litellm (PyPI) | severity high | ai-software | VULN-LITELLM-GHSA-W3RF-R5CC-8JCG | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797552000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e07fd029-cdb1-576e-83aa-7ba45ba8ae3f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3734-9qfw-pqxm",
+    "to_ids": false,
+    "comment": "Malicious code in lighter-points-mcp (PyPI) disguised as an MCP server | lighter-points-mcp (PyPI) | severity malware | ai-software | VULN-LIGHTER-POINTS-MCP-GHSA-3734-9QFW-PQXM | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797638400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   }
+  ]
+ }
+}

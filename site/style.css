@@ -521,3 +521,28 @@ th[aria-sort="ascending"] .sortbtn,th[aria-sort="descending"] .sortbtn{color:var
 .tbl.cases .lanehead th{background:var(--panel2,rgba(127,127,127,.08));text-align:left;padding-top:14px;text-transform:none;letter-spacing:0;font-family:inherit}
 .cstat{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8em;border:1px solid currentColor;white-space:nowrap}
 .cstat.direct{color:#2f7d4f}.cstat.technique{color:#9a6a12}.cstat.gap{color:#b3361f}
+
+/* ---------- 14. integrations: MISP feed, platforms, IOC pivots */
+.intfeed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px 28px;align-items:start;background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
+.intfeed ul{grid-column:1/-1;margin:4px 0 0}
+.intcopy{display:flex;gap:8px;align-items:center;min-width:0}
+.intcopy code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:12.5px var(--mono);background:var(--paper-2);border:1px solid var(--rule-2);border-radius:var(--radius-sm);padding:8px 10px}
+.intplat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.intplat .dp p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.intioc code.ioc{font:12px var(--mono);word-break:break-all}
+.pvs{display:flex;flex-wrap:wrap;gap:4px;min-width:220px}
+.pv{font:500 12px var(--sans);color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.pv:hover,.pv:focus-visible{color:var(--signal);border-color:var(--signal)}
+@media(max-width:760px){.intfeed{grid-template-columns:1fr}}
+
+/* ---------- 15. other projects strip (above the footer) */
+.related{border-top:1px solid var(--rule-2);padding:34px 0 30px;margin-top:8px}
+.rel-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.rel-h h2{font-size:20px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.rel{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.rel h3 a{color:var(--ink);text-decoration:none}.rel h3 a:hover{color:var(--signal)}
+.rel p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.rel .rel-l{margin-top:auto;padding-top:6px;display:flex;gap:14px;font-size:13px}
+.rel .rel-l a{color:var(--ink-2)}.rel .rel-l a:hover{color:var(--signal)}
+@media print{.related{display:none}}

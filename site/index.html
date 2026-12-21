@@ -266,6 +266,14 @@
         <div id="hubBody"></div>
       </section>
 
+      <section id="integrations" class="view" role="tabpanel" aria-labelledby="tab-integrations" tabindex="0">
+        <div class="eyebrow" data-i18n="int.eyebrow"></div>
+        <h2 data-i18n="int.title"></h2>
+        <p class="sub" data-i18n="int.sub"></p>
+        <p class="links" style="margin:0 0 18px"><a class="out" href="misp-feed/manifest.json" data-i18n="int.link.feed">MISP feed</a><a class="out" href="llminjection-stix.json" data-i18n="link.stix">STIX 2.1</a><a class="out" href="integrations.json" data-i18n="int.link.json">Catalog (JSON)</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/INTEGRATIONS.md" rel="noopener" data-i18n="int.link.doc">Integration guide</a></p>
+        <div id="intBody"></div>
+      </section>
+
       <section id="detection" class="view" role="tabpanel" aria-labelledby="tab-detection" tabindex="0">
         <div class="eyebrow" data-i18n="det.eyebrow"></div>
         <h2 data-i18n="det.title"></h2>
@@ -290,6 +298,7 @@
       </section>
     </main>
 
+    <aside id="related" class="related" hidden></aside>
     <footer><span data-i18n="footer.tagline">Evidence over hype. Generated from validated repository data.</span><span>Apache-2.0</span></footer>
   </div>
 
@@ -301,6 +310,8 @@
   <script src="coverage.js"></script>
   <script src="spaces.js"></script>
   <script src="news.js"></script>
+  <script src="integrations.js"></script>
+  <script src="related.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

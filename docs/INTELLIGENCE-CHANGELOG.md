@@ -35,6 +35,18 @@ This changelog records material changes to attribution, confidence, external map
   - Citrix NetScaler CVE-2026-141110: the flaw is confirmed by Citrix, but the AI-agent exploitation claim was read only through The Hacker News relaying Defused Cyber (honeypot).
   - ozgurcd/gograph GHSA-6h6w-vhgr-2hp6: the advisory is not public.
 
+## 2026-12-21 — MISP feed, integrations page and IOC pivots
+
+- **MISP feed** at `<site>/misp-feed/` (`scripts/build_misp_feed.py`, checked by `make check`). It has two TLP:CLEAR events:
+  - the 167 framework IOCs, with `to_ids` off once an indicator has expired;
+  - the AI vulnerabilities, one `vulnerability` attribute per CVE/GHSA/MAL identifier.
+  - Files follow the PyMISP feed layout (`manifest.json`, `hashes.csv`, one file per event) and were checked by loading them with PyMISP 3.0.
+- **Integrations page** (Offensive frameworks › Integrations, also `static/integrations.html`) covers:
+  - how to consume the data in MISP, OpenCTI, TheHive, a SIEM, the Navigator and the API;
+  - pivot links for every IOC to 21 lookup services (`data/intel-integrations.json`). Each service records whether its link format was checked in its documentation or is a common pattern that could not be re-read.
+- **Other projects:** a strip above the footer links the maintainer's other open projects (`data/related-projects.json`).
+- No intelligence record changed.
+
 ## 2026-12-21 — Pending AI CVEs resolved: CircleCI MCP mapping, MCP servers v2.7.0, Apereo CAS
 
 - **CircleCI MCP server:** the five GHSA pages were read. Each names its CVE, so the mapping is confirmed from the GitHub side; the NVD pages did not render.

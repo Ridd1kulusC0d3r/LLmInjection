@@ -249,7 +249,7 @@ function renderHub(){
   box.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>{const fromMx=b.classList.contains("hubrow");SP.hubSel=b.dataset.hub;patchHash({fam:SP.hubSel});renderHub();if(fromMx)$("#hubfam")?.scrollIntoView({behavior:"smooth",block:"start"})});
   box.querySelectorAll(".hubnav a").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth",block:"start"})});
 }
-function renderSpaces(){renderHub();renderMatrix();renderReports();renderTrends();renderTTPs();renderHunting();renderDetection();renderExposure();renderThreatModel();renderLatam();if(typeof renderNews==="function")renderNews()}
+function renderSpaces(){renderHub();renderMatrix();renderReports();renderTrends();renderTTPs();renderHunting();renderDetection();renderExposure();renderThreatModel();renderLatam();if(typeof renderNews==="function")renderNews();if(typeof renderIntegrations==="function"&&INT.data)renderIntegrations()}
 
 /* ---------- Brazil and Latin America: records tagged with a LATAM region, or whose report text names the region */
 const LATAM=new Set(["BR","MX","AR","CL","CO","PE","EC","BO","CR","UY","PY","VE","GT","HN","SV","NI","PA","DO","CU","LATAM"]);

@@ -35,7 +35,7 @@ async function load(){
   Object.assign(state,{graph:g,landscape:l,diff:d,eco:e,translations:tr,cov:cv});
   await loadReports();
   await setLang(detectLang(),{persist:false});
-  initControls();buildFilters();renderAll();applyHash();
+  initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }
 function visibleNodes(){
   const q=norm(state.search);
@@ -98,14 +98,14 @@ function initControls(){
 async function switchLang(code){
   await setLang(code);
   patchHash({lang:code==="en"?null:code});
-  buildFilters();renderAll();renderSubnav();
+  buildFilters();renderAll();renderSubnav();if(typeof renderRelated==="function")renderRelated();
 }
 const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 
 /* ---------- tabs, hash, keyboard */
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
-const TAB_GROUPS={landscape:["landscape","trends","whatsnew"],hub:["hub","exposure"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],ecosystem:["ecosystem","sources","languages"]};
+const TAB_GROUPS={landscape:["landscape","trends","whatsnew"],hub:["hub","exposure","integrations"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],ecosystem:["ecosystem","sources","languages"]};
 const groupOf=name=>Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
 let curPage="overview";
 function renderSubnav(){
@@ -122,6 +122,7 @@ function showTab(name,push){
   tab.setAttribute("aria-controls",name);renderSubnav();
   {const bar=tab.parentElement;if(bar&&bar.scrollWidth>bar.clientWidth){const l=tab.offsetLeft-bar.offsetLeft,r=l+tab.offsetWidth;if(l<bar.scrollLeft)bar.scrollLeft=l-24;else if(r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=r-bar.clientWidth+24}}
   if(push)patchHash({tab:name});
+  if(name==="integrations"&&typeof renderIntegrations==="function")renderIntegrations();
   /* the graph is laid out while hidden; size the first view once it has real dimensions */
   if(name==="graph"&&G.full&&!G.sized&&$("#graphSvg").clientWidth){G.sized=true;graphStart()}
 }
