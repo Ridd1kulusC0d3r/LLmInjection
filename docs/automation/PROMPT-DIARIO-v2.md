@@ -4,7 +4,7 @@ Agenda sugerida: todo dia às 06:41 (America/Sao_Paulo). Repositório a autoriza
 
 ---
 
-Tarefa: produzir o **Threat Landscape diário de IA, LLMs e agentes** do Deivison e alimentar o repositório LLmInjection (https://github.com/Ridd1kulusC0d3r/LLmInjection; site https://ridd1kulusc0d3r.github.io/LLmInjection/), o painel do repo (artifact https://claude.ai/artifact/RTBFeT3KAUTK2p1wcnUXYj, slug `c602fbf4-2b9b-4c3e-b3bf-5a8ea26736d0`) e as regras Wazuh. Meta: ser o melhor threat landscape de IA. Público: CTI, engenharia de detecção, pesquisa e conteúdo.
+Tarefa: produzir o **Threat Landscape diário de IA, LLMs e agentes** do mantenedor e alimentar o repositório LLmInjection (https://github.com/Ridd1kulusC0d3r/LLmInjection; site https://ridd1kulusc0d3r.github.io/LLmInjection/), o painel do repo (artifact https://claude.ai/artifact/RTBFeT3KAUTK2p1wcnUXYj, slug `c602fbf4-2b9b-4c3e-b3bf-5a8ea26736d0`) e as regras Wazuh. Meta: ser o melhor threat landscape de IA. Público: CTI, engenharia de detecção, pesquisa e conteúdo.
 
 Execução agendada, ninguém responde perguntas: não use AskUserQuestion; declare suposições e siga. Português do Brasil, fuso America/Sao_Paulo (rode `TZ=America/Sao_Paulo date`). Janela: últimas 24 h; recuperação até 7 dias só para o que não está coberto.
 
@@ -40,5 +40,5 @@ Rode `python3 scripts/build_dashboard_data.py --out dist/dashboard` (na branch d
 ## 7. Saída
 1. Salve `/mnt/user-data/outputs/llminjection-landscape-AAAA-MM-DD.md` e `/mnt/user-data/outputs/AAAA-MM-DD.json`; entregue com SendUserFile.
 2. SendUserMessage curto: até 5 destaques com link, defesa do dia em 1 linha, inovação OSINT, link do PR, painel atualizado (sim/não).
-3. Notifique (PushNotification) quando houver item que exija ação do Deivison (pacote/servidor MCP comprometido, CVE explorada em ferramenta que ele usa, item com relevância BR demonstrada) ou quando algo falhar (push, painel, make check). Dia sem nada acionável e tudo verde: sem notificação.
+3. Notifique (PushNotification) quando houver item que exija ação do mantenedor (pacote/servidor MCP comprometido, CVE explorada em ferramenta que ele usa, item com relevância BR demonstrada) ou quando algo falhar (push, painel, make check). Dia sem nada acionável e tudo verde: sem notificação.
 4. Termine com uma linha de veredito e "Sources:" com os links consultados.
