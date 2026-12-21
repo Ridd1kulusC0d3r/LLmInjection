@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLMInjection case lanes (data/case-lanes.json)",
+  "description": "Curated case lanes for the coverage view. Each case points at an incident or campaign and carries evidence fields about the role AI played. Validated by scripts/build_case_coverage.py --check.",
+  "type": "object",
+  "required": ["meta", "lanes"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "caveat"],
+      "properties": {
+        "title": {"$ref": "#/$defs/text"},
+        "caveat": {"$ref": "#/$defs/text"},
+        "evidence": {"$ref": "#/$defs/text"}
+      }
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "desc", "cases"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "title": {"$ref": "#/$defs/text"},
+          "desc": {"$ref": "#/$defs/text"},
+          "cases": {"type": "array", "items": {"$ref": "#/$defs/case"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": ["en", "pt"],
+      "properties": {"en": {"type": "string"}, "pt": {"type": "string"}},
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ai_role", "runtime_ai_confirmed", "observed_in_campaign", "geography", "confidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^(INCIDENT|CAMPAIGN)-[A-Z0-9-]+$", "description": "Incident or campaign id. A case may appear in several lanes, once per lane."},
+        "ai_role": {
+          "enum": ["runtime-planning", "code-generation", "stolen-data-triage", "operational-support", "lure-creation", "biometric-fraud",
+                   "deepfake-fraud", "agent-abuse", "agent-config-supply-chain", "model-artifact-supply-chain", "none-confirmed"],
+          "description": "Main role AI played, as shown by the cited sources. none-confirmed when no AI use is shown, including contrast cases where an AI platform is abused without a model."
+        },
+        "runtime_ai_confirmed": {"type": "boolean", "description": "True only when a cited source observed a model or AI agent actually invoked during the operation or tool run (provider logs, agent records, code that calls a model while it runs). False for development-time use, style-based inference, allegations, seller claims and lab tests."},
+        "observed_in_campaign": {"type": "boolean", "description": "True when a source reports use against real victims or targets, not only a sample, builder, prototype or lab."},
+        "geography": {"type": "string", "minLength": 1, "description": "Where impact is shown, or 'Impacto regional não demonstrado nas fontes consultadas.'"},
+        "confidence": {"enum": ["confirmed", "high", "medium", "low", "unverified"], "description": "Confidence of the underlying record."},
+        "note": {"type": "string", "minLength": 1, "description": "Why a value is conservative or unclear."}
+      }
+    }
+  }
+}

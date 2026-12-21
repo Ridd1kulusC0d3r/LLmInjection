@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Defensive coverage for curated case lanes (AI malware, Brazil and Latin America, AI fraud).
+"""Defensive coverage for curated case lanes (AI malware, Brazil and Latin America, AI fraud, agent skill supply chain).
 
-Reads data/case-lanes.json and, for each case, collects from the graph:
+Reads data/case-lanes.json (schema: schemas/case-lanes.schema.json). Each case carries evidence fields, passed through
+as they are: ai_role (enum AI_ROLES), runtime_ai_confirmed (a cited source shows a model or agent actually invoked during
+the operation), observed_in_campaign (seen against real targets, not only a sample, builder or lab), geography,
+confidence and an optional note. For each case it also collects from the graph:
   - techniques the case uses or demonstrates;
   - direct detections: detections that name the case, plus the IOA detections of an intel-hub family whose
     sources overlap the case's sources;
@@ -22,6 +25,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LANES = ROOT / "data" / "case-lanes.json"
+AI_ROLES = ("runtime-planning", "code-generation", "stolen-data-triage", "operational-support", "lure-creation", "biometric-fraud",
+            "deepfake-fraud", "agent-abuse", "agent-config-supply-chain", "model-artifact-supply-chain", "none-confirmed")
+CONFIDENCE = ("confirmed", "high", "medium", "low", "unverified")
+EVIDENCE = ("ai_role", "runtime_ai_confirmed", "observed_in_campaign", "geography", "confidence")
 
 
 def load(name: str):
@@ -52,7 +59,8 @@ def build() -> dict:
     out_lanes = []
     for lane in lanes["lanes"]:
         cases = []
-        for cid in lane["cases"]:
+        for entry in lane["cases"]:
+            cid = entry["id"]
             rec = recs[cid]
             srcs = set(rec.get("source_ids", []))
             direct = {i for i, txt in det_text.items() if cid in txt}
@@ -74,6 +82,7 @@ def build() -> dict:
                 "direct": [{"id": d, "name": dets[d]["name"], "rule": d in rules} for d in sorted(direct)],
                 "via_technique": len(via), "via_technique_rules": len(via & rules),
                 "hunts": hl, "status": status,
+                "evidence": {k: entry[k] for k in (*EVIDENCE, "note") if k in entry},
             })
         cases.sort(key=lambda c: (c["date"], c["id"]), reverse=True)
         out_lanes.append({**{k: lane[k] for k in ("id", "title", "desc")}, "cases": cases,
@@ -84,17 +93,38 @@ def build() -> dict:
 def validate() -> list[str]:
     lanes = json.loads(LANES.read_text(encoding="utf-8"))
     recs = {r["id"] for name in ("incidents.json", "campaigns.json") for r in load(name)}
-    errors, seen = [], set()
+    errors = []
     for lane in lanes["lanes"]:
         for k in ("title", "desc"):
             if set(lane.get(k, {})) != {"en", "pt"}:
                 errors.append(f"{lane.get('id')}: {k} needs en and pt")
-        for cid in lane["cases"]:
+        seen: set[str] = set()  # a case may sit in more than one lane, but only once per lane
+        for entry in lane["cases"]:
+            if not isinstance(entry, dict) or "id" not in entry:
+                errors.append(f"{lane['id']}: case entries must be objects with an id")
+                continue
+            cid = entry["id"]
             if cid not in recs:
                 errors.append(f"{lane['id']}: unknown case {cid}")
             if cid in seen:
                 errors.append(f"{lane['id']}: {cid} listed twice")
             seen.add(cid)
+            for k in EVIDENCE:
+                if k not in entry:
+                    errors.append(f"{lane['id']}/{cid}: missing {k}")
+            extra = set(entry) - {"id", "note", *EVIDENCE}
+            if extra:
+                errors.append(f"{lane['id']}/{cid}: unknown fields {sorted(extra)}")
+            if entry.get("ai_role") not in AI_ROLES:
+                errors.append(f"{lane['id']}/{cid}: ai_role {entry.get('ai_role')!r} not in {AI_ROLES}")
+            for k in ("runtime_ai_confirmed", "observed_in_campaign"):
+                if k in entry and not isinstance(entry[k], bool):
+                    errors.append(f"{lane['id']}/{cid}: {k} must be true or false")
+            for k in ("geography", "note"):
+                if k in entry and not (isinstance(entry[k], str) and entry[k].strip()):
+                    errors.append(f"{lane['id']}/{cid}: {k} must be a non-empty string")
+            if entry.get("confidence") not in CONFIDENCE:
+                errors.append(f"{lane['id']}/{cid}: confidence {entry.get('confidence')!r} not in {CONFIDENCE}")
     return errors
 
 

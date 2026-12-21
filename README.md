@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **28 of 74** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **28 of 76** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **101** | **186** | **28** | **542** |
+| **75** | **123** | **124** | **214** | **28** | **633** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **74** | **32** | **21** | **12** | **747** | **128** |
+| **40** | **76** | **32** | **21** | **12** | **799** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -657,6 +657,14 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)** | 2026-10 | 2026-12-05 | BR | low | On 2026-12-05 a researcher (@akaclandestine), hunting open directories on Hunt.io AttackCapture, found a US-hosted server (45.38.20[.]248… |
 | **LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)** | 2026-10 | 2026-12-07 |  | confirmed | CrowdStrike links three intrusions between 2026-10-04 and 2026-10-09 (a U.S. logistics company, a multinational insurer and a U.S. insurer)… |
 | **Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com** | 2026-12 | 2026-12-05 |  | confirmed | Unit 42 observed on 2026-12-03 that 531 domains serve the same 2,978-byte /index.md (SHA-256 7f9c4c51...9609), titled 'Continuous Project… |
+| **AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened** | 2026-12 | 2026-12-10 |  | high | AIR Research Lab reports that an operator holding stolen GitHub tokens (how they were obtained is not described) committed… |
+| **ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts** | 2026-12 | 2026-12-08 |  | confirmed | Microsoft Threat Intelligence describes a ClickFix lure about cryptocurrency prices that makes Windows users paste PowerShell installing a… |
+| **Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM** | 2025 | 2025-12-02 | BR | high | Trend Micro reports a new Water Saci attack chain spread through messages from trusted WhatsApp contacts (ZIP, PDF with a fake Adobe… |
+| **Banana RAT (SHADOW-WATER-063) and SmartRAT: PowerShell banking RATs that swap Pix QR codes (composite of two campaigns)** | 2026 | 2026-05-19 | BR | high | Composite entry for two separately reported campaigns; neither vendor links them, so they are kept together only for coverage and must not… |
+| **ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows** | 2026-01 | 2026-02-01 |  | confirmed | Koi Security (research now hosted on the Palo Alto Networks blog; not Unit 42) audited 2,857 ClawHub skills on 2026-02-01 and found 341… |
+| **Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader** | 2026-07 | 2026-08-06 |  | confirmed | Zenity Labs reports a single operator who on 2026-07-02 registered a look-alike Paperclip domain and GitHub organisation with a full source… |
+| **TrojanPony: look-alike coding-agent skill forks that side-load MopsStealer on Windows** | 2026-07 | 2026-11-26 |  | high | AIR Research Lab reports forks of popular coding-agent skills and plugins that work like the originals but on Windows launch a renamed… |
+| **SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers** | 2026-04 | 2026-05-11 | BR | medium | Trend Micro reports a Portuguese-speaking operator who in April 2026 compromised vulnerable JBoss AS servers (no CVE named) at unnamed… |
 
 <!-- gen:campaigns:end -->
 
@@ -767,6 +775,29 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h** | defensive-research | research | medium |
 | **ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed** | defensive-research | research | medium |
 | **Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account** | defensive-research | research | medium |
+| **Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026** | supply-chain | observed | high |
+| **Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives** | fraud | observed | high |
+| **C2Agent: Go implant whose LLM picks every post-exploitation step** | malware | observed | high |
+| **NIK C2: Go implant that relays operator prompts to OpenAI from the victim host** | malware | observed | high |
+| **VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value** | malware | observed | high |
+| **HONESTCUE: downloader that asks Gemini for its stage-two C# code** | malware | observed | confirmed |
+| **PromptLock: ransomware prototype that has a local gpt-oss model write its Lua scripts** | malware | observed | confirmed |
+| **GuardBreaker: UAC-0099 plants a weapons request in a VBS comment to make AI analysers refuse** | malware | observed | confirmed |
+| **FRUITSHELL: PowerShell reverse shell with prompts aimed at LLM-based analysis** | malware | observed | confirmed |
+| **SesameOp: backdoor that uses the OpenAI Assistants API as its C2 dead drop** | intrusion | observed | confirmed |
+| **s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent** | supply-chain | observed | confirmed |
+| **Maverick: WhatsApp-spread Brazilian banking trojan written with AI help** | malware | observed | confirmed |
+| **TCLBANKER: MAVERICK/SORVEPOTEL successor delivered in a trojanised 'AI Prompt Builder' installer** | malware | observed | low |
+| **CNABHunter: tool that reads and rewrites Brazilian CNAB payment files, related to BraZetsu (no AI evidence)** | malware | observed | medium |
+| **PixRevolution: Android RAT that swaps Pix recipient keys under a live remote operator** | malware | observed | low |
+| **Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps** | fraud | observed | confirmed |
+| **Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update** | fraud | observed | high |
+| **TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox** | fraud | observed | high |
+| **Google December 2026 scams advisory: AI-copiloted romance grooming, live face and voice swaps, AI copycat shops** | fraud | observed | medium |
+| **FBI IC3 I-091726-PSA: AI lets scammers appear as officials on video calls** | fraud | observed | high |
+| **Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole** | defensive-research | research | high |
+| **USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries** | defensive-research | research | confirmed |
+| **VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language** | defensive-research | research | high |
 
 <!-- gen:incidents:end -->
 
@@ -1029,7 +1060,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Amazon ECS MCP Server troubleshooting tool returns unredacted… | `CVE-2026-135614`<br>`GHSA-ppc7-5jf2-gcfc` | credential-exposure | medium | 2026-11-24 |
 | mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and… | `GHSA-3rxj-6jhw-qfv7`<br>`CVE-2026-134492` | ssrf | low | 2026-11-11 |
 | mcp-server-kubernetes argument injection lets a remote MCP client… | `CVE-2026-134817` | argument-injection | high | 2026-11-22 |
-| ARTEX follows instructions planted in a scanned site and runs them on… | `GHSA-9fqx-7xv3-gj58`<br>`ENDOR-VUL-2026-3011` | prompt-injection-rce | critical | 2026-12-01 |
+| ARTEX follows instructions planted in a scanned site and runs them on… | `GHSA-9fqx-7xv3-gj58`<br>`CVE-2026-151911`<br>`ENDOR-VUL-2026-3011` | prompt-injection-rce | critical | 2026-12-01 |
 | Docker Sandboxes forwards a stored AI provider key to whatever… | `CVE-2026-136998`<br>`ENDOR-VUL-2026-21091` | credential-exposure | high | 2026-12-01 |
 | Docker MCP Gateway serves its HTTP MCP endpoints without… | `CVE-2026-76092` | missing-authentication | critical | 2026-12-02 |
 | Docker MCP Gateway exposes mcp-add and mcp-config-set without an… | `CVE-2026-76099` | missing-authorization | critical | 2026-12-02 |
@@ -1161,6 +1192,34 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | open-gsd gsd-core companion MCP server: unconfined state path allows… | `CVE-2026-150804`<br>`GHSA-gpgh-gj6x-w5cg` | path-traversal | high | 2026-12-14 |
 | Kong AI Gateway / Gateway Enterprise SQL injection via model name in… | `CVE-2026-92544` | sql-injection | high | 2026-11-10 |
 | Malicious code in lighter-points-mcp (PyPI) disguised as an MCP server | `GHSA-3734-9qfw-pqxm` | malicious-package | malware | 2026-12-19 |
+| PaperCut NG/MF authentication bypass used by an AI-agent-orchestrated… | `CVE-2026-81578` | authentication-bypass | high | 2026-08-28 |
+| PaperCut NG/MF unsafe dynamic class loading in the database connector… | `CVE-2026-82078` | remote-code-execution | critical | 2026-08-28 |
+| Active Directory noPac (sAMAccountName spoofing) used for domain… | `CVE-2021-42278`<br>`CVE-2021-42287` | privilege-escalation | high | 2021-11-10 |
+| RAGFlow template injection to code execution, listed in the ARTEX… | `CVE-2026-28797` | remote-code-execution | high | 2026-04-03 |
+| Alibaba Nacos authentication bypass exploited by the JADEPUFFER… | `CVE-2021-29441` | authentication-bypass | high | 2021-04-27 |
+| n8n unauthenticated file access, autonomously attempted by a… | `CVE-2026-21858` | arbitrary-file-read | critical | 2026-01-07 |
+| WordPress REST API batch-route confusion and WP_Query SQL injection… | `CVE-2026-63030`<br>`CVE-2026-60137` | sql-injection | critical | 2026-07-17 |
+| Support Board SQL injection weaponised by the CyberXero… | `CVE-2026-4815` | sql-injection | high | 2026-03-25 |
+| PHP request-memory use-after-free flaws (PHP2Shell) that GTIG says… | `CVE-2026-109618`<br>`CVE-2026-109619` | remote-code-execution | critical | 2026-10-21 |
+| codebase-memory-mcp stack out-of-bounds write in query_graph (more… | `CVE-2026-114494`<br>`GHSA-vpgh-g3jg-ggx9` | memory-corruption | high | 2026-12-01 |
+| codebase-memory-mcp git option injection via base_branch in… | `CVE-2026-114496`<br>`GHSA-2vj2-hwgx-6f23` | argument-injection | moderate | 2026-12-01 |
+| @zereight/mcp-gitlab gitlab_api_request skips the project allowlist… | `CVE-2026-137187`<br>`GHSA-5xhm-p3jx-2fmc` | authorization-bypass | moderate | 2026-12-01 |
+| PinePaper MCP server SSRF in URL-fetching tools | `CVE-2026-137188`<br>`GHSA-r32g-3hfv-h4jj` | ssrf | moderate | 2026-12-01 |
+| AG2 SandboxShellTool readonly mode lets recursive grep/diff read… | `CVE-2026-141554`<br>`GHSA-xhqj-2fcc-8vf7` | sandbox-bypass | low | 2026-12-02 |
+| KiCad MCP Pro variant export tools write outside the workspace root | `CVE-2026-141546`<br>`GHSA-wfmg-598x-58c5` | path-traversal | moderate | 2026-12-03 |
+| LLM Council verify() sends committed credential files to third-party… | `CVE-2026-77304`<br>`GHSA-fpxw-qr53-pxfp` | information-disclosure | moderate | 2026-12-07 |
+| Nextcloud MCP Server unauthenticated cross-user scope tampering and… | `CVE-2026-62970`<br>`GHSA-x88r-fhx7-52h6` | authentication-bypass | high | 2026-12-07 |
+| Mobile Next mobile-mcp SSE mode reachable from the network without… | `CVE-2026-108391`<br>`GHSA-7fcv-4hr6-54fw` | missing-authentication | high | 2026-12-08 |
+| Ray Data read_numpy unsafe deserialization via hard-coded… | `CVE-2026-126195`<br>`GHSA-3pfc-79r8-p8r7` | deserialization | high | 2026-12-09 |
+| Hermes Agent messaging gateway: any allowed chat user could run host… | `CVE-2026-144411`<br>`GHSA-8hwc-9vw4-p6q9` | command-injection | high | 2026-12-10 |
+| Open WebUI creates attacker-chosen notes and submits prompts in a… | `CVE-2026-140117`<br>`GHSA-vmv4-587g-282m` | csrf | moderate | 2026-12-10 |
+| Kubeflow Model Registry cross-tenant access through an overly broad… | `CVE-2026-63631`<br>`GHSA-r7g8-78wq-m666` | authorization-bypass | critical | 2026-12-11 |
+| deja-vu agent config backups expose credentials; crafted session IDs… | `CVE-2026-85991`<br>`GHSA-x885-hr98-9crg` | information-disclosure | moderate | 2026-12-11 |
+| Braintrust Claude Agent SDK instrumentation records API keys in trace… | `CVE-2026-85273`<br>`GHSA-h8xp-g5cq-35xw` | credential-exposure | high | 2026-12-11 |
+| OpenA2A AIM SDK delegation verification ignores the signed expiry… | `CVE-2026-82400`<br>`GHSA-m735-6r63-9h7q` | improper-authorization | high | 2026-12-11 |
+| network-ai APSAdapter fail-open signature verification enables… | `CVE-2026-64623`<br>`GHSA-3jf7-33vc-hgf4` | signature-verification-bypass | high | 2026-12-15 |
+| mcp-use CodeExecutor code injection in _build_namespace | `CVE-2026-140133` | code-injection | high | 2026-12-01 |
+| Envoy AI Gateway MCP authorization filter enforces scope and claim… | `GHSA-q522-4f3c-h4g8`<br>`GO-2026-7120` | authorization-bypass | moderate | 2026-10-07 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1373,6 +1432,8 @@ telemetry + detection
 | `DET-AI-073` | **AI Coding-Agent Credential File Read by a Process That Is Not the Agent** | endpoint | high | specification |
 | `DET-AI-074` | **MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback** | mcp | high | specification |
 | `DET-AI-075` | **Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy** | network | high | specification |
+| `DET-AI-076` | **Installed Agent Skill Content Diverges From Approved Hash** | supply-chain | high | specification |
+| `DET-AI-077` | **Signed Binary in an Agent Skill or Plugin Directory Side-Loads an Unsigned DLL and Adds an AV Exclusion** | endpoint | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1473,7 +1534,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 426 |
+| **A** | Primary or authoritative | 517 |
 | **B** | Strong secondary | 82 |
 | **C** | Reputable press | 27 |
 | **D** | Community | 7 |

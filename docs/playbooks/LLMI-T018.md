@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 9 record(s), 6 publisher(s), best grade A, newest 2026 |
+| Evidence | 10 record(s), 7 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 5 specification(s) |
 | Controls | 2 |
@@ -28,6 +28,7 @@ Hidden assistant/IDE configuration files and hooks in a repository instruct a co
 What the repository links to it:
 
 - 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, confirmed)
+- 2026-12 · [AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12) (campaign, high)
 - 2025-03-18 · [Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0041) (atlas-exercise, confirmed)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, confirmed)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, confirmed)

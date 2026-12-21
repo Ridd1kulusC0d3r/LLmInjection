@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 45 record(s), 21 publisher(s), best grade A, newest 2026 |
+| Evidence | 52 record(s), 29 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -29,6 +29,7 @@ What the repository links to it:
 
 - 2025 · [APT31 Gemini-assisted vulnerability analysis against US targets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-APT31-GEMINI-VULN-ANALYSIS) (campaign, confirmed)
 - 2026 · [APT42 Gemini-enabled reconnaissance](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-APT42-GEMINI) (campaign, confirmed)
+- 2026-06 · [Banana RAT (SHADOW-WATER-063) and SmartRAT: PowerShell banking RATs that swap Pix QR codes (composite of two campaigns)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BR-BANANA-RAT-SMARTRAT-PIX-QR) (campaign, high)
 - 2025-08 · [AI-built clones of Brazilian government sites collecting Pix payments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BR-GOV-GENAI-PIX-PHISHING) (campaign, high)
 - 2026 · [BUGSTER Hermes Agent/DeepSeek multi-domain cybercrime](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BUGSTER-HERMES-DEEPSEEK-CYBERCRIME) (campaign, confirmed)
 - 2026-09 · [CaptiveCrunch](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CAPTIVECRUNCH) (campaign, confirmed)
@@ -62,15 +63,21 @@ What the repository links to it:
 - 2026 · [UNC5792 AI-assisted Telegram channel monitoring](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC5792-AI-TELEGRAM-MONITORING) (campaign, confirmed)
 - 2025 · [UNC6418 Gemini-assisted reconnaissance before phishing in Ukraine and defense sector](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6418-GEMINI-UKRAINE-RECON) (campaign, confirmed)
 - 2026-02 · [ARXON custom MCP server driving LLM-assisted FortiGate intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXON-FORTIGATE-MCP) (intrusion, high)
+- 2025-10 · [Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES) (fraud, high)
+- 2026-04 · [Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-OPERACAO-MIL-FACES-2026-04) (fraud, confirmed)
+- 2026-05 · [Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05) (fraud, high)
 - 2026-02 · [EvilTokens AI-enabled email compromise service disrupted](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-EVILTOKENS-AI-BEC-SERVICE) (fraud, confirmed)
+- 2026 · [Google December 2026 scams advisory: AI-copiloted romance grooming, live face and voice swaps, AI copycat shops](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GOOGLE-SCAMS-ADVISORY-2026-12) (fraud, medium)
 - 2026-09 · [Greek gang uses AI voice clones of relatives to steal cash and valuables](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GREECE-VOICE-CLONE-GANG) (fraud, medium)
 - 2026-06 · [Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTIO-CLAUDE-DEEPSEEK-INTRUSIONS) (intrusion, confirmed)
 - 2025 · [AI voice-cloned impersonation of senior U.S. officials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IC3-AI-VOICE-OFFICIAL-IMPERSONATION) (fraud, confirmed)
 - 2022-06 · [Deepfakes and stolen PII used to apply for remote IT jobs (FBI IC3 PSA)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IC3-DEEPFAKE-REMOTE-JOB-APPLICANTS) (fraud, confirmed)
 - 2026-07 · [Deepfake videos and voice cloning in scams impersonating the FBI IC3](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IC3-IMPERSONATION-DEEPFAKES) (fraud, confirmed)
+- 2026-09 · [FBI IC3 I-091726-PSA: AI lets scammers appear as officials on video calls](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IC3-PSA-260917-AI-OFFICIAL-VIDEO) (fraud, high)
 - 2025-02 · [Abuse of the Lovable AI website builder for phishing and malware delivery](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LOVABLE-PHISHING-ABUSE) (fraud, confirmed)
 - 2025-12 · [Single operator uses Claude Code and GPT-4.1 to breach nine Mexican government organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH) (intrusion, confirmed)
 - 2024 · [SweetSpecter spear-phishing of OpenAI employees](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SWEETSPECTER-OPENAI-PHISHING) (intrusion, confirmed)
+- 2026-03 · [TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-THEMAILER-AI-PHISHING-KIT-2026) (fraud, high)
 - 2026-09 · [WaterPlum (Contagious Interview) use of AI face-swapping in online interviews](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WATERPLUM-AI-FACE-SWAP-INTERVIEWS) (fraud, confirmed)
 
 Actors whose campaigns use it: APT31, APT42, BUGSTER, DragonForce, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-2002, GTG-30004, GTG-30005, GTG-34007, GTG-50029, Jade Sleet, Jasper Sleet, Onyx Sleet, RAVINE CASTLE, SANDWORM RELIC, SilkParasite, Storm-2945, Temp.HEX, UNC1069, UNC2970, UNC5792, UNC6418. Vendor labels are kept as published and never merged without evidence.

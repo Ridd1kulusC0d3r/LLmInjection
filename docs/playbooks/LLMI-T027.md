@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2026 |
+| Evidence | 2 record(s), 2 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 4 rule file(s), 1 specification(s) |
 | Controls | 2 |
@@ -27,6 +27,7 @@ AI runtimes, local models or provider endpoints are used outside the approved in
 
 What the repository links to it:
 
+- 2026-12 · [ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12) (campaign, confirmed)
 - 2026 · [UNC6508 targeting of proprietary AI research](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6508-AI-RESEARCH-TARGETING) (campaign, confirmed)
 
 Actors whose campaigns use it: UNC6508. Vendor labels are kept as published and never merged without evidence.
@@ -112,7 +113,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- All the evidence comes from one publisher (Google Threat Intelligence Group). Treat it as one voice until a second source confirms it.
 - 1 of 5 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.

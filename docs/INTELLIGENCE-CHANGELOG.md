@@ -2,6 +2,70 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — December leads, AI-exploited CVEs, case-lane evidence fields, agent skill supply chain and SHADOW-AETHER-064
+
+Every item below was read in the original source; secondary pages were used only to find the original. Indicators stay defanged. No CAIRN TLP:GREEN or TLP:AMBER material is used or cited.
+
+**Case lanes: evidence fields (schema change).** Every case in `data/case-lanes.json` is now an object with `ai_role` (runtime-planning, code-generation, stolen-data-triage, operational-support, lure-creation, biometric-fraud, deepfake-fraud, agent-abuse, agent-config-supply-chain, model-artifact-supply-chain, none-confirmed), `runtime_ai_confirmed`, `observed_in_campaign`, `geography`, `confidence` and an optional `note`.
+- `runtime_ai_confirmed` is true only when a cited source shows a model or agent actually invoked during the operation. Development-time use, style-based inference, allegations, seller claims and lab tests stay false.
+- The 38 existing cases were backfilled conservatively from their record text; unclear values are none-confirmed or false, with a note.
+- New `schemas/case-lanes.schema.json`. `build_case_coverage.py` validates the fields and now checks duplicates per lane, so one case can sit in two lanes (Operação Cáritas is in ai-fraud and brazil).
+- The fields show as a badge line in the coverage view and on the static cases page, with new `cov.cases.*` keys in all five languages.
+
+**New lane `skill-supply-chain`** (approved): ClawHavoc, the Zenity skills.sh bait-and-switch, TrojanPony, the AIR render-deploy hallucinated domain, Bloom Project Dibs and CrowdStrike Threat Actor 3.
+
+**Malicious agent skills.**
+- `CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS`: sources are Koi Security (hosted on the Palo Alto Networks blog, not Unit 42), VirusTotal Parts I and II, Trend Micro and OpenClaw's VirusTotal scanning announcement. Trend's finding that the agent installed a fake prerequisite under one model, while another refused, is recorded as a lab test.
+- `CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07`: 1.7M+ installs are counter values, not victims.
+- `CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS`.
+- `INCIDENT-AIR-RENDER-SKILL-HALLUCINATED-DOMAIN-2026`: the domain is defanged.
+- Measurement records `INCIDENT-USENIX-MALICIOUS-SKILLS-2026` (157 confirmed in 98,380; a lower bound, not prevalence) and `INCIDENT-VT-SKILLS-MEASUREMENT-2026-10` (6,637 of 35,878 submitted). Snyk ToxicSkills and Orca are recorded as sources.
+- The counts from VirusTotal, Koi, Snyk and USENIX are kept separate with their scope, and the records say they must not be summed.
+- Platform responses (ClawHub with VirusTotal on 2026-02-07, Snyk badges on skills.sh on 2026-02-17, Anthropic's Enterprise scanning beta on 2026-08-06, off by default) are noted in the lane text.
+- Detections `DET-AI-076` (installed skill content diverges from the approved hash, the skill counterpart of DET-AI-015) and `DET-AI-077` (signed binary in a skill folder side-loads an unsigned DLL and adds a Defender exclusion). Both are prose specifications.
+
+**SHADOW-AETHER-064 (Brazil).**
+- New `CAMPAIGN-SHADOW-AETHER-064` from the Trend report already held. It covers April 2026 intrusions into Brazilian financial organisations through vulnerable JBoss AS servers (no CVE named), the POW and SOCKTZ tunnels and the post-exploitation chain.
+- Agent use is **assessed** from reasoning text inside generated scripts. Trend names no LLM service and publishes no transcript, so confidence is medium and `runtime_ai_confirmed` is false.
+- Three IPs and two domains were added, defanged, to `detections/iocs/` for retro-hunt only. The campaign is in the brazil lane.
+- `ACTOR-BREEZE-COMET` now cites CrowdStrike's PLUMP SPIDER profile, which lists SHADOW-AETHER-064, BREEZE COMET and CL-CRI-1163. The labels are not merged.
+- `CAMPAIGN-BREEZE-COMET-PAYMENTS` no longer says the CL-CRI-1163 overlap comes only from press.
+
+**December leads.**
+- `CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12`: 345 repositories in 39 accounts between 01:41 and 02:25 UTC on 2026-12-07. AIR's unreconciled totals (about 385 in about 50 accounts; more than 400 by 2026-12-10) are stated as given. AIR has no evidence of exfiltration.
+- `CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12` (Microsoft).
+- `INCIDENT-KASPERSKY-HF-PICKLE-2026-12`: 7,587 detections and 2,077 unique files. These are detections, not infections, and the chart months are omitted.
+- `INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES`: an MPDFT indictment of 2026-12-03, not a conviction. The R$9.8 million was received by a company linked to the group. The operation was launched on 2026-10-28 and the transfers date from October to November 2025.
+- `VULN-ARTEX-GHSA-9FQX-7XV3-GJ58` gains CVE-2026-151911, the module `github.com/baarai/artex` and a corrected "no CVE" text.
+- `VULN-ASPNET-CVE-2026-142748` gains Infrawatch and two SOCRadar sources.
+- NUMA (Lupovis) is held in the queue at medium confidence.
+- Queue items closed: RQ-DIG-20261216-01, -20261212-04, -20261216-04, -20261125-07, -20261214-06 and -20261215-02 accepted; RQ-DIG-20261218-07, -20261213-01, -20261214-01, -20261215-05, -20261217-02 and -20261129-08 marked duplicate.
+
+**CVE research (36 records scored on the rubric).**
+- 28 recorded:
+  - PaperCut CVE-2026-81578 and CVE-2026-82078 and noPac (linked to `INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION`);
+  - RAGFlow, Nacos, n8n, the WordPress wp2shell chain and Support Board (each linked to its AI-agent campaign);
+  - PHP CVE-2026-109618/109619 (`ai-discovered`, per GTIG);
+  - 18 AI-software advisories (MCP servers, agent frameworks, Ray, Open WebUI, Kubeflow, Envoy AI Gateway and others).
+- Multi-CVE chains stay one record each.
+- The KEV date for the PaperCut pair is the feed's (2026-08-31); the CVE text says 2026-08-28.
+- Held in the queue:
+  - CVE-2026-3055, -39987, -34486 and -33824: Unit 42 marks their exploitation "Manual";
+  - CVE-2025-7775: forum claims only;
+  - CVE-2021-3156: exploit found on a host only;
+  - CVE-2015-1397: "tested" only.
+- Rejected as not AI: ServiceNow CVE-2026-138442.
+
+**Cases from the case research.**
+- ai-malware: C2Agent, NIK C2, VOLTA, HONESTCUE, PromptLock, GuardBreaker (UAC-0099), FRUITSHELL, s1ngularity and SesameOp. SesameOp is a contrast case: `none-confirmed`, the API is used as a dead drop and no model is involved.
+- brazil: Water Saci/SORVEPOTEL, Maverick, TCLBANKER, CNABHunter (`none-confirmed`), PixRevolution, the Banana RAT/SmartRAT composite and Cáritas. Neither vendor links the Banana RAT and SmartRAT campaigns, and no shared IP is published.
+- ai-fraud: Operação Mil Faces, SP Advocacia Mais Segura (with the 2026-12-14 OAB-SP update), TheMailer, the Google December advisory, the IC3 PSA of 2026-09-17 and Cáritas.
+- BraZetsu and BREEZE COMET were enriched only with facts re-read in the original.
+- CAIRN is recorded only as a taxonomy source (`SRC-TALOS-CAIRN-TAXONOMY`), not as a case.
+- Five case leads whose original was not read are held in the queue with `original_read: false`: MalTerminal, Operação Modo Selva, Medici Umbra, Rio Ghost Riders and a face-swap KYC tool.
+
+**Fix.** Incident-to-technique edges added today use `demonstrates`, as in the rest of the graph.
+
 ## 2026-12-21 — Intelligence dossiers for the 41 tools in the exposure tab
 
 - **New:** one dossier per tool tracked in `data/exposure/offensive-agency.json`, in `data/tool-dossiers/<slug>.json`. Each covers BLUF (pt/en), identity and forks, an OSINT timeline, architecture, live exposure and fingerprints, artefact analysis, threat profile, a Diamond Model, TTPs (ATT&CK/ATLAS), threat modelling (attacker capability, STRIDE when deployed, abuse of the agent), hunting, ICD 203 judgments, gaps and PIRs, and sources.
