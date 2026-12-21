@@ -78,6 +78,12 @@ def build(out: Path) -> None:
         ("dist/intelligence-diff.md", "intelligence-diff.md"), ("data/exposure/offensive-agency.json", "exposure.json"),
     ]:
         shutil.copy(ROOT / src, out / name)
+    # The masthead date shows when the datasets last changed, not only when the curated landscape was written.
+    land = json.loads((out / "landscape.json").read_text(encoding="utf-8"))
+    dates = [s.get("last_verified", "") for s in json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))]
+    dates += [i.get("reported", "") for i in json.loads((ROOT / "data" / "incidents.json").read_text(encoding="utf-8"))]
+    land.setdefault("meta", {})["data_updated"] = max(d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or ""))
+    (out / "landscape.json").write_text(json.dumps(land, ensure_ascii=False), encoding="utf-8")
     run("scripts/build_intel_hub.py", "--json", str(out / "hub.json"))
     shutil.copytree(dist / "api", out / "api")
     shutil.copytree(ROOT / "reports", out / "reports")
