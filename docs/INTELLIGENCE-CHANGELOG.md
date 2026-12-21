@@ -2,6 +2,15 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — New `targets-ai-agents` relation; Vite CVE-2026-140097 relabelled
+
+- **New `ai_relation` value:** `targets-ai-agents`. It marks a general (non-AI) flaw, exploited by human operators, whose payload goes after AI agents or their credentials. It sits beside:
+  - `ai-software`: a flaw in AI software;
+  - `ai-discovered`: found by AI per a named source;
+  - `exploited-by-ai-agent`: used by an agentic attacker.
+- **`VULN-VITE-CVE-2026-140097`:** `exploited-by-ai-agent` → `targets-ai-agents`. Its only source on exploitation is Lupovis, which describes an operator-run `_sw_rpc` implant that steals Claude Code, Codex, Gemini CLI and Antigravity credentials. It does not describe an AI agent doing the exploitation. The flaw stays recorded because the payload targets AI agents.
+- **Where the new value shows:** the schema, the MISP feed tag, the timeline badge (5 languages) and the PT report labels.
+
 ## 2026-12-21 — CVE/GHSA batch: 141 advisories read and scored, 116 recorded
 
 **Method.** Three verifier agents read each candidate in the original (GHSA page, vendor bulletin, maintainer release notes, CVE record or researcher report; aggregators alone did not count) and wrote one evidence record per flaw. Three more agents then scored every record blind and independently on the same 0-100 rubric: source read (40), identifier mapping (20), affected and fixed versions (15), AI relation (15) and agreement with the queue (10). The decision uses the median of the three scores. A record is recorded when the median is 70 or more and it passes the AI-relation gate (AI software, discovered by AI, or exploited by an AI agent per a named source); a `not-ai` record stays out whatever its score. Confidence: `confirmed` when the median is 90 or more and a vendor or maintainer page was read, otherwise `high`; 75-89 by judgment (`high` or `medium`).

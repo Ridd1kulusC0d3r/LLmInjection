@@ -35,7 +35,8 @@ NS = export_stix.NS
 ORGC = {"name": "LLMInjection", "uuid": str(uuid.uuid5(NS, "misp-org:llminjection"))}
 REPO = "https://github.com/Ridd1kulusC0d3r/LLmInjection"
 TAGS = [{"name": "tlp:clear", "colour": "#ffffff", "local": False}]
-AI_TAG = {"ai-software": "ai-software", "exploited-by-ai-agent": "exploited-by-ai-agent", "ai-discovered": "ai-discovered"}
+AI_TAG = {"ai-software": "ai-software", "exploited-by-ai-agent": "exploited-by-ai-agent", "ai-discovered": "ai-discovered",
+          "targets-ai-agents": "targets-ai-agents"}
 
 
 def epoch(d: date | str) -> str:
