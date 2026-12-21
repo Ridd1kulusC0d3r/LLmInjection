@@ -42,8 +42,9 @@ const conf=c=>c?`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" 
    Everything else is fetched the first time a page that uses it opens (see LAZY and VIEW_NEEDS). */
 async function load(){
   const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [g,l,d,sm]=await Promise.all([fetch("graph-site.json").then(r=>r.ok?r.json():fetch("graph.json").then(x=>x.json())).then(unpackGraph),fetch("landscape.json").then(r=>r.json()),opt("intelligence-diff.json"),opt("explorer-summary.json")]);
-  Object.assign(state,{graph:g,landscape:l,diff:d,sum:sm});
+  /* Home shows only what changed in the latest diff; the summary carries those IDs, so the full intelligence-diff.json is not fetched */
+  const [g,l,sm]=await Promise.all([fetch("graph-site.json").then(r=>r.ok?r.json():fetch("graph.json").then(x=>x.json())).then(unpackGraph),fetch("landscape.json").then(r=>r.json()),opt("explorer-summary.json")]);
+  Object.assign(state,{graph:g,landscape:l,diff:sm?.changes||null,sum:sm});
   await setLang(detectLang(),{persist:false});
   filtersFromHash(new URLSearchParams(location.hash.slice(1)));initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }

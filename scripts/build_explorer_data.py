@@ -376,13 +376,19 @@ def ecosystem_summary() -> dict:
             }
 
 
-def explorer_summary(out: Path) -> dict:
-    """Small file the Home dashboard reads instead of ecosystem.json, coverage.json and the per-dataset counts."""
+def explorer_summary(out: Path, diff: dict | None = None) -> dict:
+    """Small file the Home dashboard reads instead of ecosystem.json, coverage.json, the per-dataset counts and the
+    full intelligence diff (only the added IDs per dataset and the totals are shown on Home)."""
     cov = out / "coverage.json"
     stats = DATA / "stats.json"
+    changes = None
+    if diff is not None:
+        changes = {"baseline": diff.get("baseline"), "summary": diff.get("summary"),
+                   "datasets": {k: {"added": v.get("added", [])} for k, v in (diff.get("datasets") or {}).items()}}
     return {"eco": ecosystem_summary(),
             "coverage": json.loads(cov.read_text(encoding="utf-8")).get("summary") if cov.exists() else None,
-            "stats": json.loads(stats.read_text(encoding="utf-8")) if stats.exists() else None}
+            "stats": json.loads(stats.read_text(encoding="utf-8")) if stats.exists() else None,
+            "changes": changes}
 
 
 # ---------------------------------------------------------------------------------------------- checks
@@ -431,7 +437,7 @@ def write(out: Path, diff: dict | None, reports: list[dict] | None = None) -> li
     from release_notes_view import view as release_notes  # noqa: PLC0415
 
     files = {"release-notes-view.json": release_notes(), "analysis.json": analysis(), "search-index.json": search_index(reports), "geo-view.json": actors_by_country(),
-             "explorer-summary.json": explorer_summary(out)}
+             "explorer-summary.json": explorer_summary(out, diff)}
     if diff is not None:
         files["whats-new.json"] = whats_new(diff)
     for name, obj in files.items():
