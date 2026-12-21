@@ -94,7 +94,7 @@ The scheduled runs could not push, so their bundles and patch series were applie
 - `DET-AI-073` (specification, Sigma `experimental`, not tested in production): a read of AI coding-agent token files (`~/.claude/.credentials.json`, `~/.codex/auth.json`, Gemini CLI `oauth_creds.json`, Antigravity and opencode token stores) by a process that is not the agent. Fixtures in `tests/sigma/`. Provisional relationships `REL-727` (detects `LLMI-T016`, medium) and `REL-728` (detects `LLMI-T011`, low).
 - Sources `SRC-LUPOVIS-VITE-SW-RPC-2026-12` and `SRC-STEPSECURITY-ZOTERO-MCP-2026-12` (A), both read in the original on 2026-12-15.
 - `examples/hidden_class_html_guard.py` with tests: DOM-aware removal of HTML hidden by class, style or attribute (GitLab `gl-hidden` `ai-context` block), complementing `hidden_directive_scan.py`.
-- Technique candidates `CAND-021` (legitimate agent installed as a remotely tasked implant) and `CAND-022` (platform-embedded agent directives).
+- Technique candidate `CAND-022` (platform-embedded agent directives). `CAND-021` (legitimate agent installed as a remotely tasked implant) was folded into CAND-015 at integration: same Microsoft campaign.
 - 15 research-queue candidates from `intake/digests/2026-12-15.json` (item 08 dropped as a duplicate of arXiv 2612.04309).
 
 ### Not changed

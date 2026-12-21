@@ -59,7 +59,10 @@ def collection(kind: str) -> list[dict]:
 
 def numbers(kind: str) -> list[int]:
     pat = re.compile(rf"^{re.escape(kind + SEP[kind])}(\d+)$")
-    return sorted(int(m.group(1)) for item in collection(kind) if (m := pat.match(str(item.get("id", "")))))
+    ids = [str(item.get("id", "")) for item in collection(kind)]
+    # A folded candidate keeps its number as an alias, so the number stays taken and old proposals stay unambiguous.
+    ids += [str(a.get("provisional_id", "")) for item in collection(kind) for a in item.get("aliases", []) or []]
+    return sorted({int(m.group(1)) for i in ids if (m := pat.match(i))})
 
 
 def next_id(kind: str, taken: set[int] | None = None) -> str:

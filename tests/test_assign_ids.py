@@ -20,6 +20,12 @@ class AssignIdsTests(unittest.TestCase):
         top = max(assign_ids.numbers("REL"))
         self.assertEqual(assign_ids.next_id("REL", {top + 1}), f"REL-{top + 2:03d}")
 
+    def test_folded_candidate_numbers_stay_taken(self):
+        items = [{"id": "CAND-003", "aliases": [{"provisional_id": "CAND-007", "proposal": "p.md"}]}]
+        with mock.patch.object(assign_ids, "collection", return_value=items):
+            self.assertEqual(assign_ids.numbers("CAND"), [3, 7])
+            self.assertEqual(assign_ids.next_id("CAND"), "CAND-008")
+
     def test_apply_renumbers_tokens_and_files_in_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

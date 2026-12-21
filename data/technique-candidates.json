@@ -310,6 +310,10 @@
         {
           "provisional_id": "CAND-023",
           "proposal": "intake/proposals/2026-12-16.md"
+        },
+        {
+          "provisional_id": "CAND-021",
+          "proposal": "intake/proposals/2026-12-15.md"
         }
       ],
       "overlaps": [
@@ -320,7 +324,7 @@
       "evidence_sources": [
         "SRC-MSFT-CLICKFIX-OPENCODE-2026-12"
       ],
-      "notes": "One campaign (Microsoft, 2026-12-08), no attribution. Differs from T013 (malware calling a model API to generate commands) in that the whole agent runtime is the payload. Propose as a technique only if a second, independent campaign appears. The 12-13, 12-14 and 12-16 digests proposed the same pattern from the same Microsoft campaign (CAND-019, -20261214-01, -20261216-01); folded here, still one campaign.",
+      "notes": "One campaign (Microsoft, 2026-12-08), no attribution. Differs from T013 (malware calling a model API to generate commands) in that the whole agent runtime is the payload. Propose as a technique only if a second, independent campaign appears. The 12-13 to 12-16 digests proposed the same pattern from the same Microsoft campaign (CAND-019, CAND-020, CAND-021, CAND-023); folded here, still one campaign.",
       "promoted_to": null
     },
     {
@@ -364,21 +368,6 @@
         "SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12"
       ],
       "notes": "Sub-case of LLMI-T002 (CVE-2026-135413). Better recorded as a dedicated test case than as a technique.",
-      "promoted_to": null
-    },
-    {
-      "id": "CAND-021",
-      "name": "Legitimate Agent Installed as a Remotely Tasked Implant",
-      "status": "candidate",
-      "summary": "After initial access, the attacker installs a legitimate AI coding agent, runs it unattended with auto-approval and feeds it remotely hosted natural-language prompts, so the agent does the collection and the operator retasks hosts without changing any binary.",
-      "aliases": [],
-      "overlaps": [
-        "LLMI-T013",
-        "LLMI-T027",
-        "LLMI-T015"
-      ],
-      "evidence_sources": [],
-      "notes": "Microsoft Threat Intelligence 2026-12-08 ClickFix/OpenCode campaign, read only through BleepingComputer and CSA; read the Microsoft original before promoting. Distinct from LLMI-T013 because the model is not embedded in malware: a stock agent is the implant.",
       "promoted_to": null
     },
     {
