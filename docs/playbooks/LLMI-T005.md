@@ -6,7 +6,7 @@
 |---|---|
 | Category | model |
 | Maturity | **observed in the wild** |
-| Priority | 10 of 16 (maturity weight times the layers still missing) |
+| Priority | 6 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [AML.T0044](https://atlas.mitre.org/techniques/AML.T0044) ATLAS (related) |
 
 ## Where it stands
@@ -16,7 +16,7 @@
 | Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 2 specification(s) |
-| Controls | 0 |
+| Controls | 2 |
 | Benchmarks | 0 |
 
 **Next step:** Turn DET-AI-026 (Systematic Decision-Boundary Probing via Inference API) from a specification into a rule file, starting with the telemetry listed in section 3.
@@ -68,7 +68,8 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 4. Prevent it
 
-No control is linked yet.
+- **AI Service Exposure Management** (`CTRL-AI-SERVICE-EXPOSURE`): Inventory model servers, agent builders, vector stores and MCP endpoints, require authentication on every one and scan the external perimeter for them.
+- **Secret Isolation** (`CTRL-SECRET-ISOLATION`): Keep model/provider credentials outside prompts and minimize which agents can access them.
 
 ## 5. Close the loop
 
@@ -82,7 +83,6 @@ No control is linked yet.
 
 - All the evidence comes from one publisher (Google Threat Intelligence Group). Treat it as one voice until a second source confirms it.
 - 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
-- No control is linked to this technique yet.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

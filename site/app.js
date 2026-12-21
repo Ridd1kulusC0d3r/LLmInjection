@@ -393,7 +393,7 @@ const meter=(label,n,total,cls="",f="")=>`<div class="meter ${cls}"${f?` data-fi
 function renderDashboard(){
   const rows=techStats(),N=rows.length;
   const full=rows.filter(r=>r.tests&&r.detections&&r.controls).length;
-  $("#dashCoverage").innerHTML=meter(t("cov.test"),rows.filter(r=>r.tests).length,N)+meter(t("cov.det"),rows.filter(r=>r.detections).length,N)+meter(t("cov.ctl"),rows.filter(r=>r.controls).length,N,"","cov:noctl")+meter(t("cov.full"),full,N,"hero")+meter(t("cov.tool"),rows.filter(r=>r.tools).length,N)+(state.cov?meter(t("cov.rules"),state.cov.summary.detections_with_rule_file,state.cov.summary.detections_total,"","cov:spec")+meter(t("cov.bench"),state.cov.summary.with_benchmark,N,"","cov:nobench"):"");
+  $("#dashCoverage").innerHTML=meter(t("cov.test"),rows.filter(r=>r.tests).length,N)+meter(t("cov.det"),rows.filter(r=>r.detections).length,N)+meter(t("cov.ctl"),rows.filter(r=>r.controls).length,N,"","cov:noctl")+meter(t("cov.full"),full,N,"hero")+meter(t("cov.tool"),rows.filter(r=>r.tools).length,N)+(state.cov?meter(t("cov.rules"),state.cov.summary.detections_with_rule_file,state.cov.summary.detections_total,"","cov:spec")+meter(t("cov.bench"),state.cov.summary.with_benchmark,N,"","cov:nobench"):"")+`<p class="note" style="margin-top:12px"><a href="#tab=coverage&view=cases">${esc(t("cov.cases.link"))}</a></p>`;
   const gaps=rows.filter(r=>r.evidence&&(!r.tests||!r.detections)).sort((a,b)=>b.evidence-a.evidence);
   const noCtl=rows.filter(r=>!r.controls).sort((a,b)=>b.evidence-a.evidence);
   const gapRow=(r,txt)=>`<div class="gap-item" data-id="${esc(r.n.id)}"><span class="id">${esc(r.n.id.slice(-4))}</span><span><b>${esc(r.n.label)}</b><span class="tags note">${esc(txt)}</span></span></div>`;

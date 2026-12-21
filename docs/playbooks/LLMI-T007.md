@@ -6,7 +6,7 @@
 |---|---|
 | Category | rag |
 | Maturity | **demonstrated in research** |
-| Priority | 5 of 16 (maturity weight times the layers still missing) |
+| Priority | 3 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [LLM09:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (related), [AML.T0070](https://atlas.mitre.org/techniques/AML.T0070) ATLAS (exact), [AML.T0071](https://atlas.mitre.org/techniques/AML.T0071) ATLAS (related), [AML.T0082](https://atlas.mitre.org/techniques/AML.T0082) ATLAS (related), [AML.T0064](https://atlas.mitre.org/techniques/AML.T0064) ATLAS (related) |
 
 ## Where it stands
@@ -16,7 +16,7 @@
 | Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2024-03-05 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
-| Controls | 0 |
+| Controls | 1 |
 | Benchmarks | 0 |
 
 **Next step:** Turn DET-AI-004 (RAG or Memory Integrity Drift) from a specification into a rule file, starting with the telemetry listed in section 3.
@@ -61,7 +61,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 4. Prevent it
 
-No control is linked yet.
+- **RAG Source Provenance** (`CTRL-RAG-PROVENANCE`): Record trust and origin of retrieved documents and preserve that metadata through inference.
 
 ## 5. Close the loop
 
@@ -77,7 +77,6 @@ No control is linked yet.
 - All the evidence comes from one publisher (MITRE). Treat it as one voice until a second source confirms it.
 - The newest evidence (2024-03-05) is more than 365 days older than the newest in the dataset.
 - 1 of 1 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
-- No control is linked to this technique yet.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

@@ -8190,5 +8190,85 @@
     "evidence_sources": [
       "SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
     ]
+  },
+  {
+    "id": "REL-741",
+    "type": "relationship",
+    "source": "LLMI-T013",
+    "relationship": "mitigated-by",
+    "target": "CTRL-EGRESS-POLICY",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-GOOGLE-SAIF"
+    ]
+  },
+  {
+    "id": "REL-742",
+    "type": "relationship",
+    "source": "LLMI-T013",
+    "relationship": "mitigated-by",
+    "target": "CTRL-EXEC-POLICY",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-UNIT42-LATAM-AI"
+    ]
+  },
+  {
+    "id": "REL-743",
+    "type": "relationship",
+    "source": "LLMI-T007",
+    "relationship": "mitigated-by",
+    "target": "CTRL-RAG-PROVENANCE",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-GOOGLE-SAIF"
+    ]
+  },
+  {
+    "id": "REL-744",
+    "type": "relationship",
+    "source": "LLMI-T006",
+    "relationship": "mitigated-by",
+    "target": "CTRL-ARTIFACT-PINNING",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-CYCLONEDX-MLBOM",
+      "SRC-SLSA-12"
+    ]
+  },
+  {
+    "id": "REL-745",
+    "type": "relationship",
+    "source": "LLMI-T006",
+    "relationship": "mitigated-by",
+    "target": "CTRL-SIGNATURE-VERIFICATION",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-CYCLONEDX-MLBOM",
+      "SRC-SIGSTORE-COSIGN"
+    ]
+  },
+  {
+    "id": "REL-746",
+    "type": "relationship",
+    "source": "LLMI-T005",
+    "relationship": "mitigated-by",
+    "target": "CTRL-AI-SERVICE-EXPOSURE",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-MITRE-ATLAS-2026-09",
+      "SRC-CSA-AICM-11"
+    ]
+  },
+  {
+    "id": "REL-747",
+    "type": "relationship",
+    "source": "LLMI-T005",
+    "relationship": "mitigated-by",
+    "target": "CTRL-SECRET-ISOLATION",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-CSA-AICM-11"
+    ]
   }
 ]
