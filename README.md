@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **98** | **60** | **28** | **314** |
+| **75** | **115** | **99** | **60** | **28** | **318** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **74** | **32** | **21** | **12** | **735** | **128** |
+| **40** | **74** | **32** | **21** | **12** | **737** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -759,6 +759,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands** | intrusion | observed | high |
 | **Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks** | defensive-research | research | high |
 | **Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw** | observed-research-case | research | medium |
+| **Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h** | defensive-research | research | medium |
 
 <!-- gen:incidents:end -->
 
@@ -1339,9 +1340,9 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 253 |
+| **A** | Primary or authoritative | 255 |
 | **B** | Strong secondary | 33 |
-| **C** | Reputable press | 21 |
+| **C** | Reputable press | 23 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 

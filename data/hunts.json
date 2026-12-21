@@ -289,6 +289,35 @@
         "Medir custo e chamadas por correlação: ciclos encerrados só por limite de orçamento indicam propagação"
       ],
       "status": "proposta"
+    },
+    {
+      "id": "HUNT-011",
+      "title": "Instalação iniciada por agente para nome fora do lockfile, ou primeira resolução pública de nome citado em skill ou arquivo de instrução",
+      "hypothesis": "Se uma skill, AGENTS.md, CLAUDE.md ou regra de IDE cita um pacote, repositório, imagem ou domínio que mudou de dono ou nunca foi publicado, o agente, ao seguir a instrução ou ao tentar contornar uma falha de instalação, resolve o nome no registro público e executa código do novo dono com as permissões locais. A Bloom Security mediu a exposição (2.692 nomes registráveis citados por skills; 171 nomes em arquivos de instrução de 141 repositórios populares) e mostrou alcance com placeholders inertes; nenhuma fonte relata registro malicioso. É hipótese preventiva.",
+      "diamonds": [],
+      "pir": "PIR-05",
+      "log_sources": [
+        "EDR: árvore de processos com agente ou IDE (claude, codex, cursor, gemini, code, node do agente) como pai de npm, npx, pip, uv, uvx, git, docker, cargo ou gem",
+        "proxy e DNS: requisições a registros públicos (registry.npmjs.org, pypi.org, files.pythonhosted.org, hub.docker.com, github.com) a partir de máquinas de desenvolvimento",
+        "logs do registro ou mirror interno: nomes pedidos que não existem internamente e caíram para o público",
+        "inventário de skills e arquivos de instrução por repositório (saída de examples/skill_reference_audit.py)",
+        "lockfiles e manifestos do repositório no commit em uso"
+      ],
+      "detections": [],
+      "query_sketch": "proc | where parent in (agent_clis, ide_hosts) and image in (npm,npx,pip,uv,uvx,git,docker,cargo,gem) | extend pkg=parse_install_target(cmdline) | join kind=leftanti (lockfile_entries) on repo, pkg | join kind=leftouter (instruction_refs) on repo, pkg | extend first_public=not(pkg in internal_mirror_names) and first_seen(pkg, 90d) | where isnotempty(instruction_ref) or first_public or cmdline !has '@' and cmdline !has '=='",
+      "false_positives": [
+        "Desenvolvedor pedindo ao agente para adicionar dependência nova de propósito; confirmar com o histórico da sessão e o PR",
+        "Ferramentas de linha de comando conhecidas executadas por npx/uvx com versão fixada e presentes no inventário aprovado",
+        "Mirrors e caches corporativos que buscam o pacote no registro público em nome do cliente"
+      ],
+      "triage": [
+        "Ler a linha da skill ou do arquivo de instrução que levou ao comando e registrar nome, registro, dono, versão, hash e horário",
+        "Verificar a idade e o histórico do nome no registro: criação recente, transferência de dono ou primeira versão após a data da skill",
+        "Checar se o processo instalado leu variáveis de ambiente, .npmrc, .pypirc, .git-credentials, chaves SSH ou tokens de nuvem",
+        "Comparar com o inventário: o nome é interno, local ou só existe no registro privado?",
+        "Se o nome não resolver no mirror, a regra esperada é falhar fechado; uma instalação bem-sucedida pelo público é o achado"
+      ],
+      "status": "proposta"
     }
   ]
 }

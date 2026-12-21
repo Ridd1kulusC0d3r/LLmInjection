@@ -349,7 +349,7 @@
       "id": "CAND-017",
       "name": "Dangling-Reference Squatting in Agent Skills",
       "status": "candidate",
-      "summary": "An agent skill tells the agent to install a package, clone a repo or fetch a domain whose name was deleted, renamed or never existed, so anyone can register it and the agent installs the new owner's code; on failure agents retry close variants or take the first registry hit.",
+      "summary": "An agent skill or instruction file (AGENTS.md, CLAUDE.md, editor rules) tells the agent to install a package, clone a repo or fetch a domain whose name was deleted, renamed, never published or only existed in a private registry, so anyone can register it and the agent installs the new owner's code; on failure agents retry close variants or take the first registry hit.",
       "aliases": [
         {
           "provisional_id": "CAND-024",
@@ -360,8 +360,11 @@
         "LLMI-T012",
         "LLMI-T011"
       ],
-      "evidence_sources": [],
-      "notes": "Bloom Security 2026-12-15 (grade A, vendor with a commercial interest; queued as RQ-DIG-20261218-02). Differs from slopsquatting because the name was once real or written by a human. Promote as its own technique only if a malicious claim is observed. The 2026-12-19 digest proposed the same pattern from the same Bloom study (CAND-024); folded here.",
+      "evidence_sources": [
+        "SRC-BLOOM-SKILL-ROTSQUATTING-2026-12",
+        "SRC-BLOOM-INSTRUCTED-TO-FAIL-2026-12"
+      ],
+      "notes": "Bloom Security, 2026-12-15 (skills) and 2026-12-17 (instruction files), both read in the original, grade A, one vendor with a commercial interest: see INCIDENT-BLOOM-PROJECT-DIBS-2026-12. Differs from slopsquatting (LLMI-T012) because the name was once real or was written by a human, and the risk grows with time without any new commit: the owner of the external name changes, not the file. Still one vendor and no malicious claim observed; CSA (C) asks for a registry-side count of distinct installing clients. Promote as its own technique only on a second independent source or an observed malicious claim. The 2026-12-19 digest proposed the same pattern from the same Bloom study (CAND-024); folded here.",
       "promoted_to": null
     },
     {

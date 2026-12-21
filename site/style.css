@@ -502,3 +502,11 @@ th[aria-sort="ascending"] .sortbtn,th[aria-sort="descending"] .sortbtn{color:var
 .subnav .sub:hover,.subnav .sub:focus-visible{border-color:var(--signal);color:var(--signal)}
 .subnav .sub.on{background:var(--signal-soft);border-color:var(--signal);color:var(--signal)}
 @media print{.subnav{display:none!important}}
+
+/* ---------- news (site/news.js) */
+.tl.news .e{cursor:default}.tl.news .e:hover{border-left-color:var(--rule-2)}.tl.news .e:hover h3{color:inherit}
+.tl.news details{margin-top:10px}.tl.news summary{cursor:pointer;font:600 12px var(--mono);color:var(--ink-3)}
+.tl.news ul,.tl.news ol{margin:6px 0 0;padding-left:18px;font-size:13px}.tl.news h4{margin:10px 0 0;font:600 12px var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.tl.news .nupd>li{margin:6px 0}.tl.news .nupd b{font-family:var(--mono);color:var(--signal)}
+.tl.news .chips{display:inline-flex}
+.chips.ntags .chip.on{background:var(--signal);color:var(--signal-ink)}

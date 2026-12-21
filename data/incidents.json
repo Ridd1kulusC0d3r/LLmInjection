@@ -1433,5 +1433,25 @@
     "source_ids": [
       "SRC-ARXIV-2605-22333-MCP-AUTH"
     ]
+  },
+  {
+    "id": "INCIDENT-BLOOM-PROJECT-DIBS-2026-12",
+    "type": "incident",
+    "name": "Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h",
+    "kind": "defensive-research",
+    "status": "research",
+    "confidence": "medium",
+    "date": "2026-12",
+    "reported": "2026-12-15",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Vendor measurement in two parts. Skills (2026-12-15): five skill marketplaces and aggregators plus 925,065 GitHub repositories (at least 10 stars, pushed since October 2025) held 10,185 skills with a rotted reference to 5,377 distinct names; 5,183 skills pointed at one of 2,692 names anyone could register (PyPI 960, npm 696, domains 442, GitHub accounts 440, Docker Hub 33, others). Causes: vanished owners, private names resolved against the public registry, names that never existed, and local checkouts installed by bare name. Bloom held names where registry policy allowed (npm, Docker Hub, crates.io) with inert, clearly marked placeholders and reports over 200,000 downloads in the first 48 hours; it gave the list to PyPI, RubyGems, GitHub, Open VSX and the VS Code Marketplace instead. Instruction files (2026-12-17): of 858,951 repositories with at least 50 stars, 54,279 carried 158,301 AGENTS.md, CLAUDE.md, Copilot, Cursor and similar files; 141 repositories referenced 171 claimable names, 113 inside commands and 58 in URLs. No malicious registration or payload is reported. Bloom's pages do not say who performed the downloads; the Fortune 500 wording comes from The Hacker News and the CSA digest, and CSA notes that the count likely includes mirrors and automated fetchers and that organisations, registries and agent products are not named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-BLOOM-SKILL-ROTSQUATTING-2026-12",
+      "SRC-BLOOM-INSTRUCTED-TO-FAIL-2026-12",
+      "SRC-CSA-FRONTIER-DIGEST-2026-12-17",
+      "SRC-THN-BLOOM-PLACEHOLDERS-2026-12"
+    ]
   }
 ]
