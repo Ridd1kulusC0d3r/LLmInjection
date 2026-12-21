@@ -51,7 +51,6 @@ COUNTRY = {
     "vietnam": "VN", "indonesia": "ID", "philippines": "PH", "italy": "IT", "netherlands": "NL", "poland": "PL",
     "yemen": "YE", "algeria": "DZ", "pakistan": "PK", "turkey": "TR", "egypt": "EG", "saudi arabia": "SA",
 }
-ISO = set(COUNTRY.values()) | {"GB"}
 REGION_LABELS = {
     "global": "Global", "latin america": "América Latina", "latam": "América Latina", "europe": "Europa", "africa": "África",
     "west africa": "África Ocidental", "middle east": "Oriente Médio", "south america": "América do Sul",
@@ -295,6 +294,7 @@ def actors_by_country() -> dict:
                       | {sources[s].get("publisher", "") for s in a.get("source_ids", []) if s in sources})
         return {"id": a["id"], "name": a.get("name", a["id"]), "nexus_country": code, "nexus_type": kind, "nexus_text": a.get("nexus") or "",
                 "attribution_basis": basis, "attribution_confidence": conf, "record_confidence": a.get("confidence", ""),
+                "evidence_status": a.get("evidence_status"), "confidence_basis": a.get("confidence_basis"),
                 "publishers": pubs, "ai_role": a.get("ai_role", []), "campaigns": cs, "incidents": ins}
 
     rows = [actor_row(a) for a in actors]
@@ -320,9 +320,14 @@ def actors_by_country() -> dict:
     unattributed = group(None, by.get(None, []))
     if mode == "contract":  # the curated file wins for the per-country lists and counts; actor details still come from actors.json
         cur = json.loads(contract_file.read_text(encoding="utf-8"))
-        countries = [{**g, "name_pt": PT_NAME.get(g["country"], g["country"]), "victim_regions": g.get("victim_regions", [])}
+        mine = {g["country"]: g for g in countries}
+        countries = [{**g, "name_pt": PT_NAME.get(g["country"], g["country"]),
+                      "victim_regions": g.get("victim_regions") or victim_regions(g.get("actors") and sorted(
+                          {c for i in g["actors"] for c in linked.get(i, ()) if c in camps}) or [], []),
+                      "nexus_types": g.get("nexus_types") or mine.get(g["country"], {}).get("nexus_types", {}),
+                      "attribution_confidence": g.get("attribution_confidence") or mine.get(g["country"], {}).get("attribution_confidence", {})}
                      for g in cur.get("countries", [])]
-        unattributed = {**cur.get("unattributed", {}), "country": None}
+        unattributed = {**group(None, by.get(None, [])), **cur.get("unattributed", {}), "country": None}
 
     # victim geography: where the cases hit, from campaigns and incidents `regions`
     vict: dict[str, dict] = {}
@@ -364,7 +369,16 @@ def ecosystem_summary() -> dict:
     per_tech = Counter(t for e in eco for t in e.get("techniques") or [])
     return {"total": len(eco), "start_here": sum(1 for e in eco if e.get("priority") == "start-here"),
             "by_class": dict(Counter(e.get("evidence_class") for e in eco)), "per_technique": dict(sorted(per_tech.items())),
-            "names": {e["id"]: f"{e.get('owner', '')}/{e.get('name', '')}" for e in eco}}
+            }
+
+
+def explorer_summary(out: Path) -> dict:
+    """Small file the Home dashboard reads instead of ecosystem.json, coverage.json and the per-dataset counts."""
+    cov = out / "coverage.json"
+    stats = DATA / "stats.json"
+    return {"eco": ecosystem_summary(),
+            "coverage": json.loads(cov.read_text(encoding="utf-8")).get("summary") if cov.exists() else None,
+            "stats": json.loads(stats.read_text(encoding="utf-8")) if stats.exists() else None}
 
 
 # ---------------------------------------------------------------------------------------------- checks
@@ -409,20 +423,21 @@ def check(diff: dict | None = None) -> list[str]:
 
 
 def write(out: Path, diff: dict | None, reports: list[dict] | None = None) -> list[str]:
-    files = {"analysis.json": analysis(), "search-index.json": search_index(reports), "actors-by-country.json": actors_by_country(),
-             "ecosystem-summary.json": ecosystem_summary()}
+    # geo-view.json is the site's enriched view; the canonical data/actors-by-country.json reaches api/v1 through build_api.py
+    files = {"analysis.json": analysis(), "search-index.json": search_index(reports), "geo-view.json": actors_by_country(),
+             "explorer-summary.json": explorer_summary(out)}
     if diff is not None:
         files["whats-new.json"] = whats_new(diff)
     for name, obj in files.items():
         (out / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     api = out / "api" / "v1"
     if api.is_dir():  # machine consumers get the analytic layer next to the datasets
-        for name in ("analysis.json", "actors-by-country.json"):
+        for name in ("analysis.json",):
             (api / name).write_text(json.dumps(files[name], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         idx_path = api / "index.json"
         if idx_path.exists():
             idx = json.loads(idx_path.read_text(encoding="utf-8"))
-            idx["generated_exports"] = sorted(set(idx.get("generated_exports", [])) | {"analysis.json", "actors-by-country.json"})
+            idx["generated_exports"] = sorted(set(idx.get("generated_exports", [])) | {"analysis.json"})
             idx_path.write_text(json.dumps(idx, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return sorted(files)
 

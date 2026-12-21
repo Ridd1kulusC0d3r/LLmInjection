@@ -1,13 +1,17 @@
-const state={tlf:"",tech:"",grade:"",graph:null,landscape:null,diff:null,eco:[],cov:null,translations:null,search:"",type:"",confidence:"",region:"",ecoClass:"",ecoSection:""};
+const state={tlf:"",tech:"",grade:"",graph:null,landscape:null,diff:null,eco:[],cov:null,translations:null,search:"",type:"",confidence:"",evidence:"",region:"",ecoClass:"",ecoSection:""};
 const TYPE_ORDER=["actor","campaign","incident","vulnerability","tool","technique","test-case","detection","control","framework","model","source"];
-const CONF_ORDER=["confirmed","high","medium","low","unverified"];
+/* ICD 203 confidence (high/moderate/low) on actors, campaigns, incidents and relationships; older datasets
+   (vulnerabilities, landscape) still carry the legacy scale. Filters and legends show only the values present. */
+const CONF_ALL=["confirmed","high","moderate","medium","low","unverified"];
+let CONF_ORDER=CONF_ALL;
+const EVID_ORDER=["observed","demonstrated","reported","claimed","assessed","disputed"];
 const MATURITY_ORDER=["observed-in-the-wild","disclosed-vulnerability","research-demonstrated","no-linked-evidence"];
 const DATASET_TYPE={actors:"actor",campaigns:"campaign",incidents:"incident",techniques:"technique","test-cases":"test-case",controls:"control",detections:"detection",vulnerabilities:"vulnerability",models:"model",frameworks:"framework"};
 const EVID=["campaign","incident","vulnerability"];
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const $=s=>document.querySelector(s);
-const typeLabel=x=>tOr("type."+x,x), confLabel=x=>tOr("conf."+x,x), matLabel=x=>tOr("mat."+x,String(x||"").replace(/-/g," "));
+const typeLabel=x=>tOr("type."+x,x), confLabel=x=>tOr("conf."+x,x), evLabel=x=>tOr("evid."+x,x), matLabel=x=>tOr("mat."+x,String(x||"").replace(/-/g," "));
 const grade=g=>t("common.grade.short",{g});
 
 /* Confidence is encoded by shape so it survives greyscale and colour-blindness. */
@@ -15,11 +19,22 @@ function confShape(c,x=6,y=6,r=4.5){
   switch(c){
     case"confirmed":return`<rect class="mk" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"/>`;
     case"high":return`<circle class="mk" cx="${x}" cy="${y}" r="${r}"/>`;
-    case"medium":return`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M${x} ${y-r}A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="currentColor"/>`;
+    case"moderate":case"medium":return`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M${x} ${y-r}A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="currentColor"/>`;
     case"low":return`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
     case"unverified":return`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.2 2"/>`;
     default:return`<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
   }
+}
+/* Evidence status (what the source shows) and AI-role basis sit next to confidence, never merged into it. */
+function tradecraft(d,full){
+  const b=[];
+  if(d.evidence_status)b.push(`<span class="tcb ev-${esc(d.evidence_status)}" title="${esc(tOr("evidnote."+d.evidence_status,""))}">${esc(t("evid.label"))}: ${esc(evLabel(d.evidence_status))}</span>`);
+  if(d.ai_role_basis)b.push(`<span class="tcb ai-${esc(d.ai_role_basis)}" title="${esc(tOr("aibnote."+d.ai_role_basis,""))}">${esc(t("aib.label"))}: ${esc(tOr("aib."+d.ai_role_basis,d.ai_role_basis))}</span>`);
+  if(d.attribution_confidence)b.push(`<span class="tcb">${esc(t("geo.attrconf"))}: ${esc(tOr("geo.conf."+d.attribution_confidence,d.attribution_confidence))}</span>`);
+  if(d.reliability||d.credibility)b.push(`<span class="tcb" title="${esc(t("adm.note"))}">Admiralty ${esc((d.reliability||"?")+(d.credibility||"?"))}</span>`);
+  if(d.maturity_level)b.push(`<span class="tcb">${esc(t("det.maturity"))}: ${esc(d.maturity_level)}</span>`);
+  if(!b.length)return"";
+  return`<span class="tcbs">${b.join("")}${full?` <a class="tcb-help" href="#tab=method" data-nav>${esc(t("method.link"))}</a>`:""}</span>`;
 }
 const conf=c=>c?`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">${confShape(c)}</svg>${esc(confLabel(c))}</span>`:"";
 
@@ -27,11 +42,13 @@ const conf=c=>c?`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" 
    Everything else is fetched the first time a page that uses it opens (see LAZY and VIEW_NEEDS). */
 async function load(){
   const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [g,l,d,sm]=await Promise.all([fetch("graph.json").then(r=>r.json()),fetch("landscape.json").then(r=>r.json()),opt("intelligence-diff.json"),opt("explorer-summary.json")]);
+  const [g,l,d,sm]=await Promise.all([fetch("graph-site.json").then(r=>r.ok?r.json():fetch("graph.json").then(x=>x.json())).then(unpackGraph),fetch("landscape.json").then(r=>r.json()),opt("intelligence-diff.json"),opt("explorer-summary.json")]);
   Object.assign(state,{graph:g,landscape:l,diff:d,sum:sm});
   await setLang(detectLang(),{persist:false});
   initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }
+/* graph-site.json leaves out node.data.id/type/name where they repeat the node itself; put them back. */
+function unpackGraph(g){if(g&&g.packed)for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}return g}
 /* ---------- lazy data: one fetch per file, shared by every page that needs it */
 const LAZY={
   eco:["ecosystem.json",d=>{state.eco=Array.isArray(d)?d:[];fillEcoFilters()}],
@@ -46,7 +63,7 @@ const LAZY={
   translations:["translations.json",d=>{state.translations=d}],
   radar:["radar.json",d=>{EX.radar=d}],
   analysis:["analysis.json",d=>{EX.analysis=d}],
-  countries:["actors-by-country.json",d=>{EX.countries=d}],
+  countries:["geo-view.json",d=>{EX.countries=d}],
   whatsnew:["whats-new.json",d=>{EX.whatsnew=d}],
   search:["search-index.json",d=>{EX.search=d}]
 };
@@ -57,7 +74,7 @@ function visibleNodes(){
   const q=norm(state.search);
   return state.graph.nodes.filter(n=>{
     const c=n.data.confidence||"";
-    return(!state.type||n.type===state.type)&&(!state.confidence||c===state.confidence)&&(!state.region||(n.data.regions||[]).includes(state.region))&&(!q||norm(n.label+" "+JSON.stringify(n.data)).includes(q));
+    return(!state.type||n.type===state.type)&&(!state.confidence||c===state.confidence)&&(!state.evidence||n.data.evidence_status===state.evidence)&&(!state.region||(n.data.regions||[]).includes(state.region))&&(!q||norm(n.label+" "+JSON.stringify(n.data)).includes(q));
   });
 }
 /* filter selects hold stable English values and translated labels; rebuilt on language change */
@@ -69,7 +86,11 @@ const byLabel=fn=>(a,b)=>fn(a).localeCompare(fn(b),I18N.locale);
 function buildFilters(){
   fillSelect($("#typeFilter"),"filter.type.all",[...new Set(state.graph.nodes.map(n=>n.type))].sort(byLabel(typeLabel)),typeLabel,state.type);
   fillSelect($("#regionFilter"),"filter.region.any",[...new Set(state.graph.nodes.flatMap(n=>n.data.regions||[]))].sort(),x=>x,state.region);
+  const present=new Set(state.graph.nodes.map(n=>n.data.confidence).filter(Boolean));
+  CONF_ORDER=CONF_ALL.filter(c=>present.has(c));
   fillSelect($("#confidenceFilter"),"filter.conf.any",CONF_ORDER,confLabel,state.confidence);
+  const ev=new Set(state.graph.nodes.map(n=>n.data.evidence_status).filter(Boolean));
+  fillSelect($("#evidenceFilter"),"filter.evid.any",EVID_ORDER.filter(c=>ev.has(c)),evLabel,state.evidence);
   fillEcoFilters();
   const legend=CONF_ORDER.map(c=>`<span title="${esc(t("confnote."+c))}">${conf(c)}</span>`).join("")+`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">${confShape("")}</svg>${esc(t("conf.notrated"))}</span>`;
   $("#confLegend").innerHTML=$("#graphLegend").innerHTML=legend;
@@ -88,6 +109,7 @@ function initControls(){
   $("#typeFilter").addEventListener("change",e=>{state.type=e.target.value;renderAll()});
   $("#regionFilter").addEventListener("change",e=>{state.region=e.target.value;renderAll()});
   $("#confidenceFilter").addEventListener("change",e=>{state.confidence=e.target.value;renderAll()});
+  $("#evidenceFilter").addEventListener("change",e=>{state.evidence=e.target.value;renderAll()});
   $("#ecoClass").addEventListener("change",e=>{state.ecoClass=e.target.value;renderEcosystem();afterRender()});
   $("#ecoSection").addEventListener("change",e=>{state.ecoSection=e.target.value;renderEcosystem();afterRender()});
   $("#lang").addEventListener("change",e=>switchLang(e.target.value));
@@ -104,7 +126,7 @@ function initControls(){
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-id]:not(a):not(button)")){e.preventDefault();openNode(e.target.dataset.id)}
   });
   document.addEventListener("click",e=>{const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
-    const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
+    const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
     if(e.target.closest(".rlink,.rlink-inline,a.out,a[data-nav]"))return;   /* external links and in-page navigation never open the drawer */
     const el=e.target.closest("[data-id]");if(el&&!el.closest("svg")){if(e.target.closest("a[href]"))e.preventDefault();openNode(el.dataset.id)}});
   initGraphControls();
@@ -215,12 +237,15 @@ function exportCsv(kind){
 
 /* ---------- renderers */
 function renderMetrics(){
-  const c={};state.graph.nodes.forEach(n=>c[n.type]=(c[n.type]||0)+1);
-  $("#metrics").innerHTML=[["actors",c.actor],["campaigns",c.campaign],["incidents",c.incident],["vulnerabilities",c.vulnerability],["techniques",c.technique],["sources",c.source]].map(([k,v])=>stat(nf(v||0),t("stat."+k))).join("");
+  /* headline counts come from data/stats.json (one source of counts, with its as_of); the graph is the fallback */
+  const S=state.sum?.stats?.counts,c={};state.graph.nodes.forEach(n=>c[n.type]=(c[n.type]||0)+1);
+  const v=k=>S&&S[k]!=null?S[k]:c[{actors:"actor",campaigns:"campaign",incidents:"incident",vulnerabilities:"vulnerability",techniques:"technique",sources:"source"}[k]];
+  $("#metrics").innerHTML=["actors","campaigns","incidents","vulnerabilities","techniques","sources"].map(k=>stat(nf(v(k)||0),t("stat."+k))).join("");
+  if(state.sum?.stats?.as_of)$("#metrics").title=t("stat.asof",{date:state.sum.stats.as_of});
 }
 function renderActors(){
   const ns=visibleNodes().filter(n=>n.type==="actor");
-  $("#actors").innerHTML=ns.map(n=>`<div class="row" data-id="${esc(n.id)}"><div class="k">${esc(n.data.nexus||t("actors.unattributed"))}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p></div>${conf(n.data.confidence)}</div>`).join("")||`<p class="empty">${esc(t("actors.none"))}</p>`;
+  $("#actors").innerHTML=ns.map(n=>`<div class="row" data-id="${esc(n.id)}"><div class="k">${esc(n.data.nexus||t("actors.unattributed"))}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p></div><div>${conf(n.data.confidence)}${tradecraft(n.data)}</div></div>`).join("")||`<p class="empty">${esc(t("actors.none"))}</p>`;
 }
 function renderDomains(){
   $("#domains").innerHTML=(state.landscape.domains||[]).map(d=>`<div class="dom"><header><h3>${esc(d.name)}</h3><span class="trend ${esc(d.trend)}">${esc(tOr("trend."+d.trend,d.trend))}</span></header><p>${esc(d.summary)}</p><div class="tags">${(d.defensive_focus||[]).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
@@ -416,7 +441,7 @@ function renderTimeline(){
   $("#tlHist").innerHTML=ms.length?`<div class="mchart sm" role="img" aria-label="${esc(t("tl.hist.aria"))}">${ms.map((m,i)=>`<div class="mcol${i%step&&i!==ms.length-1?" lskip":""}"><div class="mstack"><i style="height:${(100*byM[m]/mx).toFixed(1)}%;background:var(--seq-3)"></i></div><b>${byM[m]}</b><span>${esc(m.slice(2))}</span></div>`).join("")}</div><p class="note">${esc(t("tl.count",{n:nf(items.length)}))}</p>`:"";
   const badges=(n,f)=>[f.kev?`<span class="tlb kev" title="CISA KEV">KEV ${esc(n.data.kev_added)}</span>`:"",f.ai?`<span class="tlb ai">${esc(t("tl.b.ai"))}</span>`:"",n.data.ai_relation==="exploited-by-ai-agent"?`<span class="tlb agent">${esc(t("tl.b.agent"))}</span>`:"",n.data.ai_relation==="targets-ai-agents"?`<span class="tlb tool">${esc(t("tl.b.targets"))}</span>`:"",...f.tools.map(x=>`<span class="tlb tool">${esc(state.graph.nodes.find(y=>y.id===x)?.label||x)}</span>`)].join("");
   const lim=state.tlLimit||60;
-  $("#timelineList").innerHTML=items.slice(0,lim).map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
+  $("#timelineList").innerHTML=items.slice(0,lim).map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}${tradecraft(n.data)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
   const more=$("#tlMore");if(more){more.hidden=items.length<=lim;more.textContent=t("common.more",{n:nf(Math.max(0,items.length-lim))});more.onclick=()=>{state.tlLimit=lim+100;renderTimeline();afterRender()}}
 }
 function renderSources(){
@@ -487,7 +512,7 @@ function applyFilter(spec){
     patchHash({show:show||null,view:null});renderCoverage();showTab("coverage",true)}
 }
 function renderChips(){
-  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["region",state.region,x=>x],["grade",state.grade,g=>grade(g)]].filter(c=>c[1]);
+  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>x],["grade",state.grade,g=>grade(g)]].filter(c=>c[1]);
   $("#filterChips").innerHTML=chips.map(([k,v,lab])=>`<button type="button" class="chip on" data-unset="${k}" title="${esc(t("filter.clear"))}">${esc(t("filter.active",{f:lab(v)}))}<span aria-hidden="true">×</span></button>`).join("");
   $("#filterChips").hidden=!chips.length;
   document.querySelectorAll("[data-filter]").forEach(el=>{const [k,v]=el.dataset.filter.split(":");el.classList.toggle("sel",(k==="confidence"&&state.confidence===v)||(k==="grade"&&state.grade===v))});
@@ -539,7 +564,7 @@ function closeDrawer(){
   patchHash({node:null});
   if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
 }
-const SKIP=new Set(["id","type","name","summary","source_ids","sources","external_mappings","label","hypothesis","verification"]);
+const SKIP=new Set(["id","type","name","summary","evidence_status","ai_role_basis","reliability","credibility","attribution_confidence","maturity_level","source_ids","sources","external_mappings","label","hypothesis","verification"]);
 function openNode(id,push=true){
   const n=state.graph.nodes.find(x=>x.id===id);if(!n)return;
   if(n.type==="technique"&&!have(["eco"])){need(["eco"]).then(()=>openNode(id,push));return}
@@ -555,10 +580,10 @@ function openNode(id,push=true){
   const factVal=(k,v)=>k==="maturity"?matLabel(v):k==="confidence"?confLabel(v):Array.isArray(v)?v.join(", "):v;
   const facts=Object.entries(n.data).filter(([k,v])=>!SKIP.has(k)&&v!==null&&v!==""&&(typeof v!=="object"||(Array.isArray(v)&&v.every(x=>typeof x!=="object")))).map(([k,v])=>`<dt>${esc(tOr("fact."+k,k.replace(/_/g," ")))}</dt><dd>${esc(factVal(k,v))}</dd>`).join("");
   const srcIds=(n.data.source_ids||[]).map(s=>nodes.get(s)).filter(Boolean),srcObj=Array.isArray(n.data.sources)?n.data.sources.filter(s=>s&&s.url):[];
-  const sources=[...srcIds.map(s=>`<li><a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.label)}</a> <span class="id">${esc(grade(s.data.grade))} · ${esc(s.data.publisher||"")}</span></li>`),...srcObj.map(s=>`<li><a class="out" href="${esc(s.url)}" rel="noopener">${esc(s.title||s.url)}</a> <span class="id">${esc(grade(s.grade||""))} · ${esc(s.publisher||"")}</span></li>`)].join("");
+  const sources=[...srcIds.map(s=>`<li><a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.label)}</a> <span class="id">${esc(grade(s.data.grade))}${s.data.reliability?` · Admiralty ${esc(s.data.reliability+(s.data.credibility||""))}`:""} · ${esc(s.data.publisher||"")}</span></li>`),...srcObj.map(s=>`<li><a class="out" href="${esc(s.url)}" rel="noopener">${esc(s.title||s.url)}</a> <span class="id">${esc(grade(s.grade||""))} · ${esc(s.publisher||"")}</span></li>`)].join("");
   const mapped=(n.data.external_mappings||[]).map(m=>`<li><a class="out" href="${esc(m.url)}" rel="noopener">${esc(m.framework)} ${esc(m.id)}</a> <span class="id">${esc(m.relation)} · ${esc(m.name)}</span></li>`).join("");
   const tools=n.type==="technique"?state.eco.filter(e=>(e.techniques||[]).includes(id)):[];
-  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${n.type==="tool"&&dosLinkFor(id)?`<p><a class="export primary" href="${esc(dosLinkFor(id))}" data-nav>${esc(t("dos.open"))} →</a></p>`:""}${conf(n.data.confidence)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
+  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${n.type==="tool"&&dosLinkFor(id)?`<p><a class="export primary" href="${esc(dosLinkFor(id))}" data-nav>${esc(t("dos.open"))} →</a></p>`:""}${conf(n.data.confidence)}${tradecraft(n.data,true)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
   const d=$("#drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");
   $("#closeDrawer").focus();
 }

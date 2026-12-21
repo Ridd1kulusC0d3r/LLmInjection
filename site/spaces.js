@@ -14,7 +14,7 @@ const KEEP_TAGS=/&lt;(\/?)(span|code|b|strong|em|i|br|p|div)((?: class=&quot;[\w
 function mdInline(s,base){
   return esc(s).replace(KEEP_TAGS,(_,c,tag,cls)=>`<${c}${tag}${cls.replace(/&quot;/g,'"')}>`)
     .replace(/`([^`]+)`/g,"<code>$1</code>")
-    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>`<img alt="${a}" src="${esc(safeUrl(u,base))}">`)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>`<img alt="${a}" loading="lazy" decoding="async" src="${esc(safeUrl(u,base))}">`)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,a,u)=>`<a class="out" href="${esc(safeUrl(u,base,true))}" rel="noopener">${a}</a>`)
     .replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g,'<a class="out" href="$1" rel="noopener">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");

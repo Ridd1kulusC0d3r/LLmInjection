@@ -131,7 +131,24 @@ def build(out: Path) -> None:
     write_explorer(out, json.loads((dist / "intelligence-diff.json").read_text(encoding="utf-8")), index)
     # graph.json is the heaviest file the Explorer loads; the site copy drops the indentation (same data).
     g = out / "graph.json"
-    g.write_text(json.dumps(json.loads(g.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    graph = json.loads(g.read_text(encoding="utf-8"))
+    g.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "graph-site.json").write_text(json.dumps(site_graph(graph), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def site_graph(graph: dict) -> dict:
+    """The copy the Explorer boots from: node.data drops id, type and name when they repeat the node's own id, type
+    and label (the browser puts them back, see unpackGraph in site/app.js). graph.json stays complete for downloads."""
+    nodes = []
+    for n in graph["nodes"]:
+        d = dict(n.get("data") or {})
+        for k, v in (("id", n["id"]), ("type", n["type"]), ("name", n["label"])):
+            if k not in d:
+                d[k] = None  # absent in the source record: keep it absent-like after unpacking
+            elif d[k] == v:
+                d.pop(k)
+        nodes.append({**n, "data": d})
+    return {**graph, "nodes": nodes, "packed": True}
 
 
 def main() -> int:

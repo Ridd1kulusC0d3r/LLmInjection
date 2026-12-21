@@ -61,8 +61,9 @@ class Pages:
 
 def page(title: str, body: str, path: str, desc: str) -> str:
     nav = " ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in [
-        ("index.html", "Índice"), ("hub.html", "Frameworks ofensivos"), ("exposure.html", "Exposição"), ("dossiers.html", "Dossiês"),
+        ("index.html", "Índice"), ("hub.html", "Ferramentas ofensivas"), ("exposure.html", "Exposição"), ("dossiers.html", "Dossiês"),
         ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"), ("radar.html", "Radar de fontes"),
+        ("analysis.html", "PIRs, ACH, Diamond"), ("actors-by-country.html", "Atores por país"), ("method.html", "Método e confiança"),
         ("../", "Explorer interativo")])
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -129,7 +130,7 @@ def hub(p: Pages) -> str:
 def exposure(p: Pages) -> str:
     e = json.loads((ROOT / "data" / "exposure" / "offensive-agency.json").read_text(encoding="utf-8"))
     m, t = e["meta"], e["totals"]
-    out = ["<h1>Exposição de frameworks ofensivos agênticos</h1>",
+    out = ["<h1>Exposição de ferramentas ofensivas agênticas</h1>",
            f"<p>Fonte: {p.src(m['source_id'])}, dados de {esc(m['data_by'])}. Dia de referência {esc(m['ref_day'])}; coletado em {esc(m['fetched_at'])}.</p>",
            f"<p class='mut' lang='en'>{esc(m['method'])}</p>", f"<p class='note' lang='en'>{esc(m['caveat'])}</p>",
            table(["IPs ativos", "IPs (histórico)", "Novos", "Com mais de um agente", "Com C2 no mesmo IP", "Domínios", "Agentes"],
@@ -249,13 +250,123 @@ def radar(p: Pages) -> str:
     return html_body(json.loads(path.read_text(encoding="utf-8")) if path.exists() else empty_state(), esc)
 
 
-PAGES = [("hub.html", "Frameworks ofensivos: IOCs, TTPs e IOAs", hub, "Famílias de frameworks ofensivos agênticos com IOCs, IOAs, caminho de ataque e sinais."),
+def _explorer():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_explorer_data  # noqa: PLC0415
+
+    return build_explorer_data
+
+
+def analysis(p: Pages) -> str:
+    """PIRs, ACH and Diamond Model in one page (the SPA splits them into three tabs)."""
+    a = _explorer().analysis()
+    out = ["<h1>PIRs, ACH e Modelo Diamond</h1>", f'<p class="mut">Corte {esc(a["as_of"])}. Fonte: '
+           f'<a href="{REPO}data/pirs.json">pirs.json</a>, <a href="{REPO}data/ach.json">ach.json</a>, '
+           f'<a href="{REPO}data/diamond-model.json">diamond-model.json</a>. Escalas explicadas em <a href="method.html">Método e confiança</a>.</p>',
+           '<h2 id="pirs">Requisitos prioritários de inteligência</h2>']
+    for r in a["pirs"]:
+        out.append(f'<h3 id="{esc(r["id"])}">{esc(r["id"])} · {esc(r["question"])}</h3>'
+                   f'<p><b>Consumidor:</b> {esc(r["consumer"])} · <b>prioridade:</b> {esc(r["priority"])}</p>'
+                   f'<p><b>Situação:</b> {esc(r.get("status_pt", ""))}</p>'
+                   "<ul>" + "".join(f"<li>{esc(e)}</li>" for e in r.get("eeis", [])) + "</ul>"
+                   f'<p class="mut">Diamantes: {esc(", ".join(d["id"] for d in r["diamonds"]) or "–")} · caçadas: '
+                   f'{esc(", ".join(h["id"] for h in r["hunts"]) or "–")}</p>')
+    out.append('<h2 id="ach">Hipóteses concorrentes (ACH)</h2><p class="mut">CC muito consistente, C consistente, N neutra, I inconsistente, '
+               "II muito inconsistente. Peso pelo grau da fonte: A 1,0; B 0,8; C 0,5; D 0,3. Sobrevive a hipótese com menos inconsistência "
+               "ponderada (mais perto de zero).</p>")
+    for x in a["ach"]:
+        hs = [h["id"] for h in x["hypotheses"]]
+        out.append(f'<h3 id="{esc(x["id"])}">{esc(x["id"])} · {esc(x["question"])}</h3><ul>'
+                   + "".join(f'<li><b>{esc(h["id"])}</b> {esc(h["text"])}</li>' for h in x["hypotheses"]) + "</ul>")
+        rows = [[esc(e["id"]) + " " + esc(e["text"]), p.src(e["source"]), esc(e["diagnosticity"]),
+                 *[esc(e["ratings"].get(h, "")) for h in hs]] for e in x["evidence"]]
+        rows.append(["<b>Inconsistência ponderada</b>", "", "", *[f"<b>{x['scores'][h]:g}</b>" for h in hs]])
+        out.append(table(["Evidência", "Fonte", "Diagnosticidade", *hs], rows))
+        c = x["conclusion"]
+        out.append(f'<p><b>Conclusão:</b> {esc(c["preferred"])}, {esc(c.get("likelihood", ""))} (confiança {esc(c.get("confidence", ""))}). '
+                   f'{esc(c.get("text", ""))}</p><p class="mut">Menos inconsistente(s) pela matriz: {esc(", ".join(x["survivors"]))}.</p>')
+    out.append('<h2 id="diamond">Modelo Diamond</h2>')
+    for d in a["diamonds"]:
+        link = f' · <a href="dossier-{esc(d["dossier"])}.html">dossiê</a>' if d.get("dossier") else ""
+        out.append(f'<h3 id="{esc(d["id"])}">{esc(d["title"])} <span class="mut">({esc(d["kind"])}){link}</span></h3><p>{esc(d["bluf"])}</p>')
+        rows = []
+        for k, lbl in (("adversary", "Adversário"), ("capability", "Capacidade"), ("infrastructure", "Infraestrutura"), ("victim", "Vítima")):
+            v = d[k]
+            ev = "; ".join(f'{esc(e["admiralty"])} {esc(e["claim"])} ({p.src(e["id"])})' for e in v["evidence"]) or "–"
+            rows.append([f"<b>{lbl}</b>", esc(v["text"]), ev])
+        out.append(table(["Vértice", "Leitura", "Evidência (código Admiralty)"], rows))
+    out.append("<h2>Um diamante por dossiê de ferramenta</h2>")
+    out.append(table(["Ferramenta", "Adversário", "Capacidade", "Infraestrutura", "Vítima"],
+                     [[f'<a href="dossier-{esc(t["slug"])}.html">{esc(t["name"])}</a>', *[esc(t.get(k, "")) for k in
+                       ("adversary", "capability", "infrastructure", "victim")]] for t in a["tool_diamonds"]]))
+    return "\n".join(out)
+
+
+def method(p: Pages) -> str:
+    """Method and confidence: the same text as the SPA page, from the pt-BR dictionary."""
+    d = json.loads((ROOT / "site" / "i18n" / "pt.json").read_text(encoding="utf-8"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    out = [f"<h1>{esc(d['method.title'])}</h1>", f"<p>{esc(d['method.sub'])}</p>"]
+    secs: dict[str, list[str]] = {}
+    for k in d:
+        parts = k.split(".")
+        if len(parts) == 4 and parts[0] == "method" and parts[3] == "k":
+            secs.setdefault(parts[1], []).append(parts[2])
+    for s in [x for x in ("sep", "evid", "conf", "icd", "aib", "adm", "grade", "attr", "det", "tlp") if x in secs]:
+        out.append(f'<h2 id="m-{s}">{esc(d[f"method.{s}.h"])}</h2><p>{esc(d[f"method.{s}.p"])}</p>')
+        out.append(table(["Termo", "Significado"], [[f"<b>{esc(d[f'method.{s}.{i}.k'])}</b>", esc(d[f"method.{s}.{i}.v"])] for i in secs[s]]))
+    out.append(f'<p class="mut">Regras completas: <a href="{REPO}docs/TRADECRAFT.md">TRADECRAFT.md</a>, <a href="{REPO}docs/METHODOLOGY.md">METHODOLOGY.md</a>, '
+               f'<a href="{REPO}docs/SOURCE-GRADING.md">SOURCE-GRADING.md</a>.</p>')
+    return "\n".join(out)
+
+
+def countries(p: Pages) -> str:
+    """Actors by country: vendor-attributed origin and victim geography, kept apart."""
+    c = _explorer().actors_by_country()
+    nr = esc(c["no_regional_pt"])
+    conf = {"low": "baixa", "moderate": "moderada", "high": "alta", "not-stated": "não informada"}
+    out = ["<h1>Atores por país</h1>", f'<p class="note"><b>Leia antes.</b> {esc(c["caveat_pt"])}</p>',
+           f'<p class="mut">Corte {esc(c["as_of"])} · modo: {esc(c["mode"])}. Escalas em <a href="method.html#m-attr">Método e confiança</a>.</p>',
+           "<h2>Origem do ator (nexo atribuído pelas fontes)</h2>"]
+    rows_ = [*c["countries"], {**c["unattributed"], "country": None}]
+    show_inc = any(g.get("incident_count") for g in rows_)
+    if not show_inc:
+        out.append('<p class="mut">Contagens de incidentes omitidas: nenhum ator está ligado a um incidente por relação ainda.</p>')
+    rows = []
+    for g in rows_:
+        acts = [c["actors"][i] for i in g.get("actors", []) if i in c["actors"]]
+        detail = "<ul>" + "".join(
+            f'<li><b>{esc(a["name"])}</b> <code>{esc(a["id"])}</code> · {esc(a["nexus_type"] or "não classificado")}<br>'
+            f'<span class="mut">Base: {esc(a["attribution_basis"] or a["nexus_text"] or "–")} · confiança da atribuição: '
+            f'{esc(conf.get(a["attribution_confidence"] or "not-stated", a["attribution_confidence"]))}</span></li>' for a in acts) + "</ul>"
+        name = f'{esc(g.get("name_pt") or g["country"])} <code>{esc(g["country"])}</code>' if g["country"] else "Sem país atribuído"
+        cs = " · ".join(f"{conf.get(k, k)} {n}" for k, n in (g.get("attribution_confidence") or {}).items()) or "–"
+        where = esc(", ".join(g.get("victim_regions") or [])) or nr
+        rows.append([f"<b>{name}</b><details><summary>{len(acts)} atores</summary>{detail}</details>", str(g.get("actor_count", 0)),
+                     str(g.get("campaign_count", 0)), *([str(g.get("incident_count", 0))] if show_inc else []), cs, where])
+    out.append(table(["País", "Atores", "Campanhas", *(["Incidentes"] if show_inc else []), "Confiança da atribuição", "Regiões das vítimas"], rows))
+    v = c["victims"]
+    out.append(f'<h2>Geografia das vítimas</h2><p class="mut">Pelo campo de regiões de campanhas e incidentes. {v["without_geography"]} registros '
+               "não têm geografia e não entram na conta.</p>")
+    out.append(table(["País", "Campanhas", "Incidentes", "Registros"],
+                     [[f'{esc(x["name_pt"])} <code>{esc(x["country"])}</code>', str(x["campaign_count"]), str(x["incident_count"]),
+                       esc(", ".join([*x["campaigns"], *x["incidents"]]))] for x in v["countries"]]))
+    out.append("<h2>Regiões amplas</h2>" + table(["Região", "Campanhas", "Incidentes"],
+                                                 [[esc(r["region"]), str(r["campaign_count"]), str(r["incident_count"])] for r in v["regions"]]))
+    out.append("<h2>Foco na América Latina</h2>" + table(["País", "Casos"], [[esc(x["name_pt"]), str(x["cases"]) if x["cases"] else nr] for x in v["latam"]]))
+    return "\n".join(out)
+
+
+PAGES = [("hub.html", "Ferramentas ofensivas: IOCs, TTPs e IOAs", hub, "Famílias de ferramentas ofensivas agênticas com IOCs, IOAs, caminho de ataque e sinais."),
          ("exposure.html", "Exposição", exposure, "Instâncias expostas de agentes ofensivos por agente, país e provedor."),
          ("cases.html", "Malware com IA, Brasil e fraude", cases, "Cobertura defensiva por caso: malware que usa IA, operações contra o Brasil e fraude com IA."),
          ("integrations.html", "Integrações e pivôs", integrations, "Feed MISP, STIX e links de consulta (VirusTotal, FOFA, Censys, urlscan...) para cada IOC."),
          ("vulnerabilities.html", "Vulnerabilidades", vulnerabilities, "CVEs e advisories ligados a IA, com fontes."),
          ("news.html", "Novidades", news, "Novidades correlacionadas com fontes."),
          ("sources.html", "Fontes", sources, "Registro de fontes com grau e link original."),
+         ("analysis.html", "PIRs, ACH e Modelo Diamond", analysis, "Requisitos prioritários de inteligência, hipóteses concorrentes e diamantes, com fontes."),
+         ("actors-by-country.html", "Atores por país", countries, "Nexo de país atribuído pelas fontes citadas e geografia das vítimas, mantidos separados."),
+         ("method.html", "Método e confiança", method, "Como ler status de evidência, confiança ICD 203, código Admiralty e papel da IA."),
          ("radar.html", "Radar de fontes", radar, "Pistas recentes de blogs, notícias, artigos, CVEs e repositórios sobre ameaças a IA, e fontes ainda não registradas.")]
 
 
@@ -271,7 +382,7 @@ def build(out: Path) -> list[str]:
     idx += "<h2>Outros projetos</h2><ul>" + "".join(
         f'<li><a href="{esc(r["site"] or r["repo"])}">{esc(r["name"])}</a> <span class="mut">— {esc(r["desc_pt"])}</span>'
         + (f' (<a href="{esc(r["repo"])}">GitHub</a>)' if r["site"] and r["repo"] else "") + "</li>" for r in rel) + "</ul>"
-    idx += '<p><a href="dossiers.html">Dossiês por ferramenta</a> <span class="mut">— um dossiê de inteligência por framework ofensivo agêntico.</span></p>'
+    idx += '<p><a href="dossiers.html">Dossiês por ferramenta</a> <span class="mut">— um dossiê de inteligência por ferramenta ofensiva agêntica.</span></p>'
     (d / "index.html").write_text(page("Índice estático", idx, "index.html", "Versões estáticas das abas do Explorer."), encoding="utf-8")
     urls = [SITE, SITE + "static/index.html", *(SITE + "static/" + n for n, *_ in PAGES), SITE + "static/dossiers.html",
             *(SITE + f"static/dossier-{x.stem}.html" for x in sorted((ROOT / "data" / "tool-dossiers").glob("*.json")))]
