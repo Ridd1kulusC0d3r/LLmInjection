@@ -108,6 +108,14 @@
         "type": "string",
         "pattern": "^SRC-"
       }
+    },
+    "regions": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "ISO 3166-1 alpha-2 codes or region codes (schemas/regions.schema.json; checked by scripts/regions.py).",
+      "items": {
+        "$ref": "regions.schema.json"
+      }
     }
   },
   "additionalProperties": true,

@@ -77,6 +77,8 @@ check: lint test validate audit sigma
 	python3 scripts/build_integrations.py --check
 	python3 scripts/build_tool_dossiers.py --check
 	python3 scripts/check_tool_registry.py
+	python3 scripts/regions.py --check
+	python3 scripts/build_panorama.py --check
 
 navigator:
 	python3 scripts/build_navigator.py
