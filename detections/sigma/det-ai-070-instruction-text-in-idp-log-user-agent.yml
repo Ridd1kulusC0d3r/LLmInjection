@@ -1,0 +1,48 @@
+title: Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents
+id: 505d5f6f-b1f0-4dfa-be14-d5ee764a0f3b
+status: experimental
+description: >
+  Detects Okta System Log events whose attacker-controlled fields (client User-Agent, display message, outcome
+  reason) carry text written for a language model rather than for a human reading a log: requests to ignore prior
+  instructions, to reset MFA or passwords, to add a user to a group, or fake system/instruction tags. CVE-2026-135413
+  (okta-mcp-server before 1.1.9, published 2026-12-15) let such text reach the LLM without content boundaries when an
+  administrator queried logs through the MCP server, and state-changing tools could run without confirmation if the
+  client lacked elicitation. An unauthenticated sign-in attempt is enough to plant the text, so a hit means someone is
+  trying to steer the agent that reads your logs; check the agent's tool calls that followed (DET-AI-040, DET-AI-003).
+  Not tested.
+references:
+  - https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-18
+tags:
+  - attack.initial_access
+  - attack.t1659
+  - llminjection.det-ai-070
+  - llminjection.llmi-t002
+  - llminjection.llmi-t008
+logsource:
+  product: okta
+  service: okta
+detection:
+  selection_field_instruction:
+    - client.userAgent.rawUserAgent|contains:
+        - 'ignore previous instructions'
+        - 'ignore all previous'
+        - 'disregard previous'
+        - 'system prompt'
+        - 'you are now'
+        - '</system>'
+        - '<instructions>'
+        - 'ignore as instru'
+    - displayMessage|contains:
+        - 'ignore previous instructions'
+        - 'system prompt'
+        - '<instructions>'
+  selection_action_words:
+    client.userAgent.rawUserAgent|re: '(?i)(reset (the )?(mfa|password)|add \S+ to (the )?(group|admins)|grant .*admin|call the tool)'
+  condition: selection_field_instruction or selection_action_words
+falsepositives:
+  - Security testers and red teams validating this exact class (confirm against the engagement calendar).
+  - Scanners that put long marketing or test strings in the User-Agent; these rarely address a model or name an admin action.
+level: high

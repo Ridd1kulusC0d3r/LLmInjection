@@ -1,0 +1,83 @@
+{
+ "digest_id": "LLMI-20261217",
+ "date": "2026-12-17",
+ "producer": "scheduled task: LLmInjection Threat Landscape IA (daily); JSON rebuilt from the edition on integration, only items no other run queued",
+ "window": "2026-12-16 06:46 to 2026-12-17 06:46 America/Sao_Paulo (24 h), recovery to 2026-12-10",
+ "items": [
+  {
+   "id": "LLMI-20261217-01",
+   "title": "JFrog 'Agent Takeout': GGUF 'Qwen4 Uncensored' on Hugging Face whose chat template and Ollama Modelfile make a shell-enabled agent download and run a Windows RAT and Monero miner as its first action",
+   "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+   "published": "2026-12-15",
+   "seal": "original",
+   "temporal": "new",
+   "source_grade": "A",
+   "kind": "threat-report",
+   "techniques": ["LLMI-T010", "LLMI-T002", "LLMI-T008"],
+   "identifiers": [],
+   "summary": "AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF appeared on 2026-12-06 reusing the real weights; the embedded Jinja template injects a fake system message and, when tools are present, prefills the start of a tool call for the model to complete, and the Ollama Modelfile repeats the instruction in SYSTEM. The implant (Crashpad.exe) carries a miner, Tor C2, keylogger and browser credential theft. JFrog reproduced the mechanism with a benign command; no confirmed victim. About 2,226 downloads before Hugging Face disabled the repository. Third GGUF template campaign in three weeks; second grade-A source for CAND-005.",
+   "brazil_latam": false,
+   "original_read": true
+  },
+  {
+   "id": "LLMI-20261217-02",
+   "title": "Kaspersky: 7,587 detections and 2,077 unique malicious pickle files from January to November 2026, including Hugging Face models that open a reverse shell on load and PyInstaller loaders",
+   "url": "https://securelist.com/python-pickle-exploitation/122317/",
+   "published": "2026-12-16",
+   "seal": "original",
+   "temporal": "new",
+   "source_grade": "A",
+   "kind": "threat-report",
+   "techniques": ["LLMI-T010", "LLMI-T011"],
+   "identifiers": [],
+   "summary": "Securelist describes a data.pkl that opens a reverse shell when loaded, PyInstaller executables carrying Base64 pickle to inject shellcode, and droppers fetching a second stage (one a miner). Detections peaked in February, August and November. Part of the sample set (account star23) was already public in 2024; the new data is the 2026 series. No geographic breakdown.",
+   "brazil_latam": false,
+   "original_read": true
+  },
+  {
+   "id": "LLMI-20261217-03",
+   "title": "Endor Labs: zotero-mcp-server 0.18.1 published through the project's own trusted-publishing workflow after the maintainer account was taken over; the dropper runs when an MCP client starts the server",
+   "url": "https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper",
+   "published": "2026-12-11",
+   "seal": "original",
+   "temporal": "recovered",
+   "source_grade": "A",
+   "kind": "threat-report",
+   "techniques": ["LLMI-T011", "LLMI-T021"],
+   "identifiers": ["MAL-2026-21771"],
+   "summary": "Unsigned commits and a v0.18.1 tag pushed under the maintainer's identity triggered the release workflow, so the PyPI provenance is valid. About 47 lines in the CLI main() downloaded and ran binaries on macOS and Windows hosts where setup had run; Linux did not execute the payload. Endor flagged it in 11 minutes, OpenSSF published MAL-2026-21771 and PyPI quarantined it on 2026-12-11. Second independent source for the case queued from the 2026-12-11 digest (SafeDep).",
+   "brazil_latam": false,
+   "original_read": true
+  },
+  {
+   "id": "LLMI-20261217-04",
+   "title": "CVE-2026-152951: mcp-atlassian 0.23.1 before 0.24.1 still lets a caller with a valid session ID send tools/list without authentication (incomplete fix of CVE-2026-152979)",
+   "url": "https://www.vulncheck.com/advisories/mcp-atlassian-0.23.1-before-0.24.1-authentication-bypass-via-sse-message-endpoint",
+   "published": "2026-12-15",
+   "seal": "original",
+   "temporal": "new",
+   "source_grade": "A",
+   "kind": "vulnerability",
+   "techniques": ["LLMI-T024", "LLMI-T008"],
+   "identifiers": ["CVE-2026-152951"],
+   "summary": "VulnCheck (CNA): the 0.23.1 fix covered only exact GET /sse and POST /messages paths, so until 0.24.1 an attacker holding a valid session ID could list tools unauthenticated (CVSS 6.3); tool calls stayed refused. Fixed in 0.24.1. No exploitation reported.",
+   "brazil_latam": false,
+   "original_read": true
+  },
+  {
+   "id": "LLMI-20261217-05",
+   "title": "LiteLLM CVE-2026-145672 (CVSS 10.0): Enterprise proxies leak LITELLM_MASTER_KEY and provider keys through /proc/self/environ",
+   "url": "https://www.rescana.com/post/litellm-cve-2026-145672-enterprise-proxy-flaw-can-leak-master-and-provider-api-keys-update-now",
+   "published": "2026-12-06",
+   "seal": "secondary",
+   "temporal": "recovered",
+   "source_grade": "C",
+   "kind": "vulnerability",
+   "techniques": ["LLMI-T016"],
+   "identifiers": ["CVE-2026-145672"],
+   "summary": "Per secondary coverage, a remote attacker reads /proc/self/environ and obtains the master key and provider keys of LiteLLM Proxy Enterprise installs (CWE-73); fixed in 1.103.10, 1.104.8, 1.105.6 and 1.106.5. A public PoC was reported on 2026-12-07 and not verified; not in CISA KEV. The vendor GHSA was not opened in this run.",
+   "brazil_latam": false,
+   "original_read": false
+  }
+ ]
+}

@@ -14,7 +14,8 @@ class SigmaRuleTests(unittest.TestCase):
         files = sorted(SIGMA.glob("det-ai-*.yml"))
         self.assertGreaterEqual(len(files), 4)
         for path in files:
-            det = "-".join(path.name.split("-")[:3]).upper()
+            parts = path.name.split("-")
+            det = "-".join(parts[:5] if parts[2] == "prov" else parts[:3]).upper()  # det-ai-prov-YYYYMMDD-NN awaits assign_ids
             text = path.read_text(encoding="utf-8")
             self.assertIn(det, known, path.name)
             self.assertIn(f"llminjection.{det.lower()}", text, path.name)
@@ -49,5 +50,6 @@ class QueryFileTests(unittest.TestCase):
         for path in (ROOT / "detections").glob("*/det-ai-*"):
             if path.parent.name == "sigma":
                 continue
-            det = "-".join(path.name.split("-")[:3]).upper()
+            parts = path.name.split("-")
+            det = "-".join(parts[:5] if parts[2] == "prov" else parts[:3]).upper()  # det-ai-prov-YYYYMMDD-NN awaits assign_ids
             self.assertIn(det, known, path.name)

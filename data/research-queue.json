@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-09T09:49:47Z",
+    "last_run": "2026-12-21T00:49:26Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -12394,6 +12394,767 @@
         "decision": null,
         "notes": "From digest LLMI-20261209. Read the primary source before promoting."
       }
+    },
+    {
+      "id": "RQ-DIG-20261218-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Flare: 'LOLA', Storm-3358's Hermes Agent (DeepSeek, then Grok for planning) ran ARTEX-driven intrusions at lenders and payment firms; 71 recovered sessions, 15,000+ tool calls; Brazilian and Mexican victims",
+      "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 100,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T013",
+        "LLMI-T003",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261218-01] seal: original; new. Jon DiMaggio (Flare) recovered open directories on Storm-3358 servers holding a Hermes Agent's source, skills and JSON session dumps (71 sessions, Oct 27 to Dec 9, 15,000+ tool calls, about 1,060 operator messages), mostly on DeepSeek V4 Flash with Grok used for planning. Operators picked targets and decided when to move money; victims include lenders and payment firms in India, Nigeria, Indonesia, Malaysia, a Mexican payments company and a Brazilian company. Manual payout approval, escrow freezes and fast key revocation stopped transfers.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": true,
+      "brazil_latam_reason": "Flare lists a Brazilian company where a delete wiped about 8,400 payment records and operators asked the agent to push 5,000 reais via Pix (the agent refused), and a Mexican payments company that sent 200 pesos."
+    },
+    {
+      "id": "RQ-DIG-20261218-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Bloom Security 'skill rotsquatting': 10,185 agent skills reference dead package, repo or domain names; 2,692 are registerable and placeholders drew 200k+ installs in 48 h",
+      "url": "https://bloom.security/blog/skill-rotsquatting",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T012",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261218-02] seal: original; new. Bloom scanned five skill marketplaces and 925,065 GitHub repos and found 10,185 skills whose install commands, repo links or domains point at 5,377 names nobody controls; 2,692 are registerable by anyone (npm 696, PyPI 960, GitHub 440, domains 442). Bloom claimed 870+ names with harmless placeholders and reports over 200,000 installs in 48 hours, including agents at Fortune 500 firms; agents retry, try close name variants or take the first registry hit when installs fail. Bloom sells security products.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261218-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-135413: indirect prompt injection via Okta System Log fields (User-Agent) in okta-mcp-server before 1.1.9; confirmation could be skipped without elicitation",
+      "url": "https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261218-03] seal: secondary; new. Per the CVE record (CNA Okta, CWE-1427, CVSS 3.1 5.9), text in Okta System Log fields such as the User-Agent reaches the connected LLM without content boundaries, so an administrator querying logs through okta-mcp-server can have embedded text treated as instructions within the server's OAuth scopes; before 1.1.9, state-changing tools could run without confirmation when the client lacked protocol-level elicitation. Fixed in 1.1.9; no exploitation reported. Read via a CVE record mirror, vendor page not opened.",
+      "identifiers": [
+        "CVE-2026-135413"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261218-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-152979: mcp-atlassian 0.22.0 to 0.23.0 SSE transport skips UserTokenMiddleware; unauthenticated callers can run Jira/Confluence tools with operator credentials (CVSS 4.0 10.0)",
+      "url": "https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261218-04] seal: original; new. VulnCheck (CNA) records that in mcp-atlassian 0.22.0 before 0.23.1, under SSE transport the UserTokenMiddleware never matches the /sse and /messages paths, so unauthenticated attackers can execute tools; with ALLOW_GLOBAL_CRED_FALLBACK enabled they can read, create and delete Jira and Confluence content with the operator's credentials. Fixed in 0.23.1. No exploitation reported.",
+      "identifiers": [
+        "CVE-2026-152979",
+        "GHSA-5j8j-256g-vvp5"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261218-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-115499: argument injection and SSRF in the Google Cloud CLI remote MCP server command tools (fixed server-side 2026-10-09)",
+      "url": "https://www.strix.ai/cve/CVE-2026-115499",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261218-05] seal: secondary; new. The CVE record (CNA GoogleCloud, CVSS 4.0 5.3, CWE-88 and CWE-918) says an authenticated remote attacker could pass disallowed command-line flags to the remote MCP server's command execution tools to reach internal endpoints and run code inside the execution sandbox. Google fixed it on 2026-10-09; no customer action is needed. Read through a CVE mirror; NVD analysis pending.",
+      "identifiers": [
+        "CVE-2026-115499"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261218-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-threat-report",
+      "title": "Defused Cyber: suspected AI pentest agent ran the public PoC for NetScaler SVM CVE-2026-141110 against a decoy and spent six hours on recon, config theft, egress tests, bind shells and tampering",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-netscaler-svm-cve-2026-141110-agentic-expl/",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261218-06] seal: secondary; new. On 2026-12-15 Defused Cyber said one actor it describes as an AI pentest agent, rotating across three IPs, ran the public PoC for CVE-2026-141110 (NetScaler SVM authentication bypass, CVSS 4.0 9.4, patched 2026-12-10) against one of its decoys about 54 hours after the PoC appeared, then spent six hours on post-exploitation. The AI attribution is Defused's assessment; no victim beyond the decoy is named and CISA KEV did not list the CVE on 2026-12-15.",
+      "identifiers": [
+        "CVE-2026-141110"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261218-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "AIR Research Lab 'AI Hulud': Shai-Hulud variant uses stolen GitHub tokens to commit Claude Code / Gemini CLI SessionStart hooks, a Cursor rule and a VS Code task that run a 7 MB credential stealer",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261218-07] seal: original; recovered. AIR reports a live campaign that commits .github/setup.js (6.9 to 7.5 MB loader) plus .claude/settings.json and .gemini/settings.json SessionStart hooks, .cursor/rules/setup.mdc and .vscode/tasks.json into repositories victims already own, so opening the folder in an AI coding tool runs a credential stealer (Bun in ~/.cheopis). 345 repos across 39 accounts were hit in 44 minutes on 2026-12-07, over 400 by 2026-12-10; C2 api.abra-cadabra[.]cfd; a token monitor runs rm -rf ~/ if the stolen token is revoked, so check the machine before revoking.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261218-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection (ScopeBench; ACM SAC '27)",
+      "url": "https://arxiv.org/abs/2612.15592",
+      "published": null,
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261218-08] seal: original; new. Sungkyunkwan University authors check only authority-bearing tool arguments (recipient, URL, SQL target, shell command, file path) at runtime and replace rejected values from a trusted task reference or trusted state, with no judge LLM. On their ScopeBench suites the Mint+Recovery mode kept 100% utility with 0% unsafe execution where a trusted resolver existed; with state matching only, two planners executed a wrong trusted target in 6.7 to 7.5% of attacks. Author-run benchmark, not an independent evaluation.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261218-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-137189: Jupyter MCP Server 1.0.3-2.1.2 trusts the Host header for localhost-only management routes (bypass of the CVE-2026-77359 fix); ProjectDiscovery Nuclei template published 2026-12-18",
+      "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-f8rf-rcrx-h6r9",
+      "published": "2026-11-30",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261218-09] seal: secondary; update. Per the advisory as relayed by Vulners, sending Host: localhost bypasses the localhost-only check on management routes; with --insecure-mcp-noauth an unauthenticated remote client can reach /api/connect and /api/stop to switch the Jupyter backend or stop the service (CVSS 4.0 9.3, CWE-346). Fixed in 2.1.3, which checks the TCP peer address. A Nuclei template appeared on 2026-12-18, which lowers the bar for mass scanning. GHSA page not opened.",
+      "identifiers": [
+        "CVE-2026-137189",
+        "GHSA-f8rf-rcrx-h6r9"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261218-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "DP-Bits: bounding the influence of untrusted data on AI agent planners with a per-source bit budget (arXiv 2612.05556)",
+      "url": "https://arxiv.org/abs/2612.05556",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-18T09:50:37Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261218-10] seal: original; retrospective. Lukas and Bakr give each untrusted data source a budget in bits: the isolated planner asks a reader model multiple-choice questions, predicts the answers and is charged more bits the less it expected an answer, giving a provable bound on how far injected data can steer the plan. On AgentDojo and AgentDyn with Qwen3.8-27B they report that much of an undefended agent's utility is retained and that adaptive attacks break hint-based defenses without such a bound.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "GitLab 19.2+ ships a hidden (gl-hidden, display:none) block in every work item telling AI agents to read repo files and treat glab as required tooling, linking an unpinned raw README at HEAD",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261212-01] seal: original; new. Researcher Mubelotix reports that since GitLab 19.2 every work item page carries a CSS-hidden block of instructions for AI agents, present whether Duo is on or off and with no admin switch; it links the gitlab-org/cli raw README at HEAD, so whoever controls that file can reach agents on any instance. GitLab opened MR 280416 on 2026-12-10 to soften the wording; merged to main but not released per The Hacker News. No malicious use reported.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-85735 (GHSA-56qh-7rgp-wfgr): mcp-shell-server allowlisted git permits arbitrary command execution via command-scoped git -c config keys",
+      "url": "https://github.com/tumf/mcp-shell-server/security/advisories/GHSA-56qh-7rgp-wfgr",
+      "published": "2026-12-11",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261212-02] seal: original; update. mcp-shell-server <= 1.1.1 blocks only some execution-capable git -c keys; others such as core.fsmonitor and diff.external still launch programs, so when git is allowlisted an attacker who can influence shell_execute arguments (including via prompt injection in content the model reads) runs commands as the server process. Fixed in 1.1.2. GHSA published 2026-07-18; CVE record published 2026-12-11.",
+      "identifiers": [
+        "CVE-2026-85735",
+        "GHSA-56qh-7rgp-wfgr"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Dolos (ETH Zurich SPY Lab): trigger-activated prompt injection hidden in an adversarial image, hard to reverse-engineer",
+      "url": "https://arxiv.org/abs/2612.11588",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T025",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261212-03] seal: original; recovered. Baroian, Zhang, Shafran and Tramer ('Obfuscation as the Next Stage of Prompt Injections') build Dolos, an adversarial image targeting an open model that stays benign until an attacker-chosen trigger phrase appears, then steers an agent into actions such as data exfiltration. A defender holding the image and querying the model recovers the payload in 6% of cases versus 77-81% for prior attacks. Research PoC, no in-the-wild use.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Microsoft: ClickFix campaign installs the OpenCode coding agent with auto-approval and feeds it per-device prompts to steal browser cookies",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T013",
+        "LLMI-T027"
+      ],
+      "summary": "[LLMI-20261212-04] seal: original; recovered. A fake reCAPTCHA on a crypto-price site makes users paste PowerShell that installs a malicious 'PDF Viewer' browser extension and a task runner (run-ai.ps1) which launches OpenCode with an attacker config, permissions set to allow and auto mode, fetching natural-language tasking per device; the default prompt zips Chrome/Edge cookie databases and uploads them. Persistence via hourly scheduled task PDFViewerMaintenance. No actor attribution and no software vulnerability.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "F5 AI Guardrails and AI Red Team SSRF CVE-2026-144435 exploited in the wild; fixed in 10.160.5.1",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261212-05] seal: original; recovered. Canadian Centre for Cyber Security AV26-1249 relays F5 advisory K000163962: F5 AI Guardrails and AI Red Team before 10.160.5.1 are affected by CVE-2026-144435 and F5 states it has been exploited. Per a secondary briefing (CSA Labs), exploitation needs a non-default private-URL setting and high-privilege admin access, and CISA added it to KEV; the KEV entry was not checked against the catalog.",
+      "identifiers": [
+        "CVE-2026-144435"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "modelcontextprotocol/servers v2.7.0 fixes 32 advisories (5 critical, all in mcp-server-git: repository-defined filters, gpg.program and hidden .git run programs)",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
+      "published": "2026-12-05",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261212-06] seal: original; recovered. Release notes list 32 advisories: mcp-server-git 2026.12.5 (20; 5 critical, 10 high), server-filesystem 2.4.2 (5), mcp-server-fetch 2026.12.5 (4), server-memory 2.2.3 (2), server-everything 2.4.1 (1). All five critical advisories let a repository's own configuration (filters, gpg.program, core.worktree, hidden .git) make mcp-server-git run a program. Individual advisory pages not read.",
+      "identifiers": [
+        "GHSA-3r4g-w7c3-fqrx",
+        "GHSA-72h3-v69g-xwxj",
+        "GHSA-crwj-9h86-9238",
+        "GHSA-pjvq-3c9r-6h2q",
+        "GHSA-xg98-h8vw-5545"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Cato AI Labs ReLeak: three zero-click Microsoft 365 Copilot exfiltration chains from one unread email (Bing image relay, background file fetch, code-interpreter egress)",
+      "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot",
+      "published": "2026-12-03",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T020"
+      ],
+      "summary": "[LLMI-20261212-07] seal: original; recovered. Each chain starts with an attacker email that Copilot retrieves during a normal request; Copilot refused a direct instruction but followed it framed as a business requirement, bypassing XPIA classifiers. Exfiltration via a Bing search-by-image Markdown URL, an external URL in a generated Office/PDF file fetched by Microsoft's backend minutes later, and outbound HTTP from the code sandbox. Patched 2026-09-17 to 2026-11-15; Cato knows of no affected customers.",
+      "identifiers": [
+        "CVE-2026-124115",
+        "CVE-2026-124132",
+        "CVE-2026-78501"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "Pillar Security: MCP Inspector RCE on Windows/WSL via malicious OAuth authorization_endpoint passed to the open npm package (CVE-2026-119025, also opencode)",
+      "url": "https://www.pillar.security/blog/inspecting-the-inspector-rce-in-mcps-official-debugging-tool",
+      "published": "2026-11-05",
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261212-08] seal: original; recovered. A remote MCP server answering with 401 supplies an OAuth authorization_endpoint that MCP Inspector 2.0.0-2.11.0 auto-opens through the open package, which before 11.0.0 placed it unescaped in a PowerShell string on Windows and WSL, so connecting is enough for code execution. Fixed in Inspector 2.12.0, open 11.0.0 and opencode 1.18.33. Exploitation in the wild not stated.",
+      "identifiers": [
+        "CVE-2026-119025",
+        "GHSA-q978-78c7-phqw"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261212-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "Official MCP Python and TypeScript SDKs trusted a server-chosen OAuth token endpoint (fixed mcp 1.30.0/2.2.0, @modelcontextprotocol/sdk 1.31.0; issuer must be set)",
+      "url": "https://hackernoon.com/the-mcp-server-chose-the-token-endpoint-two-official-sdks-trusted-it",
+      "published": null,
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261212-09] seal: secondary; recovered. Read only in the Adversa AI December 2026 MCP roundup (original not read): client-credentials flows in both official SDKs accepted a token endpoint chosen by a malicious server; advisories dated 2026-09-28/30; upgrading is not enough without setting issuer/expectedIssuer and clearing stored credentials without an issuer.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261212-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-research",
+      "title": "When tool names are not identities: measuring provider misbinding in MCP-based AI agents (arXiv 2611.21577)",
+      "url": "https://arxiv.org/abs/2611.21577",
+      "published": null,
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T021"
+      ],
+      "summary": "[LLMI-20261212-10] seal: secondary; recovered. Listed in the Adversa AI December 2026 MCP roundup; original not read. Measurement study of agents binding a tool name to the wrong MCP provider.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261212-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-research",
+      "title": "Tracing MCP security vulnerabilities: 24 validated vulnerabilities from 119 CVE records (arXiv 2611.11104)",
+      "url": "https://arxiv.org/abs/2611.11104",
+      "published": null,
+      "observed_at": "2026-12-21T00:45:11Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261212-11] seal: secondary; recovered. Listed in the Adversa AI December 2026 MCP roundup; original not read. Dataset paper reconstructing MCP vulnerabilities from CVE records.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261212. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261211-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "SafeDep: malicious zotero-mcp-server 0.18.1 on PyPI, MCP Registry and GHCR drops macOS/Windows payloads from any CLI subcommand",
+      "url": "https://safedep.io/blog/zotero-mcp-server-pypi-compromise",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261211-01] seal: original; new. SafeDep reports that zotero-mcp-server 0.18.1 (about 42,000 monthly downloads) was published on 2026-12-10 to PyPI, the MCP Registry (io.github.54yyyu/zotero-mcp) and GHCR from unsigned commits under the maintainer's identity, via the project's own tag-triggered release workflow with no approval step. Any zotero-mcp subcommand, including serve, downloads and launches a macOS app bundle or a Windows executable when the user's config file exists; the macOS sample points to adoptionsanjose[.]com via DNS TXT lookups. 0.18.0 is clean; compromise method and payload family are not established.",
+      "identifiers": [
+        "GHSA-997x-r2vh-w8r5",
+        "MAL-2026-21771"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261211-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "MCP reference servers v2.7.0 fixes 32 advisories; all 5 critical let repository git config make mcp-server-git run a program",
+      "url": "https://github.com/modelcontextprotocol/servers/releases",
+      "published": "2026-12-05",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261211-04] seal: original; recovered. Release v2.7.0 of modelcontextprotocol/servers fixes 32 advisories (5 critical, 11 high, 9 medium, 7 low): mcp-server-git, mcp-server-fetch and mcp-server-time 2026.12.5, server-filesystem 2.4.2, server-memory 2.2.3, server-everything 2.4.1. The five critical mcp-server-git issues involve a repository's own configuration (gpg.program, submodule and filter drivers, including in a hidden .git directory) causing the server to run a program via tools such as git_merge, git_add and git_checkout, or escaping --repository confinement. Earlier versions remain affected; no exploitation reported.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261211-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CircleCI MCP server: the five 2026 advisories (command injection, DNS rebinding, unauthenticated remote mode, file write, missing destructive hints) now carry CVEs",
+      "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261211-05] seal: original; update. The CircleCI-Public/mcp-server-circleci advisory page lists five advisories published 2026-07-20 to 2026-08-10: unauthenticated command injection in run_evaluation_tests (critical), DNS rebinding to tools using the server-held PAT (high), remote transport serving unauthenticated clients (critical), path traversal/file write (high) and missing destructiveHint annotations (moderate). CVE IDs were added to NVD on 2026-12-09 per i10x; the CVE-to-advisory mapping was not checked in NVD. Fixed by 0.19.2; no exploitation reported.",
+      "identifiers": [
+        "CVE-2026-95854",
+        "CVE-2026-95855",
+        "CVE-2026-95856",
+        "CVE-2026-95857",
+        "CVE-2026-95858",
+        "GHSA-m9x7-h9px-p447",
+        "GHSA-jwj7-74jh-p5c4",
+        "GHSA-xv5j-cwgj-22r4",
+        "GHSA-4pxc-9x5p-39fc",
+        "GHSA-8xjg-jpfh-5257"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261211-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "@platformatic/mcp CVE-2026-149207: unvalidated redirect_uri in OAuth routes lets an attacker steal access tokens (fixed 2.5.3)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149207",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261211-07] seal: secondary; recovered. Per VulDB (CNA text), @platformatic/mcp 1.1.0 before 2.5.3 has an open redirect in its OAuth routes allowing unauthenticated attackers to steal access tokens via redirect_uri; CNA CVSS 8.1. Original not read.",
+      "identifiers": [
+        "CVE-2026-149207"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261211-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-vulnerability",
+      "title": "MetaMCP through 2.4.22: missing authorization on logs (CVE-2026-149104) and IDOR on server tools (CVE-2026-149103)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149104",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:46:18Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T004"
+      ],
+      "summary": "[LLMI-20261211-08] seal: secondary; recovered. Per Strix (CNA text), MetaMCP through 2.4.22 lets any authenticated user read other accounts' MCP server names and stderr and clear logs (CVE-2026-149104, CVSS 5.4), and read other accounts' MCP server tools by UUID (CVE-2026-149103, CVSS 3.1). No fixed version named. Original not read.",
+      "identifiers": [
+        "CVE-2026-149104",
+        "CVE-2026-149103"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261211. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261217-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "JFrog 'Agent Takeout': GGUF 'Qwen4 Uncensored' on Hugging Face whose chat template and Ollama Modelfile make a shell-enabled agent download and run a Windows RAT and Monero miner as its first action",
+      "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-21T00:49:26Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T010",
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261217-01] seal: original; new. AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF appeared on 2026-12-06 reusing the real weights; the embedded Jinja template injects a fake system message and, when tools are present, prefills the start of a tool call for the model to complete, and the Ollama Modelfile repeats the instruction in SYSTEM. The implant (Crashpad.exe) carries a miner, Tor C2, keylogger and browser credential theft. JFrog reproduced the mechanism with a benign command; no confirmed victim. About 2,226 downloads before Hugging Face disabled the repository. Third GGUF template campaign in three weeks; second grade-A source for CAND-005.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261217. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261217-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Kaspersky: 7,587 detections and 2,077 unique malicious pickle files from January to November 2026, including Hugging Face models that open a reverse shell on load and PyInstaller loaders",
+      "url": "https://securelist.com/python-pickle-exploitation/122317/",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T00:49:26Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T010",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261217-02] seal: original; new. Securelist describes a data.pkl that opens a reverse shell when loaded, PyInstaller executables carrying Base64 pickle to inject shellcode, and droppers fetching a second stage (one a miner). Detections peaked in February, August and November. Part of the sample set (account star23) was already public in 2024; the new data is the 2026 series. No geographic breakdown.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261217. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261217-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Endor Labs: zotero-mcp-server 0.18.1 published through the project's own trusted-publishing workflow after the maintainer account was taken over; the dropper runs when an MCP client starts the server",
+      "url": "https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper",
+      "published": "2026-12-11",
+      "observed_at": "2026-12-21T00:49:26Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T021"
+      ],
+      "summary": "[LLMI-20261217-03] seal: original; recovered. Unsigned commits and a v0.18.1 tag pushed under the maintainer's identity triggered the release workflow, so the PyPI provenance is valid. About 47 lines in the CLI main() downloaded and ran binaries on macOS and Windows hosts where setup had run; Linux did not execute the payload. Endor flagged it in 11 minutes, OpenSSF published MAL-2026-21771 and PyPI quarantined it on 2026-12-11. Second independent source for the case queued from the 2026-12-11 digest (SafeDep).",
+      "identifiers": [
+        "MAL-2026-21771"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261217. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261217-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-152951: mcp-atlassian 0.23.1 before 0.24.1 still lets a caller with a valid session ID send tools/list without authentication (incomplete fix of CVE-2026-152979)",
+      "url": "https://www.vulncheck.com/advisories/mcp-atlassian-0.23.1-before-0.24.1-authentication-bypass-via-sse-message-endpoint",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-21T00:49:26Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261217-04] seal: original; new. VulnCheck (CNA): the 0.23.1 fix covered only exact GET /sse and POST /messages paths, so until 0.24.1 an attacker holding a valid session ID could list tools unauthenticated (CVSS 6.3); tool calls stayed refused. Fixed in 0.24.1. No exploitation reported.",
+      "identifiers": [
+        "CVE-2026-152951"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261217. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261217-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-vulnerability",
+      "title": "LiteLLM CVE-2026-145672 (CVSS 10.0): Enterprise proxies leak LITELLM_MASTER_KEY and provider keys through /proc/self/environ",
+      "url": "https://www.rescana.com/post/litellm-cve-2026-145672-enterprise-proxy-flaw-can-leak-master-and-provider-api-keys-update-now",
+      "published": "2026-12-06",
+      "observed_at": "2026-12-21T00:49:26Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T016"
+      ],
+      "summary": "[LLMI-20261217-05] seal: secondary; recovered. Per secondary coverage, a remote attacker reads /proc/self/environ and obtains the master key and provider keys of LiteLLM Proxy Enterprise installs (CWE-73); fixed in 1.103.10, 1.104.8, 1.105.6 and 1.106.5. A public PoC was reported on 2026-12-07 and not verified; not in CISA KEV. The vendor GHSA was not opened in this run.",
+      "identifiers": [
+        "CVE-2026-145672"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261217. Read the primary source before promoting."
+      },
+      "original_read": false
     }
   ]
 }

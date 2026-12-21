@@ -1,0 +1,244 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .lj { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .lj-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .lj-lede { margin: 0; color: var(--color-fg-muted); max-width: 70ch; }
+  .lj-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .lj-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--cds-gap-sm); }
+  .lj-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .lj-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .lj-kpi-value { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.3em; }
+  .lj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+  .lj-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .lj-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+  .lj-chart { position: relative; min-height: 240px; }
+  .lj-chart svg { display: block; width: 100%; }
+  .lj-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .lj-chart .domain, .lj-chart .tick line { stroke: var(--cds-chart-axis); }
+  .lj-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  .lj-legend { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+  .lj-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .lj-sw-a { background: var(--cds-chart-1, #6a5acd); }
+  .lj-sw-b { background: var(--cds-chart-2, #2a9d8f); }
+  .lj-wrap { overflow: auto; max-height: 420px; }
+  .lj-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+  .lj-table th, .lj-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .lj-table th { position: sticky; top: 0; background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+  .lj-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .lj-table a { color: inherit; }
+  .lj-pill { display: inline-block; padding: 0 6px; border-radius: 999px; border: 1px solid var(--color-border-line); }
+  .lj-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .lj-filters { display: flex; gap: var(--cds-gap-sm); flex-wrap: wrap; margin-bottom: var(--cds-gap-sm); }
+</style>
+
+<div class="lj">
+  <header id="top">
+    <h1 class="lj-title">LLmInjection — painel de ameaças a IA, LLMs e agentes</h1>
+    <p class="lj-lede" id="takeaway" data-embeddable>Hoje a fila de pesquisa tem <b data-draw="open-total" data-source="coverage" data-field="open_queue" data-row="0" class="dash-skeleton">—</b> candidatos abertos. A técnica sob mais pressão é <b data-draw="top-tech" data-source="pressure" data-field="name" data-row="0" class="dash-skeleton">—</b>, com <b data-draw="top-open" data-source="pressure" data-field="open_candidates" data-row="0" class="dash-skeleton">—</b> candidatos e <b data-draw="top-det" data-source="pressure" data-field="detections" data-row="0" class="dash-skeleton">—</b> detecções que a cobrem. Das <b data-draw="det-total" data-source="coverage" data-field="detections" data-row="0" class="dash-skeleton">—</b> detecções, <b data-draw="det-sigma" data-source="coverage" data-field="sigma" data-row="0" class="dash-skeleton">—</b> têm regra Sigma e <b data-draw="det-wazuh" data-source="coverage" data-field="wazuh" data-row="0" class="dash-skeleton">—</b> já rodam no Wazuh.</p>
+  </header>
+
+  <section class="lj-kpis" id="kpis" data-embeddable>
+    <div class="lj-card"><div class="lj-kpi-label">Técnicas</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Técnicas" data-source="counts" data-field="records" data-where="dataset=T%C3%A9cnicas">—</div></div>
+    <div class="lj-card"><div class="lj-kpi-label">Atores</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Atores" data-source="counts" data-field="records" data-where="dataset=Atores">—</div></div>
+    <div class="lj-card"><div class="lj-kpi-label">Campanhas</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Campanhas" data-source="counts" data-field="records" data-where="dataset=Campanhas">—</div></div>
+    <div class="lj-card"><div class="lj-kpi-label">Incidentes</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Incidentes" data-source="counts" data-field="records" data-where="dataset=Incidentes">—</div></div>
+    <div class="lj-card"><div class="lj-kpi-label">Vulnerabilidades</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Vulnerabilidades" data-source="counts" data-field="records" data-where="dataset=Vulnerabilidades">—</div></div>
+    <div class="lj-card"><div class="lj-kpi-label">Detecções</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Detecções" data-source="counts" data-field="records" data-where="dataset=Detec%C3%A7%C3%B5es">—</div></div>
+    <div class="lj-card"><div class="lj-kpi-label">Fontes</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Fontes" data-source="counts" data-field="records" data-where="dataset=Fontes">—</div></div>
+    <div class="lj-card"><div class="lj-kpi-label">Relações no grafo</div><div class="lj-kpi-value dash-skeleton" data-draw="kpi" data-kpi="Relações" data-source="counts" data-field="records" data-where="dataset=Rela%C3%A7%C3%B5es">—</div></div>
+  </section>
+
+  <section class="lj-card" id="pressure-card" data-embeddable>
+    <h2>Pressão × cobertura por técnica</h2>
+    <p class="lj-sub">Candidatos abertos na fila de pesquisa (em análise ou novos) ao lado das detecções que cobrem cada técnica. Barra longa com cobertura curta é onde falta detecção.</p>
+    <div class="lj-legend"><span><span class="lj-sw lj-sw-a"></span>Candidatos abertos</span><span><span class="lj-sw lj-sw-b"></span>Detecções</span></div>
+    <div class="lj-chart" data-draw="pressure-chart" data-source="techniques" style="min-height:560px"></div>
+  </section>
+
+  <div class="lj-grid">
+    <section class="lj-card" id="intake-card" data-embeddable>
+      <h2>Candidatos por edição do digest</h2>
+      <p class="lj-sub">Itens que cada digest diário (e edições ampliadas) colocou na fila de pesquisa.</p>
+      <div class="lj-chart" data-draw="intake-chart" data-source="intake"></div>
+    </section>
+    <section class="lj-card" id="queue-card" data-embeddable>
+      <h2>Fila de pesquisa por status</h2>
+      <p class="lj-sub">Nada entra no grafo sem um analista ler a fonte primária.</p>
+      <div class="lj-chart" data-draw="queue-chart" data-source="queue"></div>
+    </section>
+    <section class="lj-card" id="ioc-card" data-embeddable>
+      <h2>IOCs publicados por tipo</h2>
+      <p class="lj-sub">Indicadores de relatórios públicos, para retro-hunt; também saem como listas CDB do Wazuh.</p>
+      <div class="lj-chart" data-draw="ioc-chart" data-source="iocs"></div>
+    </section>
+  </div>
+
+  <section class="lj-card" id="digest-card" data-embeddable>
+    <h2>Últimos itens do digest (14 dias)</h2>
+    <p class="lj-sub">Selo: original = lido na fonte primária; secondary = só por fonte secundária. Grau da fonte de A (original) a E (sem procedência).</p>
+    <div class="lj-filters">
+      <select class="dash-select" data-draw="seal-filter" aria-label="Selo"></select>
+    </div>
+    <div class="lj-wrap">
+      <table class="lj-table" data-source="items" data-row-key="id">
+        <thead><tr><th data-field="date">Data</th><th data-field="title">Item</th><th data-field="seal">Selo</th><th data-field="grade">Grau</th><th data-field="kind">Tipo</th></tr></thead>
+        <tbody data-draw="items-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lj-card" id="detections-card" data-embeddable>
+    <h2>Detecções: onde cada uma já roda</h2>
+    <p class="lj-sub">Toda detecção tem hipótese e telemetria; as com Sigma têm fixtures testadas; as com Wazuh foram convertidas e conferidas contra essas fixtures.</p>
+    <div class="lj-wrap">
+      <table class="lj-table" data-source="detections" data-row-key="detection">
+        <thead><tr><th data-field="detection">ID</th><th data-field="name">Detecção</th><th data-field="severity">Severidade</th><th data-field="sigma">Sigma</th><th data-field="wazuh">Wazuh</th></tr></thead>
+        <tbody data-draw="det-body"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+  dash.calc('coverage', {
+    title: 'Cobertura e fila',
+    description: 'Total de detecções, quantas têm Sigma e Wazuh, e candidatos abertos (em análise ou novos) na fila.',
+    inputs: ['detections', 'queue'],
+    fn: (detections, queue) => [{
+      detections: detections.length,
+      sigma: detections.filter((d) => d.sigma === 'yes').length,
+      wazuh: detections.filter((d) => d.wazuh === 'yes').length,
+      open_queue: queue.filter((q) => q.status === 'candidate' || q.status === 'reviewing').reduce((s, q) => s + Number(q.items), 0),
+    }],
+  });
+  dash.calc('pressure', {
+    title: 'Técnica sob mais pressão',
+    description: 'A técnica com mais candidatos abertos na fila de pesquisa.',
+    inputs: ['techniques'],
+    fn: (techniques) => {
+      const rows = techniques.map((t) => ({technique: t.technique, name: t.name, open_candidates: Number(t.open_candidates), detections: Number(t.detections)}));
+      rows.sort((a, b) => b.open_candidates - a.open_candidates);
+      return rows.slice(0, 1);
+    },
+  });
+  window.ljFmt = d3.format(',d');
+  window.ljText = (name, src, field) => dash.draw(name, (el) => {
+    const r = dash.data(src);
+    if (r.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.textContent = r.status === 'ok' && r.data && r.data[0] ? (typeof r.data[0][field] === 'number' ? ljFmt(r.data[0][field]) : String(r.data[0][field])) : '—';
+  });
+  ljText('open-total', 'coverage', 'open_queue');
+  ljText('top-tech', 'pressure', 'name');
+  ljText('top-open', 'pressure', 'open_candidates');
+  ljText('top-det', 'pressure', 'detections');
+  ljText('det-total', 'coverage', 'detections');
+  ljText('det-sigma', 'coverage', 'sigma');
+  ljText('det-wazuh', 'coverage', 'wazuh');
+  dash.draw('kpi', (el) => {
+    const r = dash.data('counts');
+    if (r.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const row = r.status === 'ok' ? r.data.find((d) => d.dataset === el.dataset.kpi) : null;
+    el.textContent = row ? ljFmt(Number(row.records)) : '—';
+  });
+</script>
+
+<script>
+  window.ljBars = (el, rows, opts) => {
+    el.replaceChildren();
+    const w = el.clientWidth || 600, rowH = opts.b ? 22 : 24, h = Math.max(120, rows.length * rowH + 30);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', opts.aria);
+    const probe = svg.append('text').style('font-size', 'var(--cds-font-size-caption)');
+    let left = 0;
+    rows.forEach((r) => { probe.text(r.label); left = Math.max(left, probe.node().getComputedTextLength()); });
+    probe.remove();
+    left = Math.min(left + 10, w * 0.55);
+    const right = 34, max = d3.max(rows, (r) => Math.max(r.a, r.b || 0)) || 1;
+    const x = d3.scaleLinear().domain([0, max]).range([left, w - right]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([4, h - 22]).padding(0.2);
+    svg.append('g').attr('transform', `translate(0,${h - 22})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((w - left) / 70))).tickFormat(d3.format('~s')));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', left - 6).attr('y', (r) => y(r.label) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.label);
+    const bh = opts.b ? y.bandwidth() / 2 : y.bandwidth();
+    const tip = d3.select(el).append('div').attr('class', 'lj-tip').style('opacity', 0);
+    const show = (ev, r) => {
+      const [mx, my] = d3.pointer(ev, el);
+      tip.style('opacity', 1).text(opts.tip(r)).style('left', Math.min(mx + 12, w - 180) + 'px').style('top', (my + 12) + 'px');
+    };
+    const g = svg.append('g');
+    g.selectAll('rect.a').data(rows).join('rect').attr('class', 'a').attr('x', left).attr('y', (r) => y(r.label)).attr('height', bh).attr('width', (r) => Math.max(0, x(r.a) - left)).style('fill', dash.colors[0]).on('pointermove', show).on('pointerleave', () => tip.style('opacity', 0));
+    g.selectAll('text.va').data(rows).join('text').attr('class', 'va').attr('x', (r) => x(r.a) + 4).attr('y', (r) => y(r.label) + bh / 2).attr('dy', '0.35em').text((r) => ljFmt(r.a));
+    if (opts.b) {
+      g.selectAll('rect.b').data(rows).join('rect').attr('class', 'b').attr('x', left).attr('y', (r) => y(r.label) + bh).attr('height', bh).attr('width', (r) => Math.max(0, x(r.b) - left)).style('fill', dash.colors[1]).on('pointermove', show).on('pointerleave', () => tip.style('opacity', 0));
+      g.selectAll('text.vb').data(rows).join('text').attr('class', 'vb').attr('x', (r) => x(r.b) + 4).attr('y', (r) => y(r.label) + bh * 1.5).attr('dy', '0.35em').text((r) => ljFmt(r.b));
+    }
+  };
+  window.ljState = (el, r, what) => {
+    if (r.status === 'ok') return true;
+    if (r.status === 'error') { el.replaceChildren(); const p = document.createElement('p'); p.className = 'lj-err'; p.textContent = `Não foi possível carregar ${what}.`; el.append(p); }
+    else if (r.status !== 'loading') el.replaceChildren(document.createTextNode('—'));
+    return false;
+  };
+  dash.draw('pressure-chart', (el) => {
+    const r = dash.data('techniques');
+    if (!ljState(el, r, 'as técnicas')) return;
+    const rows = r.data.map((t) => ({label: `${t.technique.replace('LLMI-', '')} ${t.name}`, a: Number(t.open_candidates), b: Number(t.detections), name: t.name}))
+      .sort((p, q) => q.a - p.a || q.b - p.b);
+    ljBars(el, rows, {b: true, aria: 'Barras por técnica: candidatos abertos na fila e detecções que cobrem cada uma', tip: (d) => `${d.name}: ${d.a} candidatos, ${d.b} detecções`});
+  });
+  dash.draw('intake-chart', (el) => {
+    const r = dash.data('intake');
+    if (!ljState(el, r, 'o histórico do digest')) return;
+    const fmt = d3.utcFormat('%d/%m');
+    const rows = r.data.map((d) => ({label: fmt(new Date(d.date + 'T00:00:00Z')), a: Number(d.candidates)}));
+    ljBars(el, rows, {aria: 'Candidatos que cada edição do digest colocou na fila', tip: (d) => `${d.label}: ${d.a} candidatos`});
+  });
+  const STATUS = {candidate: 'Novos', reviewing: 'Em análise', accepted: 'Aceitos', rejected: 'Rejeitados'};
+  dash.draw('queue-chart', (el) => {
+    const r = dash.data('queue');
+    if (!ljState(el, r, 'a fila')) return;
+    ljBars(el, r.data.map((d) => ({label: STATUS[d.status] || d.status, a: Number(d.items)})), {aria: 'Itens da fila de pesquisa por status', tip: (d) => `${d.label}: ${d.a}`});
+  });
+  dash.draw('ioc-chart', (el) => {
+    const r = dash.data('iocs');
+    if (!ljState(el, r, 'os IOCs')) return;
+    ljBars(el, r.data.map((d) => ({label: d.type, a: Number(d.indicators)})), {aria: 'Indicadores publicados por tipo', tip: (d) => `${d.label}: ${d.a}`});
+  });
+</script>
+
+<script>
+  dash.draw('seal-filter', (sel) => {
+    sel.replaceChildren(new Option('Todos os selos', ''), new Option('Lido no original', 'original'), new Option('Secundária', 'secondary'));
+    sel.value = window.ljSeal || '';
+    sel.onchange = () => { window.ljSeal = sel.value; dash.draw('items-body'); };
+  });
+  const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.append(td); return td; };
+  dash.draw('items-body', (tb) => {
+    const r = dash.data('items');
+    tb.replaceChildren();
+    if (r.status !== 'ok') return;
+    const seal = window.ljSeal || '';
+    r.data.filter((d) => !seal || d.seal === seal).forEach((d) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(d.id);
+      cell(tr, d3.utcFormat('%d/%m')(new Date(d.date + 'T00:00:00Z')));
+      const td = document.createElement('td');
+      if (/^https?:\/\//.test(d.url || '')) { const a = document.createElement('a'); a.href = d.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = d.title; td.append(a); } else td.textContent = d.title;
+      if (d.brazil_latam === 'yes') { const s = document.createElement('span'); s.className = 'lj-pill'; s.textContent = 'BR/LATAM'; td.append(' ', s); }
+      tr.append(td);
+      cell(tr, d.seal); cell(tr, d.grade); cell(tr, d.kind);
+      tb.append(tr);
+    });
+  });
+  dash.draw('det-body', (tb) => {
+    const r = dash.data('detections');
+    tb.replaceChildren();
+    if (r.status !== 'ok') return;
+    [...r.data].sort((a, b) => (b.wazuh === 'yes') - (a.wazuh === 'yes') || (b.sigma === 'yes') - (a.sigma === 'yes') || b.detection.localeCompare(a.detection)).forEach((d) => {
+      const tr = document.createElement('tr');
+      cell(tr, d.detection); cell(tr, d.name); cell(tr, d.severity); cell(tr, d.sigma === 'yes' ? 'sim' : '—'); cell(tr, d.wazuh === 'yes' ? 'sim' : '—');
+      tb.append(tr);
+    });
+  });
+</script>

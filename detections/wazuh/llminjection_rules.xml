@@ -1,0 +1,98 @@
+<!-- LLMInjection: Wazuh rules generated from detections/sigma by scripts/build_wazuh.py. Do not edit. -->
+<!-- Status: experimental. Validate with wazuh-logtest; parent groups are the Sysmon groups of the default ruleset. -->
+<group name="llminjection,ai_threats,">
+  <rule id="100800" level="8">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)(?:/ollama$|\\{1,2}ollama\.exe$|/gpt4all$|\\{1,2}gpt4all\.exe$|/lmstudio$|\\{1,2}LM\ Studio\.exe$)</field>
+    <description>LLMInjection DET-AI-002: Unauthorized Local LLM Runtime</description>
+    <group>det-ai-002,sigma_experimental,</group>
+  </rule>
+  <rule id="100801" level="12">
+    <if_group>sysmon_event_11</if_group>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)(?:/\.claude/|\\{1,2}\.claude\\{1,2}|/\.cursor/|\\{1,2}\.cursor\\{1,2}|/\.vscode/|\\{1,2}\.vscode\\{1,2})</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^(?![\s\S]*?(?:(?:/git$|\\{1,2}git\.exe$|/code$|\\{1,2}Code\.exe$|/cursor$|\\{1,2}Cursor\.exe$|/claude$|\\{1,2}claude\.exe$)))</field>
+    <description>LLMInjection DET-AI-011: Assistant or IDE Config Written by Non-Editor Process</description>
+    <group>det-ai-011,sigma_experimental,</group>
+  </rule>
+  <rule id="100802" level="3">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:npm\ install|npm\ i\ |pnpm\ add|pnpm\ install|yarn\ add)</field>
+    <description>LLMInjection DET-AI-029: Package Installer Command Line</description>
+    <group>det-ai-029,sigma_experimental,</group>
+  </rule>
+  <rule id="100803" level="3">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:pip\ install|pip3\ install)</field>
+    <description>LLMInjection DET-AI-029: Package Installer Command Line</description>
+    <group>det-ai-029,sigma_experimental,</group>
+  </rule>
+  <rule id="100804" level="8">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:\-\-dangerously\-skip\-permissions|\-\-permission\-mode\ bypassPermissions|\-\-permission\-mode=bypassPermissions|\-\-approval\-mode\ yolo|\-\-approval\-mode=yolo|\-\-yolo)</field>
+    <description>LLMInjection DET-AI-032: Potential AI Coding Agent Launched With Permission Prompts Disabled</description>
+    <group>det-ai-032,sigma_experimental,</group>
+  </rule>
+  <rule id="100805" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)(?:\\{1,2}powershell\.exe$|\\{1,2}pwsh\.exe$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)^(?=[\s\S]*?(?:\.gguf))(?=[\s\S]*?(?:(?:ReadAllBytes|FileStream|OpenRead|\.Seek\(|BinaryReader|\-Encoding\ Byte|\-AsByteStream|FromBase64String|Reflection\.Assembly)))</field>
+    <description>LLMInjection DET-AI-062: PowerShell Reads Raw Bytes From a GGUF Model File</description>
+    <mitre><id>T1059.001</id><id>T1027.009</id></mitre>
+    <group>det-ai-062,sigma_experimental,</group>
+  </rule>
+  <rule id="100806" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(?:\\{1,2}w3wp\.exe$|\\{1,2}httpd\.exe$|\\{1,2}nginx\.exe$|\\{1,2}php\-cgi\.exe$|\\{1,2}tomcat\.exe$|\\{1,2}java\.exe$|\\{1,2}node\.exe$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)^(?=[\s\S]*?(?::OSPROBE_))(?=[\s\S]*?(?::END))</field>
+    <description>LLMInjection DET-AI-066: CyberStrikeAI WebShell OS Fingerprint Run by a Web Server Process</description>
+    <mitre><id>T1505.003</id><id>T1082</id></mitre>
+    <group>det-ai-066,sigma_experimental,</group>
+  </rule>
+  <rule id="100807" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)(?:run\-ai\.ps1|PDFViewerMaintenance)</field>
+    <description>LLMInjection DET-AI-068: Coding Agent Launched by a Hidden or Policy-Bypassing Script Host</description>
+    <mitre><id>T1059.001</id><id>T1053.005</id></mitre>
+    <group>det-ai-068,sigma_experimental,</group>
+  </rule>
+  <rule id="100808" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\{1,2}AppData\\{1,2}Local\\{1,2}PDFViewer</field>
+    <description>LLMInjection DET-AI-068: Coding Agent Launched by a Hidden or Policy-Bypassing Script Host</description>
+    <mitre><id>T1059.001</id><id>T1053.005</id></mitre>
+    <group>det-ai-068,sigma_experimental,</group>
+  </rule>
+  <rule id="100809" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)(?:\\{1,2}opencode\.exe$|\\{1,2}claude\.exe$|\\{1,2}codex\.exe$|\\{1,2}gemini\.exe$|\\{1,2}goose\.exe$|\\{1,2}aider\.exe$)</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(?:\\{1,2}powershell\.exe$|\\{1,2}pwsh\.exe$|\\{1,2}wscript\.exe$|\\{1,2}cscript\.exe$|\\{1,2}mshta\.exe$)</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)(-w(indowstyle)?\s+hidden|-noni(nteractive)?\b|-e(xecutionpolicy|p)\s+bypass)</field>
+    <description>LLMInjection DET-AI-068: Coding Agent Launched by a Hidden or Policy-Bypassing Script Host</description>
+    <mitre><id>T1059.001</id><id>T1053.005</id></mitre>
+    <group>det-ai-068,sigma_experimental,</group>
+  </rule>
+  <rule id="100810" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)^(?=[\s\S]*?(?:\\{1,2}opencode\.exe$))(?=[\s\S]*?(?:\\{1,2}PDFViewer\\{1,2}opencode\\{1,2}))</field>
+    <description>LLMInjection DET-AI-069: OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path</description>
+    <mitre><id>T1059.001</id><id>T1539</id></mitre>
+    <group>det-ai-069,sigma_experimental,</group>
+  </rule>
+  <rule id="100811" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\{1,2}opencode\.exe$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)(?:run\-ai\.ps1|PDFViewerMaintenance)</field>
+    <description>LLMInjection DET-AI-069: OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path</description>
+    <mitre><id>T1059.001</id><id>T1539</id></mitre>
+    <group>det-ai-069,sigma_experimental,</group>
+  </rule>
+  <rule id="100812" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)^(?=[\s\S]*?(?:\\{1,2}opencode\.exe$))(?=[\s\S]*?(?:\\{1,2}AppData\\{1,2}))</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\ \-\-auto</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(?:\\{1,2}powershell\.exe$|\\{1,2}pwsh\.exe$|\\{1,2}wscript\.exe$|\\{1,2}cscript\.exe$)</field>
+    <description>LLMInjection DET-AI-069: OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path</description>
+    <mitre><id>T1059.001</id><id>T1539</id></mitre>
+    <group>det-ai-069,sigma_experimental,</group>
+  </rule>
+</group>

@@ -1107,5 +1107,51 @@
       "egress proxy or DNS logs for the push destination"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-070",
+    "type": "detection",
+    "name": "Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents",
+    "category": "identity",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "Attacker-controlled fields in identity-provider logs (User-Agent of a failed sign-in, display message, outcome reason) can be written without any credential. When an administrator asks an AI agent to read those logs through an MCP server, the text arrives as tool output and can be followed as instructions within the server's OAuth scopes. CVE-2026-135413 (okta-mcp-server before 1.1.9, Okta advisory 2026-12-15) is the documented case; before 1.1.9 state-changing tools could also skip confirmation when the client lacked elicitation. Log events whose User-Agent or message addresses a model or names an admin action indicate an attempt; agent tool calls that change users, groups or factors right after a log query indicate success.",
+    "telemetry": [
+      "Okta System Log (client.userAgent.rawUserAgent, displayMessage, outcome.reason)",
+      "MCP server or agent harness tool-call log (log query followed by state-changing tool)",
+      "Okta admin audit events for group, factor and password changes made by the MCP service app"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-069",
+    "type": "detection",
+    "name": "OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "Malware delivers a legitimate coding agent as its payload and tasks it in natural language: OpenCode, unpacked under a user's AppData, is started in auto mode by PowerShell or another script host. Microsoft (2026-12-08) reported a ClickFix campaign doing exactly this, with an attacker-written config granting all permissions, an hourly scheduled task PDFViewerMaintenance and per-device prompts that upload browser cookie databases; no actor is attributed and no vulnerability is involved. The campaign paths are perishable IOCs; the behavioural branch needs auto mode, a script-host parent and a user-profile binary. Extends DET-AI-032, which covers the Claude Code and Gemini CLI equivalents.",
+    "telemetry": [
+      "Sysmon event 1 or EDR process creation with image, command line, parent image and parent command line",
+      "scheduled task creation (Security 4698 or Task Scheduler operational log)",
+      "egress proxy or DNS logs for the agent's model provider and upload destination"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-068",
+    "type": "detection",
+    "name": "Coding Agent Launched by a Hidden or Policy-Bypassing Script Host",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "An implant drives a legitimate coding agent with remote prompts: a coding-agent CLI (OpenCode, Claude Code, Codex, Gemini CLI, Goose, Aider) is started by PowerShell or another script host running hidden, non-interactive or with the execution policy bypassed. Microsoft Threat Intelligence (2026-12-08) described a ClickFix campaign whose run-ai.ps1, refreshed hourly by a PDFViewerMaintenance scheduled task, launched OpenCode with an attacker-written config (permissions allow), automatic approval and free-tier models, tasked to collect Chrome/Edge cookie databases and upload them. The auto-approve setting lives in a config file, so DET-AI-032 (approval flags on the command line) does not see it. The run-ai.ps1, PDFViewerMaintenance and PDFViewer path strings are perishable IOCs.",
+    "telemetry": [
+      "Sysmon event 1 or EDR process creation with parent image and parent command line",
+      "Scheduled task creation events (Security 4698 or TaskScheduler/Operational)",
+      "File access telemetry for browser cookie databases after the agent starts",
+      "Egress proxy or DNS logs for uploads from the agent process"
+    ],
+    "test_ids": []
   }
 ]

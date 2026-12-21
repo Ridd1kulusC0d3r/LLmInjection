@@ -2,6 +2,28 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Integration of the 12/11, 12/12, 12/17 and 12/18 runs
+
+The scheduled runs could not push, so their bundles and patch series were applied here on top of `main`. Provisional IDs were numbered by `scripts/assign_ids.py --apply` in date order:
+
+- `DET-AI-068` (12/11, first delivered as `DET-AI-068` on an old base, then provisional), `DET-AI-069` (12/12) and `DET-AI-070` (12/18). `DET-AI-068` and `DET-AI-069` both cover the Microsoft ClickFix/OpenCode campaign with different logic and one shared source. Both convert to Wazuh; `DET-AI-070` (Okta logsource) does not.
+- `REL-708` to `REL-713` (detects).
+- `CAND-014` (Dolos, trigger-gated multimodal injection), `CAND-015` (coding agent as malware payload; alias LLMI-T037 of 12/11), `CAND-016` (tool-call prefill coercion, fold into CAND-005), `CAND-017` (skill rotsquatting) and `CAND-018` (telemetry-field injection, fold into T002).
+- The 12/17 bundle was not delivered: its JSON was rebuilt from the edition with the five items no other run queued, and its proposed Sigma rule does not exist in the repository.
+
+## 2026-12-18 — Daily digest: log-field injection detection and guard
+
+### Added
+
+- `intake/digests/2026-12-18.json`: 10 candidates queued as `RQ-DIG-20261218-01` to `-10` (Flare LOLA/Storm-3358 with Brazilian and Mexican victims, Bloom skill rotsquatting, CVE-2026-135413, CVE-2026-152979, CVE-2026-115499, Defused Cyber NetScaler SVM, AIR AI Hulud, ScopeBench, CVE-2026-137189, DP-Bits). Nothing promoted.
+- `DET-AI-070` (specification, Sigma `experimental`, not tested on real telemetry): instruction-like text in Okta System Log fields that an AI agent reads through an MCP server. Detects `LLMI-T002` (medium) and `LLMI-T008` (low) via `REL-712`/`-02`. Source `SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12` (A). Fixture in `tests/sigma/`.
+- `examples/log_field_guard.py` with `tests/test_log_field_guard.py`: stdlib filter that normalises attacker-writable log fields and replaces model-directed text before an agent reads the event. Heuristic layer only.
+- `intake/proposals/2026-12-18.md`: candidates `CAND-017` (skill rotsquatting) and `-02` (telemetry-field injection), promotions for analyst review, hunting hypothesis.
+
+### Changed
+
+- Playbooks for `LLMI-T002` and `LLMI-T008`, the coverage matrix and README statistics regenerated.
+
 ## 2026-12-12 — Synthetic replay of DET-AI-059, 062, 066 and 067
 
 ### Added
@@ -43,6 +65,30 @@ All five primaries were read in full on 2026-12-12 (Malspark's IOC table did not
 - `data/technique-candidates.json`: the provisional technique proposals of 21/11–09/12 registered as `CAND-001` to `CAND-013`. Their old numbers (`LLMI-T029` to `T036`, with T029 and T030 each used for four different ideas) are kept as aliases. Four are marked `fold-proposed` into existing techniques (T008, T002, T021). No technique was promoted.
 - `scripts/assign_ids.py`: provisional IDs (`DET-AI-PROV-*`, `REL-PROV-*`, `CAND-PROV-*`) for parallel runs, `--apply` to number them before merge, and `--check` in `make check`.
 - `scripts/import_digest.py`: optional `original_read` and `brazil_latam_reason` per digest item. A seal that contradicts `original_read` is refused, and the Brazil/LATAM bonus needs a stated reason.
+
+## 2026-12-12 — Daily digest: OpenCode as ClickFix payload, class-hidden agent directives
+
+From the scheduled digest of 2026-12-12 (`intake/digests/2026-12-12.json`, 11 queue candidates `RQ-DIG-20261212-01` to `-11`), applied from the run's patch series. Nothing was promoted beyond the research queue.
+
+### Added
+
+- `DET-AI-069` (specification, experimental Sigma rule with fixtures): OpenCode started in auto mode by PowerShell or another script host from a binary under a user's AppData, plus the perishable campaign paths. Source `SRC-MSFT-CLICKFIX-OPENCODE-2026-12` (A). Relationships `REL-710` and `-02` (detects T013 and T027, medium). Extends `DET-AI-032`, which covers Claude Code and Gemini CLI only.
+- `examples/hidden_class_directive_scan.py` with tests: flags text hidden by a utility class (`gl-hidden`, `d-none`, `sr-only`…), the `hidden` attribute or `aria-hidden` that addresses an agent or links an unpinned `/raw/HEAD` file. Complements `hidden_directive_scan.py`. Heuristic, not tested in production.
+- `CAND-015` (Legitimate Coding Agent Delivered as a Malware Payload) in `data/technique-candidates.json`; `intake/proposals/2026-12-12.md`.
+
+## 2026-12-11 — Daily digest: ClickFix + OpenCode, malicious zotero-mcp-server; Wazuh backend
+
+From the 2026-12-11 run, applied from its bundle. That run numbered its rule `DET-AI-068` and its candidates `LLMI-T037`/`T038` on a base older than the provisional-ID scheme; both were renumbered on integration.
+
+### Added
+
+- Research queue: candidates from `intake/digests/2026-12-11.json` not already queued by the 12/12 and 12/18 runs.
+- `DET-AI-068` (specification, Sigma experimental, fixtures): a coding-agent CLI started by a hidden, non-interactive or policy-bypassing script host, plus the `run-ai.ps1`, `PDFViewerMaintenance` and PDFViewer-path IOCs. `REL-708`/`-02`: detects `LLMI-T013` and `LLMI-T027` (medium). Same Microsoft source as the 12/12 rule; the two rules key on different behaviour and are kept as a pair.
+- `examples/agent_task_guard.py` with tests: stdlib guard for externally sourced agent tasks that pair credential-store targets with pre-authorization claims or upload directives.
+- `CAND-014` (Trigger-Gated Obfuscated Multimodal Injection, Dolos). The proposal's "LLMI-T037" is the same concept as `CAND-015` and is recorded as its alias.
+- Wazuh backend: `scripts/build_wazuh.py` converts the Windows/Sysmon Sigma rules into Wazuh rules and builds CDB lists from the IOC CSVs; `tests/test_wazuh_rules.py` checks the rules against the Sigma fixtures; install guide in `docs/pt-BR/WAZUH.md`. Not run through `wazuh-logtest`.
+- Reports: weekly trends `reports/trends/2026-W50.md` and the November monthly landscape (`reports/monthly/2026-11.md`, snapshot `data/snapshots/2026-11.json`).
+- Dashboard data builder `scripts/build_dashboard_data.py` and the versioned page in `integrations/claude-dashboard/`; scheduled-task prompts in `docs/automation/`.
 
 ## 2026-12-09 — Queue hygiene and the MONAI Label KEV entry
 
