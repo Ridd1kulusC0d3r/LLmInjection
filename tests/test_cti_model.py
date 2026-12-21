@@ -46,7 +46,7 @@ class CtiModel(unittest.TestCase):
 
     def test_generated_blocks_are_in_sync(self):
         text = cti_model.REPORT.read_text(encoding="utf-8")
-        regenerated = cti_model.replace_blocks(text, cti_model.blocks(self.IX, "../../assets/reports/", date.fromisoformat("2026-12-06")))
+        regenerated = cti_model.replace_blocks(text, cti_model.blocks(self.IX, "../../assets/reports/", cti_model.report_as_of()))
         self.assertEqual(text, regenerated, "run: python3 scripts/cti_model.py")
 
 

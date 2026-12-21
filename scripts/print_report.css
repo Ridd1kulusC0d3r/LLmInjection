@@ -108,9 +108,11 @@ blockquote{margin:3mm 0;padding:3mm 4mm;border-left:1.2mm solid var(--sig);backg
 table{border-collapse:collapse;width:100%;font-size:8pt;line-height:1.38}
 thead th{background:var(--paper2);font:700 6.6pt "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:2.2mm 2.4mm;border-bottom:.5pt solid var(--rule)}
 td{padding:2mm 2.4mm;border-bottom:.4pt solid var(--rule2);vertical-align:top;overflow-wrap:break-word}
+td code{overflow-wrap:anywhere}
 tbody tr:nth-child(even) td{background:#fbfaf7}
 tr{break-inside:avoid}
 table.dated td:first-child{white-space:nowrap}
+table.cvet{font-size:7.4pt}
 .wgrade{display:inline-block;font:800 6.8pt "JetBrains Mono";border-radius:1mm;padding:.2mm 1.2mm;background:var(--paper2);color:var(--ink)}
 .wgrade.g-A{background:var(--ink);color:#fff}
 .tag{display:inline-block;font:700 6.4pt "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;padding:.4mm 1.6mm;border-radius:1mm;background:var(--paper2);color:var(--ink)}
@@ -148,8 +150,8 @@ a.cve.kev:after{content:"KEV";font:800 5.5pt "JetBrains Mono";margin-left:1mm;pa
 .tlb h4{margin:1mm 0 .8mm;font-size:9pt}.tlb p{margin:0;font-size:8pt}
 
 /* detection matrix */
-table.dmx{font-size:7pt;break-before:avoid}table.dmx tr{break-inside:auto}
-table.dmx th[scope],table.dmx tbody th{font-weight:600;color:var(--ink);text-align:left;padding:1.05mm 2mm;border-bottom:.4pt solid var(--rule2);width:66mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66mm}
+table.dmx{font-size:7pt;break-before:avoid}table.dmx thead th{letter-spacing:0;padding:1.6mm .8mm;font-size:5.6pt;text-align:center}table.dmx tr{break-inside:auto}
+table.dmx th[scope],table.dmx tbody th{font-weight:600;color:var(--ink);text-align:left;padding:1.05mm 2mm;border-bottom:.4pt solid var(--rule2);width:50mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50mm}
 table.dmx .tid{display:inline-block;font:700 6.6pt "JetBrains Mono";color:var(--sig);width:9mm}
 table.dmx td{text-align:center;padding:1.05mm 1mm;font:700 7pt "JetBrains Mono"}
 td.h0{background:#fff!important;color:var(--sig)}td.h1{background:#f3e0d4!important}td.h2{background:#e8b494!important}td.h3{background:#b43c0e!important;color:#fff}

@@ -192,7 +192,12 @@ def render(md: str, link: Linker) -> tuple[str, list[tuple[int, str, str]]]:
     return "\n".join(out), toc
 
 
+# Generated numbers (scripts/build_report_numbers.py) are wrapped in <!--n:KEY-->value<!--/n-->; the markers never render.
+NUM_MARK = re.compile(r"<!--n:[^>]*?-->|<!--/n-->")
+
+
 def front_matter(text: str) -> tuple[dict, str]:
+    text = NUM_MARK.sub("", text)
     fm: dict[str, str] = {}
     if text.startswith("---\n"):
         end = text.index("\n---", 4)
@@ -226,7 +231,7 @@ def kev_chart(vulns: list[dict]) -> str:
     step.append(f"H{W - R}")
     dots = "".join(
         f'<a href="../#node={esc(v["id"])}"><g class="pt" transform="translate({x(d):.1f} {y(n):.1f})"><circle r="6"/><title>{esc(d)} · {esc(v["package"])} · {esc(v["identifiers"][0])}</title></g></a>'
-        f'<text class="lbl" x="{x(d) + (10 if n % 2 else -10):.1f}" y="{y(n) + 4:.1f}" text-anchor="{"start" if n % 2 else "end"}">{esc(v["package"])} <tspan class="d">{d[8:10]}/{d[5:7]}</tspan></text>'
+        f'<text class="lbl" x="{x(d) + (10 if n % 2 and x(d) < W * .8 else -10):.1f}" y="{y(n) + 4:.1f}" text-anchor="{"start" if n % 2 and x(d) < W * .8 else "end"}">{esc(v["package"])} <tspan class="d">{d[8:10]}/{d[5:7]}</tspan></text>'
         for n, (d, v) in enumerate(pts, 1))
     return (f'<figure class="chart"><figcaption><b>{prev}</b> vulnerabilidades de software de IA entraram no catálogo CISA KEV em 2026 '
             f'(acumulado, por data de inclusão). Cada ponto abre o registro no Explorer.</figcaption>'
@@ -277,8 +282,8 @@ def generated_sections(fm: dict, cut: str) -> tuple[str, str]:
         ss = [src[i] for i in r.get("source_ids", []) if i in src and src[i].get("url", "").startswith("https://")]
         if not ss:
             return ""
-        s = sorted(ss, key=lambda x: x.get("grade", "Z"))[0]
-        return f"[{_cell(s.get('publisher') or s['name'])}]({s['url']}) ({s.get('grade', '?')})"
+        s = sorted(ss, key=lambda x: x.get("reliability") or x.get("grade", "Z"))[0]
+        return f"[{_cell(s.get('publisher') or s['name'])}]({s['url']}) ({s.get('reliability') or s.get('grade', '?')})"
 
     events = []
     for r in inc + cam:
@@ -309,7 +314,7 @@ def generated_sections(fm: dict, cut: str) -> tuple[str, str]:
                 f"Todos os incidentes e campanhas de 2026 nos datasets ({len(events)} registros), excluídos exercícios e artefatos de pesquisa. "
                 "\"Vazamento\" marca registros cujo resumo descreve exfiltração, roubo ou exposição de dados; \"agente de IA\" marca uso de "
                 "framework ofensivo agêntico ou orquestração por agente. A data é a da divulgação primária quando conhecida. A coluna Conf. "
-                "usa os níveis do repositório, não os graus de fonte.\n\n"
+                "usa os níveis do repositório (alta, moderada, baixa); a letra depois da fonte principal é a confiabilidade dela (A a F).\n\n"
                 "| Data | Registro | Tipo | Confiança | Sinais | Ferramentas | Fonte principal |\n| --- | --- | --- | --- | --- | --- | --- |\n"
                 + "".join(f"| {w} | {_cell(r['name'])} | {k} | {CONF_PT.get(r.get('confidence'), '')} | {', '.join(f)} | {', '.join(used.get(r['id'], []))} | {best(r)} |\n" for w, r, k, f in events))
         cves = sorted((v for v in vul if any(i.startswith("CVE-") for i in v["identifiers"])), key=lambda v: (v.get("kev_added", ""), v["published"]), reverse=True)
@@ -321,6 +326,15 @@ def generated_sections(fm: dict, cut: str) -> tuple[str, str]:
                 + "".join(f"| {', '.join(i for i in v['identifiers'] if i.startswith('CVE-'))} | {_cell(v['package'])} | {_cell(v['name'])} | {v.get('severity', '')} | "
                           f"{_cell(', '.join(v.get('patched') or []) or 'sem versão registrada')} | {v.get('kev_added', '')} | {REL_PT.get(v.get('ai_relation', 'ai-software'))} | {v['published']} |\n" for v in cves))
     return hot, app
+
+
+def place_generated(fm: dict, body: str, hot: str, app: str) -> str:
+    """Hot box before the heading named by front matter `hot_before` (default "## 1."); appendices A and B before Appendix C."""
+    if hot:
+        marker = "\n" + fm.get("hot_before", "## 1.")
+        body = body.replace(marker, "\n" + hot + "\n" + marker, 1) if marker in body else hot + body
+    marker_c = "\n## Apêndice C"
+    return body.replace(marker_c, app + marker_c, 1) if app and marker_c in body else body + app
 
 
 def resolve_rel(rel: str, mode: str):
@@ -362,13 +376,10 @@ def view(path: Path, vulns: list[dict], rel: str | None = None, mode: str = "pag
     link = Linker(vulns, explorer="../" if mode == "page" else "", img_base=IMG_BASE if mode == "page" else "assets/", rel_link=resolve_rel(rel, mode))
     title = fm.get("title") or (re.search(r"^#\s+(.+)$", body, re.M) or [None, path.stem])[1]
     meta = rs.head_meta(body)
-    hot, app = generated_sections(fm, meta.get("asof") or "2026-11-20")
-    if hot:
-        marker = "\n## 1."
-        body = body.replace(marker, "\n" + hot + "\n" + marker, 1) if marker in body else hot + body
+    cutm = re.search(r"Corte (\d{4}-\d{2}-\d{2})", body)
+    hot, app = generated_sections(fm, meta.get("asof") or (cutm.group(1) if cutm else "2026-11-20"))
+    body = place_generated(fm, body, hot, app)
     body = re.sub(r"<!-- (?:BEGIN|END) cti:[\w-]+ -->\n?", "", body)
-    marker_c = "\n## Apêndice C"
-    body = body.replace(marker_c, app + marker_c, 1) if app and marker_c in body else body + app
     content, _ = render(body, link)
     st = rs.structure(content)
     date = re.search(r"\b(20\d\d-\d\d(?:-\d\d)?)\b", path.stem + " " + body[:800])
