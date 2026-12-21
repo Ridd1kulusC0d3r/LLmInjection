@@ -155,3 +155,13 @@ function renderPredictions(){
     <div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>ID</th><th>${esc(t("pred.statement"))}</th><th>${esc(t("rep.kj.prob"))}</th><th>${esc(t("th.conf"))}</th><th>${esc(t("pred.made"))}</th><th>${esc(t("pred.due"))}</th><th>${esc(t("pred.status"))}</th></tr></thead>
     <tbody>${rows.map(p=>`<tr><td class="id">${esc(predCell(p,"id"))}</td><td>${esc(predCell(p,"statement","claim","title","text"))}</td><td>${prob(p)}</td><td>${conf(predCell(p,"confidence"))}</td><td class="id">${esc(predCell(p,"made","created","date","issued"))}</td><td class="id">${esc(predCell(p,"resolve_by","due","deadline","horizon"))}</td><td>${esc(tOr("pred.st."+status(p),status(p)))}${predCell(p,"outcome")?` · ${esc(predCell(p,"outcome"))}`:""}</td></tr>`).join("")}</tbody></table></div>`;
 }
+
+/* ---------- glossary: the terms the reports and the Explorer use */
+const GLOSSARY=["bluf","kj","icd","conf","evid","adm","ioc","ioa","ttp","pir","ach","diamond","kev","tlp","taxii"];
+function renderGlossary(){
+  const box=$("#glossaryBody");if(!box)return;
+  const q=norm($("#glFilter")?.value||"");
+  const rows=GLOSSARY.map(k=>[k,t("gl."+k),t("gl."+k+".d")]).filter(([,a,b])=>!q||norm(a+" "+b).includes(q)).sort((a,b)=>a[1].localeCompare(b[1],I18N.locale));
+  box.innerHTML=rows.length?`<dl class="gloss">${rows.map(([k,a,b])=>`<div id="gl-${k}"><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`:`<p class="empty">${esc(t("common.nothing"))}</p>`;
+}
+document.addEventListener("input",e=>{if(e.target.id==="glFilter")renderGlossary()});

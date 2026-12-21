@@ -787,3 +787,9 @@ table.cmp thead th{font-weight:600}table.cmp tbody th{font:600 11px var(--sans);
 .q-strip:empty{display:none}
 .q-sub{margin:16px 0}
 .pred-cal{max-width:420px;margin:0 0 18px}.calib{width:100%;max-width:300px;height:auto;display:block}
+/* 19. glossary */
+.gl-filter{width:min(420px,100%);padding:9px 12px;border:1px solid var(--rule-2);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);font:inherit}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.gloss>div{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius-sm);padding:14px 16px}
+.gloss dt{font:700 15px var(--sans);margin:0 0 4px}.gloss dd{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+@media (max-width:640px){.gloss{grid-template-columns:minmax(0,1fr)}}

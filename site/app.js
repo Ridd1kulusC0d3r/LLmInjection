@@ -161,7 +161,7 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
 /* seven top-level groups; every older #tab= value is still a page and lands in its group */
-const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","graph","compare"],ecosystem:["ecosystem","sources","quality","method","releases","languages"]};
+const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","graph","compare"],ecosystem:["ecosystem","sources","quality","method","glossary","releases","languages"]};
 const GROUP_LABEL={overview:"tab.overview",news:"tab.news",hub:"grp.threats",ttps:"grp.techniques",hunting:"grp.defend",reports:"grp.analysis",ecosystem:"tabgrp.reference"};
 /* phone: the tab row becomes a menu, so nothing scrolls sideways */
 function renderNavMenu(){
@@ -225,14 +225,14 @@ function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{techniq
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
   reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
-  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],predictions:["js_p1","preds","calib"]};
+  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
   hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
   news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
   diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
-  entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),predictions:()=>renderPredictions()};
+  entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),glossary:()=>renderGlossary(),predictions:()=>renderPredictions()};
 const dirty=new Set(Object.keys(VIEW_RENDER));
 function renderView(name){
   const fn=VIEW_RENDER[name];if(!fn)return;const deps=VIEW_NEEDS[name]||[];
