@@ -3109,5 +3109,46 @@
     "ai_role_evidence": [
       "SRC-ARXIV-2612-16868-MALICIOUS-MCP-PACKAGES"
     ]
+  },
+  {
+    "id": "INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12",
+    "type": "incident",
+    "name": "Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "moderate",
+    "date": "2026-12-18",
+    "reported": "2026-12-20",
+    "regions": [
+      "BR"
+    ],
+    "summary": "Mais Goiás, citing the Goiás Civil Police, reports a preventive arrest on 18 December 2026 in Catalão (GO) of a woman suspected of an eight-month romance scam: she showed the victim AI-generated images of babies she claimed were hers and invented illnesses and deaths, and the victim made 206 Pix transfers totalling more than R$ 213,000. Police say a tool called 'IA Contra o Crime' supported the investigation. She is a suspect, not convicted; the names of the suspect and the victim are deliberately not recorded. AI use is stated by the police through the press, without technical detail; no primary police statement was read.",
+    "source_ids": [
+      "SRC-MAISGOIAS-ROMANCE-SCAM-IA-2026-12"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-MAISGOIAS-ROMANCE-SCAM-IA-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-GITHUB-ISSUES-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
+    "type": "incident",
+    "name": "Fake fixes on GitHub issues of OpenAI Codex, Anthropic Claude Code and other projects push a PowerShell in-memory loader (personalisation suggests AI-written replies, unconfirmed)",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "moderate",
+    "date": "2026-12",
+    "reported": "2026-12-19",
+    "summary": "BleepingComputer, with an unnamed researcher who counted 50 malicious comments from 36 accounts across 45 repositories, reports replies to bug reports that claim to have hit the same bug, invent a root cause reusing the report's own error strings and version numbers, and tell the user to paste a one-line PowerShell command. BleepingComputer reviewed the comments on openai/codex, anthropics/claude-code, Bambu Studio and v2rayN (one on Audacity was deleted); all point to one domain, syslog[.]sbs, which the command assembles from fragments split differently per comment. Per a ThreatFox entry, the domain answers only a PowerShell user agent and serves a base64 and XOR-encoded loader that downloads a ZIP from 135.126.63[.]96 and launches runtime.exe posing as Sysinternals WinObj; the final payload is unidentified. At least one Claude Code issue author appears to have run it. Replies arrived within minutes and one English reply correctly used details of a Chinese-language report; the researcher says this suggests AI-generated comments, which is unconfirmed, so the AI role stays label-only. The command itself is not stored. Anyone who ran it should treat the device as compromised and rotate credentials from a clean machine.",
+    "source_ids": [
+      "SRC-BC-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-BC-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12"
+    ]
   }
 ]
