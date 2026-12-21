@@ -11,7 +11,7 @@
     "dual_use": true,
     "malicious_use_evidence": "confirmada",
     "tlp": "CLEAR",
-    "analyst_note": "Síntese de HUB-ARTEX, DM-TOOL-ARTEX, das campanhas e incidentes ligados a TOOL-ARTEX e do dossiê reports/dossiers/artex.md (v0.11), mais leitura primária de 21/12: repositório BaaRai/ARTEX, registro CVE-2026-151911 (CVE.org, NVD, OSV), deps.dev e a página do rastreador. 'ARTEX' é hoje uma família: o original (Autumn-27, fora do ar desde 08/10), duas linhas mantidas (BaaRai e RuoJi6, segundo fontes diferentes), forks, rebrands e uma edição comercial alegada. O CVE-2026-151911 é do ARTEX (BaaRai), não do ARTEX-CC. Nada aqui foi executado; nenhum host listado foi contatado. Em 21/12 (v0.13) foram lidos também os arquivos do ARTEX Arsenal Kit além do README (regras de interceptação, perfis de ambiente, presets MCP, documentos de OPSEC, stealth, redirecionador e C2, a skill de detecção de iscas e o instalador)."
+    "analyst_note": "Síntese de HUB-ARTEX, DM-TOOL-ARTEX, das campanhas e incidentes ligados a TOOL-ARTEX e do dossiê reports/dossiers/artex.md (v0.11), mais leitura primária de 21/12: repositório BaaRai/ARTEX, registro CVE-2026-151911 (CVE.org, NVD, OSV), deps.dev e a página do rastreador. 'ARTEX' é hoje uma família: o original (Autumn-27, fora do ar desde 08/10), duas linhas mantidas (BaaRai e RuoJi6, segundo fontes diferentes), forks, rebrands e uma edição comercial alegada. O CVE-2026-151911 é do ARTEX (BaaRai), não do ARTEX-CC. Nada aqui foi executado; nenhum host listado foi contatado. Em 21/12 (v0.13) foram lidos também os arquivos do ARTEX Arsenal Kit além do README (regras de interceptação, perfis de ambiente, presets MCP, documentos de OPSEC, stealth, redirecionador e C2, a skill de detecção de iscas e o instalador). Na v0.14 (21/12) foram lidos o código do redirecionador (core.py, agent.py, relay.py), as skills c2-operations e stealth-fingerprint-control e o corpo de 18 das 29 ferramentas, e confirmado que third-party-code-review é skill embutida do ARTEX (BaaRai), não do kit."
   },
   "bluf_pt": "ARTEX é uma plataforma open-source de pentest multiagente (Go com console Next.js, AGPL-3.0): um planejador divide o objetivo em intents e workers rodam ferramentas comuns, guardando tudo em dois grafos. É a ferramenta agêntica com mais uso malicioso documentado: atores de nexo China e Coreia do Norte, grupos financeiros e de extorsão, com vítimas em finanças, nuvem, governo e, desde dezembro, Brasil, Paraguai e Argentina (Atos). O ganho do atacante é velocidade e escala sobre credenciais expostas e falhas conhecidas, não técnica nova. Para o defensor, forks, rebrands e a linha mantida trocam título, porta e user agent: detecte ritmo e comportamento e trate as assinaturas como sinais que envelhecem.",
   "bluf_en": "ARTEX is an open-source multi-agent penetration-testing platform (Go with a Next.js console, AGPL-3.0): a planner splits a goal into intents and workers run standard tools, recording everything in two graphs. It is the agentic tool with the most documented malicious use: China- and North Korea-nexus actors plus financial and extortion groups, with victims in finance, cloud, government and, since December, Brazil, Paraguay and Argentina (Atos). The attacker gains speed and scale over exposed credentials and known flaws, not new technique. For defenders, forks, rebrands and the maintained line change title, port and user agent: detect cadence and behaviour, and treat signatures as decaying signals.",
@@ -785,6 +785,26 @@
       "fp_risk": "médio",
       "source_ids": [
         "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "ferramentas do kit: 12 das 18 lidas fazem HTTP pelo urllib do Python (HTTP/1.1, TLS do OpenSSL do Python, cabeçalho Connection: close, sem sec-ch-ua nem Sec-Fetch-*) com User-Agent de Chrome 131 no Windows por padrão; httpx, nuclei e ffuf recebem o mesmo User-Agent mas falam TLS do Go; o /v1/http do redirecionador usa urllib com o mesmo padrão",
+      "where": "logs de WAF, CDN e proxy reverso do alvo",
+      "use": "hunting: User-Agent de navegador com impressão TLS e cabeçalhos de cliente de script",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT-CODE"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "modo reverso do redirecionador: long-poll para /agent/poll do relay com User-Agent fixo 'artex-redirector-agent/1.0' e cabeçalho Authorization Bearer",
+      "where": "tráfego entre o VPS do redirecionador e o relay (infraestrutura do operador)",
+      "use": "perícia ou monitoramento de hospedagem: liga um VPS a um relay do kit; não aparece no alvo",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT-CODE"
       ]
     }
   ],
@@ -1691,7 +1711,7 @@
         "logs de WAF, CDN ou proxy reverso com JA3/JA4 e ordem de cabeçalhos",
         "logs web com User-Agent"
       ],
-      "logic": "Os perfis balanced, stealth e opsec fixam um único User-Agent de Chrome 131 no Windows e as 29 ferramentas do kit são Python só com biblioteca padrão. Procurar esse User-Agent junto de impressão TLS que não é de navegador, sem os cabeçalhos sec-ch-ua e Sec-Fetch-* que um Chrome real manda, em ritmo constante e de poucos IPs de VPS. Com o tempo a versão fixa também envelhece em relação aos navegadores reais. O próprio kit diz que TLS (JA3/JA4), pilha TCP/IP, IP de saída, ritmo e impressão do navegador continuam visíveis.",
+      "logic": "Os perfis balanced, stealth e opsec fixam um único User-Agent de Chrome 131 no Windows. Lido no código (v0.14): a maior parte das ferramentas do kit e o /v1/http do redirecionador fazem a requisição com o urllib do Python (HTTP/1.1, TLS do OpenSSL, Connection: close); httpx, nuclei e ffuf mandam o mesmo User-Agent com TLS do Go. Procurar esse User-Agent junto de impressão TLS de Python ou Go, sem ALPN h2, sem os cabeçalhos sec-ch-ua e Sec-Fetch-* que um Chrome real manda, em ritmo constante e de poucos IPs de VPS. Com o tempo a versão fixa também envelhece em relação aos navegadores reais. O próprio kit diz que TLS (JA3/JA4), pilha TCP/IP, IP de saída, ritmo e impressão do navegador continuam visíveis.",
       "existing_detections": [
         "DET-AI-048",
         "DET-AI-049"
@@ -1806,6 +1826,34 @@
         "SRC-GH-ARTEX-ARSENAL-KIT-FILES",
         "SRC-NEBUSEC-ARTEXPOT-REPO"
       ]
+    },
+    {
+      "statement": "O escopo do redirecionador do kit não impede, por si, uso contra alvos públicos fora de um engajamento: com scope_domains e scope_cidrs vazios qualquer host público passa, nomes não são resolvidos antes da checagem de endereço privado e, em exec, só URLs http(s) e IPv4 com pontos são conferidos.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Leitura direta de redirector/core.py: a autenticação falha fechada (sem token o agente e o relay não sobem, e pedido sem Bearer recebe 401) e redirecionamentos são conferidos a cada salto, mas o escopo é declarativo e permissivo por padrão. É controle contra erro do operador, não contra abuso.",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT-CODE"
+      ]
+    },
+    {
+      "statement": "O tráfego de C2 de um ARTEX com o Arsenal Kit vai carregar a assinatura do framework de C2 escolhido (Sliver, AdaptixC2, Cobalt Strike), não uma assinatura do kit; detecções de C2 existentes continuam valendo e não há marca de rede própria do kit para caçar.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "A skill c2-operations não define listener, perfil, sleep ou jitter padrão: manda manter esses valores e os cabeçalhos coerentes com a ameaça emulada dentro do framework. A skill stealth-fingerprint-control só fixa User-Agent, ritmo e desliga a checagem de atualização. As referências das duas skills não foram lidas.",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT-CODE"
+      ]
+    },
+    {
+      "statement": "O portão de aprovação para código de terceiros que as regras [arsenal] reforçam não deve ser tratado como barreira: o próprio ARTEX o descreve como tripwire sobre o texto do comando, com desvios conhecidos.",
+      "probability": "quase certo",
+      "confidence": "média",
+      "basis": "A skill third-party-code-review é embutida no ARTEX (BaaRai), não no kit, e diz que o portão é 'best-effort' e não uma fronteira de segurança. Quem avalia um ARTEX interno não deve contar com ele como controle.",
+      "source_ids": [
+        "SRC-GH-BAARAI-ARTEX-SKILL-TPCR",
+        "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
+      ]
     }
   ],
   "gaps": [
@@ -1844,6 +1892,10 @@
     {
       "gap": "Eficácia do decoy_detect contra iscas trocadas",
       "pir": "Iscas com canary, portas e nomes próprios (sem os padrões do ArtexPot) ainda pegam um ARTEX com o Arsenal Kit, e em quanto tempo o operador aprova a regra de isca?"
+    },
+    {
+      "gap": "Impressões TLS das ferramentas do kit não medidas",
+      "pir": "Quais valores de JA4 e ordem de cabeçalhos as ferramentas urllib e as em Go produzem com o User-Agent de Chrome 131, e eles aparecem em logs de borda? (nada foi executado aqui; 11 das 29 ferramentas não foram lidas)"
     }
   ],
   "source_ids": [
@@ -1912,6 +1964,8 @@
     "SRC-WORKOS-BULLETIN-2026-10-30",
     "SRC-ZSCALER-ARTEX-GLOBAL",
     "SRC-GH-ARTEX-ARSENAL-KIT",
-    "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
+    "SRC-GH-ARTEX-ARSENAL-KIT-FILES",
+    "SRC-GH-ARTEX-ARSENAL-KIT-CODE",
+    "SRC-GH-BAARAI-ARTEX-SKILL-TPCR"
   ]
 }
