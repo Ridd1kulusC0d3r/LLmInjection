@@ -13158,7 +13158,7 @@
     },
     {
       "id": "RQ-DOS-20261220-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13175,14 +13175,14 @@
       "summary": "Compromised update channel delivered a credential-stealing VBS collector; seven revisions of the collector in under two hours with numbered task names (zz9911probe, zz9911v10.vbs). Attribution to an AOF is higher confidence than to an ARTEX derivative; upload to the collector configured but not confirmed in Microsoft's evidence.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.2); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13197,14 +13197,14 @@
       "summary": "Field Effect reports observing the upload in the endpoints it investigated; that does not show exfiltration from every impacted device. Second source for the SerDia case.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.2); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-FIELDEFFECT-DEUTZ-VBS-2026-12."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13220,10 +13220,10 @@
       "summary": "Application exploitation, secret abuse, permissive sudo, systemd and authorized_keys persistence; security-product discovery in three of four intrusions and an attempt to disable an EDR through its CLI. Cadence evidence relevant to HUNT-009 and examples/cadence_hunt.py.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.4); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-HARFANGLAB-AI-TEMPO-2026-12."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-04",
@@ -13323,7 +13323,7 @@
     },
     {
       "id": "RQ-DOS-20261220-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-advisory",
@@ -13338,10 +13338,10 @@
       "summary": "Rule to be checked for logsource, fields and exceptions before conversion. Compare against DET-AI-048/049 and the cadence hunt.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.1); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-CISA-SIGMA-ARTEX-261455. The rule (status test, logsource product 'cisa', mostly IOC keyword lists plus an ARTEX tool-call keyword pair) is not converted: no standard logsource and IOC lists age fast. No linked CISA alert was found."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-09",
@@ -13370,7 +13370,7 @@
     },
     {
       "id": "RQ-DOS-20261220-10",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13390,14 +13390,14 @@
         "CVE-2026-105519"
       ],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.2); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-MSFT-ASPNET-IIS-ARTEX-2026-12."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-11",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13416,10 +13416,10 @@
         "CyberStrikeAI"
       ],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.3); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-GROUPIB-CYBERSUPERMAN-2026-12."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-12",
@@ -13445,7 +13445,7 @@
     },
     {
       "id": "RQ-DOS-20261220-13",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13462,10 +13462,10 @@
       "summary": "Public URL cited by the dossier. An earlier Atos document on this cluster was TLP:GREEN and kept out (RQ-DOS-20261207-03); confirm this blog is the public TLP:CLEAR version and use only what it says. Per the dossier, the Bedrock-key objective failed in the environments analysed and a single operator was not proven.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.1); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-ATOS-ARTEX-LATAM-2026-12. The blog states no TLP marking; its research PDF could not be read here."
       },
-      "original_read": false,
+      "original_read": true,
       "brazil_latam_reason": "The report covers ARTEX activity against public and private organisations in Brazil, Paraguay and Argentina."
     },
     {

@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **91** | **60** | **28** | **296** |
+| **75** | **115** | **96** | **60** | **28** | **303** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **70** | **32** | **21** | **12** | **713** | **128** |
+| **40** | **70** | **32** | **21** | **12** | **723** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -728,6 +728,11 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)** | intrusion | observed | high |
 | **Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace** | supply-chain | observed | confirmed |
 | **Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)** | supply-chain | observed | high |
+| **DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived** | supply-chain | observed | high |
+| **ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution** | exploitation | observed | high |
+| **ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina** | intrusion | observed | medium |
+| **CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection** | intrusion | observed | high |
+| **Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands** | intrusion | observed | high |
 
 <!-- gen:incidents:end -->
 
@@ -1304,7 +1309,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 236 |
+| **A** | Primary or authoritative | 243 |
 | **B** | Strong secondary | 32 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |
