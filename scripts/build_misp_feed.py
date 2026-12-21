@@ -7,7 +7,8 @@
 
 Events:
   * IOCs of the offensive agentic frameworks (the attributes of exports/misp/llminjection-agentic-cti.json);
-    to_ids is false once an indicator has expired, so it is hunted but not blocked.
+    to_ids is true only for active indicators (scripts/ioc_lifecycle.py): an expired one stays in the event, tagged
+    llminjection:lifecycle="expired", so it is hunted but not blocked.
   * Vulnerabilities in AI software, exploited by AI agents or discovered by AI (data/vulnerabilities.json),
     one `vulnerability` attribute per CVE/GHSA/MAL identifier.
 
@@ -28,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_stix  # noqa: E402
+import ioc_lifecycle  # noqa: E402
 from common import ROOT, load_data  # noqa: E402
 
 OUT = ROOT / "exports/misp-feed"
@@ -48,8 +50,9 @@ def attr(event_key: str, a: dict, when: date | str) -> dict:
     out = {"uuid": a.get("uuid") or str(uuid.uuid5(NS, f"misp-attr:{event_key}:{a['type']}:{a['value']}")),
            "type": a["type"], "category": a["category"], "value": a["value"], "to_ids": bool(a.get("to_ids")),
            "comment": a.get("comment", ""), "disable_correlation": False, "timestamp": epoch(when)}
-    if a.get("last_seen"):
-        out["last_seen"] = a["last_seen"]
+    for k in ("first_seen", "last_seen"):
+        if a.get(k):
+            out[k] = a[k]
     if a.get("Tag"):
         out["Tag"] = [{"name": t["name"], "local": False} for t in a["Tag"]]
     return out
@@ -64,7 +67,7 @@ def event(key: str, info: str, day: date, attrs: list[dict], extra_tags: list[st
 
 
 def ioc_event() -> dict:
-    as_of = date.fromisoformat(load_data("diamond-model")["meta"]["as_of"])
+    as_of = ioc_lifecycle.repo_as_of()
     _, misp = export_stix.build(as_of)
     attrs = [attr("ioc", a, as_of) for a in misp["Event"]["Attribute"]]
     return event("agentic-frameworks-iocs", "LLMInjection: IOCs of offensive agentic AI frameworks (ARTEX, Cairn, CyberStrikeAI) "

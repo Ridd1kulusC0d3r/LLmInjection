@@ -124,7 +124,7 @@ def stix_type_for(node: dict) -> str:
     return {
         "actor": "threat-actor",
         "campaign": "campaign",
-        "incident": "x-llminjection-incident",
+        "incident": "incident",  # STIX 2.1 core SDO (a stub in the spec, imported by OpenCTI and MISP)
         "technique": "attack-pattern",
         "control": "course-of-action",
         "model": "x-llminjection-model",
@@ -224,7 +224,7 @@ def stix_preamble() -> list[dict]:
     extension = {"type": "extension-definition", "spec_version": "2.1", "id": EXTENSION, "created": EPOCH, "modified": EPOCH,
                  "created_by_ref": IDENTITY, "object_marking_refs": [TLP_CLEAR],
                  "name": "LLMInjection custom objects and properties",
-                 "description": "x-llminjection-* objects (incident, model, framework, test-case, detection, source) and the "
+                 "description": "x-llminjection-* objects (model, framework, test-case, detection, source) and the "
                                 "x_llminjection_id / x_llminjection_grade properties. Schemas: data/*.json in the repository.",
                  "schema": "https://github.com/Ridd1kulusC0d3r/LLmInjection/tree/main/schemas",
                  "version": "1.0.0", "extension_types": ["new-sdo", "toplevel-property-extension"],
@@ -272,7 +272,9 @@ def stix_bundle(g: dict) -> dict:
 
 
 def write_stix(g: dict) -> None:
-    bundle = stix_bundle(g)
+    """dist/llminjection-stix.json is the single bundle of scripts/export_stix.py (graph SDOs plus indicators)."""
+    import export_stix  # noqa: PLC0415 (export_stix imports this module)
+    bundle = export_stix.build_bundle(g)
     with (DIST / "llminjection-stix.json").open("w", encoding="utf-8") as handle:
         json.dump(bundle, handle, indent=2, ensure_ascii=False)
         handle.write("\n")

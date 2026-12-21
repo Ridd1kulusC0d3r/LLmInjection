@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Export the CTI layer as a STIX 2.1 bundle and a MISP event.
+"""Export the whole dataset as ONE STIX 2.1 bundle, plus a MISP event with the same IOCs.
 
-  exports/stix/llminjection-agentic-cti.json   STIX 2.1 bundle: identity, TLP marking, intrusion sets,
-                                              campaigns, tools, attack patterns, IOC indicators with
-                                              valid_until from the IOC lifecycle, Sigma rules as
-                                              indicators (pattern_type "sigma"), diamond notes and a report
-  exports/misp/llminjection-agentic-cti.json   MISP event (JSON) with the same IOCs; to_ids is false once
-                                              an indicator has expired, so it is hunted but not blocked
+  exports/stix/llminjection-agentic-cti.json   the single STIX 2.1 bundle. It holds:
+      * every graph record (scripts/build_graph.py): threat-actor, campaign, incident (core SDO, not a custom
+        object), tool, vulnerability, attack-pattern (LLMI techniques), course-of-action and the x-llminjection-*
+        objects for models, frameworks, test cases, detections and sources, with every relationship;
+      * the CTI layer: one `indicator` per IOC in detections/iocs/ (valid_from = first_seen, valid_until from the
+        IOC lifecycle, scripts/ioc_lifecycle.py), Sigma rules as indicators (pattern_type "sigma"), MITRE ATT&CK
+        attack patterns from the kill chains, Diamond notes and a report that lists everything.
+      dist/llminjection-stix.json (site and API) is the same bundle, written by scripts/build_graph.py.
+  exports/misp/llminjection-agentic-cti.json   MISP event (JSON) with the same IOCs; to_ids is true only for
+                                              active IOCs, so an expired one is hunted but not blocked
 
-Indicators are defanged everywhere a person reads them. They are refanged only inside STIX
-patterns and MISP values, because a defanged pattern is not valid STIX and cannot be matched.
-IDs are deterministic (uuid5), so re-running produces the same bundle. --check exits 1 if stale.
+Indicators are defanged everywhere a person reads them (name, description, CSV, site). They are refanged only
+inside STIX patterns and MISP values, because a defanged pattern is not valid STIX and cannot be matched.
+IDs are deterministic (uuid5 in the graph namespace), so re-running produces the same bundle.
+
+    python3 scripts/export_stix.py            # write both files
+    python3 scripts/export_stix.py --check    # exit 1 if stale or if the bundle fails validation
 """
 
 from __future__ import annotations
@@ -23,21 +30,31 @@ from datetime import UTC, date, datetime, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_graph  # noqa: E402
 import cti_model  # noqa: E402
-from common import ROOT, load_data  # noqa: E402
+import ioc_lifecycle  # noqa: E402
+import stix_validate  # noqa: E402
+from common import ROOT  # noqa: E402
 
 STIX_OUT = ROOT / "exports/stix/llminjection-agentic-cti.json"
 MISP_OUT = ROOT / "exports/misp/llminjection-agentic-cti.json"
-NS = uuid.UUID("6f1c3c9e-2b1e-4c55-9a43-4c4c4d494e4a")
-TLP_WHITE = "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"  # STIX 2.1 built-in TLP:WHITE (= TLP:CLEAR)
-GRADE_CONF = {"A": 85, "B": 70, "C": 50, "D": 30}
+NS = uuid.UUID("6f1c3c9e-2b1e-4c55-9a43-4c4c4d494e4a")  # MISP UUIDs (kept stable for feed subscribers)
+GNS = build_graph.NAMESPACE  # STIX ids: the graph namespace, so graph records and the CTI layer share one id space
+TLP = build_graph.TLP_CLEAR
+IDENTITY = build_graph.IDENTITY
+REL_CONF = {"A": 85, "B": 70, "C": 50, "D": 30, "E": 15, "F": 10}
 PATTERN = {"ipv4": "ipv4-addr:value", "ipv6": "ipv6-addr:value", "domain": "domain-name:value", "url": "url:value",
            "sha256": "file:hashes.'SHA-256'", "sha1": "file:hashes.'SHA-1'", "md5": "file:hashes.MD5"}
 MISP_TYPE = {"ipv4": "ip-dst", "ipv6": "ip-dst", "domain": "domain", "url": "url", "sha256": "sha256", "sha1": "sha1", "md5": "md5"}
 
 
 def sid(kind: str, key: str) -> str:
-    return f"{kind}--{uuid.uuid5(NS, kind + ':' + key)}"
+    return f"{kind}--{uuid.uuid5(GNS, kind + ':' + key)}"
+
+
+def gid(record_id: str, kind: str) -> str:
+    """STIX id the graph gives a record (build_graph.stix_type_for decides the type)."""
+    return build_graph.stix_id(build_graph.stix_type_for({"type": kind}), record_id)
 
 
 def ts(d: date) -> str:
@@ -48,22 +65,24 @@ def refang(v: str) -> str:
     return v.replace("[.]", ".").replace("hxxp", "http").replace("[:]", ":")
 
 
-def build(as_of: date) -> tuple[dict, dict]:
+def cti_layer(as_of: date, have: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+    """Indicators, ATT&CK patterns, Diamond notes and the report, referencing graph objects by their graph ids."""
     IX = cti_model.Intel()
     now = ts(as_of)
-    ident = sid("identity", "llminjection")
-    base = {"spec_version": "2.1", "created": now, "modified": now, "created_by_ref": ident, "object_marking_refs": [TLP_WHITE]}
-    objs: list[dict] = [{"type": "identity", "spec_version": "2.1", "id": ident, "created": now, "modified": now,
-                         "name": "LLMInjection", "identity_class": "organization"}]
-    seen: set[str] = set()
+    base = {"spec_version": "2.1", "created": now, "modified": now, "created_by_ref": IDENTITY, "object_marking_refs": [TLP]}
+    objs: list[dict] = []
+    rel_keys = {(o["source_ref"], o["relationship_type"], o["target_ref"]) for o in have.values() if o["type"] == "relationship"}
 
     def add(o: dict) -> str:
-        if o["id"] not in seen:
-            seen.add(o["id"])
+        if o["id"] not in have:
+            have[o["id"]] = o
             objs.append(o)
         return o["id"]
 
     def rel(src: str, kind: str, dst: str) -> None:
+        if (src, kind, dst) in rel_keys:
+            return
+        rel_keys.add((src, kind, dst))
         add({**base, "type": "relationship", "id": sid("relationship", f"{src}|{kind}|{dst}"),
              "relationship_type": kind, "source_ref": src, "target_ref": dst})
 
@@ -72,34 +91,23 @@ def build(as_of: date) -> tuple[dict, dict]:
                  **({"url": IX.sources[s]["url"]} if IX.sources.get(s, {}).get("url") else {})} for s in ids]
 
     def attack(tid: str) -> str:
-        return add({**base, "type": "attack-pattern", "id": sid("attack-pattern", tid), "name": tid,
+        return add({**base, "type": "attack-pattern", "id": sid("attack-pattern", "mitre:" + tid), "name": tid,
                     "external_references": [{"source_name": "mitre-attack", "external_id": tid,
                                              "url": "https://attack.mitre.org/techniques/" + tid.replace(".", "/") + "/"}]})
 
     subj: dict[str, str] = {}
     for d in IX.diamonds:
         s = d["subject"]
-        if d["kind"] == "tool":
-            t = IX.tools[s]
-            subj[s] = add({**base, "type": "tool", "id": sid("tool", s), "name": t["name"], "description": t["summary"],
-                           "tool_types": ["exploitation", "remote-access"], "external_references": ext(t.get("source_ids", []))})
-        else:
-            c = IX.campaigns[s]
-            subj[s] = add({**base, "type": "campaign", "id": sid("campaign", s), "name": c["name"], "description": c["summary"],
-                           "external_references": ext(c.get("source_ids", []))})
+        subj[s] = gid(s, "tool" if d["kind"] == "tool" else "campaign")
         for a in d["adversary"].get("refs", []):
-            act = IX.actors[a]
-            aid = add({**base, "type": "intrusion-set", "id": sid("intrusion-set", a), "name": act["name"],
-                       "aliases": act.get("aliases", []), "description": act.get("summary", "")})
+            aid = gid(a, "actor")
             if d["kind"] == "campaign":
                 rel(subj[s], "attributed-to", aid)
             else:
                 rel(aid, "uses", subj[s])
         for t in d["capability"].get("tools", []):
             if d["kind"] == "campaign" and t in IX.tools:
-                tid = add({**base, "type": "tool", "id": sid("tool", t), "name": IX.tools[t]["name"],
-                           "description": IX.tools[t]["summary"]})
-                rel(subj[s], "uses", tid)
+                rel(subj[s], "uses", gid(t, "tool"))
         for step in cti_model.killchain(IX, d):
             for tid in step.get("attack", []):
                 rel(subj[s], "uses", attack(tid))
@@ -107,7 +115,6 @@ def build(as_of: date) -> tuple[dict, dict]:
              "content": d["bluf"] + "\n\n" + "\n".join(f"- {j['text']} ({j['likelihood']}, confiança {j['confidence']})" for j in d["judgments"]),
              "object_refs": [subj[s]]})
 
-    # which subject each IOC indicates: diamonds whose infrastructure lists the IOC's source
     def targets(row: dict) -> list[str]:
         out = []
         for d in IX.diamonds:
@@ -123,28 +130,35 @@ def build(as_of: date) -> tuple[dict, dict]:
         return out
 
     misp_attrs = []
-    for row in IX.iocs:
-        lc = cti_model.ioc_lifecycle(row, as_of)
-        value = refang(row["indicator"])
+    for row in ioc_lifecycle.load_all():
         path = PATTERN.get(row["type"])
         if not path:
             continue
-        first = lc["last_seen"] or as_of
+        value = refang(row["indicator"])
+        first = date.fromisoformat(row["first_seen"]) if row["first_seen"] else as_of
+        src = IX.sources.get(row["source_id"], {})
         ind = {**base, "type": "indicator", "id": sid("indicator", row["type"] + ":" + value),
                "name": row["indicator"], "description": row["context"], "indicator_types": ["malicious-activity"],
-               "pattern": f"[{path} = '{value}']", "pattern_type": "stix", "valid_from": ts(first),
-               "confidence": GRADE_CONF.get(IX.grade(row["source_id"]), 30), "labels": [f"lifecycle:{lc['status']}", "use:retro-hunt"],
+               "pattern": f"[{path} = '{value}']", "pattern_type": "stix", "pattern_version": "2.1", "valid_from": ts(first),
+               "confidence": REL_CONF.get(src.get("reliability", "F"), 10),
+               "labels": [f"lifecycle:{row['status']}", "use:retro-hunt", f"dates:{row['dates_basis']}"],
                "external_references": ext([row["source_id"]])}
-        if lc["expires"]:
-            ind["valid_until"] = ts(lc["expires"])
+        if row["valid_until"]:
+            ind["valid_until"] = ts(date.fromisoformat(row["valid_until"]))
         iid = add(ind)
         for t in targets(row):
             rel(iid, "indicates", t)
-        misp_attrs.append({"uuid": str(uuid.uuid5(NS, "misp:" + value)), "type": MISP_TYPE[row["type"]], "category": "Network activity"
-                           if row["type"] in ("ipv4", "ipv6", "domain", "url") else "Payload delivery", "value": value,
-                           "to_ids": lc["status"] in ("ativo", "envelhecendo", "persistente"), "comment": f"{row['context']} | {row['source_id']}",
-                           **({"last_seen": ts(lc["last_seen"])} if lc["last_seen"] else {}),
-                           "Tag": [{"name": f"llminjection:lifecycle=\"{lc['status']}\""}]})
+        active = row["status"] == "active"
+        attr = {"uuid": str(uuid.uuid5(NS, "misp:" + value)), "type": MISP_TYPE[row["type"]],
+                "category": "Network activity" if row["type"] in ("ipv4", "ipv6", "domain", "url") else "Payload delivery",
+                "value": value, "to_ids": active,
+                "comment": f"{row['context']} | {row['source_id']}" + ("" if active else f" | expired {row['valid_until']}: retro-hunt only"),
+                "Tag": [{"name": f"llminjection:lifecycle=\"{row['status']}\""}]}
+        if row["first_seen"]:
+            attr["first_seen"] = ts(date.fromisoformat(row["first_seen"]))
+        if row["last_seen"]:
+            attr["last_seen"] = ts(date.fromisoformat(row["last_seen"]))
+        misp_attrs.append(attr)
 
     dm_det: dict[str, list[str]] = {}
     for d in IX.diamonds:
@@ -152,18 +166,40 @@ def build(as_of: date) -> tuple[dict, dict]:
             dm_det.setdefault(det, []).append(subj[d["subject"]])
     for p in sorted((ROOT / "detections/sigma").glob("det-ai-*.yml")):
         det_id = "DET-AI-" + p.name[7:10]
-        txt = p.read_text(encoding="utf-8")
-        iid = add({**base, "type": "indicator", "id": sid("indicator", "sigma:" + p.name), "name": f"{det_id} {IX.detections.get(det_id, {}).get('name', '')}".strip(),
-                   "indicator_types": ["malicious-activity"], "pattern": txt, "pattern_type": "sigma", "valid_from": now,
-                   "external_references": [{"source_name": "llminjection", "external_id": det_id}]})
+        iid = add({**base, "type": "indicator", "id": sid("indicator", "sigma:" + p.name),
+                   "name": f"{det_id} {IX.detections.get(det_id, {}).get('name', '')}".strip(),
+                   "indicator_types": ["malicious-activity"], "pattern": p.read_text(encoding="utf-8"), "pattern_type": "sigma",
+                   "valid_from": now, "external_references": [{"source_name": "llminjection", "external_id": det_id}]})
+        if det_id in IX.detections:
+            rel(iid, "based-on", gid(det_id, "detection"))
         for t in dm_det.get(det_id, []):
             rel(iid, "indicates", t)
+    return objs, misp_attrs
 
-    refs = [o["id"] for o in objs if o["type"] not in ("identity",)]
-    add({**base, "type": "report", "id": sid("report", "LLMI-RI-2026-11-20-v3"), "name": "LLMI-RI-2026-11-20 v3.0: ameaças a sistemas de IA",
-         "report_types": ["threat-report", "campaign", "tool"], "published": now, "object_refs": refs})
-    bundle = {"type": "bundle", "id": sid("bundle", "llminjection-agentic-cti"), "objects": objs}
 
+def build_bundle(g: dict | None = None, as_of: date | None = None) -> dict:
+    as_of = as_of or ioc_lifecycle.repo_as_of()
+    base_bundle = build_graph.stix_bundle(g or build_graph.graph())
+    have = {o["id"]: o for o in base_bundle["objects"]}
+    objects = list(base_bundle["objects"])
+    extra, _ = cti_layer(as_of, have)
+    objects += extra
+    now = ts(as_of)
+    refs = [o["id"] for o in objects if o["type"] not in ("identity", "extension-definition", "marking-definition")]
+    objects.append({"type": "report", "spec_version": "2.1", "id": sid("report", "llminjection-dataset"), "created": now,
+                    "modified": now, "created_by_ref": IDENTITY, "object_marking_refs": [TLP],
+                    "name": f"LLMInjection AI-threat dataset, {as_of.isoformat()}",
+                    "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for "
+                                   "retro-hunting; an indicator past valid_until is expired and must not be blocked.",
+                    "report_types": ["threat-report", "campaign", "indicator", "threat-actor", "tool", "vulnerability"],
+                    "published": now, "object_refs": refs})
+    return {"type": "bundle", "id": f"bundle--{uuid.uuid5(GNS, 'bundle:llminjection')}", "objects": objects}
+
+
+def build(as_of: date | None = None) -> tuple[dict, dict]:
+    as_of = as_of or ioc_lifecycle.repo_as_of()
+    bundle = build_bundle(as_of=as_of)
+    _, misp_attrs = cti_layer(as_of, {})
     misp = {"Event": {"uuid": str(uuid.uuid5(NS, "misp-event:agentic-cti")), "info": "LLMInjection: frameworks agênticos ofensivos (ARTEX, Cairn, CyberStrikeAI) e campanhas",
                       "date": as_of.isoformat(), "threat_level_id": "2", "analysis": "2", "distribution": "3", "published": False,
                       "Tag": [{"name": "tlp:clear"}, {"name": "llminjection:report=\"LLMI-RI-2026-11-20\""}], "Attribute": misp_attrs}}
@@ -178,8 +214,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    as_of = date.fromisoformat(load_data("diamond-model")["meta"]["as_of"])
-    bundle, misp = build(as_of)
+    bundle, misp = build()
+    errs = stix_validate.validate(bundle)
+    for e in errs[:30]:
+        print("STIX:", e)
+    if errs:
+        return 1
     pairs = [(STIX_OUT, dump(bundle)), (MISP_OUT, dump(misp))]
     if args.check:
         stale = [p for p, t in pairs if not p.exists() or p.read_text(encoding="utf-8") != t]
@@ -193,7 +233,8 @@ def main() -> int:
     kinds: dict[str, int] = {}
     for o in bundle["objects"]:
         kinds[o["type"]] = kinds.get(o["type"], 0) + 1
-    print("stix objects:", ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())), f"| misp attributes: {len(misp['Event']['Attribute'])}")
+    print("stix objects:", ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())), f"| misp attributes: {len(misp['Event']['Attribute'])}"
+          f" | validator: {stix_validate.ENGINE}")
     return 0
 
 
