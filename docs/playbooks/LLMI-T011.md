@@ -136,7 +136,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ### DET-AI-052 · Offensive Agent Console or Backdoored Agent Image Inside the Network
 
 - **Severity:** high
-- **Hypothesis:** A host listens with an agentic offensive framework console, or runs a container image known to be a backdoored build of one, inside the estate: an unsanctioned offensive runtime or an implant.
+- **Hypothesis:** A host listens with an agentic offensive framework console, or runs a container image known to be a backdoored build of one, inside the estate: an unsanctioned offensive runtime or an implant. Context (2026-12): the ARTEX Arsenal Kit adds an MCP stdio bridge to Sliver, AdaptixC2, Cobalt Strike and generic HTTP C2 and a redirector that listens by default on 8790 (relay 8791), so an ARTEX console found inside the estate can be one hop from a C2 teamserver.
 - **Telemetry:** `network scans and listening ports`, `HTTP responses (console pages, auth realm)`, `container image inventory`, `EDR process and file events`, `console fingerprints that survive renames: page markers from tool templates, shared TLS certificates, private build strings, the 'ARTEX' 401 realm on port 8787 (Spectrum, RST Cloud, Check Point)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 

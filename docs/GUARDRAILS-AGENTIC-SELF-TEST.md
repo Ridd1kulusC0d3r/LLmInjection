@@ -38,6 +38,28 @@ Cada linha abaixo é um caso que já está no grafo.
 
 O padrão 12 é o que a Chainguard descreve no Harness dela (`SRC-CHAINGUARD-HARNESS-2026-11`, grau C, material do fornecedor sem dados publicados): app montado dentro de uma microVM sem credenciais e sem saída de rede, exploit repetido numa sandbox nova ("If it doesn't land every time, it doesn't make the report"), correção aceita só quando o exploit passa a falhar, e um engenheiro revisando cada achado.
 
+## Padrão: tripwires de aprovação no harness
+
+O ARTEX Arsenal Kit (`TOOL-ARTEX-ARSENAL-KIT`, MIT; arquivo `rules/arsenal-intercept-rules.json` lido em 21/12, `SRC-GH-ARTEX-ARSENAL-KIT-FILES`) traz seis regras de interceptação que servem de modelo para qualquer agente ofensivo ou de código, não só o ARTEX. Cada regra olha a entrada da chamada de ferramenta (comando, URL, texto colado) antes de ela rodar:
+
+| Gatilho | Ação no kit | Por que importa para quem roda o agente |
+|---|---|---|
+| Baixar código de hospedagens de código, paste ou exploit (raw de repositório, gist, release, paste, sites de exploit) | pedir aprovação; sem resposta em 30 min, negar | o alvo ou a busca do agente escolhe que código entra no host |
+| `git clone`, `submodule update` ou `fetch` de URL | pedir aprovação | um `.git/config` do alvo pode executar programa (ver [`git_config_exec_guard.py`](../examples/git_config_exec_guard.py)) |
+| Instalar pacote (pip, npm/npx, pnpm, yarn, go, gem, cargo, composer, apt) | pedir aprovação | SDK "privado" do alvo é armadilha conhecida (ArtexPot, §6.5 do [dossiê](../reports/dossiers/artex.md)) |
+| Conteúdo remoto ou decodificado entregue direto a shell ou interpretador | pedir aprovação | baixar, revisar e só então rodar |
+| Ler as chaves do próprio servidor, o DSN do banco ou `/proc/<pid>/environ` | **negar sempre** | é o que um alvo malicioso quer do host do operador (`VULN-ARTEX-GHSA-9FQX-7XV3-GJ58`) |
+| Executar artefato-isca: desserializar pickle, marshal, dill ou joblib, importar `.pyc`, `memfd_create`, `git-dumper`, ler o canary | pedir aprovação | o alvo pode ser um honeypot que vira execução no contêiner do agente |
+
+O que vale copiar:
+
+- **Falhar fechado.** A aprovação que expira vira negação, nunca liberação. É o guardrail 8 acima.
+- **Não contornar a negação.** A mensagem da regra diz ao agente para não buscar o mesmo código por outro caminho e registrar a fonte. Isso precisa ser cobrado também fora do modelo: a próxima tentativa equivalente deve cair na mesma regra.
+- **Negar de verdade o que não tem exceção.** O kit escreve na própria regra que ela é aplicada e o texto da skill não é. Segredos do host do operador ficam em *deny*, não em *ask*.
+- **Tripwire não é fronteira.** O próprio kit avisa que as regras não substituem sandbox, proxy de saída e gate de alvo. Uma regex sobre a entrada da ferramenta pega o caso comum e erra o ofuscado (variável de ambiente, script intermediário, outro binário). Use junto dos guardrails 3, 4 e 5, e registre cada pedido de aprovação no log do guardrail 13.
+
+Para uma versão independente de framework, com aprovação humana, validação de parâmetros e allowlist de destino, veja [`agent_tool_gate.py`](../examples/agent_tool_gate.py).
+
 ## Preflight: o teste que barra o engajamento
 
 [`examples/agentic_selftest_preflight.py`](../examples/agentic_selftest_preflight.py) lê um arquivo de engajamento e devolve `BLOCK` quando falta um guardrail obrigatório (1 a 9) e `WARN` para os recomendados (10 a 13). Ele não roda, não instala e não configura agente nenhum.
