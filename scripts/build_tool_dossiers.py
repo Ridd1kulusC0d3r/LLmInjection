@@ -172,6 +172,16 @@ def _atlas(ids) -> str:
     return " ".join(f'<a href="https://atlas.mitre.org/techniques/{bp.esc(i)}"><code>{bp.esc(i)}</code></a>' for i in ids or [])
 
 
+
+def upstream_ref(u: dict) -> str:
+    """A link when the upstream reference is a URL; an image or package name without a scheme (ghcr.io/x/y) is shown as
+    code, since as an href it would resolve as a broken local path (scripts/check_site.py)."""
+    bp = _bp()
+    if re.match(r"https?://", u["url"]):
+        return f'<a href="{bp.esc(u["url"])}">{bp.esc(u["kind"])}</a>'
+    return f'{bp.esc(u["kind"])}: <code>{bp.esc(u["url"])}</code>'
+
+
 def render(d: dict, e: dict | None, p) -> str:
     bp = _bp()
     esc, tbl = bp.esc, bp.table
@@ -191,7 +201,7 @@ def render(d: dict, e: dict | None, p) -> str:
         ["Nomes alternativos", esc(", ".join(i["aliases"]) or "–")], ["Mantenedor", esc(i["maintainer"] or "–")],
         ["Situação", esc(i["status"] or "–")], ["Licença", esc(i["license"] or "–")], ["Linguagem", esc(", ".join(i["language"]) or "–")],
         ["Primeiro sinal", esc(i["first_seen"] or "–")], ["Última atividade", esc(i["last_activity"] or "–")],
-        ["Fontes do projeto", " ".join(f'<a href="{esc(u["url"])}">{esc(u["kind"])}</a>' for u in i["upstream"]) or "–"]])]
+        ["Fontes do projeto", " ".join(upstream_ref(u) for u in i["upstream"]) or "–"]])]
     if i["forks_variants"]:
         out += ["<h3>Forks, rebrands e homônimos</h3>",
                 tbl(["Nome", "Relação", "Fontes"], [[esc(f["name"]), esc(f["relation"]), p.srcs(f.get("source_ids", []))] for f in i["forks_variants"]])]

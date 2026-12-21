@@ -37,12 +37,13 @@
           <p class="dek" data-i18n="hero.dek">Who is using AI against whom, how the attacks work, and what detects or stops them. Every claim carries a source grade and a confidence level.</p>
           <div class="links">
             <a href="#tab=dossiers" class="hl" data-i18n="link.tools">Offensive tools</a>
-            <a href="#tab=pirs" data-i18n="link.analysis">PIRs, ACH and Diamond</a>
-            <a href="#tab=radar" data-i18n="link.radar" data-i18n-attr="title:link.radar.title" title="Recent leads and new sources, collected daily">Source radar</a>
             <a href="#tab=method" data-i18n="method.link">Method and confidence</a>
+            <a href="#tab=radar" data-radar-link hidden data-i18n="link.radar" data-i18n-attr="title:link.radar.title" title="Recent leads and new sources, collected daily">Source radar</a>
+            <details class="datamenu"><summary data-i18n="link.data">Open data</summary>
+              <div class="datamenu-list"><a href="https://github.com/Ridd1kulusC0d3r/LLmInjection" data-i18n="link.repo">Repository</a><a href="api/v1/index.json" data-i18n="link.api">API v1</a><a href="llminjection-stix.json" data-i18n="link.stix">STIX 2.1</a><a href="graph.graphml" data-i18n="link.graphml">GraphML</a><a href="intelligence-diff.md" data-i18n="link.diff">Latest diff</a><a href="navigator/atlas-coverage.layer.json" data-i18n="link.navigator">Navigator layer</a><a href="#tab=pirs" data-i18n="link.analysis">PIRs, ACH and Diamond</a></div>
+            </details>
             <a href="video.html">▶ Video</a>
           </div>
-          <p class="datalinks"><span data-i18n="link.data">Open data</span><a href="https://github.com/Ridd1kulusC0d3r/LLmInjection" data-i18n="link.repo">Repository</a><a href="api/v1/index.json" data-i18n="link.api">API v1</a><a href="llminjection-stix.json" data-i18n="link.stix">STIX 2.1</a><a href="graph.graphml" data-i18n="link.graphml">GraphML</a><a href="intelligence-diff.md" data-i18n="link.diff">Latest diff</a><a href="navigator/atlas-coverage.layer.json" data-i18n="link.navigator">Navigator layer</a></p>
         </div>
       </div>
       <div id="metrics" class="strip"></div>
@@ -51,7 +52,8 @@
   </header>
 
   <div class="wrap">
-    <div class="controls">
+    <div class="controls" id="mainControls">
+      <button type="button" id="filtersBtn" class="filters-btn" aria-expanded="false" aria-controls="mainControls"><span data-i18n="filters.btn">Filters</span> <b id="filtersN"></b></button>
       <div class="sbox"><input id="search" type="search" autocomplete="off" data-i18n-attr="placeholder:search.placeholder;aria-label:search.aria" placeholder="Search actor, campaign, technique, CVE, control" aria-label="Search">
         <div id="searchResults" class="sresults" role="listbox" data-i18n-attr="aria-label:search.results.aria" aria-label="Search results" hidden></div></div>
       <select id="typeFilter" data-i18n-attr="aria-label:filter.type.aria" aria-label="Object type"></select>
@@ -415,7 +417,7 @@
         <div class="eyebrow" data-i18n="geo.eyebrow">Geography</div>
         <h2 data-i18n="geo.title">Actors by country</h2>
         <p class="sub" data-i18n="geo.sub"></p>
-        <p class="links" style="margin:0 0 18px"><a class="out" href="actors-by-country.json">actors-by-country.json</a><a class="out" href="static/actors-by-country.html" data-i18n="radar.static">Version without JavaScript</a></p>
+        <p class="links" style="margin:0 0 18px"><a class="out" href="api/v1/actors-by-country.json">actors-by-country.json</a><a class="out" href="static/actors-by-country.html" data-i18n="radar.static">Version without JavaScript</a></p>
         <div id="geoBody"></div>
       </section>
 

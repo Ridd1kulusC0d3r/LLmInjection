@@ -119,7 +119,7 @@ const LAZY={
 };
 /* "Isto foi útil?": opens the feedback issue form with the page filled in; nothing else is sent */
 const fbHref=p=>"https://github.com/Ridd1kulusC0d3r/LLmInjection/issues/new?template=feedback-inteligencia.yml&produto="+encodeURIComponent(p);
-const loadScript=u=>new Promise(res=>{const s=document.createElement("script");s.src=u;s.onload=()=>res(true);s.onerror=()=>res(null);document.head.appendChild(s)});
+const loadScript=u=>new Promise(res=>{const s=document.createElement("script");s.src=vurl(u);s.onload=()=>res(true);s.onerror=()=>res(null);document.head.appendChild(s)});
 const loaded={},done=new Set();
 function need(keys){return Promise.all(keys.map(k=>loaded[k]||(loaded[k]=(LAZY[k][0].endsWith(".js")?loadScript(LAZY[k][0]):fetch(LAZY[k][0]).then(r=>r.ok?r.json():null).catch(()=>null)).then(d=>{LAZY[k][1](d);done.add(k);return d}))))}
 const have=keys=>keys.every(k=>done.has(k));
@@ -127,7 +127,7 @@ function visibleNodes(){
   const q=norm(state.search);
   return state.graph.nodes.filter(n=>{
     const c=n.data.confidence||"";
-    return(!state.type||n.type===state.type)&&(!state.confidence||c===state.confidence)&&(!state.evidence||n.data.evidence_status===state.evidence)&&(!state.region||(n.data.regions||[]).includes(state.region))&&(!q||norm(n.label+" "+JSON.stringify(n.data)).includes(q));
+    return(!state.type||n.type===state.type)&&(!state.confidence||c===state.confidence)&&(!state.evidence||n.data.evidence_status===state.evidence)&&(!state.region||(n.data.regions||[]).includes(state.region))&&(!q||(typeof searchMatch==="function"?searchMatch(n.label+" "+typeLabel(n.type)+" "+JSON.stringify(n.data),state.search):norm(n.label+" "+JSON.stringify(n.data)).includes(q)));
   });
 }
 /* filter selects hold stable English values and translated labels; rebuilt on language change */
@@ -224,6 +224,8 @@ function renderSubnav(){
 function showTab(name,push){
   if(!document.getElementById(name)?.classList.contains("view"))return;
   const tab=document.querySelector(`.tab[data-tab="${groupOf(name)}"]`);if(!tab)return;
+  /* a page change closes the record drawer, and graph parameters live in the hash only while the graph is shown */
+  if(name!==curPage){if($("#drawer").classList.contains("open"))closeDrawer();graphHash(name==="graph")}
   curPage=name;document.body.classList.toggle("home",name==="overview");
   document.querySelectorAll(".tab").forEach(x=>{const on=x===tab;x.classList.toggle("active",on);x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===name));
@@ -234,6 +236,7 @@ function showTab(name,push){
   /* the graph is laid out while hidden; size the first view once it has real dimensions */
   if(name==="graph"&&G.full&&!G.sized&&$("#graphSvg").clientWidth&&typeof graphStart==="function"){G.sized=true;graphStart()}
 }
+function graphHash(on){patchHash(on?{focus:G.focus,gmode:G.mode==="overview"?"overview":null,gdepth:G.depth==="chain"?null:G.depth,path:G.path,pick:G.pick.length?G.pick.join(","):null}:{focus:null,gmode:null,gdepth:null,path:null,pick:null})}
 function tabKeys(e){
   const tabs=[...document.querySelectorAll(".tab")],i=tabs.indexOf(e.currentTarget);
   const to={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[e.key];

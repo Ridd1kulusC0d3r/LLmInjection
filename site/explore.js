@@ -13,12 +13,27 @@ const methodLink=()=>`<a href="#tab=method" class="mlink">${esc(t("method.link")
 
 /* ---------- global search over every entity (search-index.json), results grouped by type */
 const SEARCH_ORDER=["dossier","tool","actor","campaign","incident","vulnerability","technique","detection","hub","pir","ach","diamond","news","report","control","test-case","source","model","framework"];
+/* cross-language search (QA F-07): each query word matches itself or any word of its group in search-synonyms.json
+   (injeção ↔ injection, ferramenta ↔ tool...), stop words are dropped, and a record also matches on its type label in
+   the reader's language and in English. Whole-query matches on the ID or the label still rank first. */
+const loadSyn=()=>EX.synP||(EX.synP=fetch("search-synonyms.json").then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{EX.syn=d||{groups:[],stop:[]};EX.synIdx=null;if(state.search)renderAll();return EX.syn}));
+function synIndex(){
+  if(EX.synIdx)return EX.synIdx;
+  const m=new Map();for(const g of EX.syn?.groups||[]){const ns=g.map(norm);for(const w of ns)m.set(w,[...new Set([...(m.get(w)||[]),...ns])])}
+  const idx={m,stop:new Set((EX.syn?.stop||[]).map(norm))};if(EX.syn)EX.synIdx=idx;return idx;
+}
+function queryWords(q){const{m,stop}=synIndex();const ws=norm(q).split(/[\s,;:/()]+/).filter(Boolean),keep=ws.filter(w=>!stop.has(w));return(keep.length?keep:ws).map(w=>m.get(w)||[w])}
+const wordsIn=(ws,h)=>ws.length>0&&ws.every(vs=>vs.some(v=>h.includes(v)));
+/* used by the Explorer-wide filter (visibleNodes in app.js) as well as the search box */
+function searchMatch(text,q){return wordsIn(queryWords(q),norm(text))}
+const typeWords=ty=>norm(tOr("stype."+ty,typeLabel(ty))+" "+(I18N.fallback["stype."+ty]||I18N.fallback["type."+ty]||ty));
 function searchHits(q){
   const rows=EX.search?.rows||[],n=norm(q).trim();if(n.length<2)return[];
-  const out=[];
+  const ws=queryWords(q),out=[],tw={};
   for(const r of rows){
     const id=norm(r.i),l=norm(r.l),k=norm(r.k||"");
-    const s=id===n?100:l===n?90:l.startsWith(n)?60:id.includes(n)?50:l.includes(n)?40:k.includes(n)?15:0;
+    let s=id===n?100:l===n?90:l.startsWith(n)?60:id.includes(n)?50:l.includes(n)?40:k.includes(n)?15:0;
+    if(!s&&wordsIn(ws,l+" "+k+" "+id+" "+(tw[r.t]??=typeWords(r.t))))s=wordsIn(ws,l)?30:10;
     if(s)out.push([s,r]);
   }
   return out.sort((a,b)=>b[0]-a[0]||SEARCH_ORDER.indexOf(a[1].t)-SEARCH_ORDER.indexOf(b[1].t)).map(x=>x[1]);
@@ -26,17 +41,27 @@ function searchHits(q){
 function renderSearchResults(){
   const box=$("#searchResults"),q=$("#search").value;if(!box)return;
   if(norm(q).trim().length<2){box.hidden=true;box.innerHTML="";return}
-  if(!EX.search){box.hidden=false;box.innerHTML=`<p class="note">${esc(t("common.loading"))}</p>`;need(["search"]).then(renderSearchResults);return}
+  if(!EX.search||!EX.syn){box.hidden=false;box.innerHTML=`<p class="note">${esc(t("common.loading"))}</p>`;Promise.all([need(["search"]),loadSyn()]).then(renderSearchResults);return}
   const hits=searchHits(q),groups={};hits.forEach(r=>{(groups[r.t]=groups[r.t]||[]).push(r)});
   const types=Object.keys(groups).sort((a,b)=>SEARCH_ORDER.indexOf(a)-SEARCH_ORDER.indexOf(b));
   box.hidden=false;EX.sel=-1;
   box.innerHTML=hits.length?`<p class="note sres-h">${esc(t("search.results",{n:nf(hits.length)}))} · ${esc(t("search.hint"))}</p>`+types.map(ty=>`<div class="sgrp"><h4>${esc(tOr("stype."+ty,typeLabel(ty)))} · ${nf(groups[ty].length)}</h4>${groups[ty].slice(0,6).map(r=>`<a class="sres" role="option" href="${esc(r.h)}" data-sres><b>${esc(r.l)}</b><span class="id">${esc(r.i.replace(/^DOSSIER-/,""))}${r.d?" · "+esc(r.d):""}</span></a>`).join("")}</div>`).join(""):
     `<p class="empty">${esc(t("search.none"))}</p>`;
 }
+/* phone: the search and the four filters fold behind one "Filters (n)" button; n counts what is switched on */
+function initFilterToggle(){
+  const b=$("#filtersBtn"),box=$("#mainControls");if(!b||!box)return;
+  const upd=()=>{const n=["type","region","confidence","evidence"].filter(k=>state[k]).length+(state.search?1:0);$("#filtersN").textContent=n?`(${nf(n)})`:""};
+  b.onclick=()=>{const open=!box.classList.contains("open");box.classList.toggle("open",open);b.setAttribute("aria-expanded",open)};
+  box.addEventListener("change",upd);box.addEventListener("input",upd);
+  const chips=$("#filterChips");if(chips&&typeof MutationObserver==="function")new MutationObserver(upd).observe(chips,{childList:true,subtree:true});
+  upd();
+}
 function initSearch(){
+  initFilterToggle();
   const inp=$("#search");if(!inp)return;
   inp.setAttribute("aria-controls","searchResults");inp.setAttribute("aria-autocomplete","list");
-  inp.addEventListener("focus",()=>need(["search"]));
+  inp.addEventListener("focus",()=>{need(["search"]);loadSyn()});
   inp.addEventListener("input",renderSearchResults);
   const move=d=>{const items=[...document.querySelectorAll("#searchResults .sres")];if(!items.length)return;EX.sel=Math.max(-1,Math.min(items.length-1,EX.sel+d));
     if(EX.sel<0){inp.focus();return}items[EX.sel].focus()};
@@ -73,7 +98,7 @@ async function renderDossier(slug){
     e?`<a href="#tab=exposure" data-nav>${esc(t("dos.where.exposure",{n:nf(e.active)}))}</a>`:"",
     m.diamond_id?`<a href="#tab=diamond&dm=${esc(m.diamond_id)}" data-nav>${esc(t("dos.where.diamond"))} · ${esc(m.diamond_id)}</a>`:"",
     e?.tracker_url?`<a class="out" href="${esc(e.tracker_url)}" rel="noopener">offensive.agency</a>`:"",
-    ...(i.upstream||[]).slice(0,2).map(u=>`<a class="out" href="${esc(u.url)}" rel="noopener">${esc(u.kind)}</a>`),
+    ...(i.upstream||[]).slice(0,2).map(u=>/^https?:\/\//.test(u.url)?`<a class="out" href="${esc(u.url)}" rel="noopener">${esc(u.kind)}</a>`:`<span>${esc(u.kind)}: <code>${esc(u.url)}</code></span>`),
     `<a class="out" href="${esc(row.page)}">${esc(t("dos.where.static"))}</a>`].filter(Boolean);
   const tbl=(head,rows)=>rows.length?`<div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr>${head.map(h=>`<th>${esc(t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
   const vert=(k)=>{const v=dm[k]||{};return`<div class="dv"><h4>${esc(t("dm."+k))}</h4><p>${esc(v.text||"–")}</p>${(v.refs||[]).length?`<p class="chips">${v.refs.map(r=>nodeChip(r)).join("")}</p>`:""}${(v.evidence||[]).length?`<p class="id">${v.evidence.map(x=>`${esc(x.source_id)} <b>${esc(x.admiralty||"")}</b>`).join(" · ")}</p>`:""}</div>`};
@@ -103,7 +128,7 @@ async function renderDossier(slug){
 function renderRadar(){
   const box=$("#radarBody");if(!box)return;const R=EX.radar||{},items=R.items||[],m=R.meta||{};
   const feeds=`<p class="links"><a class="out" href="radar.xml">Atom (radar.xml)</a><a class="out" href="radar.json">JSON</a><a class="out" href="static/radar.html">${esc(t("radar.static"))}</a></p>`;
-  if(!items.length){box.innerHTML=`<p class="note warn">${esc(t("radar.lead"))}</p><p class="empty">${esc(t("radar.empty"))}</p>${feeds}`;return}
+  if(!items.length){box.innerHTML=`<p class="note warn">${esc(t("radar.lead"))}</p><div class="unpub" role="status"><b>${esc(t("radar.unpub"))}</b><p>${esc(t("radar.empty"))}</p></div>${feeds}`;return}
   const disc=(R.discovered_sources||[]).slice(0,30);
   box.innerHTML=`<p class="note warn">${esc(t("radar.lead"))}</p><p class="note">${esc(t("radar.meta",{date:(m.generated_at||"").slice(0,16).replace("T"," "),n:nf(m.item_count||items.length),days:nf(m.window_days||45)}))}</p>${feeds}
     <div class="tl" style="margin-top:14px">${items.slice(0,150).map(it=>`<div class="d">${esc((it.first_seen||"").slice(0,10))}</div><div class="e"><div class="kind"><span class="tlb">${esc(t("radar.badge"))}</span> · ${esc(t("radar.score",{n:it.score}))}${(it.tags||[]).length?" · "+esc(it.tags.join(", ")):""}</div><h3><a class="out" href="${esc(it.url)}" rel="noopener">${esc(it.title)}</a></h3><p>${esc((it.summary||"").slice(0,260))}</p><p class="id">${(it.sources||[]).map(s=>esc(s.name)).join(", ")}</p></div>`).join("")}</div>

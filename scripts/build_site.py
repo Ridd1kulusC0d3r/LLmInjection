@@ -12,6 +12,7 @@ Preview with:  python -m http.server --directory _site
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -154,6 +155,47 @@ def build(out: Path) -> None:
         (out / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     from build_entity_pages import build as build_entities  # noqa: PLC0415
     build_entities(out, index)
+    radar_masthead(out)
+    version_assets(out)
+
+
+def radar_masthead(out: Path) -> None:
+    """The masthead offers the source radar only when this build publishes leads (radar.json with items); otherwise the
+    link stays in the page, hidden, and the radar page itself says it was not published in this build."""
+    radar = json.loads((out / "radar.json").read_text(encoding="utf-8"))
+    if radar.get("items"):
+        page = out / "index.html"
+        page.write_text(page.read_text(encoding="utf-8").replace(" data-radar-link hidden", " data-radar-link"), encoding="utf-8")
+
+
+ASSET_REF = re.compile(r'(<(?:script|link)\b[^>]*?\s(?:src|href)=")([^"#?:]+\.(?:js|css))(")')
+
+
+def build_id(out: Path) -> str:
+    """A content hash of everything the build publishes: the same data and code give the same id, any change a new one."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in out.rglob("*") if p.is_file()):
+        h.update(f.relative_to(out).as_posix().encode())
+        h.update(b"\0")
+        h.update(f.read_bytes())
+    return h.hexdigest()[:12]
+
+
+def version_assets(out: Path) -> str:
+    """One build per page view (QA F-01). GitHub Pages caches every file for ten minutes, so without this a returning
+    visitor can mix this build's JavaScript with the last build's JSON. The build id goes into build.json, into the
+    LLMI_BUILD constant of i18n.js (which adds ?v=<id> to every same-origin fetch and checks build.json on load) and as
+    ?v=<id> onto every local script and stylesheet in the root HTML pages."""
+    bid = build_id(out)
+    i18n = out / "i18n.js"
+    js = i18n.read_text(encoding="utf-8")
+    assert 'const LLMI_BUILD="dev";' in js, "i18n.js lost its build-id placeholder"
+    i18n.write_text(js.replace('const LLMI_BUILD="dev";', f'const LLMI_BUILD="{bid}";', 1), encoding="utf-8")
+    for page in sorted(out.glob("*.html")):
+        html = page.read_text(encoding="utf-8")
+        page.write_text(ASSET_REF.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={bid}{m.group(3)}", html), encoding="utf-8")
+    (out / "build.json").write_text(json.dumps({"build": bid}), encoding="utf-8")
+    return bid
 
 
 def report_views(out: Path, index: list[dict]) -> list[dict]:
@@ -192,7 +234,7 @@ DETAIL_FIELDS = {"summary", "ai_role_evidence", "identifiers", "affected", "patc
                  "attribution_basis", "sources", "external_mappings", "description", "url", "role", "last_verified",
                  "origin", "goal", "stimulus", "expected", "mode", "risk", "mappings", "use", "scope", "security_focus",
                  "deployment", "confidence_basis", "aliases", "publisher", "nexus_type", "release_date"}
-BOOT_KEEP = {("actor", "summary")}
+BOOT_KEEP = {("actor", "summary"), ("source", "role")}  # the graph ranks the best source by role (primary before catalog)
 
 
 def _b36(i: int) -> str:

@@ -1,7 +1,8 @@
 /* Intelligence graph, read as threat intelligence. Loaded on first visit to the tab (LAZY.js_graph in app.js).
    It starts from a question, not from the whole graph: pivot on one entity (the search box, #tab=graph&node=ID or
    focus=ID, otherwise the most-linked actor) and follow the defender path in layers, left to right:
-   actor → campaign / incident / vulnerability → technique / tool → detection / test case → control.
+   actor (Quem) → campaign / incident (Evidência) → tool / model (Capacidade) → vulnerability (Fraqueza) →
+   technique (Como) → detection / test case (Detectar) → control / framework (Mitigar).
    Nodes inside each layer are ordered by barycenter sweeps to cut crossings. Overview mode aggregates: the top N per
    type by links, the rest in a "+N" bucket, bucket edges summed with their count.
    Edge colour = relationship type and line style = evidence_status, both from data/relationships.json (graph-site.json
@@ -10,14 +11,27 @@
    detection at maturity N2 or above, detections.json maturity_level) and a shortest path (breadth-first, no sources).
    Phones get an adjacency list grouped by relationship; the diagram is one tap away. */
 const GX={idx:null,inited:false,caps:{},showSvg:false,lay:null,ctx:null};
-const GR_RANK={actor:0,campaign:1,incident:1,vulnerability:1,technique:2,tool:2,model:2,detection:3,"test-case":3,control:4,framework:4,source:5};
-const GR_COL=["gr.col.who","gr.col.evidence","gr.col.how","gr.col.detect","gr.col.mitigate","gr.col.sources"];
+const GR_RANK={actor:0,campaign:1,incident:1,tool:2,model:2,vulnerability:3,technique:4,detection:5,"test-case":5,control:6,framework:6,source:7};
+const GR_COL=["gr.col.who","gr.col.evidence","gr.col.capability","gr.col.weakness","gr.col.how","gr.col.detect","gr.col.mitigate","gr.col.sources"];
+/* label type: the graph reads at 13.5px, never below the 13px floor for graph labels (QA V-01) */
+const GR_FS=13.5,GR_LH=16.5;
+/* "best source" (QA C-07): nearest to the fact first. A primary or first-party report (vendor or lab research, an
+   advisory, an incident disclosure, the project's own repository) ranks before secondary reporting (journalism, secondary
+   analysis), which ranks before an aggregator or catalog (MITRE ATLAS, OWASP lists, vulnerability databases, package
+   registries). Grade, then Admiralty reliability, break ties. The role is the source's role in data/sources.json. */
+const GR_SRC_SECONDARY=new Set(["journalism","news","secondary-analysis","threat-landscape"]);
+const GR_SRC_CATALOG=new Set(["aggregator","canonical-framework","canonical-framework-release","canonical-taxonomy","community-taxonomy","taxonomy-reference",
+  "vulnerability-database","vulnerability-catalog","vulnerability-scoring","package-registry","container-registry","malicious-package-feed",
+  "curated-defence-catalog","control-framework","community-detection-rules","cti-interchange-standard","testing-standard","runtime-control-standard",
+  "supply-chain-provenance-standard","secure-ai-framework","research-benchmark","threat-modeling-library"]);
+const GR_SRC_TIER=["primary","secondary","catalog"];
+const grSrcTier=n=>{const r=n?.data?.role||"";return GR_SRC_CATALOG.has(r)?2:GR_SRC_SECONDARY.has(r)?1:0};
 const GR_REL={conducts:"conducts",uses:"uses",demonstrates:"demonstrates","uses-tool":"tool",detects:"detects","mitigated-by":"mitigated",validates:"validates","observed-in":"observedin","sourced-by":"sourced"};
 const GR_EV={observed:5,demonstrated:4,reported:3,assessed:2,claimed:1,disputed:0};
 const GR_GRADE=g=>"ABCDEF".indexOf(g||"F");
 const grMat=m=>{const x=String(m||"").match(/\d+/);return x?+x[0]:-1};
 const grRel=r=>GR_REL[r]||"other";
-const grRank=ty=>GR_RANK[ty]??4;
+const grRank=ty=>GR_RANK[ty]??4; /* an unknown type reads as "how" */
 const grIsMobile=()=>matchMedia("(max-width:640px)").matches;
 
 /* ---------- index: adjacency, degree (sources not counted) and the best detection maturity per technique or tool */
@@ -74,10 +88,12 @@ function grGaps(set){
 
 /* ---------- layout: layers, buckets, barycenter ordering, wrapped labels */
 function grMeasure(s){
-  if(!GX.ctx){GX.ctx=document.createElement("canvas").getContext("2d");GX.ctx.font=`12.5px ${getComputedStyle(document.body).fontFamily}`}
+  if(!GX.ctx){GX.ctx=document.createElement("canvas").getContext("2d");GX.ctx.font=`${GR_FS}px ${getComputedStyle(document.body).fontFamily}`}
   return GX.ctx.measureText(s).width;
 }
 function grWrap(s,max){const lines=[];let cur="";for(const w of String(s).split(/\s+/)){const nx=cur?cur+" "+w:w;if(!cur||grMeasure(nx)<=max)cur=nx;else{lines.push(cur);cur=w}}if(cur)lines.push(cur);return lines}
+/* overview: at most two lines, the second cut with an ellipsis; the full name stays in the node's tooltip */
+function grWrap2(s,max){const l=grWrap(s,max);if(l.length<=2&&l.every(x=>grMeasure(x)<=max))return l;let b=l.slice(1).join(" ");while(b.length>1&&grMeasure(b+"…")>max)b=b.slice(0,-1);return[l[0],b.trimEnd()+"…"]}
 function grLayout(set){
   const{byId,adj}=GX.idx,ov=G.mode==="overview",cap=ov?8:14,f=ov?null:grFocus(),pe=grPathEnds(),steps=pe?grShortest(pe[0],pe[1]):null;
   const must=new Set([f,G.sel,...(steps||[]).flatMap(s=>[s.from,s.to])].filter(Boolean));
@@ -115,22 +131,23 @@ function grLayout(set){
       g.ids=[...real.sort((a,b)=>w.get(a)-w.get(b)),...bk]}
       const all=c.groups.flatMap(g=>g.ids);all.forEach((id,i)=>pos.set(id,(i+.5)/all.length))}}
   /* geometry */
-  const wrap=ov?150:178,gap=ov?52:60,top=58,rOf=x=>x.bucket?8:Math.min(11,4+Math.sqrt(grDeg(x.id))*1.15);
+  const wrap=ov?160:190,gap=ov?52:60,top=58,rOf=x=>x.bucket?8:Math.min(11,4+Math.sqrt(grDeg(x.id))*1.15);
   let cx=26;const colX=[];
   for(const c of cols){
     let maxW=0;
     for(const g of c.groups)for(const id of g.ids){const it=items.get(id);
       it.r=rOf(it);
       const lab=it.bucket?t("gr.more",{n:nf(it.bucket)}):it.n.label;
-      it.lines=it.bucket?[lab]:ov?[lab.length>24?lab.slice(0,23)+"…":lab]:grWrap(lab,wrap);
+      it.lines=it.bucket?[lab]:ov?grWrap2(lab,wrap):grWrap(lab,wrap);
       it.tw=Math.max(...it.lines.map(grMeasure));maxW=Math.max(maxW,it.tw)}
-    for(const g of c.groups)maxW=Math.max(maxW,grMeasure(`${typeLabel(g.ty)} · ${g.total}`)*.82-17);
+    for(const g of c.groups)maxW=Math.max(maxW,grMeasure(`${typeLabel(g.ty)} · ${g.total}`)*.9-17);
+    maxW=Math.max(maxW,grMeasure(t(GR_COL[c.r]||GR_COL[4]))*.95-9);
     colX.push(cx);c.x=cx;c.w=17+maxW;cx+=c.w+gap;
   }
   const W=cx-gap+26;let H=0;
   for(const c of cols){let y=0;c.rows=[];
     for(const g of c.groups){c.rows.push({head:g,y:y+14});y+=26;
-      for(const id of g.ids){const it=items.get(id),h=Math.max(it.r*2+8,it.lines.length*15+9);it.x=c.x;it.y=y+h/2;it.col=cols.indexOf(c);y+=h}
+      for(const id of g.ids){const it=items.get(id),h=Math.max(it.r*2+8,it.lines.length*GR_LH+9);it.x=c.x;it.y=y+h/2;it.col=cols.indexOf(c);y+=h}
       y+=10}
     c.h=y;H=Math.max(H,y)}
   for(const c of cols){const off=(H-c.h)/2;c.rows.forEach(r=>r.y+=top+off);c.groups.forEach(g=>g.ids.forEach(id=>items.get(id).y+=top+off))}
@@ -157,21 +174,26 @@ function grSvg(L){
     c.rows.map(r=>`<text class="ghead" x="${c.x-8}" y="${r.y.toFixed(1)}">${esc(typeLabel(r.head.ty))} · ${esc(nf(r.head.total))}</text>`).join("")).join("");
   const es=L.edges.map(x=>{const a=L.items.get(x.a),b=L.items.get(x.b),ev=x.e.evidence_status||"none",p=pathKeys.has([x.a,x.b].sort().join("|"));
     return`<path class="edge r-${grRel(x.e.relationship)} ev-${esc(ev)}${p?" path":""}" data-a="${esc(x.a)}" data-b="${esc(x.b)}" d="${grCurve(a,b)}"><title>${esc(grEdgeTitle(x))}</title></path>`}).join("");
-  const ag=L.agg.map(x=>{const a=L.items.get(x.a),b=L.items.get(x.b),top=Object.entries(x.rels).sort((p,q)=>q[1]-p[1]),d=grCurve(a,b),w=Math.min(5,1+Math.log2(x.n+1)*.9);
+  const ag=L.agg.map(x=>{const a=L.items.get(x.a),b=L.items.get(x.b),top=Object.entries(x.rels).sort((p,q)=>q[1]-p[1]),d=grCurve(a,b),w=Math.min(2,1+Math.log2(x.n+1)*.25);
     const[l,r]=a.col<=b.col?[a,b]:[b,a],mx=(grRight(l)+grLeft(r))/2,my=(l.y+r.y)/2;
     const ttl=`${t("gr.agg.title",{n:nf(x.n)})}: ${top.map(([k,v])=>`${grRelLabel(k)} ${nf(v)}`).join(", ")}`;
-    return`<g class="eagg"><path class="edge agg r-${grRel(top[0][0])}" data-a="${esc(x.a)}" data-b="${esc(x.b)}" d="${d}" style="stroke-width:${w.toFixed(1)}"><title>${esc(ttl)}</title></path>${x.n>1&&a.col!==b.col?`<text class="ecount" x="${mx.toFixed(1)}" y="${(my+3.5).toFixed(1)}" text-anchor="middle">${esc(nf(x.n))}</text>`:""}</g>`}).join("");
+    return`<g class="eagg"><path class="edge agg" data-a="${esc(x.a)}" data-b="${esc(x.b)}" d="${d}" style="stroke-width:${w.toFixed(1)}"><title>${esc(ttl)}</title></path>${x.n>1&&a.col!==b.col?`<text class="ecount" x="${mx.toFixed(1)}" y="${(my+3.5).toFixed(1)}" text-anchor="middle">${esc(nf(x.n))}</text>`:""}</g>`}).join("");
   let k=0;
   const ns=[...L.items.values()].map(it=>{
     const isF=it.id===f,gap=gaps.has(it.id)||(it.bucket&&it.ty==="technique"&&it.members.some(m=>gaps.has(m)));
-    const cls=`node t-${esc(it.ty)}${it.bucket?" bucket":""}${isF?" focus":""}${gap?" gap":""}${onPath.has(it.id)?" onpath":""}`;
+    const cls=`node t-${esc(it.ty)}${it.bucket?" bucket":""}${isF?" focus":""}${gap?" is-gap":""}${onPath.has(it.id)?" onpath":""}`;
     const d=it.n?.data||{},name=it.bucket?t("gr.more.title",{n:nf(it.bucket),type:typeLabel(it.ty)}):`${it.n.label} (${typeLabel(it.ty)}, ${d.confidence?confLabel(d.confidence):t("conf.notrated")}, ${t("gr.deg",{n:nf(grDeg(it.id))})}${gaps.has(it.id)?", "+t("gr.gap.mark"):""})`;
-    const y0=-(it.lines.length-1)*7.5;
+    const y0=-(it.lines.length-1)*GR_LH/2,lh=it.lines.length*GR_LH;
     const glyph=it.bucket?`<circle class="bk" r="${it.r}"/><text class="bkn" y="3" text-anchor="middle">+</text>`:`<g class="glyph">${confShape(d.confidence,0,0,it.r)}</g>`;
     return`<g class="${cls}" data-nid="${esc(it.id)}" data-col="${it.col}" tabindex="${k++===0?0:-1}" role="button" aria-pressed="false" aria-label="${esc(name)}" transform="translate(${it.x.toFixed(1)} ${it.y.toFixed(1)})"><title>${esc(name)}</title>`+
-      `<rect class="hit" x="${-it.r-5}" y="${Math.min(-it.r,y0-10)-3}" width="${it.r*2+14+it.tw}" height="${Math.max(it.r*2,it.lines.length*15)+6}" rx="7"/>`+
-      `${gap||isF?`<circle class="ring" r="${it.r+3.5}"/>`:""}${glyph}<text x="${it.r+7}" y="${(y0+4.3).toFixed(1)}">${it.lines.map((l,i)=>`<tspan x="${it.r+7}" dy="${i?15:0}">${esc(l)}</tspan>`).join("")}</text></g>`}).join("");
-  return`<rect class="gbg" x="-5000" y="-5000" width="${L.W+10000}" height="${L.H+10000}"/>${heads}<g class="edges${L.steps?" has-path":""}">${ag}${es}</g>${ns}`;
+      `<rect class="hit" x="${-it.r-5}" y="${Math.min(-it.r,y0-GR_LH*.7)-3}" width="${it.r*2+14+it.tw}" height="${Math.max(it.r*2,lh)+6}" rx="7"/>`+
+      /* the pivot wears a dark halo and ring; red stays for coverage gaps only (QA F-09) */
+      `${isF?`<circle class="halo" r="${it.r+(gap?11:8)}"/>`:""}${gap?`<circle class="ring ring-gap" r="${it.r+3.5}"/>`:""}${isF?`<circle class="ring ring-focus" r="${it.r+(gap?7:4)}"/>`:""}${glyph}`+
+      /* a backing card under the label, so an edge passing through the column never runs across the text (QA V-04) */
+      `<rect class="lbg" x="${it.r+(isF?(gap?9:6):4)}" y="${(y0-GR_LH*.68).toFixed(1)}" width="${(it.tw+6).toFixed(1)}" height="${(lh+2).toFixed(1)}" rx="3"/>`+
+      `<text x="${it.r+(isF?(gap?12:9):7)}" y="${(y0+GR_FS*.34).toFixed(1)}">${it.lines.map((l,i)=>`<tspan x="${it.r+(isF?(gap?12:9):7)}" dy="${i?GR_LH:0}">${esc(l)}</tspan>`).join("")}</text></g>`}).join("");
+  /* column and type headings sit above the edges (with a paper halo) so a bundle never runs through them */
+  return`<rect class="gbg" x="-5000" y="-5000" width="${L.W+10000}" height="${L.H+10000}"/><g class="edges${L.steps?" has-path":""}">${ag}${es}</g>${heads}${ns}`;
 }
 function grLegend(L){
   const rels=[...new Set([...L.edges.map(x=>x.e.relationship),...L.agg.flatMap(x=>Object.keys(x.rels))])].sort((a,b)=>Object.keys(GR_REL).indexOf(a)-Object.keys(GR_REL).indexOf(b));
@@ -182,7 +204,7 @@ function grLegend(L){
   const confs=CONF_ORDER.filter(c=>[...L.items.values()].some(it=>it.n?.data?.confidence===c));
   return`<div class="glg"><b>${esc(t("gr.legend.rel"))}</b>${rels.map(r=>line("r-"+grRel(r),grRelLabel(r))).join("")}</div>
     <div class="glg"><b>${esc(t("gr.legend.ev"))}</b>${evItems.join("")}</div>
-    <div class="glg"><b>${esc(t("gr.legend.node"))}</b>${confs.map(c=>`<span title="${esc(tOr("confnote."+c,""))}">${conf(c)}</span>`).join("")}<span class="gl">${esc(t("gr.legend.size"))}</span><span class="gl"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring-l" cx="7" cy="7" r="5.5"/></svg>${esc(t("gr.legend.gap"))}</span></div>`;
+    <div class="glg"><b>${esc(t("gr.legend.node"))}</b>${confs.map(c=>`<span title="${esc(tOr("confnote."+c,""))}">${conf(c)}</span>`).join("")}<span class="gl">${esc(t("gr.legend.size"))}</span><span class="gl"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring-l" cx="7" cy="7" r="5.5"/></svg>${esc(t("gr.legend.gap"))}</span>${G.mode==="overview"?"":`<span class="gl"><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ring-f" cx="7" cy="7" r="5.5"/></svg>${esc(t("gr.legend.focus"))}</span>`}<span class="gl"><svg viewBox="0 0 28 8" aria-hidden="true"><path class="edge agg-l" d="M1 4H27"/></svg>${esc(t("gr.legend.agg"))}</span></div>`;
 }
 
 /* ---------- view box: pan and zoom, as before */
@@ -207,7 +229,7 @@ function grSize(){
   const svg=$("#graphSvg"),f=G.full;if(!f||!svg.clientWidth)return 1;
   /* fit the whole width when that keeps labels at 70% or more of their size; otherwise read at 90% and pan */
   const fit=svg.clientWidth/(f.w+20),s=fit>=.7?Math.min(1.15,fit):.9;
-  svg.style.height=Math.round(Math.max(360,Math.min(f.h*s+12,innerHeight*.78)))+"px";return s;
+  svg.style.height=Math.round(Math.max(200,Math.min(f.h*s+8,innerHeight*.78)))+"px";return s;
 }
 /* fit the width, top first; never smaller than reading size (pan for the rest) */
 function graphFit(){const svg=$("#graphSvg"),f=G.full,s=grSize(),w=svg.clientWidth/s,h=w/graphAR();setView(clampView({x:f.x-10,y:f.y,w,h}))}
@@ -260,7 +282,7 @@ function grFocusPanel(L){
   const best=Object.keys(ev).sort((a,b)=>GR_EV[b]-GR_EV[a])[0];
   const cf={};rels.forEach(x=>{if(x.e.confidence)cf[x.e.confidence]=(cf[x.e.confidence]||0)+1});
   const srcIds=new Set([...(n.data.source_ids||[]),...all.filter(x=>x.e.relationship==="sourced-by").map(x=>x.o),...rels.flatMap(x=>x.e.evidence_sources||[])]);
-  const srcs=[...srcIds].map(s=>byId.get(s)).filter(s=>s&&s.type==="source").sort((a,b)=>GR_GRADE(a.data.grade)-GR_GRADE(b.data.grade)||GR_GRADE(a.data.reliability)-GR_GRADE(b.data.reliability));
+  const srcs=[...srcIds].map(s=>byId.get(s)).filter(s=>s&&s.type==="source").sort((a,b)=>grSrcTier(a)-grSrcTier(b)||GR_GRADE(a.data.grade)-GR_GRADE(b.data.grade)||GR_GRADE(a.data.reliability)-GR_GRADE(b.data.reliability)||a.label.localeCompare(b.label));
   const bs=srcs[0];
   const inView=L.edges.length+L.agg.reduce((a,x)=>a+x.n,0);
   return`<section class="gi gi-focus"><span class="eyebrow">${esc(t("gr.side.focus"))} · ${esc(typeLabel(n.type))}</span><h3>${esc(n.label)}</h3>
@@ -269,7 +291,7 @@ function grFocusPanel(L){
     <h4>${esc(t("gr.side.rels"))}</h4>${rels.length?`<ul class="gi-bars">${Object.entries(groups).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<li><i class="sw r-${grRel(v.r)}"></i><span>${esc(k)}</span><b>${esc(nf(v.n))}</b></li>`).join("")}</ul>`:`<p class="note">–</p>`}
     <h4>${esc(t("gr.side.best"))}</h4>${best?`<p class="gi-ev"><span class="tcb ev-${esc(best)}">${esc(evLabel(best))}</span> ${esc(t("gr.side.bestof",{n:nf(ev[best]),m:nf(rels.length)}))}</p><p class="gi-dist">${Object.entries(ev).sort((a,b)=>GR_EV[b[0]]-GR_EV[a[0]]).map(([k,v])=>`<span>${esc(evLabel(k))} <b>${esc(nf(v))}</b></span>`).join("")}</p>`:`<p class="note">${esc(t("gr.side.noev"))}</p>`}
     ${Object.keys(cf).length?`<p class="gi-dist"><em>${esc(t("gr.side.econf"))}</em>${CONF_ALL.filter(c=>cf[c]).map(c=>`<span>${conf(c)} <b>${esc(nf(cf[c]))}</b></span>`).join("")}</p>`:""}
-    <h4>${esc(t("gr.side.sources",{n:nf(srcs.length)}))}</h4>${bs?`<p class="gi-src">${bs.data.url?`<a class="out" href="${esc(bs.data.url)}" rel="noopener" target="_blank">${esc(bs.label)}</a>`:`<b>${esc(bs.label)}</b>`}<span class="id">${esc(t("gr.side.bestsrc"))} · ${esc(grade(bs.data.grade))}${bs.data.reliability?` · Admiralty ${esc(bs.data.reliability+(bs.data.credibility||""))}`:""}${bs.data.publisher?" · "+esc(bs.data.publisher):""}</span></p>`:""}
+    <h4>${esc(t("gr.side.sources",{n:nf(srcs.length)}))}</h4>${bs?`<p class="gi-src">${bs.data.url?`<a class="out" href="${esc(bs.data.url)}" rel="noopener" target="_blank">${esc(bs.label)}</a>`:`<b>${esc(bs.label)}</b>`}<span class="id" title="${esc(t("gr.side.bestsrc.tip"))}">${esc(t("gr.side.bestsrc"))} <abbr class="gi-tip" title="${esc(t("gr.side.bestsrc.tip"))}">?</abbr> · ${esc(t("gr.src.tier."+GR_SRC_TIER[grSrcTier(bs)]))} · ${esc(grade(bs.data.grade))}${bs.data.reliability?` · Admiralty ${esc(bs.data.reliability+(bs.data.credibility||""))}`:""}${bs.data.publisher?" · "+esc(bs.data.publisher):""}</span></p>`:""}
     <div class="gsel-actions"><button type="button" class="export primary" data-open="${esc(f)}">${esc(t("graph.open"))}</button></div></section>`;
 }
 function grGapPanel(L){

@@ -27,7 +27,7 @@ const TLL_TOP=12;
 .tll-card{border-top:1px solid var(--rule-2);padding:10px 0}.tll-card summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;cursor:pointer;list-style:none}
 .tll-card summary::-webkit-details-marker{display:none}.tll-card summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .tll-card ul{margin:8px 0 0;padding:0;list-style:none}.tll-card li{padding:6px 0;border-top:1px dashed var(--rule-2);font-size:13px;cursor:pointer;overflow-wrap:anywhere}.tll-card li .id{margin-right:6px}
-.tll-burst{font:600 10px var(--mono);color:var(--signal);background:var(--signal-soft);border-radius:var(--pill);padding:1px 6px;margin-left:6px}
+.tll-burst{font:600 12px var(--mono);color:var(--signal);background:var(--signal-soft);border-radius:var(--pill);padding:1px 6px;margin-left:6px}
 @media(max-width:640px){.tll-grid,.tll-axis-wrap{display:none}.tll-cards{display:block}}
 `;document.head.appendChild(s)})();
 const tllMonth=d=>/^\d{4}-\d{2}/.test(d)?d.slice(0,7):"";

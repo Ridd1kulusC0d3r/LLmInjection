@@ -12,6 +12,7 @@ build:
 
 site:
 	python3 scripts/build_site.py --out _site
+	python3 scripts/check_site.py _site
 
 coverage:
 	python3 scripts/coverage_model.py
