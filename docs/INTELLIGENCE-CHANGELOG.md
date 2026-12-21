@@ -2,6 +2,26 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Tradecraft: evidence status vs ICD 203 confidence, AI-role evidence, two-dimension Admiralty, detection status, single count file and actor attribution
+
+Restructuring only: every value below was derived by documented rule from fields the records already carried (`scripts/tradecraft.py`, rules in `docs/TRADECRAFT.md`). No fact was added from outside the repository and no record text was rewritten.
+
+**Evidence status split from confidence (schema change).** The single `confidence` (confirmed/high/medium/low/unverified) on actors, campaigns, incidents and relationships is now two fields: `evidence_status` (observed, demonstrated, reported, claimed, assessed, disputed) and an ICD 203 `confidence` (high, moderate, low).
+- Legacy confirmed maps to `observed`; research incidents and ATLAS exercises to `demonstrated`; records resting only on journalism, secondary analysis, aggregators or ATLAS case-study compendia to `reported`; repository mappings (detects, mitigated-by, validates) and everything else to `assessed`. `claimed` and `disputed` were not set by rule: keyword matching on summaries was too noisy.
+- New rule, enforced by the validator: a record whose sources come from one publisher cannot be `high` without a `confidence_basis`. Two reports from the same vendor count as one publisher.
+- Result: actors high 4 / moderate 71 (61 records moved from confirmed or high to moderate); campaigns high 14 / moderate 136 / low 1 (115 moved down); incidents high 22 / moderate 126 / low 2 (107 moved down); relationships high 48 / moderate 853 / low 12 (610 moved down). Six incidents keep `high` on a single publisher because that publisher is the affected party's own disclosure; their `confidence_basis` names the source. Zero records are `confirmed`.
+- Case-lane `confidence` mirrors the record. Vulnerabilities and the threat landscape keep the legacy scale for now.
+
+**AI-role evidence on campaigns and incidents.** Every campaign and incident carries `ai_role_basis` and `ai_role_evidence` (source ids). The basis comes from the case-lane review: `runtime-observed` (campaigns 21, incidents 34), `source-stated` (32, 37), `not-shown` (4, 10) and `label-only` (94, 69) for records nothing supports beyond the label; for those, the evidence is the sources the record already cites. The validator fails if the basis and the case lanes disagree.
+
+**Admiralty, two dimensions.** Sources gain `reliability` (A to F, from role with the legacy grade as a floor) and `credibility` (1 to 6: 1 when every record that cites the source also cites another publisher). Vendor primary research is now B, not A; A is kept for systems of record and first-party disclosures. Reliability A 296 / B 288 / C 79 / D 40 (A falls from 79% on the legacy grade to 42%); credibility 1: 70, 2: 536, 3: 91, 4: 1, 6: 5. The five aggregators are all D. `grade` is unchanged for compatibility.
+
+**Detection status derived from maturity.** `scripts/detection_maturity.py` now writes `maturity_level` (N0 to N4) and a derived `status` (specification, rule-written, tested, validated, production) into `data/detections.json`; `--check` fails on drift. Detections: N0 52, N1 4, N2 24, N3 0, N4 0; the 28 that were mislabelled `specification` now say `rule-written` or `tested`. Severity on N0 detections is unchanged and stays an open item.
+
+**One source of counts.** New `data/stats.json` (`scripts/build_stats.py`, `--check` in `make check`) holds every headline count plus the distributions above, with `as_of` taken from the data (2026-12-21). The README count tables and source-grade block read from it, and both files are published in `api/v1/`.
+
+**Actor attribution normalised.** Each actor keeps its verbatim `nexus` and gains `nexus_country` (ISO 3166-1 alpha-2 or null), `nexus_type`, `attribution_basis` and `attribution_confidence`, all from the nexus and summary text (new `schemas/actor.schema.json`). By country: CN 21, KP 11, RU 8, IR 6, KH 1, ML 1; 27 with no stated country. By type: state-aligned 37, criminal 18, unattributed 8, state-sponsored 6, other 5, hacktivist 1. Attribution confidence is moderate for 43 and low for 32; none is high, because no country attribution rests on two publishers. APT45 stays unattributed because its record does not state a nexus. New `data/actors-by-country.json` aggregates actors, linked campaigns and incidents and AI roles per country. No actor-incident relationship exists yet, so incident counts per country are 0.
+
 ## 2026-12-21 — Batch 2: eight new case lanes, ScopeSentry and ARTEX corrections, influence operations, LLMjacking and agent failures
 
 Promoted records were read in the original; leads not read stay in `data/research-queue.json` with `original_read: false`. TLP:CLEAR only: no CAIRN TLP:GREEN or TLP:AMBER material (HOLLOWCLAD, MANTLEMAZE, PLOTSAFE, WURM, PANDORA) is used. No credentials, hashes or default passwords are stored, and indicators stay defanged.

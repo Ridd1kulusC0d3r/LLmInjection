@@ -27,20 +27,20 @@ Inputs coerce a model or agent into expensive reasoning, recursive planning or t
 
 What the repository links to it:
 
-- 2026-01 · [Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE) (campaign, high)
-- 2026-04 · [ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026) (campaign, high)
-- 2026-05 · [GTG-50014 AI-driven smash-and-grab intrusions and extortion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50014) (campaign, confirmed)
-- 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, confirmed)
-- 2026-07 · [GTG-50029 hacktivist campaign against European political entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50029) (campaign, confirmed)
-- 2026 · [LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026) (campaign, confirmed)
-- 2025-11 · [ShadowRay 2.0: unauthenticated Ray Jobs API turns AI GPU clusters into a self-propagating miner botnet (Oligo)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOWRAY-2-RAY-CLUSTER-BOTNET) (campaign, high)
-- 2026 · [UNC6201 automated premium LLM account registration and cancellation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN) (campaign, medium)
-- 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, high)
-- 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
-- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, high)
-- 2026-10 · [NIK C2: Go implant that relays operator prompts to OpenAI from the victim host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NIK-C2-OPENAI-RELAY-2026-10) (malware, high)
-- 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, high)
-- 2026-12 · [Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12) (defensive-research, medium)
+- 2026-01 · [Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE) (campaign, moderate)
+- 2026-04 · [ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026) (campaign, moderate)
+- 2026-05 · [GTG-50014 AI-driven smash-and-grab intrusions and extortion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50014) (campaign, moderate)
+- 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, moderate)
+- 2026-07 · [GTG-50029 hacktivist campaign against European political entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50029) (campaign, moderate)
+- 2026 · [LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026) (campaign, moderate)
+- 2025-11 · [ShadowRay 2.0: unauthenticated Ray Jobs API turns AI GPU clusters into a self-propagating miner botnet (Oligo)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOWRAY-2-RAY-CLUSTER-BOTNET) (campaign, moderate)
+- 2026 · [UNC6201 automated premium LLM account registration and cancellation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN) (campaign, moderate)
+- 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, moderate)
+- 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, moderate)
+- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, moderate)
+- 2026-10 · [NIK C2: Go implant that relays operator prompts to OpenAI from the victim host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NIK-C2-OPENAI-RELAY-2026-10) (malware, moderate)
+- 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
+- 2026-12 · [Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12) (defensive-research, moderate)
 
 Actors whose campaigns use it: GTG-50014, GTG-50020, GTG-50029, UNC6201. Vendor labels are kept as published and never merged without evidence.
 

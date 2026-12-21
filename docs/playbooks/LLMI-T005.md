@@ -27,7 +27,7 @@ Adversary attempts to recover model behavior, intellectual property or weights.
 
 What the repository links to it:
 
-- 2026 · [Model distillation campaigns against Google models](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-DISTILLATION) (model-extraction, confirmed)
+- 2026 · [Model distillation campaigns against Google models](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-DISTILLATION) (model-extraction, moderate)
 
 ## 2. Test it safely
 

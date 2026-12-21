@@ -12,9 +12,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from maturity import derive_all as derive_maturity  # noqa: E402
+from tradecraft import (  # noqa: E402
+    AI_ROLE_BASIS,
+    CREDIBILITY,
+    EVIDENCE_STATUS,
+    ISO_3166_ALPHA2,
+    NEXUS_TYPES,
+    RELIABILITY,
+    independent_publishers,
+)
+from tradecraft import CONFIDENCE as ICD_CONFIDENCE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIDENCE = {"confirmed", "high", "medium", "low", "unverified"}
+CONFIDENCE = {"confirmed", "high", "medium", "low", "unverified"}  # legacy scale, still used by vulnerabilities and the landscape
+DETECTION_STATUS = {"N0": "specification", "N1": "rule-written", "N2": "tested", "N3": "validated", "N4": "production"}
 GRADES = {"A", "B", "C", "D", "E"}
 LAB_MODES = {"safe-lab", "detection-simulation"}
 MATURITY = {"observed-in-the-wild", "disclosed-vulnerability", "research-demonstrated", "no-linked-evidence"}
@@ -70,6 +81,89 @@ def valid_datetime(value: str | None) -> bool:
     except (TypeError, ValueError):
         return False
 
+def check_tradecraft(datasets: dict, case_lanes: dict | None = None) -> list[str]:
+    """Evidence vs confidence (ICD 203), AI-role evidence, Admiralty grading and actor attribution (docs/TRADECRAFT.md)."""
+    errors: list[str] = []
+    sources = {s.get("id"): s for s in datasets.get("sources", [])}
+    lanes: dict[str, list[dict]] = {}
+    for lane in (case_lanes or {}).get("lanes", []):
+        for entry in lane.get("cases", []):
+            lanes.setdefault(entry.get("id"), []).append(entry)
+
+    for i, source in enumerate(datasets.get("sources", [])):
+        prefix = f"sources[{i}]"
+        if source.get("reliability") not in RELIABILITY:
+            errors.append(f"{prefix}: reliability must be A-F (run scripts/tradecraft.py)")
+        if source.get("credibility") not in CREDIBILITY or isinstance(source.get("credibility"), bool):
+            errors.append(f"{prefix}: credibility must be an integer 1-6 (run scripts/tradecraft.py)")
+        if source.get("role") == "aggregator" and source.get("reliability") in ("A", "B", "C"):
+            errors.append(f"{prefix}: an aggregator cannot be rated above D")
+
+    for name in ("actors", "campaigns", "incidents", "relationships"):
+        for i, record in enumerate(datasets.get(name, [])):
+            prefix = f"{name}[{i}]"
+            if record.get("evidence_status") not in EVIDENCE_STATUS:
+                errors.append(f"{prefix}: evidence_status must be one of {', '.join(EVIDENCE_STATUS)}")
+            confidence = record.get("confidence")
+            if confidence not in ICD_CONFIDENCE:
+                errors.append(f"{prefix}: confidence must be high, moderate or low (ICD 203), not {confidence!r}")
+            basis = record.get("confidence_basis")
+            if basis is not None and not (isinstance(basis, str) and len(basis.strip()) >= 10):
+                errors.append(f"{prefix}: confidence_basis must be a sentence")
+            if confidence == "high" and independent_publishers(record, sources) < 2 and not basis:
+                errors.append(f"{prefix}: confidence high rests on a single publisher; add a second source or a confidence_basis")
+
+    for name in ("campaigns", "incidents"):
+        for i, record in enumerate(datasets.get(name, [])):
+            prefix = f"{name}[{i}]"
+            basis = record.get("ai_role_basis")
+            if basis not in AI_ROLE_BASIS:
+                errors.append(f"{prefix}: ai_role_basis must be one of {', '.join(AI_ROLE_BASIS)}")
+            evidence = record.get("ai_role_evidence")
+            if not isinstance(evidence, list) or not evidence:
+                errors.append(f"{prefix}: ai_role_evidence is required (source ids that back the AI role)")
+            else:
+                for sid in evidence:
+                    if sid not in sources:
+                        errors.append(f"{prefix}: ai_role_evidence cites unknown source {sid}")
+            entries = lanes.get(record.get("id"), [])
+            if case_lanes is not None and basis in AI_ROLE_BASIS:
+                runtime = any(e.get("runtime_ai_confirmed") for e in entries)
+                if entries and basis == "label-only":
+                    errors.append(f"{prefix}: reviewed in data/case-lanes.json, so ai_role_basis cannot be label-only")
+                if not entries and basis != "label-only":
+                    errors.append(f"{prefix}: ai_role_basis {basis} needs a case-lane review; use label-only")
+                if basis == "runtime-observed" and not runtime:
+                    errors.append(f"{prefix}: runtime-observed needs runtime_ai_confirmed in a case lane")
+                if runtime and basis != "runtime-observed":
+                    errors.append(f"{prefix}: a case lane confirms runtime AI, so ai_role_basis must be runtime-observed")
+
+    for i, actor in enumerate(datasets.get("actors", [])):
+        prefix = f"actors[{i}]"
+        for field in ("nexus_country", "nexus_type", "attribution_basis", "attribution_confidence"):
+            if field not in actor:
+                errors.append(f"{prefix}: missing {field} (run scripts/tradecraft.py)")
+        country, kind = actor.get("nexus_country"), actor.get("nexus_type")
+        if country is not None and country not in ISO_3166_ALPHA2:
+            errors.append(f"{prefix}: nexus_country must be an ISO 3166-1 alpha-2 code or null")
+        if kind not in NEXUS_TYPES:
+            errors.append(f"{prefix}: nexus_type must be one of {', '.join(NEXUS_TYPES)}")
+        if kind in ("state-sponsored", "state-aligned") and country is None:
+            errors.append(f"{prefix}: a {kind} actor needs a nexus_country")
+        if kind == "unattributed" and country is not None:
+            errors.append(f"{prefix}: an unattributed actor cannot have a nexus_country")
+        if not (isinstance(actor.get("attribution_basis"), str) and len(actor["attribution_basis"].strip()) >= 10):
+            errors.append(f"{prefix}: attribution_basis must say who attributes and how")
+        aconf = actor.get("attribution_confidence")
+        if aconf not in ICD_CONFIDENCE:
+            errors.append(f"{prefix}: attribution_confidence must be high, moderate or low")
+        elif country is None and aconf != "low":
+            errors.append(f"{prefix}: attribution_confidence must be low when nexus_country is null")
+        elif aconf == "high" and independent_publishers(actor, sources) < 2:
+            errors.append(f"{prefix}: attribution_confidence high needs at least two publishers")
+    return errors
+
+
 def validate():
     errors: list[str] = []
     datasets = {name: load_json(ROOT / "data" / filename) for name, filename in LIST_DATASETS.items()}
@@ -104,8 +198,6 @@ def validate():
         prefix = f"actors[{i}]"
         if actor.get("type") != "actor":
             errors.append(f"{prefix}: type must be actor")
-        if actor.get("confidence") not in CONFIDENCE:
-            errors.append(f"{prefix}: invalid confidence")
         if not valid_date(actor.get("last_verified")):
             errors.append(f"{prefix}: invalid last_verified date")
         for sidx, source in enumerate(actor.get("sources", [])):
@@ -120,8 +212,6 @@ def validate():
             prefix = f"{name}[{i}]"
             if record.get("type") not in {"campaign", "incident"}:
                 errors.append(f"{prefix}: invalid type")
-            if record.get("confidence") not in CONFIDENCE:
-                errors.append(f"{prefix}: invalid confidence")
             if not record.get("summary"):
                 errors.append(f"{prefix}: missing summary")
 
@@ -198,6 +288,11 @@ def validate():
         prefix = f"detections[{i}]"
         if detection.get("type") != "detection":
             errors.append(f"{prefix}: type must be detection")
+        level = detection.get("maturity_level")
+        if level not in DETECTION_STATUS:
+            errors.append(f"{prefix}: maturity_level must be one of {sorted(DETECTION_STATUS)} (run scripts/detection_maturity.py)")
+        elif detection.get("status") != DETECTION_STATUS[level]:
+            errors.append(f"{prefix}: status {detection.get('status')!r} does not match maturity_level {level} ({DETECTION_STATUS[level]})")
         if not detection.get("hypothesis") or not detection.get("telemetry"):
             errors.append(f"{prefix}: hypothesis and telemetry are required")
         for test_id in detection.get("test_ids", []):
@@ -222,8 +317,6 @@ def validate():
         prefix = f"relationships[{i}]"
         if rel.get("type") != "relationship":
             errors.append(f"{prefix}: type must be relationship")
-        if rel.get("confidence") not in CONFIDENCE:
-            errors.append(f"{prefix}: invalid confidence")
         for endpoint in ("source", "target"):
             ref = rel.get(endpoint)
             if ref not in index:
@@ -231,6 +324,9 @@ def validate():
         for source_id in rel.get("evidence_sources", []):
             if source_id not in index or index[source_id][0] != "sources":
                 errors.append(f"{prefix}: unknown evidence source {source_id}")
+
+    case_lanes = load_json(ROOT / "data" / "case-lanes.json")
+    errors += check_tradecraft(datasets, case_lanes)
 
     published = {s["id"]: s.get("published") for s in datasets["sources"]}
     for i, source in enumerate(datasets["sources"]):

@@ -31,15 +31,29 @@
       "type": "string",
       "minLength": 10
     },
-    "confidence": {
-      "type": "string",
+    "evidence_status": {
+      "description": "What kind of evidence backs the record (docs/TRADECRAFT.md): observed first-hand by a cited source, demonstrated in research or a lab, only reported by relaying sources, claimed by the actor, a seller or a party without forensics, assessed (an analytic judgment or mapping), or disputed by another source.",
       "enum": [
-        "confirmed",
-        "high",
-        "medium",
-        "low",
-        "unverified"
+        "observed",
+        "demonstrated",
+        "reported",
+        "claimed",
+        "assessed",
+        "disputed"
       ]
+    },
+    "confidence": {
+      "description": "ICD 203 analytic confidence in the record's judgment. high requires sources from at least two publishers, or a confidence_basis.",
+      "enum": [
+        "high",
+        "moderate",
+        "low"
+      ]
+    },
+    "confidence_basis": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Why the record is held at high confidence although its sources come from a single publisher."
     },
     "last_verified": {
       "type": "string",
@@ -76,7 +90,64 @@
           }
         }
       }
+    },
+    "ai_role_basis": {
+      "description": "Campaigns and incidents: what backs the AI role. runtime-observed (a case-lane review found a cited source showing a model or agent invoked during the operation), source-stated (the review found the sources state AI use, e.g. development-time or style-based), not-shown (the review found no AI use shown), label-only (no review beyond the record's label and its cited sources).",
+      "enum": [
+        "runtime-observed",
+        "source-stated",
+        "not-shown",
+        "label-only"
+      ]
+    },
+    "ai_role_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Campaigns and incidents: source ids that back the AI role (with label-only, the sources the record already cites).",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-"
+      }
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "campaign",
+              "incident"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evidence_status",
+          "confidence",
+          "ai_role_basis",
+          "ai_role_evidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "actor"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evidence_status",
+          "confidence"
+        ]
+      }
+    }
+  ]
 }

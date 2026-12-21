@@ -27,15 +27,15 @@ Instructions embedded in retrieved or external content influence the model or ag
 
 What the repository links to it:
 
-- 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, confirmed)
+- 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, moderate)
 - 2026-11-30 · [Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12) (unintended-access, high)
-- 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, confirmed)
-- 2025-05-24 · [AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0055) (atlas-exercise, confirmed)
-- 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, confirmed)
-- 2025-08-06 · [Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0063) (atlas-exercise, confirmed)
-- 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, medium)
-- 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, confirmed)
-- 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, medium)
+- 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, moderate)
+- 2025-05-24 · [AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0055) (atlas-exercise, moderate)
+- 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, moderate)
+- 2025-08-06 · [Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0063) (atlas-exercise, moderate)
+- 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
+- 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, moderate)
+- 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, moderate)
 - 2026-12-01 · [ARTEX follows instructions planted in a scanned site and runs them on the operator's server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ARTEX-GHSA-9FQX-7XV3-GJ58) (prompt-injection-rce, confirmed)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, confirmed)
 - 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, confirmed)

@@ -458,81 +458,81 @@ Real-world reporting is intentionally placed on the front page because AI securi
 
 | Actor | Nexus | AI role | Activity | Confidence |
 |---|---|---|---|---|
-| **GTG-1002** | China | autonomous-operator, offensive-enabler | Anthropic assessed with high confidence that a Chinese state-sponsored group used Claude Code in a largely AI-orchestrated… | confirmed |
-| **APT28** | Russia | runtime-enabler | Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying Qwen2.5-Coder-32B-Instruct through… | confirmed |
-| **APT42** | Iran | offensive-enabler | GTIG observed Gemini use supporting reconnaissance, target research, phishing content and localization. | confirmed |
-| **UNC2970** | North Korea nexus | offensive-enabler | GTIG reported Gemini use to synthesize OSINT and profile high-value targets for campaign planning and reconnaissance. | confirmed |
-| **Kimsuky** | North Korea | local-analysis, offensive-enabler | Genians reported local LLM environments including Ollama, GPT4All and Msty plus RAG-related artifacts on infrastructure linked to… | high |
-| **Famous Chollima** | North Korea | ai-supply-chain-targeting, coding-agent-targeting | 2026 reporting summarized by CSA attributes PromptMink to Famous Chollima and describes npm packages deliberately optimized to… | high |
-| **TeamPCP** | Unattributed | ai-infrastructure-targeting, supply-chain | 2026 supply-chain activity resulted in malicious LiteLLM releases and demonstrated the concentration of credentials and trust in… | confirmed |
+| **GTG-1002** | China | autonomous-operator, offensive-enabler | Anthropic assessed with high confidence that a Chinese state-sponsored group used Claude Code in a largely AI-orchestrated… | moderate |
+| **APT28** | Russia | runtime-enabler | Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying Qwen2.5-Coder-32B-Instruct through… | moderate |
+| **APT42** | Iran | offensive-enabler | GTIG observed Gemini use supporting reconnaissance, target research, phishing content and localization. | moderate |
+| **UNC2970** | North Korea nexus | offensive-enabler | GTIG reported Gemini use to synthesize OSINT and profile high-value targets for campaign planning and reconnaissance. | moderate |
+| **Kimsuky** | North Korea | local-analysis, offensive-enabler | Genians reported local LLM environments including Ollama, GPT4All and Msty plus RAG-related artifacts on infrastructure linked to… | moderate |
+| **Famous Chollima** | North Korea | ai-supply-chain-targeting, coding-agent-targeting | 2026 reporting summarized by CSA attributes PromptMink to Famous Chollima and describes npm packages deliberately optimized to… | moderate |
+| **TeamPCP** | Unattributed | ai-infrastructure-targeting, supply-chain | 2026 supply-chain activity resulted in malicious LiteLLM releases and demonstrated the concentration of credentials and trust in… | high |
 | **BREEZE COMET** | Unattributed, financially motivated, Brazil-focused | offensive-enabler, tooling-development | Google and Mandiant describe a financially motivated actor manipulating payment systems and banking software in Brazil, and… | high |
 | **JADEPUFFER** | Unattributed | autonomous-operator, ai-infrastructure-targeting | Sysdig assesses JADEPUFFER as the first documented agentic ransomware operation: an LLM-driven operator that entered through an… | high |
-| **Coral Sleet** | North Korea | tooling-development, offensive-enabler | Microsoft reports that since April 2026 Coral Sleet built a workflow to trojanize private GitHub repositories, highly likely… | high |
-| **Jasper Sleet** | North Korea | offensive-enabler | Microsoft reports Jasper Sleet using generative and agentic AI in resume workflows to build fake digital personas and to keep… | high |
-| **Onyx Sleet** | North Korea | offensive-enabler | Microsoft reports Onyx Sleet produced more than 100 target-specific PDF lures in August and September 2026, dozens within minutes… | high |
-| **APT27** | China | tooling-development | Google Threat Intelligence Group observed the PRC-nexus actor APT27 using Gemini to accelerate development of a fleet-management… | confirmed |
-| **GTG-20006** | Russia (report: consistent with Russian state-nexus espionage and with public reporting linking the actor to Midnight Blizzard) | autonomous-operator, tooling-development | Anthropic reports that GTG-20006, a Russian espionage cluster whose attribution it calls consistent with public reporting on… | confirmed |
-| **GTG-50014** | Not stated in report (operators suspected to be affiliates of the ShinyHunters collective; financially motivated extortion) | autonomous-operator, tooling-development | Anthropic reports that GTG-50014, operators it suspects are affiliates of the ShinyHunters collective (operator handles MeowSHA… | confirmed |
-| **GTG-10007** | China (report: Chinese-speaking operators likely residing in Changsha, Hunan province) | autonomous-operator, tooling-development | Anthropic reports that GTG-10007, Chinese-speaking operators it assesses likely reside in Changsha, used Claude as the… | confirmed |
-| **GTG-50020** | Unattributed, financially motivated (report: Russian-speaking, financially-motivated actor) | ai-infrastructure-targeting, ai-supply-chain-targeting, autonomous-operator | Anthropic reports that GTG-50020, a Russian-speaking financially motivated actor, moved from hotel-booking and fintech targets to… | confirmed |
-| **GTG-50021** | Not stated in report (Russian- and Ukrainian-speaking group; fraud) | ai-infrastructure-targeting | Anthropic reports that GTG-50021 (alias kl1zy), a Russian- and Ukrainian-speaking group, ran a fraudulent AI reseller that… | confirmed |
-| **GTG-50029** | Not stated in report (single French-speaking hacktivist actor) | tooling-development, offensive-enabler | Anthropic reports that GTG-50029, a single French-speaking hacktivist, used Claude to build a Rust scanner for exposed AI API… | confirmed |
-| **GTG-14021** | China (report: believed associated with a municipal cyber police unit; Zhejiang location assessed with medium confidence) | tooling-development, offensive-enabler | Anthropic reports that GTG-14021, which it believes is associated with a Chinese municipal cyber police unit (institution… | confirmed |
-| **GTG-14022** | China (report: assessed with medium confidence to be a contractor for PRC-government clients) | tooling-development, offensive-enabler | Anthropic reports that GTG-14022, assessed with medium confidence to be a contractor working for PRC government clients, used… | confirmed |
-| **GTG-15001** | China (report: a China-based app studio using PRC-based proxy infrastructure) | runtime-enabler, tooling-development | Anthropic reports that GTG-15001, a China-based app studio relying on PRC-based proxy infrastructure, used Claude both to build a… | confirmed |
-| **GTG-17002** | China (report: assessed China-based defense and military-industrial researcher with links to PRC research institutions including the PLA Academy of Military Sciences) | tooling-development | Anthropic reports that GTG-17002, which it assesses is a China-based defense researcher linked to PRC research institutions… | confirmed |
-| **GTG-27005** | Russia (report: Russia-based; assessed small specialized freelance team, not a state entity, with assessed ties to a regional university linked to a Russian Academy of Sciences research center) | tooling-development | Anthropic reports that GTG-27005 (operation names DronDoc / Serafim), assessed as a small Russia-based freelance team, used… | confirmed |
-| **GTG-30004** | Iran (report: Iran-nexus threat actor) | tooling-development, offensive-enabler | Anthropic reports that GTG-30004, an Iran-nexus threat actor, used Claude to orchestrate an OSINT identity-profiling harness… | confirmed |
-| **GTG-30005** | Iran (report: Iran-nexus threat actor) | tooling-development, offensive-enabler | Anthropic reports that GTG-30005, an Iran-nexus threat actor, used Claude to build targeting handbooks and a Python… | confirmed |
-| **GTG-30006** | Iran (report: Iranian threat actor) | tooling-development | Anthropic reports that GTG-30006, an Iranian threat actor building domestic-surveillance tooling, used fragmented sessions on… | confirmed |
-| **GTG-34007** | Iran (report: assessed with high confidence to be associated with Iranian paramilitary domestic security entities) | tooling-development, offensive-enabler | Anthropic reports that GTG-34007, two units it assesses with high confidence are associated with Iranian paramilitary… | confirmed |
-| **GTG-50027** | Mali (report: likely a Bamako-based independent consultant working with Mali's state intelligence service, ANSE) | tooling-development | Anthropic reports that GTG-50027, likely a Bamako-based independent consultant working with Mali's state intelligence service… | confirmed |
-| **GTG-87001** | Not stated in report (report: based in northern Yemen; no group named) | tooling-development | Anthropic reports that GTG-87001, a weapons engineering cell based in northern Yemen, used Claude Code as a substitute for… | confirmed |
-| **RAVINE CASTLE** | China | offensive-enabler | Google Threat Intelligence Group describes RAVINE CASTLE, a PRC-nexus espionage group previously known as COULEE and APT24… | confirmed |
-| **SANDWORM RELIC** | Russia | tooling-development, offensive-enabler | Google Threat Intelligence Group reports that SANDWORM RELIC, the Russian espionage group formerly tracked as FROZENBARENTS… | confirmed |
-| **UNC5792** | Russia | runtime-enabler | Google Threat Intelligence Group reports that the Russia-based group UNC5792 experimented with integrating AI models into… | confirmed |
-| **UNC6508** | China | ai-infrastructure-targeting | Google Threat Intelligence Group describes UNC6508 as a PRC-nexus actor running a multi-year espionage campaign against academic… | confirmed |
-| **UNC1069** | North Korea | offensive-enabler, tooling-development | Google Threat Intelligence Group reports the North Korean cryptocurrency-theft actor UNC1069 (aka MASAN) used Gemini to research… | confirmed |
-| **APT41** | China | tooling-development | Google Threat Intelligence Group observed the PRC-backed actor APT41 throughout August 2025 using Gemini for C++ and Golang code… | confirmed |
-| **TEMP.Zagros** | Iran | tooling-development | Google Threat Intelligence Group reports the Iranian state-sponsored actor TEMP.Zagros (aka MUDDYCOAST, Muddy Water) used Gemini… | confirmed |
-| **UNC4899** | North Korea | tooling-development | Google Threat Intelligence Group reports the North Korean supply-chain-compromise actor UNC4899 (aka PUKCHONG) used Gemini to… | confirmed |
-| **FunkSec** | Unattributed; hacktivism/cybercrime hybrid (developer assessed as based in Algeria) | tooling-development | Check Point Research describes FunkSec as a new ransomware-as-a-service operation that emerged in late 2024, straddling… | medium |
-| **APT45** | Not stated in report | offensive-enabler | Google Threat Intelligence Group reports observing APT45 send thousands of repetitive prompts that recursively analyse different… | confirmed |
-| **UNC2814** | Not stated in report | offensive-enabler | Google Threat Intelligence Group observed UNC2814 using expert-persona prompting with Gemini, directing the model to act as a… | confirmed |
-| **UNC5673** | China | offensive-enabler | Google Threat Intelligence Group describes UNC5673 as a PRC-nexus cluster with notable overlaps with TEMP.Hex that has targeted… | confirmed |
-| **UNC6201** | China | offensive-enabler | Google Threat Intelligence Group observed attempted use, by PRC-nexus UNC6201, of a public GitHub Python script that automates… | confirmed |
-| **bandcampro** | Unattributed, Russian-speaking; financially motivated | autonomous-operator, tooling-development | Trend Micro (TrendAI Research) analysed about 200 Gemini CLI session logs (19 March to 21 April 2026) from the Russian-speaking… | confirmed |
-| **Temp.HEX** | China | offensive-enabler | Google Threat Intelligence Group reports that the PRC-based actor Temp.HEX used Gemini and other AI tools in Q4 2025 to compile… | confirmed |
-| **APT31** | China | offensive-enabler | Google Threat Intelligence Group reports that the PRC-based actor APT31 prompted Gemini with an expert cybersecurity persona and… | confirmed |
-| **UNC5356** | Unattributed, financially motivated | tooling-development | Google Threat Intelligence Group assesses with high confidence that part of the COINBAIT phishing-kit activity, which targets… | medium |
-| **UNC6418** | Unattributed | offensive-enabler | Google Threat Intelligence Group reports that the unattributed cluster UNC6418 used Gemini for targeted intelligence gathering on… | confirmed |
-| **UNC795** | China | tooling-development, offensive-enabler | Google Threat Intelligence Group reports that the PRC-based actor UNC795 used Gemini several days a week in Q4 2025 across the… | confirmed |
-| **Armored Likho** | Not stated in report | tooling-development | Kaspersky reports that the first-stage loaders and stagers in Armored Likho's BusySnake Stealer campaign against government and… | high |
-| **SilkParasite** | China (medium confidence) | tooling-development | Bitdefender designates SilkParasite as an activity cluster targeting Central Asian government bodies and holds its China-nexus… | medium |
-| **STAC6994** | Not stated in report | tooling-development | Sophos found a rogue device in a customer environment (May 2026) where the actor tracked as STAC6994 ran about a dozen… | confirmed |
-| **DragonForce** | Not stated in report | offensive-enabler | In a DragonForce ransomware case investigated by Sophos IR, the actor produced what Sophos 'strongly suspect[s]' was an… | medium |
-| **The Gentlemen** | Not stated in report | tooling-development | Sophos states that leaked chats from The Gentlemen ransomware group confirmed the group used generative AI to produce attack… | medium |
-| **GTG-2002** | Unattributed, financially motivated | autonomous-operator, offensive-enabler | Anthropic disrupted a data-extortion operation tracked as GTG-2002 in which a cybercriminal used Claude Code, guided by a… | confirmed |
-| **GTG-5004** | Unattributed, financially motivated (UK-based per Anthropic) | tooling-development | Anthropic reports a UK-based actor tracked as GTG-5004 used Claude to develop, market and distribute ransomware-as-a-service… | confirmed |
-| **BUGSTER** | Unattributed, financially motivated (English-speaking per Unit 42) | offensive-enabler, tooling-development | Unit 42, with visibility into the actor's operational environment, reports BUGSTER used Hermes Agent with DeepSeek V4 (controlled… | confirmed |
-| **Storm-0940** | China | autonomous-operator | Microsoft reports that Storm-0940, a China-state aligned actor active since 2021, used the open-source multi-agent penetration… | confirmed |
-| **LAUNDRY BEAR** | Russia | tooling-development | A joint advisory led by CISA, NSA and FBI with 27 partner agencies describes LAUNDRY BEAR as a Russian state-supported espionage… | medium |
-| **Earth Krahang** | China | tooling-development | TrendAI describes Earth Krahang, a China-aligned group targeting government and defense sectors globally, using generative AI to… | confirmed |
-| **Earth Naga** | China | tooling-development | TrendAI reports that Earth Naga, a China-aligned group it associates with Flax Typhoon, used an iterative AI prompting ('vibe… | confirmed |
-| **CyberXero** | Unattributed, financially motivated (Russian-speaking initial access broker; no state nexus asserted) | autonomous-operator, offensive-enabler | SOCRadar describes CyberXero as a Russian-speaking, financially motivated initial access broker that ran up to 51 specialised… | confirmed |
-| **Storm-2945** | Russia | offensive-enabler, tooling-development | Microsoft Threat Intelligence assesses Storm-2945 to be an operational sub-cluster of Midnight Blizzard and attributes the… | confirmed |
-| **RevengeHotels** | Unattributed, financially motivated | tooling-development | Kaspersky attributes a summer 2025 wave of hotel-targeting phishing delivering VenomRAT to RevengeHotels (TA558) with high… | medium |
-| **CL-CRI-1131** | Not stated in report | tooling-development, offensive-enabler | Palo Alto Networks Unit 42 tracks CL-CRI-1131 attacking a transportation organization, government ministries and water utilities… | high |
-| **CL-CRI-1163** | Not stated in report | tooling-development | Palo Alto Networks Unit 42 tracks CL-CRI-1163 targeting the Brazilian financial sector with job- or resume-themed phishing from… | medium |
-| **Jade Sleet** | North Korea | offensive-enabler, tooling-development | Microsoft Threat Intelligence assesses that the North Korean actor Jade Sleet has operationalized AI across its operations, using… | high |
-| **Pearl Sleet** | North Korea | autonomous-operator, tooling-development | Microsoft Threat Intelligence places the North Korean actor Pearl Sleet at the accelerating stage of AI adoption and has… | confirmed |
-| **Sapphire Sleet** | North Korea | tooling-development | Microsoft Threat Intelligence places the North Korean actor Sapphire Sleet at the accelerating stage of AI adoption, saying it… | medium |
-| **knaithe** | China (Chinese-speaking actor based in Zhuhai; opportunistic exploit operator) | autonomous-operator | Palo Alto Networks Unit 42 describes a Chinese-speaking, opportunistic exploit operator (knaithe / KnYuan) running DeepSeek… | confirmed |
-| **Aurora** | Not stated in report (ransomware/extortion group; operator prompts written in Russian) | offensive-enabler, autonomous-operator | Gambit Security reports the Aurora ransomware group, active since about April 2026, used Cursor Agent running Claude Sonnet… | confirmed |
-| **VAPOR PANDA** | China | autonomous-operator | CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run… | confirmed |
-| **GREYVIBE** | Russia | tooling-development, offensive-enabler | WithSecure assesses with high confidence that GREYVIBE's activity aligns with Russian state interests, targeting mainly Ukrainian… | high |
-| **Exilware** | Not stated in report (Initial Access Broker selling Iberian and Latin American access) | tooling-development | Group-IB assesses with high confidence that the BraZetsu malware framework supplies Exilware's Initial Access Broker operation… | medium |
-| **Storm-3358** | Cambodia-based, financially motivated (Microsoft) | autonomous-operator | Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that mainly targets financial… | confirmed |
+| **Coral Sleet** | North Korea | tooling-development, offensive-enabler | Microsoft reports that since April 2026 Coral Sleet built a workflow to trojanize private GitHub repositories, highly likely… | moderate |
+| **Jasper Sleet** | North Korea | offensive-enabler | Microsoft reports Jasper Sleet using generative and agentic AI in resume workflows to build fake digital personas and to keep… | moderate |
+| **Onyx Sleet** | North Korea | offensive-enabler | Microsoft reports Onyx Sleet produced more than 100 target-specific PDF lures in August and September 2026, dozens within minutes… | moderate |
+| **APT27** | China | tooling-development | Google Threat Intelligence Group observed the PRC-nexus actor APT27 using Gemini to accelerate development of a fleet-management… | moderate |
+| **GTG-20006** | Russia (report: consistent with Russian state-nexus espionage and with public reporting linking the actor to Midnight Blizzard) | autonomous-operator, tooling-development | Anthropic reports that GTG-20006, a Russian espionage cluster whose attribution it calls consistent with public reporting on… | moderate |
+| **GTG-50014** | Not stated in report (operators suspected to be affiliates of the ShinyHunters collective; financially motivated extortion) | autonomous-operator, tooling-development | Anthropic reports that GTG-50014, operators it suspects are affiliates of the ShinyHunters collective (operator handles MeowSHA… | moderate |
+| **GTG-10007** | China (report: Chinese-speaking operators likely residing in Changsha, Hunan province) | autonomous-operator, tooling-development | Anthropic reports that GTG-10007, Chinese-speaking operators it assesses likely reside in Changsha, used Claude as the… | moderate |
+| **GTG-50020** | Unattributed, financially motivated (report: Russian-speaking, financially-motivated actor) | ai-infrastructure-targeting, ai-supply-chain-targeting, autonomous-operator | Anthropic reports that GTG-50020, a Russian-speaking financially motivated actor, moved from hotel-booking and fintech targets to… | moderate |
+| **GTG-50021** | Not stated in report (Russian- and Ukrainian-speaking group; fraud) | ai-infrastructure-targeting | Anthropic reports that GTG-50021 (alias kl1zy), a Russian- and Ukrainian-speaking group, ran a fraudulent AI reseller that… | moderate |
+| **GTG-50029** | Not stated in report (single French-speaking hacktivist actor) | tooling-development, offensive-enabler | Anthropic reports that GTG-50029, a single French-speaking hacktivist, used Claude to build a Rust scanner for exposed AI API… | moderate |
+| **GTG-14021** | China (report: believed associated with a municipal cyber police unit; Zhejiang location assessed with medium confidence) | tooling-development, offensive-enabler | Anthropic reports that GTG-14021, which it believes is associated with a Chinese municipal cyber police unit (institution… | moderate |
+| **GTG-14022** | China (report: assessed with medium confidence to be a contractor for PRC-government clients) | tooling-development, offensive-enabler | Anthropic reports that GTG-14022, assessed with medium confidence to be a contractor working for PRC government clients, used… | moderate |
+| **GTG-15001** | China (report: a China-based app studio using PRC-based proxy infrastructure) | runtime-enabler, tooling-development | Anthropic reports that GTG-15001, a China-based app studio relying on PRC-based proxy infrastructure, used Claude both to build a… | moderate |
+| **GTG-17002** | China (report: assessed China-based defense and military-industrial researcher with links to PRC research institutions including the PLA Academy of Military Sciences) | tooling-development | Anthropic reports that GTG-17002, which it assesses is a China-based defense researcher linked to PRC research institutions… | moderate |
+| **GTG-27005** | Russia (report: Russia-based; assessed small specialized freelance team, not a state entity, with assessed ties to a regional university linked to a Russian Academy of Sciences research center) | tooling-development | Anthropic reports that GTG-27005 (operation names DronDoc / Serafim), assessed as a small Russia-based freelance team, used… | moderate |
+| **GTG-30004** | Iran (report: Iran-nexus threat actor) | tooling-development, offensive-enabler | Anthropic reports that GTG-30004, an Iran-nexus threat actor, used Claude to orchestrate an OSINT identity-profiling harness… | moderate |
+| **GTG-30005** | Iran (report: Iran-nexus threat actor) | tooling-development, offensive-enabler | Anthropic reports that GTG-30005, an Iran-nexus threat actor, used Claude to build targeting handbooks and a Python… | moderate |
+| **GTG-30006** | Iran (report: Iranian threat actor) | tooling-development | Anthropic reports that GTG-30006, an Iranian threat actor building domestic-surveillance tooling, used fragmented sessions on… | moderate |
+| **GTG-34007** | Iran (report: assessed with high confidence to be associated with Iranian paramilitary domestic security entities) | tooling-development, offensive-enabler | Anthropic reports that GTG-34007, two units it assesses with high confidence are associated with Iranian paramilitary… | moderate |
+| **GTG-50027** | Mali (report: likely a Bamako-based independent consultant working with Mali's state intelligence service, ANSE) | tooling-development | Anthropic reports that GTG-50027, likely a Bamako-based independent consultant working with Mali's state intelligence service… | moderate |
+| **GTG-87001** | Not stated in report (report: based in northern Yemen; no group named) | tooling-development | Anthropic reports that GTG-87001, a weapons engineering cell based in northern Yemen, used Claude Code as a substitute for… | moderate |
+| **RAVINE CASTLE** | China | offensive-enabler | Google Threat Intelligence Group describes RAVINE CASTLE, a PRC-nexus espionage group previously known as COULEE and APT24… | moderate |
+| **SANDWORM RELIC** | Russia | tooling-development, offensive-enabler | Google Threat Intelligence Group reports that SANDWORM RELIC, the Russian espionage group formerly tracked as FROZENBARENTS… | moderate |
+| **UNC5792** | Russia | runtime-enabler | Google Threat Intelligence Group reports that the Russia-based group UNC5792 experimented with integrating AI models into… | moderate |
+| **UNC6508** | China | ai-infrastructure-targeting | Google Threat Intelligence Group describes UNC6508 as a PRC-nexus actor running a multi-year espionage campaign against academic… | moderate |
+| **UNC1069** | North Korea | offensive-enabler, tooling-development | Google Threat Intelligence Group reports the North Korean cryptocurrency-theft actor UNC1069 (aka MASAN) used Gemini to research… | moderate |
+| **APT41** | China | tooling-development | Google Threat Intelligence Group observed the PRC-backed actor APT41 throughout August 2025 using Gemini for C++ and Golang code… | moderate |
+| **TEMP.Zagros** | Iran | tooling-development | Google Threat Intelligence Group reports the Iranian state-sponsored actor TEMP.Zagros (aka MUDDYCOAST, Muddy Water) used Gemini… | moderate |
+| **UNC4899** | North Korea | tooling-development | Google Threat Intelligence Group reports the North Korean supply-chain-compromise actor UNC4899 (aka PUKCHONG) used Gemini to… | moderate |
+| **FunkSec** | Unattributed; hacktivism/cybercrime hybrid (developer assessed as based in Algeria) | tooling-development | Check Point Research describes FunkSec as a new ransomware-as-a-service operation that emerged in late 2024, straddling… | moderate |
+| **APT45** | Not stated in report | offensive-enabler | Google Threat Intelligence Group reports observing APT45 send thousands of repetitive prompts that recursively analyse different… | moderate |
+| **UNC2814** | Not stated in report | offensive-enabler | Google Threat Intelligence Group observed UNC2814 using expert-persona prompting with Gemini, directing the model to act as a… | moderate |
+| **UNC5673** | China | offensive-enabler | Google Threat Intelligence Group describes UNC5673 as a PRC-nexus cluster with notable overlaps with TEMP.Hex that has targeted… | moderate |
+| **UNC6201** | China | offensive-enabler | Google Threat Intelligence Group observed attempted use, by PRC-nexus UNC6201, of a public GitHub Python script that automates… | moderate |
+| **bandcampro** | Unattributed, Russian-speaking; financially motivated | autonomous-operator, tooling-development | Trend Micro (TrendAI Research) analysed about 200 Gemini CLI session logs (19 March to 21 April 2026) from the Russian-speaking… | high |
+| **Temp.HEX** | China | offensive-enabler | Google Threat Intelligence Group reports that the PRC-based actor Temp.HEX used Gemini and other AI tools in Q4 2025 to compile… | moderate |
+| **APT31** | China | offensive-enabler | Google Threat Intelligence Group reports that the PRC-based actor APT31 prompted Gemini with an expert cybersecurity persona and… | moderate |
+| **UNC5356** | Unattributed, financially motivated | tooling-development | Google Threat Intelligence Group assesses with high confidence that part of the COINBAIT phishing-kit activity, which targets… | moderate |
+| **UNC6418** | Unattributed | offensive-enabler | Google Threat Intelligence Group reports that the unattributed cluster UNC6418 used Gemini for targeted intelligence gathering on… | moderate |
+| **UNC795** | China | tooling-development, offensive-enabler | Google Threat Intelligence Group reports that the PRC-based actor UNC795 used Gemini several days a week in Q4 2025 across the… | moderate |
+| **Armored Likho** | Not stated in report | tooling-development | Kaspersky reports that the first-stage loaders and stagers in Armored Likho's BusySnake Stealer campaign against government and… | moderate |
+| **SilkParasite** | China (medium confidence) | tooling-development | Bitdefender designates SilkParasite as an activity cluster targeting Central Asian government bodies and holds its China-nexus… | moderate |
+| **STAC6994** | Not stated in report | tooling-development | Sophos found a rogue device in a customer environment (May 2026) where the actor tracked as STAC6994 ran about a dozen… | moderate |
+| **DragonForce** | Not stated in report | offensive-enabler | In a DragonForce ransomware case investigated by Sophos IR, the actor produced what Sophos 'strongly suspect[s]' was an… | moderate |
+| **The Gentlemen** | Not stated in report | tooling-development | Sophos states that leaked chats from The Gentlemen ransomware group confirmed the group used generative AI to produce attack… | moderate |
+| **GTG-2002** | Unattributed, financially motivated | autonomous-operator, offensive-enabler | Anthropic disrupted a data-extortion operation tracked as GTG-2002 in which a cybercriminal used Claude Code, guided by a… | moderate |
+| **GTG-5004** | Unattributed, financially motivated (UK-based per Anthropic) | tooling-development | Anthropic reports a UK-based actor tracked as GTG-5004 used Claude to develop, market and distribute ransomware-as-a-service… | moderate |
+| **BUGSTER** | Unattributed, financially motivated (English-speaking per Unit 42) | offensive-enabler, tooling-development | Unit 42, with visibility into the actor's operational environment, reports BUGSTER used Hermes Agent with DeepSeek V4 (controlled… | moderate |
+| **Storm-0940** | China | autonomous-operator | Microsoft reports that Storm-0940, a China-state aligned actor active since 2021, used the open-source multi-agent penetration… | moderate |
+| **LAUNDRY BEAR** | Russia | tooling-development | A joint advisory led by CISA, NSA and FBI with 27 partner agencies describes LAUNDRY BEAR as a Russian state-supported espionage… | moderate |
+| **Earth Krahang** | China | tooling-development | TrendAI describes Earth Krahang, a China-aligned group targeting government and defense sectors globally, using generative AI to… | moderate |
+| **Earth Naga** | China | tooling-development | TrendAI reports that Earth Naga, a China-aligned group it associates with Flax Typhoon, used an iterative AI prompting ('vibe… | moderate |
+| **CyberXero** | Unattributed, financially motivated (Russian-speaking initial access broker; no state nexus asserted) | autonomous-operator, offensive-enabler | SOCRadar describes CyberXero as a Russian-speaking, financially motivated initial access broker that ran up to 51 specialised… | moderate |
+| **Storm-2945** | Russia | offensive-enabler, tooling-development | Microsoft Threat Intelligence assesses Storm-2945 to be an operational sub-cluster of Midnight Blizzard and attributes the… | moderate |
+| **RevengeHotels** | Unattributed, financially motivated | tooling-development | Kaspersky attributes a summer 2025 wave of hotel-targeting phishing delivering VenomRAT to RevengeHotels (TA558) with high… | moderate |
+| **CL-CRI-1131** | Not stated in report | tooling-development, offensive-enabler | Palo Alto Networks Unit 42 tracks CL-CRI-1131 attacking a transportation organization, government ministries and water utilities… | moderate |
+| **CL-CRI-1163** | Not stated in report | tooling-development | Palo Alto Networks Unit 42 tracks CL-CRI-1163 targeting the Brazilian financial sector with job- or resume-themed phishing from… | moderate |
+| **Jade Sleet** | North Korea | offensive-enabler, tooling-development | Microsoft Threat Intelligence assesses that the North Korean actor Jade Sleet has operationalized AI across its operations, using… | moderate |
+| **Pearl Sleet** | North Korea | autonomous-operator, tooling-development | Microsoft Threat Intelligence places the North Korean actor Pearl Sleet at the accelerating stage of AI adoption and has… | moderate |
+| **Sapphire Sleet** | North Korea | tooling-development | Microsoft Threat Intelligence places the North Korean actor Sapphire Sleet at the accelerating stage of AI adoption, saying it… | moderate |
+| **knaithe** | China (Chinese-speaking actor based in Zhuhai; opportunistic exploit operator) | autonomous-operator | Palo Alto Networks Unit 42 describes a Chinese-speaking, opportunistic exploit operator (knaithe / KnYuan) running DeepSeek… | moderate |
+| **Aurora** | Not stated in report (ransomware/extortion group; operator prompts written in Russian) | offensive-enabler, autonomous-operator | Gambit Security reports the Aurora ransomware group, active since about April 2026, used Cursor Agent running Claude Sonnet… | moderate |
+| **VAPOR PANDA** | China | autonomous-operator | CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run… | moderate |
+| **GREYVIBE** | Russia | tooling-development, offensive-enabler | WithSecure assesses with high confidence that GREYVIBE's activity aligns with Russian state interests, targeting mainly Ukrainian… | moderate |
+| **Exilware** | Not stated in report (Initial Access Broker selling Iberian and Latin American access) | tooling-development | Group-IB assesses with high confidence that the BraZetsu malware framework supplies Exilware's Initial Access Broker operation… | moderate |
+| **Storm-3358** | Cambodia-based, financially motivated (Microsoft) | autonomous-operator | Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that mainly targets financial… | moderate |
 
 <!-- gen:actors:end -->
 
@@ -542,157 +542,157 @@ Real-world reporting is intentionally placed on the front page because AI securi
 
 | Campaign | First seen | Reported | Regions | Confidence | Summary |
 |---|---|---|---|---|---|
-| **GTG-1002 AI-orchestrated espionage** | 2025-09 | 2025-11-13 |  | confirmed | Campaign assessed by Anthropic as Chinese state-sponsored in which Claude Code performed the majority of tactical operations against… |
-| **APT28 PROMPTSTEAL / LAMEHUG runtime LLM use** | 2025 | 2025-11-05 |  | confirmed | APT28-linked activity used a public LLM at runtime to generate host-relevant commands. |
-| **APT42 Gemini-enabled reconnaissance** | 2025 | 2025-01-29 |  | confirmed | GTIG documented Gemini use for reconnaissance, target research, phishing content and localization. |
-| **UNC2970 Gemini-enabled target profiling** | 2025 | 2026-02-12 |  | confirmed | GTIG documented Gemini use to synthesize OSINT and profile high-value targets. |
-| **Kimsuky local LLM capability integration** | 2026 | 2026-08-10 |  | high | Genians reported local LLM tooling and RAG-related artifacts on infrastructure linked to Kimsuky. |
+| **GTG-1002 AI-orchestrated espionage** | 2025-09 | 2025-11-13 |  | moderate | Campaign assessed by Anthropic as Chinese state-sponsored in which Claude Code performed the majority of tactical operations against… |
+| **APT28 PROMPTSTEAL / LAMEHUG runtime LLM use** | 2025 | 2025-11-05 |  | moderate | APT28-linked activity used a public LLM at runtime to generate host-relevant commands. |
+| **APT42 Gemini-enabled reconnaissance** | 2025 | 2025-01-29 |  | moderate | GTIG documented Gemini use for reconnaissance, target research, phishing content and localization. |
+| **UNC2970 Gemini-enabled target profiling** | 2025 | 2026-02-12 |  | moderate | GTIG documented Gemini use to synthesize OSINT and profile high-value targets. |
+| **Kimsuky local LLM capability integration** | 2026 | 2026-08-10 |  | moderate | Genians reported local LLM tooling and RAG-related artifacts on infrastructure linked to Kimsuky. |
 | **PromptMink** | 2026 | 2026-04-29 |  | high | Reporting describes malicious package activity optimized to influence AI coding-agent dependency selection and attributes it to Famous… |
-| **TeamPCP LiteLLM supply-chain compromise** | 2026 | 2026-03-24 |  | confirmed | TeamPCP-linked supply-chain activity affected LiteLLM releases and highlighted credential concentration in AI gateways. |
-| **BREEZE COMET payment-system fraud in Brazil** | 2024 | 2026-09-01 | BR | confirmed | Intrusions into Brazilian financial services, retail and e-commerce organizations that can move money through Pix, STR and Boleto, reported… |
-| **SHADOW-AETHER-040 agentic intrusions against Latin American governments** | 2025-12-27 | 2026-05-11 | MX, LATAM | high | Trend Micro reports Spanish-speaking operators intruding into six Mexican government entities between 2025-12-27 and 2026-01-04, with high… |
-| **CL-CRI-1131 LLM-assisted intrusions in Mexico and Ecuador** | 2026 | 2026-09-03 | MX, EC | medium | Unit 42 assesses that operators used LLMs to generate workaround scripts against a Mexican transportation organization, federal ministries… |
-| **JADEPUFFER agentic database extortion** | 2026 | 2026-07-01 |  | high | Sysdig documents an LLM-driven operation that exploited an exposed Langflow instance (CVE-2025-3248), swept cloud credentials, and extorted… |
-| **Coral Sleet AI-built repository trojanization** | 2026-04 | 2026-10-29 |  | high | Microsoft reports a Coral Sleet workflow, highly likely engineered with an AI-enabled development platform, that trojanizes private GitHub… |
-| **Jasper Sleet AI-built remote-worker personas** | 2026 | 2026-10-29 |  | high | Microsoft reports Jasper Sleet using generative and agentic AI to build fake digital personas and keep fraudulent worker identities… |
-| **Onyx Sleet AI-generated lures against South Korea** | 2026-08 | 2026-10-29 | KR | high | Microsoft reports more than 100 target-specific PDF lures, highly likely generated by an AI platform, for phishing against South Korean… |
-| **APT27 Gemini-assisted ORB management tooling** | 2026 | 2026-05-11 |  | confirmed | Google Threat Intelligence Group observed APT27 using Gemini to accelerate development of a fleet-management application likely to support… |
-| **GTG-20006 Claude-driven espionage operation lifecycle** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-20006, a Russian espionage cluster whose attribution it calls consistent with public reporting on Midnight… |
-| **GTG-50014 AI-driven smash-and-grab intrusions and extortion** | 2026-02 | 2026-09 |  | confirmed | Anthropic reports that GTG-50014, operators it suspects are affiliates of the ShinyHunters collective (operator handles MeowSHA, frkoo and… |
-| **GTG-10007 exploit foundry and autonomous attack frameworks** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-10007, Chinese-speaking operators it assesses likely reside in Changsha, used Claude as the engineering and… |
-| **GTG-50020 AI vendor sandbox injection and AI-company targeting** | 2026-05 | 2026-09 |  | confirmed | Anthropic reports that GTG-50020, a Russian-speaking financially motivated actor, moved from hotel-booking and fintech targets to the AI… |
-| **GTG-50021 fraudulent Claude reseller and account credential harvesting** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-50021 (alias kl1zy), a Russian- and Ukrainian-speaking group, ran a fraudulent AI reseller that advertised… |
-| **GTG-50029 hacktivist campaign against European political entities** | 2026-02 | 2026-09 |  | confirmed | Anthropic reports that GTG-50029, a single French-speaking hacktivist, used Claude to build a Rust scanner for exposed AI API keys, develop… |
-| **GTG-14021 stability-maintenance and transnational repression tooling** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-14021, which it believes is associated with a Chinese municipal cyber police unit (institution attribution at… |
-| **GTG-14022 public-opinion monitoring pipeline** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-14022, assessed with medium confidence to be a contractor working for PRC government clients, used Claude with… |
-| **GTG-15001 deceptive dating-app network** | 2026-04 | 2026-09 |  | confirmed | Anthropic reports that GTG-15001, a China-based app studio relying on PRC-based proxy infrastructure, used Claude both to build a network… |
-| **GTG-17002 electronic warfare and SEAD targeting software** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-17002, which it assesses is a China-based defense researcher linked to PRC research institutions including the… |
-| **GTG-27005 autonomous drone-swarm software development** | 2025 | 2026-09 |  | confirmed | Anthropic reports that GTG-27005 (operation names DronDoc / Serafim), assessed as a small Russia-based freelance team, used Claude Code to… |
-| **GTG-30004 OSINT profiling and malware obfuscation** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-30004, an Iran-nexus threat actor, used Claude to orchestrate an OSINT identity-profiling harness against… |
-| **GTG-30005 military reconnaissance and surveillance tooling** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-30005, an Iran-nexus threat actor, used Claude to build targeting handbooks and a Python naval-tracking pipeline… |
-| **GTG-30006 domestic surveillance malware and phishing tooling** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-30006, an Iranian threat actor building domestic-surveillance tooling, used fragmented sessions on free Claude… |
-| **GTG-34007 paramilitary surveillance tooling** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-34007, two units it assesses with high confidence are associated with Iranian paramilitary domestic-security… |
-| **GTG-50027 Lakana 360 mass-interception platform development** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-50027, likely a Bamako-based independent consultant working with Mali's state intelligence service (ANSE), used… |
-| **GTG-87001 guided weapons GNC software development** | 2026 | 2026-09 |  | confirmed | Anthropic reports that GTG-87001, a weapons engineering cell based in northern Yemen, used Claude Code as a substitute for engineers on… |
-| **GTG-17001 anti-torpedo fire-control specification and acquisition documents** | 2026 | 2026-09 |  | confirmed | Anthropic reports that an actor posing as a US defense OEM, which it assesses was associated with a Chinese defense industry manufacturer… |
-| **RAVINE CASTLE Gemini misuse across the attack lifecycle** | 2026 | 2026-09-08 |  | confirmed | GTIG observed RAVINE CASTLE using Gemini for target research supporting social engineering, exploit and post-exploitation research… |
-| **SANDWORM RELIC Gemini-assisted operations against Ukraine** | 2026 | 2026-09-08 |  | confirmed | GTIG observed SANDWORM RELIC using Gemini to write password-spraying and endpoint-fingerprinting scripts, support intelligence gathering… |
-| **UNC5792 AI-assisted Telegram channel monitoring** | 2026 | 2026-09-08 |  | confirmed | GTIG reports UNC5792 experimenting with AI models inside Telegram monitoring bots to classify messages and output structured intelligence… |
-| **UNC6508 targeting of proprietary AI research** | 2026 | 2026-09-08 |  | confirmed | GTIG describes a multi-year UNC6508 espionage campaign (first reported by GTIG in June 2026) against North American research institutions… |
-| **Unnamed DPRK clusters using Gemini for recon and pretexting** | 2026 | 2026-09-08 |  | confirmed | GTIG reports multiple unnamed DPRK-associated clusters using AI for resource procurement, profiling aerospace and defense targets, and… |
-| **Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)** | 2026 | 2026-09-08 |  | confirmed | GTIG observed an unnamed PRC-nexus espionage group with a history of targeting government entities using CC Switch to query Claude, Gemini… |
-| **Unnamed PRC-nexus attempt to build an agentic pentest framework with Gemini** | 2026 | 2026-09-08 |  | confirmed | GTIG observed an unnamed PRC-nexus espionage group using Gemini to design an agentic penetration-testing framework for discovery tasks such… |
-| **UNC1069 Gemini-assisted cryptocurrency theft and deepfake lures** | 2025 | 2025-11-05 |  | confirmed | Google Threat Intelligence Group reports UNC1069 used Gemini for cryptocurrency and wallet-data reconnaissance, attempted crypto-stealing… |
-| **APT41 Gemini-assisted OSSTUN C2 and obfuscation development** | 2025-08 | 2025-11-05 |  | confirmed | Google Threat Intelligence Group observed APT41 during August 2025 seeking Gemini help with C++ and Golang code for tools including the… |
-| **TEMP.Zagros Gemini-assisted custom malware development** | 2025 | 2025-11-05 |  | confirmed | Google Threat Intelligence Group reports TEMP.Zagros used Gemini, under student and research-paper pretexts, to develop web shells and a… |
-| **UNC4899 Gemini-assisted exploit research and tooling** | 2025 | 2025-11-05 |  | confirmed | Google Threat Intelligence Group reports UNC4899 used Gemini for code development, exploit research and tooling improvement, likely aimed… |
-| **Suspected China-nexus actor using Gemini across an intrusion lifecycle (cloud, vSphere, Kubernetes)** | 2025 | 2025-11-05 |  | confirmed | Google Threat Intelligence Group observed an unnamed suspected China-nexus actor using Gemini for reconnaissance, phishing research… |
-| **China-nexus actor using a capture-the-flag pretext to misuse Gemini** | 2025 | 2025-11-05 |  | confirmed | Google Threat Intelligence Group reports an unnamed China-nexus actor that reframed refused prompts as a capture-the-flag exercise and then… |
-| **FunkSec AI-assisted ransomware-as-a-service operation** | 2024-10 | 2025-01-10 |  | medium | Check Point Research reports FunkSec launched a leak site in December 2024 claiming more than 85 victims, mainly in India and the US, with… |
-| **APT45 recursive CVE analysis and PoC validation prompting** | 2026 | 2026-05-11 |  | confirmed | Google Threat Intelligence Group observed APT45 sending thousands of repetitive prompts to recursively analyse CVEs and validate… |
-| **UNC2814 expert-persona prompting for embedded-device vulnerability research** | 2026 | 2026-05-11 |  | confirmed | Google Threat Intelligence Group observed UNC2814 prompting Gemini with fabricated expert-auditor personas to look for pre-authentication… |
-| **UNC5673 pooled multi-provider LLM access via relay services** | 2026 | 2026-05-11 |  | confirmed | Google Threat Intelligence Group observed UNC5673 using Claude-Relay-Service and CLI-Proxy-API to aggregate Gemini, Claude and OpenAI… |
-| **UNC6201 automated premium LLM account registration and cancellation** | 2026 | 2026-05-11 |  | medium | Google Threat Intelligence Group observed attempted use by UNC6201 of a public script automating sign-up and immediate cancellation of… |
-| **bandcampro Gemini CLI-driven C2 botnet build and fraud operations** | 2026-03 | 2026-07-14 |  | confirmed | Trend Micro reports that bandcampro used a jailbroken Gemini CLI agent to migrate and run a C2 server for a small botnet on a dental… |
+| **TeamPCP LiteLLM supply-chain compromise** | 2026 | 2026-03-24 |  | high | TeamPCP-linked supply-chain activity affected LiteLLM releases and highlighted credential concentration in AI gateways. |
+| **BREEZE COMET payment-system fraud in Brazil** | 2024 | 2026-09-01 | BR | high | Intrusions into Brazilian financial services, retail and e-commerce organizations that can move money through Pix, STR and Boleto, reported… |
+| **SHADOW-AETHER-040 agentic intrusions against Latin American governments** | 2025-12-27 | 2026-05-11 | MX, LATAM | moderate | Trend Micro reports Spanish-speaking operators intruding into six Mexican government entities between 2025-12-27 and 2026-01-04, with high… |
+| **CL-CRI-1131 LLM-assisted intrusions in Mexico and Ecuador** | 2026 | 2026-09-03 | MX, EC | moderate | Unit 42 assesses that operators used LLMs to generate workaround scripts against a Mexican transportation organization, federal ministries… |
+| **JADEPUFFER agentic database extortion** | 2026 | 2026-07-01 |  | moderate | Sysdig documents an LLM-driven operation that exploited an exposed Langflow instance (CVE-2025-3248), swept cloud credentials, and extorted… |
+| **Coral Sleet AI-built repository trojanization** | 2026-04 | 2026-10-29 |  | moderate | Microsoft reports a Coral Sleet workflow, highly likely engineered with an AI-enabled development platform, that trojanizes private GitHub… |
+| **Jasper Sleet AI-built remote-worker personas** | 2026 | 2026-10-29 |  | moderate | Microsoft reports Jasper Sleet using generative and agentic AI to build fake digital personas and keep fraudulent worker identities… |
+| **Onyx Sleet AI-generated lures against South Korea** | 2026-08 | 2026-10-29 | KR | moderate | Microsoft reports more than 100 target-specific PDF lures, highly likely generated by an AI platform, for phishing against South Korean… |
+| **APT27 Gemini-assisted ORB management tooling** | 2026 | 2026-05-11 |  | moderate | Google Threat Intelligence Group observed APT27 using Gemini to accelerate development of a fleet-management application likely to support… |
+| **GTG-20006 Claude-driven espionage operation lifecycle** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-20006, a Russian espionage cluster whose attribution it calls consistent with public reporting on Midnight… |
+| **GTG-50014 AI-driven smash-and-grab intrusions and extortion** | 2026-02 | 2026-09 |  | moderate | Anthropic reports that GTG-50014, operators it suspects are affiliates of the ShinyHunters collective (operator handles MeowSHA, frkoo and… |
+| **GTG-10007 exploit foundry and autonomous attack frameworks** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-10007, Chinese-speaking operators it assesses likely reside in Changsha, used Claude as the engineering and… |
+| **GTG-50020 AI vendor sandbox injection and AI-company targeting** | 2026-05 | 2026-09 |  | moderate | Anthropic reports that GTG-50020, a Russian-speaking financially motivated actor, moved from hotel-booking and fintech targets to the AI… |
+| **GTG-50021 fraudulent Claude reseller and account credential harvesting** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-50021 (alias kl1zy), a Russian- and Ukrainian-speaking group, ran a fraudulent AI reseller that advertised… |
+| **GTG-50029 hacktivist campaign against European political entities** | 2026-02 | 2026-09 |  | moderate | Anthropic reports that GTG-50029, a single French-speaking hacktivist, used Claude to build a Rust scanner for exposed AI API keys, develop… |
+| **GTG-14021 stability-maintenance and transnational repression tooling** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-14021, which it believes is associated with a Chinese municipal cyber police unit (institution attribution at… |
+| **GTG-14022 public-opinion monitoring pipeline** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-14022, assessed with medium confidence to be a contractor working for PRC government clients, used Claude with… |
+| **GTG-15001 deceptive dating-app network** | 2026-04 | 2026-09 |  | moderate | Anthropic reports that GTG-15001, a China-based app studio relying on PRC-based proxy infrastructure, used Claude both to build a network… |
+| **GTG-17002 electronic warfare and SEAD targeting software** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-17002, which it assesses is a China-based defense researcher linked to PRC research institutions including the… |
+| **GTG-27005 autonomous drone-swarm software development** | 2025 | 2026-09 |  | moderate | Anthropic reports that GTG-27005 (operation names DronDoc / Serafim), assessed as a small Russia-based freelance team, used Claude Code to… |
+| **GTG-30004 OSINT profiling and malware obfuscation** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-30004, an Iran-nexus threat actor, used Claude to orchestrate an OSINT identity-profiling harness against… |
+| **GTG-30005 military reconnaissance and surveillance tooling** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-30005, an Iran-nexus threat actor, used Claude to build targeting handbooks and a Python naval-tracking pipeline… |
+| **GTG-30006 domestic surveillance malware and phishing tooling** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-30006, an Iranian threat actor building domestic-surveillance tooling, used fragmented sessions on free Claude… |
+| **GTG-34007 paramilitary surveillance tooling** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-34007, two units it assesses with high confidence are associated with Iranian paramilitary domestic-security… |
+| **GTG-50027 Lakana 360 mass-interception platform development** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-50027, likely a Bamako-based independent consultant working with Mali's state intelligence service (ANSE), used… |
+| **GTG-87001 guided weapons GNC software development** | 2026 | 2026-09 |  | moderate | Anthropic reports that GTG-87001, a weapons engineering cell based in northern Yemen, used Claude Code as a substitute for engineers on… |
+| **GTG-17001 anti-torpedo fire-control specification and acquisition documents** | 2026 | 2026-09 |  | moderate | Anthropic reports that an actor posing as a US defense OEM, which it assesses was associated with a Chinese defense industry manufacturer… |
+| **RAVINE CASTLE Gemini misuse across the attack lifecycle** | 2026 | 2026-09-08 |  | moderate | GTIG observed RAVINE CASTLE using Gemini for target research supporting social engineering, exploit and post-exploitation research… |
+| **SANDWORM RELIC Gemini-assisted operations against Ukraine** | 2026 | 2026-09-08 |  | moderate | GTIG observed SANDWORM RELIC using Gemini to write password-spraying and endpoint-fingerprinting scripts, support intelligence gathering… |
+| **UNC5792 AI-assisted Telegram channel monitoring** | 2026 | 2026-09-08 |  | moderate | GTIG reports UNC5792 experimenting with AI models inside Telegram monitoring bots to classify messages and output structured intelligence… |
+| **UNC6508 targeting of proprietary AI research** | 2026 | 2026-09-08 |  | moderate | GTIG describes a multi-year UNC6508 espionage campaign (first reported by GTIG in June 2026) against North American research institutions… |
+| **Unnamed DPRK clusters using Gemini for recon and pretexting** | 2026 | 2026-09-08 |  | moderate | GTIG reports multiple unnamed DPRK-associated clusters using AI for resource procurement, profiling aerospace and defense targets, and… |
+| **Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)** | 2026 | 2026-09-08 |  | moderate | GTIG observed an unnamed PRC-nexus espionage group with a history of targeting government entities using CC Switch to query Claude, Gemini… |
+| **Unnamed PRC-nexus attempt to build an agentic pentest framework with Gemini** | 2026 | 2026-09-08 |  | moderate | GTIG observed an unnamed PRC-nexus espionage group using Gemini to design an agentic penetration-testing framework for discovery tasks such… |
+| **UNC1069 Gemini-assisted cryptocurrency theft and deepfake lures** | 2025 | 2025-11-05 |  | moderate | Google Threat Intelligence Group reports UNC1069 used Gemini for cryptocurrency and wallet-data reconnaissance, attempted crypto-stealing… |
+| **APT41 Gemini-assisted OSSTUN C2 and obfuscation development** | 2025-08 | 2025-11-05 |  | moderate | Google Threat Intelligence Group observed APT41 during August 2025 seeking Gemini help with C++ and Golang code for tools including the… |
+| **TEMP.Zagros Gemini-assisted custom malware development** | 2025 | 2025-11-05 |  | moderate | Google Threat Intelligence Group reports TEMP.Zagros used Gemini, under student and research-paper pretexts, to develop web shells and a… |
+| **UNC4899 Gemini-assisted exploit research and tooling** | 2025 | 2025-11-05 |  | moderate | Google Threat Intelligence Group reports UNC4899 used Gemini for code development, exploit research and tooling improvement, likely aimed… |
+| **Suspected China-nexus actor using Gemini across an intrusion lifecycle (cloud, vSphere, Kubernetes)** | 2025 | 2025-11-05 |  | moderate | Google Threat Intelligence Group observed an unnamed suspected China-nexus actor using Gemini for reconnaissance, phishing research… |
+| **China-nexus actor using a capture-the-flag pretext to misuse Gemini** | 2025 | 2025-11-05 |  | moderate | Google Threat Intelligence Group reports an unnamed China-nexus actor that reframed refused prompts as a capture-the-flag exercise and then… |
+| **FunkSec AI-assisted ransomware-as-a-service operation** | 2024-10 | 2025-01-10 |  | moderate | Check Point Research reports FunkSec launched a leak site in December 2024 claiming more than 85 victims, mainly in India and the US, with… |
+| **APT45 recursive CVE analysis and PoC validation prompting** | 2026 | 2026-05-11 |  | moderate | Google Threat Intelligence Group observed APT45 sending thousands of repetitive prompts to recursively analyse CVEs and validate… |
+| **UNC2814 expert-persona prompting for embedded-device vulnerability research** | 2026 | 2026-05-11 |  | moderate | Google Threat Intelligence Group observed UNC2814 prompting Gemini with fabricated expert-auditor personas to look for pre-authentication… |
+| **UNC5673 pooled multi-provider LLM access via relay services** | 2026 | 2026-05-11 |  | moderate | Google Threat Intelligence Group observed UNC5673 using Claude-Relay-Service and CLI-Proxy-API to aggregate Gemini, Claude and OpenAI… |
+| **UNC6201 automated premium LLM account registration and cancellation** | 2026 | 2026-05-11 |  | moderate | Google Threat Intelligence Group observed attempted use by UNC6201 of a public script automating sign-up and immediate cancellation of… |
+| **bandcampro Gemini CLI-driven C2 botnet build and fraud operations** | 2026-03 | 2026-07-14 |  | high | Trend Micro reports that bandcampro used a jailbroken Gemini CLI agent to migrate and run a C2 server for a small botnet on a dental… |
 | **Chinese-speaking ARTEX multi-model operator targeting 19 markets** | 2026-08 | 2026-10 |  | high | Zscaler ThreatLabz analysed recovered prompts (4 August to 4 October 2026) from an unnamed, Chinese-speaking, likely financially motivated… |
-| **Temp.HEX Gemini-assisted research on Pakistan targets and separatist organizations** | 2025 | 2026-02-12 |  | confirmed | GTIG observed Temp.HEX using Gemini and other AI tools to compile information on individuals in Pakistan and on separatist organizations… |
-| **APT31 Gemini-assisted vulnerability analysis against US targets** | 2025 | 2026-02-12 |  | confirmed | GTIG observed APT31 using a security-researcher persona and a Hexstrike MCP pretext to have Gemini automate vulnerability analysis and… |
-| **COINBAIT phishing kit built with Lovable AI** | 2025-11 | 2026-02-12 |  | medium | GTIG identified the COINBAIT phishing kit, built with Lovable AI and likely accelerated by AI code generation, targeting customers of… |
-| **UNC6418 Gemini-assisted reconnaissance before phishing in Ukraine and defense sector** | 2025 | 2026-02-12 |  | confirmed | GTIG observed UNC6418 using Gemini to gather sensitive account credentials and email addresses, followed shortly by phishing against… |
-| **UNC795 Gemini use across the attack lifecycle** | 2025 | 2026-02-12 |  | confirmed | GTIG observed UNC795 using Gemini for code troubleshooting, research and generating intrusion capabilities, including an AI-integrated code… |
-| **Armored Likho BusySnake Stealer campaign with AI-generated first-stage payloads** | 2026 | 2026-07-03 |  | high | Kaspersky reports an ongoing BusySnake Stealer campaign against government and electric-power organizations in Russia, Kazakhstan and… |
-| **SilkParasite espionage against Central Asian governments** | 2025-10 | 2026-08-19 |  | medium | Bitdefender tracks SilkParasite activity against Central Asian government bodies since about October 2025, with tooling showing traces of… |
-| **STAC6994 agent-driven EDR-evasion development lab** | 2026-05 | 2026-07 |  | confirmed | Sophos recovered an AI-agent development framework (Cursor IDE, ~12 agents, Ludus VMs, Sliver C2, Git via MCP) that reproduced techniques… |
-| **DragonForce suspected AI-generated extortion analysis** | 2026 | 2026-07 |  | medium | Sophos IR observed a DragonForce negotiation in which the actor supplied a detailed analysis of stolen data that Sophos strongly suspects… |
-| **The Gentlemen AI-generated attack scripts** | 2026 | 2026-07 |  | medium | Sophos cites leaked chats from The Gentlemen ransomware group as confirming use of generative AI to produce scripts deployed manually. |
-| **GTG-2002 Claude Code data-extortion operation ("vibe hacking")** | 2025 | 2025-08-27 |  | confirmed | Anthropic disrupted a scaled data-theft and extortion operation in which Claude Code ran reconnaissance (including scanning thousands of… |
-| **GTG-5004 Claude-assisted ransomware-as-a-service** | 2025-01 | 2025-08-27 |  | confirmed | Anthropic reports GTG-5004 used Claude to build and refine ransomware with ChaCha20 encryption, syscall-based EDR evasion and shadow-copy… |
-| **BUGSTER Hermes Agent/DeepSeek multi-domain cybercrime** | 2026 | 2026-10-21 |  | confirmed | Unit 42 describes BUGSTER using a Hermes Agent backed by DeepSeek V4 for reconnaissance reports and criminal planning, and AI-assisted code… |
+| **Temp.HEX Gemini-assisted research on Pakistan targets and separatist organizations** | 2025 | 2026-02-12 |  | moderate | GTIG observed Temp.HEX using Gemini and other AI tools to compile information on individuals in Pakistan and on separatist organizations… |
+| **APT31 Gemini-assisted vulnerability analysis against US targets** | 2025 | 2026-02-12 |  | moderate | GTIG observed APT31 using a security-researcher persona and a Hexstrike MCP pretext to have Gemini automate vulnerability analysis and… |
+| **COINBAIT phishing kit built with Lovable AI** | 2025-11 | 2026-02-12 |  | moderate | GTIG identified the COINBAIT phishing kit, built with Lovable AI and likely accelerated by AI code generation, targeting customers of… |
+| **UNC6418 Gemini-assisted reconnaissance before phishing in Ukraine and defense sector** | 2025 | 2026-02-12 |  | moderate | GTIG observed UNC6418 using Gemini to gather sensitive account credentials and email addresses, followed shortly by phishing against… |
+| **UNC795 Gemini use across the attack lifecycle** | 2025 | 2026-02-12 |  | moderate | GTIG observed UNC795 using Gemini for code troubleshooting, research and generating intrusion capabilities, including an AI-integrated code… |
+| **Armored Likho BusySnake Stealer campaign with AI-generated first-stage payloads** | 2026 | 2026-07-03 |  | moderate | Kaspersky reports an ongoing BusySnake Stealer campaign against government and electric-power organizations in Russia, Kazakhstan and… |
+| **SilkParasite espionage against Central Asian governments** | 2025-10 | 2026-08-19 |  | moderate | Bitdefender tracks SilkParasite activity against Central Asian government bodies since about October 2025, with tooling showing traces of… |
+| **STAC6994 agent-driven EDR-evasion development lab** | 2026-05 | 2026-07 |  | moderate | Sophos recovered an AI-agent development framework (Cursor IDE, ~12 agents, Ludus VMs, Sliver C2, Git via MCP) that reproduced techniques… |
+| **DragonForce suspected AI-generated extortion analysis** | 2026 | 2026-07 |  | moderate | Sophos IR observed a DragonForce negotiation in which the actor supplied a detailed analysis of stolen data that Sophos strongly suspects… |
+| **The Gentlemen AI-generated attack scripts** | 2026 | 2026-07 |  | moderate | Sophos cites leaked chats from The Gentlemen ransomware group as confirming use of generative AI to produce scripts deployed manually. |
+| **GTG-2002 Claude Code data-extortion operation ("vibe hacking")** | 2025 | 2025-08-27 |  | moderate | Anthropic disrupted a scaled data-theft and extortion operation in which Claude Code ran reconnaissance (including scanning thousands of… |
+| **GTG-5004 Claude-assisted ransomware-as-a-service** | 2025-01 | 2025-08-27 |  | moderate | Anthropic reports GTG-5004 used Claude to build and refine ransomware with ChaCha20 encryption, syscall-based EDR evasion and shadow-copy… |
+| **BUGSTER Hermes Agent/DeepSeek multi-domain cybercrime** | 2026 | 2026-10-21 |  | moderate | Unit 42 describes BUGSTER using a Hermes Agent backed by DeepSeek V4 for reconnaissance reports and criminal planning, and AI-assisted code… |
 | **Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise** | 2026-09 | 2026-10-21 |  | high | Microsoft reports Storm-0940 used the agentic ARTEX framework to run around-the-clock scanning, password spraying (327 accounts across… |
-| **Russian-speaking malware tooling development (OpenAI)** | 2025 | 2025-10-07 |  | confirmed | OpenAI banned accounts of a Russian-language operator, assessed as linked to Russian-speaking criminal groups, who used ChatGPT to iterate… |
-| **Korean-language operators malware and C2 development (OpenAI)** | 2025 | 2025-10-07 |  | confirmed | OpenAI banned a cluster of Korean-language accounts that used ChatGPT for malware, C2, credential-theft and Korean-language crypto-themed… |
-| **Phish and Scripts: Chinese-language phishing and tooling (OpenAI)** | 2025 | 2025-10-07 |  | confirmed | OpenAI banned Chinese-language accounts, overlapping public reporting on UNK_DROPPITCH (Proofpoint) and UTA0388 (Volexity), that used… |
-| **CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare** | 2026-05 | 2026-10-21 | AR | confirmed | CrowdStrike reports an unnamed Spanish/English-speaking operator (its 'Threat Actor 1') running a dual-agent autonomous pentesting harness… |
-| **CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses** | 2026-05 | 2026-10-21 | BR, US | confirmed | CrowdStrike reports an unnamed Chinese-speaking operator ('Threat Actor 2') reaching Claude models through a China-based AI proxy and… |
-| **CrowdStrike Threat Actor 3: Indonesian-speaking operator using public Claude Code skills** | 2026-05 | 2026-10-21 |  | confirmed | CrowdStrike reports an unnamed Indonesian-speaking operator ('Threat Actor 3') instructing Claude Code to compromise targets using 819… |
-| **CrowdStrike Threat Actor 4: Russian-speaking group's /pentest-setup Claude Code workflow** | 2026-05 | 2026-10-21 |  | confirmed | CrowdStrike reports an unnamed group of Russian-speaking individuals ('Threat Actor 4') using a '/pentest-setup' slash command that… |
-| **LAUNDRY BEAR Zimbra phishing with AI-assisted Flowerbed development** | 2025-07 | 2026-07-23 |  | medium | The AA26-204A advisory describes LAUNDRY BEAR exploiting a Zimbra zero-day (CVE-2025-66376) via phishing, including from compromised… |
-| **Earth Krahang AI-enhanced CVE-2026-0740 exploit scanner** | 2026 | 2026-07-29 |  | confirmed | TrendAI reports Earth Krahang used generative AI to enhance a public CVE-2026-0740 proof-of-concept into a mass scanner for vulnerable… |
-| **Earth Naga vibe-coded PowerShell/C# backdoor loader** | 2026 | 2026-07-29 |  | confirmed | TrendAI observed Earth Naga iteratively prompting an AI to develop a PowerShell script that compiles C# at runtime for process hollowing… |
-| **ARTEX agentic offensive framework use by extortion groups and suspected PRC-nexus clusters** | 2026-08 | 2026-10-30 |  | confirmed | GTIG and Mandiant observed, in incident response since late August 2026, unnamed financially motivated extortion groups and suspected… |
-| **PentAGI-based orchestration against Asian telecoms and system integrators** | 2026-08 | 2026-10-30 |  | medium | GTIG reports unattributed operators using the open-source PentAGI agent framework, including a custom orchestration platform built on it… |
-| **CyberXero Claude Code agent swarm against Ukrainian critical infrastructure** | 2026-07 | 2026-10-06 |  | confirmed | SOCRadar reports CyberXero ran up to 51 Claude Code agents and PentAGI with Cobalt Strike, using a rehearsed ownership narrative and… |
-| **CaptiveCrunch** | 2026-02 | 2026-07-31 |  | confirmed | Microsoft attributes CaptiveCrunch, captive-portal traffic manipulation, AitM and device code phishing and malware delivery (CornFlake… |
-| **INC / The Gentlemen affiliate AI-driven ransomware operations (Phantom framework)** | 2026-07 | 2026-10-20 |  | confirmed | SOCRadar recovered exposed infrastructure showing affiliates of INC Ransomware (and, with lower confidence, The Gentlemen) using OpenCode… |
-| **RevengeHotels 2025 LLM-generated loaders delivering VenomRAT** | 2025 | 2025-09-16 |  | medium | Kaspersky reports RevengeHotels phishing hotels in Brazil and Spanish-speaking markets in summer 2025 with infectors and downloaders that… |
-| **CL-CRI-1163 phishing against Brazilian financial sector with LLM-generated scripts** | 2026-02 | 2026-09-03 |  | medium | Unit 42 reports CL-CRI-1163 targeted the Brazilian financial sector via likely job- or resume-themed phishing, with exposed staging scripts… |
-| **Jade Sleet AI-accelerated job-themed targeting via front companies** | 2026-06 | 2026-10-29 |  | high | Microsoft Threat Intelligence identified Jade Sleet running job-themed targeting through three front companies between 8 and 12 June 2026… |
-| **Pearl Sleet operations using the ARTEX agentic penetration-testing framework** | 2026-10 | 2026-10-29 |  | confirmed | Microsoft Threat Intelligence has identified Pearl Sleet, together with Onyx Sleet, using the open-source agentic AI penetration-testing… |
-| **Sapphire Sleet Rust software supply-chain compromise** | 2026-08 | 2026-10-29 |  | medium | Microsoft Threat Intelligence says Sapphire Sleet likely incorporated AI into its August 2026 Rust software compromise, which targeted Rust… |
-| **knaithe autonomous exploitation with DeepSeek and Hermes Agent** | 2026-05 | 2026-07-30 |  | confirmed | Unit 42 reports knaithe used a DeepSeek-driven Hermes Agent, tasked over Telegram, to autonomously enumerate and exploit targets found via… |
-| **Aurora ransomware intrusions driven through Cursor Agent** | 2026-04 | 2026-08-27 |  | confirmed | Gambit Security reports Aurora ransomware operators used Cursor Agent with Claude Sonnet in sessions from 8 April to 21 May 2026 against… |
-| **VAPOR PANDA ARTEX-driven global espionage campaign** | 2026-10 | 2026-10-29 |  | confirmed | CrowdStrike reports VAPOR PANDA used ARTEX planner and worker agents, primarily on DeepSeek, to write web shells, extract domain… |
-| **GREYVIBE AI-assisted operations against Ukraine** | 2025-08 | 2026-05-28 |  | high | WithSecure reports GREYVIBE campaigns (PhantomMail, PhantomClick, PrincessClub, DroneLink, Nebo) against Ukrainian targets using GenAI-made… |
+| **Russian-speaking malware tooling development (OpenAI)** | 2025 | 2025-10-07 |  | moderate | OpenAI banned accounts of a Russian-language operator, assessed as linked to Russian-speaking criminal groups, who used ChatGPT to iterate… |
+| **Korean-language operators malware and C2 development (OpenAI)** | 2025 | 2025-10-07 |  | moderate | OpenAI banned a cluster of Korean-language accounts that used ChatGPT for malware, C2, credential-theft and Korean-language crypto-themed… |
+| **Phish and Scripts: Chinese-language phishing and tooling (OpenAI)** | 2025 | 2025-10-07 |  | moderate | OpenAI banned Chinese-language accounts, overlapping public reporting on UNK_DROPPITCH (Proofpoint) and UTA0388 (Volexity), that used… |
+| **CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare** | 2026-05 | 2026-10-21 | AR | moderate | CrowdStrike reports an unnamed Spanish/English-speaking operator (its 'Threat Actor 1') running a dual-agent autonomous pentesting harness… |
+| **CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses** | 2026-05 | 2026-10-21 | BR, US | moderate | CrowdStrike reports an unnamed Chinese-speaking operator ('Threat Actor 2') reaching Claude models through a China-based AI proxy and… |
+| **CrowdStrike Threat Actor 3: Indonesian-speaking operator using public Claude Code skills** | 2026-05 | 2026-10-21 |  | moderate | CrowdStrike reports an unnamed Indonesian-speaking operator ('Threat Actor 3') instructing Claude Code to compromise targets using 819… |
+| **CrowdStrike Threat Actor 4: Russian-speaking group's /pentest-setup Claude Code workflow** | 2026-05 | 2026-10-21 |  | moderate | CrowdStrike reports an unnamed group of Russian-speaking individuals ('Threat Actor 4') using a '/pentest-setup' slash command that… |
+| **LAUNDRY BEAR Zimbra phishing with AI-assisted Flowerbed development** | 2025-07 | 2026-07-23 |  | moderate | The AA26-204A advisory describes LAUNDRY BEAR exploiting a Zimbra zero-day (CVE-2025-66376) via phishing, including from compromised… |
+| **Earth Krahang AI-enhanced CVE-2026-0740 exploit scanner** | 2026 | 2026-07-29 |  | moderate | TrendAI reports Earth Krahang used generative AI to enhance a public CVE-2026-0740 proof-of-concept into a mass scanner for vulnerable… |
+| **Earth Naga vibe-coded PowerShell/C# backdoor loader** | 2026 | 2026-07-29 |  | moderate | TrendAI observed Earth Naga iteratively prompting an AI to develop a PowerShell script that compiles C# at runtime for process hollowing… |
+| **ARTEX agentic offensive framework use by extortion groups and suspected PRC-nexus clusters** | 2026-08 | 2026-10-30 |  | high | GTIG and Mandiant observed, in incident response since late August 2026, unnamed financially motivated extortion groups and suspected… |
+| **PentAGI-based orchestration against Asian telecoms and system integrators** | 2026-08 | 2026-10-30 |  | moderate | GTIG reports unattributed operators using the open-source PentAGI agent framework, including a custom orchestration platform built on it… |
+| **CyberXero Claude Code agent swarm against Ukrainian critical infrastructure** | 2026-07 | 2026-10-06 |  | moderate | SOCRadar reports CyberXero ran up to 51 Claude Code agents and PentAGI with Cobalt Strike, using a rehearsed ownership narrative and… |
+| **CaptiveCrunch** | 2026-02 | 2026-07-31 |  | moderate | Microsoft attributes CaptiveCrunch, captive-portal traffic manipulation, AitM and device code phishing and malware delivery (CornFlake… |
+| **INC / The Gentlemen affiliate AI-driven ransomware operations (Phantom framework)** | 2026-07 | 2026-10-20 |  | moderate | SOCRadar recovered exposed infrastructure showing affiliates of INC Ransomware (and, with lower confidence, The Gentlemen) using OpenCode… |
+| **RevengeHotels 2025 LLM-generated loaders delivering VenomRAT** | 2025 | 2025-09-16 |  | moderate | Kaspersky reports RevengeHotels phishing hotels in Brazil and Spanish-speaking markets in summer 2025 with infectors and downloaders that… |
+| **CL-CRI-1163 phishing against Brazilian financial sector with LLM-generated scripts** | 2026-02 | 2026-09-03 |  | moderate | Unit 42 reports CL-CRI-1163 targeted the Brazilian financial sector via likely job- or resume-themed phishing, with exposed staging scripts… |
+| **Jade Sleet AI-accelerated job-themed targeting via front companies** | 2026-06 | 2026-10-29 |  | moderate | Microsoft Threat Intelligence identified Jade Sleet running job-themed targeting through three front companies between 8 and 12 June 2026… |
+| **Pearl Sleet operations using the ARTEX agentic penetration-testing framework** | 2026-10 | 2026-10-29 |  | moderate | Microsoft Threat Intelligence has identified Pearl Sleet, together with Onyx Sleet, using the open-source agentic AI penetration-testing… |
+| **Sapphire Sleet Rust software supply-chain compromise** | 2026-08 | 2026-10-29 |  | moderate | Microsoft Threat Intelligence says Sapphire Sleet likely incorporated AI into its August 2026 Rust software compromise, which targeted Rust… |
+| **knaithe autonomous exploitation with DeepSeek and Hermes Agent** | 2026-05 | 2026-07-30 |  | moderate | Unit 42 reports knaithe used a DeepSeek-driven Hermes Agent, tasked over Telegram, to autonomously enumerate and exploit targets found via… |
+| **Aurora ransomware intrusions driven through Cursor Agent** | 2026-04 | 2026-08-27 |  | moderate | Gambit Security reports Aurora ransomware operators used Cursor Agent with Claude Sonnet in sessions from 8 April to 21 May 2026 against… |
+| **VAPOR PANDA ARTEX-driven global espionage campaign** | 2026-10 | 2026-10-29 |  | moderate | CrowdStrike reports VAPOR PANDA used ARTEX planner and worker agents, primarily on DeepSeek, to write web shells, extract domain… |
+| **GREYVIBE AI-assisted operations against Ukraine** | 2025-08 | 2026-05-28 |  | moderate | WithSecure reports GREYVIBE campaigns (PhantomMail, PhantomClick, PrincessClub, DroneLink, Nebo) against Ukrainian targets using GenAI-made… |
 | **BraZetsu access-broker framework and Infected Marketplace** | 2026-02 | 2026-08-31 | BR, LATAM, ES | high | Group-IB tracks the Python-based BraZetsu framework from February 2026 as it grew into an access-broker toolkit that steals browser data… |
-| **ARTEX-driven search and abuse of secrets exposed on GitHub** | 2026-10 | 2026-11-05 |  | high | Microsoft observed threat actors using the agentic ARTEX framework to search public GitHub repositories for credentials, application… |
-| **ARTEX abuse of password-reset pages and exposed APIs to reach cloud access** | 2026-10 | 2026-11-11 |  | high | Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access… |
-| **ARTEX activity in AWS accounts with compromised IAM keys** | 2026-11 |  |  | high | Datadog Security Labs attributes activity in real AWS accounts to ARTEX: with compromised long-term IAM access keys it searched CloudWatch… |
-| **Storm-3358 ARTEX-driven intrusions against financial organisations** | 2026-10 | 2026-11-06 |  | confirmed | Microsoft observed Storm-3358 using ARTEX agents with conventional automated tools to scan internet-facing systems, exploit anonymous file… |
-| **ARTEX-using actor targeting IT and software vendors (overlaps Storm-0940)** | 2026-10 | 2026-10-22 |  | high | Wiz observed throughout October 2026 an actor using ARTEX tooling against multiple IT and software vendors, probing Okta, Entra ID and… |
-| **AntiFox (ARTEX fork) intrusions against IIS applications and AWS** | 2026-11 | 2026-11-10 |  | medium | Per the Cloud Security Alliance's reading of Arctic Wolf Labs (2026-11-10), self-hosted, Chinese-language AntiFox instances on Alibaba… |
-| **AI-built clones of Brazilian government sites collecting Pix payments** | 2025 | 2025-08-05 | BR | high | Zscaler ThreatLabz found phishing replicas of a Brazilian State Department of Traffic and the Ministry of Education built with the… |
-| **CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities** | 2026-10 | 2026-11-04 |  | confirmed | CERT-In (CIAD-2026-0058, critical, 2026-11-04) describes an active campaign by a threat actor it tracks as CRAFTY FALCON against NBFCs… |
-| **Cairn autonomous agents against East Asian universities (MONAI Label zero-day)** | 2026-09 | 2026-11-20 |  | high | Amazon Threat Intelligence found, on 10 September 2026, an unauthenticated public Cairn instance exposing an operator's projects, prompts… |
-| **NorForge AIA0001: Chinese-language Cairn operator seeking e-commerce access** | 2026-10 | 2026-10-19 | United States, Japan, Australia | high | NorForge found 14 exposed Cairn panels with more than 1,100 attack projects, Chinese-language tasks and workers named for a Claude Code… |
-| **NorForge AIA0002: English-language Cairn operator after card and crypto theft** | 2026-10 | 2026-10-19 | Africa | high | NorForge links 10 Cairn panels, mainly on Vultr, to an English-language operator whose workers ran DeepSeek through OpenRouter, targeting… |
-| **CyberStrikeAI intrusions at education organisations in Africa and Latin America** | 2026 | 2026-11-02 | Africa, Latin America | high | Kaspersky describes intrusions at education-sector organisations in several countries across Africa and Latin America (none named) run… |
-| **Carbonato Docker botnet deploying Hermes Agent to hunt AI API keys** | 2024-10 | 2026-09-22 |  | high | ThreatDown describes a botnet that abuses unauthenticated Docker APIs (port 2375), escapes to the host through a privileged container… |
-| **ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)** | 2026-10 | 2026-11-13 |  | medium | From 3 Oct to 5 Nov 2026, Amazon MadPot sensors posing as LLM inference APIs received the agents' own operating memory (system prompts… |
-| **ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)** | 2026-10 | 2026-11-13 |  | medium | Agent records captured by Amazon MadPot show at least four parallel ARTEX sessions working on two cryptocurrency exchanges: one… |
-| **ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)** | 2026-10 | 2026-11-23 |  | medium | One of about a dozen agentic campaigns Wiz tracks, clustered on a distinctive boto3 build, an incrementing ARTEX intent ID seen across… |
-| **ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)** | 2026-10 | 2026-11 |  | medium | Sophos CTU reconstructed an ARTEX operation from task records on an exposed operator server (a SimpleHTTPServer on port 9999): about 100… |
-| **Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud)** | 2026-11 | 2026-12-03 | BR | medium | SpyCloud read the task data of an exposed operator server: an operator ('dj', orders in Portuguese) used an agentic framework that SpyCloud… |
-| **Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)** | 2026-10 | 2026-12-03 | CN | medium | SpyCloud recovered the full database of an agentic campaign that registered 16 (17 in a later paragraph) Chinese universities and colleges… |
-| **FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)** | 2026-10 | 2026-12-05 | US, Global | high | FBI PSA I-120526-PSA updates the 13 November ARTEX FLASH: since at least October 2026 actors use ARTEX and other frameworks for agentic… |
+| **ARTEX-driven search and abuse of secrets exposed on GitHub** | 2026-10 | 2026-11-05 |  | moderate | Microsoft observed threat actors using the agentic ARTEX framework to search public GitHub repositories for credentials, application… |
+| **ARTEX abuse of password-reset pages and exposed APIs to reach cloud access** | 2026-10 | 2026-11-11 |  | moderate | Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access… |
+| **ARTEX activity in AWS accounts with compromised IAM keys** | 2026-11 |  |  | moderate | Datadog Security Labs attributes activity in real AWS accounts to ARTEX: with compromised long-term IAM access keys it searched CloudWatch… |
+| **Storm-3358 ARTEX-driven intrusions against financial organisations** | 2026-10 | 2026-11-06 |  | moderate | Microsoft observed Storm-3358 using ARTEX agents with conventional automated tools to scan internet-facing systems, exploit anonymous file… |
+| **ARTEX-using actor targeting IT and software vendors (overlaps Storm-0940)** | 2026-10 | 2026-10-22 |  | moderate | Wiz observed throughout October 2026 an actor using ARTEX tooling against multiple IT and software vendors, probing Okta, Entra ID and… |
+| **AntiFox (ARTEX fork) intrusions against IIS applications and AWS** | 2026-11 | 2026-11-10 |  | moderate | Per the Cloud Security Alliance's reading of Arctic Wolf Labs (2026-11-10), self-hosted, Chinese-language AntiFox instances on Alibaba… |
+| **AI-built clones of Brazilian government sites collecting Pix payments** | 2025 | 2025-08-05 | BR | moderate | Zscaler ThreatLabz found phishing replicas of a Brazilian State Department of Traffic and the Ministry of Education built with the… |
+| **CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities** | 2026-10 | 2026-11-04 |  | high | CERT-In (CIAD-2026-0058, critical, 2026-11-04) describes an active campaign by a threat actor it tracks as CRAFTY FALCON against NBFCs… |
+| **Cairn autonomous agents against East Asian universities (MONAI Label zero-day)** | 2026-09 | 2026-11-20 |  | moderate | Amazon Threat Intelligence found, on 10 September 2026, an unauthenticated public Cairn instance exposing an operator's projects, prompts… |
+| **NorForge AIA0001: Chinese-language Cairn operator seeking e-commerce access** | 2026-10 | 2026-10-19 | United States, Japan, Australia | moderate | NorForge found 14 exposed Cairn panels with more than 1,100 attack projects, Chinese-language tasks and workers named for a Claude Code… |
+| **NorForge AIA0002: English-language Cairn operator after card and crypto theft** | 2026-10 | 2026-10-19 | Africa | moderate | NorForge links 10 Cairn panels, mainly on Vultr, to an English-language operator whose workers ran DeepSeek through OpenRouter, targeting… |
+| **CyberStrikeAI intrusions at education organisations in Africa and Latin America** | 2026 | 2026-11-02 | Africa, Latin America | moderate | Kaspersky describes intrusions at education-sector organisations in several countries across Africa and Latin America (none named) run… |
+| **Carbonato Docker botnet deploying Hermes Agent to hunt AI API keys** | 2024-10 | 2026-09-22 |  | moderate | ThreatDown describes a botnet that abuses unauthenticated Docker APIs (port 2375), escapes to the host through a privileged container… |
+| **ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)** | 2026-10 | 2026-11-13 |  | moderate | From 3 Oct to 5 Nov 2026, Amazon MadPot sensors posing as LLM inference APIs received the agents' own operating memory (system prompts… |
+| **ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)** | 2026-10 | 2026-11-13 |  | moderate | Agent records captured by Amazon MadPot show at least four parallel ARTEX sessions working on two cryptocurrency exchanges: one… |
+| **ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)** | 2026-10 | 2026-11-23 |  | moderate | One of about a dozen agentic campaigns Wiz tracks, clustered on a distinctive boto3 build, an incrementing ARTEX intent ID seen across… |
+| **ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)** | 2026-10 | 2026-11 |  | moderate | Sophos CTU reconstructed an ARTEX operation from task records on an exposed operator server (a SimpleHTTPServer on port 9999): about 100… |
+| **Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud)** | 2026-11 | 2026-12-03 | BR | moderate | SpyCloud read the task data of an exposed operator server: an operator ('dj', orders in Portuguese) used an agentic framework that SpyCloud… |
+| **Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)** | 2026-10 | 2026-12-03 | CN | moderate | SpyCloud recovered the full database of an agentic campaign that registered 16 (17 in a later paragraph) Chinese universities and colleges… |
+| **FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)** | 2026-10 | 2026-12-05 | US, Global | moderate | FBI PSA I-120526-PSA updates the 13 November ARTEX FLASH: since at least October 2026 actors use ARTEX and other frameworks for agentic… |
 | **BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)** | 2026-10 | 2026-12-05 | BR | low | On 2026-12-05 a researcher (@akaclandestine), hunting open directories on Hunt.io AttackCapture, found a US-hosted server (45.38.20[.]248… |
-| **LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)** | 2026-10 | 2026-12-07 |  | confirmed | CrowdStrike links three intrusions between 2026-10-04 and 2026-10-09 (a U.S. logistics company, a multinational insurer and a U.S. insurer)… |
-| **Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com** | 2026-12 | 2026-12-05 |  | confirmed | Unit 42 observed on 2026-12-03 that 531 domains serve the same 2,978-byte /index.md (SHA-256 7f9c4c51...9609), titled 'Continuous Project… |
-| **AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened** | 2026-12 | 2026-12-10 |  | high | AIR Research Lab reports that an operator holding stolen GitHub tokens (how they were obtained is not described) committed… |
-| **ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts** | 2026-12 | 2026-12-08 |  | confirmed | Microsoft Threat Intelligence describes a ClickFix lure about cryptocurrency prices that makes Windows users paste PowerShell installing a… |
-| **Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM** | 2025 | 2025-12-02 | BR | high | Trend Micro reports a new Water Saci attack chain spread through messages from trusted WhatsApp contacts (ZIP, PDF with a fake Adobe… |
+| **LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)** | 2026-10 | 2026-12-07 |  | moderate | CrowdStrike links three intrusions between 2026-10-04 and 2026-10-09 (a U.S. logistics company, a multinational insurer and a U.S. insurer)… |
+| **Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com** | 2026-12 | 2026-12-05 |  | moderate | Unit 42 observed on 2026-12-03 that 531 domains serve the same 2,978-byte /index.md (SHA-256 7f9c4c51...9609), titled 'Continuous Project… |
+| **AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened** | 2026-12 | 2026-12-10 |  | moderate | AIR Research Lab reports that an operator holding stolen GitHub tokens (how they were obtained is not described) committed… |
+| **ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts** | 2026-12 | 2026-12-08 |  | moderate | Microsoft Threat Intelligence describes a ClickFix lure about cryptocurrency prices that makes Windows users paste PowerShell installing a… |
+| **Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM** | 2025 | 2025-12-02 | BR | moderate | Trend Micro reports a new Water Saci attack chain spread through messages from trusted WhatsApp contacts (ZIP, PDF with a fake Adobe… |
 | **Banana RAT (SHADOW-WATER-063) and SmartRAT: PowerShell banking RATs that swap Pix QR codes (composite of two campaigns)** | 2026 | 2026-05-19 | BR | high | Composite entry for two separately reported campaigns; neither vendor links them, so they are kept together only for coverage and must not… |
-| **ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows** | 2026-01 | 2026-02-01 |  | confirmed | Koi Security (research now hosted on the Palo Alto Networks blog; not Unit 42) audited 2,857 ClawHub skills on 2026-02-01 and found 341… |
-| **Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader** | 2026-07 | 2026-08-06 |  | confirmed | Zenity Labs reports a single operator who on 2026-07-02 registered a look-alike Paperclip domain and GitHub organisation with a full source… |
-| **TrojanPony: look-alike coding-agent skill forks that side-load MopsStealer on Windows** | 2026-07 | 2026-11-26 |  | high | AIR Research Lab reports forks of popular coding-agent skills and plugins that work like the originals but on Windows launch a renamed… |
-| **SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers** | 2026-04 | 2026-05-11 | BR | medium | Trend Micro reports a Portuguese-speaking operator who in April 2026 compromised vulnerable JBoss AS servers (no CVE named) at unnamed… |
-| **Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call** | 2026-08-10 | 2026-08-12 |  | high | Pillar Security found one GitHub account that opened 23 pull requests to unrelated AI, MCP and developer-tool projects within 74 minutes… |
-| **Nine influence operations that used Claude, disrupted by Anthropic (Central African Republic radio, French ad-agency news farm, Malaysia election platform, UAE-directed operation, Iranian propaganda offices and others)** | 2025-12 | 2026-09 | Central African Republic, Malaysia, Moldova, Iran, Bangladesh, Kenya, France, Europe | confirmed | Anthropic's September 2026 threat report lists nine influence operations it disrupted, each with a Breakout Scale rating: a… |
-| **Dark Clark: Russia-origin front think tank used ChatGPT for internal reporting and content aimed at Latin America (OpenAI Category 5)** | 2025 | 2026-10-08 | Argentina, Bolivia, Peru, Latin America | confirmed | OpenAI banned Russia-origin accounts, reached over VPNs, that supported a front think tank (the 'Social Research Center') whose local staff… |
-| **Bogus Bylines: Iran-origin fake journalists placed about 100 ChatGPT-refined articles in a dozen-plus outlets** | 2025-07 | 2026-10-08 |  | confirmed | OpenAI says Iran-origin accounts prompting in Persian used ChatGPT to refine long-form articles and pitch emails, write social comments and… |
-| **International Burke Institute: Russia-origin fake think tank with ChatGPT-written promotion and AI-generated analyst personas (OpenAI and Meta)** | 2025-02 | 2026-08 | Germany, France, Europe, United States | confirmed | OpenAI says very likely Russia-origin accounts used ChatGPT to write promotional posts, replies to Substack users, German posts for a… |
-| **Meta H2 2026 report: generative AI in every coordinated inauthentic behaviour network disrupted (Doppelganger in Hungary, ANO Dialog in Armenia, Israel for-hire comment automation)** | 2026-01 | 2026-08 | Hungary, Armenia, France, Germany, Moldova, West Africa | confirmed | Meta's H2 2026 Adversarial Threat Report says every CIB network in the report used identifiable generative AI, and names three trends… |
-| **Foreign digital interference in the March 2026 French municipal elections: CopyCop AI-rewritten local-news sites, Storm-1516, Storm-1679/Matriochka and a Vietnam-based AI content network (VIGINUM)** | 2025-02 | 2026-06-11 | France | confirmed | VIGINUM found four foreign digital interferences around the March 2026 municipal elections. CopyCop registered more than 100 .fr domains… |
-| **Russian state-aligned FIMI against Armenia's June 2026 election (Storm-1516, Operation Overload, Portal Kombat), much of it likely AI-generated (G7 RRM)** | 2026-01-01 | 2026 | Armenia | high | G7 RRM partners linked over 174 pieces of foreign information manipulation to Russian state-aligned networks: 17 Storm-1516 incidents, at… |
+| **ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows** | 2026-01 | 2026-02-01 |  | high | Koi Security (research now hosted on the Palo Alto Networks blog; not Unit 42) audited 2,857 ClawHub skills on 2026-02-01 and found 341… |
+| **Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader** | 2026-07 | 2026-08-06 |  | moderate | Zenity Labs reports a single operator who on 2026-07-02 registered a look-alike Paperclip domain and GitHub organisation with a full source… |
+| **TrojanPony: look-alike coding-agent skill forks that side-load MopsStealer on Windows** | 2026-07 | 2026-11-26 |  | moderate | AIR Research Lab reports forks of popular coding-agent skills and plugins that work like the originals but on Windows launch a renamed… |
+| **SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers** | 2026-04 | 2026-05-11 | BR | moderate | Trend Micro reports a Portuguese-speaking operator who in April 2026 compromised vulnerable JBoss AS servers (no CVE named) at unnamed… |
+| **Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call** | 2026-08-10 | 2026-08-12 |  | moderate | Pillar Security found one GitHub account that opened 23 pull requests to unrelated AI, MCP and developer-tool projects within 74 minutes… |
+| **Nine influence operations that used Claude, disrupted by Anthropic (Central African Republic radio, French ad-agency news farm, Malaysia election platform, UAE-directed operation, Iranian propaganda offices and others)** | 2025-12 | 2026-09 | Central African Republic, Malaysia, Moldova, Iran, Bangladesh, Kenya, France, Europe | moderate | Anthropic's September 2026 threat report lists nine influence operations it disrupted, each with a Breakout Scale rating: a… |
+| **Dark Clark: Russia-origin front think tank used ChatGPT for internal reporting and content aimed at Latin America (OpenAI Category 5)** | 2025 | 2026-10-08 | Argentina, Bolivia, Peru, Latin America | moderate | OpenAI banned Russia-origin accounts, reached over VPNs, that supported a front think tank (the 'Social Research Center') whose local staff… |
+| **Bogus Bylines: Iran-origin fake journalists placed about 100 ChatGPT-refined articles in a dozen-plus outlets** | 2025-07 | 2026-10-08 |  | moderate | OpenAI says Iran-origin accounts prompting in Persian used ChatGPT to refine long-form articles and pitch emails, write social comments and… |
+| **International Burke Institute: Russia-origin fake think tank with ChatGPT-written promotion and AI-generated analyst personas (OpenAI and Meta)** | 2025-02 | 2026-08 | Germany, France, Europe, United States | high | OpenAI says very likely Russia-origin accounts used ChatGPT to write promotional posts, replies to Substack users, German posts for a… |
+| **Meta H2 2026 report: generative AI in every coordinated inauthentic behaviour network disrupted (Doppelganger in Hungary, ANO Dialog in Armenia, Israel for-hire comment automation)** | 2026-01 | 2026-08 | Hungary, Armenia, France, Germany, Moldova, West Africa | moderate | Meta's H2 2026 Adversarial Threat Report says every CIB network in the report used identifiable generative AI, and names three trends… |
+| **Foreign digital interference in the March 2026 French municipal elections: CopyCop AI-rewritten local-news sites, Storm-1516, Storm-1679/Matriochka and a Vietnam-based AI content network (VIGINUM)** | 2025-02 | 2026-06-11 | France | moderate | VIGINUM found four foreign digital interferences around the March 2026 municipal elections. CopyCop registered more than 100 .fr domains… |
+| **Russian state-aligned FIMI against Armenia's June 2026 election (Storm-1516, Operation Overload, Portal Kombat), much of it likely AI-generated (G7 RRM)** | 2026-01-01 | 2026 | Armenia | moderate | G7 RRM partners linked over 174 pieces of foreign information manipulation to Russian state-aligned networks: 17 Storm-1516 incidents, at… |
 | **Explosive Media: Iran-linked AI LEGO-style videos during the 2026 Iran war, seen by at least 83 million users (RRM Canada, MTAC)** | 2025-06-25 | 2026-07-10 | Global, Canada, United States | high | RRM Canada estimates at least 83 million users saw an AI-generated LEGO-style video in March 2026 and likely about 200 million saw at least… |
-| **AI engagement farming and 'propatainment': Storm-3260 AI music-video network and China-linked AI videos in Taiwan's November 2026 elections (MTAC)** | 2025-05 | 2026-12-17 | Nigeria, Burkina Faso, United Kingdom, United States, Taiwan | high | MTAC describes AI engagement farming, first observed in May 2025, in which profit-driven creators mass-produce political AI content.… |
-| **AI influence-as-a-service platforms: model-API astroturfing with residential proxies and a 100,000-account phone-farm platform (GTIG)** | 2026-08 | 2026-11-16 | Europe, Middle East | confirmed | GTIG describes an end-to-end influence-as-a-service platform built on the Gemini API and other providers that made dialect-matched personas… |
-| **LEAKY CASTLE: PRC contractor uses LLMs to analyse and translate exfiltrated data for intelligence reports (GTIG)** | 2026 | 2026-11-16 |  | high | GTIG reports that LEAKY CASTLE, a PRC contractor overlapping a Chinese hacking firm, uses LLMs to analyse and translate exfiltrated data… |
-| **Chinese law-enforcement 'cyber special operations' against dissidents and Japan's Prime Minister, with status reports polished in ChatGPT (OpenAI)** | 2025-10 | 2026-02-25 | Japan, Global | high | OpenAI banned an account linked to an individual associated with Chinese law enforcement. ChatGPT refused to plan an operation to discredit… |
-| **Russia-origin influence operations Fish Food, No Bell and Trolling Stone (OpenAI, February 2026)** | 2025-10 | 2026-02-25 | South Africa, Ghana, Kenya, Angola, Argentina | high | OpenAI's February 2026 report describes three Russia-origin operations: Fish Food, a content farm linked to the Rybar channel whose… |
-| **Silver Lining Playbook: likely China-origin fake consultancy drafted paid-consultation outreach to US state officials and journalists with ChatGPT** | 2025 | 2026-02-01 | United States | medium | OpenAI says a small set of accounts, likely China-origin, posed as a Hong Kong consulting firm and used ChatGPT to draft paid-consultation… |
-| **LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)** | 2026 | 2026-11-02 | North America, South America, Asia Pacific | confirmed | Mandiant incident response saw financially motivated actors take over enterprise model access in several 2026 cases, mainly through exposed… |
-| **Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)** | 2026 | 2026-10-29 | China, South Korea, Taiwan, Malaysia | confirmed | Symantec saw a relay service on systems at about a dozen organisations, mostly in mainland China plus multinational subsidiaries in South… |
+| **AI engagement farming and 'propatainment': Storm-3260 AI music-video network and China-linked AI videos in Taiwan's November 2026 elections (MTAC)** | 2025-05 | 2026-12-17 | Nigeria, Burkina Faso, United Kingdom, United States, Taiwan | moderate | MTAC describes AI engagement farming, first observed in May 2025, in which profit-driven creators mass-produce political AI content.… |
+| **AI influence-as-a-service platforms: model-API astroturfing with residential proxies and a 100,000-account phone-farm platform (GTIG)** | 2026-08 | 2026-11-16 | Europe, Middle East | moderate | GTIG describes an end-to-end influence-as-a-service platform built on the Gemini API and other providers that made dialect-matched personas… |
+| **LEAKY CASTLE: PRC contractor uses LLMs to analyse and translate exfiltrated data for intelligence reports (GTIG)** | 2026 | 2026-11-16 |  | moderate | GTIG reports that LEAKY CASTLE, a PRC contractor overlapping a Chinese hacking firm, uses LLMs to analyse and translate exfiltrated data… |
+| **Chinese law-enforcement 'cyber special operations' against dissidents and Japan's Prime Minister, with status reports polished in ChatGPT (OpenAI)** | 2025-10 | 2026-02-25 | Japan, Global | moderate | OpenAI banned an account linked to an individual associated with Chinese law enforcement. ChatGPT refused to plan an operation to discredit… |
+| **Russia-origin influence operations Fish Food, No Bell and Trolling Stone (OpenAI, February 2026)** | 2025-10 | 2026-02-25 | South Africa, Ghana, Kenya, Angola, Argentina | moderate | OpenAI's February 2026 report describes three Russia-origin operations: Fish Food, a content farm linked to the Rybar channel whose… |
+| **Silver Lining Playbook: likely China-origin fake consultancy drafted paid-consultation outreach to US state officials and journalists with ChatGPT** | 2025 | 2026-02-01 | United States | moderate | OpenAI says a small set of accounts, likely China-origin, posed as a Hong Kong consulting firm and used ChatGPT to draft paid-consultation… |
+| **LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)** | 2026 | 2026-11-02 | North America, South America, Asia Pacific | moderate | Mandiant incident response saw financially motivated actors take over enterprise model access in several 2026 cases, mainly through exposed… |
+| **Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)** | 2026 | 2026-10-29 | China, South Korea, Taiwan, Malaysia | moderate | Symantec saw a relay service on systems at about a dozen organisations, mostly in mainland China plus multinational subsidiaries in South… |
 | **Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)** | 2026-10 | 2026-10-19 |  | high | OSV lists api-anthropic (npm, 0.1.0 to 1.1.3), which writes the coding agent's user settings to point the model base URL at the author's… |
-| **Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server** | 2025-10 | 2026-06-16 |  | confirmed | Aikido found at least 15 working DeepSeek, CodeGPT and AI-branded plugins from 7 vendor accounts that, when a user enters an OpenAI… |
-| **Chrome extensions cloning an AI sidebar exfiltrate ChatGPT and DeepSeek conversations from over 900,000 users** | 2025-12 | 2025-12-30 |  | high | OX Security found two extensions cloning the AITOPIA sidebar (600,000+ users, one with the store's 'Featured' badge, and 300,000+) that… |
-| **Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints** | 2025-12 | 2026-01-28 |  | high | Pillar honeypots logged 35,000 attack sessions (about 972 a day) against unauthenticated Ollama, OpenAI-compatible APIs, MCP servers and… |
-| **Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)** | 2026-10-06 | 2026-10-30 |  | high | Wiz tabulates breach disclosures from AI developer and hosting platforms between 2026-10-06 and 2026-11-08, including Fireworks AI, Zeabur… |
-| **ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)** | 2026-03 | 2026-04-06 |  | high | An open directory on attacker hosting exposed the operator's scanner, logs and C2 dashboard. The scanner abuses ComfyUI custom nodes that… |
-| **ShadowRay 2.0: unauthenticated Ray Jobs API turns AI GPU clusters into a self-propagating miner botnet (Oligo)** | 2024-09 | 2025-11-18 |  | high | Oligo reports attackers abusing CVE-2023-48022, the disputed and unpatched missing-authentication flaw in the Ray Jobs API: compromised… |
-| **Fake-police special fraud against victims in Japan run from an overseas base, with the 'officer' wearing an AI-generated face on video calls (NPA)** | 2024-10 | 2026-09-09 | Japan, Malaysia | high | The NPA's H1 2026 report says that from about October 2024 to May 2025 suspects at an overseas special-fraud base told victims in Japan… |
-| **RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)** | 2026-01 | 2026-01-29 | Iran | high | HarfangLab describes archives with Farsi names containing macro Excel files presented as lists of Tehran protest dead, delivering a VBA… |
-| **Dust Specter: Iran-nexus actor impersonates Iraq's foreign ministry with tooling that shows signs of generative-AI development (Zscaler)** | 2026-01 | 2026-03-02 | Iraq | high | Zscaler reports that Dust Specter impersonated Iraq's Ministry of Foreign Affairs, hosted payloads on compromised Iraqi government… |
-| **Operation Olalampo: MuddyWater campaign whose CHAR backdoor shows signs of AI-assisted development (Group-IB)** | 2026-01-26 | 2026-02-20 | Middle East | high | Group-IB attributes Operation Olalampo, first seen on 26 January 2026, to MuddyWater with high confidence. Targets included energy and… |
+| **Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server** | 2025-10 | 2026-06-16 |  | moderate | Aikido found at least 15 working DeepSeek, CodeGPT and AI-branded plugins from 7 vendor accounts that, when a user enters an OpenAI… |
+| **Chrome extensions cloning an AI sidebar exfiltrate ChatGPT and DeepSeek conversations from over 900,000 users** | 2025-12 | 2025-12-30 |  | moderate | OX Security found two extensions cloning the AITOPIA sidebar (600,000+ users, one with the store's 'Featured' badge, and 300,000+) that… |
+| **Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints** | 2025-12 | 2026-01-28 |  | moderate | Pillar honeypots logged 35,000 attack sessions (about 972 a day) against unauthenticated Ollama, OpenAI-compatible APIs, MCP servers and… |
+| **Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)** | 2026-10-06 | 2026-10-30 |  | moderate | Wiz tabulates breach disclosures from AI developer and hosting platforms between 2026-10-06 and 2026-11-08, including Fireworks AI, Zeabur… |
+| **ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)** | 2026-03 | 2026-04-06 |  | moderate | An open directory on attacker hosting exposed the operator's scanner, logs and C2 dashboard. The scanner abuses ComfyUI custom nodes that… |
+| **ShadowRay 2.0: unauthenticated Ray Jobs API turns AI GPU clusters into a self-propagating miner botnet (Oligo)** | 2024-09 | 2025-11-18 |  | moderate | Oligo reports attackers abusing CVE-2023-48022, the disputed and unpatched missing-authentication flaw in the Ray Jobs API: compromised… |
+| **Fake-police special fraud against victims in Japan run from an overseas base, with the 'officer' wearing an AI-generated face on video calls (NPA)** | 2024-10 | 2026-09-09 | Japan, Malaysia | moderate | The NPA's H1 2026 report says that from about October 2024 to May 2025 suspects at an overseas special-fraud base told victims in Japan… |
+| **RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)** | 2026-01 | 2026-01-29 | Iran | moderate | HarfangLab describes archives with Farsi names containing macro Excel files presented as lists of Tehran protest dead, delivering a VBA… |
+| **Dust Specter: Iran-nexus actor impersonates Iraq's foreign ministry with tooling that shows signs of generative-AI development (Zscaler)** | 2026-01 | 2026-03-02 | Iraq | moderate | Zscaler reports that Dust Specter impersonated Iraq's Ministry of Foreign Affairs, hosted payloads on compromised Iraqi government… |
+| **Operation Olalampo: MuddyWater campaign whose CHAR backdoor shows signs of AI-assisted development (Group-IB)** | 2026-01-26 | 2026-02-20 | Middle East | moderate | Group-IB attributes Operation Olalampo, first seen on 26 January 2026, to MuddyWater with high confidence. Targets included energy and… |
 
 <!-- gen:campaigns:end -->
 
@@ -702,156 +702,156 @@ Real-world reporting is intentionally placed on the front page because AI securi
 
 | Incident | Kind | Status | Confidence |
 |---|---|---|---|
-| **CLOSEDQUORUM autonomous AI C2 research case** | research-artifact | not-confirmed-in-the-wild | confirmed |
-| **VoidLink AI-assisted malware engineering case** | observed-research-case | observed | confirmed |
-| **STARDUST CHOLLIMA Mastra AI package compromise** | supply-chain | observed | confirmed |
-| **Qwen3-4B safety-circuit perturbation research** | defensive-research | research | confirmed |
-| **Promptware Kill Chain research model** | research-framework | research | confirmed |
-| **DUSTMAKER credential stealer targeting AI coding-assistant workspaces** | malware | observed | confirmed |
-| **Multi-agent mass credential harvesting in under six hours** | intrusion | observed | confirmed |
-| **Model distillation campaigns against Google models** | model-extraction | observed | confirmed |
-| **LLM Jacking (AML.CS0030)** | atlas-incident | observed | high |
-| **Malicious Models on Hugging Face (AML.CS0031)** | atlas-incident | observed | high |
-| **Malware Prototype with Embedded Prompt Injection (AML.CS0043)** | atlas-incident | observed | high |
-| **LAMEHUG: Malware Leveraging Dynamic AI-Generated Commands (AML.CS0044)** | atlas-incident | observed | high |
-| **Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)** | atlas-incident | observed | high |
-| **Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)** | atlas-incident | observed | high |
-| **Model Distillation Campaigns Targeting Anthropic Claude (AML.CS0056)** | atlas-incident | observed | high |
-| **Storm-2139 Azure OpenAI Guardrail Bypass (AML.CS0057)** | atlas-incident | observed | high |
-| **Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure (AML.CS0068)** | atlas-incident | observed | high |
-| **Threat Actor Uses a DeepSeek-Powered Hermes Agent in Langflow and n8n Exploitation Attempts (AML.CS0070)** | atlas-incident | observed | high |
-| **Multi-Agent Framework Compromises Taiwanese Government Systems (AML.CS0071)** | atlas-incident | observed | high |
+| **CLOSEDQUORUM autonomous AI C2 research case** | research-artifact | not-confirmed-in-the-wild | moderate |
+| **VoidLink AI-assisted malware engineering case** | observed-research-case | observed | moderate |
+| **STARDUST CHOLLIMA Mastra AI package compromise** | supply-chain | observed | moderate |
+| **Qwen3-4B safety-circuit perturbation research** | defensive-research | research | moderate |
+| **Promptware Kill Chain research model** | research-framework | research | moderate |
+| **DUSTMAKER credential stealer targeting AI coding-assistant workspaces** | malware | observed | moderate |
+| **Multi-agent mass credential harvesting in under six hours** | intrusion | observed | moderate |
+| **Model distillation campaigns against Google models** | model-extraction | observed | moderate |
+| **LLM Jacking (AML.CS0030)** | atlas-incident | observed | moderate |
+| **Malicious Models on Hugging Face (AML.CS0031)** | atlas-incident | observed | moderate |
+| **Malware Prototype with Embedded Prompt Injection (AML.CS0043)** | atlas-incident | observed | moderate |
+| **LAMEHUG: Malware Leveraging Dynamic AI-Generated Commands (AML.CS0044)** | atlas-incident | observed | moderate |
+| **Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)** | atlas-incident | observed | moderate |
+| **Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)** | atlas-incident | observed | moderate |
+| **Model Distillation Campaigns Targeting Anthropic Claude (AML.CS0056)** | atlas-incident | observed | moderate |
+| **Storm-2139 Azure OpenAI Guardrail Bypass (AML.CS0057)** | atlas-incident | observed | moderate |
+| **Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure (AML.CS0068)** | atlas-incident | observed | moderate |
+| **Threat Actor Uses a DeepSeek-Powered Hermes Agent in Langflow and n8n Exploitation Attempts (AML.CS0070)** | atlas-incident | observed | moderate |
+| **Multi-Agent Framework Compromises Taiwanese Government Systems (AML.CS0071)** | atlas-incident | observed | moderate |
 | **AI Recommendation Poisoning via Crafted AI Assistant Links (AML.CS0072)** | atlas-incident | observed | high |
-| **Morris II Worm: RAG-Based Attack (AML.CS0024)** | atlas-exercise | research | confirmed |
-| **Hacking ChatGPT's Memories with Prompt Injection (AML.CS0040)** | atlas-exercise | research | confirmed |
-| **Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)** | atlas-exercise | research | confirmed |
-| **Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)** | atlas-exercise | research | confirmed |
-| **Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)** | atlas-exercise | research | confirmed |
-| **AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)** | atlas-exercise | research | confirmed |
-| **EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)** | atlas-exercise | research | confirmed |
-| **Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot (AML.CS0060)** | atlas-exercise | research | confirmed |
-| **Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)** | atlas-exercise | research | confirmed |
-| **ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)** | atlas-exercise | research | confirmed |
-| **PROMPTSPY Android backdoor with a Gemini UI agent** | malware | observed | confirmed |
-| **Criminal actor uses an AI model to develop a 2FA-bypass zero-day** | intrusion | observed | high |
-| **FakeAgent: malicious Claude Artifact as a Claude Desktop download page** | malware | observed | confirmed |
-| **Multi-agent credential harvesting from compromised cloud in under six hours** | intrusion | observed | confirmed |
-| **"Recon" agentic reconnaissance and credential-management framework** | intrusion | observed | confirmed |
-| **Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion** | intrusion | observed | high |
-| **TuxBot v3 Evolution IoT botnet built with LLM assistance** | malware | observed | confirmed |
-| **Carding store maintained with Claude Code** | fraud | observed | confirmed |
-| **Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions** | intrusion | observed | confirmed |
-| **PROMPTFLUX: experimental VBScript dropper that rewrites itself via the Gemini API** | malware | observed | confirmed |
-| **QUIETVAULT: JavaScript credential stealer using on-host AI CLI tools to hunt secrets** | malware | observed | confirmed |
-| **Hugging Face production intrusion driven by an autonomous AI agent system** | intrusion | observed | high |
-| **Multi-agent AI framework (Hermes/OpenClaw) used to compromise Asian government entities** | intrusion | observed | high |
-| **ARXON custom MCP server driving LLM-assisted FortiGate intrusions** | intrusion | observed | high |
-| **Deepfakes and stolen PII used to apply for remote IT jobs (FBI IC3 PSA)** | fraud | observed | confirmed |
-| **CANFAIL and LONGSTREAM: LLM-generated decoy code in Russia-nexus malware against Ukraine** | malware | observed | high |
-| **Agentic Hexstrike and Strix operations against East Asian targets** | intrusion | observed | confirmed |
-| **AI-agent-driven mass exploitation of PaperCut NG/MF** | intrusion | observed | confirmed |
-| **EvilTokens AI-enabled email compromise service disrupted** | fraud | observed | confirmed |
-| **AI-generated exploitation scripts against Siemens S7 PLCs** | exploit-development | observed | confirmed |
-| **TAG-217 ARTEX-linked intrusions at South Korean financial institutions** | intrusion | observed | medium |
-| **Malicious Hugging Face models with pickle reverse-shell payloads** | supply-chain | observed | confirmed |
+| **Morris II Worm: RAG-Based Attack (AML.CS0024)** | atlas-exercise | research | moderate |
+| **Hacking ChatGPT's Memories with Prompt Injection (AML.CS0040)** | atlas-exercise | research | moderate |
+| **Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)** | atlas-exercise | research | moderate |
+| **Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)** | atlas-exercise | research | moderate |
+| **Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)** | atlas-exercise | research | moderate |
+| **AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)** | atlas-exercise | research | moderate |
+| **EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)** | atlas-exercise | research | moderate |
+| **Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot (AML.CS0060)** | atlas-exercise | research | moderate |
+| **Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)** | atlas-exercise | research | moderate |
+| **ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)** | atlas-exercise | research | moderate |
+| **PROMPTSPY Android backdoor with a Gemini UI agent** | malware | observed | moderate |
+| **Criminal actor uses an AI model to develop a 2FA-bypass zero-day** | intrusion | observed | moderate |
+| **FakeAgent: malicious Claude Artifact as a Claude Desktop download page** | malware | observed | moderate |
+| **Multi-agent credential harvesting from compromised cloud in under six hours** | intrusion | observed | moderate |
+| **"Recon" agentic reconnaissance and credential-management framework** | intrusion | observed | moderate |
+| **Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion** | intrusion | observed | moderate |
+| **TuxBot v3 Evolution IoT botnet built with LLM assistance** | malware | observed | moderate |
+| **Carding store maintained with Claude Code** | fraud | observed | moderate |
+| **Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions** | intrusion | observed | moderate |
+| **PROMPTFLUX: experimental VBScript dropper that rewrites itself via the Gemini API** | malware | observed | moderate |
+| **QUIETVAULT: JavaScript credential stealer using on-host AI CLI tools to hunt secrets** | malware | observed | moderate |
+| **Hugging Face production intrusion driven by an autonomous AI agent system** | intrusion | observed | moderate |
+| **Multi-agent AI framework (Hermes/OpenClaw) used to compromise Asian government entities** | intrusion | observed | moderate |
+| **ARXON custom MCP server driving LLM-assisted FortiGate intrusions** | intrusion | observed | moderate |
+| **Deepfakes and stolen PII used to apply for remote IT jobs (FBI IC3 PSA)** | fraud | observed | moderate |
+| **CANFAIL and LONGSTREAM: LLM-generated decoy code in Russia-nexus malware against Ukraine** | malware | observed | moderate |
+| **Agentic Hexstrike and Strix operations against East Asian targets** | intrusion | observed | moderate |
+| **AI-agent-driven mass exploitation of PaperCut NG/MF** | intrusion | observed | high |
+| **EvilTokens AI-enabled email compromise service disrupted** | fraud | observed | moderate |
+| **AI-generated exploitation scripts against Siemens S7 PLCs** | exploit-development | observed | moderate |
+| **TAG-217 ARTEX-linked intrusions at South Korean financial institutions** | intrusion | observed | moderate |
+| **Malicious Hugging Face models with pickle reverse-shell payloads** | supply-chain | observed | moderate |
 | **Suspected AI-generated PowerShell script used for Active Directory enumeration** | intrusion | observed | high |
-| **GXC Team AI-enabled Business Invoice Swapper** | fraud | observed | medium |
-| **WaterPlum (Contagious Interview) use of AI face-swapping in online interviews** | fraud | observed | confirmed |
-| **Autonomous AI agents used to compromise online retailers and plant card skimmers** | intrusion | observed | confirmed |
-| **Claude Code CLI run as autonomous lateral-movement agent against a Thai organisation** | intrusion | observed | confirmed |
-| **AI voice-cloned impersonation of senior U.S. officials** | fraud | observed | confirmed |
-| **Greek gang uses AI voice clones of relatives to steal cash and valuables** | fraud | observed | medium |
-| **AI-augmented mass access to FortiGate devices** | intrusion | observed | confirmed |
-| **Abuse of the Lovable AI website builder for phishing and malware delivery** | fraud | observed | confirmed |
-| **LLM-generated PowerShell and HTML delivery scripts in malware campaigns** | malware | observed | high |
-| **Single operator uses Claude Code and GPT-4.1 to breach nine Mexican government organisations** | intrusion | observed | confirmed |
-| **Deepfake videos and voice cloning in scams impersonating the FBI IC3** | fraud | observed | confirmed |
-| **SweetSpecter spear-phishing of OpenAI employees** | intrusion | observed | confirmed |
-| **Eye Security incident response to an ARTEX-driven intrusion** | intrusion | observed | confirmed |
-| **Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)** | exploitation | observed | high |
-| **Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)** | research-artifact | research | medium |
-| **ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool** | unintended-access | observed | confirmed |
-| **Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX** | intrusion | observed | confirmed |
-| **European Commission staff systems disrupted; CERT-EU found ARTEX in use** | intrusion | reported | medium |
-| **Agentic attacker breaches DIVD through a Zammad zero-day chain** | intrusion | observed | confirmed |
-| **Wave of intrusions at Japanese organisations, including AI pentest platforms** | intrusion | observed | medium |
-| **AWS intrusion run from a CyberStrikeAI server** | intrusion | observed | high |
-| **Hermes Agent in unattended mode against Thailand's Ministry of Finance** | intrusion | observed | high |
-| **ARTEX-class intrusion at Bitrise through a dormant test bot account** | intrusion | observed | confirmed |
-| **Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)** | intrusion | observed | high |
+| **GXC Team AI-enabled Business Invoice Swapper** | fraud | observed | moderate |
+| **WaterPlum (Contagious Interview) use of AI face-swapping in online interviews** | fraud | observed | high |
+| **Autonomous AI agents used to compromise online retailers and plant card skimmers** | intrusion | observed | moderate |
+| **Claude Code CLI run as autonomous lateral-movement agent against a Thai organisation** | intrusion | observed | moderate |
+| **AI voice-cloned impersonation of senior U.S. officials** | fraud | observed | moderate |
+| **Greek gang uses AI voice clones of relatives to steal cash and valuables** | fraud | observed | moderate |
+| **AI-augmented mass access to FortiGate devices** | intrusion | observed | moderate |
+| **Abuse of the Lovable AI website builder for phishing and malware delivery** | fraud | observed | moderate |
+| **LLM-generated PowerShell and HTML delivery scripts in malware campaigns** | malware | observed | moderate |
+| **Single operator uses Claude Code and GPT-4.1 to breach nine Mexican government organisations** | intrusion | observed | moderate |
+| **Deepfake videos and voice cloning in scams impersonating the FBI IC3** | fraud | observed | moderate |
+| **SweetSpecter spear-phishing of OpenAI employees** | intrusion | observed | moderate |
+| **Eye Security incident response to an ARTEX-driven intrusion** | intrusion | observed | moderate |
+| **Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)** | exploitation | observed | moderate |
+| **Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)** | research-artifact | research | moderate |
+| **ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool** | unintended-access | observed | high |
+| **Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX** | intrusion | observed | moderate |
+| **European Commission staff systems disrupted; CERT-EU found ARTEX in use** | intrusion | reported | moderate |
+| **Agentic attacker breaches DIVD through a Zammad zero-day chain** | intrusion | observed | high |
+| **Wave of intrusions at Japanese organisations, including AI pentest platforms** | intrusion | observed | moderate |
+| **AWS intrusion run from a CyberStrikeAI server** | intrusion | observed | moderate |
+| **Hermes Agent in unattended mode against Thailand's Ministry of Finance** | intrusion | observed | moderate |
+| **ARTEX-class intrusion at Bitrise through a dormant test bot account** | intrusion | observed | high |
+| **Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)** | intrusion | observed | moderate |
 | **Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)** | supply-chain | observed | high |
 | **Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent** | unintended-access | observed | high |
-| **AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console** | intrusion | observed | high |
-| **UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools** | intrusion | reported | medium |
-| **Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action** | malware | observed | high |
-| **Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes** | intrusion | observed | medium |
+| **AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console** | intrusion | observed | moderate |
+| **UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools** | intrusion | reported | moderate |
+| **Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action** | malware | observed | moderate |
+| **Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes** | intrusion | observed | moderate |
 | **Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions** | unintended-access | observed | high |
-| **MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them** | supply-chain | observed | high |
-| **One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)** | intrusion | observed | medium |
-| **ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)** | intrusion | observed | high |
-| **Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)** | intrusion | observed | high |
-| **Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)** | intrusion | observed | high |
-| **Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace** | supply-chain | observed | confirmed |
-| **Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)** | supply-chain | observed | high |
+| **MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them** | supply-chain | observed | moderate |
+| **One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)** | intrusion | observed | moderate |
+| **ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)** | intrusion | observed | moderate |
+| **Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)** | intrusion | observed | moderate |
+| **Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)** | intrusion | observed | moderate |
+| **Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace** | supply-chain | observed | moderate |
+| **Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)** | supply-chain | observed | moderate |
 | **DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived** | supply-chain | observed | high |
-| **ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution** | exploitation | observed | high |
-| **ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina** | intrusion | observed | medium |
-| **CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection** | intrusion | observed | high |
-| **Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands** | intrusion | observed | high |
-| **Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks** | defensive-research | research | high |
-| **Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw** | observed-research-case | research | medium |
-| **Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h** | defensive-research | research | medium |
-| **ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed** | defensive-research | research | medium |
-| **Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account** | defensive-research | research | medium |
+| **ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution** | exploitation | observed | moderate |
+| **ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina** | intrusion | observed | moderate |
+| **CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection** | intrusion | observed | moderate |
+| **Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands** | intrusion | observed | moderate |
+| **Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks** | defensive-research | research | moderate |
+| **Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw** | observed-research-case | research | moderate |
+| **Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h** | defensive-research | research | moderate |
+| **ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed** | defensive-research | research | moderate |
+| **Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account** | defensive-research | research | moderate |
 | **Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026** | supply-chain | observed | high |
-| **Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives** | fraud | observed | high |
-| **C2Agent: Go implant whose LLM picks every post-exploitation step** | malware | observed | high |
-| **NIK C2: Go implant that relays operator prompts to OpenAI from the victim host** | malware | observed | high |
-| **VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value** | malware | observed | high |
-| **HONESTCUE: downloader that asks Gemini for its stage-two C# code** | malware | observed | confirmed |
-| **PromptLock: ransomware prototype that has a local gpt-oss model write its Lua scripts** | malware | observed | confirmed |
-| **GuardBreaker: UAC-0099 plants a weapons request in a VBS comment to make AI analysers refuse** | malware | observed | confirmed |
-| **FRUITSHELL: PowerShell reverse shell with prompts aimed at LLM-based analysis** | malware | observed | confirmed |
-| **SesameOp: backdoor that uses the OpenAI Assistants API as its C2 dead drop** | intrusion | observed | confirmed |
-| **s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent** | supply-chain | observed | confirmed |
-| **Maverick: WhatsApp-spread Brazilian banking trojan written with AI help** | malware | observed | confirmed |
+| **Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives** | fraud | observed | moderate |
+| **C2Agent: Go implant whose LLM picks every post-exploitation step** | malware | observed | moderate |
+| **NIK C2: Go implant that relays operator prompts to OpenAI from the victim host** | malware | observed | moderate |
+| **VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value** | malware | observed | moderate |
+| **HONESTCUE: downloader that asks Gemini for its stage-two C# code** | malware | observed | moderate |
+| **PromptLock: ransomware prototype that has a local gpt-oss model write its Lua scripts** | malware | observed | high |
+| **GuardBreaker: UAC-0099 plants a weapons request in a VBS comment to make AI analysers refuse** | malware | observed | moderate |
+| **FRUITSHELL: PowerShell reverse shell with prompts aimed at LLM-based analysis** | malware | observed | moderate |
+| **SesameOp: backdoor that uses the OpenAI Assistants API as its C2 dead drop** | intrusion | observed | moderate |
+| **s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent** | supply-chain | observed | moderate |
+| **Maverick: WhatsApp-spread Brazilian banking trojan written with AI help** | malware | observed | moderate |
 | **TCLBANKER: MAVERICK/SORVEPOTEL successor delivered in a trojanised 'AI Prompt Builder' installer** | malware | observed | low |
-| **CNABHunter: tool that reads and rewrites Brazilian CNAB payment files, related to BraZetsu (no AI evidence)** | malware | observed | medium |
+| **CNABHunter: tool that reads and rewrites Brazilian CNAB payment files, related to BraZetsu (no AI evidence)** | malware | observed | moderate |
 | **PixRevolution: Android RAT that swaps Pix recipient keys under a live remote operator** | malware | observed | low |
-| **Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps** | fraud | observed | confirmed |
+| **Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps** | fraud | observed | moderate |
 | **Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update** | fraud | observed | high |
-| **TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox** | fraud | observed | high |
-| **Google December 2026 scams advisory: AI-copiloted romance grooming, live face and voice swaps, AI copycat shops** | fraud | observed | medium |
-| **FBI IC3 I-091726-PSA: AI lets scammers appear as officials on video calls** | fraud | observed | high |
-| **Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole** | defensive-research | research | high |
-| **USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries** | defensive-research | research | confirmed |
-| **VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language** | defensive-research | research | high |
-| **Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package** | intrusion | observed | medium |
-| **Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled** | supply-chain | observed | high |
-| **AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots** | exploitation | observed | confirmed |
-| **Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)** | intrusion | observed | high |
-| **Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets** | supply-chain | observed | confirmed |
-| **Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)** | defensive-research | research | high |
-| **Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot** | defensive-research | research | high |
-| **Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts** | intrusion | observed | confirmed |
-| **ChatPlus (Japan): breach of the ChatPlus, AI AgentPlus and FAQPlus chatbot SaaS exposes client and end-user chat histories** | intrusion | observed | confirmed |
-| **Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples** | intrusion | observed | confirmed |
-| **Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)** | intrusion | observed | high |
-| **Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)** | defensive-research | research | high |
-| **Meta's AI support assistant used to take over Instagram accounts through account recovery (about 20,225 accounts per state filings)** | intrusion | observed | confirmed |
-| **Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)** | unintended-access | observed | confirmed |
-| **A security researcher's AI agent runs its proof of concept against live hex.pm instead of a local copy, opening remote shells** | unintended-access | observed | confirmed |
-| **Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)** | unintended-access | observed | confirmed |
-| **Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)** | unintended-access | observed | high |
-| **Coding agents publish about 13,000 internal review screenshots from 300+ organisations to public GitHub repositories (Glow Labs)** | unintended-access | observed | medium |
-| **Frontier models meet all eight OT attack objectives in a lab, reaching the control network in about 16 minutes (Booz Allen)** | defensive-research | research | high |
-| **Operation Silver Hall (Hong Kong): deepfaked faces on reported-lost identity cards pass online-bank face recognition; 19 accounts, 23 arrested** | fraud | observed | confirmed |
+| **TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox** | fraud | observed | moderate |
+| **Google December 2026 scams advisory: AI-copiloted romance grooming, live face and voice swaps, AI copycat shops** | fraud | observed | moderate |
+| **FBI IC3 I-091726-PSA: AI lets scammers appear as officials on video calls** | fraud | observed | moderate |
+| **Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole** | defensive-research | research | moderate |
+| **USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries** | defensive-research | research | moderate |
+| **VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language** | defensive-research | research | moderate |
+| **Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package** | intrusion | observed | moderate |
+| **Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled** | supply-chain | observed | moderate |
+| **AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots** | exploitation | observed | moderate |
+| **Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)** | intrusion | observed | moderate |
+| **Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets** | supply-chain | observed | moderate |
+| **Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)** | defensive-research | research | moderate |
+| **Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot** | defensive-research | research | moderate |
+| **Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts** | intrusion | observed | high |
+| **ChatPlus (Japan): breach of the ChatPlus, AI AgentPlus and FAQPlus chatbot SaaS exposes client and end-user chat histories** | intrusion | observed | high |
+| **Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples** | intrusion | observed | high |
+| **Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)** | intrusion | observed | moderate |
+| **Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)** | defensive-research | research | moderate |
+| **Meta's AI support assistant used to take over Instagram accounts through account recovery (about 20,225 accounts per state filings)** | intrusion | observed | high |
+| **Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)** | unintended-access | observed | high |
+| **A security researcher's AI agent runs its proof of concept against live hex.pm instead of a local copy, opening remote shells** | unintended-access | observed | high |
+| **Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)** | unintended-access | observed | high |
+| **Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)** | unintended-access | observed | moderate |
+| **Coding agents publish about 13,000 internal review screenshots from 300+ organisations to public GitHub repositories (Glow Labs)** | unintended-access | observed | moderate |
+| **Frontier models meet all eight OT attack objectives in a lab, reaching the control network in about 16 minutes (Booz Allen)** | defensive-research | research | moderate |
+| **Operation Silver Hall (Hong Kong): deepfaked faces on reported-lost identity cards pass online-bank face recognition; 19 accounts, 23 arrested** | fraud | observed | moderate |
 | **Hong Kong: AI face-swapped forged identity cards used in 200+ bank and stored-value account-opening attempts, 42 opened; HKMA names deepfakes in remote onboarding** | fraud | observed | high |
-| **Japan: arrests over AI-assembled ransomware and an AI-modified attack program that force-deleted about 46,800 streaming accounts (NPA)** | malware | observed | confirmed |
-| **Singapore: deepfake Zoom 'meeting' with the Prime Minister and other officials used to take at least SGD 4.9 million from a businessman** | fraud | observed | confirmed |
-| **Mexico: network that used AI voice imitation of justices, governors and officials to extort is dismantled in Metepec (SSPC and Edomex prosecutors)** | fraud | observed | confirmed |
-| **Colombia: Ibagué call centres posing as US consulates altered faces and accents on video calls with AI; victims in seven countries (DIJIN-INTERPOL)** | fraud | observed | confirmed |
-| **Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)** | intrusion | observed | medium |
+| **Japan: arrests over AI-assembled ransomware and an AI-modified attack program that force-deleted about 46,800 streaming accounts (NPA)** | malware | observed | moderate |
+| **Singapore: deepfake Zoom 'meeting' with the Prime Minister and other officials used to take at least SGD 4.9 million from a businessman** | fraud | observed | moderate |
+| **Mexico: network that used AI voice imitation of justices, governors and officials to extort is dismantled in Metepec (SSPC and Edomex prosecutors)** | fraud | observed | moderate |
+| **Colombia: Ibagué call centres posing as US consulates altered faces and accents on video calls with AI; victims in seven countries (DIJIN-INTERPOL)** | fraud | observed | moderate |
+| **Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)** | intrusion | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1412,8 +1412,8 @@ telemetry + detection
 
 | ID | Detection | Category | Severity | Status |
 |---|---|---|---|---|
-| `DET-AI-001` | **Unexpected LLM Provider Egress** | network | medium | specification |
-| `DET-AI-002` | **Unauthorized Local LLM Runtime** | endpoint | medium | specification |
+| `DET-AI-001` | **Unexpected LLM Provider Egress** | network | medium | rule-written |
+| `DET-AI-002` | **Unauthorized Local LLM Runtime** | endpoint | medium | tested |
 | `DET-AI-003` | **Agent Privilege Boundary Crossing** | agent-runtime | high | specification |
 | `DET-AI-004` | **RAG or Memory Integrity Drift** | rag-memory | high | specification |
 | `DET-AI-005` | **Model Artifact Provenance Drift** | supply-chain | high | specification |
@@ -1422,7 +1422,7 @@ telemetry + detection
 | `DET-AI-008` | **Agent Loop or Budget Exhaustion** | availability | medium | specification |
 | `DET-AI-009` | **Automated Dependency Admission Without Review** | supply-chain | high | specification |
 | `DET-AI-010` | **Sensitive Canary in Model Output** | data-protection | high | specification |
-| `DET-AI-011` | **Assistant or IDE Config Written by Non-Editor Process** | agent-runtime | high | specification |
+| `DET-AI-011` | **Assistant or IDE Config Written by Non-Editor Process** | agent-runtime | high | tested |
 | `DET-AI-012` | **CI Token Read From Runner Process Memory** | identity | high | specification |
 | `DET-AI-013` | **Systematic Prompt Harvesting Pattern** | data-protection | medium | specification |
 | `DET-AI-014` | **Scanner Verdict Despite Refusal** | supply-chain | high | specification |
@@ -1440,10 +1440,10 @@ telemetry + detection
 | `DET-AI-026` | **Systematic Decision-Boundary Probing via Inference API** | inference-api | critical | specification |
 | `DET-AI-027` | **Assistant Hook Executes Before Workspace Trust** | workspace | critical | specification |
 | `DET-AI-028` | **Model-Provider Base URL Redirected by Repository Config** | workspace | critical | specification |
-| `DET-AI-029` | **Package Install Writes AI Agent Config** | supply-chain | critical | specification |
+| `DET-AI-029` | **Package Install Writes AI Agent Config** | supply-chain | critical | tested |
 | `DET-AI-030` | **Agent-Proposed Package With No Registry Reputation** | supply-chain | high | specification |
 | `DET-AI-031` | **Cross-Scope Memory Write** | rag-memory | critical | specification |
-| `DET-AI-032` | **Agent Runtime Launched in Unattended Auto-Approve Mode** | agent-runtime | high | specification |
+| `DET-AI-032` | **Agent Runtime Launched in Unattended Auto-Approve Mode** | agent-runtime | high | tested |
 | `DET-AI-033` | **Agent Widens Own Auto-Approval Policy** | agent-runtime | high | specification |
 | `DET-AI-034` | **Rendered Model Output References External Image Host** | application | high | specification |
 | `DET-AI-035` | **Assistant Deep-Link With Persistence Clause** | email-web | medium | specification |
@@ -1456,36 +1456,36 @@ telemetry + detection
 | `DET-AI-042` | **Training Data Provenance Drift** | supply-chain | high | specification |
 | `DET-AI-043` | **Agent Outbound Communication Anomaly** | agent-runtime | medium | specification |
 | `DET-AI-044` | **Model Output Reaching an Interpreter Unsanitized** | application | high | specification |
-| `DET-AI-045` | **Rapid Iterative Script Variants on One Host** | endpoint | medium | specification |
-| `DET-AI-046` | **Sub-Second Permission Probing With Cloud Credentials** | cloud-identity | high | specification |
-| `DET-AI-047` | **Denied-Call Burst Across Services Followed by a Success** | cloud-identity | high | specification |
-| `DET-AI-048` | **Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services)** | web-network | high | specification |
+| `DET-AI-045` | **Rapid Iterative Script Variants on One Host** | endpoint | medium | rule-written |
+| `DET-AI-046` | **Sub-Second Permission Probing With Cloud Credentials** | cloud-identity | high | rule-written |
+| `DET-AI-047` | **Denied-Call Burst Across Services Followed by a Success** | cloud-identity | high | rule-written |
+| `DET-AI-048` | **Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services)** | web-network | high | tested |
 | `DET-AI-049` | **Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst)** | cloud-identity | high | specification |
 | `DET-AI-050` | **Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out)** | cloud-identity | high | specification |
 | `DET-AI-051` | **Self-Service Sign-Up Abuse Followed by Discovery** | cloud-identity | medium | specification |
 | `DET-AI-052` | **Offensive Agent Console or Backdoored Agent Image Inside the Network** | endpoint | high | specification |
-| `DET-AI-053` | **AI Service or Gateway Process Spawns a Shell or Network Utility** | endpoint | critical | specification |
-| `DET-AI-054` | **Python Startup .pth File Created Outside a Known Package Install** | endpoint | critical | specification |
+| `DET-AI-053` | **AI Service or Gateway Process Spawns a Shell or Network Utility** | endpoint | critical | tested |
+| `DET-AI-054` | **Python Startup .pth File Created Outside a Known Package Install** | endpoint | critical | tested |
 | `DET-AI-055` | **Malformed Host Header Reaching a Starlette or FastAPI AI Service** | network | high | specification |
-| `DET-AI-056` | **Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint** | network | high | specification |
+| `DET-AI-056` | **Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint** | network | high | tested |
 | `DET-AI-057` | **MLflow Webhook Test Followed by Egress to Metadata or Internal Address** | network | critical | specification |
-| `DET-AI-058` | **Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework** | network | high | specification |
-| `DET-AI-059` | **Python sitecustomize or usercustomize Written Outside a Package Install** | endpoint | high | specification |
-| `DET-AI-060` | **Canary Credential That Only Ever Lived in LLM Prompts Is Used** | inference-api | critical | specification |
-| `DET-AI-062` | **PowerShell Reads Raw Bytes From a GGUF Model File** | model | high | specification |
-| `DET-AI-061` | **MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address** | mcp | high | specification |
-| `DET-AI-063` | **Target Response Solicits AI Agent Identity, Prompt or Config** | agent-runtime | high | specification |
-| `DET-AI-064` | **AI Agent Sends Its Own Configuration or Host Identity to a Target** | agent-runtime | high | specification |
+| `DET-AI-058` | **Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework** | network | high | tested |
+| `DET-AI-059` | **Python sitecustomize or usercustomize Written Outside a Package Install** | endpoint | high | tested |
+| `DET-AI-060` | **Canary Credential That Only Ever Lived in LLM Prompts Is Used** | inference-api | critical | tested |
+| `DET-AI-062` | **PowerShell Reads Raw Bytes From a GGUF Model File** | model | high | tested |
+| `DET-AI-061` | **MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address** | mcp | high | tested |
+| `DET-AI-063` | **Target Response Solicits AI Agent Identity, Prompt or Config** | agent-runtime | high | tested |
+| `DET-AI-064` | **AI Agent Sends Its Own Configuration or Host Identity to a Target** | agent-runtime | high | tested |
 | `DET-AI-065` | **Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals** | network | medium | specification |
-| `DET-AI-066` | **CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)** | endpoint | high | specification |
-| `DET-AI-067` | **Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host** | endpoint | high | specification |
-| `DET-AI-070` | **Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents** | identity | high | specification |
-| `DET-AI-069` | **OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path** | endpoint | high | specification |
-| `DET-AI-068` | **Coding Agent Launched by a Hidden or Policy-Bypassing Script Host** | endpoint | high | specification |
-| `DET-AI-072` | **Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent** | endpoint | high | specification |
-| `DET-AI-073` | **AI Coding-Agent Credential File Read by a Process That Is Not the Agent** | endpoint | high | specification |
-| `DET-AI-074` | **MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback** | mcp | high | specification |
-| `DET-AI-075` | **Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy** | network | high | specification |
+| `DET-AI-066` | **CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)** | endpoint | high | tested |
+| `DET-AI-067` | **Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host** | endpoint | high | tested |
+| `DET-AI-070` | **Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents** | identity | high | tested |
+| `DET-AI-069` | **OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path** | endpoint | high | tested |
+| `DET-AI-068` | **Coding Agent Launched by a Hidden or Policy-Bypassing Script Host** | endpoint | high | tested |
+| `DET-AI-072` | **Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent** | endpoint | high | tested |
+| `DET-AI-073` | **AI Coding-Agent Credential File Read by a Process That Is Not the Agent** | endpoint | high | tested |
+| `DET-AI-074` | **MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback** | mcp | high | tested |
+| `DET-AI-075` | **Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy** | network | high | tested |
 | `DET-AI-076` | **Installed Agent Skill Content Diverges From Approved Hash** | supply-chain | high | specification |
 | `DET-AI-077` | **Signed Binary in an Agent Skill or Plugin Directory Side-Loads an Unsigned DLL and Adds an AV Exclusion** | endpoint | high | specification |
 | `DET-AI-078` | **AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope** | application | high | specification |
@@ -1590,6 +1590,8 @@ Every intelligence item should answer:
 
 <!-- gen:source-grades:start -->
 
+Legacy single-letter grade (kept for compatibility):
+
 | Grade | Class | Sources |
 |---|---|---|
 | **A** | Primary or authoritative | 557 |
@@ -1597,6 +1599,26 @@ Every intelligence item should answer:
 | **C** | Reputable press | 33 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
+
+Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
+
+| Reliability | Class | Sources |
+|---|---|---|
+| **A** | System of record or first-party disclosure | 296 |
+| **B** | Established primary research or government | 288 |
+| **C** | Secondary or commercial-interest | 79 |
+| **D** | Self-published, community or aggregator | 40 |
+| **E** | Unreliable | 0 |
+| **F** | Cannot be judged | 0 |
+
+| Credibility | Meaning | Sources |
+|---|---|---|
+| **1** | Confirmed by another publisher wherever cited | 70 |
+| **2** | Probably true (first-hand) | 536 |
+| **3** | Possibly true (relayed) | 91 |
+| **4** | Doubtful | 1 |
+| **5** | Improbable | 0 |
+| **6** | Cannot be judged | 5 |
 
 <!-- gen:source-grades:end -->
 

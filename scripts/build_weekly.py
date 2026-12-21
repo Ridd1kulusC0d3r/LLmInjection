@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "trends"
 SITE = "https://ridd1kulusc0d3r.github.io/LLmInjection/"
-CONF = {"confirmed": "confirmada", "high": "alta", "medium": "média", "low": "baixa", "unverified": "não verificada"}
+CONF = {"high": "alta", "moderate": "moderada", "low": "baixa", "confirmed": "confirmada", "medium": "média", "unverified": "não verificada"}
 SEAL = {"original": "lido no original", "secondary": "secundária", "unconfirmed": "não confirmado"}
 SKIP_KINDS = {"atlas-exercise", "research-artifact", "research-framework", "defensive-research", "observed-research-case"}
 TODO = "<!-- A PREENCHER: escrever a partir dos sinais acima, sem fato novo que não esteja numa fonte listada -->"

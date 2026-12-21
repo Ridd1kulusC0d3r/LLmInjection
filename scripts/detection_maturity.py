@@ -8,7 +8,9 @@ Levels (no level is claimed without an artefact in the repo that proves it):
   N3  validada       replayed against real telemetry (field "validation" in the record)
   N4  em produção    deployed with a measured false-positive rate (field "fp_rate")
 
-Writes docs/pt-BR/MATURIDADE-DETECCAO.md. --check exits 1 if the file is stale.
+Writes docs/pt-BR/MATURIDADE-DETECCAO.md and the derived `maturity_level` (N0-N4) and `status` of every record in
+data/detections.json, so the declared status can never disagree with the computed level. --check exits 1 if either
+the document or a detection's level/status is stale.
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sigma_eval  # noqa: E402
-from common import ROOT, load_data  # noqa: E402
+from common import DATA, ROOT, load_data, write_json  # noqa: E402
 
 OUT = ROOT / "docs/pt-BR/MATURIDADE-DETECCAO.md"
 REPORT = ROOT / "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md"
@@ -60,6 +62,9 @@ def sigma_meta(path: Path) -> dict:
             "status": d.get("status", "—"), "logsource": d.get("logsource", {})}
 
 
+STATUS = {"N0": "specification", "N1": "rule-written", "N2": "tested", "N3": "validated", "N4": "production"}
+
+
 def level(det: dict, files: dict, tested: bool) -> str:
     if det.get("fp_rate") is not None:
         return "N4"
@@ -83,11 +88,37 @@ def with_block(report: str, doc: str) -> str:
     return BLOCK.sub(lambda m: m.group(1) + report_block(doc) + m.group(2), report)
 
 
+def tested_ids() -> set[str]:
+    tested_rules, _ = sigma_eval.coverage()
+    return {f"DET-AI-{re.match(r'det-ai-(\d{3}|prov-\d{8}-\d{2})', r).group(1).upper()}" for r in tested_rules}  # provisional ids await assign_ids
+
+
+def derived_levels() -> dict[str, str]:
+    """Detection id -> computed level N0-N4."""
+    files, tested = rule_files(), tested_ids()
+    return {d["id"]: level(d, files.get(d["id"], {}), d["id"] in tested) for d in load_data("detections")}
+
+
+def with_levels(dets: list[dict], levels: dict[str, str]) -> list[dict]:
+    """Records with `status` and `maturity_level` set from the computed level (maturity_level sits right after status)."""
+    out = []
+    for det in dets:
+        lv = levels[det["id"]]
+        rec: dict = {}
+        for k, v in det.items():
+            if k == "maturity_level":
+                continue
+            rec[k] = STATUS[lv] if k == "status" else v
+            if k == "status":
+                rec["maturity_level"] = lv
+        out.append(rec)
+    return out
+
+
 def build() -> str:
     dets = load_data("detections")
     files = rule_files()
-    tested_rules, _ = sigma_eval.coverage()
-    tested_ids = {f"DET-AI-{re.match(r'det-ai-(\d{3}|prov-\d{8}-\d{2})', r).group(1).upper()}" for r in tested_rules}  # provisional ids await assign_ids
+    tested_ids_ = tested_ids()
     hunts = load_data("hunts")["hunts"]
     diamonds = load_data("diamond-model")["diamonds"]
     used_by = defaultdict(list)
@@ -103,7 +134,7 @@ def build() -> str:
     for det in dets:
         did = det["id"]
         f = files.get(did, {})
-        lv = level(det, f, did in tested_ids)
+        lv = level(det, f, did in tested_ids_)
         levels[lv] += 1
         fmts = ", ".join(FORMATS[k] for k in FORMATS if k in f) or "—"
         meta = sigma_meta(f["sigma"][0]) if "sigma" in f else {"author": "—", "version": "—"}
@@ -112,9 +143,9 @@ def build() -> str:
             if re.search(pat, tele, re.I):
                 ls_need[name] += 1
                 ls_rule[name] += bool(f)
-                ls_test[name] += did in tested_ids
+                ls_test[name] += did in tested_ids_
         rows.append(f"| {did} | {det['name'].replace('|', '/')} | {det['category']} | {det['severity']} | **{lv}** | {fmts} | "
-                    f"{'sim' if did in tested_ids else 'não'} | {meta['author']} | {meta['version']} | {', '.join(sorted(set(used_by[did]))) or '—'} |")
+                    f"{'sim' if did in tested_ids_ else 'não'} | {meta['author']} | {meta['version']} | {', '.join(sorted(set(used_by[did]))) or '—'} |")
 
     total = len(dets)
     L = ["# Maturidade de detecção e cobertura por fonte de log", "",
@@ -154,11 +185,20 @@ def main() -> int:
     args = ap.parse_args()
     text = build()
     report = REPORT.read_text(encoding="utf-8")
+    dets = load_data("detections")
+    derived = with_levels(dets, derived_levels())
     if args.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text or with_block(report, text) != report:
             print("MATURIDADE-DETECCAO.md or the report block is stale: run python3 scripts/detection_maturity.py")
             return 1
+        stale = [d["id"] for d, e in zip(dets, derived, strict=True) if list(d.items()) != list(e.items())]
+        if stale:
+            print(f"detections.json status/maturity_level disagree with the computed level for {', '.join(stale)}: "
+                  "run python3 scripts/detection_maturity.py")
+            return 1
         return 0
+    if derived != dets or any(list(d) != list(e) for d, e in zip(dets, derived, strict=True)):
+        write_json(DATA / "detections.json", derived)
     OUT.write_text(text, encoding="utf-8")
     REPORT.write_text(with_block(report, text), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}")

@@ -27,8 +27,8 @@ Coordinated high-volume prompting to extract a proprietary model's behaviour or 
 
 What the repository links to it:
 
-- 2026-02-23 · [Model Distillation Campaigns Targeting Anthropic Claude (AML.CS0056)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0056) (atlas-incident, high)
-- 2026 · [Model distillation campaigns against Google models](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-DISTILLATION) (model-extraction, confirmed)
+- 2026-02-23 · [Model Distillation Campaigns Targeting Anthropic Claude (AML.CS0056)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0056) (atlas-incident, moderate)
+- 2026 · [Model distillation campaigns against Google models](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-DISTILLATION) (model-extraction, moderate)
 
 ## 2. Test it safely
 

@@ -1,4 +1,4 @@
-.PHONY: radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
+.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -23,7 +23,13 @@ charts:
 	python3 scripts/build_charts.py
 
 readme:
+	python3 scripts/build_stats.py
 	python3 scripts/readme_stats.py
+
+# evidence status vs ICD 203 confidence, AI-role evidence, Admiralty reliability/credibility, actor attribution
+tradecraft:
+	python3 scripts/tradecraft.py
+	python3 scripts/build_stats.py
 
 lint:
 	ruff check scripts tests integrations examples
@@ -55,6 +61,9 @@ docx:
 
 # everything CI runs, in one command
 check: lint test validate audit sigma
+	python3 scripts/tradecraft.py --check
+	python3 scripts/build_stats.py --check
+	python3 scripts/build_release_notes.py --check
 	python3 scripts/cti_model.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/export_stix.py --check
@@ -65,6 +74,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_misp_feed.py --check
 	python3 scripts/build_integrations.py --check
 	python3 scripts/build_tool_dossiers.py --check
+	python3 scripts/build_explorer_data.py --check
 
 navigator:
 	python3 scripts/build_navigator.py

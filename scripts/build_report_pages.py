@@ -230,7 +230,7 @@ def kev_chart(vulns: list[dict]) -> str:
 
 
 # ---- generated sections: what is hot, the incident and leak timeline, every documented CVE ----
-CONF_PT = {"confirmed": "confirmada", "high": "alta", "medium": "média", "low": "baixa", "unverified": "não verificada"}
+CONF_PT = {"high": "alta", "moderate": "moderada", "low": "baixa", "confirmed": "confirmada", "medium": "média", "unverified": "não verificada"}
 KIND_PT = {"intrusion": "intrusão", "fraud": "fraude", "malware": "malware", "supply-chain": "cadeia de suprimentos",
            "atlas-incident": "incidente (ATLAS)", "unintended-access": "acesso não intencional", "exploitation": "exploração",
            "model-extraction": "extração de modelo", "exploit-development": "desenvolvimento de exploit", "campaign": "campanha"}

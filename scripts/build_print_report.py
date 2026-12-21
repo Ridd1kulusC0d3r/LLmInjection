@@ -40,7 +40,7 @@ MODEL_TERMS = {"MODEL-FAMILY-OPENAI-GPT": ["GPT", "OpenAI", "ChatGPT", "Codex"],
                "MODEL-FAMILY-MOONSHOT-KIMI": ["Kimi"], "MODEL-FAMILY-ZHIPU-GLM": ["GLM"], "MODEL-FAMILY-MICROSOFT-PHI": ["Phi-"],
                "MODEL-FAMILY-OLLAMA-LOCAL": ["Ollama", "local LLM", "local model"]}
 
-CONF = {"confirmed": "confirmada", "high": "alta", "medium": "média", "low": "baixa", "unverified": "não verificada"}
+CONF = {"high": "alta", "moderate": "moderada", "low": "baixa", "confirmed": "confirmada", "medium": "média", "unverified": "não verificada"}
 
 GLOSSARY = [
     ("Agente de IA", "Sistema em que um modelo de linguagem escolhe e executa ações (chamar ferramentas, rodar comandos, ler e escrever arquivos) para cumprir um objetivo, com pouca ou nenhuma intervenção humana a cada passo."),
