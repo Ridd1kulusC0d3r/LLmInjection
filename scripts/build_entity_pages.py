@@ -36,7 +36,7 @@ L = {
            "timeline.sub": "Registros ligados a este, por data.", "rels": "Relações", "sources": "Fontes",
            "sources.sub": "Código Admiralty: confiabilidade da fonte (A–F) e credibilidade da informação (1–6).",
            "also": "Também em", "none": "Nada registrado.", "explorer": "Abrir no Explorer interativo", "graph": "Ver no grafo",
-           "index": "Índice estático", "other": "English version", "undated": "sem data", "in": "entrada", "out": "saída",
+           "index": "Páginas por entidade", "other": "English version", "undated": "sem data", "in": "entrada", "out": "saída",
            "static": "Versão estática gerada a partir de graph.json em cada build. Não adiciona fatos.",
            "c": {"high": "alta", "moderate": "moderada", "low": "baixa", "confirmed": "confirmada", "medium": "média"},
            "dossier": "Dossiê da ferramenta", "report": "Relatório"},
@@ -46,7 +46,7 @@ L = {
            "timeline.sub": "Records linked to this one, by date.", "rels": "Relationships", "sources": "Sources",
            "sources.sub": "Admiralty code: source reliability (A–F) and information credibility (1–6).",
            "also": "Also in", "none": "Nothing recorded.", "explorer": "Open in the interactive Explorer", "graph": "See it in the graph",
-           "index": "Static index", "other": "Versão em português", "undated": "undated", "in": "incoming", "out": "outgoing",
+           "index": "All entity pages", "other": "Versão em português", "undated": "undated", "in": "incoming", "out": "outgoing",
            "static": "Static version built from graph.json on every build. It adds no facts.",
            "c": {"high": "high", "moderate": "moderate", "low": "low", "confirmed": "confirmed", "medium": "medium"},
            "dossier": "Tool dossier", "report": "Report"},
@@ -188,7 +188,7 @@ def render(m: dict, lang: str) -> str:
 <meta property="og:type" content="article"><meta property="og:site_name" content="LLMInjection"><meta property="og:title" content="{esc(m['label'])} · {esc(tl)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{here}"><meta property="og:image" content="{SITE}assets/brand/icon-512.png">
 <meta name="twitter:card" content="summary"><style>{CSS}</style></head>
-<body><main><nav class="top"><a href="{base}static/{'en/' if lang == 'en' else ''}index.html">{esc(t['index'])}</a><a href="{base}#tab=entity&amp;entity={esc(m['id'])}">{esc(t['explorer'])}</a>
+<body><main><nav class="top"><a href="{base}static/{'en/' if lang == 'en' else 'e/'}index.html">{esc(t['index'])}</a><a href="{base}#tab=entity&amp;entity={esc(m['id'])}">{esc(t['explorer'])}</a>
 <a href="{base}#tab=graph&amp;focus={esc(m['id'])}">{esc(t['graph'])}</a><a href="{base}{there}" hreflang="{L[other]['lang']}">{esc(t['other'])}</a></nav>
 <div class="eb">{esc(tl)}</div><h1>{esc(m['label'])}</h1><div class="badges">{badges}</div>
 {f'<p>{esc(m["summary"])}</p>' if m["summary"] else ''}
@@ -198,6 +198,38 @@ def render(m: dict, lang: str) -> str:
 <h2>{esc(t['sources'])}</h2><p class="mut">{esc(t['sources.sub'])}</p>{f'<ul>{srcs}</ul>' if srcs else none}
 <h2>{esc(t['also'])}</h2>{f'<ul>{also}</ul>' if also else none}
 <p class="mut" style="margin-top:3em">{esc(t['static'])} TLP:CLEAR.</p></main></body></html>
+"""
+
+
+INDEX = {"pt": ("Páginas por entidade", "Uma página por ator, campanha, incidente, ferramenta, vulnerabilidade e detecção, sem JavaScript.",
+                 "Índice estático", "../index.html", "English", "../en/index.html", "", "Explorer interativo", "../../"),
+         "en": ("LLMInjection without JavaScript", "One page per actor, campaign, incident, tool, vulnerability and detection. "
+                "The other static pages are in Portuguese.", "Static pages (Portuguese)", "../index.html", "Português", "../e/index.html", "e/",
+                "Interactive Explorer", "../../")}
+TYPE_PL = {"pt": {"actor": "Atores", "campaign": "Campanhas", "incident": "Incidentes", "tool": "Ferramentas", "vulnerability": "Vulnerabilidades",
+                  "detection": "Detecções"},
+           "en": {"actor": "Actors", "campaign": "Campaigns", "incident": "Incidents", "tool": "Tools", "vulnerability": "Vulnerabilities",
+                  "detection": "Detections"}}
+
+
+def index_page(graph: dict, lang: str) -> str:
+    """The list of entity pages for one language (static/e/index.html, static/en/index.html)."""
+    title, sub, idx, idx_href, other, other_href, pre, app, app_href = INDEX[lang]
+    here = "static/e/index.html" if lang == "pt" else "static/en/index.html"
+    body = []
+    for ty in TYPES:
+        ns = sorted((n for n in graph["nodes"] if n["type"] == ty), key=lambda n: n["label"].lower())
+        if ns:
+            body.append(f"<h2>{esc(TYPE_PL[lang][ty])} · {len(ns)}</h2><ul>" + "".join(
+                f'<li><a href="{pre}{esc(slug(n["id"]))}.html">{esc(n["label"])}</a> <span class="mut">{esc(n["id"])}</span></li>' for n in ns) + "</ul>")
+    return f"""<!doctype html>
+<html lang="{L[lang]['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} · LLMInjection</title><meta name="description" content="{esc(sub)}"><link rel="canonical" href="{SITE}{here}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LLMInjection"><meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(sub)}"><meta property="og:url" content="{SITE}{here}"><meta property="og:image" content="{SITE}assets/brand/icon-512.png">
+<meta name="twitter:card" content="summary"><style>{CSS}</style></head>
+<body><main><nav class="top"><a href="{idx_href}">{esc(idx)}</a><a href="{other_href}">{esc(other)}</a><a href="{app_href}">{esc(app)}</a></nav>
+<h1>{esc(title)}</h1><p class="mut">{esc(sub)}</p>{"".join(body)}<p class="mut" style="margin-top:3em">TLP:CLEAR</p></main></body></html>
 """
 
 
@@ -216,6 +248,9 @@ def build(out: Path, index: list[dict] | None = None) -> list[str]:
             if n["type"] in TYPES:
                 (d / f"{slug(n['id'])}.html").write_text(render(model(n, nodes, graph["edges"], also.get(n["id"], [])), lang), encoding="utf-8")
                 urls.append(f"{SITE}static/{'en/' if lang == 'en' else ''}e/{slug(n['id'])}.html")
+    for lang, d in (("pt", out / "static" / "e"), ("en", out / "static" / "en")):
+        (d / "index.html").write_text(index_page(graph, lang), encoding="utf-8")
+        urls.append(f"{SITE}static/{'en/' if lang == 'en' else 'e/'}index.html")
     sm = out / "sitemap.xml"
     if sm.exists():
         body = sm.read_text(encoding="utf-8").replace("</urlset>\n", "")

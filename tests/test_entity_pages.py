@@ -48,7 +48,7 @@ class EntityModelTest(unittest.TestCase):
             out = Path(tmp)
             (out / "graph.json").write_text(json.dumps(GRAPH), encoding="utf-8")
             urls = bep.build(out, [])
-            self.assertEqual(len(urls), 6)  # 3 entities x 2 languages
+            self.assertEqual(len(urls), 8)  # 3 entities x 2 languages + 2 index pages
             self.assertEqual(bep.check(out), [])
             self.assertTrue((out / "entity-xref.json").exists())
 
