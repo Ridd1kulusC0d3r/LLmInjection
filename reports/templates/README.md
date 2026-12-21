@@ -43,6 +43,7 @@ Nove esqueletos, um para cada produto, e o mapa [`ESTRUTURA.md`](ESTRUTURA.md), 
 | Página no Explorer | automático, ao entrar em `reports/` |
 | Edição web (`relatorios/*.html`) | automático para `intel/`, `dossiers/` e `trends/` |
 | PDF diagramado | `pdf:` no cabeçalho e `make print` (relatório e dossiês) |
+| PDF e DOCX do relatório de 2026 | `make report-exports`: os dois saem do mesmo texto da edição web (`scripts/report_source.py`), levam o hash da fonte nos metadados e passam por um teste de paridade com a página; `make check` falha quando ficam para trás |
 | PDF por impressão | botão "Imprimir em PDF" nos demais |
 | Feed e e-mail | automático: `feed.xml` e `feed.json` (ver `docs/NEWSLETTER.md`) |
 
