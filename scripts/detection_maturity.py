@@ -130,6 +130,7 @@ def build() -> str:
             used_by[d].append(dm["id"])
 
     rows, levels = [], defaultdict(int)
+    replay_pass = replay_run = 0
     ls_need, ls_rule, ls_test = defaultdict(int), defaultdict(int), defaultdict(int)
     for det in dets:
         did = det["id"]
@@ -144,8 +145,12 @@ def build() -> str:
                 ls_need[name] += 1
                 ls_rule[name] += bool(f)
                 ls_test[name] += did in tested_ids_
+        replay = {True: "passou", False: "falhou"}.get(det.get("replay_validated"), "—")
+        replay_pass += det.get("replay_validated") is True
+        replay_run += "replay_validated" in det
         rows.append(f"| {did} | {det['name'].replace('|', '/')} | {det['category']} | {det.get('severity') or '—'} | **{lv}** | {fmts} | "
-                    f"{'sim' if did in tested_ids_ else 'não'} | {meta['author']} | {meta['version']} | {', '.join(sorted(set(used_by[did]))) or '—'} |")
+                    f"{'sim' if did in tested_ids_ else 'não'} | {replay} | {meta['author']} | {meta['version']} | "
+                    f"{', '.join(sorted(set(used_by[did]))) or '—'} |")
 
     total = len(dets)
     L = ["# Maturidade de detecção e cobertura por fonte de log", "",
@@ -160,6 +165,10 @@ def build() -> str:
          f"| N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | {levels['N4']} |", "",
          f"Total: {total} detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso "
          "positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.", "",
+         f"Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): {replay_pass} de {replay_run} regras testadas passam "
+         "(positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: "
+         "eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. "
+         "Detalhes em `lab-results/replay/synthetic-rules.json`.", "",
          "## Cobertura por fonte de log", "",
          "Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra "
          "é onde a coleta existe e a detecção não.", "",
@@ -167,8 +176,8 @@ def build() -> str:
     for name, _ in LOG_SOURCES:
         L.append(f"| {name} | {ls_need[name]} | {ls_rule[name]} | {ls_test[name]} |")
     L += ["", "## Por regra", "",
-          "| ID | Detecção | Categoria | Severidade | Nível | Formatos | Fixture | Dono | Versão | Usada por |",
-          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"] + rows
+          "| ID | Detecção | Categoria | Severidade | Nível | Formatos | Fixture | Replay sintético | Dono | Versão | Usada por |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"] + rows
     L += ["", "## Como subir de nível", "",
           "1. **N0 → N1.** Escreva a regra em Sigma em `detections/sigma/det-ai-NNN-*.yml` (os outros formatos podem vir do pySigma).",
           "2. **N1 → N2.** Crie `tests/sigma/det-ai-NNN-*.json` com pelo menos um evento positivo (o comportamento da hipótese) e um negativo "

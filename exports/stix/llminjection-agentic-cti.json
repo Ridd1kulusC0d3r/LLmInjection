@@ -7930,6 +7930,46 @@
       "confidence": 60
     },
     {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--7cd4e1df-826b-52d5-a5a7-93fe6b1e6063",
+      "created": "2026-12-18T00:00:00.000Z",
+      "modified": "2026-12-20T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000",
+      "x_llminjection_id": "INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Mais Goiás, citing the Goiás Civil Police, reports a preventive arrest on 18 December 2026 in Catalão (GO) of a woman suspected of an eight-month romance scam: she showed the victim AI-generated images of babies she claimed were hers and invented illnesses and deaths, and the victim made 206 Pix transfers totalling more than R$ 213,000. Police say a tool called 'IA Contra o Crime' supported the investigation. She is a suspect, not convicted; the names of the suspect and the victim are deliberately not recorded. AI use is stated by the police through the press, without technical detail; no primary police statement was read.",
+      "confidence": 60
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--cc8a0383-1cdb-5c98-b76e-edf4ebc73db7",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-19T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Fake fixes on GitHub issues of OpenAI Codex, Anthropic Claude Code and other projects push a PowerShell in-memory loader (personalisation suggests AI-written replies, unconfirmed)",
+      "x_llminjection_id": "INCIDENT-GITHUB-ISSUES-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "BleepingComputer, with an unnamed researcher who counted 50 malicious comments from 36 accounts across 45 repositories, reports replies to bug reports that claim to have hit the same bug, invent a root cause reusing the report's own error strings and version numbers, and tell the user to paste a one-line PowerShell command. BleepingComputer reviewed the comments on openai/codex, anthropics/claude-code, Bambu Studio and v2rayN (one on Audacity was deleted); all point to one domain, syslog[.]sbs, which the command assembles from fragments split differently per comment. Per a ThreatFox entry, the domain answers only a PowerShell user agent and serves a base64 and XOR-encoded loader that downloads a ZIP from 135.126.63[.]96 and launches runtime.exe posing as Sysinternals WinObj; the final payload is unidentified. At least one Claude Code issue author appears to have run it. Replies arrived within minutes and one English reply correctly used details of a Chinese-language report; the researcher says this suggests AI-generated comments, which is unconfirmed, so the AI role stays label-only. The command itself is not stored. Anyone who ran it should treat the device as compromised and rotate credentials from a clean machine.",
+      "confidence": 60
+    },
+    {
       "type": "attack-pattern",
       "spec_version": "2.1",
       "id": "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
@@ -30456,6 +30496,110 @@
           "source_name": "GitHub (JoasASantos/artex-arsenal-kit)",
           "url": "https://github.com/JoasASantos/artex-arsenal-kit",
           "external_id": "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--852501ee-8090-5599-b56a-e717e05d6d94",
+      "created": "2026-12-20T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Mais Goiás: mulher teria usado inteligência artificial para aplicar golpe de R$ 213 mil em Goiás",
+      "x_llminjection_id": "SRC-MAISGOIAS-ROMANCE-SCAM-IA-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Mais Goiás",
+          "url": "https://www.maisgoias.com.br/cidades/mulher-teria-usado-inteligencia-artificial-para-aplicar-golpe-de-r-213-mil-em-goias/",
+          "external_id": "SRC-MAISGOIAS-ROMANCE-SCAM-IA-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--a90811dd-f33c-5dd5-a6ed-ffc21d1914a8",
+      "created": "2026-12-19T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "x_llminjection_id": "SRC-BC-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+          "external_id": "SRC-BC-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5ee7e855-7660-5b3b-a3c0-bc3e88503d13",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "JoasASantos/artex-arsenal-kit code read on 2026-12-21: redirector/core.py, redirector/agent.py, redirector/relay.py, skills/c2-operations/SKILL.md, skills/stealth-fingerprint-control/SKILL.md and the bodies of 18 custom tools (custom-tools/*.json exec.code)",
+      "x_llminjection_id": "SRC-GH-ARTEX-ARSENAL-KIT-CODE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (JoasASantos/artex-arsenal-kit)",
+          "url": "https://github.com/JoasASantos/artex-arsenal-kit",
+          "external_id": "SRC-GH-ARTEX-ARSENAL-KIT-CODE"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--77ed38a0-c935-5eab-a022-3a00df99c47c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "BaaRai/ARTEX built-in skill skills/third-party-code-review/SKILL.md (operator-approval gate for third-party code)",
+      "x_llminjection_id": "SRC-GH-BAARAI-ARTEX-SKILL-TPCR",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (BaaRai/ARTEX)",
+          "url": "https://github.com/BaaRai/ARTEX/blob/main/skills/third-party-code-review/SKILL.md",
+          "external_id": "SRC-GH-BAARAI-ARTEX-SKILL-TPCR"
         }
       ],
       "x_llminjection_grade": "A"
@@ -57256,6 +57400,48 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--6aa26724-a951-5966-8ddf-8a22c69e7f37",
+      "created": "2026-12-18T00:00:00.000Z",
+      "modified": "2026-12-18T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "demonstrates",
+      "source_ref": "incident--7cd4e1df-826b-52d5-a5a7-93fe6b1e6063",
+      "target_ref": "attack-pattern--ee25ef7a-a1ef-5c2b-b46a-f8261a1c9560",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1103",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--da4ce9b7-cb5f-546c-b4a9-e39615cf2413",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "demonstrates",
+      "source_ref": "incident--cc8a0383-1cdb-5c98-b76e-edf4ebc73db7",
+      "target_ref": "attack-pattern--ee25ef7a-a1ef-5c2b-b46a-f8261a1c9560",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1104",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -64870,6 +65056,48 @@
       "target_ref": "x-llminjection-source--0037b97f-e95f-5f17-9354-b870be1425d4",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12>SRC-ARXIV-2612-16868-MALICIOUS-MCP-PACKAGES",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--54fd258b-2f80-54c1-a359-90631f2aa894",
+      "created": "2026-12-20T00:00:00.000Z",
+      "modified": "2026-12-20T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--7cd4e1df-826b-52d5-a5a7-93fe6b1e6063",
+      "target_ref": "x-llminjection-source--852501ee-8090-5599-b56a-e717e05d6d94",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12>SRC-MAISGOIAS-ROMANCE-SCAM-IA-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--22954556-32e9-5155-9694-38df2f798d46",
+      "created": "2026-12-19T00:00:00.000Z",
+      "modified": "2026-12-19T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--cc8a0383-1cdb-5c98-b76e-edf4ebc73db7",
+      "target_ref": "x-llminjection-source--a90811dd-f33c-5dd5-a6ed-ffc21d1914a8",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-GITHUB-ISSUES-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12>SRC-BC-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -87533,6 +87761,8 @@
         "incident--e7f27092-2f5a-5105-be72-c11918226e2b",
         "incident--e62b3365-7de4-5c14-86a7-a1be7824a3d7",
         "incident--3cd5c61d-6eae-581a-8693-cc72b1ce2e74",
+        "incident--7cd4e1df-826b-52d5-a5a7-93fe6b1e6063",
+        "incident--cc8a0383-1cdb-5c98-b76e-edf4ebc73db7",
         "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
         "attack-pattern--5068d4cd-3a6d-5c29-8d83-810c1239524f",
         "attack-pattern--e2a2a47b-5ee3-5842-8976-0fd2e00145b1",
@@ -88460,6 +88690,10 @@
         "x-llminjection-source--0037b97f-e95f-5f17-9354-b870be1425d4",
         "x-llminjection-source--12309f08-1fcc-528b-a286-018376056f0b",
         "x-llminjection-source--f3694a82-d39a-52af-850c-1a4a9db15853",
+        "x-llminjection-source--852501ee-8090-5599-b56a-e717e05d6d94",
+        "x-llminjection-source--a90811dd-f33c-5dd5-a6ed-ffc21d1914a8",
+        "x-llminjection-source--5ee7e855-7660-5b3b-a3c0-bc3e88503d13",
+        "x-llminjection-source--77ed38a0-c935-5eab-a022-3a00df99c47c",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -89651,6 +89885,8 @@
         "relationship--370f9dce-78a6-5bb4-9b80-5cf78199b49c",
         "relationship--eb0a89b7-4652-5ec9-9a05-71bd1da2c2ff",
         "relationship--23bfca9f-0706-5b02-acdb-2c0cc710ebfb",
+        "relationship--6aa26724-a951-5966-8ddf-8a22c69e7f37",
+        "relationship--da4ce9b7-cb5f-546c-b4a9-e39615cf2413",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--5077c87a-dfd8-5555-ae4b-ebf3ae40e0d5",
         "relationship--0bb7b60a-e4b2-5241-aa91-0c25e4e9b21e",
@@ -90014,6 +90250,8 @@
         "relationship--50e5b7b1-14dd-5a89-a85f-87c828d14a1b",
         "relationship--e67806bd-917d-51a4-b869-b4decf588c8e",
         "relationship--e9c2d470-a07b-5a72-adbc-d8de2cd4eac8",
+        "relationship--54fd258b-2f80-54c1-a359-90631f2aa894",
+        "relationship--22954556-32e9-5155-9694-38df2f798d46",
         "relationship--b28cd665-479a-5410-bf84-e8d983c82a64",
         "relationship--d4fd7bae-6573-5bea-9990-09d893af1993",
         "relationship--761e63e9-1702-529e-825e-78b3600b2dec",

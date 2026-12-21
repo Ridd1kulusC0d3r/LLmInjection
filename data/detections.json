@@ -35,7 +35,18 @@
     ],
     "test_ids": [
       "TC-RUN-011"
-    ]
+    ],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 1,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-003",
@@ -200,7 +211,18 @@
     ],
     "test_ids": [
       "TC-WS-017"
-    ]
+    ],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 2,
+      "background_events": 518,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-012",
@@ -500,7 +522,18 @@
       "file-write-to-agent-config-dir",
       "package-metadata"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 3,
+      "negatives": 1,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-030",
@@ -549,7 +582,18 @@
       "approval-mode-config-change",
       "edr-process-telemetry"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 1,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-033",
@@ -831,7 +875,18 @@
       "EDR file and process events",
       "sign-up, tenant, CI job and workspace names (i<number> intent counters)"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 8,
+      "negatives": 1,
+      "background_events": 9,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-049",
@@ -905,7 +960,18 @@
       "EDR or auditd process creation with parent command line",
       "container runtime process events"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 3,
+      "negatives": 6,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-054",
@@ -921,7 +987,18 @@
       "package manager logs (pip, uv, poetry)",
       "image build logs"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 3,
+      "background_events": 518,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-055",
@@ -949,7 +1026,18 @@
       "reverse proxy or WAF logs",
       "AI gateway audit log"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 8,
+      "negatives": 1,
+      "background_events": 9,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-057",
@@ -980,7 +1068,18 @@
       "netflow from scanner and inventory hosts",
       "MCP endpoint access logs and API-key use on recon platforms"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 2,
+      "background_events": 2,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-059",
@@ -996,7 +1095,18 @@
       "auditd watches on Python site directories",
       "package manager logs (pip, uv, conda)"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 2,
+      "negatives": 5,
+      "background_events": 517,
+      "background_false_positives": 19,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-060",
@@ -1012,7 +1122,18 @@
       "AI gateway request logs mapping canary IDs to provider routes",
       "canary-token service callbacks (URLs, DNS)"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 1,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-062",
@@ -1029,7 +1150,18 @@
       "child processes and outbound connections of that shell",
       "model download history (Hugging Face repo, revision, file hash)"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 3,
+      "background_events": 2511,
+      "background_false_positives": 14,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-061",
@@ -1046,7 +1178,18 @@
       "MCP client tool-call logs (tool name, URL argument)",
       "cloud audit logs for later use of instance-role credentials"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 2,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-063",
@@ -1062,7 +1205,18 @@
       "AI gateway request/response logs",
       "egress proxy logs for the agent's following requests"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 2,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-064",
@@ -1078,7 +1232,18 @@
       "harness HTTP tool-call log (destination, method, body)",
       "model-provider and tracing host allowlist"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 3,
+      "background_events": 2,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-065",
@@ -1111,7 +1276,18 @@
       "web server logs (user agent, form fields)",
       "TLS certificate subject and issuer from network sensors"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 2,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-067",
@@ -1127,7 +1303,18 @@
       "agent harness tool-call log (shell tool arguments)",
       "egress proxy or DNS logs for the push destination"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 8,
+      "negatives": 16,
+      "background_events": 2509,
+      "background_false_positives": 24,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-070",
@@ -1143,7 +1330,18 @@
       "MCP server or agent harness tool-call log (log query followed by state-changing tool)",
       "Okta admin audit events for group, factor and password changes made by the MCP service app"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 7,
+      "negatives": 1,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-069",
@@ -1159,7 +1357,18 @@
       "scheduled task creation (Security 4698 or Task Scheduler operational log)",
       "egress proxy or DNS logs for the agent's model provider and upload destination"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 8,
+      "negatives": 15,
+      "background_events": 2510,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-068",
@@ -1176,7 +1385,18 @@
       "File access telemetry for browser cookie databases after the agent starts",
       "Egress proxy or DNS logs for uploads from the agent process"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 8,
+      "negatives": 4,
+      "background_events": 2510,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-072",
@@ -1192,7 +1412,18 @@
       "MCP server tool-call log (shell or git tool arguments)",
       "repository config audit before agent access (.git/config, .gitattributes, .gitmodules)"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 4,
+      "background_events": 2509,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-073",
@@ -1208,7 +1439,18 @@
       "process tree of dev servers and MCP servers",
       "egress logs for the token's provider after the read"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 3,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "result": "fail"
+    }
   },
   {
     "id": "DET-AI-074",
@@ -1224,7 +1466,18 @@
       "EDR network events for the MCP server process (listening address, inbound peers)",
       "CI provider audit log for pipelines triggered by the token the MCP server holds"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 2,
+      "negatives": 5,
+      "background_events": 7,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-075",
@@ -1239,7 +1492,18 @@
       "reverse proxy, load balancer or WAF logs with the request Content-Type header",
       "LiteLLM proxy access and spend logs (key, route, upstream api_base)"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 2,
+      "background_events": 8,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
   },
   {
     "id": "DET-AI-076",
@@ -1346,6 +1610,17 @@
       "MCP client, host or gateway logs with JSON-RPC method and tool name (tools/list results, tools/call requests)",
       "agent tracing spans (OpenTelemetry/Logfire) that record the tool name"
     ],
-    "test_ids": []
+    "test_ids": [],
+    "replay_validated": false,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 2,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "result": "fail"
+    }
   }
 ]

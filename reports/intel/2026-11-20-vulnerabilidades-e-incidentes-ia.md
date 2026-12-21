@@ -49,7 +49,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 
 ### O que mudou desde a v3.1 (07/12)
 
-- **Base maior e mais honesta.** <!--n:l.lanes-->12<!--/n--> faixas de casos (<!--n:l.new-->9<!--/n--> novas) com <!--n:l.unique-->139<!--/n--> casos distintos, dos quais <!--n:l.runtime-->56<!--/n--> têm IA em execução mostrada por uma fonte citada. Cada caso diz agora o papel da IA e se o uso foi visto em campanha real (seção 3).
+- **Base maior e mais honesta.** <!--n:l.lanes-->12<!--/n--> faixas de casos (<!--n:l.new-->9<!--/n--> novas) com <!--n:l.unique-->140<!--/n--> casos distintos, dos quais <!--n:l.runtime-->56<!--/n--> têm IA em execução mostrada por uma fonte citada. Cada caso diz agora o papel da IA e se o uso foi visto em campanha real (seção 3).
 - **CVEs ligadas a agentes.** <!--n:v.exploited-by-ai-agent-->14<!--/n--> registros de falha usada por agente de IA, <!--n:v.ai-discovered-->4<!--/n--> de falha encontrada por IA e <!--n:v.targets-ai-agents-->1<!--/n--> de falha cujo payload mira agentes, com o enxame contra o PaperCut à frente (seção 3).
 - **Cadeia de suprimentos de skills e de configuração de agentes**, com as medições do VirusTotal, da USENIX, da Koi e da Snyk mantidas separadas, porque não se somam (seção 3).
 - **SHADOW-AETHER-064**, operações de influência, LLMjacking, invasões de plataformas de IA e falhas de agentes entram como faixas próprias (seção 3).
@@ -76,10 +76,10 @@ Contagens de `data/stats.json` em 2026-12-21. Confiança na escala ICD 203; "obs
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 77 | 4 | 73 | 0 | 56 | 72 |
 | Campanhas | 153 | 14 | 138 | 1 | 86 | 136 |
-| Incidentes | 153 | 22 | 128 | 3 | 57 | 131 |
-| Relações no grafo | 932 | 48 | 871 | 13 | 238 | 851 |
+| Incidentes | 155 | 22 | 130 | 3 | 57 | 133 |
+| Relações no grafo | 934 | 48 | 872 | 14 | 238 | 853 |
 
-**Fontes:** 713. Confiabilidade A 298, B 292, C 83, D 40; credibilidade 1 70, 2 542, 3 95, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 81 (N0 52, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 139 casos distintos. **Dossiês de ferramenta:** 41. **IOCs:** 172.
+**Fontes:** 717. Confiabilidade A 298, B 293, C 86, D 40; credibilidade 1 70, 2 543, 3 98, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 81 (N0 52, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 41. **IOCs:** 172.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -158,8 +158,8 @@ As faixas de casos organizam os registros pela pergunta que importa ao defensor:
 | Faixa | Casos | IA em execução mostrada pela fonte | Nova desde a v3.1 |
 | --- | --- | --- | --- |
 | Malware que usa IA | 28 | 12 |  |
-| Brasil e América Latina | 23 | 7 |  |
-| Fraude e personificação com IA | 26 | 8 |  |
+| Brasil e América Latina | 24 | 7 |  |
+| Fraude e personificação com IA | 27 | 8 |  |
 | Cadeia de suprimentos de skills de agente | 6 | 1 | sim |
 | Cadeia de suprimentos de configuração de agentes | 15 | 4 | sim |
 | Operações de influência com IA | 12 | 11 | sim |
@@ -1149,6 +1149,8 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
 Total: 81 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+
+Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 16 de 25 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 

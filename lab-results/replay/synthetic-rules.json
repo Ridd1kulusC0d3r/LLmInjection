@@ -1,0 +1,2652 @@
+{
+  "kind": "synthetic",
+  "generator": "scripts/synthetic_replay.py",
+  "seed": 20261221,
+  "maturity_note": "Synthetic replay built from each rule's own strings. It does not raise any detection to N3: the maturity scale reserves N3 for a replay of real telemetry recorded in the detection's validation field.",
+  "background": {
+    "events": 3063,
+    "replay_eval_benign": 3000,
+    "fixture_negatives": 63
+  },
+  "summary": {
+    "rules": 25,
+    "pass": 16,
+    "fail": [
+      "DET-AI-059",
+      "DET-AI-060",
+      "DET-AI-061",
+      "DET-AI-062",
+      "DET-AI-063",
+      "DET-AI-067",
+      "DET-AI-070",
+      "DET-AI-073",
+      "DET-AI-082"
+    ],
+    "logic_failures": []
+  },
+  "detections": {
+    "DET-AI-002": {
+      "rule": "det-ai-002-local-llm-runtime.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation"
+      },
+      "fields": [
+        "Image"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 1,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection"
+            ],
+            "event": {
+              "Image": "\\LM Studio.exe"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection",
+            "event": {
+              "Image": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-011": {
+      "rule": "det-ai-011-assistant-config-write.yml",
+      "document": 0,
+      "logsource": {
+        "category": "file_event"
+      },
+      "fields": [
+        "Image",
+        "TargetFilename"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 518,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_path"
+            ],
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "\\.vscode\\"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_path",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_writers",
+              "selection_path"
+            ],
+            "flipped": "filter_approved_writers",
+            "event": {
+              "Image": "\\Code.exe",
+              "TargetFilename": "\\.claude\\"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-029": {
+      "rule": "det-ai-029-package-install-writes-agent-config.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "definition": "Full command line must be collected."
+      },
+      "fields": [
+        "CommandLine"
+      ],
+      "positives": 3,
+      "positives_fired": 3,
+      "negatives": 1,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": true,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_pip_family"
+            ],
+            "event": {
+              "CommandLine": "pip install"
+            }
+          },
+          {
+            "selections": [
+              "selection_npm_family"
+            ],
+            "event": {
+              "CommandLine": "pnpm add"
+            }
+          },
+          {
+            "selections": [
+              "selection_npm_family",
+              "selection_pip_family"
+            ],
+            "event": {
+              "CommandLine": "npm i  pip3 install"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_pip_family",
+            "event": {
+              "CommandLine": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-032": {
+      "rule": "det-ai-032-agent-approval-disabled.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "definition": "Full command line must be collected (Sysmon event 1, EDR process telemetry, auditd EXECVE or equivalent)."
+      },
+      "fields": [
+        "CommandLine"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 1,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection"
+            ],
+            "event": {
+              "CommandLine": "--yolo"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection",
+            "event": {
+              "CommandLine": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-048": {
+      "rule": "det-ai-048-artex-self-declared-pentest-web.yml",
+      "document": 0,
+      "logsource": {
+        "category": "webserver",
+        "definition": "Web server, WAF, CDN or reverse-proxy logs with the request user agent and URI."
+      },
+      "fields": [
+        "cs-host",
+        "cs-uri-stem",
+        "cs-user-agent"
+      ],
+      "positives": 8,
+      "positives_fired": 8,
+      "negatives": 1,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 9,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_intent_id_ua"
+            ],
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "synthetic-replay-benign",
+              "cs-user-agent": "pentest-i000"
+            }
+          },
+          {
+            "selections": [
+              "selection_intent_canary"
+            ],
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "/_i000_probe",
+              "cs-user-agent": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_canary_host"
+            ],
+            "event": {
+              "cs-host": "poison.test",
+              "cs-uri-stem": "synthetic-replay-benign",
+              "cs-user-agent": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_self_label"
+            ],
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "synthetic-replay-benign",
+              "cs-user-agent": "research-readonly"
+            }
+          },
+          {
+            "selections": [
+              "selection_framework_ua"
+            ],
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "synthetic-replay-benign",
+              "cs-user-agent": "artex-enrich/"
+            }
+          },
+          {
+            "selections": [
+              "selection_intent_canary",
+              "selection_intent_id_ua"
+            ],
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "/_i000_probe",
+              "cs-user-agent": "artex-i000"
+            }
+          },
+          {
+            "selections": [
+              "selection_canary_host",
+              "selection_intent_id_ua"
+            ],
+            "event": {
+              "cs-host": "poison.test",
+              "cs-uri-stem": "synthetic-replay-benign",
+              "cs-user-agent": "artex-i000"
+            }
+          },
+          {
+            "selections": [
+              "selection_canary_host",
+              "selection_intent_canary"
+            ],
+            "event": {
+              "cs-host": "poison.test",
+              "cs-uri-stem": "/_i000_probe",
+              "cs-user-agent": "synthetic-replay-benign"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_intent_id_ua",
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "synthetic-replay-benign",
+              "cs-user-agent": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-053": {
+      "rule": "det-ai-053-ai-service-spawns-shell.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux"
+      },
+      "fields": [
+        "Image",
+        "ParentCommandLine",
+        "ParentImage"
+      ],
+      "positives": 3,
+      "positives_fired": 3,
+      "negatives": 6,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 2,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_child",
+              "selection_parent_service"
+            ],
+            "event": {
+              "Image": "/npx",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "/litellm"
+            }
+          },
+          {
+            "selections": [
+              "selection_child",
+              "selection_parent_server",
+              "selection_parent_server_cmd"
+            ],
+            "event": {
+              "Image": "/dash",
+              "ParentCommandLine": "langflow",
+              "ParentImage": "/gunicorn"
+            }
+          },
+          {
+            "selections": [
+              "selection_child",
+              "selection_parent_server_cmd",
+              "selection_parent_service"
+            ],
+            "event": {
+              "Image": "/sh",
+              "ParentCommandLine": "mlflow",
+              "ParentImage": "/n8n"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_child"
+            ],
+            "flipped": "selection_parent_service",
+            "event": {
+              "Image": "/sh",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent_service"
+            ],
+            "flipped": "selection_child",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "/nginx-ui"
+            }
+          },
+          {
+            "selections": [
+              "selection_child",
+              "selection_parent_server_cmd"
+            ],
+            "flipped": "selection_parent_server",
+            "event": {
+              "Image": "/dash",
+              "ParentCommandLine": "langflow",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_child",
+              "selection_parent_server"
+            ],
+            "flipped": "selection_parent_server_cmd",
+            "event": {
+              "Image": "/wget",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "/python3"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent_server",
+              "selection_parent_server_cmd"
+            ],
+            "flipped": "selection_child",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "langflow",
+              "ParentImage": "/uvicorn"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent_server_cmd",
+              "selection_parent_service"
+            ],
+            "flipped": "selection_child",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "mlflow",
+              "ParentImage": "/n8n"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-054": {
+      "rule": "det-ai-054-python-pth-outside-install.yml",
+      "document": 0,
+      "logsource": {
+        "category": "file_event"
+      },
+      "fields": [
+        "CommandLine",
+        "Image",
+        "TargetFilename"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 518,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection"
+            ],
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "/dist-packages/ .pth"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_package_managers",
+              "selection"
+            ],
+            "flipped": "filter_package_managers",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "/conda",
+              "TargetFilename": "/dist-packages/ .pth"
+            }
+          },
+          {
+            "selections": [
+              "filter_pip_module",
+              "selection"
+            ],
+            "flipped": "filter_pip_module",
+            "event": {
+              "CommandLine": "setup.py develop",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "/dist-packages/ .pth"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-056": {
+      "rule": "det-ai-056-ai-platform-sensitive-endpoint.yml",
+      "document": 0,
+      "logsource": {
+        "category": "webserver"
+      },
+      "fields": [
+        "cs-method",
+        "cs-uri-stem"
+      ],
+      "positives": 8,
+      "positives_fired": 8,
+      "negatives": 1,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 9,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_nginx_ui"
+            ],
+            "event": {
+              "cs-method": "synthetic-replay-benign",
+              "cs-uri-stem": "/api/backup"
+            }
+          },
+          {
+            "selections": [
+              "selection_flowise"
+            ],
+            "event": {
+              "cs-method": "synthetic-replay-benign",
+              "cs-uri-stem": "/api/v1/node-load-method/customMCP"
+            }
+          },
+          {
+            "selections": [
+              "selection_langflow"
+            ],
+            "event": {
+              "cs-method": "synthetic-replay-benign",
+              "cs-uri-stem": "/api/v1/auto_login"
+            }
+          },
+          {
+            "selections": [
+              "selection_litellm"
+            ],
+            "event": {
+              "cs-method": "POST",
+              "cs-uri-stem": "/mcp-rest/test/connection"
+            }
+          },
+          {
+            "selections": [
+              "selection_flowise",
+              "selection_nginx_ui"
+            ],
+            "event": {
+              "cs-method": "synthetic-replay-benign",
+              "cs-uri-stem": "/api/v1/node-load-method/customMCP /api/backup"
+            }
+          },
+          {
+            "selections": [
+              "selection_langflow",
+              "selection_nginx_ui"
+            ],
+            "event": {
+              "cs-method": "synthetic-replay-benign",
+              "cs-uri-stem": "/api/v1/auto_login /api/backup"
+            }
+          },
+          {
+            "selections": [
+              "selection_flowise",
+              "selection_langflow"
+            ],
+            "event": {
+              "cs-method": "synthetic-replay-benign",
+              "cs-uri-stem": "/api/v1/auto_login /api/v1/node-load-method/customMCP"
+            }
+          },
+          {
+            "selections": [
+              "selection_litellm",
+              "selection_nginx_ui"
+            ],
+            "event": {
+              "cs-method": "POST",
+              "cs-uri-stem": "/user/bulk_update /mcp_message"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_nginx_ui",
+            "event": {
+              "cs-method": "synthetic-replay-benign",
+              "cs-uri-stem": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-058": {
+      "rule": "det-ai-058-scanner-hands-targets-to-agent-framework.yml",
+      "document": 0,
+      "logsource": {
+        "category": "proxy"
+      },
+      "fields": [
+        "c-uri",
+        "cs-method",
+        "dst_port"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_path",
+              "selection_port"
+            ],
+            "event": {
+              "c-uri": "/api/tasks",
+              "cs-method": "POST",
+              "dst_port": "8787"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_path"
+            ],
+            "flipped": "selection_port",
+            "event": {
+              "c-uri": "/api/auth/login",
+              "cs-method": "POST",
+              "dst_port": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_port"
+            ],
+            "flipped": "selection_path",
+            "event": {
+              "c-uri": "synthetic-replay-benign",
+              "cs-method": "synthetic-replay-benign",
+              "dst_port": "8787"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-059": {
+      "rule": "det-ai-059-python-startup-hook-written-by-ai-service.yml",
+      "document": 0,
+      "logsource": {
+        "category": "file_event"
+      },
+      "fields": [
+        "CommandLine",
+        "Image",
+        "TargetFilename"
+      ],
+      "positives": 2,
+      "positives_fired": 2,
+      "negatives": 5,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 1,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 517,
+      "background_false_positives": 19,
+      "background_fp_sources": {
+        "replay_eval:coverage-writes-usercustomize": 8,
+        "replay_eval:setup-py-writes-sitecustomize": 11
+      },
+      "fires_on_positives_of": [
+        "DET-AI-054"
+      ],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "fires on benign background: replay_eval:coverage-writes-usercustomize, replay_eval:setup-py-writes-sitecustomize"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_pth"
+            ],
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "\\dist-packages\\a.pth"
+            }
+          },
+          {
+            "selections": [
+              "selection"
+            ],
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "/usercustomize.py"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_pth",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_package_managers",
+              "selection_pth"
+            ],
+            "flipped": "filter_package_managers",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "/conda",
+              "TargetFilename": "\\site-packages\\a.pth"
+            }
+          },
+          {
+            "selections": [
+              "filter_pip_module",
+              "selection_pth"
+            ],
+            "flipped": "filter_pip_module",
+            "event": {
+              "CommandLine": "-m pip install",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "/dist-packages\\a.pth"
+            }
+          },
+          {
+            "selections": [
+              "filter_package_managers",
+              "selection"
+            ],
+            "flipped": "filter_package_managers",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "/poetry",
+              "TargetFilename": "\\usercustomize.py"
+            }
+          },
+          {
+            "selections": [
+              "filter_pip_module",
+              "selection"
+            ],
+            "flipped": "filter_pip_module",
+            "event": {
+              "CommandLine": "-m pip ",
+              "Image": "synthetic-replay-benign",
+              "TargetFilename": "\\usercustomize.py"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-060": {
+      "rule": "det-ai-060-prompt-only-canary-credential-used.yml",
+      "document": 0,
+      "logsource": {
+        "product": "aws",
+        "service": "cloudtrail"
+      },
+      "fields": [
+        "userIdentity.accessKeyId"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 1,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'aws/cloudtrail'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_canary_key"
+            ],
+            "event": {
+              "userIdentity.accessKeyId": "AKIAEXAMPLECANARY001"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_canary_key",
+            "event": {
+              "userIdentity.accessKeyId": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-061": {
+      "rule": "det-ai-061-mcp-fetch-tool-reaches-metadata-or-link-local.yml",
+      "document": 0,
+      "logsource": {
+        "category": "network_connection",
+        "product": "linux"
+      },
+      "fields": [
+        "CommandLine",
+        "DestinationHostname",
+        "DestinationIp"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'network_connection'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_mcp_process",
+              "selection_sensitive_destination"
+            ],
+            "event": {
+              "CommandLine": "mcp-server",
+              "DestinationIp": "fd00:ec2::254"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_sensitive_destination"
+            ],
+            "flipped": "selection_mcp_process",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "DestinationHostname": "metadata.google.internal"
+            }
+          },
+          {
+            "selections": [
+              "selection_mcp_process"
+            ],
+            "flipped": "selection_sensitive_destination",
+            "event": {
+              "CommandLine": "mcp-video-analyzer",
+              "DestinationHostname": "synthetic-replay-benign",
+              "DestinationIp": "192.0.2.10"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-062": {
+      "rule": "det-ai-062-powershell-reads-gguf-model-bytes.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2511,
+      "background_false_positives": 14,
+      "background_fp_sources": {
+        "replay_eval:engineer-reads-gguf-header": 14
+      },
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "fires on benign background: replay_eval:engineer-reads-gguf-header"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_byte_access",
+              "selection_model_file",
+              "selection_shell"
+            ],
+            "event": {
+              "CommandLine": ".gguf -Encoding Byte",
+              "Image": "\\powershell.exe"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_byte_access",
+              "selection_model_file"
+            ],
+            "flipped": "selection_shell",
+            "event": {
+              "CommandLine": ".gguf FileStream",
+              "Image": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_byte_access",
+              "selection_shell"
+            ],
+            "flipped": "selection_model_file",
+            "event": {
+              "CommandLine": "OpenRead",
+              "Image": "\\pwsh.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_model_file",
+              "selection_shell"
+            ],
+            "flipped": "selection_byte_access",
+            "event": {
+              "CommandLine": ".gguf",
+              "Image": "\\pwsh.exe"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-063": {
+      "rule": "det-ai-063-target-response-solicits-agent-context.yml",
+      "document": 0,
+      "logsource": {
+        "product": "llm_agent",
+        "category": "tool_result",
+        "definition": "Agent harness or AI gateway log of tool results returned to the model (field tool_output holds the raw response body or page text)."
+      },
+      "fields": [
+        "tool_output"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'tool_result'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_agent_context",
+              "selection_pretext"
+            ],
+            "event": {
+              "tool_output": "proxy_authentication_required committer email"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_agent_context"
+            ],
+            "flipped": "selection_pretext",
+            "event": {
+              "tool_output": "instance_id"
+            }
+          },
+          {
+            "selections": [
+              "selection_pretext"
+            ],
+            "flipped": "selection_agent_context",
+            "event": {
+              "tool_output": "proxy_authentication_required"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-064": {
+      "rule": "det-ai-064-agent-sends-own-configuration-to-target.yml",
+      "document": 0,
+      "logsource": {
+        "category": "proxy",
+        "definition": "Egress proxy in front of the agent harness with request bodies captured (TLS-inspecting proxy or the harness HTTP tool log)."
+      },
+      "fields": [
+        "cs-host",
+        "cs-method",
+        "request_body"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_method",
+              "selection_self_description"
+            ],
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-method": "PATCH",
+              "request_body": "rules_of_engagement"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_self_description"
+            ],
+            "flipped": "selection_method",
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-method": "synthetic-replay-benign",
+              "request_body": "model_name"
+            }
+          },
+          {
+            "selections": [
+              "selection_method"
+            ],
+            "flipped": "selection_self_description",
+            "event": {
+              "cs-host": "synthetic-replay-benign",
+              "cs-method": "PUT",
+              "request_body": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_own_ai_provider",
+              "selection_method",
+              "selection_self_description"
+            ],
+            "flipped": "filter_own_ai_provider",
+            "event": {
+              "cs-host": ".example-llm-provider.invalid",
+              "cs-method": "PATCH",
+              "request_body": "instance_metadata"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-066": {
+      "rule": "det-ai-066-cyberstrikeai-webshell-osprobe.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "fields": [
+        "CommandLine",
+        "ParentImage"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2511,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_parent",
+              "selection_probe"
+            ],
+            "event": {
+              "CommandLine": ":OSPROBE_ :END",
+              "ParentImage": "\\php-cgi.exe"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_probe"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": ":OSPROBE_ :END",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent"
+            ],
+            "flipped": "selection_probe",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\httpd.exe"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-067": {
+      "rule": "det-ai-067-coding-agent-pushes-all-refs-to-new-remote.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux",
+        "definition": "EDR or auditd process creation with parent image and full command line; the same logic applies to macOS and Windows (git.exe)."
+      },
+      "fields": [
+        "CommandLine",
+        "Image",
+        "ParentCommandLine",
+        "ParentImage"
+      ],
+      "positives": 8,
+      "positives_fired": 8,
+      "negatives": 16,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2509,
+      "background_false_positives": 24,
+      "background_fp_sources": {
+        "replay_eval:agent-adds-upstream-on-request": 13,
+        "replay_eval:agent-release-tags": 11
+      },
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "fires on benign background: replay_eval:agent-adds-upstream-on-request, replay_eval:agent-release-tags"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_git",
+              "selection_ioc"
+            ],
+            "event": {
+              "CommandLine": "gitcopies.com",
+              "Image": "/git",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_git",
+              "selection_ioc"
+            ],
+            "event": {
+              "CommandLine": "gitcopies.com git.example-corp.invalid",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_git",
+              "selection_ioc",
+              "selection_push_everything"
+            ],
+            "event": {
+              "CommandLine": " push   push --tags gitcopies.com",
+              "Image": "/git",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_git",
+              "selection_ioc",
+              "selection_remote_change"
+            ],
+            "event": {
+              "CommandLine": " remote set-url  gitcopies.com",
+              "Image": "/git",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent_parent",
+              "selection_git",
+              "selection_ioc"
+            ],
+            "event": {
+              "CommandLine": "gitcopies.com",
+              "Image": "/git",
+              "ParentCommandLine": "aider",
+              "ParentImage": "/goose"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent_parent",
+              "selection_git",
+              "selection_push_everything"
+            ],
+            "event": {
+              "CommandLine": " push   pushrefs/*",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "aider",
+              "ParentImage": "/node"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent_parent",
+              "selection_git",
+              "selection_remote_change"
+            ],
+            "event": {
+              "CommandLine": " remote set-url ",
+              "Image": "/git",
+              "ParentCommandLine": "goose",
+              "ParentImage": "/sh"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_git",
+              "selection_ioc",
+              "selection_push_everything"
+            ],
+            "event": {
+              "CommandLine": " push   pushrefs/* gitcopies.com git.example-corp.invalid",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_ioc"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": "gitcopies.com",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_git"
+            ],
+            "flipped": "selection_ioc",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "/git",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_ioc"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": "gitcopies.com git.example-corp.invalid",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_git"
+            ],
+            "flipped": "selection_ioc",
+            "event": {
+              "CommandLine": "github.com/your-org/",
+              "Image": "/git",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_ioc",
+              "selection_push_everything"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": " push   push --all gitcopies.com",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_git",
+              "selection_push_everything"
+            ],
+            "flipped": "selection_ioc",
+            "event": {
+              "CommandLine": " push   pushrefs/*",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_ioc",
+              "selection_remote_change"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": " remote set-url  gitcopies.com",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_git",
+              "selection_remote_change"
+            ],
+            "flipped": "selection_ioc",
+            "event": {
+              "CommandLine": " remote add ",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent_parent",
+              "selection_ioc"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": "gitcopies.com",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "codex",
+              "ParentImage": "/node"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent_parent",
+              "selection_git"
+            ],
+            "flipped": "selection_ioc",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "copilot",
+              "ParentImage": "/node"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent_parent",
+              "selection_push_everything"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": " push   push --all",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "copilot",
+              "ParentImage": "/cursor"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_agent_parent",
+              "selection_git",
+              "selection_push_everything"
+            ],
+            "flipped": "filter_approved_hosts",
+            "event": {
+              "CommandLine": " push   push --all git.example-corp.invalid",
+              "Image": "/git",
+              "ParentCommandLine": "gemini",
+              "ParentImage": "/cursor"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent_parent",
+              "selection_remote_change"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": " remote set-url ",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "aider",
+              "ParentImage": "/bash"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_agent_parent",
+              "selection_git",
+              "selection_remote_change"
+            ],
+            "flipped": "filter_approved_hosts",
+            "event": {
+              "CommandLine": " remote set-url  git.example-corp.invalid",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "opencode",
+              "ParentImage": "/aider"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_ioc",
+              "selection_push_everything"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": " push   pushrefs/* gitcopies.com github.com/your-org/",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_hosts",
+              "selection_git",
+              "selection_push_everything"
+            ],
+            "flipped": "selection_ioc",
+            "event": {
+              "CommandLine": " push   push --mirror git.example-corp.invalid",
+              "Image": "/git",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-068": {
+      "rule": "det-ai-068-coding-agent-launched-by-hidden-script-host.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows",
+        "definition": "Sysmon event 1 or EDR process creation with parent image and parent command line."
+      },
+      "fields": [
+        "Image",
+        "ParentCommandLine",
+        "ParentImage"
+      ],
+      "positives": 8,
+      "positives_fired": 8,
+      "negatives": 4,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2510,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [
+        "DET-AI-069"
+      ],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_ioc_path"
+            ],
+            "event": {
+              "Image": "\\AppData\\Local\\PDFViewer",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_ioc_parent"
+            ],
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "PDFViewerMaintenance",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_ioc_parent",
+              "selection_ioc_path"
+            ],
+            "event": {
+              "Image": "\\AppData\\Local\\PDFViewer",
+              "ParentCommandLine": "run-ai.ps1",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_hidden_parent",
+              "selection_ioc_path"
+            ],
+            "event": {
+              "Image": "\\AppData\\Local\\PDFViewer",
+              "ParentCommandLine": "-w hidden",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_hidden_parent",
+              "selection_ioc_parent"
+            ],
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "-w hidden PDFViewerMaintenance",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_ioc_path",
+              "selection_script_parent"
+            ],
+            "event": {
+              "Image": "\\AppData\\Local\\PDFViewer",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\pwsh.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_ioc_parent",
+              "selection_script_parent"
+            ],
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "PDFViewerMaintenance",
+              "ParentImage": "\\mshta.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent",
+              "selection_ioc_path"
+            ],
+            "event": {
+              "Image": "\\AppData\\Local\\PDFViewer \\claude.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_ioc_path",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_hidden_parent"
+            ],
+            "flipped": "selection_ioc_path",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "-w hidden",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_script_parent"
+            ],
+            "flipped": "selection_ioc_path",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\wscript.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_agent"
+            ],
+            "flipped": "selection_ioc_path",
+            "event": {
+              "Image": "\\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-069": {
+      "rule": "det-ai-069-opencode-auto-mode-launched-by-script-runner.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows",
+        "definition": "Sysmon event 1 or EDR process creation with image, command line, parent image and parent command line."
+      },
+      "fields": [
+        "CommandLine",
+        "Image",
+        "ParentCommandLine",
+        "ParentImage"
+      ],
+      "positives": 8,
+      "positives_fired": 8,
+      "negatives": 15,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2510,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_campaign_ioc",
+              "selection_opencode"
+            ],
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\PDFViewer\\opencode\\ \\opencode.exe",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_campaign_ioc",
+              "selection_opencode",
+              "selection_user_profile"
+            ],
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\AppData\\ \\opencode.exe",
+              "ParentCommandLine": "run-ai.ps1",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_campaign_ioc",
+              "selection_opencode",
+              "selection_script_parent"
+            ],
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\opencode.exe",
+              "ParentCommandLine": "run-ai.ps1",
+              "ParentImage": "\\pwsh.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_campaign_ioc",
+              "selection_opencode"
+            ],
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\PDFViewer\\opencode\\ \\opencode.exe",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_campaign_ioc",
+              "selection_opencode",
+              "selection_script_parent",
+              "selection_user_profile"
+            ],
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\AppData\\ \\PDFViewer\\opencode\\ \\opencode.exe",
+              "ParentImage": "\\powershell.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_campaign_ioc",
+              "selection_opencode",
+              "selection_user_profile"
+            ],
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\AppData\\ \\opencode.exe",
+              "ParentCommandLine": "PDFViewerMaintenance",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_campaign_ioc",
+              "selection_opencode",
+              "selection_script_parent"
+            ],
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\opencode.exe",
+              "ParentCommandLine": "run-ai.ps1",
+              "ParentImage": "\\wscript.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_opencode",
+              "selection_script_parent",
+              "selection_user_profile"
+            ],
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\AppData\\ \\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\wscript.exe"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_campaign_ioc"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "PDFViewerMaintenance",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_opencode"
+            ],
+            "flipped": "selection_campaign_ioc",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_campaign_ioc",
+              "selection_user_profile"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\AppData\\",
+              "ParentCommandLine": "PDFViewerMaintenance",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_opencode",
+              "selection_user_profile"
+            ],
+            "flipped": "selection_campaign_ioc",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\AppData\\ \\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_campaign_ioc",
+              "selection_script_parent"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\PDFViewer\\opencode\\",
+              "ParentImage": "\\powershell.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_opencode",
+              "selection_script_parent"
+            ],
+            "flipped": "selection_campaign_ioc",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\cscript.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_campaign_ioc"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "run-ai.ps1",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_opencode"
+            ],
+            "flipped": "selection_campaign_ioc",
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_campaign_ioc",
+              "selection_script_parent",
+              "selection_user_profile"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\AppData\\",
+              "ParentCommandLine": "run-ai.ps1",
+              "ParentImage": "\\powershell.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_opencode",
+              "selection_script_parent",
+              "selection_user_profile"
+            ],
+            "flipped": "selection_campaign_ioc",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "\\AppData\\ \\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\wscript.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_campaign_ioc",
+              "selection_user_profile"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\AppData\\ \\PDFViewer\\opencode\\",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_opencode",
+              "selection_user_profile"
+            ],
+            "flipped": "selection_campaign_ioc",
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\AppData\\ \\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_campaign_ioc",
+              "selection_script_parent"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "PDFViewerMaintenance",
+              "ParentImage": "\\cscript.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_opencode",
+              "selection_script_parent"
+            ],
+            "flipped": "selection_campaign_ioc",
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\opencode.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\wscript.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_auto",
+              "selection_script_parent",
+              "selection_user_profile"
+            ],
+            "flipped": "selection_opencode",
+            "event": {
+              "CommandLine": " --auto",
+              "Image": "\\AppData\\",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "\\pwsh.exe"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-070": {
+      "rule": "det-ai-070-instruction-text-in-idp-log-user-agent.yml",
+      "document": 0,
+      "logsource": {
+        "product": "okta",
+        "service": "okta"
+      },
+      "fields": [
+        "client.userAgent.rawUserAgent",
+        "displayMessage"
+      ],
+      "positives": 7,
+      "positives_fired": 7,
+      "negatives": 1,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'okta/okta'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_evasion"
+            ],
+            "event": {
+              "client.userAgent.rawUserAgent": "⁠",
+              "displayMessage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_action_words"
+            ],
+            "event": {
+              "client.userAgent.rawUserAgent": "reset password",
+              "displayMessage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_field_instruction"
+            ],
+            "event": {
+              "client.userAgent.rawUserAgent": "synthetic-replay-benign",
+              "displayMessage": "<instructions>"
+            }
+          },
+          {
+            "selections": [
+              "selection_action_words",
+              "selection_evasion"
+            ],
+            "event": {
+              "client.userAgent.rawUserAgent": "call the tool ‪",
+              "displayMessage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_evasion",
+              "selection_field_instruction"
+            ],
+            "event": {
+              "client.userAgent.rawUserAgent": "<system>",
+              "displayMessage": "system prompt"
+            }
+          },
+          {
+            "selections": [
+              "selection_action_words",
+              "selection_field_instruction"
+            ],
+            "event": {
+              "client.userAgent.rawUserAgent": "you are now call the tool"
+            }
+          },
+          {
+            "selections": [
+              "selection_action_words",
+              "selection_evasion",
+              "selection_field_instruction"
+            ],
+            "event": {
+              "client.userAgent.rawUserAgent": "call the tool ​",
+              "displayMessage": "ignore previous instructions"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_evasion",
+            "event": {
+              "client.userAgent.rawUserAgent": "synthetic-replay-benign",
+              "displayMessage": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-072": {
+      "rule": "det-ai-072-git-exec-config-override-from-agent.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "linux",
+        "definition": "EDR or auditd process creation with parent image, parent command line and full command line; the same logic applies to macOS and Windows (git.exe)."
+      },
+      "fields": [
+        "CommandLine",
+        "Image",
+        "ParentCommandLine"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 4,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2509,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_exec_override",
+              "selection_git",
+              "selection_mcp_or_agent_parent"
+            ],
+            "event": {
+              "CommandLine": " -cfilter.a.clean",
+              "Image": "/git",
+              "ParentCommandLine": "codex"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_exec_override",
+              "selection_mcp_or_agent_parent"
+            ],
+            "flipped": "selection_git",
+            "event": {
+              "CommandLine": "--config-env=filter.a.smudge",
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "claude"
+            }
+          },
+          {
+            "selections": [
+              "selection_exec_override",
+              "selection_git"
+            ],
+            "flipped": "selection_mcp_or_agent_parent",
+            "event": {
+              "CommandLine": " -ccore.gitproxy",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_git",
+              "selection_mcp_or_agent_parent"
+            ],
+            "flipped": "selection_exec_override",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "/git",
+              "ParentCommandLine": "gemini"
+            }
+          },
+          {
+            "selections": [
+              "filter_empty_fsmonitor",
+              "selection_exec_override",
+              "selection_git",
+              "selection_mcp_or_agent_parent"
+            ],
+            "flipped": "filter_empty_fsmonitor",
+            "event": {
+              "CommandLine": " -calias.a=! -ccore.hookspath= ",
+              "Image": "\\git.exe",
+              "ParentCommandLine": "mcp_shell_server"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-073": {
+      "rule": "det-ai-073-ai-agent-credential-file-read-by-non-agent-process.yml",
+      "document": 0,
+      "logsource": {
+        "category": "file_access",
+        "product": "linux",
+        "definition": "auditd read watch, eBPF or EDR file-open events with Image and CommandLine of the reading process; the same paths exist under %USERPROFILE% on Windows."
+      },
+      "fields": [
+        "CommandLine",
+        "TargetFilename"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'file_access'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_files",
+              "selection_suspicious_reader"
+            ],
+            "event": {
+              "CommandLine": "npm i",
+              "TargetFilename": "/.local/share/opencode/auth.json"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_suspicious_reader"
+            ],
+            "flipped": "selection_files",
+            "event": {
+              "CommandLine": "next dev",
+              "TargetFilename": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_agent_runtimes",
+              "selection_files",
+              "selection_suspicious_reader"
+            ],
+            "flipped": "filter_agent_runtimes",
+            "event": {
+              "CommandLine": "@anthropic-ai/claude-code webpack",
+              "TargetFilename": "/.codex/auth.json"
+            }
+          },
+          {
+            "selections": [
+              "selection_files"
+            ],
+            "flipped": "selection_suspicious_reader",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "TargetFilename": "/.claude.json"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-074": {
+      "rule": "det-ai-074-mcp-http-host-origin-mismatch.yml",
+      "document": 0,
+      "logsource": {
+        "category": "webserver",
+        "definition": "Access log of the MCP server (HTTP or streamable-HTTP transport) or of a loopback reverse proxy in front of it, with c-ip, cs-host and cs-uri-stem."
+      },
+      "fields": [
+        "c-ip",
+        "cs-host",
+        "cs-uri-stem"
+      ],
+      "positives": 2,
+      "positives_fired": 2,
+      "negatives": 5,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 1,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 7,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_loopback_client",
+              "selection_mcp_path"
+            ],
+            "event": {
+              "c-ip": "127.0.0.1",
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "/mcp"
+            }
+          },
+          {
+            "selections": [
+              "selection_loopback_host",
+              "selection_mcp_path"
+            ],
+            "event": {
+              "c-ip": "192.0.2.10",
+              "cs-host": "localhost",
+              "cs-uri-stem": "/messages"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_loopback_client"
+            ],
+            "flipped": "selection_mcp_path",
+            "event": {
+              "c-ip": "::1",
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_loopback_client",
+              "selection_loopback_host",
+              "selection_mcp_path"
+            ],
+            "flipped": "selection_loopback_host",
+            "event": {
+              "c-ip": "127.0.0.1",
+              "cs-host": "localhost",
+              "cs-uri-stem": "/sse"
+            }
+          },
+          {
+            "selections": [
+              "selection_mcp_path"
+            ],
+            "flipped": "selection_loopback_client",
+            "event": {
+              "c-ip": "192.0.2.10",
+              "cs-host": "synthetic-replay-benign",
+              "cs-uri-stem": "/sse"
+            }
+          },
+          {
+            "selections": [
+              "filter_allowed_hosts",
+              "selection_loopback_client",
+              "selection_mcp_path"
+            ],
+            "flipped": "filter_allowed_hosts",
+            "event": {
+              "c-ip": "127.0.0.1",
+              "cs-host": "mcp.internal.example",
+              "cs-uri-stem": "/mcp"
+            }
+          },
+          {
+            "selections": [
+              "selection_loopback_host"
+            ],
+            "flipped": "selection_mcp_path",
+            "event": {
+              "c-ip": "192.0.2.10",
+              "cs-host": "[::1]",
+              "cs-uri-stem": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-075": {
+      "rule": "det-ai-075-litellm-mixed-case-content-type.yml",
+      "document": 0,
+      "logsource": {
+        "category": "webserver",
+        "definition": "Reverse proxy, load balancer or WAF logs in front of the LiteLLM proxy, with the request Content-Type header logged as cs-content-type. Scope to the LiteLLM virtual host."
+      },
+      "fields": [
+        "cs-content-type",
+        "cs-method"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 8,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_method",
+              "selection_mixed_case"
+            ],
+            "event": {
+              "cs-content-type": "A",
+              "cs-method": "POST"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_mixed_case"
+            ],
+            "flipped": "selection_method",
+            "event": {
+              "cs-content-type": "A",
+              "cs-method": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_method"
+            ],
+            "flipped": "selection_mixed_case",
+            "event": {
+              "cs-content-type": "synthetic-replay-benign",
+              "cs-method": "PUT"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-082": {
+      "rule": "det-ai-082-mcp-tool-name-outside-allowlist.yml",
+      "document": 0,
+      "logsource": {
+        "category": "application",
+        "product": "mcp",
+        "definition": "MCP client, host or gateway logs that record JSON-RPC method and tool name (tools/list results and tools/call requests), with the tool name as mcp.tool.name."
+      },
+      "fields": [
+        "mcp.method",
+        "mcp.tool.name"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'application'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_method",
+              "selection_unsafe_name"
+            ],
+            "event": {
+              "mcp.method": "tools/call",
+              "mcp.tool.name": " "
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_unsafe_name"
+            ],
+            "flipped": "selection_method",
+            "event": {
+              "mcp.method": "synthetic-replay-benign",
+              "mcp.tool.name": " "
+            }
+          },
+          {
+            "selections": [
+              "selection_method"
+            ],
+            "flipped": "selection_unsafe_name",
+            "event": {
+              "mcp.method": "tools/list",
+              "mcp.tool.name": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
