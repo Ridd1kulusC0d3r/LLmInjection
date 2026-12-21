@@ -34,7 +34,11 @@
       "SRC-BAARAI-ARTEX-SANDBOX-DOC",
       "SRC-BAARAI-ARTEX-ISSUE-802",
       "SRC-IBLAI-ARTEX-NETLOCK-2026-11"
-    ]
+    ],
+    "dossier_slug": "artex",
+    "exposure_slug": "artex",
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
   },
   {
     "id": "TOOL-ANTIFOX",
@@ -48,7 +52,9 @@
       "SRC-CSA-ANTIFOX",
       "SRC-BC-ANTIFOX",
       "SRC-OFFENSIVE-AGENCY-TRACKER"
-    ]
+    ],
+    "dossier_slug": null,
+    "exposure_slug": null
   },
   {
     "id": "TOOL-PENTAGI",
@@ -62,7 +68,11 @@
       "SRC-GTIG-ARTEX-2026-10",
       "SRC-OFFENSIVE-AGENCY-TRACKER",
       "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
-    ]
+    ],
+    "dossier_slug": "pentagi",
+    "exposure_slug": "pentagi",
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
   },
   {
     "id": "TOOL-CAIRN",
@@ -79,7 +89,11 @@
       "SRC-NORFORGE-INSIDE-CAIRN",
       "SRC-OFFENSIVE-AGENCY-TRACKER",
       "SRC-WIZ-INTENT-IDS"
-    ]
+    ],
+    "dossier_slug": "cairn",
+    "exposure_slug": "cairn",
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
   },
   {
     "id": "TOOL-CYBERSTRIKEAI",
@@ -99,7 +113,11 @@
       "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
       "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
       "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03"
-    ]
+    ],
+    "dossier_slug": "cyberstrikeai",
+    "exposure_slug": "cyberstrikeai",
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
   },
   {
     "id": "TOOL-HEXSTRIKE-AI",
@@ -114,7 +132,11 @@
       "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
       "SRC-GTIG-AI-TRACKER-2026-05",
       "SRC-OFFENSIVE-AGENCY-TRACKER"
-    ]
+    ],
+    "dossier_slug": "hexstrike",
+    "exposure_slug": "hexstrike",
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
   },
   {
     "id": "TOOL-STRIX",
@@ -127,7 +149,11 @@
       "SRC-GTIG-AI-TRACKER-2026-05",
       "SRC-GAMBIT-AI-AGENTS-RETAILERS",
       "SRC-OFFENSIVE-AGENCY-TRACKER"
-    ]
+    ],
+    "dossier_slug": "strix",
+    "exposure_slug": "strix",
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
   },
   {
     "id": "TOOL-SCOPESENTRY",
@@ -148,7 +174,9 @@
       "SRC-BRANDEFENSE-ODIN-WHATIS-SCOPESENTRY",
       "SRC-GH-SCOPESENTRY-ISSUE-342",
       "SRC-SCOPESENTRY-INSTALL-GUIDE"
-    ]
+    ],
+    "dossier_slug": null,
+    "exposure_slug": null
   },
   {
     "id": "TOOL-HERMES-AGENT",
@@ -161,6 +189,621 @@
       "SRC-HUNTIO-HERMES-THAILAND-MOF",
       "SRC-THREATDOWN-CARBONATO",
       "SRC-GAMBIT-AI-AGENTS-RETAILERS"
-    ]
+    ],
+    "dossier_slug": "hermes-agent",
+    "exposure_slug": "hermes-agent",
+    "tier": "A",
+    "malicious_use_evidence": "confirmed"
+  },
+  {
+    "id": "TOOL-VIPER",
+    "type": "tool",
+    "name": "Viper",
+    "kind": "ai-c2-platform",
+    "origin": "Project repository https://github.com/FunnyWolf/Viper; license: proprietária (edições Community gratuita e Professional; repositório só com documentação); languages: fechado; módulos customizados em Python. Dossier: data/tool-dossiers/viper.json (tier B).",
+    "first_seen": "2020-05",
+    "summary": "Viper (FunnyWolf) is a closed-source red-team and C2 platform built on Metasploit, with a web console, 100+ post-exploitation modules, a built-in LLM agent and an MCP server that lets an external AI client run Meterpreter commands and Metasploit modules. It matters because it is free, ready-made C2 and the vendor documents how to hide the console from scanners. We found no public report of its use in an intrusion, and Brandefense says the same. Exposed consoles show deployment, not abuse, and one Hong Kong deployment dominates the count.",
+    "source_ids": [
+      "SRC-BRANDEFENSE-ODIN-VIPER",
+      "SRC-CVE-2026-108584",
+      "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+      "SRC-DOCKERHUB-VIPERPLATFORM-VIPER",
+      "SRC-GH-FUNNYWOLF-VIPER",
+      "SRC-GH-FUNNYWOLF-VIPER-PLUGINS",
+      "SRC-OA-AGENT-VIPER",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-VIPERRTP-DOCS"
+    ],
+    "dossier_slug": "viper",
+    "exposure_slug": "viper",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-DEEPAUDIT",
+    "type": "tool",
+    "name": "DeepAudit",
+    "kind": "code-audit-agent",
+    "origin": "Project repository https://github.com/lintsinghua/DeepAudit; license: AGPL-3.0 (DeepAudit 3.x); XCodeReviewer 1.x era MIT; languages: Python (FastAPI), TypeScript (React). Dossier: data/tool-dossiers/deepaudit.json (tier B).",
+    "summary": "DeepAudit is an agent-based code-audit platform (orchestrator, recon, analysis and verification agents) that writes a proof of concept per finding and runs it in a Docker container. It is the renamed XCodeReviewer. The authors credit its closed edition with 49 CVEs and 6 GHSA advisories. The verification agent can send HTTP requests to a model-chosen URL with no address restriction, so it also touches live systems. We found no evidence of malicious use. The most concrete risk falls on whoever deploys it: an exposed console holding code, keys and PoCs, the Docker socket mounted into the backend, and public sign-up on by default.",
+    "source_ids": [
+      "SRC-GH-DEEPAUDIT-SANDBOX-TOOL",
+      "SRC-GH-LINTSINGHUA-DEEPAUDIT",
+      "SRC-OA-AGENT-DEEPAUDIT",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "deepaudit",
+    "exposure_slug": "deepaudit",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-VULNCLAW",
+    "type": "tool",
+    "name": "VulnClaw",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/Netw0rkNoob/VulnClaw; license: MIT; languages: Python, Rust (TUI), TypeScript/React (Web UI). Dossier: data/tool-dossiers/vulnclaw.json (tier B).",
+    "first_seen": "2026-04-19",
+    "summary": "VulnClaw is a Python (MIT, public alpha) web pentest agent that turns a natural-language request into recon, discovery, exploitation and reporting across 13 LLM providers and MCP tools. It matters because its prompts assert every target is authorised, session scope is optional, and full_access mode runs shell and Python without confirmation. There is no public report of malicious use; exposed instances match on page title only, and their concentration at one hoster on a non-default port suggests few deployments rather than many. Judgment: a meaningful capability for opportunistic web attacks, with no evidence of hostile use.",
+    "source_ids": [
+      "SRC-AOF-UA-TRACKER-2026-12",
+      "SRC-GH-VULNCLAW",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-PYPI-VULNCLAW"
+    ],
+    "dossier_slug": "vulnclaw",
+    "exposure_slug": "vulnclaw",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-REDAMON",
+    "type": "tool",
+    "name": "RedAmon",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/samugit83/redamon; license: MIT; languages: Python, TypeScript. Dossier: data/tool-dossiers/redamon.json (tier B).",
+    "first_seen": "2025-12",
+    "summary": "RedAmon is a self-hosted, multi-tenant AI pentest platform (MIT): a deterministic recon pipeline feeds a Neo4j graph and a LangGraph agent drives Metasploit, Hydra, Nuclei and a Kali shell, with reverse shells, parallel sub-agents and a 51-tool MCP server. It is one of the few tools in this group that A-grade sources (NCSC, Arctic Wolf) name among frameworks used in attacks, but neither ties a concrete incident or IOC to it. The project ships strong default guardrails (hard block on .gov/.mil/.edu/.int, rules of engagement, tool approval) that a hostile operator could disable or strip in a fork. Judgment: malicious use is plausible and has been mentioned, but remains undemonstrated in detail.",
+    "source_ids": [
+      "SRC-AOF-UA-TRACKER-2026-12",
+      "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+      "SRC-GH-REDAMON",
+      "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "redamon",
+    "exposure_slug": "redamon",
+    "tier": "B",
+    "malicious_use_evidence": "single-source"
+  },
+  {
+    "id": "TOOL-STRIKEAGENT-ATKBRAIN",
+    "type": "tool",
+    "name": "StrikeAgent AtkBrain-Flash",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash; license: AGPL-3.0-only (licença comercial à parte); languages: Python, TypeScript. Dossier: data/tool-dossiers/strikeagent-atkbrain.json (tier B).",
+    "first_seen": "2026-09",
+    "summary": "StrikeAgent AtkBrain-Flash is the open edition (AGPL-3.0) of a Chinese attack-graph pentest platform: a master agent plans, a servant agent runs rounds with up to four workers, and up to five campaigns run in parallel on imported target lists, on the Pi runtime with DeepSeek by default. It matters because its stated focus is the external perimeter, it has an optional proxy pool and built-in WAF bypass, and its scope filter refuses gov/edu/mil domains but does not check targets given as IPs. The team says a closed Pro edition runs on over a thousand authorised external environments. No public report of malicious use exists; frequent co-location with ARTEX on exposed consoles is the strongest signal and still only shows operators testing several tools.",
+    "source_ids": [
+      "SRC-GH-STRIKEAGENT-ATKBRAIN",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "strikeagent-atkbrain",
+    "exposure_slug": "strikeagent-atkbrain",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-XALGORIX",
+    "type": "tool",
+    "name": "Xalgorix",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/xalgorix/xalgorix; license: Apache-2.0; languages: Go, TypeScript. Dossier: data/tool-dossiers/xalgorix.json (tier B).",
+    "first_seen": "2026-03-13",
+    "summary": "Xalgorix is a Go AI pentester (Apache-2.0) with an embedded web console, a 22-phase methodology and an independent verifier that re-exploits each finding; it also has a commercial cloud offer. It matters because the NCSC names it among tools used in recent attacks, its Docker image has over 90,000 pulls, and version 4.6.232 (2026-12-15) made traffic anonymous by default, removing the user agents and tokens several rules relied on. Defaults are defensible (loopback console, refusal of local targets, 10 req/s limit), yet it supports proxy rotation and public Interactsh callbacks. Judgment: hostile use mentioned by an A source without detail; traffic-signature detection has weakened.",
+    "source_ids": [
+      "SRC-AOF-UA-TRACKER-2026-12",
+      "SRC-DOCKERHUB-XALGORIX",
+      "SRC-GH-XALGORIX",
+      "SRC-GOPROXY-XALGORIX",
+      "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "xalgorix",
+    "exposure_slug": "xalgorix",
+    "tier": "B",
+    "malicious_use_evidence": "single-source"
+  },
+  {
+    "id": "TOOL-CYBERSTRIKE",
+    "type": "tool",
+    "name": "CyberStrike",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/CyberStrikeus/cyberstrike; license: AGPL-3.0-only (licença comercial disponível); languages: TypeScript. Dossier: data/tool-dossiers/cyberstrike.json (tier B).",
+    "first_seen": "2026-02",
+    "summary": "CyberStrike is a TypeScript terminal pentest agent forked from OpenCode that connects any LLM (150+ providers) to recon, exploitation and reporting, with its own browser (HackBrowser), traffic engine (Vortex), remote tool servers (Bolt) and a paid tier. It is not CyberStrikeAI: different code, licence, port and owners. Primary sources show no malicious use; there is only a handful of exposed consoles and strong markers in its modules' traffic. Judgment: name confusion is the most immediate analytic risk; criminal use is plausible but undemonstrated (roughly even chance, low confidence).",
+    "source_ids": [
+      "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+      "SRC-CYBERSTRIKE-REPO",
+      "SRC-CYBERSTRIKEAI-SRC-V181",
+      "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+      "SRC-NPM-CYBERSTRIKE-IO",
+      "SRC-OA-AGENT-CYBERSTRIKE",
+      "SRC-OA-AGENT-CYBERSTRIKEAI",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "cyberstrike",
+    "exposure_slug": "cyberstrike",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-AUTOCVE",
+    "type": "tool",
+    "name": "AutoCVE",
+    "kind": "code-audit-agent",
+    "origin": "Project repository https://github.com/larlarua/AutoCVE; license: AGPL-3.0; languages: Python, TypeScript. Dossier: data/tool-dossiers/autocve.json (tier B).",
+    "first_seen": "2026",
+    "summary": "AutoCVE is a Chinese web platform (AGPL-3.0, Python/TypeScript) where agents pick open-source projects, audit the code, verify the flaw in a sandbox and write a CVE-ready report. It does not touch online targets, so it generates no traffic to victims; its relevance to defenders is faster discovery of vulnerabilities in software they run, as the README claims 30 CVEs across 14 projects in a week. The production compose publishes the API on all interfaces, mounts the Docker socket and ships documented default database credentials, so an exposed console is a risk to its own operator. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-48765",
+      "SRC-GH-AUTOCVE",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "autocve",
+    "exposure_slug": "autocve",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-DECEPTICON",
+    "type": "tool",
+    "name": "Decepticon",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/BitterSecurity/Decepticon; license: Apache-2.0; languages: Python, Go, TypeScript, Rust. Dossier: data/tool-dossiers/decepticon.json (tier B).",
+    "first_seen": "2025",
+    "summary": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it.",
+    "source_ids": [
+      "SRC-DECEPTICON-REPO",
+      "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+      "SRC-OFFENSIVE-AGENCY-DECEPTICON",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-PYPI-DECEPTICON",
+      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+    ],
+    "dossier_slug": "decepticon",
+    "exposure_slug": "decepticon",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-AIDA",
+    "type": "tool",
+    "name": "AIDA (AI-Driven Security Assessment)",
+    "kind": "offensive-mcp-harness",
+    "origin": "Project repository https://github.com/Vasco0x4/AIDA; license: AGPL-3.0; languages: Python, JavaScript. Dossier: data/tool-dossiers/aida.json (tier B).",
+    "first_seen": "2026-01",
+    "summary": "AIDA is not an agent of its own: it is an MCP server, a prompt, a tool container and an engagement notebook that make Claude Code act as an autonomous pentester, with parallel sub-agents, shell, Python and an HTTP client with credential injection. For defenders, the key point is that target traffic carries no marker of its own, only the default signatures of wrapped tools, and the scope alert warns but does not block. Since v1.2.0 (2026-12-16) the dashboard is served over HTTPS on all interfaces on port 31337, although the README says not to expose it. There is no evidence of malicious use; the README lists real CVEs credited to using the tool.",
+    "source_ids": [
+      "SRC-GH-AIDA",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "aida",
+    "exposure_slug": "aida",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-BUGTRACEAI",
+    "type": "tool",
+    "name": "BugTraceAI",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/BugTraceAI/BugTraceAI; license: Apache-2.0; languages: Python. Dossier: data/tool-dossiers/bugtraceai.json (tier B).",
+    "summary": "BugTraceAI is an open, self-hosted web and API pentest suite with a multi-agent pipeline, a REST API, an MCP server and its own published model checkpoints. It matters to defenders because MCP clients can drive its scan API and public instances on port 8000 show up in the tracker. There is no evidence of malicious use; the project lists disclosed CVEs and conference talks, which points to research use. Judgement: exposed consoles are the main observable risk, not abuse.",
+    "source_ids": [
+      "SRC-GH-BUGTRACEAI",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "bugtraceai",
+    "exposure_slug": "bugtraceai",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-Z3R0",
+    "type": "tool",
+    "name": "Z3r0",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/yv1ing/Z3r0; license: MIT; languages: Python, TypeScript. Dossier: data/tool-dossiers/z3r0.json (tier B).",
+    "summary": "Z3r0 is an AI red-team workbench (React on FastAPI) where a lead agent hands work to specialists running tools in Docker sandboxes with managed egress. It matters because the project prompt treats requests as authorised and target traffic carries no marker of its own. There is no evidence of malicious use. Judgement: the observable risk is the exposed console, not campaigns.",
+    "source_ids": [
+      "SRC-GH-Z3R0",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-SGITF-AI-AGENTS"
+    ],
+    "dossier_slug": "z3r0",
+    "exposure_slug": "z3r0",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-ARTEX-CC",
+    "type": "tool",
+    "name": "ARTEX-CC",
+    "kind": "offensive-mcp-harness",
+    "origin": "Project repository https://github.com/SREsAreHumanToo/ARTEX-CC; license: AGPL-3.0-only (v0.1.0 a v0.3.0 saíram com arquivo MIT por erro; o projeto diz que valem como AGPL); languages: Go, TypeScript. Dossier: data/tool-dossiers/artex-cc.json (tier B).",
+    "first_seen": "2026-11-21",
+    "summary": "ARTEX-CC is an open-source MCP server (Go, AGPL-3.0) that gives a coding assistant, typically Claude Code on an ordinary subscription, the tools and memory of a penetration test: asset and exploration graphs, findings, credentials, coverage, recorded traffic and reporting. It reuses parts of ARTEX (proxy, egress governor, reporting, schema) but not its agent engine: reasoning comes from the client. No evidence of malicious use was found in the sources consulted, and internet exposure is minimal. It matters to defenders because it shows the ARTEX method moving into general-purpose assistants, without a dedicated API key and with few tool-specific traces at the target.",
+    "source_ids": [
+      "SRC-ARTEXCC-HARDENING-2026-12",
+      "SRC-CVEORG-CVE-2026-151911",
+      "SRC-GH-ARTEX-CC",
+      "SRC-GH-BAARAI-ARTEX",
+      "SRC-OA-AGENT-ARTEX-CC-2026-12",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "artex-cc",
+    "exposure_slug": "artex-cc",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-CHUFENG-AGENT-CORE",
+    "type": "tool",
+    "name": "Chufeng Agent Core",
+    "kind": "other",
+    "origin": "No public source repository. Dossier: data/tool-dossiers/chufeng-agent-core.json (tier C).",
+    "summary": "Chufeng Agent Core (also seen as SecForge Agent Core) is known only from exposed sign-in pages that present it as a local workspace for CTF, forensics and authorised pentesting. There is no public code, documentation or report. For defenders it is only a console fingerprint. Judgement: neither capability nor use can be assessed.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-SGITF-AI-AGENTS"
+    ],
+    "dossier_slug": "chufeng-agent-core",
+    "exposure_slug": "chufeng-agent-core",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-PENTESTSWARM",
+    "type": "tool",
+    "name": "Pentest-Swarm-AI",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/Armur-Ai/Pentest-Swarm-AI; license: AGPL-3.0; languages: Go, TypeScript. Dossier: data/tool-dossiers/pentestswarm.json (tier B).",
+    "summary": "Pentest-Swarm-AI is a Go agent swarm with an open AGPL edition and a hosted commercial version from Armur AI; it does recon, exploitation and verified PoCs. It matters because it also runs as an MCP server for AI CLIs and the README recommends local models to avoid provider refusals. There is no evidence of malicious use. Judgement: steering users to local models removes provider safety layers, though the project claims fail-closed scope.",
+    "source_ids": [
+      "SRC-GH-PENTEST-SWARM-AI",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "pentestswarm",
+    "exposure_slug": "pentestswarm",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-OPENHACK",
+    "type": "tool",
+    "name": "OpenHack",
+    "kind": "code-audit-agent",
+    "origin": "Project repository https://github.com/openhackai/OpenHack; license: AGPL-3.0-only (v2.0.0 e anteriores sob MIT); languages: TypeScript (Bun), Python (motor de pentest em contêiner). Dossier: data/tool-dossiers/openhack.json (tier B).",
+    "summary": "OpenHack is a local AI scanner that reviews source code and tests running web apps inside a Docker sandbox behind a scope proxy. For defenders the key point is that every pentest sends the X-OpenHack-Engagement header, which makes its traffic easy to recognise and block. The dashboard listens on loopback; public instances behind a CDN mean the user set up a tunnel or reverse proxy. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-OPENHACK",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "openhack",
+    "exposure_slug": "openhack",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-REDCELL",
+    "type": "tool",
+    "name": "REDCELL",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/martian56/redcell; license: MIT; languages: Python, TypeScript. Dossier: data/tool-dossiers/redcell.json (tier B).",
+    "summary": "REDCELL is a LangGraph and LiteLLM pentest framework that runs tools in a Kali container, catches reverse shells and pivots through a chisel reverse SOCKS tunnel, plus ngrok tunnels. It is among the closest to post-exploitation and C2 in this set. Scope is enforced in code, but an empty scope means no restriction, and the docs ship default credentials. There is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-REDCELL",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-SGITF-AI-AGENTS"
+    ],
+    "dossier_slug": "redcell",
+    "exposure_slug": "redcell",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-VULNERATOR-AI",
+    "type": "tool",
+    "name": "Vulnerator AI",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/irraz/vulnerator-ai; license: MIT; languages: Python. Dossier: data/tool-dossiers/vulnerator-ai.json (tier B).",
+    "summary": "Vulnerator AI runs Nous Research's Hermes Agent in an OODA loop that drives a Kali container over MCP, with a Playwright browser, a Caido proxy and a web GUI on port 9100. Its own docs say there is no scope gate, consent or audit by default. There is no evidence of malicious use. The history shows a short spike of instances whose cause is unknown.",
+    "source_ids": [
+      "SRC-GH-VULNERATOR-AI",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "vulnerator-ai",
+    "exposure_slug": "vulnerator-ai",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-AIRECON",
+    "type": "tool",
+    "name": "AIRecon",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/pikpikcu/airecon; license: MIT; languages: Python. Dossier: data/tool-dossiers/airecon.json (tier B).",
+    "summary": "AIRecon is a TUI pentest agent that uses any OpenAI-compatible gateway, including a fully offline local model, over a Kali sandbox, a browser and Caido. It keeps persistent per-target memory, including WAF bypasses, and post-exploitation skills per the tracker. The scope allowlist ships empty, meaning no restriction. What shows online is its SearXNG instance 'AIRecon Search', not the agent; there is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-GH-AIRECON",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-SGITF-AI-AGENTS"
+    ],
+    "dossier_slug": "airecon",
+    "exposure_slug": "airecon",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-AISCAN-N",
+    "type": "tool",
+    "name": "AiScan-N",
+    "kind": "other",
+    "origin": "Project repository https://github.com/SecNN/AiScan-N; license: proprietária; languages: desconhecida (binários). Dossier: data/tool-dossiers/aiscan-n.json (tier C).",
+    "summary": "AiScan-N is a closed-source AI security and operations assistant shipped as binaries. A chat agent drives fscan, nmap, sqlmap and dirsearch, controls hosts over SSH or a terminal agent, Android and iOS, exposes its own MCP server and can use the vendor's model API. The web console listens on port 20000. There is no evidence of malicious use; without source, capability is known only from the README.",
+    "source_ids": [
+      "SRC-GH-AISCAN-N",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-SGITF-AI-AGENTS"
+    ],
+    "dossier_slug": "aiscan-n",
+    "exposure_slug": "aiscan-n",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-HEIMDALL",
+    "type": "tool",
+    "name": "Heimdall",
+    "kind": "other",
+    "origin": "Project repository https://github.com/QiantangCredit/heimdall-agent; license: MIT; languages: TypeScript. Dossier: data/tool-dossiers/heimdall.json (tier B).",
+    "summary": "Heimdall (heimdall-agent) is an autonomous agent framework for CTF and authorised labs, with an executor and an observer in two loops, that ranked near the top of AI CTF leaderboards. The current version has no login and the project says to bind only to 127.0.0.1:8700; a public instance means an unauthenticated console. There is no evidence of malicious use. The name collides with a common homelab dashboard, so only the combined markers confirm.",
+    "source_ids": [
+      "SRC-GH-HEIMDALL-AGENT",
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "heimdall",
+    "exposure_slug": "heimdall",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-LUAN1AOAGENT",
+    "type": "tool",
+    "name": "LuaN1aoAgent",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/SanMuzZzZz/LuaN1aoAgent; license: AGPL-3.0; languages: TypeScript, Go. Dossier: data/tool-dossiers/luan1aoagent.json (tier B).",
+    "first_seen": "2025-12",
+    "summary": "LuaN1aoAgent is a Chinese autonomous pentest framework with planner, executor and observer roles and an evidence graph; v2 is a TypeScript rewrite. Executors run in a container behind an interception proxy and can reach remote networks through an SSH jump or a chisel reverse tunnel. Its console uses port 8787, the same as the ARTEX family, so fingerprint collisions need care. No evidence of malicious use; Shadowserver scans for it daily and sees few instances.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-LUAN1AOAGENT",
+      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+    ],
+    "dossier_slug": "luan1aoagent",
+    "exposure_slug": "luan1aoagent",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-MUTEKI",
+    "type": "tool",
+    "name": "Muteki",
+    "kind": "other",
+    "origin": "Project repository https://github.com/FishCodeTech/muteki; license: AGPL-3.0; languages: Rust, TypeScript. Dossier: data/tool-dossiers/muteki.json (tier B).",
+    "first_seen": "2026-06",
+    "summary": "Muteki is a Rust/TypeScript control plane that runs a swarm of coding agents (Claude Code, Codex, Cursor and others) on pentest, bug-bounty and CTF workflows. Workers run in containers with the assistants' permission prompts lifted, and bug-bounty egress goes through a policy gateway the operator writes. For defenders the best signal is host-side: coding agents launched with permission-skipping flags. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-MUTEKI"
+    ],
+    "dossier_slug": "muteki",
+    "exposure_slug": "muteki",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-NEUROSPLOIT",
+    "type": "tool",
+    "name": "NeuroSploit",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/JoasASantos/NeuroSploit; license: MIT; languages: Rust, JavaScript. Dossier: data/tool-dossiers/neurosploit.json (tier B).",
+    "first_seen": "2025-08",
+    "summary": "NeuroSploit is a Rust harness with hundreds of specialist agents, a second-model vote, its own out-of-band listener and opt-in C2, web-shell, phishing and persistence modules. It signs requests by default (name in the User-Agent plus a dedicated header), but since 2026-12-05 an evasion mode drops the header and sends a Chrome 125 UA; its prompt already says to switch UA when a WAF blocks. Among the most complete of this group for post-exploitation. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-NEUROSPLOIT"
+    ],
+    "dossier_slug": "neurosploit",
+    "exposure_slug": "neurosploit",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-NYXSTRIKE",
+    "type": "tool",
+    "name": "NyxStrike",
+    "kind": "offensive-mcp-harness",
+    "origin": "Project repository https://github.com/CommonHuman-Lab/nyxstrike; license: AGPL-3.0 (licença comercial sob consulta); languages: Python, TypeScript. Dossier: data/tool-dossiers/nyxstrike.json (tier B).",
+    "first_seen": "2025-07",
+    "summary": "NyxStrike derives from HexStrike AI: its history starts with HexStrike commits, and it keeps the API server exposing about 200 offensive tools to any MCP client, adding a React UI, a decision engine and an evidence chain. Its compose file publishes port 8888 on all interfaces, which invites accidental exposure. HexStrike's reported abuse (Check Point) does not carry over automatically; there is no evidence of malicious use of this derivative.",
+    "source_ids": [
+      "SRC-CHECKPOINT-HEXSTRIKE-2025",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-NYXSTRIKE"
+    ],
+    "dossier_slug": "nyxstrike",
+    "exposure_slug": "nyxstrike",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-SAPPER-V2",
+    "type": "tool",
+    "name": "sapper-v2",
+    "kind": "other",
+    "origin": "Project repository https://github.com/N1nEmAn/sapper-v2; license: MIT (com DISCLAIMER); languages: Shell, Python. Dossier: data/tool-dossiers/sapper-v2.json (tier B).",
+    "first_seen": "2026",
+    "summary": "sapper-v2 is a kit of templates, scripts and a skill that makes several coding-agent sessions (Claude Code, Codex, DeepSeek and others) work together over a shared engagement-fact graph. Its author reports winning an automated-attack contest qualifier with eight hours unattended. It has no target-side signature; the tracker only sees the graph board. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-SAPPER-V2"
+    ],
+    "dossier_slug": "sapper-v2",
+    "exposure_slug": "sapper-v2",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-T3MP3ST",
+    "type": "tool",
+    "name": "T3MP3ST",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/elder-plinius/T3MP3ST; license: AGPL-3.0; languages: TypeScript. Dossier: data/tool-dossiers/t3mp3st.json (tier B).",
+    "first_seen": "2026",
+    "summary": "T3MP3ST is a TypeScript multi-agent red-teaming platform with an API and a 'War Room' UI on port 3333, plus JavaScript-analysis, OSINT and threat-feed modules. Active commands need an approval receipt from its scope guard; the API binds to loopback by default and can use locally installed coding agents as a keyless backbone. Requests identify the tool in the User-Agent. Shadowserver scans for it; there is no evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-T3MP3ST",
+      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+    ],
+    "dossier_slug": "t3mp3st",
+    "exposure_slug": "t3mp3st",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-WORMXGPT",
+    "type": "tool",
+    "name": "WormXGPT",
+    "kind": "other",
+    "origin": "Project repository https://github.com/gaur-avvv/wormxgpt; license: divergente: README diz AGPL-3.0; rastreador registra Apache-2.0; languages: TypeScript. Dossier: data/tool-dossiers/wormxgpt.json (tier B).",
+    "first_seen": "2026-01",
+    "summary": "WormXGPT (gaur-avvv/wormxgpt) is a React web terminal and CLI agent over dozens of commercial, free and local LLM providers, with its own MCP server and a remote MCP catalogue. It uses the 'WormGPT' brand, calls itself 'no limits, no filters' and offers rental through messengers, but it is not the 2023 criminal WormGPT service nor the WormGPT 4 Unit 42 described: it has no model of its own and no source links them. The name alone does not prove intent; the risk is marketing to users seeking guardrail-free access, plus 'zero-trace' deletion features. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-NPM-WORMXGPT",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-WORMXGPT",
+      "SRC-SOCRADAR-INC-GENTLEMEN-AI",
+      "SRC-UNIT42-MALICIOUS-LLMS-2025"
+    ],
+    "dossier_slug": "wormxgpt",
+    "exposure_slug": "wormxgpt",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-AGENTICPENTEST",
+    "type": "tool",
+    "name": "AgenticPentest",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/AaronCaiii/AgenticPentest; license: MIT; languages: JavaScript. Dossier: data/tool-dossiers/agenticpentest.json (tier B).",
+    "first_seen": "2026-11",
+    "summary": "AgenticPentest is a Chinese red-team workbench where a leader agent and eleven specialists test web, API, Active Directory, cloud, mobile and WeChat mini-programs, with about a hundred tools drivable over MCP. It has a C2 servers module (SSH sessions, reverse listeners, a Behinder/Godzilla-compatible web-shell client) and a proxy pool that rotates exits on WAF blocks and can create exits at fifteen cloud providers. Shipped mainly as a Docker image with thousands of pulls; console on loopback by default. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-DOCKERHUB-AGENTICPENTEST",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-AGENTICPENTEST"
+    ],
+    "dossier_slug": "agenticpentest",
+    "exposure_slug": "agenticpentest",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-BUG-BOUNTY-PLATFORM",
+    "type": "tool",
+    "name": "Bug Bounty Platform",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/AlexHash847/bug-bounty-platform; license: MIT (segundo o rastreador); languages: Python. Dossier: data/tool-dossiers/bug-bounty-platform.json (tier C).",
+    "summary": "Bug Bounty Platform is a local bug-bounty workbench with nine agents, a scope controller and owner approval for active requests, driven by OpenAI-compatible models (DeepSeek by default). Per the tracker, code was published on 2026-12-12 with a Russian panel, and the only panel seen online ran before publication. An automatic envelope can approve up to 200 requests a day per program. Knowledge limited to the tracker; no evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "bug-bounty-platform",
+    "exposure_slug": "bug-bounty-platform",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-JIUTOUNIAO",
+    "type": "tool",
+    "name": "Jiutouniao",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/shihao101/jiutouniao; license: MIT; languages: Python, Go, Vue. Dossier: data/tool-dossiers/jiutouniao.json (tier C).",
+    "first_seen": "2026-11",
+    "summary": "Jiutouniao (九头鸟) is a Chinese platform that runs a pentest in eight phases with a lead agent and phase agents, using sqlmap, nuclei, nmap, ffuf, Metasploit, hydra and Impacket. Since v7.1.0 an automatic arbiter approves risky actions by default, although the docs promise human approval. The repository and every public repo of the account were withdrawn around 2026-12-10; installed copies keep working. No instance seen online; no evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ],
+    "dossier_slug": "jiutouniao",
+    "exposure_slug": "jiutouniao",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-OCELLUS",
+    "type": "tool",
+    "name": "Ocellus",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/ccobcode/ocellus; license: AGPL-3.0; languages: Go, TypeScript, Python. Dossier: data/tool-dossiers/ocellus.json (tier B).",
+    "summary": "Ocellus is a Go platform where seven AI roles map an organisation, run 42 ready-made exploit modules, harvest passwords, keys and connection strings on compromised servers and reuse them to move up to eight hops inward. Per the tracker, every discovered domain or address joins the scope without approval, and scan nodes install with a non-admin one-liner, run detached and hold a long WebSocket tunnel to the console. It is the most aggressive post-exploitation profile in this batch; published 2026-12-15, no instance seen, no evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-OCELLUS"
+    ],
+    "dossier_slug": "ocellus",
+    "exposure_slug": "ocellus",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-OPEN-KRITT",
+    "type": "tool",
+    "name": "open-kritt",
+    "kind": "code-audit-agent",
+    "origin": "Project repository https://github.com/Kritt-ai/open-kritt; license: AGPL-3.0; languages: JavaScript, Python. Dossier: data/tool-dossiers/open-kritt.json (tier B).",
+    "first_seen": "2026-07",
+    "summary": "open-kritt is a self-hosted platform where agents propose and validate vulnerabilities in source code and build proofs of concept; it does not attack running systems. For defenders the impact is indirect: it shortens the time from a release to a working exploit. Ports bind to loopback by default; an exposed console holds findings on the analysed code. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-OPEN-KRITT"
+    ],
+    "dossier_slug": "open-kritt",
+    "exposure_slug": "open-kritt",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-PENTESTCODE",
+    "type": "tool",
+    "name": "PentestCode",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/s0ld13rr/pentestcode; license: MIT; languages: TypeScript. Dossier: data/tool-dossiers/pentestcode.json (tier B).",
+    "first_seen": "2026-07",
+    "summary": "PentestCode (s0ld13rr/pentestcode) is a hard fork of OpenCode with a lead agent and parallel specialists aimed at internal networks and Active Directory: its documented chain runs from a port scan to AS-REP roasting, spraying each credential over SMB, WinRM, LDAP and RDP, and dumping SAM/LSA/DPAPI. It has no network signature of its own; the signal is behavioural. Shadowserver's ~600-instance 'PentestCode' is a distinct homonymous project (Arpitpm23/pentestcode); do not add the counts. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-NPM-PENTESTCODE-AI",
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-PENTESTCODE",
+      "SRC-REPO-PENTESTCODE-ARPITPM23",
+      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+    ],
+    "dossier_slug": "pentestcode",
+    "exposure_slug": "pentestcode",
+    "tier": "B",
+    "malicious_use_evidence": "not-found"
   }
 ]

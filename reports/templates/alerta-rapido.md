@@ -8,7 +8,15 @@ title: "Alerta: <produto ou caso> · AAAA-MM-DD"
 
 <div class="injected" markdown="1">
 Para o que não pode esperar a edição semanal: entrada nova no KEV de software de IA, exploração em massa, pacote malicioso em circulação. Uma página, publicada no mesmo dia. Vira item da edição semanal seguinte.
+
+Não comece do zero: `python scripts/build_product_lines.py flash VULN-… --date AAAA-MM-DD` gera o alerta a partir do registro (vulnerabilidade, incidente ou campanha) em `reports/flash/`, com fontes, detecções, controles e os julgamentos já publicados sobre o caso. Revise e complete só o que o registro não tem.
 </div>
+
+**Consumidor:** quem precisa agir (SOC, gestão de vulnerabilidades, dono do sistema)  
+**Decisão apoiada:** corrigir, isolar, caçar ou rotacionar hoje  
+**PIR atendidas:** `PIR-…`
+
+> Probabilidade em termos do ICD 203 (quase sem chance 01-05% … quase certo 95-99%) e confiança (baixa, moderada, alta) separadas.
 
 <div class="bluf" markdown="1">
 O que aconteceu, quem precisa agir e o que fazer nas próximas 24 horas.
@@ -40,6 +48,13 @@ Como conferir versão e exposição, em comandos de leitura.
 
 | Tipo | Valor (desarmado) | Tier | Válido até | Fonte |
 |---|---|---|---|---|
+
+## 5b. Julgamentos
+
+| Julgamento | Probabilidade (ICD 203 e faixa) | Confiança | Origem |
+|---|---|---|---|
+
+Só julgamentos já publicados (data/predictions.json, dossiês, Diamond Model). Sem julgamento, escreva que o alerta relata fatos.
 
 ## 6. Brasil e América Latina
 Evidência regional, ou a frase padrão de ausência.

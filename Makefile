@@ -52,6 +52,7 @@ maturity:
 	python3 scripts/detection_maturity.py
 
 stix:
+	python3 scripts/ioc_lifecycle.py
 	python3 scripts/export_stix.py
 	python3 scripts/build_misp_feed.py
 
@@ -66,6 +67,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_release_notes.py --check
 	python3 scripts/cti_model.py --check
 	python3 scripts/detection_maturity.py --check
+	python3 scripts/ioc_lifecycle.py --check
 	python3 scripts/export_stix.py --check
 	python3 scripts/build_wazuh.py --check
 	python3 scripts/assign_ids.py --check
@@ -75,6 +77,13 @@ check: lint test validate audit sigma
 	python3 scripts/build_integrations.py --check
 	python3 scripts/build_tool_dossiers.py --check
 	python3 scripts/build_explorer_data.py --check
+	python3 scripts/check_tool_registry.py
+	python3 scripts/regions.py --check
+	python3 scripts/build_panorama.py --check
+	python3 scripts/link_actor_incidents.py --check
+	python3 scripts/calibration.py --check
+	python3 scripts/data_quality.py --check
+	python3 scripts/build_product_lines.py --check
 
 navigator:
 	python3 scripts/build_navigator.py

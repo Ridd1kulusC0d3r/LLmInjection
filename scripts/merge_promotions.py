@@ -36,6 +36,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import regions  # noqa: E402
 import tradecraft  # noqa: E402
 from common import DATA, load_data, write_json  # noqa: E402
 
@@ -152,7 +153,7 @@ class Merger:
             rec = {"id": new, "type": "actor", "name": a["name"], "aliases": a.get("aliases", []), "nexus": a.get("nexus") or "Not stated in report",
                    "ai_role": [r for r in a.get("ai_role", []) if r in AI_ROLES] or ["offensive-enabler"], "confidence": a["confidence"]}
             if a.get("regions"):
-                rec["regions"] = a["regions"]
+                rec["regions"] = list(dict.fromkeys(regions.normalise(x) for x in a["regions"]))
             rec.update({"summary": a["summary"], "last_verified": "2026-11-10",
                         "sources": [{"title": x["title"], "publisher": x["publisher"], "grade": x.get("grade") if x.get("grade") in GRADES else "C", "url": x["url"]} for x in srcs]})
             self.d["actors"].append(rec)
@@ -179,7 +180,7 @@ class Merger:
                     if date(r.get(f)):
                         rec[f] = date(r.get(f))
                 if r.get("regions"):
-                    rec["regions"] = r["regions"]
+                    rec["regions"] = list(dict.fromkeys(regions.normalise(x) for x in r["regions"]))
                 rec.update({"summary": r["summary"], "source_ids": srcs})
                 if kind == "incidents" and date(r.get("reported")):
                     rec["reported"] = date(r.get("reported"))

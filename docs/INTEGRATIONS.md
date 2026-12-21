@@ -15,7 +15,7 @@ Enable the feed, then fetch and store all feed data.
 
 | Event | Attributes | Notes |
 |---|---|---|
-| IOCs of offensive agentic AI frameworks (ARTEX, Cairn, CyberStrikeAI) and their campaigns | `ip-dst`, `domain`, `sha256` | Same values as `exports/misp/llminjection-agentic-cti.json`. `to_ids` is off once an indicator has expired, so it can still be hunted but is not blocked. Each attribute carries a lifecycle tag and its source ID. |
+| IOCs of offensive agentic AI frameworks (ARTEX, Cairn, CyberStrikeAI) and their campaigns | `ip-dst`, `domain`, `sha256` | Same values as `exports/misp/llminjection-agentic-cti.json`. `to_ids` is true only for active indicators; an expired one stays in the event with `to_ids` false, so it can still be hunted but is not blocked. Each attribute carries `first_seen`, `last_seen`, a lifecycle tag (`active` or `expired`, rules in [IOC-LIFECYCLE.md](IOC-LIFECYCLE.md)) and its source ID. |
 | Vulnerabilities in AI software, exploited by AI agents or discovered by AI | `vulnerability` (one per CVE / GHSA / MAL id) | Each comment holds the record name, package, severity, AI relation and record ID. |
 
 Files: `manifest.json` (one entry per event), `hashes.csv` (MD5 of each attribute value, then the event UUID) and one `<uuid>.json` per event. They are built by `scripts/build_misp_feed.py`; `make check` fails if they are stale. UUIDs are deterministic, so updates replace events instead of duplicating them.
@@ -24,7 +24,7 @@ Files: `manifest.json` (one entry per event), `hashes.csv` (MD5 of each attribut
 
 | Platform | How |
 |---|---|
-| OpenCTI | Import `llminjection-stix.json` (STIX 2.1, identity and TLP:CLEAR marking) through Data › Import, or point the MISP feed connector at the URL above. |
+| OpenCTI | Import `llminjection-stix.json` (the single STIX 2.1 bundle: records, relationships and indicators) through Data › Import, or point the MISP feed connector at the URL above. Test procedure: [STIX-IMPORT-TEST.md](STIX-IMPORT-TEST.md). |
 | TheHive / Cortex | Use MISP as the bridge. |
 | SIEM / EDR | Sigma in `detections/sigma/`, Wazuh in `detections/wazuh/`, and the IOC CSV in `detections/iocs/` for watchlists. |
 | ATT&CK / ATLAS Navigator | `navigator/atlas-coverage.layer.json`. |

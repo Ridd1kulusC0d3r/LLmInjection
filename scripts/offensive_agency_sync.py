@@ -49,12 +49,22 @@ DOC = ROOT / "docs" / "EXPOSURE-OFFENSIVE-AGENCY.md"
 SOURCE_ID = "SRC-OFFENSIVE-AGENCY-TRACKER"
 UA = "LLmInjection-exposure-sync/1.0 (+https://github.com/Ridd1kulusC0d3r/LLmInjection)"
 
-# Tracker slug -> tool record in data/tools.json (None: the agent has no record in the graph yet).
+# Tracker slug -> tool record. data/tools.json is the master registry (its exposure_slug field); this static map is
+# only the fallback for a new agent the registry does not know yet (None: no record in the graph).
 TOOLS = {
     "artex": "TOOL-ARTEX", "cyberstrikeai": "TOOL-CYBERSTRIKEAI", "pentagi": "TOOL-PENTAGI", "cairn": "TOOL-CAIRN",
     "strix": "TOOL-STRIX", "hexstrike": "TOOL-HEXSTRIKE-AI", "redamon": None, "cyberstrike": None, "xalgorix": None,
     "bugtraceai": None, "pentestswarm": None, "hermes-agent": "TOOL-HERMES-AGENT",
 }
+def _registry() -> dict[str, str]:
+    try:
+        tools = json.loads((ROOT / "data" / "tools.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {t["exposure_slug"]: t["id"] for t in tools if t.get("exposure_slug")}
+
+
+TOOLS.update(_registry())
 # ARTEX lines and derivatives: the tracker counts these hosts as ARTEX (cluster pages, 2026-12-02)
 CLUSTERS = {
     "antifox": "TOOL-ANTIFOX", "bob-research-labs": None, "scopeweaver": "TOOL-ARTEX", "artex-ruoji6-basic": "TOOL-ARTEX",
