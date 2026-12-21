@@ -48,8 +48,8 @@ async function load(){
   await setLang(detectLang(),{persist:false});
   filtersFromHash(new URLSearchParams(location.hash.slice(1)));initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }
-/* graph-site.json leaves out node.data.id/type/name where they repeat the node itself; put them back. */
-function unpackGraph(g){if(g&&g.packed)for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}return g}
+/* graph-site.json leaves out node.data.id/type/name where they repeat the node itself and sends edges as rows; put them back. */
+function unpackGraph(g){if(g&&g.packed){for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}if(g.edge_cols){const c=g.edge_cols;g.edges=g.edges.map(r=>{const e={};c.forEach((k,i)=>{if(r[i]!==null)e[k]=r[i]});return e});delete g.edge_cols}}return g}
 /* ---------- lazy data: one fetch per file, shared by every page that needs it */
 const LAZY={
   eco:["ecosystem.json",d=>{state.eco=Array.isArray(d)?d:[];fillEcoFilters()}],

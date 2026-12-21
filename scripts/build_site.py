@@ -175,7 +175,7 @@ def report_views(out: Path, index: list[dict]) -> list[dict]:
 
 def site_graph(graph: dict) -> dict:
     """The copy the Explorer boots from: node.data drops id, type and name when they repeat the node's own id, type
-    and label (the browser puts them back, see unpackGraph in site/app.js). graph.json stays complete for downloads."""
+    and label, and edges are rows under edge_cols (the browser puts both back, see unpackGraph in site/app.js). graph.json stays complete for downloads."""
     nodes = []
     for n in graph["nodes"]:
         d = dict(n.get("data") or {})
@@ -185,7 +185,14 @@ def site_graph(graph: dict) -> dict:
             elif d[k] == v:
                 d.pop(k)
         nodes.append({**n, "data": d})
-    return {**graph, "nodes": nodes, "packed": True}
+    # Edges go as rows under one column list: the key names were a third of the edge bytes. A key an edge lacks is
+    # null in its row and stays absent after unpacking (no edge field is null in graph.json).
+    cols = sorted({k for e in graph["edges"] for k in e}, key=lambda k: (k not in EDGE_ORDER, EDGE_ORDER.index(k) if k in EDGE_ORDER else 0, k))
+    rows = [[e.get(k) for k in cols] for e in graph["edges"]]
+    return {**graph, "nodes": nodes, "edges": rows, "edge_cols": cols, "packed": True}
+
+
+EDGE_ORDER = ["id", "source", "target", "relationship", "confidence", "evidence_sources"]
 
 
 def main() -> int:
