@@ -36560,6 +36560,652 @@
       "description": "Legitimate agent with ordinary users, abused in intrusions: run with approvals off against Thailand's Ministry of Finance (Hunt.io), installed by the Carbonato botnet as a Telegram-controlled interface that hunts AI API keys (ThreatDown), and found on a retail card-theft operator's staging server (Gambit). Hunt the abuse signature, not the agent."
     },
     {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "created": "2020-05-01T00:00:00.000Z",
+      "modified": "2020-05-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Viper",
+      "x_llminjection_id": "TOOL-VIPER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Viper (FunnyWolf) is a closed-source red-team and C2 platform built on Metasploit, with a web console, 100+ post-exploitation modules, a built-in LLM agent and an MCP server that lets an external AI client run Meterpreter commands and Metasploit modules. It matters because it is free, ready-made C2 and the vendor documents how to hide the console from scanners. We found no public report of its use in an intrusion, and Brandefense says the same. Exposed consoles show deployment, not abuse, and one Hong Kong deployment dominates the count."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--47c7c804-eb8d-5961-9bcc-30ada6a4e890",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "DeepAudit",
+      "x_llminjection_id": "TOOL-DEEPAUDIT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "DeepAudit is an agent-based code-audit platform (orchestrator, recon, analysis and verification agents) that writes a proof of concept per finding and runs it in a Docker container. It is the renamed XCodeReviewer. The authors credit its closed edition with 49 CVEs and 6 GHSA advisories. The verification agent can send HTTP requests to a model-chosen URL with no address restriction, so it also touches live systems. We found no evidence of malicious use. The most concrete risk falls on whoever deploys it: an exposed console holding code, keys and PoCs, the Docker socket mounted into the backend, and public sign-up on by default."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--c9eff077-7686-51ae-939e-542045174ca1",
+      "created": "2026-04-19T00:00:00.000Z",
+      "modified": "2026-04-19T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "VulnClaw",
+      "x_llminjection_id": "TOOL-VULNCLAW",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "VulnClaw is a Python (MIT, public alpha) web pentest agent that turns a natural-language request into recon, discovery, exploitation and reporting across 13 LLM providers and MCP tools. It matters because its prompts assert every target is authorised, session scope is optional, and full_access mode runs shell and Python without confirmation. There is no public report of malicious use; exposed instances match on page title only, and their concentration at one hoster on a non-default port suggests few deployments rather than many. Judgment: a meaningful capability for opportunistic web attacks, with no evidence of hostile use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--20f2c62c-4934-5c34-99a3-f87766ba3646",
+      "created": "2025-12-01T00:00:00.000Z",
+      "modified": "2025-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "RedAmon",
+      "x_llminjection_id": "TOOL-REDAMON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "RedAmon is a self-hosted, multi-tenant AI pentest platform (MIT): a deterministic recon pipeline feeds a Neo4j graph and a LangGraph agent drives Metasploit, Hydra, Nuclei and a Kali shell, with reverse shells, parallel sub-agents and a 51-tool MCP server. It is one of the few tools in this group that A-grade sources (NCSC, Arctic Wolf) name among frameworks used in attacks, but neither ties a concrete incident or IOC to it. The project ships strong default guardrails (hard block on .gov/.mil/.edu/.int, rules of engagement, tool approval) that a hostile operator could disable or strip in a fork. Judgment: malicious use is plausible and has been mentioned, but remains undemonstrated in detail."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--019f2504-5643-54d0-abc4-6f8fbf77ed4b",
+      "created": "2026-09-01T00:00:00.000Z",
+      "modified": "2026-09-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "StrikeAgent AtkBrain-Flash",
+      "x_llminjection_id": "TOOL-STRIKEAGENT-ATKBRAIN",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "StrikeAgent AtkBrain-Flash is the open edition (AGPL-3.0) of a Chinese attack-graph pentest platform: a master agent plans, a servant agent runs rounds with up to four workers, and up to five campaigns run in parallel on imported target lists, on the Pi runtime with DeepSeek by default. It matters because its stated focus is the external perimeter, it has an optional proxy pool and built-in WAF bypass, and its scope filter refuses gov/edu/mil domains but does not check targets given as IPs. The team says a closed Pro edition runs on over a thousand authorised external environments. No public report of malicious use exists; frequent co-location with ARTEX on exposed consoles is the strongest signal and still only shows operators testing several tools."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+      "created": "2026-03-13T00:00:00.000Z",
+      "modified": "2026-03-13T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Xalgorix",
+      "x_llminjection_id": "TOOL-XALGORIX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Xalgorix is a Go AI pentester (Apache-2.0) with an embedded web console, a 22-phase methodology and an independent verifier that re-exploits each finding; it also has a commercial cloud offer. It matters because the NCSC names it among tools used in recent attacks, its Docker image has over 90,000 pulls, and version 4.6.232 (2026-12-15) made traffic anonymous by default, removing the user agents and tokens several rules relied on. Defaults are defensible (loopback console, refusal of local targets, 10 req/s limit), yet it supports proxy rotation and public Interactsh callbacks. Judgment: hostile use mentioned by an A source without detail; traffic-signature detection has weakened."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "created": "2026-02-01T00:00:00.000Z",
+      "modified": "2026-02-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CyberStrike",
+      "x_llminjection_id": "TOOL-CYBERSTRIKE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CyberStrike is a TypeScript terminal pentest agent forked from OpenCode that connects any LLM (150+ providers) to recon, exploitation and reporting, with its own browser (HackBrowser), traffic engine (Vortex), remote tool servers (Bolt) and a paid tier. It is not CyberStrikeAI: different code, licence, port and owners. Primary sources show no malicious use; there is only a handful of exposed consoles and strong markers in its modules' traffic. Judgment: name confusion is the most immediate analytic risk; criminal use is plausible but undemonstrated (roughly even chance, low confidence)."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--e07c36a9-6043-5472-9749-9d2d9dcd40af",
+      "created": "2026-01-01T00:00:00.000Z",
+      "modified": "2026-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AutoCVE",
+      "x_llminjection_id": "TOOL-AUTOCVE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "AutoCVE is a Chinese web platform (AGPL-3.0, Python/TypeScript) where agents pick open-source projects, audit the code, verify the flaw in a sandbox and write a CVE-ready report. It does not touch online targets, so it generates no traffic to victims; its relevance to defenders is faster discovery of vulnerabilities in software they run, as the README claims 30 CVEs across 14 projects in a week. The production compose publishes the API on all interfaces, mounts the Docker socket and ships documented default database credentials, so an exposed console is a risk to its own operator. No evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "created": "2025-01-01T00:00:00.000Z",
+      "modified": "2025-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Decepticon",
+      "x_llminjection_id": "TOOL-DECEPTICON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--90ab3a57-8370-5846-b031-ba5b784b0070",
+      "created": "2026-01-01T00:00:00.000Z",
+      "modified": "2026-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AIDA (AI-Driven Security Assessment)",
+      "x_llminjection_id": "TOOL-AIDA",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "AIDA is not an agent of its own: it is an MCP server, a prompt, a tool container and an engagement notebook that make Claude Code act as an autonomous pentester, with parallel sub-agents, shell, Python and an HTTP client with credential injection. For defenders, the key point is that target traffic carries no marker of its own, only the default signatures of wrapped tools, and the scope alert warns but does not block. Since v1.2.0 (2026-12-16) the dashboard is served over HTTPS on all interfaces on port 31337, although the README says not to expose it. There is no evidence of malicious use; the README lists real CVEs credited to using the tool."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--975df4ec-b9c8-547e-a2ee-46959cc0b71b",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "BugTraceAI",
+      "x_llminjection_id": "TOOL-BUGTRACEAI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "BugTraceAI is an open, self-hosted web and API pentest suite with a multi-agent pipeline, a REST API, an MCP server and its own published model checkpoints. It matters to defenders because MCP clients can drive its scan API and public instances on port 8000 show up in the tracker. There is no evidence of malicious use; the project lists disclosed CVEs and conference talks, which points to research use. Judgement: exposed consoles are the main observable risk, not abuse."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--347f815a-846b-56c5-9e48-55dbb9dc6cbb",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Z3r0",
+      "x_llminjection_id": "TOOL-Z3R0",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Z3r0 is an AI red-team workbench (React on FastAPI) where a lead agent hands work to specialists running tools in Docker sandboxes with managed egress. It matters because the project prompt treats requests as authorised and target traffic carries no marker of its own. There is no evidence of malicious use. Judgement: the observable risk is the exposed console, not campaigns."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+      "created": "2026-11-21T00:00:00.000Z",
+      "modified": "2026-11-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX-CC",
+      "x_llminjection_id": "TOOL-ARTEX-CC",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "ARTEX-CC is an open-source MCP server (Go, AGPL-3.0) that gives a coding assistant, typically Claude Code on an ordinary subscription, the tools and memory of a penetration test: asset and exploration graphs, findings, credentials, coverage, recorded traffic and reporting. It reuses parts of ARTEX (proxy, egress governor, reporting, schema) but not its agent engine: reasoning comes from the client. No evidence of malicious use was found in the sources consulted, and internet exposure is minimal. It matters to defenders because it shows the ARTEX method moving into general-purpose assistants, without a dedicated API key and with few tool-specific traces at the target."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--4b02a146-db7b-588d-8cbd-ab907d19c524",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Chufeng Agent Core",
+      "x_llminjection_id": "TOOL-CHUFENG-AGENT-CORE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Chufeng Agent Core (also seen as SecForge Agent Core) is known only from exposed sign-in pages that present it as a local workspace for CTF, forensics and authorised pentesting. There is no public code, documentation or report. For defenders it is only a console fingerprint. Judgement: neither capability nor use can be assessed."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--2b3d942c-cf3f-56b3-a52b-d4856a218699",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Pentest-Swarm-AI",
+      "x_llminjection_id": "TOOL-PENTESTSWARM",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Pentest-Swarm-AI is a Go agent swarm with an open AGPL edition and a hosted commercial version from Armur AI; it does recon, exploitation and verified PoCs. It matters because it also runs as an MCP server for AI CLIs and the README recommends local models to avoid provider refusals. There is no evidence of malicious use. Judgement: steering users to local models removes provider safety layers, though the project claims fail-closed scope."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--7beb6c8a-9340-5dae-b204-c9e64f483fe9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "OpenHack",
+      "x_llminjection_id": "TOOL-OPENHACK",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "OpenHack is a local AI scanner that reviews source code and tests running web apps inside a Docker sandbox behind a scope proxy. For defenders the key point is that every pentest sends the X-OpenHack-Engagement header, which makes its traffic easy to recognise and block. The dashboard listens on loopback; public instances behind a CDN mean the user set up a tunnel or reverse proxy. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--e5d02f28-e5d5-5214-8f83-55e5c3df8935",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "REDCELL",
+      "x_llminjection_id": "TOOL-REDCELL",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "REDCELL is a LangGraph and LiteLLM pentest framework that runs tools in a Kali container, catches reverse shells and pivots through a chisel reverse SOCKS tunnel, plus ngrok tunnels. It is among the closest to post-exploitation and C2 in this set. Scope is enforced in code, but an empty scope means no restriction, and the docs ship default credentials. There is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--e461e6ac-abcc-56dc-a505-d9c654a6e4a3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Vulnerator AI",
+      "x_llminjection_id": "TOOL-VULNERATOR-AI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Vulnerator AI runs Nous Research's Hermes Agent in an OODA loop that drives a Kali container over MCP, with a Playwright browser, a Caido proxy and a web GUI on port 9100. Its own docs say there is no scope gate, consent or audit by default. There is no evidence of malicious use. The history shows a short spike of instances whose cause is unknown."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--ae0eb3f0-be7d-5870-a2e0-7febe994cf70",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AIRecon",
+      "x_llminjection_id": "TOOL-AIRECON",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "AIRecon is a TUI pentest agent that uses any OpenAI-compatible gateway, including a fully offline local model, over a Kali sandbox, a browser and Caido. It keeps persistent per-target memory, including WAF bypasses, and post-exploitation skills per the tracker. The scope allowlist ships empty, meaning no restriction. What shows online is its SearXNG instance 'AIRecon Search', not the agent; there is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--179ebe13-e05a-5bb0-ac01-4bfc70f514a3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AiScan-N",
+      "x_llminjection_id": "TOOL-AISCAN-N",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "AiScan-N is a closed-source AI security and operations assistant shipped as binaries. A chat agent drives fscan, nmap, sqlmap and dirsearch, controls hosts over SSH or a terminal agent, Android and iOS, exposes its own MCP server and can use the vendor's model API. The web console listens on port 20000. There is no evidence of malicious use; without source, capability is known only from the README."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--94cf7446-f4c4-519f-a1ee-ac202f8eab27",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Heimdall",
+      "x_llminjection_id": "TOOL-HEIMDALL",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Heimdall (heimdall-agent) is an autonomous agent framework for CTF and authorised labs, with an executor and an observer in two loops, that ranked near the top of AI CTF leaderboards. The current version has no login and the project says to bind only to 127.0.0.1:8700; a public instance means an unauthenticated console. There is no evidence of malicious use. The name collides with a common homelab dashboard, so only the combined markers confirm."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--767c9475-abda-5c96-ba21-5f36247cdf6f",
+      "created": "2025-12-01T00:00:00.000Z",
+      "modified": "2025-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "LuaN1aoAgent",
+      "x_llminjection_id": "TOOL-LUAN1AOAGENT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "LuaN1aoAgent is a Chinese autonomous pentest framework with planner, executor and observer roles and an evidence graph; v2 is a TypeScript rewrite. Executors run in a container behind an interception proxy and can reach remote networks through an SSH jump or a chisel reverse tunnel. Its console uses port 8787, the same as the ARTEX family, so fingerprint collisions need care. No evidence of malicious use; Shadowserver scans for it daily and sees few instances."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--46bf7fe3-e288-58e3-8904-c7cdb91ad05d",
+      "created": "2026-06-01T00:00:00.000Z",
+      "modified": "2026-06-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Muteki",
+      "x_llminjection_id": "TOOL-MUTEKI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Muteki is a Rust/TypeScript control plane that runs a swarm of coding agents (Claude Code, Codex, Cursor and others) on pentest, bug-bounty and CTF workflows. Workers run in containers with the assistants' permission prompts lifted, and bug-bounty egress goes through a policy gateway the operator writes. For defenders the best signal is host-side: coding agents launched with permission-skipping flags. No evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--e555fe0e-705b-5895-b6ad-8f9d8346665e",
+      "created": "2025-08-01T00:00:00.000Z",
+      "modified": "2025-08-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NeuroSploit",
+      "x_llminjection_id": "TOOL-NEUROSPLOIT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "NeuroSploit is a Rust harness with hundreds of specialist agents, a second-model vote, its own out-of-band listener and opt-in C2, web-shell, phishing and persistence modules. It signs requests by default (name in the User-Agent plus a dedicated header), but since 2026-12-05 an evasion mode drops the header and sends a Chrome 125 UA; its prompt already says to switch UA when a WAF blocks. Among the most complete of this group for post-exploitation. No evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--6c2e314f-93f2-5d38-8486-24f450b19f65",
+      "created": "2025-07-01T00:00:00.000Z",
+      "modified": "2025-07-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NyxStrike",
+      "x_llminjection_id": "TOOL-NYXSTRIKE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "NyxStrike derives from HexStrike AI: its history starts with HexStrike commits, and it keeps the API server exposing about 200 offensive tools to any MCP client, adding a React UI, a decision engine and an evidence chain. Its compose file publishes port 8888 on all interfaces, which invites accidental exposure. HexStrike's reported abuse (Check Point) does not carry over automatically; there is no evidence of malicious use of this derivative."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--aed13ac4-a932-5caa-93f1-103eea2a72e9",
+      "created": "2026-01-01T00:00:00.000Z",
+      "modified": "2026-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "sapper-v2",
+      "x_llminjection_id": "TOOL-SAPPER-V2",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "sapper-v2 is a kit of templates, scripts and a skill that makes several coding-agent sessions (Claude Code, Codex, DeepSeek and others) work together over a shared engagement-fact graph. Its author reports winning an automated-attack contest qualifier with eight hours unattended. It has no target-side signature; the tracker only sees the graph board. No evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--56f82641-2dd8-59ea-b704-301cd79269c9",
+      "created": "2026-01-01T00:00:00.000Z",
+      "modified": "2026-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "T3MP3ST",
+      "x_llminjection_id": "TOOL-T3MP3ST",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "T3MP3ST is a TypeScript multi-agent red-teaming platform with an API and a 'War Room' UI on port 3333, plus JavaScript-analysis, OSINT and threat-feed modules. Active commands need an approval receipt from its scope guard; the API binds to loopback by default and can use locally installed coding agents as a keyless backbone. Requests identify the tool in the User-Agent. Shadowserver scans for it; there is no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--bd2ff639-ed76-511a-a2ab-5dcdf5d52f60",
+      "created": "2026-01-01T00:00:00.000Z",
+      "modified": "2026-01-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "WormXGPT",
+      "x_llminjection_id": "TOOL-WORMXGPT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "WormXGPT (gaur-avvv/wormxgpt) is a React web terminal and CLI agent over dozens of commercial, free and local LLM providers, with its own MCP server and a remote MCP catalogue. It uses the 'WormGPT' brand, calls itself 'no limits, no filters' and offers rental through messengers, but it is not the 2023 criminal WormGPT service nor the WormGPT 4 Unit 42 described: it has no model of its own and no source links them. The name alone does not prove intent; the risk is marketing to users seeking guardrail-free access, plus 'zero-trace' deletion features. No evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--5b7fb598-946f-5a39-a96d-37e5bf580c71",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AgenticPentest",
+      "x_llminjection_id": "TOOL-AGENTICPENTEST",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "AgenticPentest is a Chinese red-team workbench where a leader agent and eleven specialists test web, API, Active Directory, cloud, mobile and WeChat mini-programs, with about a hundred tools drivable over MCP. It has a C2 servers module (SSH sessions, reverse listeners, a Behinder/Godzilla-compatible web-shell client) and a proxy pool that rotates exits on WAF blocks and can create exits at fifteen cloud providers. Shipped mainly as a Docker image with thousands of pulls; console on loopback by default. No evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--5b6e11f5-02ea-53bf-85be-36e54a8b6590",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Bug Bounty Platform",
+      "x_llminjection_id": "TOOL-BUG-BOUNTY-PLATFORM",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Bug Bounty Platform is a local bug-bounty workbench with nine agents, a scope controller and owner approval for active requests, driven by OpenAI-compatible models (DeepSeek by default). Per the tracker, code was published on 2026-12-12 with a Russian panel, and the only panel seen online ran before publication. An automatic envelope can approve up to 200 requests a day per program. Knowledge limited to the tracker; no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--402847fd-a32d-599c-a815-5548d5df96fa",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Jiutouniao",
+      "x_llminjection_id": "TOOL-JIUTOUNIAO",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Jiutouniao (九头鸟) is a Chinese platform that runs a pentest in eight phases with a lead agent and phase agents, using sqlmap, nuclei, nmap, ffuf, Metasploit, hydra and Impacket. Since v7.1.0 an automatic arbiter approves risky actions by default, although the docs promise human approval. The repository and every public repo of the account were withdrawn around 2026-12-10; installed copies keep working. No instance seen online; no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--916c32e5-3591-50ec-9f41-190705263212",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Ocellus",
+      "x_llminjection_id": "TOOL-OCELLUS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Ocellus is a Go platform where seven AI roles map an organisation, run 42 ready-made exploit modules, harvest passwords, keys and connection strings on compromised servers and reuse them to move up to eight hops inward. Per the tracker, every discovered domain or address joins the scope without approval, and scan nodes install with a non-admin one-liner, run detached and hold a long WebSocket tunnel to the console. It is the most aggressive post-exploitation profile in this batch; published 2026-12-15, no instance seen, no evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--59c1bfee-4246-519a-9f76-e8ac4c97a151",
+      "created": "2026-07-01T00:00:00.000Z",
+      "modified": "2026-07-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "open-kritt",
+      "x_llminjection_id": "TOOL-OPEN-KRITT",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "open-kritt is a self-hosted platform where agents propose and validate vulnerabilities in source code and build proofs of concept; it does not attack running systems. For defenders the impact is indirect: it shortens the time from a release to a working exploit. Ports bind to loopback by default; an exposed console holds findings on the analysed code. No evidence of malicious use."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--8a971082-bb33-5984-9706-24e0281972a2",
+      "created": "2026-07-01T00:00:00.000Z",
+      "modified": "2026-07-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "PentestCode",
+      "x_llminjection_id": "TOOL-PENTESTCODE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "PentestCode (s0ld13rr/pentestcode) is a hard fork of OpenCode with a lead agent and parallel specialists aimed at internal networks and Active Directory: its documented chain runs from a port scan to AS-REP roasting, spraying each credential over SMB, WinRM, LDAP and RDP, and dumping SAM/LSA/DPAPI. It has no network signature of its own; the signal is behavioural. Shadowserver's ~600-instance 'PentestCode' is a distinct homonymous project (Arpitpm23/pentestcode); do not add the counts. No evidence of malicious use."
+    },
+    {
       "type": "relationship",
       "spec_version": "2.1",
       "id": "relationship--5e5c5988-ed2e-55f1-a715-01ec3b541b9a",
@@ -72701,6 +73347,2400 @@
       }
     },
     {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1e532eb2-bde6-5083-abd2-ed68ae5ca726",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--dd9c0976-82b8-5c2b-943e-8309aad89f43",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1722",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8e4f90da-23f3-59b8-b895-2c4b379a6cbc",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--ec1c1bd2-cf91-5a4b-8b2d-67a0ab2a3953",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1723",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fa74cf87-584b-5d0c-8e93-11b47b550571",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--0eef9b27-97fa-5b5d-8fe2-1b17f70ebc87",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1724",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d112c9d4-9d14-5298-8d8a-d4cef7236c9a",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--59867bf9-6285-5046-86d6-9c6700dd3c1d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1725",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cc293c97-f5e7-5b64-97e8-58feaed1a611",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--494086f2-2888-57a6-8b41-8c87c142a122",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1726",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a2c47620-1341-5613-bc8a-ceee6fb32d94",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--8bb20c95-b8b2-5671-bdb4-9f3c5a983dfa",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1727",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bacf4d5d-99e5-5094-97f7-6bdf8f2d84e3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--fff68964-2ec6-5ac2-ac4d-d8b0a7dda145",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1728",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9567f228-422e-5676-aac1-1ee120a5aa06",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1729",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--553c7b47-8671-512d-90e5-0185ce6bcd1e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+      "target_ref": "x-llminjection-source--b8b026b4-28bc-5693-996f-79259f40854f",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1730",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f017df8d-ef86-552a-9af1-57ac4ec9b731",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--47c7c804-eb8d-5961-9bcc-30ada6a4e890",
+      "target_ref": "x-llminjection-source--fd60e038-efc4-5e8d-8000-c790da5ba199",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1731",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8c1e90c0-267e-50b1-812d-107a9eb595ac",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--47c7c804-eb8d-5961-9bcc-30ada6a4e890",
+      "target_ref": "x-llminjection-source--9d73eddb-4438-500b-9f11-bb916598dac6",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1732",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--33d2e3c1-22e7-5715-85fb-765416424c45",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--47c7c804-eb8d-5961-9bcc-30ada6a4e890",
+      "target_ref": "x-llminjection-source--e5a33117-f9b7-5998-89d2-f300a3f19a51",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1733",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--216aa538-8c47-52b8-9129-023abb5bbe66",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--47c7c804-eb8d-5961-9bcc-30ada6a4e890",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1734",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bfd3a285-f029-519d-8cd3-fcbdf1ed439b",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--c9eff077-7686-51ae-939e-542045174ca1",
+      "target_ref": "x-llminjection-source--77ded284-1d4b-5e48-8246-361fb9c3778b",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1735",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--40b0cdd8-c4ad-592c-83ff-1124914d608f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--c9eff077-7686-51ae-939e-542045174ca1",
+      "target_ref": "x-llminjection-source--1366003f-abc5-5d99-afbe-8095188d230e",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1736",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4903b156-a49e-515a-872b-cf715d49cfdf",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--c9eff077-7686-51ae-939e-542045174ca1",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1737",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c70bd06e-44e5-582a-aa6b-a91b95c5b579",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--c9eff077-7686-51ae-939e-542045174ca1",
+      "target_ref": "x-llminjection-source--a111a717-3426-5826-b403-d7641aca8471",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1738",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--96ae790d-fff0-5888-bc3b-bd98d4d58fb2",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--20f2c62c-4934-5c34-99a3-f87766ba3646",
+      "target_ref": "x-llminjection-source--77ded284-1d4b-5e48-8246-361fb9c3778b",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1739",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4afa33b8-6a71-58be-8b19-9de811a3c65b",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--20f2c62c-4934-5c34-99a3-f87766ba3646",
+      "target_ref": "x-llminjection-source--61fa91ca-9480-5152-a03f-66c578d50433",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1740",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8c4d9e5b-1d8c-52d2-80b1-4b3fe0b0e514",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--20f2c62c-4934-5c34-99a3-f87766ba3646",
+      "target_ref": "x-llminjection-source--db151ce3-d51c-5e92-aa6f-f51f9368d9b6",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1741",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5c4535b3-4b5a-5d2c-a2a8-b1c57391e2e4",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--20f2c62c-4934-5c34-99a3-f87766ba3646",
+      "target_ref": "x-llminjection-source--fe167e51-d809-5f19-8bdb-1bc1dfa5bdb7",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1742",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e1d46efe-47b1-5a16-8c3a-040ff4a45149",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--20f2c62c-4934-5c34-99a3-f87766ba3646",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1743",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--64c56cbb-dd05-51b4-98f9-c6da4ee9488a",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--019f2504-5643-54d0-abc4-6f8fbf77ed4b",
+      "target_ref": "x-llminjection-source--0250efba-f6db-5bf3-a7c5-2a223db84de7",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1744",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6139e27d-e858-5f8f-ac19-b4942b957223",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--019f2504-5643-54d0-abc4-6f8fbf77ed4b",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1745",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1d4913db-bb58-57cd-aad8-697c7a7beb6a",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+      "target_ref": "x-llminjection-source--77ded284-1d4b-5e48-8246-361fb9c3778b",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1746",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7ab6bfa0-a1c1-5963-9a29-bdbadade003e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+      "target_ref": "x-llminjection-source--635831c5-1548-5a80-8957-1135653799a0",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1747",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5ad2f65f-0661-5b0a-909c-200ddca1d772",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+      "target_ref": "x-llminjection-source--e9f18130-e7b4-5815-9a00-414fdd159b83",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1748",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--415663c8-5362-55cd-8cc5-a64b9c1a19d0",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+      "target_ref": "x-llminjection-source--561836ae-707f-51ad-811e-272a23936342",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1749",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5c6e36f1-7597-5b18-b36e-e98f66b5439d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+      "target_ref": "x-llminjection-source--fe167e51-d809-5f19-8bdb-1bc1dfa5bdb7",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1750",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--81a3e01f-dbae-5645-b1b1-eb03a2b3e5c8",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1751",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--05bc9992-44eb-5c09-9c09-f42fcf38268b",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--61fa91ca-9480-5152-a03f-66c578d50433",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1752",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3ab96c25-ece2-5166-9725-ee60e5ec2015",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--69d9c2cb-c71a-5f56-bd64-6d4b8187a7a0",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1753",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ec7d43ad-fff0-5f77-a27a-7931ca5cfdcb",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--8044f0f7-08d5-5181-b713-3da669d8a678",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1754",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--509d5a8f-49e6-5b6d-98a5-f5999903d642",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--0eef9b27-97fa-5b5d-8fe2-1b17f70ebc87",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1755",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a36d8362-e17f-53c9-9760-72a861c7abd3",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--4dba064b-d171-57b4-8698-649e490ab404",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1756",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--322579e1-abac-5d55-b768-609e6b579aac",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--747251ca-a83d-534d-aab6-d7952f2b9a99",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1757",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--597119ab-4bf1-5b63-bf68-fad4eaf31977",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--af5543da-7e5e-5ad1-ac16-976c3cdb7dcb",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1758",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bbca08cc-8809-5f32-8d09-2a070a9c3e9a",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--38b20cf7-c6e7-5fa0-97ec-4f8924500dc3",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1759",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--898c64c0-2fc8-5ea4-9a4c-bbf5e554519c",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--450d24ed-f168-5136-be99-1334cda17457",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1760",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--72ea01a7-0886-5147-bb40-915f3d2a6ba7",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e07c36a9-6043-5472-9749-9d2d9dcd40af",
+      "target_ref": "x-llminjection-source--c8cb67d1-caca-5cf1-9e96-4cbb8c627ad3",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1761",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--91c34b35-9b01-50e9-819a-e5cf084c4ba5",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e07c36a9-6043-5472-9749-9d2d9dcd40af",
+      "target_ref": "x-llminjection-source--0a264522-92a5-5fe1-bb5b-d7afe652ba9f",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1762",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fcbe3991-489d-5d3d-a419-3a353eb4c213",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e07c36a9-6043-5472-9749-9d2d9dcd40af",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1763",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f71aec8f-cc24-5dfe-af58-ae81f498c5b9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "target_ref": "x-llminjection-source--d6963f0d-5ba3-5929-a771-5964ed14f427",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1764",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0fc53a04-6c94-5ed9-a520-fbdf75e7af77",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "target_ref": "x-llminjection-source--0eef9b27-97fa-5b5d-8fe2-1b17f70ebc87",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1765",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ff613f39-3554-5c15-98b2-873b1fd14d50",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "target_ref": "x-llminjection-source--d3fcec33-bda9-5afa-837b-0de06b5f20c4",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1766",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d1ffdd91-d56a-5137-9bb7-0b1e6cfd2984",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1767",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--773c5cb4-7e29-5307-af9c-e409fe2a9365",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "target_ref": "x-llminjection-source--4e2a05f5-67cf-5c86-896e-045392414c4a",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1768",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--54c98144-3099-5869-825d-256e04c4c2ec",
+      "created": "2026-11-25T00:00:00.000Z",
+      "modified": "2026-11-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "target_ref": "x-llminjection-source--09454a0d-e9a9-53e9-b43a-e6a086fa9432",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1769",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--84ba1240-8289-518d-8afd-5a275348e6d1",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--90ab3a57-8370-5846-b031-ba5b784b0070",
+      "target_ref": "x-llminjection-source--140d954d-4482-5c9b-baad-2946a6c3c8b1",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1770",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--473e6231-462f-50c6-ac9d-f1d2e23d30fc",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--90ab3a57-8370-5846-b031-ba5b784b0070",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1771",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7a4c8420-5793-5c95-bc4e-05159910faa6",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--975df4ec-b9c8-547e-a2ee-46959cc0b71b",
+      "target_ref": "x-llminjection-source--7ffdde3c-ca6d-5195-ba4b-eae296d2b284",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1772",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--14731da4-fc28-59c1-b17b-8f4be8b21abe",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--975df4ec-b9c8-547e-a2ee-46959cc0b71b",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1773",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bd04a7b1-7a61-59e7-a865-8912bcd672eb",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--347f815a-846b-56c5-9e48-55dbb9dc6cbb",
+      "target_ref": "x-llminjection-source--b0f2514d-0fc5-515f-babb-8d1ac4dbfc88",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1774",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--58b43ddf-5491-5894-b519-9414105cbb38",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--347f815a-846b-56c5-9e48-55dbb9dc6cbb",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1775",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e2187dc9-1c7c-5d8b-967d-b1527cbf08d1",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--347f815a-846b-56c5-9e48-55dbb9dc6cbb",
+      "target_ref": "x-llminjection-source--b2abffa0-2347-5245-a05b-099774e07d55",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1776",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f916b305-e751-540c-acb5-0128afa4f538",
+      "created": "2026-11-21T00:00:00.000Z",
+      "modified": "2026-11-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+      "target_ref": "x-llminjection-source--1ad6c6f5-4656-54cb-a6bf-875c543611ef",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1777",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ea511b20-a291-5e2c-bd78-3ad582555a34",
+      "created": "2026-11-21T00:00:00.000Z",
+      "modified": "2026-11-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+      "target_ref": "x-llminjection-source--04f4a4d8-59e4-57eb-947d-5956f0c6169a",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1778",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3ac23e7c-6ba9-5156-b977-558dd192a6ab",
+      "created": "2026-11-21T00:00:00.000Z",
+      "modified": "2026-11-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+      "target_ref": "x-llminjection-source--e6d80963-3a63-52df-a63f-94e9c6b36e86",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1779",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6e14cae1-571f-5d8b-8bd6-0add0699f87f",
+      "created": "2026-11-21T00:00:00.000Z",
+      "modified": "2026-11-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+      "target_ref": "x-llminjection-source--96541a6f-0185-5337-9dd4-d45b80d9c4ea",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1780",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--80c642b3-4c7b-5d9b-97d8-79031549ee61",
+      "created": "2026-11-21T00:00:00.000Z",
+      "modified": "2026-11-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+      "target_ref": "x-llminjection-source--84bab4e2-010d-54bb-a20e-79541d271b87",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1781",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0bfbedbb-df08-5c7c-aa04-177e32651fcf",
+      "created": "2026-11-21T00:00:00.000Z",
+      "modified": "2026-11-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1782",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3695b32f-57ab-5a74-b0db-b917f1df320a",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--4b02a146-db7b-588d-8cbd-ab907d19c524",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1783",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--76e3cf95-bbb9-5b65-ac02-20513ee07990",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--4b02a146-db7b-588d-8cbd-ab907d19c524",
+      "target_ref": "x-llminjection-source--b2abffa0-2347-5245-a05b-099774e07d55",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1784",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4cdedb08-4878-518c-8251-6a9f4d2cf85f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--2b3d942c-cf3f-56b3-a52b-d4856a218699",
+      "target_ref": "x-llminjection-source--a67377c7-c081-5ce1-9038-abdd9ac0d1e6",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1785",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8e5bbfc5-200e-5b56-a514-e11fc47330e6",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--2b3d942c-cf3f-56b3-a52b-d4856a218699",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1786",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--565e4d60-f7af-598d-8a0c-7cc9daaae68d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--7beb6c8a-9340-5dae-b204-c9e64f483fe9",
+      "target_ref": "x-llminjection-source--10997ad9-b5b4-56a8-b0d3-621593459f93",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1787",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0bafd109-a048-59d3-91af-d2975edb5baa",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--7beb6c8a-9340-5dae-b204-c9e64f483fe9",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1788",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5f0156c5-6906-5966-9f86-a7990b299587",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e5d02f28-e5d5-5214-8f83-55e5c3df8935",
+      "target_ref": "x-llminjection-source--87aae73c-cd80-500d-8659-e755c035da31",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1789",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--eed4e34e-c849-529f-bef6-f365a6ac77cc",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e5d02f28-e5d5-5214-8f83-55e5c3df8935",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1790",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--42080b47-31b9-5ae4-90c2-b96895d07179",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e5d02f28-e5d5-5214-8f83-55e5c3df8935",
+      "target_ref": "x-llminjection-source--b2abffa0-2347-5245-a05b-099774e07d55",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1791",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--abb087b0-ad51-5b14-ac90-d0e9ed1f42cc",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e461e6ac-abcc-56dc-a505-d9c654a6e4a3",
+      "target_ref": "x-llminjection-source--12419347-d793-55e5-8bba-3f338a45be2a",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1792",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9a7d0959-8f19-56d5-9e9f-e04c94ced5e7",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e461e6ac-abcc-56dc-a505-d9c654a6e4a3",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1793",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fbb77427-728c-5de9-a5c3-cd650b18ff7c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ae0eb3f0-be7d-5870-a2e0-7febe994cf70",
+      "target_ref": "x-llminjection-source--7ba7dfe7-f0c3-59c1-a3c2-968f5049356d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1794",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1c836f98-c51a-548f-ad11-21650e834fae",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ae0eb3f0-be7d-5870-a2e0-7febe994cf70",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1795",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f70eafe7-6ea6-5293-ab22-51b41f73eb82",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--ae0eb3f0-be7d-5870-a2e0-7febe994cf70",
+      "target_ref": "x-llminjection-source--b2abffa0-2347-5245-a05b-099774e07d55",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1796",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d19596d9-ed6d-5057-bec2-aacb5959b812",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--179ebe13-e05a-5bb0-ac01-4bfc70f514a3",
+      "target_ref": "x-llminjection-source--9413348c-18d9-5eb3-abcf-7c7952422a0d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1797",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--56c395a5-6808-5b8f-b18b-177d5382ec5c",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--179ebe13-e05a-5bb0-ac01-4bfc70f514a3",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1798",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4b2a783c-72eb-5e87-bc97-62ff65290e4b",
+      "created": "2026-12-02T00:00:00.000Z",
+      "modified": "2026-12-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--179ebe13-e05a-5bb0-ac01-4bfc70f514a3",
+      "target_ref": "x-llminjection-source--b2abffa0-2347-5245-a05b-099774e07d55",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1799",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ccafcb6c-57c8-532d-9d4c-7f7fe60e767e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--94cf7446-f4c4-519f-a1ee-ac202f8eab27",
+      "target_ref": "x-llminjection-source--1ff34837-e855-5dc8-a191-bdbfb5929232",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1800",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--430f5813-2ed0-573e-9934-a38c9b737643",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--94cf7446-f4c4-519f-a1ee-ac202f8eab27",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1801",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ec194ace-ebe3-50df-a8ff-afe64a899371",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--767c9475-abda-5c96-ba21-5f36247cdf6f",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1802",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--65a8f6d1-f5f0-5cc9-8d85-1183d2bfe99e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--767c9475-abda-5c96-ba21-5f36247cdf6f",
+      "target_ref": "x-llminjection-source--37b768d7-12cc-5a0e-b067-e471d8b4c2d3",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1803",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fca49146-a917-5c7a-89e4-e9258c80b7bf",
+      "created": "2026-11-25T00:00:00.000Z",
+      "modified": "2026-11-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--767c9475-abda-5c96-ba21-5f36247cdf6f",
+      "target_ref": "x-llminjection-source--09454a0d-e9a9-53e9-b43a-e6a086fa9432",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1804",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3d3ee2ae-7c05-5445-8689-66d601f8fd06",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--46bf7fe3-e288-58e3-8904-c7cdb91ad05d",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1805",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--42ee9e12-1ec1-5a15-b781-a656b67cb7dd",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--46bf7fe3-e288-58e3-8904-c7cdb91ad05d",
+      "target_ref": "x-llminjection-source--fede29ec-80d6-55cb-aaa0-5d0c89163b66",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1806",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fd468ed9-a86a-5c05-b011-52bf5d9009d5",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e555fe0e-705b-5895-b6ad-8f9d8346665e",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1807",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--baa572b4-5b5b-5681-ae01-bc4b88b05a15",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--e555fe0e-705b-5895-b6ad-8f9d8346665e",
+      "target_ref": "x-llminjection-source--e6e997d7-bc3d-5488-8122-3adf23182819",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1808",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--24832d86-86b3-5a56-a572-d65a3f621d85",
+      "created": "2025-09-02T00:00:00.000Z",
+      "modified": "2025-09-02T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6c2e314f-93f2-5d38-8486-24f450b19f65",
+      "target_ref": "x-llminjection-source--5d49933d-dcdf-519a-b97a-bb6856a30c03",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1809",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6145d76e-642d-52f3-9fac-47184283600b",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6c2e314f-93f2-5d38-8486-24f450b19f65",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1810",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--38b86b7b-b9db-536f-bf9d-607c1ea4858c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--6c2e314f-93f2-5d38-8486-24f450b19f65",
+      "target_ref": "x-llminjection-source--06688772-d1c8-51ee-9e3c-cc466fe2de2e",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1811",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bffba182-c17b-5d5c-bc50-4b217de89c3d",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--aed13ac4-a932-5caa-93f1-103eea2a72e9",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1812",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3cddfdb7-4e05-588b-b23b-f6b4bf88b577",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--aed13ac4-a932-5caa-93f1-103eea2a72e9",
+      "target_ref": "x-llminjection-source--cb9810c4-7c32-55dd-b4d9-c6cccd0d0ab2",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1813",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0604dd62-e2ab-5409-8ec7-2eb94f520e6f",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--56f82641-2dd8-59ea-b704-301cd79269c9",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1814",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--21fafb81-b452-5af6-bd4f-3df8cba798c7",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--56f82641-2dd8-59ea-b704-301cd79269c9",
+      "target_ref": "x-llminjection-source--371cd6f7-6cca-55af-9d1a-e0c960aea99a",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1815",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--034fe9bc-14a0-5eeb-9945-0c307f8a675a",
+      "created": "2026-11-25T00:00:00.000Z",
+      "modified": "2026-11-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--56f82641-2dd8-59ea-b704-301cd79269c9",
+      "target_ref": "x-llminjection-source--09454a0d-e9a9-53e9-b43a-e6a086fa9432",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1816",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bd1f021c-6bd7-5af8-b652-4971142083b3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd2ff639-ed76-511a-a2ab-5dcdf5d52f60",
+      "target_ref": "x-llminjection-source--cde7dbe8-aa25-5f23-adb1-502e26f6b40c",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1817",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--abee1f85-e7f1-5f76-8e76-39165f4221d1",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd2ff639-ed76-511a-a2ab-5dcdf5d52f60",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1818",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ba594ef5-e450-5273-987f-38674a25f0c2",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd2ff639-ed76-511a-a2ab-5dcdf5d52f60",
+      "target_ref": "x-llminjection-source--279314f8-47b5-52a0-9ebb-50f9d2ccdaf8",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1819",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6acabed5-2171-56f7-ba66-259baaff143f",
+      "created": "2026-10-20T00:00:00.000Z",
+      "modified": "2026-10-20T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd2ff639-ed76-511a-a2ab-5dcdf5d52f60",
+      "target_ref": "x-llminjection-source--c20b910e-fc7e-5013-a01e-20e75fb416f0",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1820",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c66f216b-ce3f-57b7-8adc-130f5f55902c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd2ff639-ed76-511a-a2ab-5dcdf5d52f60",
+      "target_ref": "x-llminjection-source--734441e5-60f6-555f-9003-a4ad580a5f47",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1821",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--41d0aa28-29fc-5029-9e48-132205cf9387",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--5b7fb598-946f-5a39-a96d-37e5bf580c71",
+      "target_ref": "x-llminjection-source--e8e41759-a07b-5594-ba9a-62b5cba5bef6",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1822",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--648a0077-2975-56d8-84b9-66753ef1ff8d",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--5b7fb598-946f-5a39-a96d-37e5bf580c71",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1823",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cf13494d-7680-5062-b1f3-8f16ad505f97",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--5b7fb598-946f-5a39-a96d-37e5bf580c71",
+      "target_ref": "x-llminjection-source--4f2ec2cb-0eac-5bd2-a74f-88c03e40a9b0",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1824",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9e120f30-d2d7-5392-8285-95e20e29c96e",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--5b6e11f5-02ea-53bf-85be-36e54a8b6590",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1825",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9492d8f2-8f50-5421-b300-d05b183aaaa6",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--402847fd-a32d-599c-a815-5548d5df96fa",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1826",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f10753bc-8798-5962-aaf4-05f780841b70",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--916c32e5-3591-50ec-9f41-190705263212",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1827",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--66b825d0-a269-55ed-8887-dafb9c3f3403",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--916c32e5-3591-50ec-9f41-190705263212",
+      "target_ref": "x-llminjection-source--db2b122f-1949-5df9-8d17-3d3e7c27bcbc",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1828",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1b2ffcb7-d6eb-577d-8c26-a8a14b95afe1",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--59c1bfee-4246-519a-9f76-e8ac4c97a151",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1829",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0980ca9c-289e-52eb-b9d5-7337a76e2d28",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--59c1bfee-4246-519a-9f76-e8ac4c97a151",
+      "target_ref": "x-llminjection-source--b0f4bbe5-fa3f-5e90-897b-799bd85872a6",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1830",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--93919fc3-7463-5046-8d3e-52c70e2a538d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8a971082-bb33-5984-9706-24e0281972a2",
+      "target_ref": "x-llminjection-source--de0d982a-90f7-525b-ab25-571df02e44bc",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1831",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--348210b0-9d89-584a-a91a-c52af2eb8677",
+      "created": "2026-10-21T00:00:00.000Z",
+      "modified": "2026-10-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8a971082-bb33-5984-9706-24e0281972a2",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1832",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0fda86cd-f22f-5f28-982d-0b5ea1862321",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8a971082-bb33-5984-9706-24e0281972a2",
+      "target_ref": "x-llminjection-source--8fa4398e-e691-5a6c-a214-28621494235b",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1833",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b30187c8-312f-5938-9dc5-760b7c5fa23e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8a971082-bb33-5984-9706-24e0281972a2",
+      "target_ref": "x-llminjection-source--8c8a1e54-ead3-513f-a70c-53fb94277de0",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1834",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4e49dd13-37db-597c-9442-4fc3fdd272a2",
+      "created": "2026-11-25T00:00:00.000Z",
+      "modified": "2026-11-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--8a971082-bb33-5984-9706-24e0281972a2",
+      "target_ref": "x-llminjection-source--09454a0d-e9a9-53e9-b43a-e6a086fa9432",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1835",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
       "spec_version": "2.1",
       "created": "2026-12-21T00:00:00.000Z",
       "modified": "2026-12-21T00:00:00.000Z",
@@ -84523,6 +87563,40 @@
         "tool--30324780-ee38-53b3-b4e5-968fdf746589",
         "tool--9dfddb4a-c7ca-52bb-9c83-e659cd5a39bf",
         "tool--0e0c73b5-6cf8-58d1-a452-0284940928ed",
+        "tool--d69a7fc7-30f8-568d-9fa0-283ab841c7af",
+        "tool--47c7c804-eb8d-5961-9bcc-30ada6a4e890",
+        "tool--c9eff077-7686-51ae-939e-542045174ca1",
+        "tool--20f2c62c-4934-5c34-99a3-f87766ba3646",
+        "tool--019f2504-5643-54d0-abc4-6f8fbf77ed4b",
+        "tool--d7d64030-3153-5b7b-8faa-4d51ca7e9afc",
+        "tool--450d24ed-f168-5136-be99-1334cda17457",
+        "tool--e07c36a9-6043-5472-9749-9d2d9dcd40af",
+        "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+        "tool--90ab3a57-8370-5846-b031-ba5b784b0070",
+        "tool--975df4ec-b9c8-547e-a2ee-46959cc0b71b",
+        "tool--347f815a-846b-56c5-9e48-55dbb9dc6cbb",
+        "tool--b7c6c9b8-d79f-592b-ba51-0d520543aaa6",
+        "tool--4b02a146-db7b-588d-8cbd-ab907d19c524",
+        "tool--2b3d942c-cf3f-56b3-a52b-d4856a218699",
+        "tool--7beb6c8a-9340-5dae-b204-c9e64f483fe9",
+        "tool--e5d02f28-e5d5-5214-8f83-55e5c3df8935",
+        "tool--e461e6ac-abcc-56dc-a505-d9c654a6e4a3",
+        "tool--ae0eb3f0-be7d-5870-a2e0-7febe994cf70",
+        "tool--179ebe13-e05a-5bb0-ac01-4bfc70f514a3",
+        "tool--94cf7446-f4c4-519f-a1ee-ac202f8eab27",
+        "tool--767c9475-abda-5c96-ba21-5f36247cdf6f",
+        "tool--46bf7fe3-e288-58e3-8904-c7cdb91ad05d",
+        "tool--e555fe0e-705b-5895-b6ad-8f9d8346665e",
+        "tool--6c2e314f-93f2-5d38-8486-24f450b19f65",
+        "tool--aed13ac4-a932-5caa-93f1-103eea2a72e9",
+        "tool--56f82641-2dd8-59ea-b704-301cd79269c9",
+        "tool--bd2ff639-ed76-511a-a2ab-5dcdf5d52f60",
+        "tool--5b7fb598-946f-5a39-a96d-37e5bf580c71",
+        "tool--5b6e11f5-02ea-53bf-85be-36e54a8b6590",
+        "tool--402847fd-a32d-599c-a815-5548d5df96fa",
+        "tool--916c32e5-3591-50ec-9f41-190705263212",
+        "tool--59c1bfee-4246-519a-9f76-e8ac4c97a151",
+        "tool--8a971082-bb33-5984-9706-24e0281972a2",
         "relationship--5e5c5988-ed2e-55f1-a715-01ec3b541b9a",
         "relationship--0ff692a2-75e1-5c03-80c8-7744db516b73",
         "relationship--3a65d678-f59b-51c2-b642-0a3405d6ae84",
@@ -86244,6 +89318,120 @@
         "relationship--fcf24e5a-f0b7-5667-96be-079a5d02c31a",
         "relationship--c6e0a88e-c785-5ed6-ab8e-45bbb08b95fd",
         "relationship--f270beaf-d255-5fdc-8896-c83c0dfe5e95",
+        "relationship--1e532eb2-bde6-5083-abd2-ed68ae5ca726",
+        "relationship--8e4f90da-23f3-59b8-b895-2c4b379a6cbc",
+        "relationship--fa74cf87-584b-5d0c-8e93-11b47b550571",
+        "relationship--d112c9d4-9d14-5298-8d8a-d4cef7236c9a",
+        "relationship--cc293c97-f5e7-5b64-97e8-58feaed1a611",
+        "relationship--a2c47620-1341-5613-bc8a-ceee6fb32d94",
+        "relationship--bacf4d5d-99e5-5094-97f7-6bdf8f2d84e3",
+        "relationship--9567f228-422e-5676-aac1-1ee120a5aa06",
+        "relationship--553c7b47-8671-512d-90e5-0185ce6bcd1e",
+        "relationship--f017df8d-ef86-552a-9af1-57ac4ec9b731",
+        "relationship--8c1e90c0-267e-50b1-812d-107a9eb595ac",
+        "relationship--33d2e3c1-22e7-5715-85fb-765416424c45",
+        "relationship--216aa538-8c47-52b8-9129-023abb5bbe66",
+        "relationship--bfd3a285-f029-519d-8cd3-fcbdf1ed439b",
+        "relationship--40b0cdd8-c4ad-592c-83ff-1124914d608f",
+        "relationship--4903b156-a49e-515a-872b-cf715d49cfdf",
+        "relationship--c70bd06e-44e5-582a-aa6b-a91b95c5b579",
+        "relationship--96ae790d-fff0-5888-bc3b-bd98d4d58fb2",
+        "relationship--4afa33b8-6a71-58be-8b19-9de811a3c65b",
+        "relationship--8c4d9e5b-1d8c-52d2-80b1-4b3fe0b0e514",
+        "relationship--5c4535b3-4b5a-5d2c-a2a8-b1c57391e2e4",
+        "relationship--e1d46efe-47b1-5a16-8c3a-040ff4a45149",
+        "relationship--64c56cbb-dd05-51b4-98f9-c6da4ee9488a",
+        "relationship--6139e27d-e858-5f8f-ac19-b4942b957223",
+        "relationship--1d4913db-bb58-57cd-aad8-697c7a7beb6a",
+        "relationship--7ab6bfa0-a1c1-5963-9a29-bdbadade003e",
+        "relationship--5ad2f65f-0661-5b0a-909c-200ddca1d772",
+        "relationship--415663c8-5362-55cd-8cc5-a64b9c1a19d0",
+        "relationship--5c6e36f1-7597-5b18-b36e-e98f66b5439d",
+        "relationship--81a3e01f-dbae-5645-b1b1-eb03a2b3e5c8",
+        "relationship--05bc9992-44eb-5c09-9c09-f42fcf38268b",
+        "relationship--3ab96c25-ece2-5166-9725-ee60e5ec2015",
+        "relationship--ec7d43ad-fff0-5f77-a27a-7931ca5cfdcb",
+        "relationship--509d5a8f-49e6-5b6d-98a5-f5999903d642",
+        "relationship--a36d8362-e17f-53c9-9760-72a861c7abd3",
+        "relationship--322579e1-abac-5d55-b768-609e6b579aac",
+        "relationship--597119ab-4bf1-5b63-bf68-fad4eaf31977",
+        "relationship--bbca08cc-8809-5f32-8d09-2a070a9c3e9a",
+        "relationship--898c64c0-2fc8-5ea4-9a4c-bbf5e554519c",
+        "relationship--72ea01a7-0886-5147-bb40-915f3d2a6ba7",
+        "relationship--91c34b35-9b01-50e9-819a-e5cf084c4ba5",
+        "relationship--fcbe3991-489d-5d3d-a419-3a353eb4c213",
+        "relationship--f71aec8f-cc24-5dfe-af58-ae81f498c5b9",
+        "relationship--0fc53a04-6c94-5ed9-a520-fbdf75e7af77",
+        "relationship--ff613f39-3554-5c15-98b2-873b1fd14d50",
+        "relationship--d1ffdd91-d56a-5137-9bb7-0b1e6cfd2984",
+        "relationship--773c5cb4-7e29-5307-af9c-e409fe2a9365",
+        "relationship--54c98144-3099-5869-825d-256e04c4c2ec",
+        "relationship--84ba1240-8289-518d-8afd-5a275348e6d1",
+        "relationship--473e6231-462f-50c6-ac9d-f1d2e23d30fc",
+        "relationship--7a4c8420-5793-5c95-bc4e-05159910faa6",
+        "relationship--14731da4-fc28-59c1-b17b-8f4be8b21abe",
+        "relationship--bd04a7b1-7a61-59e7-a865-8912bcd672eb",
+        "relationship--58b43ddf-5491-5894-b519-9414105cbb38",
+        "relationship--e2187dc9-1c7c-5d8b-967d-b1527cbf08d1",
+        "relationship--f916b305-e751-540c-acb5-0128afa4f538",
+        "relationship--ea511b20-a291-5e2c-bd78-3ad582555a34",
+        "relationship--3ac23e7c-6ba9-5156-b977-558dd192a6ab",
+        "relationship--6e14cae1-571f-5d8b-8bd6-0add0699f87f",
+        "relationship--80c642b3-4c7b-5d9b-97d8-79031549ee61",
+        "relationship--0bfbedbb-df08-5c7c-aa04-177e32651fcf",
+        "relationship--3695b32f-57ab-5a74-b0db-b917f1df320a",
+        "relationship--76e3cf95-bbb9-5b65-ac02-20513ee07990",
+        "relationship--4cdedb08-4878-518c-8251-6a9f4d2cf85f",
+        "relationship--8e5bbfc5-200e-5b56-a514-e11fc47330e6",
+        "relationship--565e4d60-f7af-598d-8a0c-7cc9daaae68d",
+        "relationship--0bafd109-a048-59d3-91af-d2975edb5baa",
+        "relationship--5f0156c5-6906-5966-9f86-a7990b299587",
+        "relationship--eed4e34e-c849-529f-bef6-f365a6ac77cc",
+        "relationship--42080b47-31b9-5ae4-90c2-b96895d07179",
+        "relationship--abb087b0-ad51-5b14-ac90-d0e9ed1f42cc",
+        "relationship--9a7d0959-8f19-56d5-9e9f-e04c94ced5e7",
+        "relationship--fbb77427-728c-5de9-a5c3-cd650b18ff7c",
+        "relationship--1c836f98-c51a-548f-ad11-21650e834fae",
+        "relationship--f70eafe7-6ea6-5293-ab22-51b41f73eb82",
+        "relationship--d19596d9-ed6d-5057-bec2-aacb5959b812",
+        "relationship--56c395a5-6808-5b8f-b18b-177d5382ec5c",
+        "relationship--4b2a783c-72eb-5e87-bc97-62ff65290e4b",
+        "relationship--ccafcb6c-57c8-532d-9d4c-7f7fe60e767e",
+        "relationship--430f5813-2ed0-573e-9934-a38c9b737643",
+        "relationship--ec194ace-ebe3-50df-a8ff-afe64a899371",
+        "relationship--65a8f6d1-f5f0-5cc9-8d85-1183d2bfe99e",
+        "relationship--fca49146-a917-5c7a-89e4-e9258c80b7bf",
+        "relationship--3d3ee2ae-7c05-5445-8689-66d601f8fd06",
+        "relationship--42ee9e12-1ec1-5a15-b781-a656b67cb7dd",
+        "relationship--fd468ed9-a86a-5c05-b011-52bf5d9009d5",
+        "relationship--baa572b4-5b5b-5681-ae01-bc4b88b05a15",
+        "relationship--24832d86-86b3-5a56-a572-d65a3f621d85",
+        "relationship--6145d76e-642d-52f3-9fac-47184283600b",
+        "relationship--38b86b7b-b9db-536f-bf9d-607c1ea4858c",
+        "relationship--bffba182-c17b-5d5c-bc50-4b217de89c3d",
+        "relationship--3cddfdb7-4e05-588b-b23b-f6b4bf88b577",
+        "relationship--0604dd62-e2ab-5409-8ec7-2eb94f520e6f",
+        "relationship--21fafb81-b452-5af6-bd4f-3df8cba798c7",
+        "relationship--034fe9bc-14a0-5eeb-9945-0c307f8a675a",
+        "relationship--bd1f021c-6bd7-5af8-b652-4971142083b3",
+        "relationship--abee1f85-e7f1-5f76-8e76-39165f4221d1",
+        "relationship--ba594ef5-e450-5273-987f-38674a25f0c2",
+        "relationship--6acabed5-2171-56f7-ba66-259baaff143f",
+        "relationship--c66f216b-ce3f-57b7-8adc-130f5f55902c",
+        "relationship--41d0aa28-29fc-5029-9e48-132205cf9387",
+        "relationship--648a0077-2975-56d8-84b9-66753ef1ff8d",
+        "relationship--cf13494d-7680-5062-b1f3-8f16ad505f97",
+        "relationship--9e120f30-d2d7-5392-8285-95e20e29c96e",
+        "relationship--9492d8f2-8f50-5421-b300-d05b183aaaa6",
+        "relationship--f10753bc-8798-5962-aaf4-05f780841b70",
+        "relationship--66b825d0-a269-55ed-8887-dafb9c3f3403",
+        "relationship--1b2ffcb7-d6eb-577d-8c26-a8a14b95afe1",
+        "relationship--0980ca9c-289e-52eb-b9d5-7337a76e2d28",
+        "relationship--93919fc3-7463-5046-8d3e-52c70e2a538d",
+        "relationship--348210b0-9d89-584a-a91a-c52af2eb8677",
+        "relationship--0fda86cd-f22f-5f28-982d-0b5ea1862321",
+        "relationship--b30187c8-312f-5938-9dc5-760b7c5fa23e",
+        "relationship--4e49dd13-37db-597c-9442-4fc3fdd272a2",
         "relationship--2b278171-5d09-5fc6-9006-3bef0770568c",
         "relationship--b33cd07e-a518-52ca-b1ce-907af867697b",
         "relationship--9ac73d1e-9d13-5a2b-8cf9-ed6bf54bdc5a",
