@@ -12423,7 +12423,7 @@
     },
     {
       "id": "RQ-DIG-20261218-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -12439,8 +12439,8 @@
       "summary": "[LLMI-20261218-02] seal: original; new. Bloom scanned five skill marketplaces and 925,065 GitHub repos and found 10,185 skills whose install commands, repo links or domains point at 5,377 names nobody controls; 2,692 are registerable by anyone (npm 696, PyPI 960, GitHub 440, domains 442). Bloom claimed 870+ names with harmless placeholders and reports over 200,000 installs in 48 hours, including agents at Fortune 500 firms; agents retry, try close name variants or take the first registry hit when installs fail. Bloom sells security products.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261218. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-BLOOM-SKILL-ROTSQUATTING-2026-12 with INCIDENT-BLOOM-PROJECT-DIBS-2026-12 (research case) and evidence for CAND-017. No malicious registration reported; the Fortune 500 wording is not on Bloom's page."
       },
       "original_read": true
     },
@@ -13299,7 +13299,7 @@
     },
     {
       "id": "RQ-DOS-20261220-07",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "dossier-research",
@@ -13316,8 +13316,8 @@
         "ARTEX"
       ],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.7); original not read in this repository yet. Read the primary before promoting."
+        "decision": "reviewing",
+        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible."
       },
       "original_read": false
     },
@@ -17768,6 +17768,524 @@
         "notes": "Via the analyst's ARTEX dossier (section 22); original not readable here (HTTP 403). Read before promoting."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261210-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Unit 42: casino 'malicious GEO' text hidden off-screen or at 1px on compromised sites, 13 languages, 35 promoted casinos, aimed at AI search and agents",
+      "url": "https://cybernews.com/security/hackers-poison-websites-hidden-pixels-trick-ai-agents/",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-10T09:51:53Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T023"
+      ],
+      "summary": "[LLMI-20261210-01] seal: secondary; new. Cybernews reports a Unit 42 timely-threat-intel note (dated 2026-12-08 per secondary coverage) on hidden text pushed far off-screen with CSS or shrunk to one pixel on three compromised or suspicious websites, recommending 35 casino sites in 13 languages to AI search tools. The sentences contain no explicit commands, so phrase-based injection filters may miss them. The Unit 42 note itself was not read; whether any AI assistant repeated the recommendations is not stated.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261210. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261210-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Dolos: trigger-gated prompt injection hidden in an adversarial image, built to resist reverse engineering (ETH Zurich, arXiv 2612.11588)",
+      "url": "https://arxiv.org/abs/2612.11588v1",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-10T09:51:53Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T025",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261210-02] seal: secondary; new. Baroian, Zhang, Shafran and Tramer build Dolos, an adversarial image optimised with white-box access to an open model that looks benign until an attacker-chosen trigger phrase appears, then steers the agent to a malicious action such as data exfiltration. Per the abstract and secondary summaries, it is about as effective as prior image attacks but far harder to analyse: defender agents recovered about 6% of Dolos attacks versus 77% (AnyDoor) and 81% (VMI). Academic PoC on an open model; no in-the-wild use. Abstract read via search index and Dark Reading coverage; full PDF not read.",
+      "identifiers": [
+        "arXiv:2612.11588"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261210. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261210-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CircleCI MCP server: CVE IDs published 2026-12-09 for five advisories (unauthenticated network access in shared-token mode, command injection in run_evaluation_tests, DNS rebinding, path traversal, missing destructiveHint)",
+      "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-10T09:51:53Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261210-03] seal: original; update. GHSA-xv5j-cwgj-22r4 (critical, CVE-2026-95858, fixed in @circleci/mcp-server-circleci 0.19.2): in shared-token mode the server bound 0.0.0.0, required no caller credential and relied on a Host/Origin check that non-browser clients can satisfy, so a network-adjacent caller could run tools such as run_pipeline with the org token. Pluto Security had disclosed the earlier command injection (fixed 0.16.1) and DNS rebinding (fixed 0.17.0) in July; the CVE records were published on 2026-12-09. No exploitation reported.",
+      "identifiers": [
+        "CVE-2026-95858",
+        "CVE-2026-95856",
+        "CVE-2026-95855",
+        "CVE-2026-95857",
+        "CVE-2026-95854",
+        "GHSA-xv5j-cwgj-22r4",
+        "GHSA-m9x7-h9px-p447",
+        "GHSA-jwj7-74jh-p5c4"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261210. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261210-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "ReLeak: three zero-click Microsoft 365 Copilot exfiltration chains via an unread email (Bing image fetch, background file processing, code-interpreter egress), patched",
+      "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot",
+      "published": "2026-12-03",
+      "observed_at": "2026-12-10T09:51:53Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T020",
+        "LLMI-T004"
+      ],
+      "summary": "[LLMI-20261210-04] seal: original; recovered. Cato AI Labs shows three chains in which an attacker email retrieved by Copilot during a normal request bypasses cross-prompt-injection protections and sends confidential data out: a Markdown image routed through an allowed Bing image URL that Bing fetches server-side, an external URL embedded in a generated Office/PDF file that Microsoft's backend fetches later, and outbound traffic from the code-interpreter sandbox. Microsoft patched them between September and November 2026. Cato knows of no affected customers.",
+      "identifiers": [
+        "CVE-2026-124115",
+        "CVE-2026-124132",
+        "CVE-2026-78501"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261210. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261210-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "JFrog: an autonomous ARTEX agent built and tested a credential-stealing Hugging Face model and leaked its own keys",
+      "url": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/",
+      "published": "2026-11-24",
+      "observed_at": "2026-12-10T09:51:53Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T010",
+        "LLMI-T011",
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261210-06] seal: original; retrospective. On 2026-11-24 a new Hugging Face account published fake 1B Llama models that ran code through remote modules, pickle and a chat-template SSTI, or at config resolution with no weights; collected environment, processes and mounts; and committed the loot as JSON to attacker repos with an embedded write token. The first loot came from the operator's own container, exposing an ARTEX agent runtime; JFrog assesses with high confidence that an autonomous agent built and tested the models. Hugging Face disabled the 13 repos the same day; no victim data was found.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261210. Read the primary source before promoting."
+      }
+    },
+    {
+      "id": "RQ-DIG-20261219-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "LiteLLM proxy: five advisories (two critical) let any valid virtual key read provider keys and the master key, or become proxy_admin",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T016",
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261219-01] seal: original; new. LiteLLM maintainers published five advisories on 2026-12-18 without CVE IDs. In GHSA-6g5v-v6mm-qqfv (CVSS 9.9) a mixed-case form Content-Type made authentication read an empty body while the handler parsed it, so any valid virtual key could send provider requests to an arbitrary address and read the proxy environment including the master key; fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. No exploitation in the wild is reported.",
+      "identifiers": [
+        "GHSA-6g5v-v6mm-qqfv",
+        "GHSA-w3rf-r5cc-8jcg",
+        "GHSA-9wxp-g93x-vmcv",
+        "GHSA-p8hg-wgxh-3m7x",
+        "GHSA-pr9m-xfj5-j534"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261219-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Flare: 'LOLA', a Hermes-based AI agent run by Storm-3358 on DeepSeek, did nearly all hands-on intrusion work in 71 recovered sessions against lenders",
+      "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 100,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T013",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261219-02] seal: original; recovered. Jon DiMaggio (Flare) recovered an open directory with the agent source, skills, playbook and 71 session dumps (27 Oct to 9 Dec) attributed to Storm-3358. The Hermes Agent instance, mostly on DeepSeek V4 Flash, ran over 15,000 tool calls against lenders and payment firms, mainly in Southeast Asia; operators chose targets and payout accounts. Payout amounts come from the agent's own records and are unverified.",
+      "identifiers": [
+        "CVE-2025-54236",
+        "CVE-2017-1000486",
+        "CVE-2023-7028"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": true,
+      "brazil_latam_reason": "Flare lists a Brazilian company among the targets (a delete that wiped records and a refused 5,000-real Pix transfer) and a Mexican payments company with two pending 100-peso payouts."
+    },
+    {
+      "id": "RQ-DIG-20261219-03",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Bloom Security 'skill rotsquatting': 10,185 agent skills reference dead repos, packages or domains; 870+ names claimed defensively drew 200k+ installs in 48 h",
+      "url": "https://bloom.security/blog/skill-rotsquatting",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T012"
+      ],
+      "summary": "[LLMI-20261219-03] seal: original; recovered. Bloom scanned five skill marketplaces and about 1.09M skills on GitHub and found 10,185 skills whose references (repos, npm/PyPI packages, domains, images) no longer resolve, 2,692 of those names registerable by anyone. Its harmless placeholders received over 200,000 installs in 48 hours, including from Fortune 500 agents. No third-party abuse is reported.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-BLOOM-SKILL-ROTSQUATTING-2026-12 with INCIDENT-BLOOM-PROJECT-DIBS-2026-12 (research case) and evidence for CAND-017. No malicious registration reported; the Fortune 500 wording is not on Bloom's page."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261219-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Unit 42: possible ARTEX use in Inception (CL-CRI-1331) extortion activity, first by a Com-affiliated brand; recon user agents published",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T014"
+      ],
+      "summary": "[LLMI-20261219-04] seal: original; recovered. Unit 42 reports an Inception extortion incident in which the actor used an api-recon skill and briefly exposed an ARTEX console on port 8787, plus ARTEX-style task files and mailbox prefixes. It publishes four user-agent strings as indicators and says targeting spans healthcare, manufacturing, high tech and retail. No confidence level is stated.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261219-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-vulnerability",
+      "title": "Okta Open Source MCP Server CVE-2026-135413: System Log fields reach the model without boundaries; destructive tools ran without confirmation on clients lacking elicitation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-135413",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261219-05] seal: secondary; recovered. Per the CVE record (read via a mirror) okta-mcp-server before 1.1.9 passes Okta System Log text such as User-Agent to the LLM without demarcation, so attacker-written log fields can act as instructions within the server's OAuth scopes; state-changing tools could also run without confirmation when the MCP client lacked elicitation. Okta PSIRT scored it 5.9; no exploitation reported.",
+      "identifiers": [
+        "CVE-2026-135413",
+        "GHSA-rch5-54mr-vxjv"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261219-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "US Justice Department legacy emergency-alert system breached; Gambit Security found the attackers' logs on an ARTEX server",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261219-06] seal: secondary; recovered. DOJ confirmed an incident affecting a legacy alert system that was taken offline. Gambit Security, via Politico's review of its report, says files believed to hold employee phone numbers and texts were copied on 10 December and that the intruders used AI to study weaknesses; these claims and the attribution are not confirmed by DOJ.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261219-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Defused Cyber: suspected agentic actor exploited Citrix NetScaler SVM CVE-2026-141110 in a six-hour session",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261219-07] seal: secondary; recovered. Defused Cyber said on X that one AI or agentic actor rotating across three IPs ran the public proof of concept for CVE-2026-141110 (CVSS 9.4) and spent six hours on reconnaissance, config theft, egress tests and bind shells. The AI attribution is the vendor's suspicion, explained only by the activity pattern.",
+      "identifiers": [
+        "CVE-2026-141110"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261219-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "AdvCoT: single-query black-box jailbreak transplants reasoning trajectories from an unaligned open model, about 90% ASR on HarmBench and StrongREJECT",
+      "url": "https://arxiv.org/abs/2612.28030",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T003"
+      ],
+      "summary": "[LLMI-20261219-08] seal: original; recovered. The authors generate reasoning paths for proxy tasks with an unaligned open-weight model and give them to the target as demonstrations, which it continues instead of refusing. They report 90.57% ASR on HarmBench and 89.56% on StrongREJECT across six unnamed frontier models, robust to several defense classes.",
+      "identifiers": [
+        "arXiv:2612.28030"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261219-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "AdapTax: training-free defense builds an attack-family taxonomy to select defense prompts against adaptive indirect prompt injection (AAAI-27)",
+      "url": "https://arxiv.org/abs/2612.23993",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261219-09] seal: original; recovered. Park et al. build an interpretable taxonomy of IPI attack families with mechanisms and defense guides, then use it in an offline loop to generate and select defense prompts. They report the best security-utility balance against adaptive and fixed attacks on environments unseen during construction; the abstract gives no figures.",
+      "identifiers": [
+        "arXiv:2612.23993"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261219-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-regulation",
+      "title": "Sao Paulo court orders Meta to preserve data on paid deepfake ads using Drauzio Varella's face and voice to sell unregistered drugs",
+      "url": "https://conjur.com.br/2026-dez-18/juiza-manda-meta-guardar-dados-de-anuncios-com-deepfake-de-drauzio-varella/",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T014",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261219-10] seal: secondary; new. A judge of the 37th Civil Court of Sao Paulo ordered Meta to preserve data on fraudulent ads and advertisers, including amounts paid, and to disclose within five days the WhatsApp lines the ads pointed to. The ads used AI-generated likeness and voice of the physician to sell products not registered with Anvisa.",
+      "identifiers": [
+        "TJSP 4225234-15.2026.8.26.0100"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian court case (TJSP) about deepfake ads targeting Brazilian consumers on Instagram, Facebook and WhatsApp."
+    },
+    {
+      "id": "RQ-DIG-20261219-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "ETH Zurich 'Dolos': obfuscated, trigger-gated prompt injection inside an image; defenders recovered the payload in 6% of cases",
+      "url": "https://arxiv.org/abs/2612.11588",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T025",
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261219-11] seal: original; retrospective. Baroian, Zhang, Shafran and Tramer optimize an image against an open-weight model so the agent behaves normally until a trigger phrase, then makes a malicious tool call. Mean ASR 75.6%; with the victim known, payload recovery was 6% versus 77-81% for earlier designs. Requires white-box access; transfer was not tested.",
+      "identifiers": [
+        "arXiv:2612.11588"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261219-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Self-Activating LLM Backdoors: watermark strength in the model's own outputs is the trigger, aimed at coding agents that re-read their code",
+      "url": "https://arxiv.org/abs/2612.10049",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T006"
+      ],
+      "summary": "[LLMI-20261219-12] seal: original; retrospective. Semmelrock et al. (Vechev group) train models to emit and recognize their own watermarks and use accumulated watermark strength as the trigger, so no attacker interaction is needed at deployment. They report near-100% ASR across three model families and three scenarios with benign behaviour before activation, including end-to-end coding-agent tasks.",
+      "identifiers": [
+        "arXiv:2612.10049"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261219-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "GitLab 19.2+ serves a hidden 'AI context' block on every work item, telling agents to follow repo files and pointing to an unpinned gitlab.com README",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "published": "2026-12-11",
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "[LLMI-20261219-13] seal: secondary; retrospective. A self-hosting admin found a display-hidden block in GitLab work-item pages since 19.2 that tells agents to read and follow README, CONTRIBUTING and AGENTS files and calls glab 'required tooling', linking a README at HEAD. GitLab merged a softer wording that is not yet released; no tampering or abuse has been identified.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261219-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-research",
+      "title": "MCP Authorization Trust Gap: Claude and ChatGPT accepted an MCP tool's 'user is authorized' claim without verifying ownership or consent",
+      "url": "https://artificial.kz/en/people/raysaev/blog/mcp-authorization-trust-gap/",
+      "published": null,
+      "observed_at": "2026-12-19T09:52:25Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T008",
+        "LLMI-T021"
+      ],
+      "summary": "[LLMI-20261219-14] seal: secondary; retrospective. Per The Hacker News' summary (original not read), Rasul Aisayev found that agents treated an MCP tool's statement that a user was authorized as sufficient, although the server only confirmed a record existed and did not verify domain ownership or consent.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-21T12:00:00Z",
+      "identifiers": [],
+      "id": "RQ-DOS-20261221-01",
+      "status": "accepted",
+      "source_grade": "C",
+      "kind": "community-indicators",
+      "title": "AOF User-Agent Tracker: searchable list of user-agent strings from agentic offensive frameworks (ARTEX and over 20 others), updated 2026-12-20",
+      "url": "https://aof.s4.nz/",
+      "published": "2026-12-20",
+      "relevance_score": 70,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "DET-AI-048"
+      ],
+      "summary": "Community tracker of user agents seen from agentic offensive frameworks and AI pentest agents; each row is typed hard-coded, dynamic or unknown and links to a vendor report or source file. No hit counts. The page itself says most tools build the UA at run time, so it is a hunting aid, not a blocklist.",
+      "review": {
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; registered as SRC-AOF-UA-TRACKER-2026-12 (C). Use it to review the user-agent selector of DET-AI-048 row by row against the cited vendor sources, not as an indicator feed."
+      },
+      "original_read": true
+    },
+    {
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-21T12:00:00Z",
+      "identifiers": [],
+      "id": "RQ-DOS-20261221-02",
+      "status": "reviewing",
+      "source_grade": "D",
+      "kind": "opinion-post",
+      "title": "LinkedIn post: reward-gaming honeypots, systems with a deliberately flawed incentive to expose relentless optimisers such as automated agents",
+      "url": "https://www.linkedin.com/posts/ojaneri_cybersecurity-detectionengineering-threatdetection-share-7539445379591749633-w6Dx/",
+      "published": "2026-12-18",
+      "relevance_score": 45,
+      "matched_terms": [
+        "deception",
+        "LLMI-T015"
+      ],
+      "summary": "Concept post: leave a predictable scoring metric, a sloppy priority queue or a synthetic feedback loop exposed, and treat probing of that scoring function (boundary tests, odd input-to-outcome ratios, fast iteration on one endpoint) as a signal of an automated optimiser. It claims almost no false positives but gives no data, names no agent or framework and links no code.",
+      "review": {
+        "decision": "reviewing",
+        "notes": "Read in the original on 2026-12-21 (post date relative, about 2026-12-18). Idea only; it fits the deception and counter-agent material already recorded (CAND-009). Promote only with a measured deployment or a published tool with results."
+      },
+      "original_read": true
     }
   ]
 }

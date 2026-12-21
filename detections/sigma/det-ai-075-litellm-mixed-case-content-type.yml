@@ -1,0 +1,41 @@
+title: Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy
+id: 9a37f0e8-4b3f-46c2-a7fa-4ceedb15dcb6
+status: experimental
+description: >
+  Detects requests to a LiteLLM proxy whose Content-Type media type (the part before any ';' parameter) contains an
+  upper-case letter. LiteLLM advisory GHSA-6g5v-v6mm-qqfv (2026-12-18, CVSS 9.9, no CVE) says that before 1.108.33,
+  1.112.9, 1.113.7 and 1.114.1 a mixed-case form Content-Type made authentication read an empty body while the route
+  handler parsed it as JSON, so any valid virtual key could send provider requests to an arbitrary address and read
+  the proxy's environment, including the master key. The advisory's own workaround is to reject such requests at a
+  reverse proxy; this rule finds them. Media types are case-insensitive in HTTP, so rare legitimate clients may hit.
+  The advisories do not report exploitation in the wild.
+references:
+  - https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-19
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - attack.credential-access
+  - attack.t1552.001
+  - llminjection.det-ai-075
+  - llminjection.llmi-t016
+  - llminjection.llmi-t024
+logsource:
+  category: webserver
+  definition: 'Reverse proxy, load balancer or WAF logs in front of the LiteLLM proxy, with the request Content-Type header logged as cs-content-type. Scope to the LiteLLM virtual host.'
+detection:
+  selection_method:
+    cs-method:
+      - 'POST'
+      - 'PUT'
+      - 'PATCH'
+  selection_mixed_case:
+    # case-sensitive regex: an upper-case letter before the first ';'
+    cs-content-type|re: '^[^;]*[A-Z]'
+  condition: selection_method and selection_mixed_case
+falsepositives:
+  - Old or hand-written HTTP clients that send 'Application/json' or 'multipart/Form-Data'; allowlist by source and key after review.
+  - Scanners and fuzzers run by your own team.
+level: high

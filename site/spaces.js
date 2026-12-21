@@ -60,6 +60,7 @@ async function loadReports(){
   try{SP.vault=await fetch("payload-vault.json").then(r=>r.ok?r.json():null)}catch(_){SP.vault=null}
   try{SP.hub=await fetch("hub.json").then(r=>r.ok?r.json():null)}catch(_){SP.hub=null}
   try{SP.exp=await fetch("exposure.json").then(r=>r.ok?r.json():null)}catch(_){SP.exp=null}
+  if(typeof loadNews==="function")await loadNews();
 }
 const KIND_ORDER=["platform","landscape","trends","intel","dossier","intake","report","template"];
 function renderSubscribe(){
@@ -248,7 +249,7 @@ function renderHub(){
   box.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>{const fromMx=b.classList.contains("hubrow");SP.hubSel=b.dataset.hub;patchHash({fam:SP.hubSel});renderHub();if(fromMx)$("#hubfam")?.scrollIntoView({behavior:"smooth",block:"start"})});
   box.querySelectorAll(".hubnav a").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth",block:"start"})});
 }
-function renderSpaces(){renderHub();renderMatrix();renderReports();renderTrends();renderTTPs();renderHunting();renderDetection();renderExposure();renderThreatModel();renderLatam()}
+function renderSpaces(){renderHub();renderMatrix();renderReports();renderTrends();renderTTPs();renderHunting();renderDetection();renderExposure();renderThreatModel();renderLatam();if(typeof renderNews==="function")renderNews()}
 
 /* ---------- Brazil and Latin America: records tagged with a LATAM region, or whose report text names the region */
 const LATAM=new Set(["BR","MX","AR","CL","CO","PE","EC","BO","CR","UY","PY","VE","GT","HN","SV","NI","PA","DO","CU","LATAM"]);

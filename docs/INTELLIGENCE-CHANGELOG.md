@@ -2,6 +2,28 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Digests 12-10 and 12-19 integrated; rotsquatting (dossier section 23); news format; regional check (section 24)
+
+- **Digest 2026-12-10:** queue items, `examples/offscreen_link_guard.py` and the CircleCI MCP detection. The run had numbered the rule `DET-AI-068` and its relationships `REL-696`/`REL-697`, which main already used. They are now `DET-AI-074` and `REL-733`/`REL-734`. The proposal labels `LLMI-T037`/`LLMI-T038` are registered as aliases: on the new fold-proposed `CAND-025` (hidden recommendation text for AI search) and on `CAND-014`.
+- **Digest 2026-12-19:**
+  - Queue items.
+  - LiteLLM detection, now `DET-AI-075` with `REL-735`/`REL-736`.
+  - `examples/skill_reference_audit.py`.
+  - The rotsquatting candidate, folded into `CAND-017` as alias `CAND-024`.
+  - Its tooling commit was already in main and was not reapplied.
+- **Rotsquatting, read in the original:**
+  - Sources: Bloom Security's skills post (2026-12-15) and instruction-files post (2026-12-17), both A; CSA Frontier Ready Digest 2026-12-17 and The Hacker News, both C.
+  - `INCIDENT-BLOOM-PROJECT-DIBS-2026-12` (defensive research), with `REL-737`/`REL-738` to T011/T012.
+  - `CAND-017` gets its evidence and stays a candidate: one vendor, no malicious claim, and CSA notes that the counts likely include mirrors.
+  - The Fortune 500 wording is THN's; Bloom's page does not say who downloaded the placeholders.
+  - `HUNT-011` (proposed): agent- or IDE-initiated installs of names outside the lockfile, and first public resolution of names cited by instruction files.
+- **News:** `data/news.json`, `scripts/build_news.py` (validation, `docs/NEWS.md`, Explorer feed, `--suggest`, `--add-update`), a **News** tab in five languages, `make check` runs `build_news.py --check`, and `tests/test_news.py`. Seven items to start.
+- **Regional (dossier section 24):** the CrowdStrike, SpyCloud, Kaspersky and Atos cases were already recorded from their originals. `CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE` now carries region AR, and `CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS` carries BR and US (targets, not operator origin). No source shows a Brazilian ARTEX fork.
+- **Queued, not promoted:**
+  - The AOF user-agent tracker (C, registered as a source to review DET-AI-048 against its cited vendors).
+  - A LinkedIn post on reward-gaming honeypots (D, idea with no data).
+  - The BoletimSec repeat of the YAGA vs ARTEX benchmark, which names no builder or method; it remains a vendor claim.
+
 ## 2026-12-21 — Under-monitored agent risks (dossier section 22), read in the original
 
 - **Sources (A unless noted):**
@@ -78,6 +100,20 @@ The scheduled runs could not push, so their bundles and patch series were applie
 - `REL-708` to `REL-713` (detects).
 - `CAND-014` (Dolos, trigger-gated multimodal injection), `CAND-015` (coding agent as malware payload; alias LLMI-T037 of 12/11), `CAND-016` (tool-call prefill coercion, fold into CAND-005), `CAND-017` (skill rotsquatting) and `CAND-018` (telemetry-field injection, fold into T002).
 - The 12/17 bundle was not delivered: its JSON was rebuilt from the edition with the five items no other run queued, and its proposed Sigma rule does not exist in the repository.
+
+## 2026-12-19 — Daily digest: LiteLLM advisories, skill rotsquatting, DET-AI-075
+
+### Added
+
+- `intake/digests/2026-12-19.json`: 14 items (10 of the day and recovered, 4 retrospective) imported as `candidate` under `FEED-LLMI-DAILY-DIGEST`. Seven were read in the original (grade A); the rest are secondary (B to D) and carry `original_read: false`.
+- `DET-AI-075` (specification, Sigma `experimental`): a write request to a LiteLLM proxy whose Content-Type media type is not all lower case, the trigger of GHSA-6g5v-v6mm-qqfv (2026-12-18, CVSS 9.9, no CVE). Fixtures in `tests/sigma/`. Detects T016 and T024 (`REL-735`, `-02`, medium). Source `SRC-LITELLM-GHSA-6G5V-2026-12` (A). No exploitation reported, so the rule is a precaution for unpatched gateways.
+- `examples/skill_reference_audit.py` (stdlib) with `tests/test_skill_reference_audit.py`: lists the packages, images and URLs a SKILL.md tells the agent to fetch and flags those outside an allowlist, after Bloom Security's skill rotsquatting study (2026-12-15). Heuristic, not tested in production.
+- `CAND-024` (Agent Skill Dangling-Reference Squatting) in `data/technique-candidates.json`, single source.
+
+### Confidence notes
+
+- Flare's LOLA payout figures come from the agent's own records and are unverified by banks or victims.
+- The DOJ alert-system and Citrix SVM items attribute AI use on the reporting vendor's word only; they stay in the queue.
 
 ## 2026-12-18 — Daily digest: log-field injection detection and guard
 
@@ -211,6 +247,16 @@ From the 2026-12-11 run, applied from its bundle. That run numbered its rule `DE
 - Wazuh backend: `scripts/build_wazuh.py` converts the Windows/Sysmon Sigma rules into Wazuh rules and builds CDB lists from the IOC CSVs; `tests/test_wazuh_rules.py` checks the rules against the Sigma fixtures; install guide in `docs/pt-BR/WAZUH.md`. Not run through `wazuh-logtest`.
 - Reports: weekly trends `reports/trends/2026-W50.md` and the November monthly landscape (`reports/monthly/2026-11.md`, snapshot `data/snapshots/2026-11.json`).
 - Dashboard data builder `scripts/build_dashboard_data.py` and the versioned page in `integrations/claude-dashboard/`; scheduled-task prompts in `docs/automation/`.
+
+## 2026-12-10 — Daily digest: CircleCI MCP CVEs, hidden GEO text, DET-AI-068
+
+### Added
+
+- Research queue: `RQ-DIG-20261210-01` to `-04` and `-06` from `intake/digests/2026-12-10.json` (two read in the original, three secondary); the unconfirmed item `-05` (Copilot CVE-2026-118743) was skipped by the importer.
+- Sources `SRC-CIRCLECI-MCP-GHSA-XV5J-2026` (A) and `SRC-PLUTO-CIRCLECI-MCP-2026-07` (A): CircleCI MCP server in shared-token mode bound to 0.0.0.0 with no caller credential and a Host/Origin check that non-browser clients pass (CVE-2026-95858), plus the earlier command injection and DNS rebinding; CVE records published 2026-12-09, no exploitation reported.
+- Detection `DET-AI-068` and Sigma rule `det-ai-068` with fixtures: an MCP HTTP endpoint reached from a non-loopback client under a loopback Host, or from loopback under a foreign Host. `REL-696`/`REL-697`: detects `LLMI-T024` and `LLMI-T008` (medium).
+- Example `examples/offscreen_link_guard.py` with tests: stdlib filter that keeps only visible HTML text and lists links in hidden blocks (Unit 42 casino GEO note, 2026-12-08).
+- Proposals `intake/proposals/2026-12-10.md`: provisional LLMI-T037 (malicious GEO) and LLMI-T038 (trigger-gated multimodal injection).
 
 ## 2026-12-09 — Queue hygiene and the MONAI Label KEV entry
 

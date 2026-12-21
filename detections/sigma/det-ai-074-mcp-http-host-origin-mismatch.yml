@@ -1,0 +1,48 @@
+title: MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback
+id: 098ed551-dad4-4cf8-9590-7d5efe35d674
+status: experimental
+description: >
+  Detects requests to a local Model Context Protocol HTTP endpoint (/mcp, /sse, /messages) whose Host header and
+  client address disagree. Branch one: a non-loopback client sends Host localhost or 127.0.0.1, which is how a
+  network caller passes a Host/Origin check that was meant to stop browser DNS rebinding (CircleCI MCP server
+  CVE-2026-95858, GHSA-xv5j-cwgj-22r4: in shared-token mode the server listened on 0.0.0.0, took no credential and
+  ran tools such as run_pipeline with the org token). Branch two: a loopback client sends a Host that is neither
+  loopback nor allowlisted, the signature of DNS rebinding from a web page (CVE-2026-95855, GHSA-jwj7-74jh-p5c4).
+  Needs an access log of the MCP server or a local reverse proxy in front of it that records client IP and Host.
+  Ports and paths differ per server; adjust the selection.
+references:
+  - https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4
+  - https://pluto.security/blog/vicious-circle-owning-circlecis-mcp-server-with-a-filename-and-a-dns-record/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-10
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - attack.execution
+  - llminjection.det-ai-074
+  - llminjection.llmi-t024
+  - llminjection.llmi-t008
+logsource:
+  category: webserver
+  definition: 'Access log of the MCP server (HTTP or streamable-HTTP transport) or of a loopback reverse proxy in front of it, with c-ip, cs-host and cs-uri-stem.'
+detection:
+  selection_mcp_path:
+    cs-uri-stem|startswith:
+      - '/mcp'
+      - '/sse'
+      - '/messages'
+  selection_loopback_host:
+    cs-host|re: '^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$'
+  selection_loopback_client:
+    - c-ip|cidr: '127.0.0.0/8'
+    - c-ip: '::1'
+  filter_allowed_hosts:
+    # Names you deliberately serve the MCP endpoint under (reverse proxy, devcontainer, internal DNS).
+    cs-host|re: '^(mcp\.internal\.example|host\.docker\.internal)(:\d+)?$'
+  condition: selection_mcp_path and ((selection_loopback_host and not selection_loopback_client) or (selection_loopback_client and not selection_loopback_host and not filter_allowed_hosts))
+falsepositives:
+  - A reverse proxy that rewrites Host to localhost and logs the original client; log the proxy's view instead, or add its address to the loopback list.
+  - Container port publishing, where the client appears as a bridge address (172.17.0.1); decide whether that bridge is trusted.
+  - Tools and tests that call the endpoint by an internal name; add it to filter_allowed_hosts.
+level: high

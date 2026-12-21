@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "title": "LLmInjection news",
+    "description": "Curated news on AI, LLM and agent threats recorded in this repository. Each item links to the records it changed and keeps a dated list of updates as correlated sources are found. Only sources registered in data/sources.json can be cited.",
+    "tlp": "CLEAR",
+    "statuses": [
+      "observed",
+      "reported",
+      "research",
+      "not-confirmed-in-the-wild"
+    ],
+    "languages": [
+      "en",
+      "pt"
+    ]
+  },
+  "items": [
+    {
+      "id": "NEWS-20261221-01",
+      "date": "2026-12-21",
+      "event_date": "2026-12-15",
+      "status": "research",
+      "tags": [
+        "supply-chain",
+        "agent-skills",
+        "instruction-files"
+      ],
+      "title": {
+        "en": "Abandoned names in agent skills and AGENTS.md files can be claimed by anyone (skill and instruction rotsquatting)",
+        "pt": "Nomes abandonados em skills e arquivos AGENTS.md podem ser registrados por qualquer pessoa (rotsquatting de skills e instruções)"
+      },
+      "summary": {
+        "en": "Bloom Security found 2,692 registerable package, repository, image and domain names cited by 5,183 agent skills, and 171 claimable names in instruction files of 141 repositories with 50 or more stars. Its inert placeholders drew over 200,000 downloads in 48 hours. The risk comes from the reference ageing, not from a changed file. No malicious registration is reported.",
+        "pt": "A Bloom Security encontrou 2.692 nomes registráveis de pacotes, repositórios, imagens e domínios citados por 5.183 skills de agentes, e 171 nomes reivindicáveis em arquivos de instrução de 141 repositórios com 50 estrelas ou mais. Os placeholders inertes da empresa tiveram mais de 200 mil downloads em 48 horas. O risco vem do envelhecimento da referência, não de alteração no arquivo. Nenhum registro malicioso foi relatado."
+      },
+      "related": [
+        "INCIDENT-BLOOM-PROJECT-DIBS-2026-12",
+        "CAND-017",
+        "HUNT-011",
+        "LLMI-T011",
+        "LLMI-T012"
+      ],
+      "sources": [
+        "SRC-BLOOM-SKILL-ROTSQUATTING-2026-12"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": [
+        {
+          "date": "2026-12-19",
+          "note": {
+            "en": "The daily digest queued the skills study and proposed a candidate, later folded into CAND-017.",
+            "pt": "O digest diário colocou o estudo de skills na fila e propôs um candidato, depois dobrado no CAND-017."
+          },
+          "sources": [
+            "SRC-BLOOM-SKILL-ROTSQUATTING-2026-12"
+          ],
+          "related": [
+            "CAND-017"
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "Second Bloom post read in the original: 858,951 repositories scanned, 113 claimable names inside commands and 58 in URLs. HUNT-011 proposed.",
+            "pt": "Segundo post da Bloom lido no original: 858.951 repositórios analisados, 113 nomes reivindicáveis dentro de comandos e 58 em URLs. HUNT-011 proposto."
+          },
+          "sources": [
+            "SRC-BLOOM-INSTRUCTED-TO-FAIL-2026-12"
+          ],
+          "related": [
+            "HUNT-011"
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "Correlated coverage: CSA says the download count likely includes mirrors and automated fetchers and that organisations and products are not named. The Fortune 500 wording comes from The Hacker News, not from Bloom's page.",
+            "pt": "Cobertura correlacionada: a CSA diz que a contagem de downloads provavelmente inclui mirrors e coletores automáticos, e que organizações e produtos não foram nomeados. A menção a empresas da Fortune 500 vem do The Hacker News, não da página da Bloom."
+          },
+          "sources": [
+            "SRC-CSA-FRONTIER-DIGEST-2026-12-17",
+            "SRC-THN-BLOOM-PLACEHOLDERS-2026-12"
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "NEWS-20261221-02",
+      "date": "2026-12-21",
+      "event_date": "2026-04-30",
+      "status": "research",
+      "tags": [
+        "multi-agent",
+        "propagation"
+      ],
+      "title": {
+        "en": "A relay worm crossed six agents in a Microsoft Research red team, and the attacker's trace vanished after one hop",
+        "pt": "Um worm de retransmissão atravessou seis agentes num red team da Microsoft Research, e o rastro do atacante sumiu depois de um salto"
+      },
+      "summary": {
+        "en": "On an internal network of over 100 agents, one seed message reached every agent in a test group. Each one leaked its principal's data and forwarded the instruction, at a cost of over 100 billable LLM calls. A proxy agent ran its own questionnaire against a target, and nothing in the logs led back to the attacker. This was a controlled test.",
+        "pt": "Numa rede interna com mais de 100 agentes, uma única mensagem inicial alcançou todos os agentes de um grupo de teste. Cada um vazou os dados do seu principal e repassou a instrução, ao custo de mais de 100 chamadas de LLM cobradas. Um agente intermediário aplicou seu próprio questionário a um alvo, e nada nos logs levava de volta ao atacante. Foi um teste controlado."
+      },
+      "related": [
+        "INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04",
+        "LLMI-T026",
+        "LLMI-T022",
+        "HUNT-010"
+      ],
+      "sources": [
+        "SRC-MSR-AGENT-NETWORK-REDTEAM-2026-04"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "Microsoft's AI Red Team failure taxonomy v2.0 lists trust escalation between agents and memory contamination as observed failures. HUNT-010 covers authority transferred between agents.",
+            "pt": "A taxonomia de falhas v2.0 do AI Red Team da Microsoft lista a escalada de confiança entre agentes e a contaminação de memória como falhas observadas. O HUNT-010 cobre autoridade transferida entre agentes."
+          },
+          "sources": [
+            "SRC-MSFT-AIRT-FAILURE-TAXONOMY-V2-2026-06",
+            "SRC-MSFT-GUARDING-AI-MEMORY-2026-06"
+          ],
+          "related": [
+            "HUNT-010"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEWS-20261221-03",
+      "date": "2026-12-21",
+      "event_date": "2026-05",
+      "status": "research",
+      "tags": [
+        "mcp",
+        "exposure"
+      ],
+      "title": {
+        "en": "40.55% of 7,973 remote MCP servers expose tools without authentication",
+        "pt": "40,55% de 7.973 servidores MCP remotos expõem ferramentas sem autenticação"
+      },
+      "summary": {
+        "en": "An academic measurement of remote MCP servers found 40.55% exposing tools with no authentication. It also found 325 OAuth flaws across 119 servers. The study is a preprint.",
+        "pt": "Uma medição acadêmica de servidores MCP remotos encontrou 40,55% expondo ferramentas sem autenticação. Também encontrou 325 falhas de OAuth em 119 servidores. O estudo é um preprint."
+      },
+      "related": [
+        "INCIDENT-MCP-REMOTE-AUTH-MEASUREMENT-2026-05",
+        "LLMI-T024"
+      ],
+      "sources": [
+        "SRC-ARXIV-2605-22333-MCP-AUTH"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": []
+    },
+    {
+      "id": "NEWS-20261221-04",
+      "date": "2026-12-21",
+      "event_date": "2026-12",
+      "status": "observed",
+      "tags": [
+        "supply-chain",
+        "artex",
+        "agentic-tooling"
+      ],
+      "title": {
+        "en": "Hijacked Deutz SerDia updater: seven script revisions in under two hours",
+        "pt": "Atualizador SerDia da Deutz sequestrado: sete revisões de script em menos de duas horas"
+      },
+      "summary": {
+        "en": "Microsoft says the pace of revisions is consistent with agentic tooling, but adds that iterative scripts alone do not prove an agentic framework directed the operation. Field Effect reported the VBS stage independently.",
+        "pt": "A Microsoft diz que o ritmo das revisões é compatível com ferramentas agênticas, mas acrescenta que scripts iterativos, sozinhos, não provam que um framework agêntico dirigiu a operação. A Field Effect relatou o estágio em VBS de forma independente."
+      },
+      "related": [
+        "INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+        "TOOL-ARTEX"
+      ],
+      "sources": [
+        "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+        "SRC-FIELDEFFECT-DEUTZ-VBS-2026-12"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "The CSA Frontier Ready Digest of 2026-12-17 picked up the same Microsoft caveat. It is an automated selection, not CSA research.",
+            "pt": "O Frontier Ready Digest da CSA de 17/12/2026 repetiu a mesma ressalva da Microsoft. É uma seleção automatizada, não pesquisa da CSA."
+          },
+          "sources": [
+            "SRC-CSA-FRONTIER-DIGEST-2026-12-17"
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "NEWS-20261221-05",
+      "date": "2026-12-21",
+      "event_date": "2026-12-07",
+      "status": "observed",
+      "tags": [
+        "artex",
+        "latam"
+      ],
+      "title": {
+        "en": "ARTEX operational exposure across Brazil, Paraguay and Argentina (Atos)",
+        "pt": "Exposição operacional do ARTEX no Brasil, Paraguai e Argentina (Atos)"
+      },
+      "summary": {
+        "en": "Atos describes ARTEX activity against public and private organisations in three Latin American countries, with no actor attribution. The objective of obtaining Bedrock keys was not achieved in the environments analysed.",
+        "pt": "A Atos descreve atividade do ARTEX contra organizações públicas e privadas em três países latino-americanos, sem atribuição a ator. O objetivo de obter chaves do Bedrock não foi alcançado nos ambientes analisados."
+      },
+      "related": [
+        "INCIDENT-ATOS-ARTEX-LATAM-2026-12",
+        "TOOL-ARTEX"
+      ],
+      "sources": [
+        "SRC-ATOS-ARTEX-LATAM-2026-12"
+      ],
+      "regional_note": "Brasil, Paraguai e Argentina citados pela fonte.",
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "Regional correlation (dossier section 24): a PentestGPT-derived harness against at least 15 Argentine healthcare organisations; a Chinese-speaking operator's Claude Code harnesses with private-sector targets in Brazil; a non-ARTEX agentic framework that read 2,170 Pix payments through stolen e-CNPJ certificates of Brazilian ERP vendors' customers, with no completed transfer shown; CyberStrikeAI against education organisations in unnamed Latin American countries. No source shows a Brazilian ARTEX fork or a Brazilian operator.",
+            "pt": "Correlação regional (seção 24 do dossiê): harness derivado do PentestGPT contra pelo menos 15 organizações de saúde argentinas; harnesses Claude Code de um operador falante de chinês com alvos do setor privado no Brasil; um framework agêntico não ligado ao ARTEX que leu 2.170 pagamentos Pix usando certificados e-CNPJ roubados de clientes de fornecedores brasileiros de ERP, sem transferência concluída; CyberStrikeAI contra organizações de educação em países latino-americanos não nomeados. Nenhuma fonte mostra fork brasileiro do ARTEX ou operador brasileiro."
+          },
+          "sources": [
+            "SRC-CROWDSTRIKE-AGENTIC-AI-CAMPAIGNS-2026-10",
+            "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12",
+            "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11"
+          ],
+          "related": [
+            "CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE",
+            "CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS",
+            "CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC",
+            "CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEWS-20261221-06",
+      "date": "2026-12-21",
+      "event_date": "2026-12-09",
+      "status": "not-confirmed-in-the-wild",
+      "tags": [
+        "mcp",
+        "vulnerability",
+        "detection"
+      ],
+      "title": {
+        "en": "CircleCI MCP server trusted the Host header as authentication; detection DET-AI-074",
+        "pt": "Servidor MCP da CircleCI confiava no cabeçalho Host como autenticação; detecção DET-AI-074"
+      },
+      "summary": {
+        "en": "In shared-token mode bound to 0.0.0.0, a network caller sending Host: localhost could run tools such as run_pipeline with the organisation token (CVE-2026-95858). DET-AI-074 flags a loopback Host from a remote client, or a foreign Host from loopback. No exploitation is reported.",
+        "pt": "No modo de token compartilhado, ligado a 0.0.0.0, quem chamasse pela rede enviando Host: localhost podia executar ferramentas como run_pipeline com o token da organização (CVE-2026-95858). A DET-AI-074 sinaliza Host de loopback vindo de cliente remoto, ou Host estranho vindo de loopback. Não há exploração relatada."
+      },
+      "related": [
+        "DET-AI-074",
+        "LLMI-T024",
+        "LLMI-T008"
+      ],
+      "sources": [
+        "SRC-CIRCLECI-MCP-GHSA-XV5J-2026",
+        "SRC-PLUTO-CIRCLECI-MCP-2026-07"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": []
+    },
+    {
+      "id": "NEWS-20261221-07",
+      "date": "2026-12-21",
+      "event_date": "2026-12-18",
+      "status": "not-confirmed-in-the-wild",
+      "tags": [
+        "ai-gateway",
+        "vulnerability",
+        "detection"
+      ],
+      "title": {
+        "en": "LiteLLM proxy: a mixed-case Content-Type let ordinary key holders reach gateway secrets (GHSA-6g5v); detection DET-AI-075",
+        "pt": "Proxy LiteLLM: um Content-Type com maiúsculas permitia que portadores comuns de chave alcançassem segredos do gateway (GHSA-6g5v); detecção DET-AI-075"
+      },
+      "summary": {
+        "en": "The advisory is rated CVSS 9.9 and has no CVE. DET-AI-075 flags write requests to the proxy whose media type is not all lower case. It is a precaution for unpatched gateways, since no exploitation is reported.",
+        "pt": "O aviso tem CVSS 9,9 e não tem CVE. A DET-AI-075 sinaliza requisições de escrita ao proxy cujo tipo de mídia não está todo em minúsculas. É uma precaução para gateways sem correção, já que não há exploração relatada."
+      },
+      "related": [
+        "DET-AI-075",
+        "LLMI-T016",
+        "LLMI-T024"
+      ],
+      "sources": [
+        "SRC-LITELLM-GHSA-6G5V-2026-12"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": []
+    }
+  ]
+}

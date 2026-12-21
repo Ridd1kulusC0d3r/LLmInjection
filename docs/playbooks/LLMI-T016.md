@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 16 record(s), 14 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 5 rule file(s), 1 specification(s) |
+| Detections | 6 rule file(s), 1 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
@@ -111,6 +111,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `auditd/eBPF/EDR file-open events with reading process image and command line`, `process tree of dev servers and MCP servers`, `egress logs for the token's provider after the read`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-073-ai-agent-credential-file-read-by-non-agent-process.yml). Experimental and not run against real telemetry.
 
+### DET-AI-075 · Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy
+
+- **Severity:** high
+- **Hypothesis:** A holder of any valid LiteLLM virtual key sends a write request whose Content-Type media type is not all lower case, so authentication sees an empty body while the handler parses the fields, letting the caller point provider requests at an arbitrary host and read the proxy's environment, including the master key (GHSA-6g5v-v6mm-qqfv, 2026-12-18, CVSS 9.9, fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1). The advisory's workaround is to reject such requests at a reverse proxy; the rule finds them. No exploitation in the wild is reported.
+- **Telemetry:** `reverse proxy, load balancer or WAF logs with the request Content-Type header`, `LiteLLM proxy access and spend logs (key, route, upstream api_base)`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-075-litellm-mixed-case-content-type.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Secret Isolation** (`CTRL-SECRET-ISOLATION`): Keep model/provider credentials outside prompts and minimize which agents can access them.
@@ -125,7 +132,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 1 of 6 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 1 of 7 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

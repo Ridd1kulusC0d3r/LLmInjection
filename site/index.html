@@ -55,6 +55,7 @@
 
     <nav class="tabs" role="tablist" data-i18n-attr="aria-label:tabs.aria" aria-label="Sections">
       <button class="tab active" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" data-tab="overview" data-i18n="tab.overview">overview</button>
+      <button class="tab" role="tab" id="tab-news" aria-controls="news" aria-selected="false" tabindex="-1" data-tab="news" data-i18n="tab.news">news</button>
       <button class="tab" role="tab" id="tab-landscape" aria-controls="landscape" aria-selected="false" tabindex="-1" data-tab="landscape" data-i18n="tab.landscape">landscape</button>
       <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" tabindex="-1" data-tab="hub" data-i18n="grp.offensive">hub</button>
       <button class="tab" role="tab" id="tab-graph" aria-controls="graph" aria-selected="false" tabindex="-1" data-tab="graph" data-i18n="tab.graph">graph</button>
@@ -100,6 +101,14 @@
             <div id="domains"></div>
           </div>
         </div>
+      </section>
+
+      <section id="news" class="view" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
+        <div class="eyebrow" data-i18n="news.eyebrow"></div>
+        <h2 data-i18n="news.title"></h2>
+        <p class="sub" data-i18n="news.sub"></p>
+        <p class="links" style="margin:0 0 18px"><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/NEWS.md" rel="noopener" data-i18n="news.doc">docs/NEWS.md</a></p>
+        <div id="newsBody"></div>
       </section>
 
       <section id="landscape" class="view" role="tabpanel" aria-labelledby="tab-landscape" tabindex="0">
@@ -294,6 +303,7 @@
   <script src="i18n.js"></script>
   <script src="coverage.js"></script>
   <script src="spaces.js"></script>
+  <script src="news.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -818,6 +818,7 @@ Os PIRs dizem o que a coleta precisa responder e para quem; os pacotes de caça 
 | HUNT-008 Caça retroativa BRA-01: enumeração e sondagem de portais periféricos desde 1º de outubro | Se o operador do BRA-01 (ou outro com o mesmo roteiro) já testou a organização, os logs de WAF, CDN e servidor web mostram, desde 2026-10-01, um cliente ou poucos proxies que tocam muitos hostnames da organização e repetem a mesma bateria: /.env, logs e depuração do Laravel, travessia até /etc/passwd, WordPress e recuperação de senha, com mais peso em portais de fundação, central de ajuda e governança. | web server, WAF e CDN (todos os hostnames públicos); DNS autoritativo; monitoramento de certificate transparency dos próprios domínios | DET-AI-065, DET-AI-048 | DM-TOOL-ARTEX | proposta |
 | HUNT-009 Cadência de agente guiado por humano: rajadas sub-segundo separadas por pausas de revisão de 4 a 25 minutos | Se um operador conduz um agente de LLM dentro do ambiente, como a CrowdStrike descreveu nas intrusões via Apereo CAS (comandos em rajadas sub-segundo, pausas de 5 a 19 minutos no primeiro caso e de até 21 minutos no conjunto), uma sessão interativa num servidor (shell filho de Java, Tomcat ou serviço web, ou SSH de conta de serviço) mostra três ou mais rajadas de comandos com menos de 1 s entre si, separadas por duas ou mais pausas de revisão, ritmo que nem um humano digitando nem um agente sozinho produzem. | process_creation com linha de comando e horário de alta resolução (EDR, Sysmon 1, auditd execve); sessões SSH e TTY (auditd, journald) | DET-AI-053 |  | proposta |
 | HUNT-010 Autoridade transferida entre agentes: ação sensível sem origem rastreável depois de conteúdo externo, mensagem de outro agente ou memória | Se uma fonte comprometida (documento, e-mail, resposta de ferramenta ou mensagem de outro agente) influencia um agente com permissões amplas, esse agente delega a outro agente ou chama ferramentas com credenciais válidas, e a origem some na cadeia: os logs mostram só chamadas autorizadas. A Microsoft Research demonstrou o mecanismo em ambiente controlado (worm de retransmissão em seis agentes, cadeia por agente intermediário em que o rastro do atacante desaparece após o primeiro salto) e o AI Red Team da Microsoft lista a escalada de confiança entre agentes e a contaminação de memória por XPIA como falhas observadas. É síntese analítica: nenhuma fonte descreve campanha criminosa com exatamente esta cadeia. | logs do orquestrador ou gateway de agentes: remetente, destinatário, profundidade de delegação e ID de correlação ponta a ponta; escritas e leituras de memória com fonte original (por exemplo MemoryUpdated no Microsoft 365 Copilot); chamadas de ferramenta e MCP com identidade do agente, usuário principal e escopo do token; custo, chamadas e retries por agente e por principal | nenhuma (lacuna) |  | proposta |
+| HUNT-011 Instalação iniciada por agente para nome fora do lockfile, ou primeira resolução pública de nome citado em skill ou arquivo de instrução | Se uma skill, AGENTS.md, CLAUDE.md ou regra de IDE cita um pacote, repositório, imagem ou domínio que mudou de dono ou nunca foi publicado, o agente, ao seguir a instrução ou ao tentar contornar uma falha de instalação, resolve o nome no registro público e executa código do novo dono com as permissões locais. A Bloom Security mediu a exposição (2.692 nomes registráveis citados por skills; 171 nomes em arquivos de instrução de 141 repositórios populares) e mostrou alcance com placeholders inertes; nenhuma fonte relata registro malicioso. É hipótese preventiva. | EDR: árvore de processos com agente ou IDE (claude, codex, cursor, gemini, code, node do agente) como pai de npm, npx, pip, uv, uvx, git, docker, cargo ou gem; proxy e DNS: requisições a registros públicos (registry.npmjs.org, pypi.org, files.pythonhosted.org, hub.docker.com, github.com) a partir de máquinas de desenvolvimento; logs do registro ou mirror interno: nomes pedidos que não existem internamente e caíram para o público; inventário de skills e arquivos de instrução por repositório (saída de examples/skill_reference_audit.py); lockfiles e manifestos do repositório no commit em uso | nenhuma (lacuna) |  | proposta |
 
 Esboços de consulta (pseudocódigo, adaptar ao SIEM):
 
@@ -879,6 +880,12 @@ process_creation | where parent in (java, tomcat, sh, bash, ash, busybox, sshd) 
 
 ```text
 agent_events | where action in (tool_call, delegate, memory_write) | join kind=leftouter (agent_events | where event in (external_content_read, peer_message_received, memory_read)) on agent, session within 30m | extend chain=make_list(source) by correlation_id | where sensitive_action and (origin in ('external','peer','memory') or isempty(correlation_id)) | summarize hops=dcount(agent), cost=sum(llm_calls) by correlation_id | where hops>=3 or cost>baseline_p99
+```
+
+**HUNT-011.** Falsos positivos: Desenvolvedor pedindo ao agente para adicionar dependência nova de propósito; confirmar com o histórico da sessão e o PR; Ferramentas de linha de comando conhecidas executadas por npx/uvx com versão fixada e presentes no inventário aprovado; Mirrors e caches corporativos que buscam o pacote no registro público em nome do cliente. Triagem: Ler a linha da skill ou do arquivo de instrução que levou ao comando e registrar nome, registro, dono, versão, hash e horário; Verificar a idade e o histórico do nome no registro: criação recente, transferência de dono ou primeira versão após a data da skill; Checar se o processo instalado leu variáveis de ambiente, .npmrc, .pypirc, .git-credentials, chaves SSH ou tokens de nuvem; Comparar com o inventário: o nome é interno, local ou só existe no registro privado?; Se o nome não resolver no mirror, a regra esperada é falhar fechado; uma instalação bem-sucedida pelo público é o achado.
+
+```text
+proc | where parent in (agent_clis, ide_hosts) and image in (npm,npx,pip,uv,uvx,git,docker,cargo,gem) | extend pkg=parse_install_target(cmdline) | join kind=leftanti (lockfile_entries) on repo, pkg | join kind=leftouter (instruction_refs) on repo, pkg | extend first_public=not(pkg in internal_mirror_names) and first_seen(pkg, 90d) | where isnotempty(instruction_ref) or first_public or cmdline !has '@' and cmdline !has '=='
 ```
 <!-- END cti:hunts -->
 
@@ -1055,25 +1062,25 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json` | 46 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 22 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 24 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 72 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 74 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 24 | 17 | 16 |
+| Processos (EDR, Sysmon, auditd) | 25 | 18 | 17 |
 | Arquivos | 19 | 11 | 10 |
-| Rede, DNS e proxy | 26 | 14 | 13 |
-| Web, WAF e CDN | 10 | 5 | 5 |
+| Rede, DNS e proxy | 28 | 16 | 15 |
+| Web, WAF e CDN | 12 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 18 | 7 | 4 |
-| Gateway e logs de LLM | 8 | 4 | 4 |
-| Agentes e MCP (tool calls) | 35 | 16 | 16 |
-| Código, CI e registros de pacote | 15 | 6 | 6 |
+| Gateway e logs de LLM | 9 | 5 | 5 |
+| Agentes e MCP (tool calls) | 36 | 17 | 17 |
+| Código, CI e registros de pacote | 16 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->
 
