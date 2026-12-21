@@ -45,7 +45,7 @@ async function load(){
   const [g,l,d,sm]=await Promise.all([fetch("graph-site.json").then(r=>r.ok?r.json():fetch("graph.json").then(x=>x.json())).then(unpackGraph),fetch("landscape.json").then(r=>r.json()),opt("intelligence-diff.json"),opt("explorer-summary.json")]);
   Object.assign(state,{graph:g,landscape:l,diff:d,sum:sm});
   await setLang(detectLang(),{persist:false});
-  initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
+  filtersFromHash(new URLSearchParams(location.hash.slice(1)));initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }
 /* graph-site.json leaves out node.data.id/type/name where they repeat the node itself; put them back. */
 function unpackGraph(g){if(g&&g.packed)for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}return g}
@@ -130,7 +130,7 @@ function initControls(){
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-filter]")){e.preventDefault();applyFilter(e.target.dataset.filter);return}
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-id]:not(a):not(button)")){e.preventDefault();openNode(e.target.dataset.id)}
   });
-  document.addEventListener("click",e=>{const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
+  document.addEventListener("click",e=>{const mx=e.target.closest("[data-mx]");if(mx){openMetric(mx.dataset.mx);return}const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
     const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
     if(e.target.closest(".rlink,.rlink-inline,a.out,a[data-nav]"))return;   /* external links and in-page navigation never open the drawer */
     const el=e.target.closest("[data-id]");if(el&&!el.closest("svg")){if(e.target.closest("a[href]"))e.preventDefault();openNode(el.dataset.id)}});
@@ -189,6 +189,7 @@ function applyHash(){
   const p=new URLSearchParams(location.hash.slice(1));
   const l=p.get("lang");if(l&&l!==I18N.lang&&LANGS.some(x=>x.code===l)){switchLang(l);return}
   applyCoverageHash(p);
+  if(filtersFromHash(p)&&state.graph)renderAll();
   if(p.has("focus")||G.focus){const f=p.get("focus")||null;if(f!==G.focus){G.focus=f;G.view=null;renderGraph();if(f)requestAnimationFrame(()=>graphSelect(f))}}
   if(p.has("pick")||G.pick.length){const k=(p.get("pick")||"").split(",").filter(Boolean);if(k.join()!==G.pick.join()){G.pick=k;renderPick()}}
   if(p.has("tlf")||state.tlf){const x=p.get("tlf")||"";if(x!==(state.tlf||"")){state.tlf=x;invalidate("timeline")}}
@@ -241,12 +242,47 @@ function exportCsv(kind){
 }
 
 /* ---------- renderers */
+/* headline counts: the big number is the total from data/stats.json (the graph is the fallback); beneath it a thin bar
+   splits the records by ICD 203 confidence (sources by Admiralty reliability). With a confidence, evidence or region filter
+   on, the big number becomes the filtered count and the total fades beside it. Segments open the matching records. */
+const MX=[["actors","actor"],["campaigns","campaign"],["incidents","incident"],["vulnerabilities","vulnerability"],["techniques","technique"],["sources","source"]];
+const MX_SHADE={confirmed:1,high:1,moderate:.45,medium:.45,low:.2,unverified:.1,A:1,B:.62,C:.34,D:.16};
 function renderMetrics(){
-  /* headline counts come from data/stats.json (one source of counts, with its as_of); the graph is the fallback */
-  const S=state.sum?.stats?.counts,c={};state.graph.nodes.forEach(n=>c[n.type]=(c[n.type]||0)+1);
-  const v=k=>S&&S[k]!=null?S[k]:c[{actors:"actor",campaigns:"campaign",incidents:"incident",vulnerabilities:"vulnerability",techniques:"technique",sources:"source"}[k]];
-  $("#metrics").innerHTML=["actors","campaigns","incidents","vulnerabilities","techniques","sources"].map(k=>stat(nf(v(k)||0),t("stat."+k))).join("");
-  if(state.sum?.stats?.as_of)$("#metrics").title=t("stat.asof",{date:state.sum.stats.as_of});
+  const st=state.sum?.stats||{},S=st.counts,by={};state.graph.nodes.forEach(n=>(by[n.type]=by[n.type]||[]).push(n));
+  const on=[["confidence",n=>n.data.confidence],["evidence",n=>n.data.evidence_status],["region",n=>(n.data.regions||[]).length?n.data.regions:null]].filter(([k])=>state[k]);
+  const hit=(n,k,get)=>{const v=get(n);return Array.isArray(v)?v.includes(state[k]):v===state[k]};
+  $("#metrics").innerHTML=MX.map(([k,ty])=>{
+    const all=by[ty]||[],total=S&&S[k]!=null?S[k]:all.length;
+    const applies=on.filter(([,get])=>all.some(n=>get(n)!=null));
+    const rows=applies.length?all.filter(n=>applies.every(([f,get])=>hit(n,f,get))):all;
+    const big=applies.length?`${nf(rows.length)}<small>${esc(t("mx.of",{n:nf(total)}))}</small>`:nf(total);
+    const src=ty==="source",field=src?n=>n.data.reliability:n=>n.data.confidence;
+    const order=src?["A","B","C","D","E","F"]:CONF_ALL,cnt={};
+    const fromStats=!applies.length&&!src&&st.confidence?.[k];
+    if(fromStats)Object.assign(cnt,fromStats);else rows.forEach(n=>{const v=field(n);if(v)cnt[v]=(cnt[v]||0)+1});
+    const segs=order.filter(v=>cnt[v]);
+    let bar,line;
+    if(!segs.length){bar=`<span class="hc-bar hc-none" aria-hidden="true"></span>`;line=esc(t(on.length&&!applies.length?"mx.na":"mx.noscale"))}
+    else{
+      const lab=v=>src?v:confLabel(v).toLowerCase();
+      const tip=v=>src?t("mx.seg.src",{n:nf(cnt[v]),g:v}):t("mx.seg",{type:t("stat."+k),n:nf(cnt[v]),c:lab(v)});
+      bar=`<span class="hc-bar" role="group" aria-label="${esc(t(src?"mx.bar.rel":"mx.bar.conf",{type:t("stat."+k)}))}">${segs.map(v=>`<button type="button" data-mx="${ty}:${v}" style="flex-grow:${cnt[v]};--o:${MX_SHADE[v]??.3}" title="${esc(tip(v))}" aria-label="${esc(tip(v))}"></button>`).join("")}</span>`;
+      line=(src?esc(t("mx.rel"))+" ":(ty==="vulnerability"?`<abbr title="${esc(t("mx.legacy.tip"))}">${esc(t("mx.legacy"))}</abbr> `:""))+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
+    }
+    if(on.length&&!applies.length)line=esc(t("mx.na"));
+    return`<div class="stat hc${applies.length?" hc-f":""}"><b>${big}</b><span>${esc(t("stat."+k))}</span>${bar}<em class="hc-l">${line}</em></div>`;
+  }).join("");
+  if(st.as_of)$("#metrics").title=t("stat.asof",{date:st.as_of});
+  const sp=st.single_publisher,cc=st.counts,why=$("#mxWhy");
+  if(why){why.hidden=!(sp&&cc);if(sp&&cc)why.innerHTML=`${esc(t("mx.why",{a:nf(sp.actors||0),at:nf(cc.actors||0),c:nf(sp.campaigns||0),ct:nf(cc.campaigns||0),i:nf(sp.incidents||0),it:nf(cc.incidents||0)}))} <a href="#tab=method" data-nav>${esc(t("method.link"))}</a> · <a href="#tab=releases&amp;rn=RN-2026-12-21-04" data-nav>${esc(t("mx.rn",{id:"RN-2026-12-21-04"}))}</a>`}
+}
+/* a segment sets the type and confidence (or reliability) filters and opens the list that shows those records */
+function openMetric(spec){
+  const [ty,v]=spec.split(":");state.type=ty;$("#typeFilter").value=ty;
+  if(ty==="source"){state.rel=v;state.confidence="";$("#confidenceFilter").value=""}else{state.confidence=v;$("#confidenceFilter").value=v}
+  renderAll();
+  if(ty==="actor"){$("#actors")?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  showTab(ty==="source"?"sources":"timeline",true);
 }
 function renderActors(){
   const ns=visibleNodes().filter(n=>n.type==="actor");
@@ -450,7 +486,7 @@ function renderTimeline(){
   const more=$("#tlMore");if(more){more.hidden=items.length<=lim;more.textContent=t("common.more",{n:nf(Math.max(0,items.length-lim))});more.onclick=()=>{state.tlLimit=lim+100;renderTimeline();afterRender()}}
 }
 function renderSources(){
-  $("#sourceList").innerHTML=visibleNodes().filter(n=>n.type==="source"&&(!state.grade||n.data.grade===state.grade)).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
+  $("#sourceList").innerHTML=visibleNodes().filter(n=>n.type==="source"&&(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel)).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
 }
 /* what's new: the records themselves, each with its own date and the changelog entry that mentions it */
 function renderWhatsNew(){
@@ -517,7 +553,7 @@ function applyFilter(spec){
     patchHash({show:show||null,view:null});renderCoverage();showTab("coverage",true)}
 }
 function renderChips(){
-  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>x],["grade",state.grade,g=>grade(g)]].filter(c=>c[1]);
+  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>x],["grade",state.grade,g=>grade(g)],["rel",state.rel,g=>t("mx.relchip",{g})]].filter(c=>c[1]);
   $("#filterChips").innerHTML=chips.map(([k,v,lab])=>`<button type="button" class="chip on" data-unset="${k}" title="${esc(t("filter.clear"))}">${esc(t("filter.active",{f:lab(v)}))}<span aria-hidden="true">×</span></button>`).join("");
   $("#filterChips").hidden=!chips.length;
   document.querySelectorAll("[data-filter]").forEach(el=>{const [k,v]=el.dataset.filter.split(":");el.classList.toggle("sel",(k==="confidence"&&state.confidence===v)||(k==="grade"&&state.grade===v))});
@@ -592,8 +628,17 @@ function openNode(id,push=true){
   const d=$("#drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");
   $("#closeDrawer").focus();
 }
+/* the global filters live in the URL, so a filtered view can be shared and survives a reload */
+const FILTER_HASH={type:"type",confidence:"conf",evidence:"ev",region:"region",rel:"rel",grade:"grade"};
+const FILTER_SEL={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"};
+function filtersFromHash(p){
+  let ch=false;
+  for(const [k,h] of Object.entries(FILTER_HASH)){const v=p.get(h)||"";if(v!==(state[k]||"")){state[k]=v;ch=true;const sel=FILTER_SEL[k]&&$(FILTER_SEL[k]);if(sel)sel.value=v}}
+  return ch;
+}
 function renderAll(){
   if(!state.graph)return;
+  patchHash(Object.fromEntries(Object.entries(FILTER_HASH).map(([k,h])=>[h,state[k]||null])));
   Object.keys(VIEW_RENDER).forEach(v=>dirty.add(v));
   renderMetrics();renderView(curPage);afterRender();
 }

@@ -551,7 +551,7 @@ th[aria-sort="ascending"] .sortbtn,th[aria-sort="descending"] .sortbtn{color:var
 @media print{.related{display:none}}
 
 /* ---------- 13. explorer additions: home-only hero, global search, lazy views, analysis pages, method, tradecraft badges */
-body:not(.home) .mast-title,body:not(.home) #metrics{display:none}
+body:not(.home) .mast-title,body:not(.home) #metrics,body:not(.home) #mxWhy{display:none}
 .lazy-note{font:12.5px var(--sans);color:var(--ink-3);padding:18px 0}
 .sbox{position:relative;flex:1 1 260px;min-width:0}
 .sbox input{width:100%}
@@ -713,3 +713,17 @@ details.appx>summary::-webkit-details-marker{display:none}
 .rv-doc .chart .g{stroke:var(--rule-2)}.rv-doc .chart .m{font:11px var(--mono);fill:var(--ink-3)}.rv-doc .chart .step{fill:none;stroke:var(--signal);stroke-width:2.5}.rv-doc .chart .pt circle{fill:var(--card);stroke:var(--signal);stroke-width:2.5}.rv-doc .chart .lbl{font:600 11px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
 @media (max-width:980px){.rv-layout{grid-template-columns:minmax(0,1fr);gap:16px}.rv-layout>*{min-width:0}.rv-toc{position:static;max-height:280px;border:1px solid var(--rule-2);border-radius:12px;padding:10px 0;background:var(--card)}.kjs.kj-first,.kjs.rest{grid-template-columns:1fr}}
 @media (max-width:640px){.rl-main,.rv-mast{padding:18px}.rv-doc .wtbl thead{display:none}.rv-doc .wtbl table,.rv-doc .wtbl tbody,.rv-doc .wtbl tr,.rv-doc .wtbl td{display:block}.rv-doc .wtbl tr{padding:8px 0;border-bottom:1px solid var(--rule)}.rv-doc .wtbl td{border:0;padding:3px 12px}.rv-doc .wtbl td:before{content:attr(data-label);display:block;font:600 10px var(--mono);text-transform:uppercase;color:var(--ink-3)}.rv-doc .tscroll{max-height:none}.rrow{flex-direction:column;gap:2px}}
+
+/* 14. home headline counters: total, confidence split beneath, filter-aware */
+.strip:has(.hc){margin-bottom:10px}
+.stat.hc{display:flex;flex-direction:column}
+.stat.hc b small{font:500 13px var(--sans);letter-spacing:0;color:var(--ink-3);margin-left:6px}
+.stat.hc.hc-f b{color:var(--signal)}
+.stat .hc-bar{display:flex;gap:2px;height:6px;margin:12px 0 7px;border-radius:var(--pill);overflow:hidden;background:var(--rule)}
+.stat .hc-bar.hc-none{background:repeating-linear-gradient(90deg,var(--rule) 0 4px,transparent 4px 7px)}
+.hc-bar button{display:block;flex:1 1 0;min-width:4px;height:6px;min-height:0;padding:0;border:0;border-radius:0;cursor:pointer;background:var(--ink);opacity:var(--o,.4);transition:opacity .15s,transform .15s}
+.hc-bar button:hover,.hc-bar button:focus-visible{opacity:1;background:var(--signal);transform:scaleY(1.6);outline:none}
+.hc-l{display:block;font:500 11px/1.35 var(--mono);font-style:normal;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hc-l abbr{text-decoration:underline dotted;cursor:help}
+.mx-why{margin:0 0 28px;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:110ch}
+.mx-why a{color:var(--ink-2)}
