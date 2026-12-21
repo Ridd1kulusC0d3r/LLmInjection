@@ -8,6 +8,11 @@ SITE = ROOT / "site"
 CODES = ["en", "pt", "es", "zh", "ru"]
 PH = re.compile(r"\{(\w+)\}")
 CJK = "一-鿿"
+# plural variants "key#one", "key#few", "key#many" (site/i18n.js picks one with Intl.PluralRules; the key itself is "other").
+# Only the CLDR categories each language uses; ru and zh write counts as "label: {n}" or with a counter word.
+PLURAL_CATS = {"en": {"one"}, "pt": {"one", "many"}, "es": {"one", "many"}, "ru": {"one", "few", "many"}, "zh": set()}
+NEEDS_ONE = ("en", "pt", "es")
+base_key = lambda k: k.split("#", 1)[0]  # noqa: E731
 
 
 def load(code):
@@ -31,21 +36,34 @@ class DictionaryTests(unittest.TestCase):
         self.d = {c: load(c) for c in CODES}
 
     def test_same_keys_everywhere(self):
-        base = set(self.d["en"])
+        keys = lambda code: {k for k in self.d[code] if "#" not in k}  # noqa: E731
+        base = keys("en")
         for code in CODES[1:]:
-            self.assertEqual(sorted(base - set(self.d[code])), [], f"{code} is missing keys")
-            self.assertEqual(sorted(set(self.d[code]) - base), [], f"{code} has extra keys")
+            self.assertEqual(sorted(base - keys(code)), [], f"{code} is missing keys")
+            self.assertEqual(sorted(keys(code) - base), [], f"{code} has extra keys")
+
+    def test_plural_variants(self):
+        plural = {base_key(k) for code in CODES for k in self.d[code] if "#" in k}
+        self.assertIn("search.results", plural)  # QA F-07: "1 results"
+        for code in CODES:
+            for k in self.d[code]:
+                if "#" in k:
+                    self.assertIn(base_key(k), self.d[code], f"{code}:{k} has no base key")
+                    self.assertIn(k.split("#", 1)[1], PLURAL_CATS[code], f"{code}:{k} is not a plural category of {code}")
+        for b in plural:
+            for code in NEEDS_ONE:
+                self.assertIn(b + "#one", self.d[code], f"{code} lacks the singular of {b}")
 
     def test_placeholders_and_empty_values(self):
         for code in CODES:
             for key, value in self.d[code].items():
                 self.assertTrue(value.strip(), f"{code}:{key} is empty")
-                self.assertEqual(sorted(PH.findall(value)), sorted(PH.findall(self.d["en"][key])), f"{code}:{key} placeholders differ")
+                self.assertEqual(sorted(PH.findall(value)), sorted(PH.findall(self.d["en"][base_key(key)])), f"{code}:{key} placeholders differ")
 
     def test_non_english_values_are_actually_translated(self):
         # allow identical text only for names, acronyms and numbers
         for code in CODES[1:]:
-            same = [k for k, v in self.d[code].items() if v == self.d["en"][k]]
+            same = [k for k, v in self.d[code].items() if v == self.d["en"].get(k)]
             for key in same:
                 self.assertTrue(re.fullmatch(r"[A-Z0-9 .,\-/&{}a-z]*", self.d["en"][key]) and len(self.d["en"][key]) < 24, f"{code}:{key} looks untranslated: {self.d['en'][key]!r}")
 

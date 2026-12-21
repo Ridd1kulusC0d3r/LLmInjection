@@ -8,8 +8,41 @@ const LANGS=[
 ];
 const I18N={lang:"en",locale:"en",dict:{},fallback:{}};
 
+/* ---------- one build at a time. GitHub Pages serves every file with max-age=600, so after a deploy a returning visitor
+   could run new JavaScript against old JSON or dictionaries (or the reverse). scripts/build_site.py writes the build id
+   below, into build.json and as ?v=<id> on every script and stylesheet in the HTML; every same-origin fetch here gets the
+   same ?v=, so one build's files are only ever read together. If the live build.json names another build, the cached
+   HTML and scripts are stale: they are refetched once with cache:"reload" and the page reloads. */
+const LLMI_BUILD="dev";
+const vurl=u=>{
+  if(LLMI_BUILD==="dev"||typeof u!=="string"||/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u)||/[?&]v=/.test(u))return u;
+  const i=u.indexOf("#"),p=i<0?u:u.slice(0,i),h=i<0?"":u.slice(i);
+  return p+(p.includes("?")?"&":"?")+"v="+LLMI_BUILD+h;
+};
+const rawFetch=window.fetch.bind(window);
+window.fetch=(u,o)=>rawFetch(typeof u==="string"?vurl(u):u,o);
+const buildCheck=(async()=>{
+  if(LLMI_BUILD==="dev")return true;
+  let live=null;try{live=(await rawFetch("build.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null))?.build}catch(_){}
+  if(!live||live===LLMI_BUILD)return true;
+  const k="llmi-build-reload";try{if(sessionStorage.getItem(k)===live)return false;sessionStorage.setItem(k,live)}catch(_){return false}
+  const own=[location.pathname,...[...document.querySelectorAll("script[src],link[rel=stylesheet][href]")].map(x=>x.getAttribute("src")||x.getAttribute("href"))];
+  await Promise.all(own.map(u=>rawFetch(u,{cache:"reload"}).catch(()=>null)));
+  location.reload();return false;
+})();
+
+/* Plurals: a key may have variants "key#one", "key#few", "key#many" chosen by Intl.PluralRules for the number in {n};
+   "other" is the key itself. Zero reads as "other" (no "0 resultado" in Portuguese). */
+const plural=(key,vars)=>{
+  if(!vars||vars.n==null)return key;
+  const n=typeof vars.n==="number"?vars.n:Number(String(vars.n).replace(/[^\d]/g,""));
+  if(!Number.isFinite(n)||n===0)return key;
+  let cat="other";try{cat=new Intl.PluralRules(I18N.locale).select(n)}catch(_){}
+  return cat!=="other"&&I18N.dict[key+"#"+cat]!=null?key+"#"+cat:key;
+};
 const t=(key,vars)=>{
-  let s=I18N.dict[key]??I18N.fallback[key]??key;
+  const k=plural(key,vars);
+  let s=I18N.dict[k]??I18N.fallback[key]??key;
   if(vars)s=s.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??"");
   return s;
 };
@@ -19,6 +52,9 @@ const nf=(n,opts)=>new Intl.NumberFormat(I18N.locale,opts).format(n);
 /* accent- and case-insensitive text for search; keeps Cyrillic and CJK intact */
 const norm=s=>String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
+/* regional tags read as the dictionary they use, so pt-BR or zh-CN never costs a 404 before the fallback */
+const LANG_ALIAS={"pt-br":"pt","pt-pt":"pt","pt_br":"pt","zh-cn":"zh","zh-hans":"zh","zh-sg":"zh","zh_cn":"zh","es-419":"es","en-us":"en","en-gb":"en","ru-ru":"ru"};
+const langCode=c=>{const s=String(c||"").toLowerCase();return LANG_ALIAS[s]||(LANGS.some(l=>l.code===s)?s:LANGS.some(l=>l.code===s.split(/[-_]/)[0])?s.split(/[-_]/)[0]:null)};
 async function loadDict(code){
   const r=await fetch(`i18n/${code}.json`);
   if(!r.ok)throw new Error(`i18n/${code}.json ${r.status}`);
@@ -26,12 +62,11 @@ async function loadDict(code){
 }
 function detectLang(){
   const p=new URLSearchParams(location.hash.slice(1)).get("lang")||new URLSearchParams(location.search).get("lang");
-  const known=c=>LANGS.some(l=>l.code===c)?c:null;
-  if(known(p))return p;
-  try{const s=localStorage.getItem("llmi-lang");if(known(s))return s}catch(_){}
+  if(langCode(p))return langCode(p);
+  try{const s=langCode(localStorage.getItem("llmi-lang"));if(s)return s}catch(_){}
   for(const tag of navigator.languages||[navigator.language||"en"]){
-    const base=String(tag).toLowerCase().split("-")[0];
-    if(known(base))return base;
+    const c=langCode(tag);
+    if(c)return c;
   }
   return "en";
 }
@@ -44,7 +79,7 @@ function applyStatic(){
   const m=document.querySelector('meta[name="description"]');if(m)m.content=t("meta.description");
 }
 async function setLang(code,{persist=true}={}){
-  const meta=LANGS.find(l=>l.code===code)||LANGS[0];
+  const meta=LANGS.find(l=>l.code===langCode(code))||LANGS[0];
   if(!Object.keys(I18N.fallback).length)I18N.fallback=await loadDict("en");
   I18N.dict=meta.code==="en"?I18N.fallback:await loadDict(meta.code);
   I18N.lang=meta.code;I18N.locale=meta.locale;
