@@ -14,7 +14,7 @@ const KEEP_TAGS=/&lt;(\/?)(span|code|b|strong|em|i|br|p|div)((?: class=&quot;[\w
 function mdInline(s,base){
   return esc(s).replace(KEEP_TAGS,(_,c,tag,cls)=>`<${c}${tag}${cls.replace(/&quot;/g,'"')}>`)
     .replace(/`([^`]+)`/g,"<code>$1</code>")
-    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>`<img alt="${a}" src="${esc(safeUrl(u,base))}">`)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>`<img alt="${a}" loading="lazy" decoding="async" src="${esc(safeUrl(u,base))}">`)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,a,u)=>`<a class="out" href="${esc(safeUrl(u,base,true))}" rel="noopener">${a}</a>`)
     .replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g,'<a class="out" href="$1" rel="noopener">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");
@@ -54,15 +54,6 @@ function md(text,base){
 }
 
 /* ---------- reports */
-async function loadReports(){
-  try{SP.reports=await fetch("reports.json").then(r=>r.ok?r.json():null)}catch(_){SP.reports=null}
-  try{SP.sub=await fetch("subscribe.json").then(r=>r.ok?r.json():null)}catch(_){SP.sub=null}
-  try{SP.vault=await fetch("payload-vault.json").then(r=>r.ok?r.json():null)}catch(_){SP.vault=null}
-  try{SP.hub=await fetch("hub.json").then(r=>r.ok?r.json():null)}catch(_){SP.hub=null}
-  try{SP.exp=await fetch("exposure.json").then(r=>r.ok?r.json():null)}catch(_){SP.exp=null}
-  try{const dj=await fetch("dossiers.json").then(r=>r.ok?r.json():null);SP.dos=new Set((dj?.index||[]).map(x=>x.slug))}catch(_){SP.dos=new Set()}
-  if(typeof loadNews==="function")await loadNews();
-}
 const KIND_ORDER=["platform","landscape","trends","intel","dossier","intake","report","template"];
 function renderSubscribe(){
   const b=$("#subscribe");if(!b)return;const c=SP.sub||{};
@@ -194,12 +185,12 @@ function renderExposure(){
   const bars=(rows,max,lab)=>`<div class="bars sm">${rows.map(([k,n])=>`<div class="bar"><span>${lab?lab(k):esc(k)}</span><i style="width:${(100*n/max).toFixed(1)}%"></i><b>${nf(n)}</b></div>`).join("")}</div>`;
   box.innerHTML=`<p class="note" style="margin:0 0 14px">${esc(t("exp.asof",{day:M.ref_day,since:M.active_since}))}</p>
     <div class="strip">${stat(nf(T.active_ips),t("exp.active"))}${stat(nf(T.all_time_ips),t("exp.alltime"))}${stat(nf(T.new_ips),t("exp.new"))}${stat(nf(T.multi_agent_ips),t("exp.multi"))}${stat(nf(T.ips_with_c2),t("exp.c2"))}${stat(nf(d.latam.total),t("exp.latam"))}</div>
-    <div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("exp.agent"))}</th><th>${esc(t("exp.active"))}</th><th>${esc(t("exp.confirmed"))}</th><th>${esc(t("exp.new"))}</th><th>${esc(t("exp.trend"))}</th><th>${esc(t("exp.port"))}</th><th>${esc(t("exp.fp"))}</th></tr></thead><tbody>${d.agents.map(a=>`<tr${a.tool_id?` data-id="${esc(a.tool_id)}"`:""}><td><a class="out" href="${esc(a.tracker_url)}" rel="noopener"><b>${esc(a.name)}</b></a><br>${a.tool_id?chipLink(a.tool_id)+hubLink(a.tool_id):(a.eco_id||a.queue_id)?[a.eco_id?`<span class="id">${esc(t("exp.ineco"))} ${esc(a.eco_id)}</span>`:"",a.queue_id?`<span class="id">${esc(t("exp.inqueue"))} ${esc(a.queue_id)}</span>`:""].filter(Boolean).join(" · "):`<span class="id">${esc(t("exp.norecord"))}</span>`}${a.project?` <a class="out id" href="${esc(a.project)}" rel="noopener">${esc(t("exp.project"))}</a>`:""}${SP.dos?.has(a.slug)?` <a class="tchip" href="static/dossier-${esc(a.slug)}.html">${esc(t("exp.dossier"))} →</a>`:""}</td><td><div class="bars sm" style="min-width:140px"><div class="bar" style="grid-template-columns:1fr 44px"><i style="width:${(100*a.active/am).toFixed(1)}%"></i><b>${nf(a.active)}</b></div></div></td><td>${nf(a.confirmed)}</td><td>${nf(a.new)}</td><td>${spark(a.series)}</td><td class="id">${esc(String(a.main_port))}</td><td><details><summary class="id">${esc(t("exp.fp.n",{n:a.fingerprints.length}))}</summary><ul class="plain id">${a.fingerprints.map(f=>`<li><code>${esc(f)}</code></li>`).join("")}</ul></details></td></tr>`).join("")}</tbody></table></div>
+    <div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("exp.agent"))}</th><th>${esc(t("exp.active"))}</th><th>${esc(t("exp.confirmed"))}</th><th>${esc(t("exp.new"))}</th><th>${esc(t("exp.trend"))}</th><th>${esc(t("exp.port"))}</th><th>${esc(t("exp.fp"))}</th></tr></thead><tbody>${d.agents.map(a=>`<tr${a.tool_id?` data-id="${esc(a.tool_id)}"`:""}><td>${SP.dos?.has(a.slug)?`<a href="${esc(dosHref(a.slug))}" data-nav><b>${esc(a.name)}</b></a> <span class="id">${esc(t("exp.dossier"))} →</span>`:`<b>${esc(a.name)}</b>${a.tool_id?" "+chipLink(a.tool_id):""}`}<br><a class="out id" href="${esc(a.tracker_url)}" rel="noopener">offensive.agency</a></td><td><div class="bars sm" style="min-width:140px"><div class="bar" style="grid-template-columns:1fr 44px"><i style="width:${(100*a.active/am).toFixed(1)}%"></i><b>${nf(a.active)}</b></div></div></td><td>${nf(a.confirmed)}</td><td>${nf(a.new)}</td><td>${spark(a.series)}</td><td class="id">${esc(String(a.main_port))}</td><td><details><summary class="id">${esc(t("exp.fp.n",{n:a.fingerprints.length}))}</summary><ul class="plain id">${a.fingerprints.map(f=>`<li><code>${esc(f)}</code></li>`).join("")}</ul></details></td></tr>`).join("")}</tbody></table></div>
     <div class="dash two"><div class="dp"><h3>${esc(t("exp.countries"))}</h3>${bars(d.countries.slice(0,15),cm,k=>lt.has(k)?`<b>${esc(k)}</b> · LATAM`:esc(k))}<p class="note" style="margin-top:12px">${esc(t("exp.latam.line",{list:d.latam.countries.map(([c,n])=>c+" "+n).join(", ")||"–"}))}</p></div>
     <div class="dp"><h3>${esc(t("exp.c2same"))}</h3>${bars(d.c2_same_ip,Math.max(1,...d.c2_same_ip.map(x=>x[1])))}<h3 style="margin-top:18px">${esc(t("exp.pairs"))}</h3>${bars(d.agent_pairs.slice(0,8),Math.max(1,...d.agent_pairs.map(x=>x[1])))}</div></div>
     <div class="dash two"><div class="dp"><h3>${esc(t("exp.network"))}</h3>${bars(Object.entries(T.network).sort((a,b)=>b[1]-a[1]),T.active_ips||1,k=>esc(tOr("exp.net."+k,k)))}<p class="note" style="margin-top:12px">${esc(t("exp.cdn"))}</p></div>
     <div class="dp"><h3>${esc(t("exp.clusters"))}</h3><ul class="plain">${d.clusters.map(c=>`<li><a class="out" href="${esc(c.tracker_url)}" rel="noopener">${esc(c.slug)}</a> · ${nf(c.hosts)} ${c.tool_id?chipLink(c.tool_id):""}</li>`).join("")}</ul><p class="note">${esc(t("exp.cluster.note"))}</p></div></div>
-    ${SP.dos?.size?`<p class="links"><a class="hl" href="static/dossiers.html">${esc(t("exp.dossiers"))} (${SP.dos.size}) →</a></p>`:""}<h3 class="sect">${esc(t("exp.use"))}</h3><p class="note">${esc(t("exp.use.body"))}</p><p class="links">${Object.entries(M.exports).map(([k,u])=>`<a class="out" href="${esc(u)}" rel="noopener">${esc(k)}</a>`).join("")}</p>
+    ${SP.dos?.size?`<p class="links"><a class="hl" href="#tab=dossiers" data-nav>${esc(t("exp.dossiers"))} (${SP.dos.size}) →</a></p>`:""}<h3 class="sect">${esc(t("exp.use"))}</h3><p class="note">${esc(t("exp.use.body"))}</p><p class="links">${Object.entries(M.exports).map(([k,u])=>`<a class="out" href="${esc(u)}" rel="noopener">${esc(k)}</a>`).join("")}</p>
     <p class="note" style="margin-top:18px">${esc(t("exp.caveat"))} ${esc(t("exp.ref"))}</p>`;
 }
 /* ---------- intel hub: per framework family, IOCs, TTPs, IOAs, attack path and signals (data/intel-hub.json + IOC file + graph) */
@@ -237,7 +228,8 @@ function renderHub(){
   box.innerHTML=`<p class="note" style="margin:0 0 14px">${esc(t("hub.asof",{day:H.meta.as_of}))} ${esc(hubTx({en:H.meta.caveat_en,pt:H.meta.caveat_pt}))}</p>
     <div class="rcards hubpick">${fams.map(x=>`<button type="button" class="rcard${x.id===f.id?" on":""}" data-hub="${esc(x.id)}" aria-pressed="${x.id===f.id}"><span class="eyebrow">${esc(t("hub.card",{iocs:x.iocs.length,ioas:x.ioas.length,recs:x.records.length}))}</span><b>${esc(x.name)}</b></button>`).join("")}</div>
     <h3 class="sect">${esc(t("hub.mx"))}</h3>${hubMatrix(H,f.id)}
-    <div class="hubfam" id="hubfam"><h3 class="sect">${esc(f.name)}</h3><p>${esc(hubTx(f.summary))}</p><p>${(f.tool_ids||[]).map(chipLink).join(" ")}</p>
+    <div class="hubfam" id="hubfam"><h3 class="sect">${esc(f.name)}</h3><p>${esc(hubTx(f.summary))}</p><p class="chips">${(()=>{const ds=(SP.dosIdx?.index||[]).filter(d=>d.hub_id===f.id||(f.tool_ids||[]).includes(d.tool_id));
+      return ds.length?`<span class="id">${esc(t("hub.dossiers"))}</span> `+ds.map(d=>`<a class="tchip" href="${esc(dosHref(d.slug))}" data-nav>${esc(d.name)} →</a>`).join(" "):(f.tool_ids||[]).map(chipLink).join(" ")})()}</p>
     <nav class="hubnav" aria-label="${esc(f.name)}"><a href="#hub-iocs" data-nav>1 · ${esc(t("hub.iocs"))}</a><a href="#hub-ttps" data-nav>2 · TTPs</a><a href="#hub-ioas" data-nav>3 · ${esc(t("hub.ioas"))}</a><a href="#hub-path" data-nav>4 · ${esc(t("hub.path"))}</a><a href="#hub-sig" data-nav>5 · ${esc(t("hub.signals"))}</a></nav>
     <div class="strip" style="grid-template-columns:repeat(6,1fr)">${stat(nf(f.iocs.length),t("hub.iocs"))}${stat(nf((f.artefacts||[]).length),t("hub.artefacts"))}${stat(nf(nT),"TTPs")}${stat(nf(f.ioas.length),t("hub.ioas"))}${stat(nf(f.attack_path.length),t("hub.path"))}${stat(nf(f.signals.length),t("hub.signals"))}</div>
     <h3 class="sect" id="hub-iocs">1 · ${esc(t("hub.iocs"))}</h3>${f.iocs.length?`<div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("hub.ind"))}</th><th>${esc(t("hub.type"))}</th><th>${esc(t("hub.ctx"))}</th><th>${esc(t("hub.window"))}</th><th>${esc(t("hub.src"))}</th></tr></thead><tbody>${f.iocs.map(r=>`<tr><td><code>${esc(r.indicator)}</code></td><td class="id">${esc(r.type)}</td><td>${esc(r.context)}</td><td class="id">${esc(r.activity_window)}</td><td>${srcChips([r.source_id])}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("hub.ioc.note"))}</p>`:`<p class="note">${esc(t("hub.ioc.none"))}</p>`}
@@ -250,7 +242,6 @@ function renderHub(){
   box.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>{const fromMx=b.classList.contains("hubrow");SP.hubSel=b.dataset.hub;patchHash({fam:SP.hubSel});renderHub();if(fromMx)$("#hubfam")?.scrollIntoView({behavior:"smooth",block:"start"})});
   box.querySelectorAll(".hubnav a").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth",block:"start"})});
 }
-function renderSpaces(){renderHub();renderMatrix();renderReports();renderTrends();renderTTPs();renderHunting();renderDetection();renderExposure();renderThreatModel();renderLatam();if(typeof renderNews==="function")renderNews();if(typeof renderIntegrations==="function"&&INT.data)renderIntegrations()}
 
 /* ---------- Brazil and Latin America: records tagged with a LATAM region, or whose report text names the region */
 const LATAM=new Set(["BR","MX","AR","CL","CO","PE","EC","BO","CR","UY","PY","VE","GT","HN","SV","NI","PA","DO","CU","LATAM"]);
