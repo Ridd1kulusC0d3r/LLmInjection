@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -18,15 +19,51 @@ OUT = ROOT / "docs" / "RELEASE-NOTES.md"
 KIND_LABEL = {"logic": "lógica", "structure": "estrutura", "assessment": "avaliação"}
 
 
-def check_data(doc: dict) -> list[str]:
-    errors: list[str] = []
-    try:
-        import jsonschema
+NOTE_KEYS = {"id", "date", "kinds", "title", "summary", "body", "docs"}
+REQUIRED = NOTE_KEYS - {"docs"}
+ID_RE = re.compile(r"^RN-\d{4}-\d{2}-\d{2}-\d{2}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-        validator = jsonschema.Draft202012Validator(json.loads(SCHEMA.read_text()))
-        errors += [f"schema: {e.message}" for e in validator.iter_errors(doc)]
-    except ImportError:  # pragma: no cover
-        pass
+
+def _text_errors(where: str, value) -> list[str]:
+    if not isinstance(value, dict) or set(value) != {"pt", "en"}:
+        return [f"{where}: needs exactly pt and en"]
+    return [f"{where}.{k}: empty" for k in ("pt", "en") if not isinstance(value[k], str) or not value[k]]
+
+
+def check_shape(doc: dict) -> list[str]:
+    """Mirror schemas/release-notes.schema.json without needing jsonschema."""
+    if not isinstance(doc, dict) or set(doc) != {"scope", "notes"}:
+        return ["top level needs exactly scope and notes"]
+    errors = _text_errors("scope", doc["scope"])
+    if not isinstance(doc["notes"], list):
+        return errors + ["notes must be a list"]
+    for i, note in enumerate(doc["notes"]):
+        where = f"notes[{i}]"
+        if not isinstance(note, dict):
+            errors.append(f"{where}: not an object")
+            continue
+        if extra := set(note) - NOTE_KEYS:
+            errors.append(f"{where}: unknown keys {sorted(extra)}")
+        if missing := REQUIRED - set(note):
+            errors.append(f"{where}: missing {sorted(missing)}")
+            continue
+        if not ID_RE.match(str(note["id"])):
+            errors.append(f"{where}: bad id {note['id']!r}")
+        if not DATE_RE.match(str(note["date"])):
+            errors.append(f"{where}: bad date {note['date']!r}")
+        kinds = note["kinds"]
+        if not isinstance(kinds, list) or not kinds or len(set(kinds)) != len(kinds) or set(kinds) - set(KIND_LABEL):
+            errors.append(f"{where}: kinds must be a non-empty unique subset of {sorted(KIND_LABEL)}")
+        for key in ("title", "summary", "body"):
+            errors += _text_errors(f"{where}.{key}", note[key])
+        if "docs" in note and not (isinstance(note["docs"], list) and all(isinstance(d, str) for d in note["docs"])):
+            errors.append(f"{where}: docs must be a list of paths")
+    return errors
+
+
+def check_data(doc: dict) -> list[str]:
+    errors = check_shape(doc)
     notes = doc.get("notes", [])
     ids = [n.get("id") for n in notes]
     if len(ids) != len(set(ids)):

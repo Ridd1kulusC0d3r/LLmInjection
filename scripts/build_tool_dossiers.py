@@ -315,6 +315,15 @@ def build(out: Path) -> list[str]:
                                                    "index": [{"slug": x["meta"]["slug"], "name": x["meta"]["name"], "tier": x["meta"]["tier"],
                                                               "tool_id": x["meta"]["tool_id"], "page": f"static/dossier-{x['meta']['slug']}.html"}
                                                              for x in ds], "dossiers": ds}, ensure_ascii=False), encoding="utf-8")
+    # The Explorer loads the small index at start and one dossier at a time, never the 0.5 MB bundle above.
+    keep = ("slug", "name", "tier", "classification", "dual_use", "malicious_use_evidence", "tool_id", "hub_id", "diamond_id", "as_of")
+    (out / "dossiers-index.json").write_text(json.dumps({"as_of": max((x["meta"]["as_of"] for x in ds), default=""), "index": [
+        {**{k: x["meta"].get(k) for k in keep}, "bluf_pt": x["bluf_pt"], "bluf_en": x["bluf_en"], "active": exp.get(x["meta"]["slug"], {}).get("active"),
+         "page": f"static/dossier-{x['meta']['slug']}.html"} for x in ds]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "dossiers").mkdir(exist_ok=True)
+    for x in ds:
+        (out / "dossiers" / f"{x['meta']['slug']}.json").write_text(json.dumps({**x, "exposure": exp.get(x["meta"]["slug"])}, ensure_ascii=False,
+                                                                                separators=(",", ":")), encoding="utf-8")
     return ["dossiers.html", *names]
 
 

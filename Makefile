@@ -83,6 +83,7 @@ check: lint test validate audit sigma
 	python3 scripts/calibration.py --check
 	python3 scripts/data_quality.py --check
 	python3 scripts/build_product_lines.py --check
+	python3 scripts/build_explorer_data.py --check
 
 navigator:
 	python3 scripts/build_navigator.py
