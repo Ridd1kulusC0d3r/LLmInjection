@@ -4,8 +4,12 @@
    built by scripts/build_exposure_brief.py from data/. Nothing here is typed by hand. */
 const EXPV={};
 const expPct=(p,signed=true)=>p==null?"–":(signed&&p>0?"+":"")+nf(p,{maximumFractionDigits:Math.abs(p)>=100?0:1})+"%";
-const expDelta=(d,lab)=>{if(!d||d.pct==null)return"";const dir=d.pct>0?"up":d.pct<0?"down":"flat";
-  return`<span class="xd xd-${dir}" title="${esc(t("exp.d.title",{from:d.from,then:nf(d.then),now:nf(d.now)}))}"><span aria-hidden="true">${dir==="up"?"▲":dir==="down"?"▼":"■"}</span> ${esc(expPct(d.pct))} <em>${esc(lab||t("exp.d.days",{n:d.days}))}</em></span>`};
+/* below EXP_MIN_BASE IPs a percentage misleads (a tracker that just added an agent shows +3,909%): show the absolute change */
+const EXP_MIN_BASE=50;
+const expDelta=(d,lab)=>{if(!d||(d.pct==null&&d.then))return"";const diff=d.now-d.then,small=!d.then||d.then<EXP_MIN_BASE;
+  const dir=diff>0?"up":diff<0?"down":"flat",val=small?t("exp.d.abs",{n:(diff>0?"+":"")+nf(diff)}):expPct(d.pct);
+  const title=t("exp.d.title",{from:d.from,then:nf(d.then),now:nf(d.now)})+(small?" · "+t("exp.d.small",{then:nf(d.then)}):"");
+  return`<span class="xd xd-${dir}${small?" xd-abs":""}" title="${esc(title)}"><span aria-hidden="true">${dir==="up"?"▲":dir==="down"?"▼":"■"}</span> ${esc(val)} <em>${esc(lab||t("exp.d.days",{n:d.days}))}</em></span>`};
 const expEvid=e=>tOr("exp.ev."+e,e||"–");
 /* focus from the hash: #tab=exposure&report=reports/dossiers/<slug>.md (links from dossiers) or &agent=<slug> */
 function expFocusSlug(){
