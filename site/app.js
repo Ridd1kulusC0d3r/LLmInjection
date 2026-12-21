@@ -132,7 +132,9 @@ function initControls(){
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-filter]")){e.preventDefault();applyFilter(e.target.dataset.filter);return}
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-id]:not(a):not(button)")){e.preventDefault();openNode(e.target.dataset.id)}
   });
-  document.addEventListener("click",e=>{if(e.target.closest("#navMenuBtn")){toggleNavMenu();return}const nm=e.target.closest("[data-nm]");if(nm){e.preventDefault();showTab(nm.dataset.nm,true);return}const mx=e.target.closest("[data-mx]");if(mx){openMetric(mx.dataset.mx);return}const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
+  document.addEventListener("click",e=>{if(e.target.closest("#navMenuBtn")){toggleNavMenu();return}
+    const pg=e.target.closest("[data-pg]");if(pg){const [k,v]=pg.dataset.pg.split(":");patchHash({[k]:+v?v:null});PAGERS[k]?.();return}
+    const fc=e.target.closest("[data-facet]");if(fc){const [k,v]=fc.dataset.facet.split(":");state[k]=state[k]===v?"":v;patchHash({sp:null});renderAll();return}const nm=e.target.closest("[data-nm]");if(nm){e.preventDefault();showTab(nm.dataset.nm,true);return}const mx=e.target.closest("[data-mx]");if(mx){openMetric(mx.dataset.mx);return}const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
     const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
     if(e.target.closest(".rlink,.rlink-inline,a.out,a[data-nav]"))return;   /* external links and in-page navigation never open the drawer */
     const el=e.target.closest("[data-id]");if(el&&!el.closest("svg")){if(e.target.closest("a[href]"))e.preventDefault();openNode(el.dataset.id)}});
@@ -506,8 +508,24 @@ function renderTimeline(){
   $("#timelineList").innerHTML=items.slice(0,lim).map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}${tradecraft(n.data)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
   const more=$("#tlMore");if(more){more.hidden=items.length<=lim;more.textContent=t("common.more",{n:nf(Math.max(0,items.length-lim))});more.onclick=()=>{state.tlLimit=lim+100;renderTimeline();afterRender()}}
 }
+/* a numbered pager: the page lives in the URL under its own key, so a paged list can be shared */
+const PAGE_SIZE=60;
+function pager(total,page,key){
+  const pages=Math.ceil(total/PAGE_SIZE);if(pages<=1)return"";
+  const from=page*PAGE_SIZE+1,to=Math.min(total,(page+1)*PAGE_SIZE);
+  const nums=[...new Set([0,page-1,page,page+1,pages-1].filter(i=>i>=0&&i<pages))].sort((x,y)=>x-y);
+  let last=-1;const btns=nums.map(i=>{const gap=i-last>1?`<span class="pg-gap">…</span>`:"";last=i;return`${gap}<button type="button" data-pg="${key}:${i}"${i===page?' aria-current="page" class="on"':""}>${i+1}</button>`}).join("");
+  return`<nav class="pager" aria-label="${esc(t("pg.aria"))}"><span class="pg-info">${esc(t("pg.info",{from:nf(from),to:nf(to),n:nf(total)}))}</span><button type="button" data-pg="${key}:${page-1}"${page?"":" disabled"}>← ${esc(t("pg.prev"))}</button>${btns}<button type="button" data-pg="${key}:${page+1}"${page<pages-1?"":" disabled"}>${esc(t("pg.next"))} →</button></nav>`;
+}
+const PAGERS={sp:()=>{renderSources();afterRender();$("#sources").scrollIntoView({block:"start"})}};
 function renderSources(){
-  $("#sourceList").innerHTML=visibleNodes().filter(n=>n.type==="source"&&(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel)).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
+  const base=visibleNodes().filter(n=>n.type==="source");
+  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel));
+  const cnt=(k,v)=>base.filter(n=>n.data[k]===v).length;
+  const facet=(k,label,vals)=>`<div class="facet"><span class="facet-l">${esc(label)}</span>${vals.filter(v=>cnt(k==="rel"?"reliability":"grade",v)).map(v=>`<button type="button" class="chip${state[k]===v?" on":""}" data-facet="${k}:${v}" aria-pressed="${state[k]===v}">${esc(v)} <b>${nf(cnt(k==="rel"?"reliability":"grade",v))}</b></button>`).join("")}</div>`;
+  const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE)),page=Math.min(Math.max(0,+new URLSearchParams(location.hash.slice(1)).get("sp")||0),pages-1);
+  const list=rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""}${n.data.reliability?` · Admiralty ${esc(n.data.reliability+(n.data.credibility||""))}`:""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("");
+  $("#sourceList").innerHTML=`<div class="facets">${facet("rel",t("mx.rel"),["A","B","C","D","E","F"])}${facet("grade",t("pg.grade"),["A","B","C","D","E"])}</div>`+(list?pager(rows.length,page,"sp")+`<div class="src">${list}</div>`+pager(rows.length,page,"sp"):`<p class="empty">${esc(t("common.nothing"))}</p>`);
 }
 /* what's new: the records themselves, each with its own date and the changelog entry that mentions it */
 function renderWhatsNew(){
