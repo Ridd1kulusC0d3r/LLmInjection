@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 83 record(s), 38 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 1 rule file(s), 0 specification(s) |
+| Detections | 1 rule file(s), 1 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
@@ -108,8 +108,8 @@ What the repository links to it:
 - 2026 · [TuxBot v3 Evolution IoT botnet built with LLM assistance](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TUXBOT-V3-LLM-DEVELOPMENT) (malware, moderate)
 - 2026 · [Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-AI-ASSISTED-INTRUSION) (intrusion, moderate)
 - 2026 · [VoidLink AI-assisted malware engineering case](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VOIDLINK) (observed-research-case, moderate)
-- 2026-02-06 · [BeyondTrust Remote Support and PRA pre-authentication OS command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-BEYONDTRUST-CVE-2026-1731) (command-injection, confirmed)
-- 2026-03-26 · [FreeBSD NFS RPCSEC_GSS stack overflow leading to remote root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FREEBSD-CVE-2026-4747) (memory-corruption, confirmed)
+- 2026-02-06 · [BeyondTrust Remote Support and PRA pre-authentication OS command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-BEYONDTRUST-CVE-2026-1731) (command-injection, high)
+- 2026-03-26 · [FreeBSD NFS RPCSEC_GSS stack overflow leading to remote root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FREEBSD-CVE-2026-4747) (memory-corruption, high)
 
 Actors whose campaigns use it: APT27, APT41, APT45, Armored Likho, bandcampro, BREEZE COMET, BUGSTER, CL-CRI-1131, CL-CRI-1163, Coral Sleet, Earth Krahang, Earth Naga, Exilware, FunkSec, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-20006, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-30006, GTG-34007, GTG-50014, GTG-50027, GTG-50029, GTG-5004, Jade Sleet, LAUNDRY BEAR, RevengeHotels, SANDWORM RELIC, Sapphire Sleet, SilkParasite, STAC6994, Storm-2945, TEMP.Zagros, The Gentlemen, UNC1069, UNC2814, UNC4899, UNC5356, UNC795, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
 
@@ -143,6 +143,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `process-creation`, `script-content-hash`, `file-naming-pattern`, `exit-code`
 - **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-045-rapid-script-variants.kql), [splunk](../../detections/splunk/det-ai-045-rapid-script-variants.spl). Experimental and not run against real telemetry.
 
+### DET-AI-084 · Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)
+
+- **Hypothesis:** On a model provider's or enterprise gateway's usage telemetry, one account or a linked cluster repeatedly asks for code in an offensive tooling class (credential validation, scanning and exploitation scripts, loaders, C2 or implant components, evasion), pastes back the resulting error output or detection result, and asks for a fixed or less detectable version, many times within hours. The lab and vendor reports linked to LLMI-T028 (Anthropic, GTIG, OpenAI and Microsoft threat reports) describe operators compressing development time this way; the endpoint view of the same loop is DET-AI-045, and this specification is its provider-side counterpart. Hypothesis only (N0): no rule, no fixture and no threshold has been tested. The logic counts iterations and classifier labels; it never needs or stores the code itself.
+- **Telemetry:** `provider or gateway usage logs: account id, organisation id, API key id, conversation or thread id, timestamp, model`, `code-generation classifier labels per request (offensive tooling class) and a flag when the prompt contains pasted tool output, a stack trace or an antivirus or EDR verdict`, `per-thread iteration counts and time between regenerate requests`, `account-linking signals shared with DET-AI-083 (payment instrument hash, key reuse, sign-up fingerprint)`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Script and Unknown Binary Execution Policy** (`CTRL-EXEC-POLICY`): Restrict execution of unsigned or unknown scripts and binaries from user-writable paths, so attacker tooling is stopped by behavior and provenance regardless of how it was written.
@@ -157,6 +163,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
+- 1 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

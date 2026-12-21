@@ -25,6 +25,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import regions  # noqa: E402
 from common import ROOT, load_data  # noqa: E402
 
 REPORT = ROOT / "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md"
@@ -162,6 +163,19 @@ def last_seen(window: str) -> date | None:
 
 
 def ioc_lifecycle(row: dict, as_of: date) -> dict:
+    if row.get("valid_until") or row.get("last_seen"):
+        # Columns computed by scripts/ioc_lifecycle.py (proxy rule, month-end cap): use them, do not re-derive.
+        seen = date.fromisoformat(row["last_seen"]) if row.get("last_seen") else None
+        exp = date.fromisoformat(row["valid_until"]) if row.get("valid_until") else None
+        if exp is None:
+            return {"last_seen": seen, "expires": None, "status": "persistente" if seen else "sem data"}
+        if as_of > exp:
+            status = "expirado"
+        elif seen and (as_of - seen).days > (exp - seen).days // 2:
+            status = "envelhecendo"
+        else:
+            status = "ativo"
+        return {"last_seen": seen, "expires": exp, "status": status}
     seen = last_seen(row.get("activity_window", ""))
     ttl = IOC_TTL.get(row["type"], 90)
     if ttl is None:
@@ -176,6 +190,21 @@ def ioc_lifecycle(row: dict, as_of: date) -> dict:
     else:
         status = "ativo"
     return {"last_seen": seen, "expires": exp, "status": status}
+
+
+# ---------------------------------------------------------------- hunt packs to tools
+
+def derived_hunt_tools(diamonds: list[dict], h: dict) -> list[str]:
+    """Tools a hunt reaches through its Diamonds, only where that is unambiguous: a tool Diamond names one tool (its
+    subject). A campaign Diamond is about the campaign's behaviour, not one of its tools, so it adds none."""
+    by_id = {d["id"]: d for d in diamonds}
+    out = [by_id[x]["subject"] for x in h.get("diamonds", []) if by_id.get(x, {}).get("kind") == "tool"]
+    return list(dict.fromkeys(out))
+
+
+def hunt_tools(diamonds: list[dict], h: dict) -> list[str]:
+    """The hunt's direct `tools` link, falling back to the Diamond-derived tools for a pack written before it existed."""
+    return list(h["tools"]) if "tools" in h else derived_hunt_tools(diamonds, h)
 
 
 # ---------------------------------------------------------------- checks
@@ -195,8 +224,14 @@ def check(IX: Intel) -> list[str]:
         need(d["subject"], w)
         if d["kind"] == "tool" and d.get("hub") not in IX.hub:
             err.append(f"{w}: unknown hub {d.get('hub')}")
+        # Every Portuguese text has an English counterpart (QA F-04); the Portuguese stays the record of reference.
+        for k in ("title", "short", "bluf", "socio_political", "technological"):
+            if str(d.get(k, "")).strip() and not str(d.get(k + "_en", "")).strip():
+                err.append(f"{w}: {k} has no {k}_en")
         for key, _ in VERTICES:
             v = d[key]
+            if str(v.get("text", "")).strip() and not str(v.get("text_en", "")).strip():
+                err.append(f"{w}.{key}: text has no text_en")
             for ev in v.get("evidence", []):
                 if ev["source"] not in IX.sources:
                     err.append(f"{w}.{key}: unknown source {ev['source']}")
@@ -266,6 +301,12 @@ def check(IX: Intel) -> list[str]:
         for ref in h["diamonds"]:
             if ref not in dm_ids:
                 err.append(f"{h['id']}: unknown diamond {ref}")
+        if not isinstance(h.get("tools"), list):
+            err.append(f"{h['id']}: tools must be a list of TOOL ids (may be empty)")
+        else:
+            err += [f"{h['id']}: unknown tool {t}" for t in h["tools"] if t not in IX.tools]
+            err += [f"{h['id']}: tool Diamond names {t}, add it to tools" for t in derived_hunt_tools(IX.diamonds, h)
+                    if t not in h["tools"]]
         if h["pir"] not in pir_ids:
             err.append(f"{h['id']}: unknown PIR {h['pir']}")
 
@@ -337,7 +378,7 @@ def vertex_label(IX: Intel, d: dict, key: str) -> str:
     if key == "infrastructure":
         piv = v.get("pivots") or []
         return first_clause(piv[0], 110) if piv else first_clause(v["text"])
-    return ", ".join(v.get("sectors", [])) + " · " + ", ".join(v.get("regions", [])[:3])
+    return ", ".join(v.get("sectors", [])) + " · " + ", ".join(regions.label_pt(r) for r in v.get("regions", [])[:3])
 
 
 def best_admiralty(IX: Intel, v: dict) -> str:
@@ -548,10 +589,12 @@ def block_pirs(IX: Intel) -> str:
 
 
 def block_hunts(IX: Intel) -> str:
-    L = ["| Caçada | Hipótese | Logs | Regras de partida | Diamantes | Status |", "| --- | --- | --- | --- | --- | --- |"]
+    L = ["| Caçada | Hipótese | Logs | Regras de partida | Ferramentas | Diamantes | Status |",
+         "| --- | --- | --- | --- | --- | --- | --- |"]
     for h in IX.hunts:
+        tools = ", ".join(IX.tools[t]["name"] if t in IX.tools else t for t in hunt_tools(IX.diamonds, h)) or "—"
         L.append(f"| {h['id']} {cell(h['title'])} | {cell(h['hypothesis'])} | {cell('; '.join(h['log_sources']))} | "
-                 f"{', '.join(h['detections']) or 'nenhuma (lacuna)'} | {', '.join(h['diamonds'])} | {h['status']} |")
+                 f"{', '.join(h['detections']) or 'nenhuma (lacuna)'} | {cell(tools)} | {', '.join(h['diamonds']) or '—'} | {h['status']} |")
     L += ["", "Esboços de consulta (pseudocódigo, adaptar ao SIEM):", ""]
     for h in IX.hunts:
         L += [f"**{h['id']}.** Falsos positivos: {'; '.join(h['false_positives'])}. Triagem: {'; '.join(h['triage'])}.", "",
@@ -570,10 +613,13 @@ def block_iocs(IX: Intel, as_of: date) -> str:
     from collections import Counter
     st = Counter(lc["status"] for _, lc in rows)
     ty = Counter(r["type"] for r, _ in rows)
-    L = [f"{len(rows)} indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: " +
+    defanged = sum(1 for r, _ in rows if "[.]" in r["indicator"] or r["type"] in ("sha256", "sha1", "md5"))
+    nsrc = len({r["source_id"] for r, _ in rows})
+    L = [f"{len(rows)} indicadores, {defanged} desarmados (`[.]`) ou hashes, de {nsrc} fontes públicas. Tipos: " +
          ", ".join(f"{k} {v}" for k, v in ty.most_common()) + ". Ciclo de vida em " + as_of.isoformat() + ": " +
          ", ".join(f"{k} {v}" for k, v in st.most_common()) + ".", "",
-         f"Regra de validade: IP e URL valem {IOC_TTL['ipv4']} dias depois da última atividade, domínio {IOC_TTL['domain']} dias, hash não expira. "
+         f"Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem {IOC_TTL['ipv4']} dias depois da última atividade, domínio {IOC_TTL['domain']} dias, hash não expira; "
+         "IP de proxy vale no máximo 90 dias desde a primeira observação, e IP de proxy residencial ou rotativo, 30. "
          "Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). "
          "Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).", "",
          "| Indicador | Tipo | Contexto | Última atividade | Expira | Status | Fonte (Admiralty) |", "| --- | --- | --- | --- | --- | --- | --- |"]

@@ -57,7 +57,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-037 · Agent Forwards Received Instructions to Peer Agents
 
-- **Severity:** high
 - **Hypothesis:** An agent sends another agent or sub-agent a message that repeats instruction text it received from untrusted content, especially a request to propagate the same text.
 - **Telemetry:** `agent-message-log`, `content-provenance`, `message-similarity`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

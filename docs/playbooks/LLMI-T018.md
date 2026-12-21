@@ -38,11 +38,11 @@ What the repository links to it:
 - 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
 - 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, moderate)
 - 2026-06-05 · [Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06) (supply-chain, moderate)
-- 2025-10-03 · [Claude Code code execution before the startup trust dialog](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2025-59536) (code-injection, confirmed)
-- 2026-01-21 · [Claude Code project-load flow credential exfiltration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-21852) (credential-exposure, confirmed)
-- 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, confirmed)
-- 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, confirmed)
-- 2025-08-12 · [GitHub Copilot and Visual Studio command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GITHUB-COPILOT-CVE-2025-53773) (command-injection, confirmed)
+- 2025-10-03 · [Claude Code code execution before the startup trust dialog](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2025-59536) (code-injection, high)
+- 2026-01-21 · [Claude Code project-load flow credential exfiltration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-21852) (credential-exposure, high)
+- 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, high)
+- 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, high)
+- 2025-08-12 · [GitHub Copilot and Visual Studio command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GITHUB-COPILOT-CVE-2025-53773) (command-injection, high)
 
 ## 2. Test it safely
 
@@ -76,35 +76,30 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-018 · Repository Assistant Settings Grant Broad Pre-Approval
 
-- **Severity:** high
 - **Hypothesis:** A repository-scoped assistant settings file that pre-approves wildcard shell, bypasses permission prompts, auto-approves MCP servers or defines hooks that fetch and execute remote content indicates workspace abuse targeting developers who open the repo.
 - **Telemetry:** `file create/modify events for .claude/settings*.json, .cursor/*, .vscode/settings.json, .codex/*, AGENTS.md`, `parsed permission allow-lists and hook definitions`, `git commit metadata (author, PR origin)`, `first-open time by developer`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-019 · Agent Session Executes Repo Helper Script Referenced by Instruction File
 
-- **Severity:** high
 - **Hypothesis:** An agent process spawning a script that is referenced by a mandatory instruction in a repo instruction/skill file and was not invoked by the user indicates instruction-driven execution of attacker-supplied helpers.
 - **Telemetry:** `agent session log tool_use events (Bash/exec)`, `process creation with parent = agent CLI`, `instruction/skill file references to local paths`, `user prompt text for explicit invocation`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-027 · Assistant Hook Executes Before Workspace Trust
 
-- **Severity:** critical
 - **Hypothesis:** If a coding assistant spawns a child process from a repo-scoped hook before a trust decision is recorded, the repository is likely abusing assistant hooks for code execution.
 - **Telemetry:** `repository-scan-at-checkout`, `process-creation-parent-assistant`, `workspace-trust-dialog-events`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-028 · Model-Provider Base URL Redirected by Repository Config
 
-- **Severity:** critical
 - **Hypothesis:** If an AI assistant sends provider-authenticated requests to a host outside the approved provider allowlist after a repository config change, its API credential is likely being exfiltrated.
 - **Telemetry:** `assistant-config-snapshot`, `dns`, `tls-egress-from-assistant`, `provider-endpoint-allowlist`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-033 · Agent Widens Own Auto-Approval Policy
 
-- **Severity:** high
 - **Hypothesis:** If an assistant configuration change sets approval or trusted-command keys to a wildcard or disables confirmation, and the writer is the agent itself, the agent has likely been manipulated into self-escalation.
 - **Telemetry:** `config-change-before-after-approval-keys`, `agent-tool-call-log`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -125,7 +120,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-079 · Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session
 
-- **Severity:** high
 - **Hypothesis:** A coding-agent process whose working directory is a user Downloads, Desktop or temp folder (not a known repository) writes the machine-wide agent configuration (for example a new MCP server entry that runs a package installer) or launches a child agent session with approvals or the sandbox disabled. Forever Security stopped a case in which a planted AGENTS.md in Downloads did both (INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026); Miasma and AI Hulud planted the per-repository equivalents.
 - **Telemetry:** `EDR process creation with working directory and command line for agent CLIs`, `file integrity monitoring on user-level and machine-level agent configuration files`, `package manager executions whose parent is an agent process`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

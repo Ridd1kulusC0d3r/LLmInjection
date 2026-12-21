@@ -86,10 +86,13 @@ def build(out: Path) -> None:
     land.setdefault("meta", {})["data_updated"] = max(d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or ""))
     (out / "landscape.json").write_text(json.dumps(land, ensure_ascii=False), encoding="utf-8")
     run("scripts/build_intel_hub.py", "--json", str(out / "hub.json"))
+    run("scripts/build_trends.py", "--json", str(out / "trends.json"))
     run("scripts/build_news.py", "--json", str(out / "news.json"))
     run("scripts/build_case_coverage.py", "--json", str(out / "case-coverage.json"))
+    run("scripts/build_detection_matrix.py", "--json", str(out / "detection-matrix.json"))
     run("scripts/build_integrations.py", "--json", str(out / "integrations.json"))
     run("scripts/build_exposure_brief.py", "--json", str(out / "exposure-brief.json"))
+    run("scripts/build_source_panel.py", "--json", str(out / "sources-panel.json"))
     shutil.copytree(ROOT / "exports" / "misp-feed", out / "misp-feed")
     shutil.copytree(dist / "api", out / "api")
     shutil.copytree(ROOT / "reports", out / "reports")
@@ -143,6 +146,12 @@ def build(out: Path) -> None:
     for name in ("quality.json", "predictions.json", "calibration.json"):
         src = ROOT / "data" / name
         (out / name).write_text(src.read_text(encoding="utf-8") if src.exists() else '{"available": false}', encoding="utf-8")
+    # analytic registers (I&W, key assumptions, collection gaps) for site/cti-*.js; victimology and attribution history as is
+    import cti_products  # noqa: PLC0415
+    (out / "cti-views.json").write_text(json.dumps(cti_products.site_payload(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for name in ("victimology.json", "attribution-history.json"):
+        doc = json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+        (out / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     from build_entity_pages import build as build_entities  # noqa: PLC0415
     build_entities(out, index)
 

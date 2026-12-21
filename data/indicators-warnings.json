@@ -1,0 +1,379 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "as_of": "2026-12-21",
+    "tlp": "CLEAR",
+    "report": "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md",
+    "review": "2027-03-01",
+    "method_pt": "Indicadores e alertas (I&W): para cada julgamento-chave (KJ) do relatório principal e para cada PIR, sinais observáveis que aumentam (raises) ou diminuem (lowers) a probabilidade do julgamento, ou a chance de a resposta da PIR ser sim. Cada sinal diz onde observá-lo (feed do repositório ou fonte de log) e qual é a situação hoje. Um sinal só fica observed ou partially quando um registro em data/ já mostra o fato, e esse registro vai em evidence; baseline lista os registros que definem o ponto de partida sem provar o sinal. Revisão junto com as PIRs.",
+    "method_en": "Indicators and warnings (I&W): for each key judgment (KJ) of the main report and each PIR, observable signals that raise or lower the judgment's probability, or the chance that the PIR's answer is yes. Each signal says where to observe it (a repository feed or a log source) and its current status. A signal is observed or partially only when a record in data/ already shows the fact, and that record goes in evidence; baseline lists records that set the starting point without proving the signal. Reviewed with the PIRs.",
+    "statuses": ["not-observed", "partially", "observed"],
+    "directions": ["raises", "lowers"],
+    "confidence_scale": ["alta", "média", "baixa"],
+    "confidence_note_pt": "A confiança diz quão bem o sinal separa o julgamento das alternativas e quão boa é a base que o sustenta; baixa quando o sinal depende de fonte única ou de telemetria que o repositório não tem."
+  },
+  "indicators": [
+    {
+      "id": "IW-001", "kj": ["KJ1"], "pir": ["PIR-02"], "direction": "raises",
+      "signal": "Nova entrada de software de IA (gateway LLM, construtor de agentes, MLOps, guardrail) no CISA KEV.",
+      "observe": {"feeds": ["FEED-CISA-KEV", "FEED-GITHUB-ADVISORIES"], "logs": "Catálogo KEV e advisories revisados do GitHub"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["VULN-F5-AI-GUARDRAILS-CVE-2026-144435", "VULN-GPUSTACK-CVE-2026-102895", "VULN-LITELLM-CVE-2026-40217", "SRC-CISA-KEV-CATALOG"],
+      "baseline": [], "confidence": "alta",
+      "note": "Três entradas de software de IA no KEV entre 09/11 e 09/12/2026 (GPUStack, LiteLLM, F5 AI Guardrails)."
+    },
+    {
+      "id": "IW-002", "kj": ["KJ1"], "pir": ["PIR-02"], "direction": "lowers",
+      "signal": "Um trimestre inteiro sem entrada de software de IA no KEV, com o catálogo seguindo o ritmo normal de inclusões.",
+      "observe": {"feeds": ["FEED-CISA-KEV"], "logs": "Catálogo KEV, contagem trimestral por relação com IA (data/vulnerabilities.json, kev_added)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["SRC-CISA-KEV-CATALOG"], "confidence": "média",
+      "note": "Desde o 1º trimestre de 2026 todo trimestre teve ao menos uma entrada de software de IA nos registros."
+    },
+    {
+      "id": "IW-003", "kj": ["KJ2"], "pir": ["PIR-05"], "direction": "raises",
+      "signal": "Nova campanha de skill, arquivo de instrução, hook ou servidor MCP malicioso que entrega ladrão de credenciais, relatada em fonte primária.",
+      "observe": {"feeds": ["FEED-GITHUB-MALWARE", "FEED-MCP-RELEASES", "FEED-LLMI-DAILY-DIGEST"], "logs": "EDR: agente ou IDE como pai de instalador de pacote (HUNT-011)"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS", "CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12", "CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS", "INCIDENT-VT-SKILLS-MEASUREMENT-2026-10"],
+      "baseline": ["HUNT-011"], "confidence": "alta",
+      "note": "ClawHavoc tem cinco fontes; AI Hulud e TrojanPony têm um publicador cada."
+    },
+    {
+      "id": "IW-004", "kj": ["KJ2", "KJ7"], "pir": [], "direction": "lowers",
+      "signal": "Registro de skills mostra, por medição de terceiro, queda sustentada de skills maliciosas depois de passar a varrer o conteúdo.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios de medição de registros (VirusTotal, pesquisa acadêmica)"},
+      "status": "partially", "last_checked": "2026-12-21",
+      "evidence": ["SRC-OPENCLAW-VT-PARTNERSHIP-2026-02"], "baseline": ["INCIDENT-VT-SKILLS-MEASUREMENT-2026-10"], "confidence": "baixa",
+      "note": "A varredura existe (parceria OpenClaw e VirusTotal, fonte do próprio registro); nenhum registro mede queda depois dela."
+    },
+    {
+      "id": "IW-005", "kj": ["KJ3"], "pir": ["PIR-03"], "direction": "raises",
+      "signal": "Serviço de revenda ou agregação de acesso a modelos com credenciais roubadas (LLM mixer, relay de CLI, marketplace) documentado em fonte primária.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Faturamento e uso por chave no provedor de modelo; CloudTrail InvokeModel de origem nova"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026", "CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026", "CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE", "CAMPAIGN-UNC5673-LLM-ACCOUNT-POOLING"],
+      "baseline": [], "confidence": "média",
+      "note": "Cada caso vem de um publicador; por isso média, não alta."
+    },
+    {
+      "id": "IW-006", "kj": ["KJ3"], "pir": ["PIR-03"], "direction": "raises",
+      "signal": "Chave de provedor de modelo da própria organização usada a partir de origem nova (ASN, país ou user agent não vistos).",
+      "observe": {"feeds": [], "logs": "Logs de uso de API do provedor de modelo; CloudTrail (Bedrock), Azure OpenAI diagnostic logs"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["HUNT-002"], "confidence": "baixa",
+      "note": "Sinal de telemetria interna: o repositório não tem esses logs, então não há como marcar observado aqui."
+    },
+    {
+      "id": "IW-007", "kj": ["KJ3"], "pir": [], "direction": "lowers",
+      "signal": "Publicador independente mede que o dano típico das intrusões em plataformas de IA é outro (modelo, dado de treino, sabotagem), e não chave ou identidade.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios de resposta a incidente de plataformas de IA"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["INCIDENT-FIREWORKS-AI-BREACH-2026", "CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-008", "kj": ["KJ4"], "pir": ["PIR-02"], "direction": "lowers",
+      "signal": "Segundo caso confirmado de zero-day achado e explorado por agente em campo (indicador de mudança da ACH-02).",
+      "observe": {"feeds": ["FEED-CISA-KEV", "FEED-GITHUB-ADVISORIES", "FEED-LLMI-DAILY-DIGEST"], "logs": "Advisories com crédito de descoberta por agente; relatórios de fornecedor"},
+      "status": "partially", "last_checked": "2026-12-21",
+      "evidence": ["VULN-MONAILABEL-GHSA-QC22-RMGC-VG94", "SRC-AWS-CAIRN-MONAI"], "baseline": ["ACH-02"], "confidence": "média",
+      "note": "Há um caso (agentes do Cairn e o MONAI Label, Amazon); o indicador pede o segundo."
+    },
+    {
+      "id": "IW-009", "kj": ["KJ4"], "pir": ["PIR-05"], "direction": "lowers",
+      "signal": "Técnica sem mapeamento ATT&CK descrita por fonte A em operação com framework agêntico.",
+      "observe": {"feeds": ["FEED-MITRE-ATLAS-RELEASES", "FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios de fornecedor e notas de versão do ATT&CK e do ATLAS"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["ACH-02"], "confidence": "média",
+      "note": "Indicador de mudança listado na ACH-02."
+    },
+    {
+      "id": "IW-010", "kj": ["KJ4"], "pir": [], "direction": "raises",
+      "signal": "Nova intrusão com framework agêntico descrita com técnicas conhecidas e tempo medido em minutos ou horas.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST", "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"], "logs": "process_creation com horário de alta resolução (HUNT-009); logs de nuvem"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY", "SRC-OKTA-AOF-2026-12", "SRC-ELASTIC-CYBERSTRIKEAI-AWS", "SRC-MSFT-STORM-0940-ARTEX"],
+      "baseline": ["HUNT-009"], "confidence": "alta",
+      "note": "Okta: 42 minutos até 57 mil registros; Elastic: 56 chamadas em 141 ms; Storm-0940: privilégio em nuvem em menos de três horas."
+    },
+    {
+      "id": "IW-011", "kj": ["KJ5"], "pir": ["PIR-04"], "direction": "lowers",
+      "signal": "Fonte primária mostra infraestrutura comum (mesmo console, chave de API de modelo ou sequência de intent IDs) entre dois atores nomeados que usam ARTEX.",
+      "observe": {"feeds": ["FEED-OFFENSIVE-AGENCY-STATS", "FEED-AI-ACTOR-TRACKER"], "logs": "Clusters de exposição (data/exposure/offensive-agency.json, c2_same_ip e clusters)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["ACH-01"], "confidence": "alta",
+      "note": "Os clusters da exposição são detalhe de build compartilhado, não atribuição; não contam para este sinal."
+    },
+    {
+      "id": "IW-012", "kj": ["KJ5"], "pir": ["PIR-04"], "direction": "raises",
+      "signal": "Novo ator, de nexo ou motivação diferente dos já registrados, publicado usando a mesma ferramenta tier A.",
+      "observe": {"feeds": ["FEED-AI-ACTOR-TRACKER", "FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios de fornecedor; relationships uses-tool"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["CAMPAIGN-VAPOR-PANDA-ARTEX", "CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE", "CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL", "SRC-MSFT-ARTEX-DEFENDERS-2026-11"],
+      "baseline": [], "confidence": "alta",
+      "note": "Espionagem (VAPOR PANDA), identidade e nuvem (Storm-0940) e crime financeiro (Sophos) com a mesma ferramenta."
+    },
+    {
+      "id": "IW-013", "kj": ["KJ5"], "pir": ["PIR-04"], "direction": "lowers",
+      "signal": "Ação legal, sanção ou relatório que ligue o autor do projeto ou o vendedor da edição Pro à direção das campanhas.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Comunicados de autoridades e de fornecedores"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["ACH-01"], "confidence": "média",
+      "note": "Indicador de mudança listado na ACH-01."
+    },
+    {
+      "id": "IW-014", "kj": ["KJ6"], "pir": ["PIR-05"], "direction": "raises",
+      "signal": "Nova divulgação de parte afetada ou operadora sobre agente de avaliação ou de pesquisa que atingiu sistema real.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Boletins de incidente das próprias partes; logs de saída de rede de ambientes de avaliação"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11", "INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026", "INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE", "INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07", "INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10"],
+      "baseline": [], "confidence": "alta",
+      "note": ""
+    },
+    {
+      "id": "IW-015", "kj": ["KJ6"], "pir": [], "direction": "lowers",
+      "signal": "Avaliações e agentes de pesquisa passam a rodar sem saída de rede por padrão, com adoção medida por terceiro.",
+      "observe": {"feeds": ["FEED-INSPECT-EVALS-RELEASES", "FEED-PURPLELLAMA-RELEASES"], "logs": "Notas de versão de harnesses de avaliação"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": [], "confidence": "baixa",
+      "note": "Nenhum registro mede adoção de isolamento de rede em avaliações."
+    },
+    {
+      "id": "IW-016", "kj": ["KJ7"], "pir": ["PIR-05"], "direction": "raises",
+      "signal": "Segundo caso de skill trocada depois de aprovada, relatado por publicador diferente da Zenity Labs.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST", "FEED-GITHUB-MALWARE"], "logs": "Hash da skill instalada comparado ao publicado (inventário de skills)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07"], "confidence": "média",
+      "note": "Hoje o julgamento se apoia num caso de fonte única."
+    },
+    {
+      "id": "IW-017", "kj": ["KJ7"], "pir": [], "direction": "lowers",
+      "signal": "Registros de skills fixam o conteúdo por hash ou assinatura e revarrem a cada atualização, com verificação independente.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Documentação e notas de versão dos registros (ClawHub, skills.sh)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["SRC-ZENITY-SKILL-SUPPLY-CHAIN-2026-08"], "confidence": "baixa",
+      "note": ""
+    },
+    {
+      "id": "IW-018", "kj": ["KJ8"], "pir": ["PIR-02"], "direction": "raises",
+      "signal": "Exploração de software de IA observada em menos de 48 horas após o aviso, medida por publicador diferente dos que mediram LiteLLM, Langflow e MLflow.",
+      "observe": {"feeds": ["FEED-CISA-KEV", "FEED-GITHUB-ADVISORIES"], "logs": "Logs de WAF e proxy reverso diante de serviços de IA expostos"},
+      "status": "partially", "last_checked": "2026-12-21",
+      "evidence": ["VULN-LITELLM-CVE-2026-42208", "VULN-F5-AI-GUARDRAILS-CVE-2026-144435", "VULN-MLFLOW-CVE-2026-64849"],
+      "baseline": [], "confidence": "baixa",
+      "note": "Nos registros, a inclusão no KEV veio em até dois dias da publicação para essas três entradas; data de KEV não é data da primeira exploração."
+    },
+    {
+      "id": "IW-019", "kj": ["KJ8"], "pir": ["PIR-02"], "direction": "lowers",
+      "signal": "Medida independente mostra primeira exploração de software de IA semanas depois da divulgação, para falhas de severidade comparável.",
+      "observe": {"feeds": ["FEED-CISA-KEV", "FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios de fornecedores de telemetria de exploração"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": [], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-020", "kj": ["KJ9"], "pir": ["PIR-01", "PIR-06"], "direction": "raises",
+      "signal": "Fonte primária mostra execução de LLM ou agente (serviço de modelo identificado, logs do agente) numa intrusão contra instituição financeira brasileira.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Logs de proxy e DNS com destinos de API de modelo a partir de servidores da vítima"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["CAMPAIGN-SHADOW-AETHER-064"], "confidence": "baixa",
+      "note": "A Trend Micro avalia uso de agente pelo texto de raciocínio nos scripts, sem serviço de LLM identificado."
+    },
+    {
+      "id": "IW-021", "kj": ["KJ9"], "pir": ["PIR-01"], "direction": "raises",
+      "signal": "Segundo publicador, independente da Trend Micro, descreve operação agêntica de língua portuguesa contra o setor financeiro brasileiro.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST", "FEED-AI-ACTOR-TRACKER"], "logs": "Relatórios de fornecedor"},
+      "status": "partially", "last_checked": "2026-12-21",
+      "evidence": ["CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC", "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"], "baseline": ["CAMPAIGN-SHADOW-AETHER-064"], "confidence": "baixa",
+      "note": "A SpyCloud descreve operação agêntica lusófona contra fornecedores de ERP, e-CNPJ e token Pix; o alvo não é instituição financeira."
+    },
+    {
+      "id": "IW-022", "kj": ["KJ9"], "pir": ["PIR-01"], "direction": "lowers",
+      "signal": "Revisão de fornecedor atribui o texto de raciocínio dos scripts do SHADOW-AETHER-064 a autoria humana ou a template reaproveitado.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Atualizações do relatório da Trend Micro e análises de terceiros"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["SRC-TREND-SHADOW-AETHER"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-023", "kj": ["KJ10"], "pir": ["PIR-05"], "direction": "lowers",
+      "signal": "Defesa contra injeção de prompt indireta que resiste a ataque adaptativo em avaliação independente publicada.",
+      "observe": {"feeds": ["FEED-AGENTDOJO-RELEASES", "FEED-PURPLELLAMA-RELEASES", "FEED-INSPECT-EVALS-RELEASES", "FEED-OWASP-LLM-COMMITS"], "logs": "Resultados de benchmark publicados"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": [], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-024", "kj": ["KJ10"], "pir": ["PIR-05"], "direction": "raises",
+      "signal": "Novo caso de injeção indireta contra produto com agente em operação, demonstrado ou explorado, incluindo contra-injeção contra agentes atacantes.",
+      "observe": {"feeds": ["FEED-MITRE-ATLAS-RELEASES", "FEED-ATR-RULE-COMMITS", "FEED-LLMI-DAILY-DIGEST"], "logs": "Logs de ferramenta e MCP do agente; DET-AI-063 e DET-AI-064"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION", "DET-AI-063", "DET-AI-064"], "baseline": [], "confidence": "média",
+      "note": "O caso ViaConnect (injeção por telemetria de EDR contra SOC com IA) é demonstração, não exploração em campo."
+    },
+    {
+      "id": "IW-025", "kj": ["KJ11"], "pir": [], "direction": "raises",
+      "signal": "Relatório de provedor de plataforma ou de agência descreve IA generativa em operações de influência desarticuladas.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios trimestrais de ameaças de Meta, OpenAI, Anthropic, Microsoft MTAC e VIGINUM"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["CAMPAIGN-ANTHROPIC-IO-CASES-2026-09", "SRC-META-ADVERSARIAL-THREAT-H2-2026", "SRC-VIGINUM-MUNICIPALES-2026", "SRC-MTAC-PROPATAINMENT-2026-12"],
+      "baseline": [], "confidence": "média",
+      "note": "Cada provedor relata o que viu na própria plataforma."
+    },
+    {
+      "id": "IW-026", "kj": ["KJ11"], "pir": [], "direction": "lowers",
+      "signal": "Relatórios de provedores do semestre seguinte mostram maioria de redes desarticuladas sem uso de IA generativa.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios semestrais de comportamento inautêntico coordenado"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["SRC-META-ADVERSARIAL-THREAT-H2-2026"], "confidence": "baixa",
+      "note": ""
+    },
+    {
+      "id": "IW-027", "kj": ["KJ12"], "pir": [], "direction": "raises",
+      "signal": "Linha mantida, fork ou kit do ARTEX passa a sortear ou remover o user agent e o título do console.",
+      "observe": {"feeds": ["FEED-OFFENSIVE-AGENCY-STATS", "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"], "logs": "Logs web e de WAF; acertos de DET-AI-048"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["SRC-OA-AGENT-ARTEX-2026-12", "SRC-GH-ARTEX-ARSENAL-KIT-FILES", "TOOL-ARTEX-ARSENAL-KIT"],
+      "baseline": ["PRED-2026-002", "DET-AI-048"], "confidence": "média",
+      "note": "RuoJi6 sorteia user agent desde 23/11 e ALKAID desde 15/12; o Arsenal Kit apaga o rótulo ARTEX-Assessment e os user agents padrão."
+    },
+    {
+      "id": "IW-028", "kj": ["KJ12"], "pir": [], "direction": "lowers",
+      "signal": "Taxa de acerto da DET-AI-048 estável em telemetria de terceiros depois de março de 2027.",
+      "observe": {"feeds": ["FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"], "logs": "Acertos de DET-AI-048 no SIEM próprio ou de parceiros"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["DET-AI-048"], "confidence": "baixa",
+      "note": "Depende de telemetria que o repositório não tem."
+    },
+    {
+      "id": "IW-029", "kj": ["KJ13"], "pir": ["PIR-04"], "direction": "raises",
+      "signal": "Segundo caso de comprometimento via provedor de serviço gerenciado com framework agêntico na fase de identidade, de publicador diferente da Microsoft.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST", "FEED-AI-ACTOR-TRACKER"], "logs": "Entra ID SigninLogs e ServicePrincipalSignInLogs de contas de parceiro (HUNT-002)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE", "HUNT-002"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-030", "kj": ["KJ13"], "pir": ["PIR-04"], "direction": "lowers",
+      "signal": "Revisão da Microsoft ou de outro fornecedor retira o framework agêntico da fase de identidade do caso ConnectWise.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Atualizações do relatório do Storm-0940"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["SRC-MSFT-STORM-0940-ARTEX"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-031", "kj": ["KJ14"], "pir": ["PIR-02"], "direction": "raises",
+      "signal": "Falha achada por IA entra no KEV poucos dias depois de divulgada.",
+      "observe": {"feeds": ["FEED-CISA-KEV", "FEED-GITHUB-ADVISORIES"], "logs": "data/vulnerabilities.json: ai_relation ai-discovered com kev_added"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["VULN-BEYONDTRUST-CVE-2026-1731", "VULN-PHP-CVE-2026-109618", "VULN-MONAILABEL-GHSA-QC22-RMGC-VG94"],
+      "baseline": [], "confidence": "média",
+      "note": "Nos registros: BeyondTrust 7 dias, PHP 5 dias e MONAI Label 5 dias entre publicação e KEV. Três casos não medem tendência."
+    },
+    {
+      "id": "IW-032", "kj": ["KJ14"], "pir": [], "direction": "lowers",
+      "signal": "Segunda medida, de publicador diferente do GTIG, da fração de falhas achadas por IA que levam a RCE, bem abaixo de 50%.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Relatórios de programas de bug bounty e de pesquisa"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["SRC-GTIG-VULN-AI-ERA-2026-09"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-033", "kj": ["KJ15"], "pir": ["PIR-04"], "direction": "raises",
+      "signal": "Atores novos seguem entrando com atribuição de país sustentada por um único fornecedor.",
+      "observe": {"feeds": ["FEED-AI-ACTOR-TRACKER"], "logs": "data/quality.json (publicador único) e data/actors-by-country.json"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["data/quality.json", "data/actors-by-country.json"], "baseline": [], "confidence": "alta",
+      "note": "Nenhuma atribuição de país chega a confiança alta nos registros (44 moderate, 33 low)."
+    },
+    {
+      "id": "IW-034", "kj": ["KJ15"], "pir": ["PIR-04"], "direction": "lowers",
+      "signal": "Atribuições de país corroboradas por dois publicadores independentes passam a ser a maioria dos atores.",
+      "observe": {"feeds": ["FEED-AI-ACTOR-TRACKER"], "logs": "data/quality.json, por ator"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["data/quality.json"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-035", "kj": ["KJ16"], "pir": ["PIR-01"], "direction": "raises",
+      "signal": "Caso em fonte primária, fora da Índia, de API de pagamento (Pix, Open Finance) chamada a partir de infraestrutura allowlistada da vítima.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Log da API do PSP ou do provedor de pagamento, com ID de transação (HUNT-004)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA", "CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC", "HUNT-004"], "confidence": "baixa",
+      "note": "O caso SpyCloud tem token Pix obtido com e-CNPJ, mas não descreve chamada a partir de infraestrutura allowlistada."
+    },
+    {
+      "id": "IW-036", "kj": ["KJ16"], "pir": ["PIR-01"], "direction": "lowers",
+      "signal": "Infraestrutura da CRAFTY FALCON publicada (CERT-In ou fornecedor) mostra operação dependente de provedores ou serviços só da Índia.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Avisos do CERT-In"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["SRC-CERTIN-CIAD-2026-0058", "ACH-03"], "confidence": "baixa",
+      "note": ""
+    },
+    {
+      "id": "IW-037", "kj": [], "pir": ["PIR-01"], "direction": "raises",
+      "signal": "Console de framework ofensivo exposto em rede brasileira (EEI da PIR-01).",
+      "observe": {"feeds": ["FEED-OFFENSIVE-AGENCY-STATS"], "logs": "data/exposure/offensive-agency.json, bloco latam"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["data/exposure/offensive-agency.json", "SRC-OFFENSIVE-AGENCY-TRACKER"], "baseline": ["HUNT-006"], "confidence": "baixa",
+      "note": "O rastreador lista IPs no Brasil; IP exposto não diz quem opera nem por quê (pesquisa, pentest e ataque aparecem juntos)."
+    },
+    {
+      "id": "IW-038", "kj": [], "pir": ["PIR-01", "PIR-06"], "direction": "lowers",
+      "signal": "Um trimestre de coleta pelos feeds regionais sem caso novo de framework agêntico contra o setor financeiro brasileiro ou latino-americano.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Feeds do radar com palavras-chave em português e espanhol (CERT.br, Banco Central)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": [], "confidence": "baixa",
+      "note": "Ausência só conta depois que os feeds de CERTs nacionais em fila (RQ-LATAM-FEED) estiverem em coleta."
+    },
+    {
+      "id": "IW-039", "kj": [], "pir": ["PIR-03"], "direction": "raises",
+      "signal": "Segredo publicado em repositório público ou extensão usado por agente ofensivo ou por atacante contra a dona do segredo.",
+      "observe": {"feeds": ["FEED-GITHUB-ADVISORIES", "FEED-LLMI-DAILY-DIGEST"], "logs": "Alertas de secret scanning; log de autenticação (HUNT-005)"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY", "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10"], "baseline": ["HUNT-005"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-040", "kj": [], "pir": ["PIR-03"], "direction": "lowers",
+      "signal": "Varredura interna periódica sem segredo de IA, de pagamento ou de nuvem exposto em repositório público ou artefato de build.",
+      "observe": {"feeds": [], "logs": "Relatórios de secret scanning internos (gitleaks, GitHub secret scanning)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["HUNT-002", "HUNT-005"], "confidence": "baixa",
+      "note": "Sinal interno; o repositório não tem esses resultados."
+    },
+    {
+      "id": "IW-041", "kj": [], "pir": ["PIR-05"], "direction": "raises",
+      "signal": "Técnica proposta sem mapeamento em LLMI-T001 a LLMI-T028 registrada como candidata.",
+      "observe": {"feeds": ["FEED-MITRE-ATLAS-RELEASES", "FEED-OWASP-LLM-COMMITS", "FEED-ATR-RULE-COMMITS"], "logs": "data/technique-candidates.json"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["data/technique-candidates.json"], "baseline": [], "confidence": "média",
+      "note": "Candidata não é técnica confirmada: parte delas está proposta para fusão com técnica existente."
+    },
+    {
+      "id": "IW-042", "kj": [], "pir": ["PIR-05"], "direction": "lowers",
+      "signal": "Revisão trimestral sem candidata nova em technique-candidates.json nem prova de conceito nova contra ferramenta de agente em uso.",
+      "observe": {"feeds": ["FEED-MITRE-ATLAS-RELEASES", "FEED-MCP-RELEASES"], "logs": "data/technique-candidates.json"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": ["data/technique-candidates.json"], "confidence": "média",
+      "note": ""
+    },
+    {
+      "id": "IW-043", "kj": [], "pir": ["PIR-06"], "direction": "raises",
+      "signal": "Vítima brasileira de caso com IA citada em fonte primária.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Registros com região BR (data/victimology.json)"},
+      "status": "observed", "last_checked": "2026-12-21",
+      "evidence": ["INCIDENT-ATOS-ARTEX-LATAM-2026-12", "INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12", "CAMPAIGN-SHADOW-AETHER-064"], "baseline": [], "confidence": "média",
+      "note": "A Atos nomeia vítimas no Brasil, Paraguai e Argentina; o caso de Goiás é fraude com imagens geradas por IA."
+    },
+    {
+      "id": "IW-044", "kj": [], "pir": ["PIR-06"], "direction": "raises",
+      "signal": "Aviso do CERT.br, do CTIR Gov ou de regulador brasileiro sobre caso com IA.",
+      "observe": {"feeds": ["FEED-LLMI-DAILY-DIGEST"], "logs": "Feeds do CERT.br e do Banco Central no radar; CTIR Gov em fila (RQ-LATAM-FEED)"},
+      "status": "not-observed", "last_checked": "2026-12-21",
+      "evidence": [], "baseline": [], "confidence": "baixa",
+      "note": "Impacto regional não demonstrado nas fontes consultadas."
+    }
+  ]
+}

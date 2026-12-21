@@ -1,4 +1,4 @@
-.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports
+.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -40,6 +40,15 @@ audit:
 # CTI analytic layer: diamonds, ACH, PIRs, hunts, IOC/IOA appendices (report blocks + SVGs)
 cti:
 	python3 scripts/cti_model.py
+
+# analytic registers: I&W, key assumptions, collection gaps, victimology, attribution history, reader feedback form
+cti-products:
+	python3 scripts/build_indicators_warnings.py
+	python3 scripts/build_key_assumptions.py
+	python3 scripts/build_collection_gaps.py
+	python3 scripts/build_victimology.py
+	python3 scripts/build_attribution_history.py
+	python3 scripts/build_feedback_form.py
 
 # report numbers: refresh the counts and generated tables in the 2026 report from data/ (stats.json and friends)
 report-numbers:
@@ -86,6 +95,8 @@ check: lint test validate audit sigma
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
+	python3 scripts/landscape.py --check
+	python3 scripts/build_trends.py --check
 	python3 scripts/export_stix.py --check
 	python3 scripts/build_wazuh.py --check
 	python3 scripts/assign_ids.py --check
@@ -93,6 +104,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_news.py --check
 	python3 scripts/build_case_coverage.py --check
 	python3 scripts/build_exposure_brief.py --check
+	python3 scripts/build_source_panel.py --check
 	python3 scripts/build_misp_feed.py --check
 	python3 scripts/build_integrations.py --check
 	python3 scripts/build_tool_dossiers.py --check
@@ -104,6 +116,12 @@ check: lint test validate audit sigma
 	python3 scripts/data_quality.py --check
 	python3 scripts/build_product_lines.py --check
 	python3 scripts/build_explorer_data.py --check
+	python3 scripts/build_indicators_warnings.py --check
+	python3 scripts/build_key_assumptions.py --check
+	python3 scripts/build_collection_gaps.py --check
+	python3 scripts/build_victimology.py --check
+	python3 scripts/build_attribution_history.py --check
+	python3 scripts/build_feedback_form.py --check
 	python3 scripts/build_cadence.py --check
 
 # activity cadence per actor and tool from incident, campaign and source dates: data/cadence.json and docs/CADENCE-HUNT.md

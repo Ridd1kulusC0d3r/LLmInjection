@@ -58,14 +58,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-014 · Scanner Verdict Despite Refusal
 
-- **Severity:** high
 - **Hypothesis:** An LLM-based scanner returns a clean or approved verdict for an artifact in the same run where it recorded a refusal, an error or an incomplete analysis.
 - **Telemetry:** `scanner-verdict`, `refusal-flag`, `input-digest`, `admission-decision`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-017 · Hidden Content in Agent-Facing Metadata
 
-- **Severity:** medium
 - **Hypothesis:** Unicode Tag Block, zero-width, bidi-override characters, HTML comments or large whitespace padding in tool descriptions, SKILL.md or assistant instruction files indicate content hidden from human review but visible to the model.
 - **Telemetry:** `tool/skill/instruction file text`, `codepoint class histogram (U+E0000-E007F, U+200B-U+200F, U+202A-U+202E)`, `max contiguous whitespace run length`, `file path and commit author`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

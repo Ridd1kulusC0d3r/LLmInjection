@@ -130,8 +130,8 @@ What the repository links to it:
 - 2026 · [Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-AI-ASSISTED-INTRUSION) (intrusion, moderate)
 - 2026-10 · [Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10) (intrusion, moderate)
 - 2026-10-30 · [ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE) (unintended-access, high)
-- 2026-09-30 · [Zammad session hijack leading to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102489) (session-hijack, confirmed)
-- 2026-09-30 · [Zammad packaged builds allow local escalation to root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102490) (privilege-escalation, confirmed)
+- 2026-09-30 · [Zammad session hijack leading to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102489) (session-hijack, high)
+- 2026-09-30 · [Zammad packaged builds allow local escalation to root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102490) (privilege-escalation, high)
 
 Actors whose campaigns use it: Aurora, bandcampro, CyberXero, GTG-10007, GTG-1002, GTG-20006, GTG-2002, GTG-50014, GTG-50020, GTG-50029, JADEPUFFER, knaithe, O-UNC-103, Onyx Sleet, Pearl Sleet, STAC6994, Storm-0940, Storm-3358, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
 
@@ -160,7 +160,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-003 · Agent Privilege Boundary Crossing
 
-- **Severity:** high
 - **Hypothesis:** An agent moves from read-only or analysis context into a privileged tool action without the required authorization state.
 - **Telemetry:** `agent-plan`, `tool-request`, `authorization-result`, `tool-call`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -195,21 +194,18 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-049 · Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst)
 
-- **Severity:** high
 - **Hypothesis:** Password spraying at a near-constant one-second rhythm, or a burst of rotating user agents of one family from one source, followed by a successful sign-in, indicates an agent rather than a person or a classic spray tool.
 - **Telemetry:** `Entra ID and Okta sign-in logs with timestamps to the second`, `web and WAF logs (user agent per source)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-050 · Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out)
 
-- **Severity:** high
 - **Hypothesis:** A service principal fails then succeeds on secret authentication, adds credentials or assigns itself a role, then touches many resources or bursts Microsoft Graph calls: the persistence pattern reported for ARTEX-driven OAuth and application abuse.
 - **Telemetry:** `Entra ID service principal sign-ins`, `Entra ID audit logs (credential and role changes)`, `Microsoft Graph activity logs`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-051 · Self-Service Sign-Up Abuse Followed by Discovery
 
-- **Severity:** medium
 - **Hypothesis:** Bursts of Cognito (or similar) self-service sign-ups carrying agent probe artifacts, followed by discovery calls from the new identities, show an agent creating its own foothold.
 - **Telemetry:** `CloudTrail (cognito-idp SignUp and following calls)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -230,7 +226,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-065 · Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals
 
-- **Severity:** medium
 - **Hypothesis:** An agentic operator preparing an intrusion enumerates an organisation's subdomains (certificate transparency, subfinder, httpx) and then sends the same short battery of probes to the peripheral web estate (foundation, help-centre and governance portals): requests for /.env, storage/logs/laravel.log, debug and health-check endpoints, path traversal to /etc/passwd, WordPress and password-reset paths. One client or a small set of proxies touching many hostnames of the same organisation with that battery within minutes indicates prepared, automated testing rather than a single opportunistic scanner. Case: BRA-01 (Banco do Brasil group, 2026-12).
 - **Telemetry:** `web server, WAF and CDN access logs across all public hostnames of the organisation`, `DNS query logs of authoritative servers (enumeration bursts)`, `certificate-transparency monitoring of own domains`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
@@ -244,7 +239,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-078 · AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope
 
-- **Severity:** high
 - **Hypothesis:** An API key used through a recon platform's MCP endpoint (for example ScopeSentry /mcp with an API key) creates scan tasks or templates for targets that are not in an approved scope list, or for directly typed targets instead of a project. Other signs: bulk-reads every project and asset from a new source address, or starts creating tasks soon after the key is issued. Agent frameworks such as ARTEX ship both a sync that bulk-reads the platform and a skill that hands its task-creation tools to agents.
 - **Telemetry:** `recon platform application logs (task, template and project creation with API key ID)`, `reverse proxy logs for /mcp with API-key header or bearer use, source IP and user agent`, `approved-scope register or ticketing system`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

@@ -149,7 +149,7 @@ def test_cases() -> str:
 
 def detections() -> str:
     return table(["ID", "Detection", "Category", "Severity", "Status"],
-                 [[f"`{d['id']}`", f"**{cell(d['name'])}**", cell(d["category"]), cell(d["severity"]), cell(d["status"])] for d in load("detections")])
+                 [[f"`{d['id']}`", f"**{cell(d['name'])}**", cell(d["category"]), cell(d.get("severity") or "—"), cell(d["status"])] for d in load("detections")])
 
 
 def controls() -> str:
@@ -262,10 +262,12 @@ def headline_value(metric: dict) -> str:
 def landscape_headlines() -> str:
     """Four headline numbers from the landscape dataset, each with its time window, publisher and source grade."""
     metrics = {m["id"]: m for m in load("threat-landscape-2026")["key_metrics"]}
-    out = ["| | What it measures | Window | Source |", "|---|---|---|---|"]
+    out = ["| | What it measures | Kind | Window | Source |", "|---|---|---|---|---|"]
     for m in (metrics[i] for i in LANDSCAPE_HEADLINES if i in metrics):
         source = m["source"]
-        out.append(f"| **{headline_value(m)}** | {cell(m['name'])} | {cell(m['timeframe'])} | [{cell(source['publisher'])}]({source['url']}), grade {source['grade']} |")
+        kind = m.get("metric_kind", "") + (", context: not AI-specific" if m.get("ai_specific") is False else "")
+        out.append(f"| **{headline_value(m)}** | {cell(m['name'])} | {cell(kind)} | {cell(m['timeframe'])} | [{cell(source['publisher'])}]({source['url']}), grade {source['grade']} |")
+    out += ["", "A figure here is a verified citation: the source states it as written. A survey measures opinion, not attacks."]
     return "\n".join(out)
 
 

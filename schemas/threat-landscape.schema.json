@@ -25,6 +25,7 @@
           "type": "string"
         },
         "as_of": {
+          "description": "Computed by scripts/landscape.py: the newest published date of the sources the landscape items link to.",
           "type": "string",
           "format": "date"
         },
@@ -43,6 +44,9 @@
         "type": "object",
         "required": [
           "id",
+          "metric_kind",
+          "ai_specific",
+          "citation_status",
           "name",
           "value",
           "unit",
@@ -53,6 +57,18 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "metric_kind": {
+            "description": "What kind of number this is (docs/TRADECRAFT.md section 8): an opinion survey, a vendor's own telemetry, a count of incidents or victims, an estimate, or other (figures from individual cases or one observed artefact).",
+            "enum": ["survey", "telemetry", "incident-count", "estimate", "other"]
+          },
+          "ai_specific": {
+            "description": "false for context metrics that are not about AI (general attack volume, ransomware, supply chain). The site shows them apart from the AI metrics.",
+            "type": "boolean"
+          },
+          "citation_status": {
+            "description": "verified: the cited page states the figure as written here (the source said it; the phenomenon is not thereby confirmed). relayed: the cited page repeats another party's figure.",
+            "enum": ["verified", "relayed"]
           },
           "name": {
             "type": "string"
@@ -66,11 +82,9 @@
           },
           "confidence": {
             "enum": [
-              "confirmed",
               "high",
-              "medium",
-              "low",
-              "unverified"
+              "moderate",
+              "low"
             ]
           },
           "source": {
@@ -96,6 +110,10 @@
               "url": {
                 "type": "string",
                 "format": "uri"
+              },
+              "source_id": {
+                "description": "The record in data/sources.json with this URL, linked by scripts/landscape.py; it dates the landscape (meta.as_of).",
+                "type": "string"
               }
             }
           }

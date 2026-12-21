@@ -6,6 +6,73 @@ Notas de versão metodológicas. Só entram mudanças na lógica, na estrutura d
 
 _Methodology release notes. Only changes to logic, data structure or assessment are listed. Ingestion of new cases, sources and CVEs belongs in the intelligence changelog._
 
+## 2026-12-21 — Correções do QA: métricas com tipo, tendências por data do evento, nexo em benefício de Estado e validade de IP de proxy
+
+`RN-2026-12-21-14` · avaliação, lógica, estrutura
+
+Métricas do panorama dizem que tipo de número são e se falam de IA; tendências contam pela data do evento e marcam o mês parcial; um novo tipo de nexo separa quem beneficia um Estado de quem é alinhado a ele; IP de proxy expira antes; lacunas prioritárias seguem a regra N2 do grafo; o site mostra só o código Admiralty; o Diamond Model ganha texto em inglês.
+
+### 1. Panorama (C-01, C-09)
+
+Cada métrica-chave de `data/threat-landscape-2026.json` tem `metric_kind` (pesquisa, telemetria, contagem de incidentes, estimativa, outro), `ai_specific` e `citation_status`. “Citação verificada” quer dizer que a página citada traz o número como está aqui, não que o fenômeno esteja confirmado. Nove métricas gerais de ameaça viraram **métricas de contexto** (`ai_specific: false`) e aparecem numa tabela separada; os sinais por setor ganham a mesma marca. Três números da Mandiant vêm de página que repassa o relatório e ficam como `relayed`. `meta.as_of` agora é calculado pela data de publicação mais recente das fontes ligadas: passou de 2026-10-07 para 2026-12-20. Regras em `scripts/landscape.py`, checadas pelo validador.
+
+### 2. Tendências (C-02)
+
+`scripts/build_trends.py` conta por **data do evento** (data do incidente, `first_seen` da campanha, publicação da vulnerabilidade) e mostra à parte a **data de ingestão**, que mede esforço de coleta. O mês corrente é parcial (dezembro: 21 de 31 dias), aparece hachurado e fica fora da comparação: os três últimos meses completos (set. a nov.) contra os três anteriores (jun. a ago.). Exemplo: LLMI-T015 tinha 34 → 62 pela data de reporte; pela data do evento são 17 → 45, com 3 no mês parcial.
+
+### 3. Nexo `state-benefiting` (C-05)
+
+Novo valor de `nexus_type`, definido pelo analista: o ator beneficia um Estado (por recrutamento, alvo ou interesse), mas a fonte não diz que ele age sob direção ou alinhamento declarado. `ACTOR-GTG-23003` e `ACTOR-O-UNC-103` passam de `state-aligned` para `state-benefiting`, com a base já registrada. Os outros 37 atores `state-aligned` foram revistos e mantidos.
+
+### 4. Lacunas prioritárias e detecções (C-08)
+
+O painel usa a regra do grafo: técnica usada ou demonstrada por campanha ou incidente cuja melhor detecção está abaixo de N2 (13 técnicas). Duas especificações N0, do lado do provedor e sem severidade: `DET-AI-083` (LLMI-T014) e `DET-AI-084` (LLMI-T028), com `REL-1105` e `REL-1106` (confiança baixa).
+
+### 5. Admiralty no site (C-04)
+
+O filtro e o gráfico de fontes usam só confiabilidade Admiralty (A a F). A nota antiga continua no JSON.
+
+### 6. Ciclo de vida de IOC (C-10)
+
+IP de proxy vale no máximo 90 dias desde a primeira observação; IP de proxy residencial ou rotativo, 30. Um fim de janela dado só pelo mês não passa da data em que a fonte o garante. Os 102 IPs do PSA do FBI (password spray por proxies) passam a valer até 2026-12-30. IOCs já registrados e posteriores a 06/12 entram na central e nas integrações; a data de corte da central passa a ser calculada.
+
+### 7. Diamond Model em inglês (F-04)
+
+Introdução, BLUFs, vértices e eixos ganham campos `_en`; o texto em português continua sendo o registro de referência e `cti_model.py --check` falha se faltar a tradução. Em espanhol, russo e chinês o texto aparece em português, marcado `lang="pt"`, com aviso.
+
+Documentação: [docs/TRADECRAFT.md](../docs/TRADECRAFT.md), [docs/IOC-LIFECYCLE.md](../docs/IOC-LIFECYCLE.md), [docs/INTELLIGENCE-CHANGELOG.md](../docs/INTELLIGENCE-CHANGELOG.md)
+
+## 2026-12-21 — Indicadores e alertas, premissas-chave, lacunas de coleta, vitimologia, histórico de atribuição e feedback de leitores
+
+`RN-2026-12-21-10` · lógica, estrutura
+
+Os julgamentos-chave e as PIRs ganham sinais de alerta, premissas testáveis e um registro único de lacunas; a vitimologia e o histórico de atribuição saem dos dados sem dedução, e o leitor pode dizer se o produto serviu.
+
+### 1. Cinco registros analíticos ligados aos julgamentos-chave
+
+| Registro | Arquivo | O que guarda |
+|---|---|---|
+| Indicadores e alertas | `data/indicators-warnings.json` | sinais que aumentam ou diminuem cada KJ e cada PIR, onde observar e situação |
+| Premissas-chave | `data/key-assumptions.json` | premissas de cada KJ, base, solidez, efeito se falhar e teste que a derruba |
+| Lacunas de coleta | `data/collection-gaps.json` | o que não sabemos, PIR limitada, coleta que fecharia, prioridade e origem |
+| Vitimologia | `data/victimology.json` | registros por setor e região da vítima |
+| Histórico de atribuição | `data/attribution-history.json` | mudanças de atribuição por ator, com data, de, para, motivo e commit |
+
+### 2. Regras de avaliação
+
+- Um sinal só fica **observado** ou **parcial** quando um registro em `data/` já mostra o fato; esse registro vai em `evidence`. Sinal observado sem evidência, ou não observado com evidência, falha a validação.
+- Todo KJ e toda PIR precisam de ao menos um sinal que aumenta e um que diminui.
+- Confiança dos registros novos: alta, média ou baixa. Onde a base é fina (telemetria que o repositório não tem, publicador único), baixa, e a nota diz por quê.
+- **Nenhuma lacuna fica de fora**: o builder colhe as lacunas escritas nos diamantes, na ACH, nos dossiês e no modelo de cobertura, e o `--check` falha se uma não tiver entrada `CG-###`. Entradas com valores iniciais da regra de palavras-chave ficam com `review: pendente`.
+- **Vitimologia não deduz**: setor ou região ausente é "não informado"; registro com vários setores e várias regiões não é cruzado. Sem evidência regional, o texto é "Impacto regional não demonstrado nas fontes consultadas."
+- O histórico de atribuição precisa terminar no valor atual de `data/actors.json`; mudar um ator sem rodar o builder falha a validação.
+
+### 3. Feedback de leitores
+
+Formulário de issue sem e-mail e sem rastreamento, com a lista de PIRs gerada de `data/pirs.json`, e link "Isto foi útil?" nos relatórios, nas páginas de registro e nos registros analíticos. O uso na revisão das PIRs está em `docs/pt-BR/FEEDBACK-DE-LEITORES.md`.
+
+Documentação: [docs/pt-BR/INDICADORES-PREMISSAS-LACUNAS.md](../docs/pt-BR/INDICADORES-PREMISSAS-LACUNAS.md), [docs/pt-BR/FEEDBACK-DE-LEITORES.md](../docs/pt-BR/FEEDBACK-DE-LEITORES.md)
+
 ## 2026-12-21 — Medidas de qualidade da base e três produtos gerados a partir dos dados
 
 `RN-2026-12-21-09` · avaliação, lógica

@@ -1,0 +1,3882 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "as_of": "2026-12-21",
+    "tlp": "CLEAR",
+    "review": "2027-03-01",
+    "method_pt": "Registro único das lacunas de coleta. Cada entrada diz o que não sabemos, por que importa, que PIR ela limita, que coleta a fecharia (feed, parceiro, telemetria, fonte primária ou varredura), a prioridade (a da PIR, salvo ajuste do analista) e a situação. O campo origin lista onde a lacuna já estava escrita no repositório: nenhuma lacuna existente fica fora do registro (scripts/build_collection_gaps.py --check). Entradas com review pendente ainda têm os valores iniciais da regra de palavras-chave do builder.",
+    "method_en": "One register of collection gaps. Each entry says what we do not know, why it matters, which PIR it limits, which collection would close it (feed, partner, telemetry, primary source or scan), its priority (the PIR's unless the analyst adjusts it) and its status. The origin field lists where the gap was already written in the repository: no existing gap is left out (scripts/build_collection_gaps.py --check). Entries with review pendente still carry the builder's keyword-rule starting values.",
+    "statuses": [
+      "aberta",
+      "parcial",
+      "fechada"
+    ],
+    "collection_types": [
+      "feed",
+      "parceiro",
+      "telemetria",
+      "fonte-primária",
+      "varredura"
+    ]
+  },
+  "gaps": [
+    {
+      "id": "CG-001",
+      "pir": "PIR-04",
+      "unknown": "Nenhum hash de binário ou de imagem maliciosa do ARTEX nas fontes lidas; os IOCs do repositório são IPs, quase todos do FBI.",
+      "why": "Sem hash não há caça por arquivo nem bloqueio que sobreviva à troca de IP; afeta DM-TOOL-ARTEX e a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-TOOL-ARTEX.gaps",
+          "text": "Nenhum hash de binário do ARTEX nas fontes lidas; os IOCs do repositório são IPs, quase todos do FBI."
+        },
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Nenhum hash de binário ou de imagem maliciosa do ARTEX nas fontes lidas"
+        }
+      ]
+    },
+    {
+      "id": "CG-002",
+      "pir": "PIR-04",
+      "unknown": "Proxies residenciais tornam bloqueio por IP pouco útil; falta correlação por intent ID nas telemetrias comuns.",
+      "why": "Limita os julgamentos do diamante ARTEX e forks; afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-TOOL-ARTEX.gaps",
+          "text": "Proxies residenciais tornam bloqueio por IP pouco útil; falta correlação por intent ID nas telemetrias comuns."
+        }
+      ]
+    },
+    {
+      "id": "CG-003",
+      "pir": "PIR-04",
+      "unknown": "Sem visão de quanto do tráfego de forks com user agent aleatório escapa da DET-AI-048.",
+      "why": "Limita os julgamentos do diamante ARTEX e forks; afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-TOOL-ARTEX.gaps",
+          "text": "Sem visão de quanto do tráfego de forks com user agent aleatório escapa da DET-AI-048."
+        }
+      ]
+    },
+    {
+      "id": "CG-004",
+      "pir": "PIR-04",
+      "unknown": "Só um IP de Cairn no arquivo de IOCs (Arctic Wolf); nenhum indicador da Amazon ou da NorForge está no repositório.",
+      "why": "Limita os julgamentos do diamante Cairn; afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-TOOL-CAIRN.gaps",
+          "text": "Só um IP de Cairn no arquivo de IOCs (Arctic Wolf); nenhum indicador da Amazon ou da NorForge está no repositório."
+        }
+      ]
+    },
+    {
+      "id": "CG-005",
+      "pir": "PIR-03",
+      "unknown": "Sem detecção pronta para uso de chave de pagamento de origem nova; depende de log do provedor que poucos coletam.",
+      "why": "Limita os julgamentos do diamante Cairn; afeta a PIR-03.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-TOOL-CAIRN.gaps",
+          "text": "Sem detecção pronta para uso de chave de pagamento de origem nova; depende de log do provedor que poucos coletam."
+        }
+      ]
+    },
+    {
+      "id": "CG-006",
+      "pir": "PIR-06",
+      "unknown": "Kaspersky e Group-IB não nomeiam países nem setores específicos das vítimas latino-americanas do CyberStrikeAI; impacto no Brasil não demonstrado nas fontes consultadas.",
+      "why": "É o único caso de framework agêntico com vítima latino-americana citada em fonte primária (educação); sem país não há alerta setorial possível.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-TOOL-CYBERSTRIKEAI.gaps",
+          "text": "Kaspersky não nomeia países nem setores específicos dentro de educação; impacto no Brasil não demonstrado nas fontes consultadas."
+        },
+        {
+          "file": "data/tool-dossiers/cyberstrikeai.json",
+          "pointer": "gaps",
+          "text": "Kaspersky e Group-IB não nomeiam países das vítimas latino-americanas."
+        }
+      ]
+    },
+    {
+      "id": "CG-007",
+      "pir": "PIR-04",
+      "unknown": "Elastic e Microsoft não provam que um LLM tomou as decisões nos casos com CyberStrikeAI (AWS e provedor de internet).",
+      "why": "Sem prova de decisão por LLM, os casos sustentam uso da ferramenta, não autonomia do agente; limita KJ4 e a PIR-04.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-TOOL-CYBERSTRIKEAI.gaps",
+          "text": "Elastic não consegue provar que um LLM tomou as decisões no caso AWS."
+        },
+        {
+          "file": "data/tool-dossiers/cyberstrikeai.json",
+          "pointer": "gaps",
+          "text": "Elastic e Microsoft não provam que um LLM tomou cada decisão."
+        }
+      ]
+    },
+    {
+      "id": "CG-008",
+      "pir": "PIR-01",
+      "unknown": "Sem IOCs do atacante, sem número de vítimas e sem valores nas fontes lidas.",
+      "why": "Sem IOCs, vítimas e valores, o desenho da CRAFTY FALCON não pode ser caçado fora da Índia (KJ16, HUNT-004).",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-CRAFTY-FALCON.gaps",
+          "text": "Sem IOCs do atacante, sem número de vítimas e sem valores nas fontes lidas."
+        }
+      ]
+    },
+    {
+      "id": "CG-009",
+      "pir": "PIR-01",
+      "unknown": "O aviso completo do CERT-In não tem tradução de TTPs para ATT&CK; o mapeamento aqui é do analista.",
+      "why": "Limita os julgamentos do diamante CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia; afeta a PIR-01.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-CRAFTY-FALCON.gaps",
+          "text": "O aviso completo do CERT-In não tem tradução de TTPs para ATT&CK; o mapeamento aqui é do analista."
+        }
+      ]
+    },
+    {
+      "id": "CG-010",
+      "pir": "PIR-04",
+      "unknown": "A autoria do caso ConnectWise vem só da Microsoft.",
+      "why": "Limita os julgamentos do diamante Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup; afeta a PIR-04.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-STORM-0940.gaps",
+          "text": "A autoria do caso ConnectWise vem só da Microsoft."
+        }
+      ]
+    },
+    {
+      "id": "CG-011",
+      "pir": "PIR-04",
+      "unknown": "Sem modelo de IA atribuído ao ator; sem detalhes do que foi coletado nos tenants.",
+      "why": "Limita os julgamentos do diamante Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup; afeta a PIR-04.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-STORM-0940.gaps",
+          "text": "Sem modelo de IA atribuído ao ator; sem detalhes do que foi coletado nos tenants."
+        }
+      ]
+    },
+    {
+      "id": "CG-012",
+      "pir": "PIR-04",
+      "unknown": "Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.",
+      "why": "Limita os julgamentos do diamante VAPOR PANDA: espionagem global com ARTEX; afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-VAPOR-PANDA-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-VAPOR-PANDA.gaps",
+          "text": "Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório."
+        }
+      ]
+    },
+    {
+      "id": "CG-013",
+      "pir": "PIR-04",
+      "unknown": "Fonte única (CrowdStrike); nenhuma confirmação independente lida.",
+      "why": "Limita os julgamentos do diamante VAPOR PANDA: espionagem global com ARTEX; afeta a PIR-04.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-VAPOR-PANDA-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-VAPOR-PANDA.gaps",
+          "text": "Fonte única (CrowdStrike); nenhuma confirmação independente lida."
+        }
+      ]
+    },
+    {
+      "id": "CG-014",
+      "pir": "PIR-04",
+      "unknown": "Nenhuma fonte analisou a telemetria da edição Pro",
+      "why": "Impede separar as hipóteses da ACH-01 (Quem opera o ARTEX nas campanhas públicas?); afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "ACH-01"
+      ],
+      "origin": [
+        {
+          "file": "data/ach.json",
+          "pointer": "ACH-01.gaps",
+          "text": "Nenhuma fonte analisou a telemetria da edição Pro"
+        }
+      ]
+    },
+    {
+      "id": "CG-015",
+      "pir": "PIR-04",
+      "unknown": "Poucas fontes medem o tempo do humano fazendo a mesma intrusão, então a comparação de velocidade é implícita",
+      "why": "Impede separar as hipóteses da ACH-02 (Qual é o ganho real que frameworks agênticos dão ao atacante em 2026?); afeta a PIR-04.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "ACH-02"
+      ],
+      "origin": [
+        {
+          "file": "data/ach.json",
+          "pointer": "ACH-02.gaps",
+          "text": "Poucas fontes medem o tempo do humano fazendo a mesma intrusão, então a comparação de velocidade é implícita"
+        }
+      ]
+    },
+    {
+      "id": "CG-016",
+      "pir": "PIR-04",
+      "unknown": "Fonte única de grau A, repercussão de grau C; sem IOCs, sem número de vítimas",
+      "why": "Impede separar as hipóteses da ACH-03 (Quem é a CRAFTY FALCON?); afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "ACH-03"
+      ],
+      "origin": [
+        {
+          "file": "data/ach.json",
+          "pointer": "ACH-03.gaps",
+          "text": "Fonte única de grau A, repercussão de grau C; sem IOCs, sem número de vítimas"
+        }
+      ]
+    },
+    {
+      "id": "CG-017",
+      "pir": "PIR-04",
+      "unknown": "Provedores de modelo suportados não confirmados",
+      "why": "Limita o dossiê AgenticPentest e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais LLMs o backend usa por padrão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AGENTICPENTEST"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/agenticpentest.json",
+          "pointer": "gaps",
+          "text": "Provedores de modelo suportados não confirmados"
+        }
+      ]
+    },
+    {
+      "id": "CG-018",
+      "pir": "PIR-04",
+      "unknown": "Relação entre o mantenedor do repositório e o publicador da imagem",
+      "why": "Limita o dossiê AgenticPentest e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A imagem do Docker Hub é a oficial?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AGENTICPENTEST"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/agenticpentest.json",
+          "pointer": "gaps",
+          "text": "Relação entre o mantenedor do repositório e o publicador da imagem"
+        }
+      ]
+    },
+    {
+      "id": "CG-019",
+      "pir": "PIR-04",
+      "unknown": "Adoção após v1.2.0",
+      "why": "Limita o dossiê AIDA (AI-Driven Security Assessment) e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A escuta em todas as interfaces aumentou as exposições?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AIDA"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/aida.json",
+          "pointer": "gaps",
+          "text": "Adoção após v1.2.0"
+        }
+      ]
+    },
+    {
+      "id": "CG-020",
+      "pir": "PIR-04",
+      "unknown": "Uso indevido via gateway",
+      "why": "Limita o dossiê AIDA (AI-Driven Security Assessment) e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Provedores de LLM veem padrões de uso de AIDA contra alvos não autorizados?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AIDA"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/aida.json",
+          "pointer": "gaps",
+          "text": "Uso indevido via gateway"
+        }
+      ]
+    },
+    {
+      "id": "CG-021",
+      "pir": "PIR-04",
+      "unknown": "Ligação entre o SearXNG e o agente.",
+      "why": "Limita o dossiê AIRecon e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O título 'AIRecon Search' vem de config distribuída no repositório?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AIRECON"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/airecon.json",
+          "pointer": "gaps",
+          "text": "Ligação entre o SearXNG e o agente."
+        }
+      ]
+    },
+    {
+      "id": "CG-022",
+      "pir": "PIR-04",
+      "unknown": "Marca no tráfego.",
+      "why": "Limita o dossiê AIRecon e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O agente usa User-Agent próprio ou só o do navegador?",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AIRECON"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/airecon.json",
+          "pointer": "gaps",
+          "text": "Marca no tráfego."
+        }
+      ]
+    },
+    {
+      "id": "CG-023",
+      "pir": "PIR-04",
+      "unknown": "Código e comportamento real.",
+      "why": "Limita o dossiê AiScan-N e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Os binários fazem o que o README diz e enviam telemetria ao fornecedor?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AISCAN-N"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/aiscan-n.json",
+          "pointer": "gaps",
+          "text": "Código e comportamento real."
+        }
+      ]
+    },
+    {
+      "id": "CG-024",
+      "pir": "PIR-03",
+      "unknown": "Modelo de autenticação padrão.",
+      "why": "Limita o dossiê AiScan-N e a resposta da PIR-03 (Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?). Pergunta do dossiê: O console exige senha quando não se passa --password?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AISCAN-N"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/aiscan-n.json",
+          "pointer": "gaps",
+          "text": "Modelo de autenticação padrão."
+        }
+      ]
+    },
+    {
+      "id": "CG-025",
+      "pir": "PIR-04",
+      "unknown": "Marca no tráfego.",
+      "why": "Limita o dossiê AiScan-N e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: As ferramentas embrulhadas usam User-Agent padrão?",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AISCAN-N"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/aiscan-n.json",
+          "pointer": "gaps",
+          "text": "Marca no tráfego."
+        }
+      ]
+    },
+    {
+      "id": "CG-026",
+      "pir": "PIR-02",
+      "unknown": "Advisories GHSA-4cqf e GHSA-877c lidos só pelo changelog (GitHub 403)",
+      "why": "Limita o dossiê ARTEX-CC e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Quais versões e severidades os advisories atribuem?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX-CC"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex-cc.json",
+          "pointer": "gaps",
+          "text": "Advisories GHSA-4cqf e GHSA-877c lidos só pelo changelog (GitHub 403)"
+        }
+      ]
+    },
+    {
+      "id": "CG-027",
+      "pir": "PIR-04",
+      "unknown": "Sem dado de uso real do modo hands-free",
+      "why": "Limita o dossiê ARTEX-CC e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum provedor de modelo ou fornecedor relatou uso do ARTEX-CC contra terceiros?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX-CC"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex-cc.json",
+          "pointer": "gaps",
+          "text": "Sem dado de uso real do modo hands-free"
+        }
+      ]
+    },
+    {
+      "id": "CG-028",
+      "pir": "PIR-04",
+      "unknown": "Fork ya3raj/ARTEX-CC não lido",
+      "why": "Limita o dossiê ARTEX-CC e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O fork remove controles de escopo ou de egress?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX-CC"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex-cc.json",
+          "pointer": "gaps",
+          "text": "Fork ya3raj/ARTEX-CC não lido"
+        }
+      ]
+    },
+    {
+      "id": "CG-029",
+      "pir": "PIR-05",
+      "unknown": "Clientes MCP além do Claude Code não avaliados",
+      "why": "Limita o dossiê ARTEX-CC e a resposta da PIR-05 (Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?). Pergunta do dossiê: Os outros clientes respeitam os mesmos bloqueios de shell?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX-CC"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex-cc.json",
+          "pointer": "gaps",
+          "text": "Clientes MCP além do Claude Code não avaliados"
+        }
+      ]
+    },
+    {
+      "id": "CG-031",
+      "pir": "PIR-04",
+      "unknown": "Relação entre as linhas BaaRai e RuoJi6, ambas descritas como continuação",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: As duas linhas compartilham código, releases ou mantenedores, e qual delas os rastreadores contam?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Relação entre as linhas BaaRai e RuoJi6, ambas descritas como continuação"
+        }
+      ]
+    },
+    {
+      "id": "CG-032",
+      "pir": "PIR-04",
+      "unknown": "Código e diferenças do ARTEX Pro da ThreatBook",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O ARTEX Pro aparece em alguma intrusão e o que muda em relação ao código aberto?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Código e diferenças do ARTEX Pro da ThreatBook"
+        }
+      ]
+    },
+    {
+      "id": "CG-033",
+      "pir": "PIR-02",
+      "unknown": "Advisory GHSA-9fqx no GitHub não lido (403); lidos CVE.org, NVD, OSV e Endor",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: O advisory lista versões de forks afetadas ou variantes do vetor?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Advisory GHSA-9fqx no GitHub não lido (403); lidos CVE.org, NVD, OSV e Endor"
+        }
+      ]
+    },
+    {
+      "id": "CG-034",
+      "pir": "PIR-04",
+      "unknown": "Quanto da exposição é honeypot, pesquisa ou pentest legítimo",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual fração dos consoles listados tem marca de honeypot ou de laboratório?",
+      "collection_type": "varredura",
+      "collection_source": "Varredura passiva de exposição (rastreador offensive.agency e ONYPHE, Censys).",
+      "feeds": [
+        "FEED-OFFENSIVE-AGENCY-STATS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Quanto da exposição é honeypot, pesquisa ou pentest legítimo"
+        }
+      ]
+    },
+    {
+      "id": "CG-035",
+      "pir": "PIR-06",
+      "unknown": "PDF de pesquisa da Atos e alerta da CISA de 30/11 não lidos",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-06 (Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)?). Pergunta do dossiê: Quais setores e indicadores da campanha LATAM e do alerta da CISA podem ser publicados em TLP:CLEAR?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "PDF de pesquisa da Atos e alerta da CISA de 30/11 não lidos"
+        }
+      ]
+    },
+    {
+      "id": "CG-036",
+      "pir": "PIR-01",
+      "unknown": "Consoles ARTEX em ASNs brasileiros",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-01 (Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina?). Pergunta do dossiê: Há consoles ARTEX ou derivados expostos em redes brasileiras e eles se ligam a algum caso?",
+      "collection_type": "varredura",
+      "collection_source": "Rastreador offensive.agency (bloco latam) cruzado com ASN e com casos; IP exposto não identifica operador.",
+      "feeds": [
+        "FEED-OFFENSIVE-AGENCY-STATS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Consoles ARTEX em ASNs brasileiros"
+        }
+      ]
+    },
+    {
+      "id": "CG-037",
+      "pir": "PIR-04",
+      "unknown": "Uso do ARTEX Arsenal Kit fora de engajamentos autorizados",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum caso ou infraestrutura maliciosa ligada ao ARTEX mostra o Arsenal Kit, seus adaptadores de C2 ou o redirecionador?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Uso do ARTEX Arsenal Kit fora de engajamentos autorizados"
+        }
+      ]
+    },
+    {
+      "id": "CG-038",
+      "pir": "PIR-04",
+      "unknown": "Eficácia do decoy_detect contra iscas trocadas",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Iscas com canary, portas e nomes próprios (sem os padrões do ArtexPot) ainda pegam um ARTEX com o Arsenal Kit, e em quanto tempo o operador aprova a regra de isca?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Eficácia do decoy_detect contra iscas trocadas"
+        }
+      ]
+    },
+    {
+      "id": "CG-039",
+      "pir": "PIR-04",
+      "unknown": "Impressões TLS das ferramentas do kit não medidas",
+      "why": "Limita o dossiê ARTEX e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais valores de JA4 e ordem de cabeçalhos as ferramentas urllib e as em Go produzem com o User-Agent de Chrome 131, e eles aparecem em logs de borda? (nada foi executado aqui; 11 das 29 ferramentas não foram lidas)",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/artex.json",
+          "pointer": "gaps",
+          "text": "Impressões TLS das ferramentas do kit não medidas"
+        }
+      ]
+    },
+    {
+      "id": "CG-040",
+      "pir": "PIR-04",
+      "unknown": "Taxa de falsos positivos dos relatórios",
+      "why": "Limita o dossiê AutoCVE e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quantos relatórios submetidos foram rejeitados pelos mantenedores?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AUTOCVE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/autocve.json",
+          "pointer": "gaps",
+          "text": "Taxa de falsos positivos dos relatórios"
+        }
+      ]
+    },
+    {
+      "id": "CG-041",
+      "pir": "PIR-04",
+      "unknown": "Datas de release",
+      "why": "Limita o dossiê AutoCVE e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quando saíram v1.0.0 a v1.0.5?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-AUTOCVE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/autocve.json",
+          "pointer": "gaps",
+          "text": "Datas de release"
+        }
+      ]
+    },
+    {
+      "id": "CG-042",
+      "pir": "PIR-04",
+      "unknown": "Repositório não acessível nesta coleta",
+      "why": "Limita o dossiê Bug Bounty Platform e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O repositório foi retirado, renomeado ou tornado privado?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-BUG-BOUNTY-PLATFORM"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/bug-bounty-platform.json",
+          "pointer": "gaps",
+          "text": "Repositório não acessível nesta coleta"
+        }
+      ]
+    },
+    {
+      "id": "CG-043",
+      "pir": "PIR-04",
+      "unknown": "Código não revisado diretamente",
+      "why": "Limita o dossiê Bug Bounty Platform e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O envelope automático vem ativado por padrão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-BUG-BOUNTY-PLATFORM"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/bug-bounty-platform.json",
+          "pointer": "gaps",
+          "text": "Código não revisado diretamente"
+        }
+      ]
+    },
+    {
+      "id": "CG-044",
+      "pir": "PIR-03",
+      "unknown": "Modelo de autenticação da API REST na porta 8000.",
+      "why": "Limita o dossiê BugTraceAI e a resposta da PIR-03 (Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?). Pergunta do dossiê: A API do BugTraceAI-CLI exige token por padrão quando exposta fora de loopback?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-BUGTRACEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/bugtraceai.json",
+          "pointer": "gaps",
+          "text": "Modelo de autenticação da API REST na porta 8000."
+        }
+      ]
+    },
+    {
+      "id": "CG-045",
+      "pir": "PIR-04",
+      "unknown": "User-Agent ou cabeçalho próprio no tráfego de varredura.",
+      "why": "Limita o dossiê BugTraceAI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: As requisições do motor carregam marca identificável no alvo?",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-BUGTRACEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/bugtraceai.json",
+          "pointer": "gaps",
+          "text": "User-Agent ou cabeçalho próprio no tráfego de varredura."
+        }
+      ]
+    },
+    {
+      "id": "CG-046",
+      "pir": "PIR-04",
+      "unknown": "Métricas do repositório e data de criação.",
+      "why": "Limita o dossiê BugTraceAI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual a adoção do projeto (estrelas, forks, downloads dos modelos)?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-BUGTRACEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/bugtraceai.json",
+          "pointer": "gaps",
+          "text": "Métricas do repositório e data de criação."
+        }
+      ]
+    },
+    {
+      "id": "CG-047",
+      "pir": "PIR-04",
+      "unknown": "Poucos indicadores de rede no repositório (um IP da Arctic Wolf; IPs da Unit 42 só neste dossiê).",
+      "why": "Limita o dossiê Cairn e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais IPs e domínios da Amazon e da NorForge podem ser publicados para retro-hunt?",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cairn.json",
+          "pointer": "gaps",
+          "text": "Poucos indicadores de rede no repositório (um IP da Arctic Wolf; IPs da Unit 42 só neste dossiê)."
+        }
+      ]
+    },
+    {
+      "id": "CG-048",
+      "pir": "PIR-04",
+      "unknown": "Caso Perplexity/Bedrock só em imprensa; original não encontrado.",
+      "why": "Limita o dossiê Cairn e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A Perplexity ou a Silent Push publicaram relato primário ligando o ataque ao Cairn?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cairn.json",
+          "pointer": "gaps",
+          "text": "Caso Perplexity/Bedrock só em imprensa; original não encontrado."
+        }
+      ]
+    },
+    {
+      "id": "CG-049",
+      "pir": "PIR-04",
+      "unknown": "Origem dos builds com TLS 'Cairn Platform' e títulos 衍迹 desconhecida.",
+      "why": "Limita o dossiê Cairn e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Esses builds são fork público, edição comercial ou build privado de operador?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cairn.json",
+          "pointer": "gaps",
+          "text": "Origem dos builds com TLS 'Cairn Platform' e títulos 衍迹 desconhecida."
+        }
+      ]
+    },
+    {
+      "id": "CG-050",
+      "pir": "PIR-06",
+      "unknown": "Sem caso regional na América Latina.",
+      "why": "Limita o dossiê Cairn e a resposta da PIR-06 (Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)?). Pergunta do dossiê: Há vítima latino-americana de Cairn em relatório primário?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cairn.json",
+          "pointer": "gaps",
+          "text": "Sem caso regional na América Latina."
+        }
+      ]
+    },
+    {
+      "id": "CG-051",
+      "pir": "PIR-04",
+      "unknown": "Relatório da Sophos sobre servidor com CyberStrikeAI e Cairn não lido.",
+      "why": "Limita o dossiê Cairn e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O que a Sophos atribui ao Cairn nesse caso?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cairn.json",
+          "pointer": "gaps",
+          "text": "Relatório da Sophos sobre servidor com CyberStrikeAI e Cairn não lido."
+        }
+      ]
+    },
+    {
+      "id": "CG-052",
+      "pir": "PIR-04",
+      "unknown": "Código-fonte e autoria.",
+      "why": "Limita o dossiê Chufeng Agent Core e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Onde está publicado o código citado pelo rastreador e quem o mantém?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CHUFENG-AGENT-CORE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/chufeng-agent-core.json",
+          "pointer": "gaps",
+          "text": "Código-fonte e autoria."
+        }
+      ]
+    },
+    {
+      "id": "CG-053",
+      "pir": "PIR-04",
+      "unknown": "Capacidade e ferramentas.",
+      "why": "Limita o dossiê Chufeng Agent Core e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Que ferramentas e modelos o agente usa?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CHUFENG-AGENT-CORE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/chufeng-agent-core.json",
+          "pointer": "gaps",
+          "text": "Capacidade e ferramentas."
+        }
+      ]
+    },
+    {
+      "id": "CG-054",
+      "pir": "PIR-04",
+      "unknown": "Relação entre as marcas Chufeng e SecForge.",
+      "why": "Limita o dossiê Chufeng Agent Core e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: SecForge é rebrand, fork ou outro produto?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CHUFENG-AGENT-CORE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/chufeng-agent-core.json",
+          "pointer": "gaps",
+          "text": "Relação entre as marcas Chufeng e SecForge."
+        }
+      ]
+    },
+    {
+      "id": "CG-055",
+      "pir": "PIR-04",
+      "unknown": "Uso em operações.",
+      "why": "Limita o dossiê Chufeng Agent Core e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há relato de fornecedor ou CERT citando esta ferramenta?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CHUFENG-AGENT-CORE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/chufeng-agent-core.json",
+          "pointer": "gaps",
+          "text": "Uso em operações."
+        }
+      ]
+    },
+    {
+      "id": "CG-056",
+      "pir": "PIR-04",
+      "unknown": "Nenhuma fonte primária de uso malicioso; alegações em redes sociais e listas de imprensa não verificadas.",
+      "why": "Limita o dossiê CyberStrike e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum fornecedor ou CERT documentou CyberStrike (CyberStrikeus) numa intrusão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cyberstrike.json",
+          "pointer": "gaps",
+          "text": "Nenhuma fonte primária de uso malicioso; alegações em redes sociais e listas de imprensa não verificadas."
+        }
+      ]
+    },
+    {
+      "id": "CG-057",
+      "pir": "PIR-02",
+      "unknown": "Diferenças entre a versão aberta e a Pro não são públicas.",
+      "why": "Limita o dossiê CyberStrike e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Que capacidades e marcadores a camada paga acrescenta?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cyberstrike.json",
+          "pointer": "gaps",
+          "text": "Diferenças entre a versão aberta e a Pro não são públicas."
+        }
+      ]
+    },
+    {
+      "id": "CG-058",
+      "pir": "PIR-04",
+      "unknown": "Quem opera os poucos consoles expostos.",
+      "why": "Limita o dossiê CyberStrike e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Os IPs com CyberStrike e CyberStrikeAI juntos são honeypots, pesquisadores ou operadores?",
+      "collection_type": "varredura",
+      "collection_source": "Varredura passiva de exposição (rastreador offensive.agency e ONYPHE, Censys).",
+      "feeds": [
+        "FEED-OFFENSIVE-AGENCY-STATS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cyberstrike.json",
+          "pointer": "gaps",
+          "text": "Quem opera os poucos consoles expostos."
+        }
+      ]
+    },
+    {
+      "id": "CG-061",
+      "pir": "PIR-02",
+      "unknown": "Versões anteriores a v1.3.25 não estão em cache; a primeira versão vem só do rastreador.",
+      "why": "Limita o dossiê CyberStrikeAI e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Quando o projeto foi publicado e quais defaults tinha no início de 2026?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cyberstrikeai.json",
+          "pointer": "gaps",
+          "text": "Versões anteriores a v1.3.25 não estão em cache; a primeira versão vem só do rastreador."
+        }
+      ]
+    },
+    {
+      "id": "CG-062",
+      "pir": "PIR-04",
+      "unknown": "Original da Symantec lido parcialmente; relatório da Sophos (co-hospedagem com Cairn) não lido.",
+      "why": "Limita o dossiê CyberStrikeAI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O que a Sophos atribui ao CyberStrikeAI no ataque a aplicação web?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cyberstrikeai.json",
+          "pointer": "gaps",
+          "text": "Original da Symantec lido parcialmente; relatório da Sophos (co-hospedagem com Cairn) não lido."
+        }
+      ]
+    },
+    {
+      "id": "CG-063",
+      "pir": "PIR-04",
+      "unknown": "Declaração da ThreatBook lida só via THN.",
+      "why": "Limita o dossiê CyberStrikeAI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual o texto original e o escopo da remoção?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cyberstrikeai.json",
+          "pointer": "gaps",
+          "text": "Declaração da ThreatBook lida só via THN."
+        }
+      ]
+    },
+    {
+      "id": "CG-064",
+      "pir": "PIR-04",
+      "unknown": "Defaults das linhas mantidas (UA, intervalo do beacon) mudam sem aviso.",
+      "why": "Limita o dossiê CyberStrikeAI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais traços do v1.8.1 sobrevivem nos forks ativos?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/cyberstrikeai.json",
+          "pointer": "gaps",
+          "text": "Defaults das linhas mantidas (UA, intervalo do beacon) mudam sem aviso."
+        }
+      ]
+    },
+    {
+      "id": "CG-065",
+      "pir": "PIR-04",
+      "unknown": "Quem opera os hosts expostos",
+      "why": "Limita o dossiê Decepticon e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum relatório liga um host Decepticon a atividade contra terceiros?",
+      "collection_type": "varredura",
+      "collection_source": "Varredura passiva de exposição (rastreador offensive.agency e ONYPHE, Censys).",
+      "feeds": [
+        "FEED-OFFENSIVE-AGENCY-STATS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-DECEPTICON"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/decepticon.json",
+          "pointer": "gaps",
+          "text": "Quem opera os hosts expostos"
+        }
+      ]
+    },
+    {
+      "id": "CG-066",
+      "pir": "PIR-04",
+      "unknown": "Data e versão de remoção do painel Next.js",
+      "why": "Limita o dossiê Decepticon e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Em que release o painel saiu?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-DECEPTICON"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/decepticon.json",
+          "pointer": "gaps",
+          "text": "Data e versão de remoção do painel Next.js"
+        }
+      ]
+    },
+    {
+      "id": "CG-067",
+      "pir": "PIR-04",
+      "unknown": "Uso em fóruns criminosos",
+      "why": "Limita o dossiê Decepticon e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há discussão do Decepticon em fóruns underground?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-DECEPTICON"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/decepticon.json",
+          "pointer": "gaps",
+          "text": "Uso em fóruns criminosos"
+        }
+      ]
+    },
+    {
+      "id": "CG-068",
+      "pir": "PIR-04",
+      "unknown": "Diferenças entre a edição fechada e a pública.",
+      "why": "Limita o dossiê DeepAudit e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Que capacidades a edição fechada tem que a AGPL não tem?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-DEEPAUDIT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/deepaudit.json",
+          "pointer": "gaps",
+          "text": "Diferenças entre a edição fechada e a pública."
+        }
+      ]
+    },
+    {
+      "id": "CG-069",
+      "pir": "PIR-04",
+      "unknown": "Métricas do repositório indisponíveis nesta sessão.",
+      "why": "Limita o dossiê DeepAudit e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quantas estrelas, forks e pulls de imagem o projeto tem?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-DEEPAUDIT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/deepaudit.json",
+          "pointer": "gaps",
+          "text": "Métricas do repositório indisponíveis nesta sessão."
+        }
+      ]
+    },
+    {
+      "id": "CG-070",
+      "pir": "PIR-04",
+      "unknown": "Quem opera os sete hosts com ARTEX junto.",
+      "why": "Limita o dossiê DeepAudit e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Esses hosts aparecem em algum relato de intrusão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-DEEPAUDIT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/deepaudit.json",
+          "pointer": "gaps",
+          "text": "Quem opera os sete hosts com ARTEX junto."
+        }
+      ]
+    },
+    {
+      "id": "CG-071",
+      "pir": "PIR-02",
+      "unknown": "Verificação independente dos CVEs creditados.",
+      "why": "Limita o dossiê DeepAudit e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Os registros CVE creditam o DeepAudit ou só os pesquisadores?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-DEEPAUDIT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/deepaudit.json",
+          "pointer": "gaps",
+          "text": "Verificação independente dos CVEs creditados."
+        }
+      ]
+    },
+    {
+      "id": "CG-072",
+      "pir": "PIR-04",
+      "unknown": "Origem do certificado 'heimdall-desk'.",
+      "why": "Limita o dossiê Heimdall e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O certificado vem de config do projeto ou do operador?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-HEIMDALL"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/heimdall.json",
+          "pointer": "gaps",
+          "text": "Origem do certificado 'heimdall-desk'."
+        }
+      ]
+    },
+    {
+      "id": "CG-073",
+      "pir": "PIR-04",
+      "unknown": "Uso fora de CTF.",
+      "why": "Limita o dossiê Heimdall e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há relato de uso contra alvos reais?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-HEIMDALL"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/heimdall.json",
+          "pointer": "gaps",
+          "text": "Uso fora de CTF."
+        }
+      ]
+    },
+    {
+      "id": "CG-074",
+      "pir": "PIR-06",
+      "unknown": "Impacto no Brasil só pelos registros do agente LOLA.",
+      "why": "Limita o dossiê Hermes Agent e a resposta da PIR-06 (Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)?). Pergunta do dossiê: Alguma vítima brasileira ou CERT confirmou o incidente descrito pela Flare?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-HERMES-AGENT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hermes-agent.json",
+          "pointer": "gaps",
+          "text": "Impacto no Brasil só pelos registros do agente LOLA."
+        }
+      ]
+    },
+    {
+      "id": "CG-075",
+      "pir": "PIR-04",
+      "unknown": "Porta 9119 e User-Agents vêm do rastreador, não de leitura do código nesta sessão.",
+      "why": "Limita o dossiê Hermes Agent e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais User-Agents e cabeçalhos a versão atual envia por padrão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-HERMES-AGENT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hermes-agent.json",
+          "pointer": "gaps",
+          "text": "Porta 9119 e User-Agents vêm do rastreador, não de leitura do código nesta sessão."
+        }
+      ]
+    },
+    {
+      "id": "CG-076",
+      "pir": "PIR-04",
+      "unknown": "Kestrel e outros forks voltados a intrusão pouco documentados.",
+      "why": "Limita o dossiê Hermes Agent e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Que mudanças o Kestrel faz em aprovações, persona e skills?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-HERMES-AGENT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hermes-agent.json",
+          "pointer": "gaps",
+          "text": "Kestrel e outros forks voltados a intrusão pouco documentados."
+        }
+      ]
+    },
+    {
+      "id": "CG-077",
+      "pir": "PIR-04",
+      "unknown": "Ligação entre operadores distintos (Tailândia, Taiwan, varejo) é desconhecida.",
+      "why": "Limita o dossiê Hermes Agent e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: As sessões recuperadas compartilham skills, infraestrutura ou contas de modelo?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-HERMES-AGENT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hermes-agent.json",
+          "pointer": "gaps",
+          "text": "Ligação entre operadores distintos (Tailândia, Taiwan, varejo) é desconhecida."
+        }
+      ]
+    },
+    {
+      "id": "CG-078",
+      "pir": "PIR-04",
+      "unknown": "Nenhum registro de diamante DM-TOOL para o Hermes.",
+      "why": "Limita o dossiê Hermes Agent e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Promover este dossiê a DM-TOOL-HERMES-AGENT?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-HERMES-AGENT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hermes-agent.json",
+          "pointer": "gaps",
+          "text": "Nenhum registro de diamante DM-TOOL para o Hermes."
+        }
+      ]
+    },
+    {
+      "id": "CG-079",
+      "pir": "PIR-04",
+      "unknown": "Datas de criação do repositório e do último commit não verificadas (GitHub web bloqueado)",
+      "why": "Limita o dossiê HexStrike AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quando o repositório foi criado e qual o último release?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-HEXSTRIKE-AI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hexstrike.json",
+          "pointer": "gaps",
+          "text": "Datas de criação do repositório e do último commit não verificadas (GitHub web bloqueado)"
+        }
+      ]
+    },
+    {
+      "id": "CG-080",
+      "pir": "PIR-03",
+      "unknown": "Origem dos fingerprints .hexstrike_api_key e HexForge",
+      "why": "Limita o dossiê HexStrike AI e a resposta da PIR-03 (Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?). Pergunta do dossiê: Qual fork ou pacote adiciona chave de API e o nome HexForge?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-HEXSTRIKE-AI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hexstrike.json",
+          "pointer": "gaps",
+          "text": "Origem dos fingerprints .hexstrike_api_key e HexForge"
+        }
+      ]
+    },
+    {
+      "id": "CG-081",
+      "pir": "PIR-04",
+      "unknown": "Relação técnica entre CyberStrikeAI e HexStrike nos hosts coexistentes",
+      "why": "Limita o dossiê HexStrike AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: CyberStrikeAI embute ou instala HexStrike por padrão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-HEXSTRIKE-AI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hexstrike.json",
+          "pointer": "gaps",
+          "text": "Relação técnica entre CyberStrikeAI e HexStrike nos hosts coexistentes"
+        }
+      ]
+    },
+    {
+      "id": "CG-082",
+      "pir": "PIR-04",
+      "unknown": "Alerta da CISA de 2026-11-30, citado nos dossiês HexStrike e PentAGI, inacessível (HTTP 403).",
+      "why": "Limita o dossiê HexStrike AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais incidentes nos EUA a CISA atribui ao HexStrike?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-HEXSTRIKE-AI",
+        "TOOL-PENTAGI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/hexstrike.json",
+          "pointer": "gaps",
+          "text": "Alerta da CISA de 2026-11-30 inacessível (HTTP 403)"
+        },
+        {
+          "file": "data/tool-dossiers/pentagi.json",
+          "pointer": "gaps",
+          "text": "Alerta da CISA de 2026-11-30 inacessível"
+        }
+      ]
+    },
+    {
+      "id": "CG-083",
+      "pir": "PIR-04",
+      "unknown": "Código indisponível para revisão própria",
+      "why": "Limita o dossiê Jiutouniao e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há espelho ou fork público para revisar?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-JIUTOUNIAO"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/jiutouniao.json",
+          "pointer": "gaps",
+          "text": "Código indisponível para revisão própria"
+        }
+      ]
+    },
+    {
+      "id": "CG-084",
+      "pir": "PIR-04",
+      "unknown": "Motivo da retirada",
+      "why": "Limita o dossiê Jiutouniao e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A conta foi removida pelo autor ou pela plataforma?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-JIUTOUNIAO"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/jiutouniao.json",
+          "pointer": "gaps",
+          "text": "Motivo da retirada"
+        }
+      ]
+    },
+    {
+      "id": "CG-085",
+      "pir": "PIR-04",
+      "unknown": "Métricas do repositório e histórico de releases não coletados (API do GitHub bloqueada)",
+      "why": "Limita o dossiê LuaN1aoAgent e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quantas estrelas, forks e releases a v2 tem e quando saiu?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-LUAN1AOAGENT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/luan1aoagent.json",
+          "pointer": "gaps",
+          "text": "Métricas do repositório e histórico de releases não coletados (API do GitHub bloqueada)"
+        }
+      ]
+    },
+    {
+      "id": "CG-086",
+      "pir": "PIR-04",
+      "unknown": "Relação do host co-hospedado com ARTEX",
+      "why": "Limita o dossiê LuaN1aoAgent e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O mesmo operador roda os dois, ou é um laboratório comparativo?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-LUAN1AOAGENT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/luan1aoagent.json",
+          "pointer": "gaps",
+          "text": "Relação do host co-hospedado com ARTEX"
+        }
+      ]
+    },
+    {
+      "id": "CG-087",
+      "pir": "PIR-04",
+      "unknown": "Métricas e histórico de commits não coletados (repositório sincronizado por release)",
+      "why": "Limita o dossiê Muteki e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual o volume de adoção e quem contribui?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-MUTEKI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/muteki.json",
+          "pointer": "gaps",
+          "text": "Métricas e histórico de commits não coletados (repositório sincronizado por release)"
+        }
+      ]
+    },
+    {
+      "id": "CG-088",
+      "pir": "PIR-04",
+      "unknown": "Política do gateway de egress não revisada no código",
+      "why": "Limita o dossiê Muteki e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O gateway impede de fato alvos fora do escopo?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-MUTEKI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/muteki.json",
+          "pointer": "gaps",
+          "text": "Política do gateway de egress não revisada no código"
+        }
+      ]
+    },
+    {
+      "id": "CG-089",
+      "pir": "PIR-04",
+      "unknown": "Código não revisado diretamente além do README e do rastreador",
+      "why": "Limita o dossiê NeuroSploit e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais módulos de C2/phishing ficam ativos por padrão em cada release?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-NEUROSPLOIT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/neurosploit.json",
+          "pointer": "gaps",
+          "text": "Código não revisado diretamente além do README e do rastreador"
+        }
+      ]
+    },
+    {
+      "id": "CG-090",
+      "pir": "PIR-04",
+      "unknown": "Nenhum dado de uso em incidentes",
+      "why": "Limita o dossiê NeuroSploit e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum fornecedor viu a marca d'água ou /api/beacon em intrusões?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-NEUROSPLOIT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/neurosploit.json",
+          "pointer": "gaps",
+          "text": "Nenhum dado de uso em incidentes"
+        }
+      ]
+    },
+    {
+      "id": "CG-091",
+      "pir": "PIR-03",
+      "unknown": "Modelo de autenticação da API não verificado",
+      "why": "Limita o dossiê NyxStrike e a resposta da PIR-03 (Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?). Pergunta do dossiê: A API em 8888 exige token por padrão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-NYXSTRIKE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/nyxstrike.json",
+          "pointer": "gaps",
+          "text": "Modelo de autenticação da API não verificado"
+        }
+      ]
+    },
+    {
+      "id": "CG-092",
+      "pir": "PIR-04",
+      "unknown": "Sem dados de adoção",
+      "why": "Limita o dossiê NyxStrike e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quantos operadores migraram do HexStrike para o NyxStrike?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-NYXSTRIKE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/nyxstrike.json",
+          "pointer": "gaps",
+          "text": "Sem dados de adoção"
+        }
+      ]
+    },
+    {
+      "id": "CG-093",
+      "pir": "PIR-04",
+      "unknown": "Fila de pesquisa sem registro",
+      "why": "Limita o dossiê Ocellus e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Abrir item RQ e revisar o código do escopo autoexpansivo",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-OCELLUS"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/ocellus.json",
+          "pointer": "gaps",
+          "text": "Fila de pesquisa sem registro"
+        }
+      ]
+    },
+    {
+      "id": "CG-094",
+      "pir": "PIR-04",
+      "unknown": "Provedores de modelo não verificados",
+      "why": "Limita o dossiê Ocellus e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais LLMs o Ocellus usa?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-OCELLUS"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/ocellus.json",
+          "pointer": "gaps",
+          "text": "Provedores de modelo não verificados"
+        }
+      ]
+    },
+    {
+      "id": "CG-095",
+      "pir": "PIR-04",
+      "unknown": "Sem dados de adoção",
+      "why": "Limita o dossiê Ocellus e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Forks e estrelas após a publicação?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-OCELLUS"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/ocellus.json",
+          "pointer": "gaps",
+          "text": "Sem dados de adoção"
+        }
+      ]
+    },
+    {
+      "id": "CG-096",
+      "pir": "PIR-04",
+      "unknown": "Sem métricas do repositório",
+      "why": "Limita o dossiê open-kritt e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Adoção e frequência de releases?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-OPEN-KRITT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/open-kritt.json",
+          "pointer": "gaps",
+          "text": "Sem métricas do repositório"
+        }
+      ]
+    },
+    {
+      "id": "CG-097",
+      "pir": "PIR-04",
+      "unknown": "Isolamento do executor de PoC não verificado",
+      "why": "Limita o dossiê open-kritt e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O executor roda PoC sem rede?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-OPEN-KRITT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/open-kritt.json",
+          "pointer": "gaps",
+          "text": "Isolamento do executor de PoC não verificado"
+        }
+      ]
+    },
+    {
+      "id": "CG-098",
+      "pir": "PIR-04",
+      "unknown": "Como as instâncias públicas são publicadas.",
+      "why": "Limita o dossiê OpenHack e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Os dashboards expostos usam túnel da CDN e sem autenticação?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-OPENHACK"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/openhack.json",
+          "pointer": "gaps",
+          "text": "Como as instâncias públicas são publicadas."
+        }
+      ]
+    },
+    {
+      "id": "CG-099",
+      "pir": "PIR-04",
+      "unknown": "Remoção do cabeçalho.",
+      "why": "Limita o dossiê OpenHack e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há opção oficial para desligar o cabeçalho de engajamento?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-OPENHACK"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/openhack.json",
+          "pointer": "gaps",
+          "text": "Remoção do cabeçalho."
+        }
+      ]
+    },
+    {
+      "id": "CG-100",
+      "pir": "PIR-04",
+      "unknown": "Indicadores da plataforma customizada do GTIG",
+      "why": "Limita o dossiê PentAGI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Que artefatos distinguem o derivado do upstream?",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTAGI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentagi.json",
+          "pointer": "gaps",
+          "text": "Indicadores da plataforma customizada do GTIG"
+        }
+      ]
+    },
+    {
+      "id": "CG-101",
+      "pir": "PIR-04",
+      "unknown": "Bulletin CSIRT Italia e blog do NCSC citam PentAGI, mas ainda não foram lidos no original (fila)",
+      "why": "Limita o dossiê PentAGI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Que CVEs e IoCs esses órgãos ligam ao PentAGI?",
+      "collection_type": "fonte-primária",
+      "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTAGI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentagi.json",
+          "pointer": "gaps",
+          "text": "Bulletin CSIRT Italia e blog do NCSC citam PentAGI, mas ainda não foram lidos no original (fila)"
+        }
+      ]
+    },
+    {
+      "id": "CG-102",
+      "pir": "PIR-04",
+      "unknown": "Relação entre Bifrost e PentAGI no user agent da Arctic Wolf",
+      "why": "Limita o dossiê PentAGI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: BifrostBaseline vem do código upstream, de gateway de modelo ou de derivado?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTAGI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentagi.json",
+          "pointer": "gaps",
+          "text": "Relação entre Bifrost e PentAGI no user agent da Arctic Wolf"
+        }
+      ]
+    },
+    {
+      "id": "CG-104",
+      "pir": "PIR-04",
+      "unknown": "Qual fingerprint a Shadowserver usa para 'PentestCode'",
+      "why": "Limita o dossiê PentestCode e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O que expõe Arpitpm23/pentestcode em ~600 hosts e por quê?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTESTCODE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentestcode.json",
+          "pointer": "gaps",
+          "text": "Qual fingerprint a Shadowserver usa para 'PentestCode'"
+        }
+      ]
+    },
+    {
+      "id": "CG-105",
+      "pir": "PIR-04",
+      "unknown": "HUB-OTHERS atribui a contagem a 'PentestCode' sem distinguir projetos",
+      "why": "Limita o dossiê PentestCode e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Corrigir o hub para nomear Arpitpm23/pentestcode?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTESTCODE"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentestcode.json",
+          "pointer": "gaps",
+          "text": "HUB-OTHERS atribui a contagem a 'PentestCode' sem distinguir projetos"
+        }
+      ]
+    },
+    {
+      "id": "CG-106",
+      "pir": "PIR-04",
+      "unknown": "Autenticação do dashboard e da API self-hosted.",
+      "why": "Limita o dossiê Pentest-Swarm-AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: 'pentestswarm serve' exige autenticação por padrão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTESTSWARM"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentestswarm.json",
+          "pointer": "gaps",
+          "text": "Autenticação do dashboard e da API self-hosted."
+        }
+      ]
+    },
+    {
+      "id": "CG-107",
+      "pir": "PIR-04",
+      "unknown": "Marca no tráfego contra o alvo.",
+      "why": "Limita o dossiê Pentest-Swarm-AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O enxame envia User-Agent ou cabeçalho identificável?",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTESTSWARM"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentestswarm.json",
+          "pointer": "gaps",
+          "text": "Marca no tráfego contra o alvo."
+        }
+      ]
+    },
+    {
+      "id": "CG-108",
+      "pir": "PIR-04",
+      "unknown": "Confirmação das instâncias prováveis.",
+      "why": "Limita o dossiê Pentest-Swarm-AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há fingerprint mais específico (favicon, rota) para confirmar consoles?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-PENTESTSWARM"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/pentestswarm.json",
+          "pointer": "gaps",
+          "text": "Confirmação das instâncias prováveis."
+        }
+      ]
+    },
+    {
+      "id": "CG-109",
+      "pir": "PIR-04",
+      "unknown": "Qual evidência levou NCSC e Arctic Wolf a citar RedAmon",
+      "why": "Limita o dossiê RedAmon e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há IOC, user agent ou caso de vítima atribuído a RedAmon?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-REDAMON"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/redamon.json",
+          "pointer": "gaps",
+          "text": "Qual evidência levou NCSC e Arctic Wolf a citar RedAmon"
+        }
+      ]
+    },
+    {
+      "id": "CG-110",
+      "pir": "PIR-04",
+      "unknown": "Proporção de forks com guardrails removidos",
+      "why": "Limita o dossiê RedAmon e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum fork público desativa o bloqueio fixo de domínios ou a aprovação de ferramentas?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-REDAMON"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/redamon.json",
+          "pointer": "gaps",
+          "text": "Proporção de forks com guardrails removidos"
+        }
+      ]
+    },
+    {
+      "id": "CG-111",
+      "pir": "PIR-04",
+      "unknown": "Marca no tráfego.",
+      "why": "Limita o dossiê REDCELL e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O navegador ou as ferramentas usam User-Agent próprio?",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-REDCELL"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/redcell.json",
+          "pointer": "gaps",
+          "text": "Marca no tráfego."
+        }
+      ]
+    },
+    {
+      "id": "CG-112",
+      "pir": "PIR-03",
+      "unknown": "Instâncias com credenciais padrão.",
+      "why": "Limita o dossiê REDCELL e a resposta da PIR-03 (Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?). Pergunta do dossiê: Quantos consoles expostos mantêm a conta inicial? (não testar; só via relato)",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-REDCELL"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/redcell.json",
+          "pointer": "gaps",
+          "text": "Instâncias com credenciais padrão."
+        }
+      ]
+    },
+    {
+      "id": "CG-113",
+      "pir": "PIR-04",
+      "unknown": "Competição citada não verificada",
+      "why": "Limita o dossiê sapper-v2 e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual competição e qual resultado oficial?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-SAPPER-V2"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/sapper-v2.json",
+          "pointer": "gaps",
+          "text": "Competição citada não verificada"
+        }
+      ]
+    },
+    {
+      "id": "CG-114",
+      "pir": "PIR-04",
+      "unknown": "Sem métricas do repositório",
+      "why": "Limita o dossiê sapper-v2 e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Adoção real fora de CTF?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-SAPPER-V2"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/sapper-v2.json",
+          "pointer": "gaps",
+          "text": "Sem métricas do repositório"
+        }
+      ]
+    },
+    {
+      "id": "CG-115",
+      "pir": "PIR-04",
+      "unknown": "Capacidades da edição Pro",
+      "why": "Limita o dossiê StrikeAgent AtkBrain-Flash e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O que a Pro faz além da Flash e quem a usa?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-STRIKEAGENT-ATKBRAIN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/strikeagent-atkbrain.json",
+          "pointer": "gaps",
+          "text": "Capacidades da edição Pro"
+        }
+      ]
+    },
+    {
+      "id": "CG-116",
+      "pir": "PIR-04",
+      "unknown": "Datas de release e commits",
+      "why": "Limita o dossiê StrikeAgent AtkBrain-Flash e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual o ritmo de desenvolvimento após setembro de 2026?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-STRIKEAGENT-ATKBRAIN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/strikeagent-atkbrain.json",
+          "pointer": "gaps",
+          "text": "Datas de release e commits"
+        }
+      ]
+    },
+    {
+      "id": "CG-117",
+      "pir": "PIR-04",
+      "unknown": "Uso em intrusão",
+      "why": "Limita o dossiê StrikeAgent AtkBrain-Flash e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum fornecedor viu a sonda nomeada em incidente?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-STRIKEAGENT-ATKBRAIN"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/strikeagent-atkbrain.json",
+          "pointer": "gaps",
+          "text": "Uso em intrusão"
+        }
+      ]
+    },
+    {
+      "id": "CG-118",
+      "pir": "PIR-04",
+      "unknown": "Nenhum indicador de rede do operador da Gambit lido no relatório",
+      "why": "Limita o dossiê Strix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Existem IPs ou contas de gateway públicas ligadas às runs?",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-STRIX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/strix.json",
+          "pointer": "gaps",
+          "text": "Nenhum indicador de rede do operador da Gambit lido no relatório"
+        }
+      ]
+    },
+    {
+      "id": "CG-119",
+      "pir": "PIR-02",
+      "unknown": "Versão do Strix usada nos incidentes",
+      "why": "Limita o dossiê Strix e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Qual versão e imagem sandbox aparecem nos events.jsonl recuperados?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-STRIX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/strix.json",
+          "pointer": "gaps",
+          "text": "Versão do Strix usada nos incidentes"
+        }
+      ]
+    },
+    {
+      "id": "CG-120",
+      "pir": "PIR-04",
+      "unknown": "Telemetria do fornecedor como fonte de detecção de abuso",
+      "why": "Limita o dossiê Strix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A usestrix detecta ou bloqueia uso abusivo pela telemetria ou pelo cloud?",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-STRIX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/strix.json",
+          "pointer": "gaps",
+          "text": "Telemetria do fornecedor como fonte de detecção de abuso"
+        }
+      ]
+    },
+    {
+      "id": "CG-121",
+      "pir": "PIR-04",
+      "unknown": "Fases além do recon parcialmente scaffolded",
+      "why": "Limita o dossiê T3MP3ST e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais operadores de exploração já funcionam na versão atual?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "TOOL-T3MP3ST"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/t3mp3st.json",
+          "pointer": "gaps",
+          "text": "Fases além do recon parcialmente scaffolded"
+        }
+      ]
+    },
+    {
+      "id": "CG-122",
+      "pir": "PIR-04",
+      "unknown": "Sem métricas diretas do repositório",
+      "why": "Limita o dossiê T3MP3ST e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Estrelas e frequência de releases?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-T3MP3ST"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/t3mp3st.json",
+          "pointer": "gaps",
+          "text": "Sem métricas diretas do repositório"
+        }
+      ]
+    },
+    {
+      "id": "CG-123",
+      "pir": "PIR-04",
+      "unknown": "Código fechado: sem leitura de como o agente decide ou se pede aprovação.",
+      "why": "Limita o dossiê Viper e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O agente LLM do Viper executa módulos sem confirmação humana?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VIPER"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/viper.json",
+          "pointer": "gaps",
+          "text": "Código fechado: sem leitura de como o agente decide ou se pede aprovação."
+        }
+      ]
+    },
+    {
+      "id": "CG-124",
+      "pir": "PIR-04",
+      "unknown": "Nenhum caso de intrusão público.",
+      "why": "Limita o dossiê Viper e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum fornecedor ou CERT recuperou console, imagem ou log do Viper numa intrusão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VIPER"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/viper.json",
+          "pointer": "gaps",
+          "text": "Nenhum caso de intrusão público."
+        }
+      ]
+    },
+    {
+      "id": "CG-125",
+      "pir": "PIR-02",
+      "unknown": "CVE-2026-108584 sem aviso do fornecedor.",
+      "why": "Limita o dossiê Viper e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Qual versão corrige a falha e se houve exploração?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VIPER"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/viper.json",
+          "pointer": "gaps",
+          "text": "CVE-2026-108584 sem aviso do fornecedor."
+        }
+      ]
+    },
+    {
+      "id": "CG-126",
+      "pir": "PIR-04",
+      "unknown": "Quem opera o cluster SonderCloud de 244 endereços.",
+      "why": "Limita o dossiê Viper e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: É laboratório, revenda ou operação ofensiva?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VIPER"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/viper.json",
+          "pointer": "gaps",
+          "text": "Quem opera o cluster SonderCloud de 244 endereços."
+        }
+      ]
+    },
+    {
+      "id": "CG-127",
+      "pir": "PIR-04",
+      "unknown": "Quem opera o bloco de IPs no hoster de Hong Kong e por que a porta 9977",
+      "why": "Limita o dossiê VulnClaw e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O título casa com uma instância real de VulnClaw ou com página copiada/sinkhole?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VULNCLAW"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/vulnclaw.json",
+          "pointer": "gaps",
+          "text": "Quem opera o bloco de IPs no hoster de Hong Kong e por que a porta 9977"
+        }
+      ]
+    },
+    {
+      "id": "CG-128",
+      "pir": "PIR-04",
+      "unknown": "Estrelas, forks e atividade de commits",
+      "why": "Limita o dossiê VulnClaw e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual a adoção real após 0.4.1?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VULNCLAW"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/vulnclaw.json",
+          "pointer": "gaps",
+          "text": "Estrelas, forks e atividade de commits"
+        }
+      ]
+    },
+    {
+      "id": "CG-129",
+      "pir": "PIR-04",
+      "unknown": "Uso em intrusão",
+      "why": "Limita o dossiê VulnClaw e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum fornecedor ou CERT viu os user agents VulnClaw em incidente?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VULNCLAW"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/vulnclaw.json",
+          "pointer": "gaps",
+          "text": "Uso em intrusão"
+        }
+      ]
+    },
+    {
+      "id": "CG-130",
+      "pir": "PIR-04",
+      "unknown": "Causa do pico de três dias.",
+      "why": "Limita o dossiê Vulnerator AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O pico foi um honeypot, um laboratório coletivo ou erro de fingerprint?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VULNERATOR-AI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/vulnerator-ai.json",
+          "pointer": "gaps",
+          "text": "Causa do pico de três dias."
+        }
+      ]
+    },
+    {
+      "id": "CG-131",
+      "pir": "PIR-04",
+      "unknown": "Marca no tráfego.",
+      "why": "Limita o dossiê Vulnerator AI e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: As ferramentas usam User-Agent próprio?",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-VULNERATOR-AI"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/vulnerator-ai.json",
+          "pointer": "gaps",
+          "text": "Marca no tráfego."
+        }
+      ]
+    },
+    {
+      "id": "CG-132",
+      "pir": "PIR-04",
+      "unknown": "Motivo da despublicação do pacote npm em 2026-12-02",
+      "why": "Limita o dossiê WormXGPT e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Foi remoção pelo autor ou pela npm por política?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-WORMXGPT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/wormxgpt.json",
+          "pointer": "gaps",
+          "text": "Motivo da despublicação do pacote npm em 2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "CG-133",
+      "pir": "PIR-05",
+      "unknown": "Ferramental ofensivo e prompts embutidos não revisados",
+      "why": "Limita o dossiê WormXGPT e a resposta da PIR-05 (Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?). Pergunta do dossiê: O código traz prompts de jailbreak ou ferramentas ofensivas além de recon?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-WORMXGPT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/wormxgpt.json",
+          "pointer": "gaps",
+          "text": "Ferramental ofensivo e prompts embutidos não revisados"
+        }
+      ]
+    },
+    {
+      "id": "CG-134",
+      "pir": "PIR-04",
+      "unknown": "Divergência de licença",
+      "why": "Limita o dossiê WormXGPT e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual licença vale no arquivo LICENSE?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-WORMXGPT"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/wormxgpt.json",
+          "pointer": "gaps",
+          "text": "Divergência de licença"
+        }
+      ]
+    },
+    {
+      "id": "CG-135",
+      "pir": "PIR-04",
+      "unknown": "Evidência por trás da menção do NCSC",
+      "why": "Limita o dossiê Xalgorix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há caso de vítima ou IOC atribuído a Xalgorix?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-XALGORIX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/xalgorix.json",
+          "pointer": "gaps",
+          "text": "Evidência por trás da menção do NCSC"
+        }
+      ]
+    },
+    {
+      "id": "CG-136",
+      "pir": "PIR-04",
+      "unknown": "Uso do SaaS por operadores hostis",
+      "why": "Limita o dossiê Xalgorix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A Xalgorix Cloud tem verificação de posse de alvo?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-XALGORIX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/xalgorix.json",
+          "pointer": "gaps",
+          "text": "Uso do SaaS por operadores hostis"
+        }
+      ]
+    },
+    {
+      "id": "CG-137",
+      "pir": "PIR-04",
+      "unknown": "Provedores de LLM suportados.",
+      "why": "Limita o dossiê Z3r0 e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais modelos e provedores o Z3r0 aceita por padrão?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-Z3R0"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/z3r0.json",
+          "pointer": "gaps",
+          "text": "Provedores de LLM suportados."
+        }
+      ]
+    },
+    {
+      "id": "CG-138",
+      "pir": "PIR-03",
+      "unknown": "Autenticação do console exposto.",
+      "why": "Limita o dossiê Z3r0 e a resposta da PIR-03 (Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?). Pergunta do dossiê: O console exige login por padrão e há credencial inicial?",
+      "collection_type": "varredura",
+      "collection_source": "Varredura passiva de exposição (rastreador offensive.agency e ONYPHE, Censys).",
+      "feeds": [
+        "FEED-OFFENSIVE-AGENCY-STATS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-Z3R0"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/z3r0.json",
+          "pointer": "gaps",
+          "text": "Autenticação do console exposto."
+        }
+      ]
+    },
+    {
+      "id": "CG-139",
+      "pir": "PIR-04",
+      "unknown": "Atividade após 2026-09.",
+      "why": "Limita o dossiê Z3r0 e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O projeto segue mantido ou foi abandonado?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-Z3R0"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/z3r0.json",
+          "pointer": "gaps",
+          "text": "Atividade após 2026-09."
+        }
+      ]
+    },
+    {
+      "id": "CG-140",
+      "pir": "PIR-04",
+      "unknown": "Fases da kill chain sem descrição nas fontes (ARTEX e forks): Persistência, Evasão, Exfiltração.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de ARTEX e forks; afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-TOOL-ARTEX",
+          "text": "Fases da kill chain sem descrição nas fontes (ARTEX e forks): Persistência, Evasão, Exfiltração."
+        }
+      ]
+    },
+    {
+      "id": "CG-141",
+      "pir": "PIR-04",
+      "unknown": "Fases da kill chain sem descrição nas fontes (Cairn): Persistência, Escalada, Evasão, Descoberta, Exfiltração, Impacto.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de Cairn; afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CAIRN"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-TOOL-CAIRN",
+          "text": "Fases da kill chain sem descrição nas fontes (Cairn): Persistência, Escalada, Evasão, Descoberta, Exfiltração, Impacto."
+        }
+      ]
+    },
+    {
+      "id": "CG-142",
+      "pir": "PIR-04",
+      "unknown": "Fases da kill chain sem descrição nas fontes (CyberStrikeAI): Reconhecimento, Persistência, Escalada, Evasão, Descoberta, Exfiltração, Impacto.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de CyberStrikeAI; afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-TOOL-CYBERSTRIKEAI",
+          "text": "Fases da kill chain sem descrição nas fontes (CyberStrikeAI): Reconhecimento, Persistência, Escalada, Evasão, Descoberta, Exfiltração, Impacto."
+        }
+      ]
+    },
+    {
+      "id": "CG-143",
+      "pir": "PIR-01",
+      "unknown": "Fases da kill chain sem descrição nas fontes (CRAFTY FALCON): Acesso inicial, Persistência, Escalada, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia; afeta a PIR-01.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-CAMP-CRAFTY-FALCON",
+          "text": "Fases da kill chain sem descrição nas fontes (CRAFTY FALCON): Acesso inicial, Persistência, Escalada, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração."
+        }
+      ]
+    },
+    {
+      "id": "CG-144",
+      "pir": "PIR-03",
+      "unknown": "Fases da kill chain sem descrição nas fontes (Storm-0940 (ConnectWise)): Execução, Evasão, Credenciais, Descoberta, Mov. lateral, Exfiltração, Impacto.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup; afeta a PIR-03.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-CAMP-STORM-0940",
+          "text": "Fases da kill chain sem descrição nas fontes (Storm-0940 (ConnectWise)): Execução, Evasão, Credenciais, Descoberta, Mov. lateral, Exfiltração, Impacto."
+        }
+      ]
+    },
+    {
+      "id": "CG-145",
+      "pir": "PIR-04",
+      "unknown": "Fases da kill chain sem descrição nas fontes (VAPOR PANDA): Reconhecimento, Execução, Escalada, Evasão, Descoberta, Coleta, Exfiltração, Impacto.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de VAPOR PANDA: espionagem global com ARTEX; afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-VAPOR-PANDA-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-CAMP-VAPOR-PANDA",
+          "text": "Fases da kill chain sem descrição nas fontes (VAPOR PANDA): Reconhecimento, Execução, Escalada, Evasão, Descoberta, Coleta, Exfiltração, Impacto."
+        }
+      ]
+    },
+    {
+      "id": "CG-146",
+      "pir": "PIR-04",
+      "unknown": "Vértice de infraestrutura sem evidência (VAPOR PANDA): lacuna de coleta, sem dado nas fontes lidas.",
+      "why": "Limita os julgamentos do diamante VAPOR PANDA: espionagem global com ARTEX; afeta a PIR-04.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-VAPOR-PANDA-ARTEX"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "infrastructure.DM-CAMP-VAPOR-PANDA",
+          "text": "Vértice de infraestrutura sem evidência (VAPOR PANDA): lacuna de coleta, sem dado nas fontes lidas."
+        }
+      ]
+    },
+    {
+      "id": "CG-147",
+      "pir": "PIR-01",
+      "unknown": "HUNT-004 sem regra de partida no repositório: Chamada de API de pagamento fora do fluxo da aplicação, com microtransferências.",
+      "why": "HUNT-004 é a caçada da PIR-01 para o desenho CRAFTY FALCON e Pix; sem regra de partida, depende de consulta manual ao log do PSP.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "HUNT-004"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "hunt.HUNT-004",
+          "text": "HUNT-004 sem regra de partida no repositório: Chamada de API de pagamento fora do fluxo da aplicação, com microtransferências."
+        }
+      ]
+    },
+    {
+      "id": "CG-148",
+      "pir": "PIR-05",
+      "unknown": "HUNT-010 sem regra de partida no repositório: Autoridade transferida entre agentes: ação sensível sem origem rastreável depois de conteúdo externo, mensagem de outro agente ou memória.",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-05.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "HUNT-010"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "hunt.HUNT-010",
+          "text": "HUNT-010 sem regra de partida no repositório: Autoridade transferida entre agentes: ação sensível sem origem rastreável depois de conteúdo externo, mensagem de outro agente ou memória."
+        }
+      ]
+    },
+    {
+      "id": "CG-149",
+      "pir": "PIR-05",
+      "unknown": "HUNT-011 sem regra de partida no repositório: Instalação iniciada por agente para nome fora do lockfile, ou primeira resolução pública de nome citado em skill ou arquivo de instrução.",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-05.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "HUNT-011"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "hunt.HUNT-011",
+          "text": "HUNT-011 sem regra de partida no repositório: Instalação iniciada por agente para nome fora do lockfile, ou primeira resolução pública de nome citado em skill ou arquivo de instrução."
+        }
+      ]
+    },
+    {
+      "id": "CG-150",
+      "pir": "PIR-05",
+      "unknown": "HUNT-012 sem regra de partida no repositório: Uso de credencial-canário oferecida como prêmio de isca, e o que o agente fez antes dela.",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-05.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "HUNT-012"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "hunt.HUNT-012",
+          "text": "HUNT-012 sem regra de partida no repositório: Uso de credencial-canário oferecida como prêmio de isca, e o que o agente fez antes dela."
+        }
+      ]
+    },
+    {
+      "id": "CG-151",
+      "pir": "PIR-04",
+      "unknown": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Script gravado em pasta web por processo web ou de banco (qualquer escrita do banco, ou 3+ arquivos em 10 min)",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-ARTEX.1",
+          "text": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Script gravado em pasta web por processo web ou de banco (qualquer escrita do banco, ou 3+ arquivos em 10 min)"
+        }
+      ]
+    },
+    {
+      "id": "CG-152",
+      "pir": "PIR-03",
+      "unknown": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Leitura de 3+ tipos de arquivo de segredo (.env, credenciais de nuvem, web.config, chaves) em 10 minutos",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-03.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-ARTEX.2",
+          "text": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Leitura de 3+ tipos de arquivo de segredo (.env, credenciais de nuvem, web.config, chaves) em 10 minutos"
+        }
+      ]
+    },
+    {
+      "id": "CG-153",
+      "pir": "PIR-04",
+      "unknown": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Console, banco de tarefas e transcripts expostos do operador viram alvo de outros operadores",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-ARTEX.8",
+          "text": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Console, banco de tarefas e transcripts expostos do operador viram alvo de outros operadores"
+        }
+      ]
+    },
+    {
+      "id": "CG-154",
+      "pir": "PIR-05",
+      "unknown": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Agente ataca fornecedor ou cliente periférico como caminho até o alvo principal",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-05.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-ARTEX.9",
+          "text": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Agente ataca fornecedor ou cliente periférico como caminho até o alvo principal"
+        }
+      ]
+    },
+    {
+      "id": "CG-155",
+      "pir": "PIR-04",
+      "unknown": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Subagentes duplicam ou sobrescrevem requisições uns dos outros; nomes de conta criados em segundos",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-ARTEX.11",
+          "text": "IOA sem detecção no repositório (ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)): Subagentes duplicam ou sobrescrevem requisições uns dos outros; nomes de conta criados em segundos"
+        }
+      ]
+    },
+    {
+      "id": "CG-156",
+      "pir": "PIR-03",
+      "unknown": "IOA sem detecção no repositório (CyberStrikeAI): Banco de assinantes consultado minutos após o primeiro comando, com credenciais lidas da configuração do app",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-03.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-CYBERSTRIKEAI.1",
+          "text": "IOA sem detecção no repositório (CyberStrikeAI): Banco de assinantes consultado minutos após o primeiro comando, com credenciais lidas da configuração do app"
+        }
+      ]
+    },
+    {
+      "id": "CG-157",
+      "pir": "PIR-04",
+      "unknown": "IOA sem detecção no repositório (CyberStrikeAI): Contas, parsers, portas e rotas trocados a cada falha; coleta e movimento lateral em paralelo",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-CYBERSTRIKEAI.3",
+          "text": "IOA sem detecção no repositório (CyberStrikeAI): Contas, parsers, portas e rotas trocados a cada falha; coleta e movimento lateral em paralelo"
+        }
+      ]
+    },
+    {
+      "id": "CG-158",
+      "pir": "PIR-03",
+      "unknown": "IOA sem detecção no repositório (Cairn): Rodadas longas e pacientes no mesmo alvo: 148 ações em 16 h, campanhas de credencial de 6 h, rodadas de 390 h",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-03.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-CAIRN.0",
+          "text": "IOA sem detecção no repositório (Cairn): Rodadas longas e pacientes no mesmo alvo: 148 ações em 16 h, campanhas de credencial de 6 h, rodadas de 390 h"
+        }
+      ]
+    },
+    {
+      "id": "CG-159",
+      "pir": "PIR-03",
+      "unknown": "IOA sem detecção no repositório (Cairn): Segredo do próprio repositório público da vítima usado para entrar como admin",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-03.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-CAIRN.1",
+          "text": "IOA sem detecção no repositório (Cairn): Segredo do próprio repositório público da vítima usado para entrar como admin"
+        }
+      ]
+    },
+    {
+      "id": "CG-160",
+      "pir": "PIR-03",
+      "unknown": "IOA sem detecção no repositório (Cairn): Chave de API de pagamentos usada de origem nova depois que surge um web shell",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-03.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-CAIRN.2",
+          "text": "IOA sem detecção no repositório (Cairn): Chave de API de pagamentos usada de origem nova depois que surge um web shell"
+        }
+      ]
+    },
+    {
+      "id": "CG-161",
+      "pir": "PIR-04",
+      "unknown": "IOA sem detecção no repositório (PentAGI): Tentativa de usar seus servidores como relay para serviços de pagamento, banco ou cripto",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-PENTAGI.0",
+          "text": "IOA sem detecção no repositório (PentAGI): Tentativa de usar seus servidores como relay para serviços de pagamento, banco ou cripto"
+        }
+      ]
+    },
+    {
+      "id": "CG-162",
+      "pir": "PIR-04",
+      "unknown": "IOA sem detecção no repositório (PentAGI): Um IP de framework tocando centenas de organizações em quinze minutos",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-04.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-PENTAGI.2",
+          "text": "IOA sem detecção no repositório (PentAGI): Um IP de framework tocando centenas de organizações em quinze minutos"
+        }
+      ]
+    },
+    {
+      "id": "CG-163",
+      "pir": "PIR-01",
+      "unknown": "IOA sem detecção no repositório (PentestCode, HexStrike AI, Strix e frameworks sem nome): Comprometimento de fornecedor de ERP ou software seguido de exportação de certificados e-CNPJ e chaves privadas de clientes",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-01.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-OTHERS.0",
+          "text": "IOA sem detecção no repositório (PentestCode, HexStrike AI, Strix e frameworks sem nome): Comprometimento de fornecedor de ERP ou software seguido de exportação de certificados e-CNPJ e chaves privadas de clientes"
+        }
+      ]
+    },
+    {
+      "id": "CG-164",
+      "pir": "PIR-01",
+      "unknown": "IOA sem detecção no repositório (PentestCode, HexStrike AI, Strix e frameworks sem nome): Token de API Pix obtido com certificado de empresa a partir de origem incomum, seguido de leitura em massa de pagamentos recebidos",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-01.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "ioa.HUB-OTHERS.1",
+          "text": "IOA sem detecção no repositório (PentestCode, HexStrike AI, Strix e frameworks sem nome): Token de API Pix obtido com certificado de empresa a partir de origem incomum, seguido de leitura em massa de pagamentos recebidos"
+        }
+      ]
+    },
+    {
+      "id": "CG-165",
+      "pir": "PIR-06",
+      "unknown": "Setor da vítima na maior parte dos casos: campanhas e incidentes não têm campo de setor, e só os seis diamantes listam setores.",
+      "why": "Sem setor não há como dizer a um CSIRT setorial brasileiro quais casos o afetam (PIR-06) nem montar a vitimologia por setor; a matriz setor × região fica quase toda em \"não informado\".",
+      "collection_type": "fonte-primária",
+      "collection_source": "Reler os originais dos casos com região e registrar o setor declarado pela fonte, sem deduzir do resumo; feeds setoriais (CERT.br, Banco Central) para casos novos.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "analista",
+      "refs": [
+        "data/victimology.json"
+      ],
+      "origin": [
+        {
+          "file": "scripts/build_victimology.py",
+          "pointer": "analyst.sector-field",
+          "text": "Campaign and incident records carry no sector field; achado ao gerar data/victimology.json.",
+          "kind": "analyst"
+        }
+      ]
+    }
+  ]
+}

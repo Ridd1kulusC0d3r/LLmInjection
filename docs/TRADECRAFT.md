@@ -55,6 +55,18 @@ Actors count the publishers of their inline sources; campaigns and incidents the
 Records already split (they carry `evidence_status`) are never rewritten by the script: from now on the analyst owns
 both fields, within the validator's constraints.
 
+**Vulnerabilities and the 2026 landscape (migrated 2026-12-21).** These were the last datasets on the legacy scale.
+They now use ICD 203 with the same mapping (confirmed and high → `high`; medium → `moderate`; low and unverified →
+`low`) and get no `evidence_status`:
+
+| Dataset | Rule after the mapping | Result |
+|---|---|---|
+| `data/vulnerabilities.json` (215) | The single-publisher rule applies. For a vulnerability the affected party is the vendor or maintainer, so a single publisher keeps `high` when one of its sources is that party's own advisory (role `security-advisory`, `maintainer-fix`, `incident-disclosure` or `victim-incident-report`), with a rule-written `confidence_basis`; otherwise it drops to `moderate`. | confirmed 166 → high 162 (94 with a basis), moderate 4; high 41 → high 38 (9 with a basis), moderate 3; medium 8 → moderate 8. Total: high 200, moderate 15. |
+| `data/threat-landscape-2026.json` (`key_metrics`, `domains`, `notable_cases`, `research_queue`) | Mapping only: each item cites one publisher for that publisher's own figure. | confirmed 32 → high; high 6 → high; medium 4 → moderate; low 6 and unverified 2 → low. |
+
+The validator rejects a legacy value on every dataset, and the vulnerability, landscape and case-lane schemas accept
+only `high`, `moderate` and `low`. The home counters read vulnerability confidence from `data/stats.json`.
+
 ## 3. AI-role evidence (`ai_role_basis`, `ai_role_evidence`)
 
 Campaigns and incidents. Required by the validator.
@@ -115,7 +127,8 @@ Actors keep the free-text `nexus` verbatim. The normalised fields are derived fr
 | Value | Rule |
 |---|---|
 | `state-sponsored` | Country set and the text says the actor is, or is backed by, a state body: state-sponsored, state-backed, PRC-backed, state-supported, nation-state, cyber police, paramilitary |
-| `state-aligned` | Country set, without those words: a vendor country-nexus label, a contractor for government clients, a link to state institutions or interests |
+| `state-aligned` | Country set, without those words: a vendor country-nexus label, a contractor for government clients, a link to state institutions |
+| `state-benefiting` | Set by an analyst, never by rule: the activity serves a state's goals (its purpose, its targeting or the interests the source infers), and the record's `attribution_basis` gives no evidence of state sponsorship, direction or clients. Added 2026-12-21 (QA C-05) for operations such as a front company recruiting for a war, or a cluster a vendor calls aligned with a state's interests from targeting alone |
 | `criminal` | The nexus says financially motivated, cybercrime, fraud, ransomware, extortion or initial access broker; for actors without a country, the summary may say it |
 | `hacktivist` | The nexus says hacktivist |
 | `other` | Country set by location or language only ("Chinese-speaking operators", "app studio", "freelance team, not a state entity", "opportunistic"), or a hacktivist and cybercrime hybrid |
@@ -128,7 +141,7 @@ Actors keep the free-text `nexus` verbatim. The normalised fields are derived fr
   the nexus hedges ("likely", "suspected"); `moderate` otherwise; `high` only when the nexus states high confidence and
   at least two publishers back the actor. No actor met the bar for `high` on 2026-12-21.
 
-Validator constraints: the code is a real ISO 3166-1 alpha-2 code; `state-sponsored` and `state-aligned` need a
+Validator constraints: the code is a real ISO 3166-1 alpha-2 code; `state-sponsored`, `state-aligned` and `state-benefiting` need a
 country; `unattributed` cannot have one; a null country forces `low`.
 
 ## 6. Detection maturity (`maturity_level`, `status`)
@@ -146,3 +159,36 @@ N4 `production`. `--check` fails when a record disagrees with the computed level
 `data/actors-by-country.json` groups actors by `nexus_country`, with the campaigns and incidents a relationship links
 to them (directly or through one of their campaigns) and a count of actors per `ai_role`; actors with a null country
 sit in `unattributed`.
+
+## 8. Landscape metrics (`metric_kind`, `ai_specific`, `citation_status`, `as_of`)
+
+Every key metric in `data/threat-landscape-2026.json` says what kind of number it is, whether it is about AI and how
+the figure was checked. `scripts/landscape.py` links each metric to a registered source by URL, computes `meta.as_of`
+and checks the rules below (`--check`, also run by the validator).
+
+| Field | Values | Meaning |
+|---|---|---|
+| `metric_kind` | `survey`, `telemetry`, `incident-count`, `estimate`, `other` | `survey`: opinion of respondents, not observed attacks. `telemetry`: what a vendor's sensors or platform saw. `incident-count`: cases a responder or authority handled. `estimate`: a modelled or extrapolated figure. `other`: anything else (time intervals, case observations). |
+| `ai_specific` | `true` / `false` | `false` marks a context metric: a general threat figure kept for scale. The site shows context metrics in a separate table and tags sector signals; they must not be read as AI threat volume. |
+| `citation_status` | `verified`, `relayed` | `verified`: the cited page was read and states the figure as written. `relayed`: the figure comes from a page that relays the original report, which was not read. Neither value says the phenomenon is confirmed; that is what `confidence` is for. |
+
+`source.source_id` is filled when the metric's URL matches a source in `data/sources.json`; the site then shows that
+source's Admiralty code. A metric with no registered source keeps its legacy `grade`, shown as such. `meta.as_of` is
+the most recent `published` date of the linked sources, not the date of the last edit; before 2026-12-21 it was
+hand-set and had fallen behind the data.
+
+## 9. Trends: event date, ingestion date and the partial month
+
+`scripts/build_trends.py` counts campaigns, incidents and vulnerabilities by month in two separate series:
+
+- **Event date**: the incident's `date`, the campaign's `first_seen` and the vulnerability's `published` date. Records
+  whose event date is not precise to the month are left out of this series and counted in `meta.undated_event`.
+- **Ingestion date**: when the record first entered this repository (`data/ingestion-dates.json`, built from git
+  history with `--refresh-ingestion`; a record with no history falls back to `reported`). This series measures
+  collection effort, not threat activity, and is never used for a growth statement.
+
+The month that contains the repository cut (`as_of` in `data/stats.json`) is **partial** unless the cut is its last
+day. It is drawn hatched and labelled with the days covered, and it is left out of the comparison windows: the last
+three complete months are compared with the three before. Technique, role and nexus tables use the event series and
+show the partial month in its own column. A rise in these tables is a rise in dated public reporting about events,
+not a measured rise in attacks.

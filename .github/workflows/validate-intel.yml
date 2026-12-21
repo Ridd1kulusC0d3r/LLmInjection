@@ -58,7 +58,7 @@ jobs:
         run: python -m compileall -q scripts integrations
 
       - name: Check Explorer JavaScript syntax
-        run: node --check site/app.js && node --check site/i18n.js && node --check site/coverage.js
+        run: node --check site/app.js && node --check site/i18n.js && node --check site/coverage.js && for f in site/cti-*.js; do node --check "$f"; done
 
       - name: Unit tests
         run: python -m unittest discover -s tests -v
@@ -74,6 +74,15 @@ jobs:
           python scripts/sigma_eval.py
           python scripts/detection_maturity.py --check
           python scripts/export_stix.py --check
+
+      - name: Analytic registers in sync (I&W, key assumptions, collection gaps, victimology, attribution history, feedback form)
+        run: |
+          python scripts/build_indicators_warnings.py --check
+          python scripts/build_key_assumptions.py --check
+          python scripts/build_collection_gaps.py --check
+          python scripts/build_victimology.py --check
+          python scripts/build_attribution_history.py --check
+          python scripts/build_feedback_form.py --check
 
       - name: Smoke test local intelligence queries
         run: |

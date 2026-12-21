@@ -69,14 +69,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-009 · Automated Dependency Admission Without Review
 
-- **Severity:** high
 - **Hypothesis:** A coding agent or automation installs a new dependency before provenance and review controls complete.
 - **Telemetry:** `dependency-suggestion`, `package-manager`, `review-state`, `ci-event`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-030 · Agent-Proposed Package With No Registry Reputation
 
-- **Severity:** high
 - **Hypothesis:** If a coding agent proposes or installs a package that is newly registered, low-reputation or absent from internal allowlists, it may be a hallucination-squatted package.
 - **Telemetry:** `agent-generated-dependency-manifest`, `registry-metadata-age-downloads-maintainer`, `resolver-log`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

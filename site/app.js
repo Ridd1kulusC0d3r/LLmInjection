@@ -1,7 +1,7 @@
 const state={tlf:"",tech:"",grade:"",graph:null,landscape:null,diff:null,eco:[],cov:null,translations:null,search:"",type:"",confidence:"",evidence:"",region:"",ecoClass:"",ecoSection:""};
 const TYPE_ORDER=["actor","campaign","incident","vulnerability","tool","technique","test-case","detection","control","framework","model","source"];
-/* ICD 203 confidence (high/moderate/low) on actors, campaigns, incidents and relationships; older datasets
-   (vulnerabilities, landscape) still carry the legacy scale. Filters and legends show only the values present. */
+/* ICD 203 confidence (high/moderate/low) on every dataset since 2026-12 (vulnerabilities and the landscape migrated
+   last); the legacy values stay here only so an old snapshot still renders. Filters and legends show only the values present. */
 const CONF_ALL=["confirmed","high","moderate","medium","low","unverified"];
 let CONF_ORDER=CONF_ALL;
 const EVID_ORDER=["observed","demonstrated","reported","claimed","assessed","disputed"];
@@ -75,12 +75,16 @@ const LAZY={
   eco:["ecosystem.json",d=>{state.eco=Array.isArray(d)?d:[];fillEcoFilters()}],
   cov:["coverage.json",d=>{state.cov=d;if(d)buildCoverageControls()}],
   reports:["reports.json",d=>{SP.reports=d}],
+  trends:["trends.json",d=>{SP.trends=d}],
   sub:["subscribe.json",d=>{SP.sub=d}],
   vault:["payload-vault.json",d=>{SP.vault=d}],
   hub:["hub.json",d=>{SP.hub=d}],
   exp:["exposure.json",d=>{SP.exp=d}],
   expb:["exposure-brief.json",d=>{SP.expb=d}],
   js_exp:["exposure.js",()=>{}],
+  js_tools:["tools-page.js",()=>{}],
+  js_src:["sources-panel.js",()=>{}],
+  srcpanel:["sources-panel.json",d=>{state.srcPanel=d}],
   dosidx:["dossiers-index.json",d=>{SP.dosIdx=d;SP.dos=new Set((d?.index||[]).map(x=>x.slug))}],
   news:["news.json",d=>{if(typeof NEWS!=="undefined")NEWS.data=d}],
   translations:["translations.json",d=>{state.translations=d}],
@@ -93,13 +97,28 @@ const LAZY={
   /* page code loaded on first use, so the home page does not pay for it */
   js_rep:["reportview.js",()=>{}],
   js_p1:["entity.js",()=>{}],
+  js_dm:["detection-matrix.js",()=>{}],
+  dm:["detection-matrix.json",d=>{SP.dm=d}],
+  js_tl:["timeline-lanes.js",()=>{}],
   js_graph:["graph.js",()=>{}],
   gdetail:["graph-detail.json",d=>mergeDetail(d)],
   xref:["entity-xref.json",d=>{state.xref=d||{}}],
   quality:["quality.json",d=>{state.quality=d}],
   preds:["predictions.json",d=>{state.preds=d}],
-  calib:["calibration.json",d=>{state.calib=d}]
+  calib:["calibration.json",d=>{state.calib=d}],
+  /* analytic registers (I&W, key assumptions, collection gaps, victimology) and actor attribution history */
+  cti:["cti-views.json",d=>{SP.cti=d}],
+  vic:["victimology.json",d=>{SP.vic=d}],
+  attrib:["attribution-history.json",d=>{SP.attrib=d}],
+  js_ctic:["cti-common.js",()=>{}],
+  js_iw:["cti-iw.js",()=>{}],
+  js_ka:["cti-ka.js",()=>{}],
+  js_cg:["cti-gaps.js",()=>{}],
+  js_vic:["cti-victims.js",()=>{}],
+  js_ent:["cti-entity.js",()=>{}]
 };
+/* "Isto foi útil?": opens the feedback issue form with the page filled in; nothing else is sent */
+const fbHref=p=>"https://github.com/Ridd1kulusC0d3r/LLmInjection/issues/new?template=feedback-inteligencia.yml&produto="+encodeURIComponent(p);
 const loadScript=u=>new Promise(res=>{const s=document.createElement("script");s.src=u;s.onload=()=>res(true);s.onerror=()=>res(null);document.head.appendChild(s)});
 const loaded={},done=new Set();
 function need(keys){return Promise.all(keys.map(k=>loaded[k]||(loaded[k]=(LAZY[k][0].endsWith(".js")?loadScript(LAZY[k][0]):fetch(LAZY[k][0]).then(r=>r.ok?r.json():null).catch(()=>null)).then(d=>{LAZY[k][1](d);done.add(k);return d}))))}
@@ -186,7 +205,7 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
 /* seven top-level groups; every older #tab= value is still a page and lands in its group */
-const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","graph","compare"],ecosystem:["ecosystem","sources","quality","method","glossary","releases","languages"]};
+const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","iw","assumptions","gaps","victims","graph","compare"],ecosystem:["ecosystem","sources","quality","method","glossary","releases","languages"]};
 const GROUP_LABEL={overview:"tab.overview",news:"tab.news",hub:"grp.threats",ttps:"grp.techniques",hunting:"grp.defend",reports:"grp.analysis",ecosystem:"tabgrp.reference"};
 /* phone: the tab row becomes a menu, so nothing scrolls sideways */
 function renderNavMenu(){
@@ -251,16 +270,19 @@ function applyHash(){
 }
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
-const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
-  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
-  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"]};
+const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],timeline:["js_tl"],detection:["reports","dm","js_dm"],trends:["reports"],
+  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp","expb","js_tools"],sources:["srcpanel","js_src"],news:["news"],languages:["translations"],
+  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx","attrib","js_ent"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"],
+  iw:["cti","js_ctic","js_iw"],assumptions:["cti","js_ctic","js_ka"],gaps:["cti","js_ctic","js_cg"],victims:["cti","vic","js_ctic","js_vic"]};
+VIEW_NEEDS.trends.push("trends"); // QA C-02: event-date series from trends.json (kept off the line above for merge safety)
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
-  hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
+  hunting:()=>renderHunting(),detection:()=>{renderDetection();if(typeof renderDetMatrix==="function")renderDetMatrix()},exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
   news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
   diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
-  entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),glossary:()=>renderGlossary(),predictions:()=>renderPredictions()};
+  entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),glossary:()=>renderGlossary(),predictions:()=>renderPredictions(),
+  iw:()=>renderIw(),assumptions:()=>renderKa(),gaps:()=>renderGaps(),victims:()=>renderVictims()};
 const dirty=new Set(Object.keys(VIEW_RENDER));
 /* Home and the graph render from the boot graph; every other page waits for the record detail (graph-detail.json) */
 const BOOT_VIEWS=new Set(["overview","graph"]);
@@ -317,7 +339,7 @@ function renderMetrics(){
       const lab=v=>src?v:confLabel(v).toLowerCase();
       const tip=v=>src?t("mx.seg.src",{n:nf(cnt[v]),g:v}):t("mx.seg",{type:t("stat."+k),n:nf(cnt[v]),c:lab(v)});
       bar=`<span class="hc-bar" role="group" aria-label="${esc(t(src?"mx.bar.rel":"mx.bar.conf",{type:t("stat."+k)}))}">${segs.map(v=>`<button type="button" data-mx="${ty}:${v}" style="flex-grow:${cnt[v]};--o:${MX_SHADE[v]??.3}" title="${esc(tip(v))}" aria-label="${esc(tip(v))}"></button>`).join("")}</span>`;
-      line=(src?esc(t("mx.rel"))+" ":(ty==="vulnerability"?`<abbr title="${esc(t("mx.legacy.tip"))}">${esc(t("mx.legacy"))}</abbr> `:""))+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
+      line=(src?esc(t("mx.rel"))+" ":"")+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
     }
     if(on.length&&!applies.length)line=esc(t("mx.na"));
     return`<div class="stat hc${applies.length?" hc-f":""}"><b>${big}</b><span>${esc(t("stat."+k))}</span>${bar}<em class="hc-l">${line}</em></div>`;
@@ -351,12 +373,22 @@ function renderDomains(){
 const fmt=v=>v&&typeof v==="object"&&"from"in v?`${esc(v.from)} → ${esc(v.to)}`:typeof v==="number"?(v>=1e6?nf(v,{notation:"compact",maximumFractionDigits:1}):nf(v)):esc(v);
 function renderLandscape(){
   const L=state.landscape;
-  $("#metricTable").innerHTML=`<thead><tr><th>${esc(t("th.metric"))}</th><th class="num">${esc(t("th.value"))}</th><th>${esc(t("th.unit"))}</th><th>${esc(t("th.source"))}</th><th>${esc(t("th.conf"))}</th></tr></thead><tbody>`+
-    (L.key_metrics||[]).map(m=>`<tr><td>${esc(m.name)}</td><td class="num"><b>${fmt(m.value)}</b></td><td>${esc(m.unit)}<br><span class="id">${esc(m.timeframe)}</span></td><td><a href="${esc(m.source.url)}" rel="noopener">${esc(m.source.publisher)}</a> <span class="id">${esc(grade(m.source.grade))}</span></td><td>${conf(m.confidence)}</td></tr>`).join("")+"</tbody>";
+  /* C-01: the citation column says what was checked (the source states the figure), not that the phenomenon is confirmed;
+     metric_kind says what kind of number it is, and metrics that are not about AI are shown apart, as context */
+  const srcNode=id=>id?state.graph.nodes.find(n=>n.id===id&&n.type==="source"):null;
+  const adm=m=>{const n=srcNode(m.source.source_id);return n?.data.reliability?`Admiralty ${n.data.reliability}${n.data.credibility||""}`:t("land.grade.legacy",{g:m.source.grade})};
+  const cite=m=>`<span class="tlb" title="${esc(t("land.cite."+(m.citation_status||"verified")+".tip"))}">${esc(t("land.cite."+(m.citation_status||"verified")))}</span>`;
+  const kind=m=>m.metric_kind?`<span class="tlb">${esc(t("land.kind."+m.metric_kind))}</span>`:"";
+  const head=`<thead><tr><th>${esc(t("th.metric"))}</th><th class="num">${esc(t("th.value"))}</th><th>${esc(t("th.unit"))}</th><th>${esc(t("land.th.kind"))}</th><th>${esc(t("th.source"))}</th><th>${esc(t("land.th.cite"))}</th></tr></thead>`;
+  const row=m=>`<tr><td>${esc(m.name)}${m.caveat?`<br><span class="note">${esc(m.caveat)}</span>`:""}</td><td class="num"><b>${fmt(m.value)}</b></td><td>${esc(m.unit)}<br><span class="id">${esc(m.timeframe)}</span></td><td>${kind(m)}</td><td><a href="${esc(m.source.url)}" rel="noopener">${esc(m.source.publisher)}</a> <span class="id">${esc(adm(m))}</span></td><td>${cite(m)}</td></tr>`;
+  const ai=(L.key_metrics||[]).filter(m=>m.ai_specific!==false),ctx=(L.key_metrics||[]).filter(m=>m.ai_specific===false);
+  $("#metricTable").innerHTML=head+`<tbody>${ai.map(row).join("")}</tbody>`;
+  const cbox=$("#metricContext");
+  if(cbox)cbox.innerHTML=ctx.length?`<h2>${esc(t("land.context"))}</h2><p class="sub">${esc(t("land.context.sub"))}</p><div class="table-wrap" tabindex="0"><table class="tbl">${head}<tbody>${ctx.map(row).join("")}</tbody></table></div>`:"";
   const groups={};(L.sector_signals||[]).forEach(s=>(groups[s.metric]=groups[s.metric]||[]).push(s));
   $("#sectors").innerHTML=Object.entries(groups).map(([metric,rows])=>{
     const max=Math.max(...rows.map(r=>r.value));
-    return`<h3 style="margin:0 0 8px">${esc(metric)}</h3><div class="bars">`+rows.map(r=>`<div class="bar"><span>${esc(r.sector)}</span><i style="width:${(100*r.value/max).toFixed(1)}%" title="${esc(r.source)}"></i><b>${fmt(r.value)}${r.unit==="percent"?"%":""}</b></div>`).join("")+`</div><p class="note" style="margin:-14px 0 24px">${esc(rows[0].source)}${rows[0].timeframe?", "+esc(rows[0].timeframe):""}</p>`;
+    return`<h3 style="margin:0 0 8px">${esc(metric)}${rows.every(r=>r.ai_specific===false)?` <span class="tlb">${esc(t("land.context.tag"))}</span>`:""}</h3><div class="bars">`+rows.map(r=>`<div class="bar"><span>${esc(r.sector)}</span><i style="width:${(100*r.value/max).toFixed(1)}%" title="${esc(r.source)}"></i><b>${fmt(r.value)}${r.unit==="percent"?"%":""}</b></div>`).join("")+`</div><p class="note" style="margin:-14px 0 24px">${esc(rows[0].source)}${rows[0].timeframe?", "+esc(rows[0].timeframe):""}</p>`;
   }).join("");
   $("#leads").innerHTML=(L.research_queue||[]).map(q=>`<div class="dom"><header><h3 style="font-weight:500">${esc(q.claim)}</h3></header><p>${esc(q.reason)}</p><div class="tags"><span>${esc(q.status)}</span></div></div>`).join("");
 }
@@ -420,6 +452,7 @@ function renderTimeline(){
   const lim=state.tlLimit||60;
   $("#timelineList").innerHTML=items.slice(0,lim).map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}${tradecraft(n.data)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
   const more=$("#tlMore");if(more){more.hidden=items.length<=lim;more.textContent=t("common.more",{n:nf(Math.max(0,items.length-lim))});more.onclick=()=>{state.tlLimit=lim+100;renderTimeline();afterRender()}}
+  if(typeof renderTimelineLanes==="function")renderTimelineLanes(items);
 }
 /* a numbered pager: the page lives in the URL under its own key, so a paged list can be shared */
 const PAGE_SIZE=60;
@@ -433,11 +466,14 @@ function pager(total,page,key){
 const PAGERS={sp:()=>{renderSources();afterRender();$("#sources").scrollIntoView({block:"start"})}};
 function renderSources(){
   const base=visibleNodes().filter(n=>n.type==="source");
-  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel));
+  const sel=typeof srcPanelIds==="function"?srcPanelIds():null;   /* the quality panel above the list (sources-panel.js) narrows it */
+  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel)&&(!sel||sel.has(n.id)));
   const cnt=(k,v)=>base.filter(n=>n.data[k]===v).length;
-  const facet=(k,label,vals)=>`<div class="facet"><span class="facet-l">${esc(label)}</span>${vals.filter(v=>cnt(k==="rel"?"reliability":"grade",v)).map(v=>`<button type="button" class="chip${state[k]===v?" on":""}" data-facet="${k}:${v}" aria-pressed="${state[k]===v}">${esc(v)} <b>${nf(cnt(k==="rel"?"reliability":"grade",v))}</b></button>`).join("")}</div>`;
+  /* C-04: the site shows Admiralty reliability only; the legacy grade stays in the JSON for audit, so its facet renders nothing */
+  const facet=(k,label,vals)=>k==="grade"?"":`<div class="facet"><span class="facet-l">${esc(label)}</span>${vals.filter(v=>cnt(k==="rel"?"reliability":"grade",v)).map(v=>`<button type="button" class="chip${state[k]===v?" on":""}" data-facet="${k}:${v}" aria-pressed="${state[k]===v}">${esc(v)} <b>${nf(cnt(k==="rel"?"reliability":"grade",v))}</b></button>`).join("")}</div>`;
   const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE)),page=Math.min(Math.max(0,+new URLSearchParams(location.hash.slice(1)).get("sp")||0),pages-1);
   const list=rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""}${n.data.reliability?` · Admiralty ${esc(n.data.reliability+(n.data.credibility||""))}`:""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("");
+  if(typeof renderSourcePanel==="function")renderSourcePanel();
   $("#sourceList").innerHTML=`<div class="facets">${facet("rel",t("mx.rel"),["A","B","C","D","E","F"])}${facet("grade",t("pg.grade"),["A","B","C","D","E"])}</div>`+(list?pager(rows.length,page,"sp")+`<div class="src">${list}</div>`+pager(rows.length,page,"sp"):`<p class="empty">${esc(t("common.nothing"))}</p>`);
 }
 /* what's new: the records themselves, each with its own date and the changelog entry that mentions it */
@@ -468,10 +504,17 @@ function renderDashboard(){
   const rows=techStats(),N=rows.length;
   const full=rows.filter(r=>r.tests&&r.detections&&r.controls).length;
   $("#dashCoverage").innerHTML=meter(t("cov.test"),rows.filter(r=>r.tests).length,N)+meter(t("cov.det"),rows.filter(r=>r.detections).length,N)+meter(t("cov.ctl"),rows.filter(r=>r.controls).length,N,"","cov:noctl")+meter(t("cov.full"),full,N,"hero")+meter(t("cov.tool"),rows.filter(r=>r.tools).length,N)+(cs=>cs?meter(t("cov.rules"),cs.detections_with_rule_file,cs.detections_total,"","cov:spec")+meter(t("cov.bench"),cs.with_benchmark,N,"","cov:nobench"):"")(state.cov?.summary||state.sum?.coverage)+`<p class="note" style="margin-top:12px"><a href="#tab=coverage&view=cases">${esc(t("cov.cases.link"))}</a></p>`;
-  const gaps=rows.filter(r=>r.evidence&&(!r.tests||!r.detections)).sort((a,b)=>b.evidence-a.evidence);
+  /* priority gaps: the graph's rule (site/graph.js grGaps): a technique a campaign or incident uses or demonstrates,
+     with no detection at maturity N2 or above */
+  const byId=new Map(state.graph.nodes.map(n=>[n.id,n])),lvl=m=>{const x=String(m||"").match(/\d+/);return x?+x[0]:-1};
+  const gaps=rows.map(r=>{const id=r.n.id,ev=new Set(),best={v:-1};
+    state.graph.edges.forEach(e=>{const o=e.source===id?e.target:e.target===id?e.source:null;if(!o)return;const on=byId.get(o);if(!on)return;
+      if(["uses","demonstrates"].includes(e.relationship)&&["campaign","incident"].includes(on.type))ev.add(o);
+      if(e.relationship==="detects"&&on.type==="detection")best.v=Math.max(best.v,lvl(on.data.maturity_level))});
+    return{...r,evidence:ev.size,best:best.v}}).filter(r=>r.evidence&&r.best<2).sort((a,b)=>b.evidence-a.evidence||a.n.label.localeCompare(b.n.label));
   const noCtl=rows.filter(r=>!r.controls).sort((a,b)=>b.evidence-a.evidence);
   const gapRow=(r,txt)=>`<div class="gap-item" data-id="${esc(r.n.id)}"><span class="id">${esc(r.n.id.slice(-4))}</span><span><b>${esc(r.n.label)}</b><span class="tags note">${esc(txt)}</span></span></div>`;
-  const why=r=>[r.tests?"":t("gaps.notest"),r.detections?"":t("gaps.nodet")].filter(Boolean).join(", ");
+  const why=r=>[r.best<0?t("gaps.nodet"):t("gaps.best",{m:"N"+r.best}),r.tests?"":t("gaps.notest")].filter(Boolean).join(", ");
   $("#dashGaps").innerHTML=gaps.length?`<div class="gaplist">`+gaps.slice(0,6).map(r=>gapRow(r,`${t("gaps.linked",{n:r.evidence})} · ${why(r)}`)).join("")+`</div>`:
     `<p class="empty" style="padding-top:0">${esc(t("gaps.none"))}</p>`+(noCtl.length?`<p class="note" style="margin-top:14px">${esc(t("gaps.next"))}</p><div class="gaplist">`+noCtl.slice(0,5).map(r=>gapRow(r,`${t("gaps.linked",{n:r.evidence})} · ${t("gaps.noctl")}`)).join("")+`</div>`:"");
   const rated=state.graph.nodes.filter(n=>n.data.confidence),tot=rated.length,by={};rated.forEach(n=>by[n.data.confidence]=(by[n.data.confidence]||0)+1);
@@ -479,7 +522,7 @@ function renderDashboard(){
   $("#dashConf").innerHTML=`<div class="stack" role="img" aria-label="${esc(t("dash.conf.aria"))}">${CONF_ORDER.map((c,i)=>by[c]?`<i data-filter="confidence:${c}" title="${esc(confLabel(c))}: ${by[c]}" style="width:${(100*by[c]/tot).toFixed(1)}%;background:${ramp[i]}"></i>`:"").join("")}</div><div class="leg">${CONF_ORDER.map(c=>`<span data-filter="confidence:${c}">${conf(c)}</span><b>${by[c]||0}</b>`).join("")}</div><p class="note" style="margin-top:12px">${esc(t("dash.conf.note",{n:nf(tot)}))}</p>`;
   const L=state.landscape,pick=["METRIC-WEF-AI-DRIVER","METRIC-GTIG-6H-HARVEST","METRIC-GTIG-DISTILL","METRIC-IBM-SUPPLYCHAIN"].map(id=>(L.key_metrics||[]).find(m=>m.id===id)).filter(Boolean);
   const heads=pick.length?pick:(L.key_metrics||[]).slice(0,4);
-  $("#dashHeadlines").innerHTML=heads.map(m=>`<div class="head"><b>${fmt(m.value)}${/percent/.test(m.unit)?"%":""}</b><span>${esc(m.name)}</span><small>${esc(m.unit.replace(/^percent.*/,"percent"))} · ${esc(m.source.publisher)} · ${esc(grade(m.source.grade))}</small></div>`).join("");
+  $("#dashHeadlines").innerHTML=heads.map(m=>`<div class="head"><b>${fmt(m.value)}${/percent/.test(m.unit)?"%":""}</b><span>${esc(m.name)}</span><small>${esc(m.unit.replace(/^percent.*/,"percent"))} · ${esc(m.source.publisher)}${m.metric_kind?" · "+esc(t("land.kind."+m.metric_kind)):""}${m.ai_specific===false?" · "+esc(t("land.context.tag")):""}</small></div>`).join("");
   const ecoById=new Map(state.eco.map(e=>[e.id,e])),label=id=>state.graph.nodes.find(n=>n.id===id)?.label||ecoById.get(id)?.name||id;
   const ds=Object.entries(state.diff?.datasets||{}),ecoAdded=(ds.find(([k])=>k==="ecosystem.json")?.[1].added||[]).length;
   const added=ds.filter(([k])=>!/relationships|sources|ecosystem/.test(k)).flatMap(([k,v])=>v.added.map(id=>[DATASET_TYPE[k.replace(".json","")]||k.replace(".json",""),id]));
@@ -488,8 +531,8 @@ function renderDashboard(){
   $("#dashTimeline").innerHTML=`<div class="mini">${tl.map(({n,date})=>`<span class="d">${esc(date.slice(0,10))}</span><span>${link(n.id,n.label)}<br><span class="note">${esc(typeLabel(n.type))} · ${esc(n.data.confidence?confLabel(n.data.confidence):(n.data.severity||""))}</span></span>`).join("")}</div>`;
   const mt={};rows.forEach(r=>mt[r.n.data.maturity]=(mt[r.n.data.maturity]||0)+1);
   $("#dashMaturity").innerHTML=`<div class="bars sm">${MATURITY_ORDER.map(k=>`<div class="bar" data-filter="maturity:${k}"><span>${esc(matLabel(k))}</span><i style="width:${(100*(mt[k]||0)/Math.max(1,...Object.values(mt))).toFixed(1)}%"></i><b>${mt[k]||0}</b></div>`).join("")}</div><p class="note" style="margin-top:8px">${esc(t("dash.maturity.note"))}</p>`;
-  const src=state.graph.nodes.filter(n=>n.type==="source"),gs=["A","B","C","D","E"].map(g=>[g,src.filter(n=>n.data.grade===g).length]),mx=Math.max(1,...gs.map(x=>x[1]));
-  $("#dashGrades").innerHTML=`<div class="bars sm">${gs.map(([g,n])=>`<div class="bar" data-filter="grade:${g}"><span>${esc(t("common.grade",{g}))}</span><i style="width:${(100*n/mx).toFixed(1)}%"></i><b>${n}</b></div>`).join("")}</div>`;
+  const src=state.graph.nodes.filter(n=>n.type==="source"),gs=["A","B","C","D","E","F"].map(g=>[g,src.filter(n=>n.data.reliability===g).length]).filter(x=>x[1]),mx=Math.max(1,...gs.map(x=>x[1]));
+  $("#dashGrades").innerHTML=`<div class="bars sm">${gs.map(([g,n])=>`<div class="bar" data-filter="rel:${g}"><span>${esc(t("mx.relchip",{g}))}</span><i style="width:${(100*n/mx).toFixed(1)}%"></i><b>${n}</b></div>`).join("")}</div>`;
   const es=state.eco.length?{total:state.eco.length,start_here:state.eco.filter(e=>e.priority==="start-here").length,by_class:state.eco.reduce((m,e)=>(m[e.evidence_class]=(m[e.evidence_class]||0)+1,m),{})}:(state.sum?.eco||{total:0,start_here:0,by_class:{}});
   const cl=es.by_class;const cm=Math.max(1,...Object.values(cl));
   $("#dashEco").innerHTML=es.total?`<div class="bars sm">${Object.entries(cl).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="bar" data-filter="eco:${esc(k)}"><span>${esc(tOr("ecoclass."+k,k))}</span><i style="width:${(100*n/cm).toFixed(1)}%"></i><b>${n}</b></div>`).join("")}</div><p class="note" style="margin-top:8px">${esc(t("dash.eco.note",{n:nf(es.total),s:nf(es.start_here)}))}</p>`:`<p class="empty">${esc(t("dash.eco.none"))}</p>`;
@@ -500,6 +543,7 @@ function applyFilter(spec){
   const i=spec.indexOf(":"),kind=spec.slice(0,i),val=spec.slice(i+1);
   if(kind==="confidence"){state.confidence=state.confidence===val?"":val;$("#confidenceFilter").value=state.confidence;renderAll();return}
   if(kind==="grade"){state.grade=state.grade===val?"":val;renderAll();showTab("sources",true);return}
+  if(kind==="rel"){state.rel=state.rel===val?"":val;renderAll();showTab("sources",true);return}
   if(kind==="eco"){state.ecoClass=val;$("#ecoClass").value=val;renderEcosystem();afterRender();showTab("ecosystem",true);return}
   if(kind==="maturity"||kind==="cov"){const show=kind==="cov"?val:(MAT_SHOW[val]||"");COV.show=show;COV.view="matrix";const sel=$("#covShow");if(sel)sel.value=show;$("#covView").value="matrix";
     patchHash({show:show||null,view:null});renderCoverage();showTab("coverage",true)}
@@ -508,7 +552,7 @@ function renderChips(){
   const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>tOr("region."+x,x)],["grade",state.grade,g=>grade(g)],["rel",state.rel,g=>t("mx.relchip",{g})]].filter(c=>c[1]);
   $("#filterChips").innerHTML=chips.map(([k,v,lab])=>`<button type="button" class="chip on" data-unset="${k}" title="${esc(t("filter.clear"))}">${esc(t("filter.active",{f:lab(v)}))}<span aria-hidden="true">×</span></button>`).join("");
   $("#filterChips").hidden=!chips.length;
-  document.querySelectorAll("[data-filter]").forEach(el=>{const [k,v]=el.dataset.filter.split(":");el.classList.toggle("sel",(k==="confidence"&&state.confidence===v)||(k==="grade"&&state.grade===v))});
+  document.querySelectorAll("[data-filter]").forEach(el=>{const [k,v]=el.dataset.filter.split(":");el.classList.toggle("sel",(k==="confidence"&&state.confidence===v)||(k==="grade"&&state.grade===v)||(k==="rel"&&state.rel===v))});
 }
 function ecoRows(){
   const q=norm(state.search),rank=e=>e.priority==="start-here"?0:1;

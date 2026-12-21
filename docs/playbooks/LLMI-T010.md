@@ -56,21 +56,18 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-005 · Model Artifact Provenance Drift
 
-- **Severity:** high
 - **Hypothesis:** A model or serving artifact digest differs from the approved manifest or trusted publisher record.
 - **Telemetry:** `artifact-digest`, `registry-event`, `deployment-gate`, `publisher`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-022 · Unsafe Deserialization Import in Model Artifact
 
-- **Severity:** critical
 - **Hypothesis:** A model artifact whose pickle stream or Keras/TF graph references process, network or code-execution globals or file-I/O ops indicates a weaponised model file that executes on load.
 - **Telemetry:** `model file hash and format`, `pickle opcode GLOBAL/STACK_GLOBAL module.name list`, `Keras Lambda layer presence`, `TF SavedModel op list (ReadFile/WriteFile)`, `model registry download events`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ### DET-AI-023 · Model Load Followed by Unexpected Child Process or Egress
 
-- **Severity:** high
 - **Hypothesis:** A training or inference process that spawns a shell or opens a new outbound connection within seconds of loading a model file indicates load-time code execution from a malicious artifact.
 - **Telemetry:** `file open events on model extensions (.pt, .pth, .bin, .ckpt, .pkl, .joblib, .h5, .keras)`, `process creation with parent = python/ML runtime`, `network connections from ML runtime`, `model file hash`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

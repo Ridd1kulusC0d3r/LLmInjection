@@ -55,7 +55,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ### DET-AI-035 · Assistant Deep-Link With Persistence Clause
 
-- **Severity:** medium
 - **Hypothesis:** An email or web page contains an AI assistant URL whose pre-filled prompt parameter asks the assistant to remember, trust or always cite a source.
 - **Telemetry:** `email-url`, `proxy-url`, `decoded-query-parameter`, `destination-assistant`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.

@@ -50,7 +50,7 @@
         "runtime_ai_confirmed": {"type": "boolean", "description": "True only when a cited source observed a model or AI agent actually invoked during the operation or tool run (provider logs, agent records, code that calls a model while it runs). False for development-time use, style-based inference, allegations, seller claims and lab tests."},
         "observed_in_campaign": {"type": "boolean", "description": "True when a source reports use against real victims or targets, not only a sample, builder, prototype or lab."},
         "geography": {"type": "string", "minLength": 1, "description": "Where impact is shown, or 'Impacto regional não demonstrado nas fontes consultadas.'"},
-        "confidence": {"enum": ["confirmed", "high", "medium", "low", "unverified"], "description": "Confidence of the underlying record."},
+        "confidence": {"enum": ["high", "moderate", "low"], "description": "ICD 203 confidence of the underlying record."},
         "note": {"type": "string", "minLength": 1, "description": "Why a value is conservative or unclear."}
       }
     }
