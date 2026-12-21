@@ -1,0 +1,147 @@
+/* Executive brief (A4, one idea per page). Loaded after scripts/print_report.css, so it shares its palette and type. */
+@page{size:A4;margin:0}
+html,body{margin:0;padding:0;background:#fff}
+body.brief{font:10.5pt/1.5 Inter,system-ui,sans-serif;color:var(--ink2)}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;page-break-after:always;background:#fff}
+.pg:last-child{break-after:auto;page-break-after:auto}
+.in{position:absolute;left:18mm;right:18mm;top:17mm;bottom:20mm;overflow:hidden}
+.pf{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font:7pt "JetBrains Mono",monospace;color:var(--ink3);border-top:.5pt solid var(--rule);padding-top:2.4mm}
+.pf b{color:var(--sig);font-weight:700}
+
+/* page head: number, title, one-line lead */
+.ph{margin:0 0 9mm}
+.ph .eyebrow{display:block;margin-bottom:3mm}
+.ph h2{font:800 30pt/1.02 "Inter Display",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 3mm;max-width:160mm}
+.ph p{font-size:12pt;line-height:1.45;color:var(--ink2);margin:0;max-width:158mm}
+.ph .orule{height:1.4mm;width:22mm;background:var(--sig);margin-top:5mm;border-radius:1mm}
+.src{font:7.4pt/1.45 "JetBrains Mono",monospace;color:var(--ink3);margin-top:5mm}
+.src b{color:var(--ink2)}
+
+/* cover */
+body.brief .cover{background:#121110;color:#f3f0e8}
+.cover .cv-title{top:40mm}
+.cover .cv-title h1{font-size:54pt;max-width:165mm}
+.cover .cv-title p{font-size:15pt;max-width:170mm}
+.cv-aud{position:absolute;left:16mm;top:132mm;font:800 22pt/1.15 "Inter Display",Inter;color:#fff;letter-spacing:-.02em}
+.cv-aud .lbl{display:block;font:700 8pt "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--sig2);margin-bottom:3mm}
+.cv-tlp{display:inline-block;margin-top:6mm;font:800 10pt "JetBrains Mono",monospace;letter-spacing:.14em;color:#121110;background:#fff;padding:1.4mm 3.2mm;border-radius:1.2mm}
+.cover .cv-monster{right:18mm;bottom:36mm;width:66mm}
+.cover .cv-foot{grid-template-columns:auto auto 1fr}
+
+/* BLUF */
+.bluf-big{font:600 19pt/1.42 "Inter Display",Inter,sans-serif;color:var(--ink);letter-spacing:-.012em;margin:0;padding:0;list-style:none;counter-reset:b}
+.bluf-big li{margin:0 0 8mm;padding-left:13mm;position:relative;counter-increment:b}
+.bluf-big li:before{content:counter(b);position:absolute;left:0;top:.6mm;width:8mm;height:8mm;border-radius:50%;background:var(--sig);color:#fff;font:800 11pt/8mm "JetBrains Mono",monospace;text-align:center}
+.bluf-big b{color:var(--sig)}
+
+/* decisions */
+.dec{display:grid;gap:3.6mm}
+.dc{display:grid;grid-template-columns:24mm 1fr;gap:5mm;border-top:1.2pt solid var(--ink);padding-top:3.4mm;break-inside:avoid}
+.dc .who{font:800 15pt/1 "Inter Display",Inter;color:var(--sig);letter-spacing:-.01em}
+.dc .who i{display:block;font:700 6.8pt "JetBrains Mono",monospace;font-style:normal;color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;margin-top:2mm}
+.dc h3{font:750 12pt/1.3 Inter;color:var(--ink);margin:0 0 1.6mm;letter-spacing:-.005em}
+.dc p{margin:0;font-size:9.2pt;line-height:1.45}
+.dc p b{font:700 6.8pt "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sig);margin-right:1.6mm}
+.dc .ev{margin-top:1.6mm;font:7.2pt/1.5 "JetBrains Mono",monospace;color:var(--ink3);overflow-wrap:anywhere}
+
+/* headline numbers */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.nu{border:.5pt solid var(--rule);border-radius:3mm;padding:5mm 5.5mm 4.4mm;break-inside:avoid}
+.nu .v{display:block;font:800 40pt/1 "Inter Display",Inter;color:var(--sig);letter-spacing:-.035em}
+.nu .v small{font-size:18pt;color:var(--ink3);letter-spacing:-.01em}
+.nu .l{display:block;font:600 10.5pt/1.35 Inter;color:var(--ink);margin:2.6mm 0 3mm;min-height:10mm}
+.nu .m{font:7.2pt/1.5 "JetBrains Mono",monospace;color:var(--ink3)}
+.nu .m b{color:var(--ink);font-weight:700}
+
+/* risk grid */
+.grid{display:grid;grid-template-columns:22mm repeat(var(--cols),1fr);gap:1.6mm;margin:0 0 6mm}
+.grid .hx,.grid .hy{font:700 6.8pt/1.3 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.grid .hx{text-align:center;padding-bottom:1mm}.grid .hx i{display:block;font-style:normal;color:var(--ink3);opacity:.8;letter-spacing:0}
+.grid .hy{display:flex;align-items:center}
+.grid .c{min-height:15mm;border-radius:2.4mm;padding:2.4mm;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.6mm}
+.grid .r1{background:#f7f5f0}.grid .r2{background:#f6e7dc}.grid .r3{background:#efcdb7}.grid .r4{background:#e4a988}
+.chip{display:inline-block;font:800 9pt "JetBrains Mono",monospace;padding:1mm 2.2mm;border-radius:1.4mm}
+.chip.alta{background:var(--ink);color:#fff}.chip.moderada{background:#fff;color:var(--ink);border:.8pt solid var(--ink)}
+.chip.baixa{background:transparent;color:var(--ink);border:.8pt dashed var(--ink)}
+.axis{font:700 6.8pt "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-align:center;margin:-3mm 0 5mm 23mm}
+.legend{display:flex;gap:5mm;align-items:center;font-size:8pt;margin:0 0 4mm}
+.kjl{column-count:2;column-gap:7mm;font-size:7.9pt;line-height:1.38;margin:0;padding:0;list-style:none}
+.kjl li{break-inside:avoid;margin:0 0 1.9mm}
+.kjl b{font:800 7.4pt "JetBrains Mono",monospace;color:var(--sig);margin-right:1mm}
+.kjl i{font-style:normal;color:var(--ink3)}
+
+/* what changed */
+.chg{display:grid;gap:0}
+.cg{display:grid;grid-template-columns:42mm 1fr;gap:6mm;padding:4.4mm 0;border-top:.5pt solid var(--rule);break-inside:avoid}
+.cg:first-child{border-top:1.2pt solid var(--ink)}
+.cg .v{font:800 30pt/1 "Inter Display",Inter;color:var(--sig);letter-spacing:-.03em}
+.cg .v small{display:block;font:700 6.8pt "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:1.6mm}
+.cg h3{font:750 12pt/1.3 Inter;color:var(--ink);margin:0 0 1.2mm}
+.cg p{margin:0;font-size:9.3pt;line-height:1.45}
+
+/* Brazil */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:0 0 5mm}
+.duo .nu{padding:3.6mm 4.6mm 3.4mm}.duo .nu .v{font-size:28pt}.duo .nu .l{min-height:0;margin:1.6mm 0 2mm;font-size:9.6pt}
+.kjb{display:grid;gap:2.2mm;margin:0 0 5mm}
+.kjb div{border-left:1.2mm solid var(--sig);background:var(--paper);padding:2.2mm 3.6mm;border-radius:0 2mm 2mm 0;font-size:8.8pt;line-height:1.4}
+.kjb b{font:800 8pt "JetBrains Mono",monospace;color:var(--sig);margin-right:1.4mm}
+.kjb i{font-style:normal;font:700 7pt "JetBrains Mono",monospace;color:var(--ink3);margin-left:1mm}
+table.t{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.38}
+table.t th{background:var(--paper2);font:700 6.6pt "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:2mm 2.4mm;border-bottom:.5pt solid var(--rule)}
+table.t td{padding:1.25mm 2.4mm;border-bottom:.4pt solid var(--rule2);vertical-align:top}
+table.t td.n{font:700 8.6pt "JetBrains Mono",monospace;color:var(--ink);text-align:right;white-space:nowrap}
+table.t td.no{color:var(--sig);font-weight:600}
+table.t tr{break-inside:avoid}
+
+/* fund / stop and 90 days */
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:0 0 7mm}
+.fs h3{font:800 15pt/1 "Inter Display",Inter;color:var(--ink);margin:0 0 3mm;padding-bottom:2.4mm;border-bottom:1.2pt solid var(--ink)}
+.fs .stop h3{color:var(--sig);border-color:var(--sig)}
+.fs ul{list-style:none;margin:0;padding:0;font-size:9pt;line-height:1.42}
+.fs li{margin:0 0 2.2mm;padding-left:5mm;position:relative}
+.fs .fund li:before{content:"+";position:absolute;left:0;font:800 10pt "JetBrains Mono";color:var(--ink)}
+.fs .stop li:before{content:"×";position:absolute;left:0;font:800 10pt "JetBrains Mono";color:var(--sig)}
+.d90{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.d90 div{background:var(--paper);border-radius:3mm;padding:4mm}
+.d90 .w{font:800 8pt "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sig)}
+.d90 h4{font:800 14pt/1.1 "Inter Display",Inter;color:var(--ink);margin:1mm 0 2.4mm}
+.d90 ul{margin:0;padding-left:4mm;font-size:8.4pt;line-height:1.4}.d90 li{margin:0 0 1.4mm}
+.sub{font:750 12pt Inter;color:var(--ink);margin:0 0 3mm}
+
+/* indicators */
+.iws{display:grid;gap:3mm}
+.iw{display:grid;grid-template-columns:20mm 1fr 38mm;gap:4mm;border-top:.5pt solid var(--rule);padding-top:3mm;break-inside:avoid}
+.iw .id{font:800 9pt "JetBrains Mono",monospace;color:var(--ink)}
+.iw .id i{display:block;font-style:normal;font-weight:700;font-size:7pt;color:var(--sig);margin-top:1mm}
+.iw p{margin:0;font-size:9.2pt;line-height:1.42;color:var(--ink)}
+.iw .st{font:7.2pt/1.5 "JetBrains Mono",monospace;color:var(--ink3)}
+.iw .st b{display:block;color:var(--ink);font-size:7.6pt}
+.tally{display:flex;gap:4mm;margin:0 0 6mm}
+.tally div{flex:1;border:.5pt solid var(--rule);border-radius:2.4mm;padding:3mm 4mm}
+.tally b{display:block;font:800 22pt/1 "Inter Display";color:var(--sig)}
+.tally span{display:block;font-size:8pt;line-height:1.3;margin-top:1.4mm}
+
+/* confidence */
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin:0 0 6mm}
+.three>div{background:var(--paper);border-radius:3mm;padding:4mm}
+.three h3{font:800 13pt/1.1 "Inter Display",Inter;color:var(--ink);margin:0 0 2mm}
+.three p{font-size:8.6pt;line-height:1.45;margin:0 0 2mm}
+.band{display:grid;grid-template-columns:1fr auto;gap:.8mm 3mm;font-size:8.4pt}
+.band span:nth-child(even){font:700 7.6pt "JetBrains Mono",monospace;color:var(--ink);text-align:right}
+.callout{font-size:9.6pt}
+
+/* glossary */
+.gl{column-count:2;column-gap:8mm;margin:0}
+.gl dt{font:750 9.6pt Inter;color:var(--ink);break-after:avoid;margin-top:2.8mm}
+.gl dt:first-child{margin-top:0}
+.gl dd{margin:.6mm 0 0;font-size:8.3pt;line-height:1.42;break-inside:avoid}
+
+/* sources and method */
+.links{display:grid;gap:3mm;margin:0 0 7mm}
+.links div{display:grid;grid-template-columns:36mm 1fr;gap:4mm;border-top:.5pt solid var(--rule);padding-top:3mm}
+.links span{font:700 7pt "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sig)}
+.links a{font:8.6pt "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.meth{font-size:9pt;line-height:1.5;padding-left:5mm;margin:0 0 5mm}.meth li{margin:0 0 1.8mm}
+.ids{font:7.4pt/1.6 "JetBrains Mono",monospace;color:var(--ink3);overflow-wrap:anywhere}
+table.t.reg{table-layout:fixed}table.t.reg th:nth-child(1){width:34%}table.t.reg th:nth-child(2){width:9%}table.t.reg th:nth-child(3){width:15%}table.t.reg th:nth-child(4){width:42%}
+table.t.reg th:nth-child(2),table.t.reg th:nth-child(3){text-align:right}
