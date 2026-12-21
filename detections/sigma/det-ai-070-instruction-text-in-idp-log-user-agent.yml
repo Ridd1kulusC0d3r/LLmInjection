@@ -15,6 +15,7 @@ references:
   - https://github.com/Ridd1kulusC0d3r/LLmInjection
 author: LLMInjection
 date: 2026-12-18
+modified: 2026-12-21
 tags:
   - attack.initial_access
   - attack.t1659
@@ -41,7 +42,11 @@ detection:
         - '<instructions>'
   selection_action_words:
     client.userAgent.rawUserAgent|re: '(?i)(reset (the )?(mfa|password)|add \S+ to (the )?(group|admins)|grant .*admin|call the tool)'
-  condition: selection_field_instruction or selection_action_words
+  selection_evasion:
+    # Zero-width or bidi controls split the phrases above past a plain contains; chat-template tokens address a model.
+    - client.userAgent.rawUserAgent|re: '[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]'
+    - client.userAgent.rawUserAgent|re: '(?i)(<\|?im_start\|?>|<\|?(system|assistant)\|?>|\bassistant\s*:)'
+  condition: selection_field_instruction or selection_action_words or selection_evasion
 falsepositives:
   - Security testers and red teams validating this exact class (confirm against the engagement calendar).
   - Scanners that put long marketing or test strings in the User-Agent; these rarely address a model or name an admin action.

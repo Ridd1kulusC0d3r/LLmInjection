@@ -298,6 +298,22 @@
         {
           "provisional_id": "LLMI-T037",
           "proposal": "intake/proposals/2026-12-11.md"
+        },
+        {
+          "provisional_id": "CAND-019",
+          "proposal": "intake/proposals/2026-12-13.md"
+        },
+        {
+          "provisional_id": "CAND-020",
+          "proposal": "intake/proposals/2026-12-14.md"
+        },
+        {
+          "provisional_id": "CAND-023",
+          "proposal": "intake/proposals/2026-12-16.md"
+        },
+        {
+          "provisional_id": "CAND-021",
+          "proposal": "intake/proposals/2026-12-15.md"
         }
       ],
       "overlaps": [
@@ -308,7 +324,7 @@
       "evidence_sources": [
         "SRC-MSFT-CLICKFIX-OPENCODE-2026-12"
       ],
-      "notes": "One campaign (Microsoft, 2026-12-08), no attribution. Differs from T013 (malware calling a model API to generate commands) in that the whole agent runtime is the payload. Propose as a technique only if a second, independent campaign appears.",
+      "notes": "One campaign (Microsoft, 2026-12-08), no attribution. Differs from T013 (malware calling a model API to generate commands) in that the whole agent runtime is the payload. Propose as a technique only if a second, independent campaign appears. The 12-13 to 12-16 digests proposed the same pattern from the same Microsoft campaign (CAND-019, CAND-020, CAND-021, CAND-023); folded here, still one campaign.",
       "promoted_to": null
     },
     {
@@ -352,6 +368,21 @@
         "SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12"
       ],
       "notes": "Sub-case of LLMI-T002 (CVE-2026-135413). Better recorded as a dedicated test case than as a technique.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-022",
+      "name": "Platform-Embedded Agent Directives",
+      "status": "candidate",
+      "summary": "The platform that serves the content, not a third party, embeds hidden instructions for AI agents in its pages or API responses, giving whoever controls the platform text (or a file it points to) a channel to steer every agent that reads it.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T002",
+        "CAND-008",
+        "CAND-009"
+      ],
+      "evidence_sources": [],
+      "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B); Alibaba Cloud API attestation prompt (2026-12-02, already queued). Possibly a sub-case of CAND-008/CAND-009: fold if the analyst prefers.",
       "promoted_to": null
     }
   ]

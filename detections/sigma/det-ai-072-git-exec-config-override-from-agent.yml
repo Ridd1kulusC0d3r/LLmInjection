@@ -1,0 +1,50 @@
+title: Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent
+id: d80632e2-af75-4e2e-a332-babec77ff05f
+status: experimental
+description: >
+  Detects git started by an MCP git or shell server, or by an AI agent runtime, with a command-line config override
+  whose value git executes: core.fsmonitor, core.sshCommand, core.pager, core.editor, core.hooksPath, diff.external,
+  gpg.program, a filter or merge driver, or a shell alias (alias.x=!...), set with -c or --config-env. Overrides
+  passed through GIT_CONFIG_COUNT environment variables do not appear in the command line and are out of scope.
+  CVE-2026-85735 (mcp-shell-server before 1.1.2, published 2026-12-11) lets an allowlisted git run arbitrary
+  commands through unfiltered git -c keys such as core.fsmonitor and diff.external. The MCP reference servers
+  release v2.7.0 (2026-12-05) fixed five critical mcp-server-git advisories of the same class, where the executing
+  setting comes from the repository's own config instead of the command line; that branch is not visible in a
+  command line and needs a pre-flight config audit (examples/git_config_exec_guard.py). Parent names are
+  placeholders: list the MCP servers and agent runtimes you run.
+references:
+  - https://github.com/tumf/mcp-shell-server/security/advisories/GHSA-56qh-7rgp-wfgr
+  - https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-14
+tags:
+  - attack.execution
+  - attack.t1059
+  - attack.defense_evasion
+  - attack.t1218
+  - llminjection.det-ai-072
+  - llminjection.llmi-t008
+  - llminjection.llmi-t018
+logsource:
+  category: process_creation
+  product: linux
+  definition: 'EDR or auditd process creation with parent image, parent command line and full command line; the same logic applies to macOS and Windows (git.exe).'
+detection:
+  selection_git:
+    Image|endswith:
+      - '/git'
+      - '\git.exe'
+  selection_mcp_or_agent_parent:
+    ParentCommandLine|re: '(?i)(mcp[-_]server[-_]git|mcp[-_]shell|mcp_shell_server|server-git|claude|codex|cursor|aider|goose|opencode|gemini|copilot|agent)'
+  selection_exec_override:
+    CommandLine|re: '(?i)(\s-c\s*|--config-env=)(core\.(fsmonitor|sshcommand|pager|editor|askpass|gitproxy|hookspath)|diff\.(external|[^=\s]+\.(textconv|command))|gpg(\.[^=\s]+)?\.program|filter\.[^=\s]+\.(clean|smudge|process)|merge\.[^=\s]+\.driver|sequence\.editor|uploadpack\.packobjectshook|alias\.[^=\s]+=\s*[''"]?!)'
+  filter_empty_fsmonitor:
+    # Turning the hook off is the safe setting.
+    CommandLine|re: '(?i)-c\s*core\.(fsmonitor|hookspath)=(false|/dev/null)?(\s|$)'
+  condition: selection_git and selection_mcp_or_agent_parent and selection_exec_override and not filter_empty_fsmonitor
+falsepositives:
+  - Wrappers that set core.pager=cat or core.editor=true to keep git non-interactive inside an agent; allow-list those exact values for your runtimes.
+  - CI or developer tooling that sets core.sshCommand to a known key path through an agent shell; scope by parent and value.
+  - Shell parents whose command line happens to contain the word agent; tighten ParentCommandLine to your runtimes.
+level: high

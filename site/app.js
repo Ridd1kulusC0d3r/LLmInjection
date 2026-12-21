@@ -59,7 +59,7 @@ function buildFilters(){
   const legend=CONF_ORDER.map(c=>`<span title="${esc(t("confnote."+c))}">${conf(c)}</span>`).join("")+`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">${confShape("")}</svg>${esc(t("conf.notrated"))}</span>`;
   $("#confLegend").innerHTML=$("#graphLegend").innerHTML=legend;
   buildCoverageControls();
-  $("#asof").textContent=t("mast.asof",{date:state.landscape.meta?.as_of||"n/a"});
+  {const m=state.landscape.meta||{};const el=$("#asof");el.textContent=t("mast.asof",{date:m.data_updated||m.as_of||"n/a"});if(m.as_of)el.title=t("mast.curated",{date:m.as_of});}
   $("#dataNotice").hidden=I18N.lang==="en";
   const sel=$("#lang");sel.innerHTML=LANGS.map(l=>`<option value="${l.code}">${esc(l.name)}</option>`).join("");sel.value=I18N.lang;
 }

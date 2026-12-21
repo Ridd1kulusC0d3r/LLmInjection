@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 14 record(s), 15 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
-| Detections | 3 rule file(s), 5 specification(s) |
+| Detections | 4 rule file(s), 5 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
@@ -132,6 +132,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `Windows process creation (Sysmon 1 / EDR) with full command line`, `file open events on *.gguf by powershell.exe or pwsh.exe`, `child processes and outbound connections of that shell`, `model download history (Hugging Face repo, revision, file hash)`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-062-powershell-reads-gguf-model-bytes.yml). Experimental and not run against real telemetry.
 
+### DET-AI-073 · AI Coding-Agent Credential File Read by a Process That Is Not the Agent
+
+- **Severity:** high
+- **Hypothesis:** Malware that lands on a developer machine or dev server harvests the OAuth/API tokens AI coding agents keep in the home directory. Lupovis (2026-12-12) saw the '_sw_rpc' implant, delivered via Vite CVE-2026-140097, read ~/.claude/.credentials.json, ~/.codex/auth.json, Gemini CLI oauth_creds.json and Antigravity tokens from inside the dev server's Node.js process; StepSecurity's analysis of the hijacked zotero-mcp-server release (2026-12-10) shows MCP servers are another launch point on the same machines. A read of these files by a dev server, MCP server, installer or generic utility, and not by the agent runtime itself, is the signal.
+- **Telemetry:** `auditd/eBPF/EDR file-open events with reading process image and command line`, `process tree of dev servers and MCP servers`, `egress logs for the token's provider after the read`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-073-ai-agent-credential-file-read-by-non-agent-process.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **AI/ML Bill of Materials** (`CTRL-AIML-BOM`): Track models, datasets, configurations and dependencies using AI/ML-BOM-capable formats.
@@ -146,7 +153,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 5 of 8 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 5 of 9 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

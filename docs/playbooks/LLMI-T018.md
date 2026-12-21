@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 9 record(s), 6 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 2 rule file(s), 5 specification(s) |
+| Detections | 3 rule file(s), 5 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
@@ -109,6 +109,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR or auditd process creation with parent image, parent command line and command line`, `agent harness tool-call log (shell tool arguments)`, `egress proxy or DNS logs for the push destination`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-067-coding-agent-pushes-all-refs-to-new-remote.yml). Experimental and not run against real telemetry.
 
+### DET-AI-072 · Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent
+
+- **Severity:** high
+- **Hypothesis:** An MCP git or shell server, or an agent runtime, that starts git with a -c or --config-env override whose value git executes (core.fsmonitor, core.sshCommand, core.pager, diff.external, gpg.program, filter or merge drivers, shell aliases) is running an attacker-chosen program through an allowlisted tool. CVE-2026-85735 (mcp-shell-server before 1.1.2, 2026-12-11) is this on the command line; the five critical mcp-server-git advisories fixed in MCP servers v2.7.0 (2026-12-05) are the same class through repository config, which a command line does not show and examples/git_config_exec_guard.py audits before the agent opens the repository. No exploitation in the wild is reported for either.
+- **Telemetry:** `EDR or auditd process creation with parent image, parent command line and command line`, `MCP server tool-call log (shell or git tool arguments)`, `repository config audit before agent access (.git/config, .gitattributes, .gitmodules)`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-072-git-exec-config-override-from-agent.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Human Checkpoint for High-Impact Actions** (`CTRL-HUMAN-CHECKPOINT`): Require explicit approval before high-impact or irreversible actions.
@@ -124,7 +131,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 5 of 7 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 5 of 8 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

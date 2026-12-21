@@ -1,0 +1,137 @@
+{
+  "digest_id": "LLMI-20261220",
+  "date": "2026-12-20",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-19T06:46-03:00/2026-12-20T06:46-03:00 (recovery back to 2026-12-05)",
+  "items": [
+    {
+      "id": "LLMI-20261220-02",
+      "title": "LiteLLM proxy: five advisories let any virtual key leak provider keys or the master key, reach proxy_admin, exhaust budget or SSRF via MCP OAuth discovery (GHSA-6g5v-v6mm-qqfv et al.)",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+      "published": "2026-12-18",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T016",
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "GHSA-6g5v-v6mm-qqfv",
+        "GHSA-w3rf-r5cc-8jcg",
+        "GHSA-pr9m-xfj5-j534",
+        "GHSA-9wxp-g93x-vmcv",
+        "GHSA-p8hg-wgxh-3m7x"
+      ],
+      "summary": "BerriAI's critical advisory (CVSS 9.9, CWE-436) says a mixed-case Content-Type made the auth step see an empty body, so any valid virtual key could send provider requests to chosen hosts and read environment variables including the master key; fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. Four sibling advisories the same day cover a logged-field injection to proxy_admin, budget exhaustion and SSRF through MCP OAuth discovery. No CVE and no KEV listing at publication.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261220-03",
+      "title": "MCP reference servers v2.7.0 fix 32 advisories; all five critical are mcp-server-git running programs named by a repository's own git config",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
+      "published": "2026-12-05",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "identifiers": [
+        "GHSA-3r4g-w7c3-fqrx",
+        "GHSA-72h3-v69g-xwxj",
+        "GHSA-crwj-9h86-9238",
+        "GHSA-pjvq-3c9r-6h2q",
+        "GHSA-xg98-h8vw-5545"
+      ],
+      "summary": "The v2.7.0 release notes list 32 advisories (5 critical, 11 high, 9 medium, 7 low): 20 in mcp-server-git, the rest in server-filesystem, mcp-server-fetch, server-memory and server-everything. The five critical ones let repository-defined gpg.program, submodule filters or a hidden .git's filters run when the server works on a hostile repository; fixed in mcp-server-git 2026.12.5, filesystem 2.4.2, fetch 2026.12.5, memory 2.2.3, everything 2.4.1.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261220-04",
+      "title": "Spring AI MCP server: unbounded Streamable HTTP sessions (CVE-2026-59490) and unbounded request bodies in WebMVC transports (CVE-2026-59493)",
+      "url": "https://spring.io/security/cve-2026-59490",
+      "published": "2026-12-17",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T022",
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "CVE-2026-59490",
+        "CVE-2026-59493",
+        "CWE-770"
+      ],
+      "summary": "Spring's advisory rates CVE-2026-59490 High (CVSS 3.1 A:H, CWE-770): the Spring AI MCP server starters for Streamable HTTP never capped or evicted sessions; 2.0.4 and 2.1.1 add max-sessions and session-idle-timeout properties and the advisory says these do not replace authentication. CVE-2026-59493 (unbounded request body in mcp-spring-webmvc, same fixed versions) was read only on HeroDevs' directory page, not on spring.io.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261220-05",
+      "title": "Brazil: Chamber approves urgency for AI bill PL 2.338/2023 and rapporteur files a 'Lei Geral de IA' substitute (16 Dec 2026)",
+      "url": "https://www.machadomeyer.com.br/inteligencia-juridica/direito-digital-e-protecao-de-dados/camara-aprova-urgencia-para-o-pl-de-ia-e-relator-propoe-lei-geral",
+      "published": "2026-12-18",
+      "seal": "secondary",
+      "original_read": false,
+      "temporal": "new",
+      "source_grade": "B",
+      "kind": "regulation",
+      "techniques": [],
+      "identifiers": [
+        "PL 2338/2023"
+      ],
+      "summary": "A law-firm analysis says the Chamber approved urgency on 16 Dec 2026 and the rapporteur's substitute creates a CBIA council chaired by the Casa Civil with ANPD as executive secretariat and regulator of general-purpose and generative AI, raises high-risk cases from 12 to 16, requires synthetic-content identification for generative AI and fines up to 2% of group revenue. Security appears only as a duty to report serious security incidents to the sectoral unit; AI agents are not mentioned. Not yet voted on the merits.",
+      "brazil_latam": true,
+      "brazil_latam_reason": "Brazilian federal AI bill; ANPD and the Chamber of Deputies are Brazilian bodies."
+    },
+    {
+      "id": "LLMI-20261220-06",
+      "title": "Brazil survey: 40.2% of AI-scam victims say the cloned voice or face looked real; fake-relative voice scam leads",
+      "url": "https://www.em.com.br/tecnologia/2026/12/7556688-golpes-com-ia-realismo-de-voz-e-rosto-ja-engana-40-das-vitimas.html",
+      "published": "2026-12-19",
+      "seal": "secondary",
+      "original_read": false,
+      "temporal": "new",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T014"
+      ],
+      "identifiers": [],
+      "summary": "Estado de Minas reports a survey by fintech meutudo's datatudo unit (Nov-Dec 2026, 13,765 respondents in the fraud-exposure stage): 40.2% of those who fell for an AI scam cited a realistic voice or face, and voice or video imitating a relative asking for money was 28.2% of victim cases. Sampling and weighting are not described; the survey itself was not read.",
+      "brazil_latam": true,
+      "brazil_latam_reason": "Survey of Brazilian respondents about scams using Pix and impersonation of relatives, INSS and banks."
+    },
+    {
+      "id": "LLMI-20261220-07",
+      "title": "mcp-atlassian before 0.22.0: JQL built by concatenation lets a crafted Confluence page with LLM instructions pull out-of-scope Jira data (CVE-2026-145476)",
+      "url": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-6rrj-86cw-gg9j",
+      "published": "2026-12-07",
+      "seal": "secondary",
+      "original_read": false,
+      "temporal": "recovered",
+      "source_grade": "B",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-145476",
+        "GHSA-6rrj-86cw-gg9j",
+        "CWE-94"
+      ],
+      "summary": "Per the GitHub-assigned CVE record (read on Cloudflare Radar's CVE mirror, GHSA not opened), mcp-atlassian before 0.22.0 concatenated user input into JQL, so instructions planted in a Confluence page could steer the agent's query outside its scope and exfiltrate Jira data. CVSS 4.0 6.9; the fix version 0.22.0 dates from July 2026, the CVE from December.",
+      "brazil_latam": false
+    }
+  ],
+  "notes": "CVE-2026-135413 (okta-mcp-server) was dropped from this file: digest 2026-12-18 already queued it and DET-AI-070 covers it. MCP servers v2.7.0 is kept for the record but was already queued by 2026-12-17."
+}

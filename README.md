@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **24 of 70** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **26 of 72** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **96** | **60** | **28** | **303** |
+| **75** | **115** | **96** | **60** | **28** | **306** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **70** | **32** | **21** | **12** | **723** | **128** |
+| **40** | **72** | **32** | **21** | **12** | **727** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -192,7 +192,31 @@ Re-fangs `hxxp` and `[.]`, drops private IPs and noisy domains, and extracts CVE
 Each section opens in place: click the arrow. Tables inside are generated from the datasets, so they never drift.
 
 <details open>
-<summary markdown="span"><strong>Latest update, 2026-10-09: depth in the coverage matrix</strong> &nbsp;·&nbsp; <sub>rule files, publishers, freshness, benchmarks, actors</sub></summary>
+<summary markdown="span"><strong>Latest update, 2026-12-21: agentic offensive frameworks in the wild, daily digests</strong> &nbsp;·&nbsp; <sub>ARTEX cases, new detections, Wazuh backend</sub></summary>
+
+- **ARTEX and its competitors in real intrusions.**
+  - The DEUTZ SerDia updater was abused to push a credential stealer, assessed as an agentic framework that is possibly ARTEX-derived.
+  - ARTEX exploited ASP.NET CVE-2026-142748.
+  - Atos reports a campaign against organisations in Brazil, Paraguay and Argentina.
+  - Group-IB describes the CyberSuperMan operator attacking a South American lender.
+  - HarfangLab reports four Linux intrusions with a median of 3 to 7 seconds between commands.
+  
+  Every incident is read in the original. Unread references wait in the research queue with `original_read: false`. See the [changelog](docs/INTELLIGENCE-CHANGELOG.md).
+- **Detections.** New rules cover:
+  - coding agents launched by hidden script hosts (DET-AI-068/069);
+  - instruction text planted in identity-provider log fields, now including zero-width splits (DET-AI-070);
+  - git run with an execution-capable config override by an agent (DET-AI-072);
+  - agent credential files read by other processes (DET-AI-073).
+  
+  Each rule has replay fixtures, and the rules convert to Wazuh ([guide](docs/pt-BR/WAZUH.md)).
+- **Pipeline.**
+  - Daily digests land as provisional IDs, and `scripts/assign_ids.py` numbers them without collisions.
+  - The automation workflows open pull requests again.
+
+</details>
+
+<details>
+<summary markdown="span"><strong>Update, 2026-10-09: depth in the coverage matrix</strong> &nbsp;·&nbsp; <sub>rule files, publishers, freshness, benchmarks, actors</sub></summary>
 
 
 A count of linked records says little when most cells read "1". The coverage model (`scripts/coverage_model.py`) now derives what a count hides, from the datasets and the files in `detections/`:
@@ -219,8 +243,8 @@ Every related repository was cloned and read, not just listed ([sweep report](do
 
 </details>
 
-<details open>
-<summary markdown="span"><strong>Latest update, 2026-10-07: Latin America, coverage and maturity</strong> &nbsp;·&nbsp; <sub>regional lens, gaps closed, evidence levels</sub></summary>
+<details>
+<summary markdown="span"><strong>Update, 2026-10-07: Latin America, coverage and maturity</strong> &nbsp;·&nbsp; <sub>regional lens, gaps closed, evidence levels</sub></summary>
 
 
 - **Latin America.** Three 2026 primary reports (Google and Mandiant on BREEZE COMET, Trend Micro on SHADOW-AETHER-040, Unit 42 on CL-CRI-1131) describe AI-assisted tooling against Brazilian financial and Latin American government targets. AI use is largely inferred from artifacts and the models are not confirmed; initial access is unchanged. Regional view, in Portuguese: [Panorama Brasil e América Latina](docs/pt-BR/PANORAMA-BRASIL-LATAM.md). New technique `LLMI-T028`.
@@ -1209,6 +1233,8 @@ telemetry + detection
 | `DET-AI-070` | **Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents** | identity | high | specification |
 | `DET-AI-069` | **OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path** | endpoint | high | specification |
 | `DET-AI-068` | **Coding Agent Launched by a Hidden or Policy-Bypassing Script Host** | endpoint | high | specification |
+| `DET-AI-072` | **Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent** | endpoint | high | specification |
+| `DET-AI-073` | **AI Coding-Agent Credential File Read by a Process That Is Not the Agent** | endpoint | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1309,7 +1335,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 243 |
+| **A** | Primary or authoritative | 246 |
 | **B** | Strong secondary | 32 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |
