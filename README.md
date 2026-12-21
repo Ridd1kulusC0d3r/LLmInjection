@@ -126,7 +126,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **80** | **32** | **21** | **12** | **913** | **128** |
+| **40** | **80** | **32** | **21** | **12** | **915** | **128** |
 
 <!-- gen:stats:end -->
 
