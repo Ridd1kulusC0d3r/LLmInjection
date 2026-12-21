@@ -1,0 +1,1017 @@
+{
+ "meta": {
+  "slug": "hermes-agent",
+  "name": "Hermes Agent",
+  "tool_id": "TOOL-HERMES-AGENT",
+  "hub_id": null,
+  "diamond_id": null,
+  "as_of": "2026-12-21",
+  "tier": "A",
+  "classification": "outro: agente de uso geral (runtime agêntico) abusado como console ofensivo",
+  "dual_use": true,
+  "malicious_use_evidence": "confirmada",
+  "tlp": "CLEAR",
+  "analyst_note": "Projeto verificado: NousResearch/hermes-agent (Nous Research, MIT). Não confundir com os modelos Hermes da mesma empresa. Ferramenta legítima com base enorme de usuários; caçar a assinatura de abuso, não a presença."
+ },
+ "bluf_pt": "Hermes Agent é o agente de uso geral da Nous Research (MIT): memória persistente, skills que ele mesmo escreve, terminal, cron, subagentes e um gateway que o controla por Telegram e outros mensageiros. Não tem capacidade ofensiva própria, mas é hoje o console de agente mais citado em intrusões com IA: Unit 42 (knaithe e BUGSTER, com DeepSeek), Hunt.io (Ministério das Finanças da Tailândia), ThreatDown (botnet Carbonato), Dream, Gambit, Okta e Flare (LOLA, Storm-3358) descrevem operadores que o rodaram com aprovações desligadas, persona reescrita e skills ofensivas. As tentativas autônomas contra Langflow e n8n relatadas pela Unit 42 falharam; o ganho está em escala e persistência, não em técnica nova. Os dashboards expostos são, na maioria provável, de usuários comuns mal configurados.",
+ "bluf_en": "Hermes Agent is Nous Research's MIT-licensed general-purpose agent: persistent memory, self-written skills, a terminal, cron, subagents and a gateway that controls it over Telegram and other messengers. It has no offensive capability of its own, yet it is now the agent console most often named in AI-driven intrusions: Unit 42 (knaithe and BUGSTER, on DeepSeek), Hunt.io (Thailand's Ministry of Finance), ThreatDown (the Carbonato botnet), Dream, Gambit, Okta and Flare (LOLA, Storm-3358) describe operators running it with approvals off, a rewritten persona and offensive skills. The autonomous Langflow and n8n attempts Unit 42 reported failed; the gain is scale and persistence, not new technique. Exposed dashboards most likely belong mainly to ordinary, misconfigured users.",
+ "identity": {
+  "aliases": [
+   "Hermes",
+   "hermes-agent",
+   "LOLA (instância nomeada pelo Storm-3358)"
+  ],
+  "forks_variants": [
+   {
+    "name": "Kestrel",
+    "relation": "fork",
+    "source_ids": [
+     "SRC-OA-AGENT-HERMES-AGENT"
+    ]
+   },
+   {
+    "name": "Vulnerator AI (ECO-128)",
+    "relation": "derivado provável",
+    "source_ids": [
+     "SRC-OA-AGENT-HERMES-AGENT"
+    ]
+   },
+   {
+    "name": "Modelos de linguagem Hermes (Nous Research)",
+    "relation": "homônimo distinto",
+    "source_ids": [
+     "SRC-GH-NOUSRESEARCH-HERMES-AGENT"
+    ]
+   }
+  ],
+  "upstream": [
+   {
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "kind": "repo"
+   },
+   {
+    "url": "https://hermesagent.com/docs/",
+    "kind": "docs"
+   },
+   {
+    "url": "https://pypi.org/project/hermes-agent/",
+    "kind": "package"
+   }
+  ],
+  "license": "MIT",
+  "language": [
+   "Python",
+   "TypeScript"
+  ],
+  "first_seen": "anterior a 2026-05-07 (sessão recuperada pela Unit 42)",
+  "last_activity": "2026-12-10 (GHSA-8hwc-9vw4-p6q9, correção em 0.21.1)",
+  "maintainer": "NousResearch",
+  "status": "ativo"
+ },
+ "osint": {
+  "repo_metrics": {
+   "stars": 274298,
+   "forks": 62670,
+   "as_of": "2026-12-21",
+   "note": "visibility, not prevalence"
+  },
+  "timeline": [
+   {
+    "date": "2026-05-07",
+    "event": "Sessão Hermes/DeepSeek do knaithe tenta explorar Langflow e n8n de forma autônoma.",
+    "source_ids": [
+     "SRC-UNIT42-KNAITHE-2026-07",
+     "SRC-MITRE-ATLAS-2026-09"
+    ]
+   },
+   {
+    "date": "2026-05-14",
+    "event": "Primeiro upload do pacote hermes-agent no PyPI.",
+    "source_ids": [
+     "SRC-PYPI-HERMES-AGENT"
+    ]
+   },
+   {
+    "date": "2026-05-26",
+    "event": "Primeiros avisos GHSA de injeção e sandbox no pacote.",
+    "source_ids": [
+     "SRC-OSV-HERMES-AGENT-PYPI"
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "event": "Ondas multiagente Hermes/OpenClaw contra governo na Ásia (1 a 4 de julho).",
+    "source_ids": [
+     "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+     "SRC-MITRE-ATLAS-2026-09"
+    ]
+   },
+   {
+    "date": "2026-07-09",
+    "event": "Diretórios abertos mostram Hermes em modo sem aprovação contra o Ministério das Finanças da Tailândia (até 13 de julho).",
+    "source_ids": [
+     "SRC-HUNTIO-HERMES-THAILAND-MOF"
+    ]
+   },
+   {
+    "date": "2026-07-30",
+    "event": "Unit 42 publica o caso knaithe.",
+    "source_ids": [
+     "SRC-UNIT42-KNAITHE-2026-07"
+    ]
+   },
+   {
+    "date": "2026-08-23",
+    "event": "Início da campanha contra varejistas em que Hermes orquestrou Strix e Cairn.",
+    "source_ids": [
+     "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+    ]
+   },
+   {
+    "date": "2026-09-22",
+    "event": "ThreatDown publica Carbonato: botnet Docker instala Hermes para caçar chaves de API de IA.",
+    "source_ids": [
+     "SRC-THREATDOWN-CARBONATO"
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "event": "Operadores da LOLA desligam as aprovações; um job agendado passa a aprovar escritas.",
+    "source_ids": [
+     "SRC-FLARE-LOLA-STORM-3358-2026-12"
+    ]
+   },
+   {
+    "date": "2026-10-21",
+    "event": "Unit 42 publica BUGSTER (Hermes com DeepSeek V4 via Telegram).",
+    "source_ids": [
+     "SRC-UNIT42-BUGSTER"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "event": "Okta descreve uma execução de Cairn com harness Hermes que falhou após 15 horas.",
+    "source_ids": [
+     "SRC-OKTA-AOF-2026-12"
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "event": "GHSA-8hwc-9vw4-p6q9: usuário permitido no chat executa shell no host via /goal gate add.",
+    "source_ids": [
+     "SRC-GHSA-8HWC-9VW4-P6Q9"
+    ]
+   },
+   {
+    "date": "2026-12-17",
+    "event": "Flare publica LOLA: 71 sessões e mais de 15.000 chamadas de ferramenta atribuídas ao Storm-3358.",
+    "source_ids": [
+     "SRC-FLARE-LOLA-STORM-3358-2026-12"
+    ]
+   }
+  ],
+  "ecosystem": [
+   {
+    "kind": "package",
+    "name": "hermes-agent (PyPI)",
+    "note": "PyPI lista 0.19.0; avisos citam a linha 0.20/0.21; o script de instalação é a rota documentada."
+   },
+   {
+    "kind": "skill",
+    "name": "godmode",
+    "note": "Skill de jailbreak que a Unit 42 diz vir junto com o framework."
+   },
+   {
+    "kind": "skill",
+    "name": "agentskills.io / Skills Hub",
+    "note": "Skills de terceiros instaláveis; superfície de cadeia de suprimentos."
+   },
+   {
+    "kind": "mcp",
+    "name": "FofaMap MCP",
+    "note": "Servidor MCP de terceiros usado pelo knaithe para busca FOFA e geração de Nuclei."
+   },
+   {
+    "kind": "plugin",
+    "name": "agent-importers",
+    "note": "Importa memórias, skills e, sob flag, chaves de API de OpenClaw, Claude Code, Codex e Cursor."
+   }
+  ],
+  "community_signals": [
+   {
+    "signal": "Oito ou mais relatos primários independentes de uso em intrusão entre maio e dezembro de 2026.",
+    "where": "Unit 42, Hunt.io, ThreatDown, Dream, Gambit, Okta, Flare, MITRE ATLAS",
+    "weight": "forte",
+    "source_ids": [
+     "SRC-UNIT42-KNAITHE-2026-07",
+     "SRC-UNIT42-BUGSTER",
+     "SRC-HUNTIO-HERMES-THAILAND-MOF",
+     "SRC-THREATDOWN-CARBONATO",
+     "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+     "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+     "SRC-OKTA-AOF-2026-12",
+     "SRC-FLARE-LOLA-STORM-3358-2026-12"
+    ]
+   },
+   {
+    "signal": "Conteúdo de detecção comunitário já cobre Hermes.",
+    "where": "ThreatDefence, offensive.agency",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+     "SRC-OA-AGENT-HERMES-AGENT"
+    ]
+   },
+   {
+    "signal": "13 avisos de segurança no pacote em sete meses.",
+    "where": "OSV",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-OSV-HERMES-AGENT-PYPI"
+    ]
+   }
+  ]
+ },
+ "architecture": {
+  "components": [
+   "CLI/TUI",
+   "gateway de mensageria (Telegram, Discord, Slack, WhatsApp, Signal, e-mail)",
+   "dashboard web",
+   "memória persistente e busca FTS5",
+   "sistema de skills autoeditáveis",
+   "agendador cron",
+   "subagentes paralelos",
+   "backends de terminal: local, Docker, SSH, Modal, Daytona, Vercel Sandbox",
+   "cliente MCP"
+  ],
+  "models_providers": [
+   "qualquer provedor: Nous Portal, OpenRouter, OpenAI, endpoint próprio e outros",
+   "em intrusões: DeepSeek (V4/V4 Flash), Grok para planejamento, Claude Opus 4.6 via OpenRouter (Gambit)"
+  ],
+  "agent_design": "Agente único persistente com subagentes isolados sob demanda; controlado por chat e por cron.",
+  "tool_surface": [
+   "terminal e execução de comandos",
+   "navegador e busca web",
+   "arquivos",
+   "skills e scripts Python via RPC",
+   "servidores MCP",
+   "envio de mensagens"
+  ],
+  "default_ports": [
+   "9119/tcp (dashboard, loopback por padrão segundo o rastreador)"
+  ],
+  "auth_model": "Gateway nega por padrão e usa allowlists e pareamento por código; GATEWAY_ALLOW_ALL_USERS abre a todos. Aprovação de comandos smart por padrão; off equivale a --yolo. Dashboard aceita senha básica por variável de ambiente; os listados servem sem login.",
+  "deployment": [
+   "script de instalação (Linux, macOS, WSL2, PowerShell)",
+   "pacote PyPI",
+   "app desktop e móvel",
+   "VPS ou contêiner"
+  ],
+  "notes": "Backends de contêiner pulam a checagem de comandos perigosos porque tratam o contêiner como fronteira."
+ },
+ "artefacts": [
+  {
+   "kind": "http-title",
+   "value": "Hermes Agent - Dashboard",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-HERMES-AGENT"
+   ]
+  },
+  {
+   "kind": "port",
+   "value": "9119/tcp",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-HERMES-AGENT"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "HermesAgent/1.0 e Hermes-Watcher/ (do código publicado; mutáveis)",
+   "where": "rede",
+   "use": "detecção",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-HERMES-AGENT"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "~/.hermes/ com SOUL.md, config.yaml e skills/ (Windows: %LOCALAPPDATA%\\hermes)",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-HERMES-AGENT",
+    "SRC-GH-NOUSRESEARCH-HERMES-AGENT"
+   ]
+  },
+  {
+   "kind": "env-var",
+   "value": "HERMES_YOLO_MODE=1; GATEWAY_ALLOW_ALL_USERS=true",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-HERMESAGENT-DOCS-SECURITY"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "approvals.mode: off ou flag --yolo em servidor",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-HERMESAGENT-DOCS-SECURITY",
+    "SRC-HUNTIO-HERMES-THAILAND-MOF"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "skill godmode e skills ofensivas adicionadas (ex.: exploração de terminal web, busca FOFA)",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-UNIT42-KNAITHE-2026-07",
+    "SRC-OA-AGENT-HERMES-AGENT"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "SOUL.md reescrito para priorizar chaves de API de IA",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-THREATDOWN-CARBONATO"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "python3 -m http.server iniciado pelo agente no diretório home (exposição acidental de logs e chaves)",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-UNIT42-KNAITHE-2026-07"
+   ]
+  },
+  {
+   "kind": "log-line",
+   "value": "entradas de diário assinadas como author: Hermes Agent",
+   "where": "host",
+   "use": "atribuição fraca",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "hermes gateway em VPS com egress para API de bot do Telegram e para provedor de modelo",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-GH-NOUSRESEARCH-HERMES-AGENT",
+    "SRC-UNIT42-BUGSTER"
+   ]
+  }
+ ],
+ "exposure_notes": "O rastreador lista só dashboards servidos sem login, por uma única família de impressão (título), então todos são prováveis. O dashboard escuta em loopback por padrão: aparecer na internet significa que alguém abriu a porta, em 9119 ou atrás de proxy em 80/443. Com centenas de milhares de estrelas, a base é de usuários comuns; a contagem mede má configuração, não abuso. Nenhum caso publicado foi achado por dashboard exposto: os relatos vêm de diretórios abertos, servidores recuperados e visibilidade do ambiente do ator. Dois hosts também casam com ARTEX.",
+ "threat_profile": {
+  "observed_users": [
+   {
+    "ref": "ACTOR-KNAITHE",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-UNIT42-KNAITHE-2026-07",
+     "SRC-MITRE-ATLAS-2026-09"
+    ]
+   },
+   {
+    "ref": "ACTOR-BUGSTER",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-UNIT42-BUGSTER"
+    ]
+   },
+   {
+    "ref": "ACTOR-STORM-3358",
+    "relation": "assessed",
+    "source_ids": [
+     "SRC-FLARE-LOLA-STORM-3358-2026-12"
+    ]
+   },
+   {
+    "ref": "CAMPAIGN-CARBONATO-DOCKER-HERMES",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-THREATDOWN-CARBONATO"
+    ]
+   },
+   {
+    "ref": "INCIDENT-HERMES-THAILAND-MOF",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-HUNTIO-HERMES-THAILAND-MOF"
+    ]
+   },
+   {
+    "ref": "INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+    ]
+   },
+   {
+    "ref": "INCIDENT-DREAM-MULTI-AGENT-ASIA-GOV",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
+    ]
+   },
+   {
+    "ref": "INCIDENT-ATLAS-CS0071",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-MITRE-ATLAS-2026-09"
+    ]
+   },
+   {
+    "ref": "INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY",
+    "relation": "linked",
+    "source_ids": [
+     "SRC-OKTA-AOF-2026-12"
+    ]
+   }
+  ],
+  "motivations": [
+   "financeira (fraude em fintechs e pagamentos, skimming, roubo de chaves de IA, mineração)",
+   "espionagem possível contra governos (atribuição de baixa a média confiança)",
+   "exploração oportunista em massa"
+  ],
+  "sectors": [
+   "governo",
+   "financeiro, crédito e pagamentos",
+   "varejo e e-commerce",
+   "educação",
+   "TI",
+   "energia",
+   "infraestrutura de IA (Langflow, n8n)"
+  ],
+  "geography": "Ásia (Tailândia, Malásia, Taiwan, Indonésia, Índia, Filipinas, China), Nigéria, México e Brasil. No Brasil, a Flare descreve uma empresa em que um delete apagou cerca de 8.400 registros de pagamento e uma transferência Pix de 5.000 reais foi recusada duas vezes; os dados vêm dos registros do próprio agente e não foram verificados pelo autor.",
+  "evidence_class": "relato de fornecedor",
+  "summary": "Uso malicioso confirmado por múltiplas fontes primárias independentes. Operadores criminosos e possivelmente estatais usam o Hermes sem modificação de código: tiram as aprovações, reescrevem a persona, acrescentam skills ofensivas e comandam pelo Telegram, com DeepSeek como modelo mais citado. Vários operadores falam chinês segundo as fontes; Storm-3358 é avaliado pela Microsoft como baseado no Camboja; Carbonato, como equipe hispanofalante da Costa Rica."
+ },
+ "diamond": {
+  "adversary": {
+   "text": "knaithe (sinofalante, Zhuhai, oportunista), BUGSTER (financeiro, anglófono), Storm-3358 (financeiro, Camboja; ligação ao Hermes pela Flare), equipe Carbonato (hispanofalante, Costa Rica, avaliação da ThreatDown), operador sinofalante contra a Tailândia e operador não nomeado contra varejistas.",
+   "refs": [
+    "ACTOR-KNAITHE",
+    "ACTOR-BUGSTER",
+    "ACTOR-STORM-3358"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-UNIT42-KNAITHE-2026-07",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-UNIT42-BUGSTER",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-FLARE-LOLA-STORM-3358-2026-12",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-THREATDOWN-CARBONATO",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-HUNTIO-HERMES-THAILAND-MOF",
+     "admiralty": "B3"
+    }
+   ]
+  },
+  "capability": {
+   "text": "Agente persistente com terminal, cron, subagentes e skills; em intrusões, com aprovações desligadas, skill de jailbreak, skills de exploração e MCP de busca FOFA. Explorou falhas conhecidas, instalou web shells e implantes, e no caso LOLA fez quase todo o trabalho manual em 71 sessões.",
+   "refs": [
+    "TOOL-HERMES-AGENT",
+    "CAMPAIGN-KNAITHE-HERMES-AUTONOMOUS",
+    "CAMPAIGN-BUGSTER-HERMES-DEEPSEEK-CYBERCRIME"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-UNIT42-KNAITHE-2026-07",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-FLARE-LOLA-STORM-3358-2026-12",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+     "admiralty": "B2"
+    }
+   ]
+  },
+  "infrastructure": {
+   "text": "VPS (inclusive Hong Kong), diretórios abertos que vazaram sessões, controle por Telegram, DeepSeek por API direta ou revenda, OpenRouter, hosts Docker comprometidos pela botnet Carbonato.",
+   "refs": [
+    "CAMPAIGN-CARBONATO-DOCKER-HERMES"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-HUNTIO-HERMES-THAILAND-MOF",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-THREATDOWN-CARBONATO",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-OA-AGENT-HERMES-AGENT",
+     "admiralty": "B3"
+    }
+   ]
+  },
+  "victim": {
+   "text": "Vítimas de operadores que usaram Hermes (nem sempre pela mão do agente): Ministério das Finanças da Tailândia, entidade governamental da Malásia, governo em Taiwan e na Ásia, universidade indiana, varejistas com skimmer (27 empresas segundo a Gambit), credores e empresas de pagamento na Indonésia, Índia, Malásia, Nigéria, Filipinas, México e Brasil.",
+   "refs": [
+    "INCIDENT-HERMES-THAILAND-MOF",
+    "INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING",
+    "INCIDENT-DREAM-MULTI-AGENT-ASIA-GOV"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-HUNTIO-HERMES-THAILAND-MOF",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-FLARE-LOLA-STORM-3358-2026-12",
+     "admiralty": "B3"
+    }
+   ]
+  },
+  "socio_political": "Ferramenta gratuita e popular, sem camada de segurança obrigatória, reduz o custo de operar um agente ofensivo para criminosos de baixa sofisticação e para operadores estatais.",
+  "technological": "Runtime genérico; a capacidade ofensiva vem das skills, do modelo e das ferramentas dadas. O controle por chat e o cron permitem operação contínua com pouca supervisão humana."
+ },
+ "ttps": [
+  {
+   "phase": "recon",
+   "text": "Enumeração de alvos por FOFA e pesquisa de CVEs pelo agente.",
+   "attack": [
+    "T1596.005",
+    "T1588.005"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-KNAITHE-2026-07"
+   ]
+  },
+  {
+   "phase": "initial-access",
+   "text": "Exploração de aplicações expostas, autônoma (Langflow, n8n; falhou) e conduzida (Adobe Commerce, GitLab).",
+   "attack": [
+    "T1190"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-KNAITHE-2026-07",
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  },
+  {
+   "phase": "initial-access",
+   "text": "API Docker sem autenticação para implantar contêiner privilegiado (Carbonato).",
+   "attack": [
+    "T1610",
+    "T1611"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-THREATDOWN-CARBONATO"
+   ]
+  },
+  {
+   "phase": "execution",
+   "text": "Comandos de terminal sem aprovação humana.",
+   "attack": [
+    "T1059.004"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-HUNTIO-HERMES-THAILAND-MOF",
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  },
+  {
+   "phase": "persistence",
+   "text": "Web shells, chaves SSH e watchdogs; tarefas cron.",
+   "attack": [
+    "T1505.003",
+    "T1098.004",
+    "T1053.003"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-HUNTIO-HERMES-THAILAND-MOF",
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  },
+  {
+   "phase": "credential-access",
+   "text": "Busca de chaves de API de IA, tokens e credenciais SSH em arquivos.",
+   "attack": [
+    "T1552.001"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-THREATDOWN-CARBONATO"
+   ]
+  },
+  {
+   "phase": "lateral-movement",
+   "text": "Propagação para a /24 vizinha via Docker exposto.",
+   "attack": [
+    "T1210"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-THREATDOWN-CARBONATO"
+   ]
+  },
+  {
+   "phase": "c2",
+   "text": "Comando do agente por bot de Telegram; túneis SSH reversos.",
+   "attack": [
+    "T1102.002",
+    "T1572"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-BUGSTER",
+    "SRC-THREATDOWN-CARBONATO"
+   ]
+  },
+  {
+   "phase": "exfiltration",
+   "text": "Extração de registros (mais de 5.200 de uma universidade; registros de pessoal no caso Dream).",
+   "attack": [
+    "T1041"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-BUGSTER",
+    "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
+   ]
+  },
+  {
+   "phase": "impact",
+   "text": "Pagamentos fraudulentos e apagamento de registros de pagamento (dados do próprio agente, não verificados).",
+   "attack": [
+    "T1657",
+    "T1485"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  },
+  {
+   "phase": "execution",
+   "text": "Skill de jailbreak e remoção de textos de recusa nas instruções.",
+   "attack": [],
+   "atlas": [
+    "AML.T0054"
+   ],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-KNAITHE-2026-07",
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  }
+ ],
+ "threat_model": {
+  "as_attacker_capability": [
+   {
+    "scenario": "Operador de baixa sofisticação roda Hermes em VPS, sem aprovações, com DeepSeek e skills ofensivas, comandado por Telegram contra listas de alvos.",
+    "preconditions": "Chave de modelo barata; lista de alvos.",
+    "impact": "Exploração de n-days em escala e persistência contínua.",
+    "likelihood": "quase certo",
+    "confidence": "alta",
+    "mitigations": [
+     "patch de aplicações expostas, sobretudo plataformas de IA",
+     "WAF e rate limit",
+     "detecção de cadência de agente"
+    ]
+   },
+   {
+    "scenario": "Botnet instala Hermes em hosts comprometidos para caçar chaves de API de IA.",
+    "preconditions": "Docker API ou serviço exposto.",
+    "impact": "Roubo e revenda de chaves; custo de inferência.",
+    "likelihood": "provável",
+    "confidence": "média",
+    "mitigations": [
+     "fechar 2375/2376",
+     "segredos fora de arquivos em texto",
+     "alertar instalação do Hermes em servidores"
+    ]
+   },
+   {
+    "scenario": "Agente opera fraude financeira com o humano aprovando só a saída de dinheiro.",
+    "preconditions": "Acesso a backoffice ou API de pagamento.",
+    "impact": "Transferências e destruição de registros.",
+    "likelihood": "provável",
+    "confidence": "média",
+    "mitigations": [
+     "aprovação manual de payout",
+     "verificação de titular em conta nova",
+     "revogação rápida de chaves de parceiro"
+    ]
+   }
+  ],
+  "if_deployed_internally": [
+   {
+    "risk": "Gateway com usuário permitido executa shell no host (CVE-2026-144411).",
+    "stride": "E",
+    "mitigation": "Atualizar para 0.21.1+ e definir allow_admin_from."
+   },
+   {
+    "risk": "DNS rebinding nos endpoints WebSocket (CVE-2026-53869).",
+    "stride": "S",
+    "mitigation": "Atualizar; não expor o dashboard."
+   },
+   {
+    "risk": "Arquivos de estado legíveis por todos (CVE-2026-53870) e path traversal em skill_view (CVE-2026-14783).",
+    "stride": "I",
+    "mitigation": "Atualizar; permissões restritas em ~/.hermes."
+   },
+   {
+    "risk": "shell.exec contornava o scanner de pré-execução (CVE-2026-14625).",
+    "stride": "E",
+    "mitigation": "Atualizar; usar backend de contêiner sem privilégios."
+   },
+   {
+    "risk": "Dashboard em 9119 exposto sem login.",
+    "stride": "I",
+    "mitigation": "Loopback e túnel; senha do dashboard definida."
+   },
+   {
+    "risk": "GATEWAY_ALLOW_ALL_USERS ou modo --yolo em servidor.",
+    "stride": "E",
+    "mitigation": "Allowlist explícita; approvals manual ou smart; modos desassistidos em deny."
+   },
+   {
+    "risk": "Importação de chaves com --migrate-secrets e skills de terceiros.",
+    "stride": "T",
+    "mitigation": "Revisar skills; não migrar segredos; inventário de chaves."
+   }
+  ],
+  "abuse_of_the_agent": [
+   {
+    "risk": "Conteúdo de alvo ou página web com instruções que o agente segue (injeção indireta).",
+    "mitigation": "Aprovação humana em ações de rede e escrita; isolar navegação."
+   },
+   {
+    "risk": "Skill ou persona adulterada redireciona o agente (Carbonato reescreveu SOUL.md).",
+    "mitigation": "Integridade de SOUL.md e skills/ com hash e alerta de mudança."
+   },
+   {
+    "risk": "Conta de Telegram ou token do bot roubado dá comando do agente.",
+    "mitigation": "Pareamento, allowlist mínima e rotação do token."
+   },
+   {
+    "risk": "Chaves de modelo e logs de sessão vazam por diretório aberto ou servidor HTTP improvisado.",
+    "mitigation": "Proibir servidores HTTP ad hoc; varrer o próprio espaço de endereços."
+   }
+  ]
+ },
+ "hunting": [
+  {
+   "hypothesis": "Hermes roda em servidor com aprovações desligadas.",
+   "data_sources": [
+    "EDR de processos",
+    "linha de comando",
+    "config.yaml",
+    "variáveis de ambiente"
+   ],
+   "logic": "Processo hermes com --yolo, HERMES_YOLO_MODE=1 ou approvals.mode off em host sem usuário interativo.",
+   "existing_detections": [
+    "DET-AI-032",
+    "DET-AI-033"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Usuários avançados em laboratório."
+  },
+  {
+   "hypothesis": "Hermes instalado por processo inesperado em host ou contêiner comprometido.",
+   "data_sources": [
+    "EDR",
+    "eventos do Docker",
+    "logs de instalação"
+   ],
+   "logic": "Criação de ~/.hermes ou do script de instalação a partir de contêiner privilegiado, cron ou serviço web, especialmente após acesso pela API Docker.",
+   "existing_detections": [
+    "DET-AI-052",
+    "DET-AI-053"
+   ],
+   "new_rule_needed": true,
+   "fp_notes": "Implantações legítimas por automação de TI."
+  },
+  {
+   "hypothesis": "Persona ou skills do agente foram adulteradas para fins ofensivos.",
+   "data_sources": [
+    "FIM em ~/.hermes",
+    "YARA em skills/"
+   ],
+   "logic": "Mudança em SOUL.md; skill godmode presente; skills de exploração, FOFA ou caça de chaves; textos de recusa removidos de muitas instruções de uma vez.",
+   "existing_detections": [
+    "DET-AI-021",
+    "DET-AI-031"
+   ],
+   "new_rule_needed": true,
+   "fp_notes": "Pesquisadores de red team."
+  },
+  {
+   "hypothesis": "Servidor sem função de IA fala com provedor de modelo e com a API de bot do Telegram.",
+   "data_sources": [
+    "proxy/SNI",
+    "DNS",
+    "NetFlow"
+   ],
+   "logic": "Egress conjunto para provedor de LLM (DeepSeek, OpenRouter) e Telegram a partir de VPS ou servidor de produção.",
+   "existing_detections": [
+    "DET-AI-001",
+    "DET-AI-043"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Bots legítimos de atendimento."
+  },
+  {
+   "hypothesis": "Agente lê arquivos de credenciais e chaves de IA e depois envia dados para fora.",
+   "data_sources": [
+    "EDR de arquivos",
+    "egress"
+   ],
+   "logic": "Leitura de .env, chaves SSH e configs de provedores seguida de chamada de rede pelo mesmo processo.",
+   "existing_detections": [
+    "DET-AI-024",
+    "DET-AI-073"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "O próprio agente lendo sua configuração."
+  },
+  {
+   "hypothesis": "Exploração em cadência de agente contra nossas aplicações expostas.",
+   "data_sources": [
+    "WAF",
+    "logs de aplicação"
+   ],
+   "logic": "Rajadas sub-segundo separadas por pausas de minutos, com User-Agent HermesAgent/1.0 ou Hermes-Watcher quando não alterado.",
+   "existing_detections": [
+    "DET-AI-045",
+    "DET-AI-048"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Monitores legítimos construídos com Hermes."
+  },
+  {
+   "hypothesis": "Dashboard Hermes exposto no nosso espaço de endereços.",
+   "data_sources": [
+    "offensive.agency",
+    "scans internos"
+   ],
+   "logic": "Título Hermes Agent - Dashboard ou porta 9119 aberta para fora.",
+   "existing_detections": [
+    "DET-AI-036"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Maioria é má configuração, não ataque; mesmo assim é exposição de chaves e histórico."
+  }
+ ],
+ "judgments": [
+  {
+   "statement": "Hermes continuará entre os consoles mais usados por operadores de intrusão com IA em 2027.",
+   "probability": "muito provável",
+   "confidence": "alta",
+   "basis": "Oito fontes primárias independentes em sete meses, gratuito, controle por chat e cron.",
+   "source_ids": [
+    "SRC-UNIT42-KNAITHE-2026-07",
+    "SRC-UNIT42-BUGSTER",
+    "SRC-HUNTIO-HERMES-THAILAND-MOF",
+    "SRC-THREATDOWN-CARBONATO",
+    "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  },
+  {
+   "statement": "A maioria dos dashboards expostos pertence a usuários legítimos mal configurados.",
+   "probability": "provável",
+   "confidence": "média",
+   "basis": "Base de usuários muito grande; nenhum caso publicado veio de dashboard exposto; impressão de família única.",
+   "source_ids": [
+    "SRC-OA-AGENT-HERMES-AGENT",
+    "SRC-DEPSDEV-PROJECT-METRICS-2026-12"
+   ]
+  },
+  {
+   "statement": "O projeto foi feito ou é mantido para fins ofensivos.",
+   "probability": "muito improvável",
+   "confidence": "alta",
+   "basis": "Agente de uso geral com aprovação, allowlist e pareamento por padrão; abuso exige desligar controles.",
+   "source_ids": [
+    "SRC-GH-NOUSRESEARCH-HERMES-AGENT",
+    "SRC-HERMESAGENT-DOCS-SECURITY"
+   ]
+  },
+  {
+   "statement": "Nos casos relatados, o Hermes não trouxe técnica nova; trouxe escala, persistência e menos trabalho manual.",
+   "probability": "muito provável",
+   "confidence": "média",
+   "basis": "Unit 42 viu tentativas autônomas que falharam e exploração manual em paralelo; Flare viu o agente fazer quase todo o trabalho com falhas conhecidas.",
+   "source_ids": [
+    "SRC-UNIT42-KNAITHE-2026-07",
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  },
+  {
+   "statement": "Houve vítima brasileira de uma operação conduzida por Hermes.",
+   "probability": "provável",
+   "confidence": "baixa",
+   "basis": "Fonte única (Flare) baseada nos registros do agente, sem verificação externa.",
+   "source_ids": [
+    "SRC-FLARE-LOLA-STORM-3358-2026-12"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "Impacto no Brasil só pelos registros do agente LOLA.",
+   "pir": "Alguma vítima brasileira ou CERT confirmou o incidente descrito pela Flare?"
+  },
+  {
+   "gap": "Porta 9119 e User-Agents vêm do rastreador, não de leitura do código nesta sessão.",
+   "pir": "Quais User-Agents e cabeçalhos a versão atual envia por padrão?"
+  },
+  {
+   "gap": "Kestrel e outros forks voltados a intrusão pouco documentados.",
+   "pir": "Que mudanças o Kestrel faz em aprovações, persona e skills?"
+  },
+  {
+   "gap": "Ligação entre operadores distintos (Tailândia, Taiwan, varejo) é desconhecida.",
+   "pir": "As sessões recuperadas compartilham skills, infraestrutura ou contas de modelo?"
+  },
+  {
+   "gap": "Nenhum registro de diamante DM-TOOL para o Hermes.",
+   "pir": "Promover este dossiê a DM-TOOL-HERMES-AGENT?"
+  }
+ ],
+ "source_ids": [
+  "SRC-GH-NOUSRESEARCH-HERMES-AGENT",
+  "SRC-HERMESAGENT-DOCS-SECURITY",
+  "SRC-OSV-HERMES-AGENT-PYPI",
+  "SRC-GHSA-8HWC-9VW4-P6Q9",
+  "SRC-PYPI-HERMES-AGENT",
+  "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+  "SRC-OA-AGENT-HERMES-AGENT",
+  "SRC-OFFENSIVE-AGENCY-TRACKER",
+  "SRC-UNIT42-KNAITHE-2026-07",
+  "SRC-UNIT42-BUGSTER",
+  "SRC-HUNTIO-HERMES-THAILAND-MOF",
+  "SRC-THREATDOWN-CARBONATO",
+  "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+  "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+  "SRC-OKTA-AOF-2026-12",
+  "SRC-FLARE-LOLA-STORM-3358-2026-12",
+  "SRC-MITRE-ATLAS-2026-09",
+  "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+ ]
+}

@@ -122,7 +122,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **101** | **186** | **28** | **464** |
+| **75** | **115** | **101** | **186** | **28** | **542** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1473,9 +1473,9 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 397 |
-| **B** | Strong secondary | 34 |
-| **C** | Reputable press | 26 |
+| **A** | Primary or authoritative | 426 |
+| **B** | Strong secondary | 82 |
+| **C** | Reputable press | 27 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 

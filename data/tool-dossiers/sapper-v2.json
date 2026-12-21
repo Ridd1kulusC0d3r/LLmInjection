@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "slug": "sapper-v2",
+    "name": "sapper-v2",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: kit de competição que coordena sessões de agentes de código",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/sapper-v2. Fila: RQ-OA-20261202-18."
+  },
+  "bluf_pt": "sapper-v2 é um kit de templates, scripts e uma skill que fazem várias sessões de agentes de código (Claude Code, Codex, DeepSeek e outros) trabalharem juntas sobre um grafo compartilhado de fatos do engajamento. O autor relata ter vencido a eliminatória de uma competição de ataque automatizado com oito horas sem supervisão. Não tem assinatura própria no alvo; o rastreador vê apenas o painel do grafo. Não há evidência de uso malicioso.",
+  "bluf_en": "sapper-v2 is a kit of templates, scripts and a skill that makes several coding-agent sessions (Claude Code, Codex, DeepSeek and others) work together over a shared engagement-fact graph. Its author reports winning an automated-attack contest qualifier with eight hours unattended. It has no target-side signature; the tracker only sees the graph board. No evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/N1nEmAn/sapper-v2",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT (com DISCLAIMER)",
+    "language": [
+      "Shell",
+      "Python"
+    ],
+    "first_seen": "2026",
+    "last_activity": "2026",
+    "maintainer": "N1nEmAn (VarFusion Lab)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [],
+    "ecosystem": [
+      {
+        "kind": "skill",
+        "name": "docker/commander/SKILL.md (doutrina do comandante)",
+        "note": "skill para agente de código"
+      },
+      {
+        "kind": "image",
+        "name": "sapper:latest (build local) e tarball de imagem",
+        "note": "sem registro público verificado"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "8 forks atualizados entre os 100 mais estrelados",
+        "where": "GitHub (via rastreador)",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "signal": "Autor relata vitória em eliminatória de competição de ataque automatizado",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-REPO-SAPPER-V2"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "comandante e batedores (sessões de agentes de código)",
+      "grafo de engajamento compartilhado",
+      "painel web do grafo",
+      "watchdog de orçamento/prazo"
+    ],
+    "models_providers": [
+      "GLM-5.3",
+      "DeepSeek V4.1 Flash",
+      "Claude Sonnet",
+      "qualquer modelo via gateway compatível"
+    ],
+    "agent_design": "swarm hierárquico: modelos fortes decidem, modelos leves exploram",
+    "tool_surface": [
+      "nuclei, nmap, sqlmap e outras ferramentas padrão"
+    ],
+    "default_ports": [
+      "2333 (painel observado)"
+    ],
+    "auth_model": "Não documentado para o painel",
+    "deployment": [
+      "Docker"
+    ],
+    "notes": "Pool de chaves de modelo por variáveis de ambiente."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "sapper / engagement graph",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "SAPPER_MODEL, SAPPER_KEY_POOL, ANTHROPIC_BASE_URL",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-REPO-SAPPER-V2"
+      ]
+    }
+  ],
+  "exposure_notes": "Títulos genéricos ('sapper', 'engagement graph'): match provável, risco de falso positivo alto. Um painel exposto mostra um ataque em curso ou passado, não quem o fez.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso; contexto de CTF e competição."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Coordenação de várias sessões de agentes de código com memória comum de fatos.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-SAPPER-V2",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Painel do grafo (porta 2333 observada) e gateways de modelo.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": "Sem marca própria; tráfego é das ferramentas padrão, em paralelo."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura paralela por várias sessões",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de serviços web de desafios",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Kit reaproveitado fora de competição para ataque não supervisionado por horas",
+        "preconditions": "Chaves de modelo, alvos",
+        "impact": "Sondagem persistente de longa duração",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "DET-AI-049 e assinaturas de scanners"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Várias fontes disparam assinaturas padrão de nuclei/sqlmap em paralelo contra o mesmo alvo por horas.",
+      "data_sources": [
+        "logs web/WAF",
+        "IDS"
+      ],
+      "logic": "Agrupar assinaturas de scanners por alvo e janela; destacar sessões longas com várias origens coordenadas.",
+      "existing_detections": [
+        "DET-AI-048",
+        "DET-AI-049"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Scanners comerciais e programas de bug bounty."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "sapper-v2 deixa pouco sinal próprio no alvo.",
+      "probability": "quase certo",
+      "confidence": "média",
+      "basis": "Rastreador e README.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-SAPPER-V2"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Competição citada não verificada",
+      "pir": "Qual competição e qual resultado oficial?"
+    },
+    {
+      "gap": "Sem métricas do repositório",
+      "pir": "Adoção real fora de CTF?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-REPO-SAPPER-V2"
+  ]
+}

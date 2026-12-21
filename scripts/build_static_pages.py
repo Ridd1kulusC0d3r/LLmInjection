@@ -61,7 +61,7 @@ class Pages:
 
 def page(title: str, body: str, path: str, desc: str) -> str:
     nav = " ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in [
-        ("index.html", "Índice"), ("hub.html", "Frameworks ofensivos"), ("exposure.html", "Exposição"),
+        ("index.html", "Índice"), ("hub.html", "Frameworks ofensivos"), ("exposure.html", "Exposição"), ("dossiers.html", "Dossiês"),
         ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"),
         ("../", "Explorer interativo")])
     return f"""<!doctype html>
@@ -139,7 +139,9 @@ def exposure(p: Pages) -> str:
            table(["Agente", "Ativos", "Confirmados", "Prováveis", "Novos", "Histórico", "Porta principal", "Países (top 5)", "Registro"],
                  [[f'<a href="{esc(a["tracker_url"])}">{esc(a["name"])}</a>', esc(a["active"]), esc(a["confirmed"]), esc(a["probable"]), esc(a["new"]),
                    esc(a["all_time"]), esc(a.get("main_port", "")), esc(", ".join(f"{c} {n}" for c, n in a.get("countries", [])[:5])),
-                   f"<code>{esc(a['tool_id'])}</code>" if a.get("tool_id") else "–"] for a in e["agents"]]),
+                   (f"<code>{esc(a['tool_id'])}</code>" if a.get("tool_id") else "–")
+                   + (f' · <a href="dossier-{esc(a["slug"])}.html">dossiê</a>' if (ROOT / "data" / "tool-dossiers" / f"{a['slug']}.json").exists() else "")]
+                  for a in e["agents"]]),
            "<h2>Por país</h2>", table(["País", "IPs ativos"], [[esc(c), esc(n)] for c, n in e["countries"]]),
            "<h2>América Latina</h2>", f"<p>Total: {esc(e['latam']['total'])}</p>",
            table(["País", "IPs", "Agentes"], [[esc(c), esc(n), esc(", ".join(f"{k} {v}" for k, v in e["latam"]["by_agent"].get(c, {}).items()))]
@@ -246,8 +248,10 @@ def build(out: Path) -> list[str]:
     idx += "<h2>Outros projetos</h2><ul>" + "".join(
         f'<li><a href="{esc(r["site"] or r["repo"])}">{esc(r["name"])}</a> <span class="mut">— {esc(r["desc_pt"])}</span>'
         + (f' (<a href="{esc(r["repo"])}">GitHub</a>)' if r["site"] and r["repo"] else "") + "</li>" for r in rel) + "</ul>"
+    idx += '<p><a href="dossiers.html">Dossiês por ferramenta</a> <span class="mut">— um dossiê de inteligência por framework ofensivo agêntico.</span></p>'
     (d / "index.html").write_text(page("Índice estático", idx, "index.html", "Versões estáticas das abas do Explorer."), encoding="utf-8")
-    urls = [SITE, SITE + "static/index.html", *(SITE + "static/" + n for n, *_ in PAGES)]
+    urls = [SITE, SITE + "static/index.html", *(SITE + "static/" + n for n, *_ in PAGES), SITE + "static/dossiers.html",
+            *(SITE + f"static/dossier-{x.stem}.html" for x in sorted((ROOT / "data" / "tool-dossiers").glob("*.json")))]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")

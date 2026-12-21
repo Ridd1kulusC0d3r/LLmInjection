@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "slug": "aida",
+    "name": "AIDA (AI-Driven Security Assessment)",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: plataforma MCP que transforma um agente de código em pentester",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e docker-compose.yml lidos como texto em 2026-12-21. A entrada RQ-OA-20261202-08 cita Codex/Kimi/Qwen; a v1.2.0 removeu esses lançadores e usa só Claude Code. Nada executado."
+  },
+  "bluf_pt": "AIDA não é um agente próprio: é um servidor MCP, um prompt, um container de ferramentas e um caderno de engajamento que fazem o Claude Code atuar como pentester autônomo, com subagentes paralelos, shell, Python e cliente HTTP com injeção de credenciais. Para defensores, o ponto central é que o tráfego ao alvo não tem marca própria, só as assinaturas padrão das ferramentas embrulhadas, e que o alerta de escopo apenas avisa e não bloqueia. Desde a v1.2.0 (16/12/2026) o painel é servido em HTTPS em todas as interfaces na porta 31337, embora o README diga para não expô-lo. Não há evidência de uso malicioso; o README lista CVEs reais atribuídos ao uso da ferramenta.",
+  "bluf_en": "AIDA is not an agent of its own: it is an MCP server, a prompt, a tool container and an engagement notebook that make Claude Code act as an autonomous pentester, with parallel sub-agents, shell, Python and an HTTP client with credential injection. For defenders, the key point is that target traffic carries no marker of its own, only the default signatures of wrapped tools, and the scope alert warns but does not block. Since v1.2.0 (2026-12-16) the dashboard is served over HTTPS on all interfaces on port 31337, although the README says not to expose it. There is no evidence of malicious use; the README lists real CVEs credited to using the tool.",
+  "identity": {
+    "aliases": [
+      "AIDA"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/Vasco0x4/AIDA",
+        "kind": "repo"
+      },
+      {
+        "url": "vasco0x4/aida-backend, aida-frontend, aida-pentest",
+        "kind": "image"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Python",
+      "JavaScript"
+    ],
+    "first_seen": "2026-01",
+    "last_activity": "2026-12-16",
+    "maintainer": "Vasco0x4 (GitHub)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "API do GitHub bloqueada; visibilidade não mede prevalência"
+    },
+    "timeline": [
+      {
+        "date": "2026-01",
+        "event": "Primeira versão segundo o rastreador",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Entra no rastreador offensive.agency (RQ-OA-20261202-08)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "event": "v1.2.0: Claude Code por container, gateway LLM, Caddy HTTPS em 31337 em todas as interfaces, remoção de Codex/Kimi/Qwen",
+        "source_ids": [
+          "SRC-GH-AIDA",
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "servidor MCP AIDA (execute, scan, http_request, python_exec, credentials_add, add_card...)",
+        "note": "clientes MCP externos removidos na v1.2.0"
+      },
+      {
+        "kind": "image",
+        "name": "aida-pentest (~2 GB) com Claude Code",
+        "note": "um container por avaliação"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "README atribui CVEs reais (ex.: Kestra RCE crítico) ao uso de Claude + AIDA",
+        "where": "README",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-GH-AIDA"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "Caddy (HTTPS 31337)",
+      "backend API (8000 em loopback)",
+      "frontend",
+      "PostgreSQL sem rede",
+      "aida-runner (único com socket Docker)",
+      "docker proxy com allowlist",
+      "container aida-pentest por avaliação",
+      "gateway LLM"
+    ],
+    "models_providers": [
+      "Anthropic (recomendado)",
+      "OpenRouter",
+      "DeepInfra (GLM, Kimi, DeepSeek; experimental)",
+      "endpoint compatível com Anthropic (LiteLLM, Bedrock, Vertex)"
+    ],
+    "agent_design": "Claude Code como agente líder que divide missões e roda subagentes workers em paralelo; caderno persistente de achados",
+    "tool_surface": [
+      "execute (shell no container)",
+      "scan (nmap, gobuster, ffuf, nikto, dirb)",
+      "subdomain_enum",
+      "ssl_analysis",
+      "tech_detection",
+      "python_exec",
+      "http_request com placeholders de credencial",
+      "chatbot_send (red team de LLM)",
+      "WebSearch"
+    ],
+    "default_ports": [
+      "31337/tcp (HTTPS, todas as interfaces na v1.2.0)",
+      "8000/tcp (loopback)"
+    ],
+    "auth_model": "Conta admin criada com código de setup exibido no terminal; JWT e papéis admin/usuário desde v1.1.0; aida run no host local entra sem senha (AIDA_NO_LOCAL_AUTH=1 desliga). Chave do provedor fica no gateway, não no container.",
+    "deployment": [
+      "install.sh (curl|bash)",
+      "docker compose"
+    ],
+    "notes": "Claude Code roda no container sem prompts de permissão salvo se o operador ligar; alerta fora de escopo não bloqueia."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "AIDA - AI-Driven Security Assessment",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 d4be6f9e5330cbc5606bd101256e94fa",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "'AIDA API' em resposta JSON",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "31337/tcp",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-AIDA"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "chave de API com prefixo aida_sk_ em Authorization",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "aida_backend, aida_frontend, aida_postgres, aida_docker_proxy, aida_caddy, aida-pentest",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.aida/ (workspaces/, mcp-config.json)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "python-requests, curl, WhatWeb, gobuster, ffuf (padrões das ferramentas; fracos sozinhos)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "aida run | aida doctor; sessões tmux de Claude Code",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-AIDA"
+      ]
+    }
+  ],
+  "exposure_notes": "Três famílias (título, favicon, strings da API), então tudo é confirmed. Até v1.1 o painel ficava em loopback: instâncias expostas foram expostas pelos operadores. A v1.2.0 passou a escutar em todas as interfaces, o que pode aumentar a contagem sem aumento de uso. Concentração em poucos hosters pequenos não diz nada sobre intenção.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso. Uso declarado: pentest web/API, red team de chatbots e pesquisa de vulnerabilidades com divulgação responsável."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado; sem evidência de uso malicioso.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Agente de código com shell, Python, HTTP e scanners padrão, em subagentes paralelos.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AIDA",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Painel em 31337 em VPS pequenos; LLM via gateway (Anthropic, OpenRouter, DeepInfra).",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Não observado.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Exemplo do padrão 'MCP como plano de controle' sobre agentes comerciais.",
+    "technological": "Sem assinatura própria no tráfego; o rastro está no provedor de LLM e no host do operador."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Subdomínios, TLS, tecnologia e varredura com ferramentas padrão.",
+      "attack": [
+        "T1595.002",
+        "T1590.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AIDA"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração web/API com scripts Python gerados na hora.",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AIDA"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Credenciais coletadas guardadas e reinjetadas automaticamente em requisições.",
+      "attack": [
+        "T1078"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AIDA"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Comandos e Python no container de avaliação.",
+      "attack": [
+        "T1059.004",
+        "T1059.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AIDA"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Sondagem de chatbots alvo por prompt injection e vazamento de dados.",
+      "attack": [],
+      "atlas": [
+        "AML.T0051"
+      ],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AIDA"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador ignora o alerta de escopo e deixa subagentes atacarem hosts adjacentes.",
+        "preconditions": "chave de LLM, alvo web",
+        "impact": "exploração de aplicações sem assinatura de ferramenta",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "detecção comportamental de cadência (DET-AI-049)",
+          "WAF",
+          "patch"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Painel em 31337 em todas as interfaces desde v1.2.0",
+        "stride": "S",
+        "mitigation": "AIDA_BIND=127.0.0.1 ou firewall; VPN"
+      },
+      {
+        "risk": "aida run sem senha no host local",
+        "stride": "E",
+        "mitigation": "AIDA_NO_LOCAL_AUTH=1 em hosts compartilhados"
+      },
+      {
+        "risk": "Credenciais de alvo e achados no PostgreSQL e em ~/.aida",
+        "stride": "I",
+        "mitigation": "cifrar disco e limitar acesso"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Claude Code sem prompts de permissão executa instruções vindas do alvo",
+        "mitigation": "ligar aprovações; container sem rede além do escopo; DET-AI-032, DET-AI-063"
+      },
+      {
+        "risk": "Escopo só avisa, não bloqueia",
+        "mitigation": "allowlist de egress por avaliação fora do modelo"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um host interno roda AIDA.",
+      "data_sources": [
+        "EDR",
+        "inventário de containers",
+        "inventário de portas"
+      ],
+      "logic": "Containers aida_* ou aida-pentest, diretório ~/.aida, listener 31337 com título AIDA.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pentest sancionado."
+    },
+    {
+      "hypothesis": "Sequência curl seguida de WhatWeb e scanners da mesma origem, com pausas de segundos e sem carregar recursos de página.",
+      "data_sources": [
+        "logs web",
+        "WAF"
+      ],
+      "logic": "Agrupar por origem; exigir combinação de user agents de ferramenta em janela curta.",
+      "existing_detections": [
+        "DET-AI-048",
+        "DET-AI-049"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Scanners comuns geram o mesmo padrão; baixa especificidade."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Não há uso malicioso documentado de AIDA em fontes públicas consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Só rastreador e README; nada em relatórios de fornecedor ou governo.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-AIDA"
+      ]
+    },
+    {
+      "statement": "Detecção de AIDA no lado do alvo só funciona por comportamento, não por assinatura.",
+      "probability": "muito provável",
+      "confidence": "alta",
+      "basis": "Ferramenta não adiciona marcador próprio ao tráfego.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-AIDA"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Adoção após v1.2.0",
+      "pir": "A escuta em todas as interfaces aumentou as exposições?"
+    },
+    {
+      "gap": "Uso indevido via gateway",
+      "pir": "Provedores de LLM veem padrões de uso de AIDA contra alvos não autorizados?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-AIDA",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

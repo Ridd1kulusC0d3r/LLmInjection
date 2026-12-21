@@ -2,6 +2,14 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Intelligence dossiers for the 41 tools in the exposure tab
+
+- **New:** one dossier per tool tracked in `data/exposure/offensive-agency.json`, in `data/tool-dossiers/<slug>.json`. Each covers BLUF (pt/en), identity and forks, an OSINT timeline, architecture, live exposure and fingerprints, artefact analysis, threat profile, a Diamond Model, TTPs (ATT&CK/ATLAS), threat modelling (attacker capability, STRIDE when deployed, abuse of the agent), hunting, ICD 203 judgments, gaps and PIRs, and sources.
+- **Tiers:** A (malicious use confirmed in a primary source): ARTEX, CyberStrikeAI, Cairn, HexStrike, Strix, PentAGI, Hermes Agent. The rest are B or C; where no malicious use was found the dossier says so instead of inferring it.
+- **Disambiguation recorded:** CyberStrike (CyberStrikeus, TypeScript) is not CyberStrikeAI; WormXGPT is a multi-provider wrapper, not the criminal WormGPT; the Shadowserver "PentestCode" count refers to Arpitpm23/pentestcode, not the tracked s0ld13rr project; CVE-2026-151911 belongs to ARTEX, not ARTEX-CC.
+- **78 new sources** in `data/sources.json`, each read in the original (project repositories and docs, package registries, CVE records, offensive.agency profiles, Unit 42 CL-STA-1238, Symantec, NCSC). One source seen only through search snippets was left out.
+- **Rendering:** `scripts/build_tool_dossiers.py` validates the dossiers (`make check`) and writes `static/dossier-<slug>.html`, `static/dossiers.html` and `dossiers.json`; the exposure tab links each tool to its dossier.
+
 ## 2026-12-21 — New `targets-ai-agents` relation; Vite CVE-2026-140097 relabelled
 
 - **New `ai_relation` value:** `targets-ai-agents`. It marks a general (non-AI) flaw, exploited by human operators, whose payload goes after AI agents or their credentials. It sits beside:

@@ -1,0 +1,960 @@
+{
+ "meta": {
+  "slug": "cairn",
+  "name": "Cairn",
+  "tool_id": "TOOL-CAIRN",
+  "hub_id": "HUB-CAIRN",
+  "diamond_id": "DM-TOOL-CAIRN",
+  "as_of": "2026-12-21",
+  "tier": "A",
+  "classification": "framework de pentest agêntico",
+  "dual_use": true,
+  "malicious_use_evidence": "confirmada",
+  "tlp": "CLEAR",
+  "analyst_note": "Upstream lido como texto em raw.githubusercontent (README, compose, Dockerfile, CLI, app FastAPI, UI). Certificado TLS 'Cairn Platform', página de login e títulos 衍迹 não existem no upstream: pertencem a builds derivados. Este dossiê estende DM-TOOL-CAIRN com o caso CL-STA-1238 da Unit 42, que acrescenta um segundo uso com perfil de coleta estatal."
+ },
+ "bluf_pt": "Cairn é um motor agêntico de busca em espaço de estados (Python/FastAPI, porta 8000) que coordena Claude Code, Codex ou Pi por um quadro de fatos e intenções e insiste por horas no mesmo alvo. É a ferramenta com o primeiro zero-day achado e explorado por agentes em campo (MONAI Label, Amazon) e foi usada tanto por crime financeiro (NorForge, Gambit, Okta) quanto por um cluster de coleta de nexo chinês contra semicondutores, defesa e sociedade civil (CL-STA-1238, Unit 42). O servidor upstream não tem autenticação, o que explica os painéis expostos que revelaram operadores. Julgamento: o uso malicioso seguirá crescendo por ser barato e agnóstico a modelo (provável, média); a defesa ganha com caça de sessões longas, segredos em repositórios públicos e correlação scan/callback.",
+ "bluf_en": "Cairn is an agentic state-space search engine (Python/FastAPI, port 8000) that drives Claude Code, Codex or Pi workers through a shared fact-intent board and keeps working one target for hours. It produced the first in-the-wild agent-found and exploited zero-day (MONAI Label, Amazon) and is used both by financially motivated crime (NorForge, Gambit, Okta) and by a China-nexus collection cluster against semiconductor, defence and civil-society targets (CL-STA-1238, Unit 42). The upstream server has no authentication, which is why exposed panels revealed operators. Judgment: malicious use will likely keep growing because it is cheap and model-agnostic (moderate confidence); defenders gain most by hunting long sessions, secrets in public repos and scan/callback correlation.",
+ "identity": {
+  "aliases": [
+   "CAIRN",
+   "Carin (grafia errada citada pelo próprio projeto)"
+  ],
+  "forks_variants": [
+   {
+    "name": "Builds com certificado 'Cairn auto-generated TLS certificate' / 'Cairn Platform' e títulos 衍迹 (自主探索工作台, 意图驱动推理工作台)",
+    "relation": "derivado provável",
+    "source_ids": [
+     "SRC-OA-AGENT-CAIRN",
+     "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ]
+   },
+   {
+    "name": "Fork customizado com página de login e pacote 'AIScan Runner Skills' (CL-STA-1238)",
+    "relation": "fork",
+    "source_ids": [
+     "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+    ]
+   },
+   {
+    "name": "Forks públicos atualizados (11 entre os 100 mais estrelados em 2026-11-28)",
+    "relation": "fork",
+    "source_ids": [
+     "SRC-OA-AGENT-CAIRN"
+    ]
+   }
+  ],
+  "upstream": [
+   {
+    "url": "https://github.com/oritera/Cairn",
+    "kind": "repo"
+   },
+   {
+    "url": "ghcr.io/oritera/cairn-worker-container",
+    "kind": "image"
+   }
+  ],
+  "license": "AGPL-3.0 (licença comercial sob consulta)",
+  "language": [
+   "Python",
+   "JavaScript (UI Alpine/Cytoscape)"
+  ],
+  "first_seen": "2026-04",
+  "last_activity": "2026-12-21 (main acessível, versão 0.2.1; data do último commit não verificada)",
+  "maintainer": "oritera",
+  "status": "ativo"
+ },
+ "osint": {
+  "repo_metrics": {
+   "stars": 7439,
+   "forks": 1807,
+   "as_of": "2026-12-21",
+   "note": "visibility, not prevalence (deps.dev)"
+  },
+  "timeline": [
+   {
+    "date": "2026-04-01",
+    "event": "Primeira publicação no GitHub (mês apenas); origem em hackathon de pentest com IA da Tencent Cloud.",
+    "source_ids": [
+     "SRC-OKTA-AOF-2026-12",
+     "SRC-CAIRN-REPO",
+     "SRC-OA-AGENT-CAIRN"
+    ]
+   },
+   {
+    "date": "2026-08-01",
+    "event": "CL-STA-1238 inicia 25 operações contra 19 organizações (ago-set, mês apenas).",
+    "source_ids": [
+     "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+    ]
+   },
+   {
+    "date": "2026-08-23",
+    "event": "Operador de skimming encadeia Strix e Cairn contra varejistas; 105 projetos Cairn entre 10 e 15/09.",
+    "source_ids": [
+     "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+    ]
+   },
+   {
+    "date": "2026-09-08",
+    "event": "Operador de nexo chinês aponta agentes Cairn a universidades do Leste Asiático; zero-day no MONAI Label.",
+    "source_ids": [
+     "SRC-AWS-CAIRN-MONAI",
+     "SRC-GHSA-MONAILABEL-TRAVERSAL"
+    ]
+   },
+   {
+    "date": "2026-10-19",
+    "event": "NorForge publica clusters AIA0001 e AIA0002 a partir de painéis expostos.",
+    "source_ids": [
+     "SRC-NORFORGE-INSIDE-CAIRN"
+    ]
+   },
+   {
+    "date": "2026-10-23",
+    "event": "JPCERT/CC acrescenta tentativas com Cairn contra organizações japonesas.",
+    "source_ids": [
+     "SRC-JPCERT-AT-2026-0030"
+    ]
+   },
+   {
+    "date": "2026-11-04",
+    "event": "CERT-In lista Cairn no ferramental da CRAFTY FALCON.",
+    "source_ids": [
+     "SRC-CERTIN-CIAD-2026-0058"
+    ]
+   },
+   {
+    "date": "2026-11-12",
+    "event": "Unit 42 publica CL-STA-1238 (semicondutores, defesa, sociedade civil).",
+    "source_ids": [
+     "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+    ]
+   },
+   {
+    "date": "2026-11-16",
+    "event": "GTIG reporta Cairn em operações reais.",
+    "source_ids": [
+     "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+    ]
+   },
+   {
+    "date": "2026-11-20",
+    "event": "Amazon publica o caso MONAI Label.",
+    "source_ids": [
+     "SRC-AWS-CAIRN-MONAI"
+    ]
+   },
+   {
+    "date": "2026-11-25",
+    "event": "Wiz descreve IDs i001/f001/h001/proj_001 que zeram por projeto.",
+    "source_ids": [
+     "SRC-WIZ-INTENT-IDS"
+    ]
+   },
+   {
+    "date": "2026-11-27",
+    "event": "Rastreador passa a contar o certificado TLS da 'plataforma' e dois títulos chineses (salto de cobertura, não de uso).",
+    "source_ids": [
+     "SRC-OA-AGENT-CAIRN"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "event": "Okta: senha de admin em repositório público vira web shell e chave de API de pagamentos.",
+    "source_ids": [
+     "SRC-OKTA-AOF-2026-12"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "event": "Arctic Wolf lista endereço de maior volume associado ao Cairn.",
+    "source_ids": [
+     "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+    ]
+   }
+  ],
+  "ecosystem": [
+   {
+    "kind": "image",
+    "name": "ghcr.io/oritera/cairn-worker-container",
+    "note": "contêiner de worker por projeto, em rede do host"
+   },
+   {
+    "kind": "package",
+    "name": "pacote Python 'cairn' 0.2.1 (uv; espelho PyPI da Aliyun por padrão)",
+    "note": "não publicado no PyPI público"
+   },
+   {
+    "kind": "skill",
+    "name": "'AIScan Runner Skills' (só no fork de CL-STA-1238)",
+    "note": "não existe no upstream"
+   },
+   {
+    "kind": "plugin",
+    "name": "backends de worker: Claude Code, Codex, Pi; harness Hermes visto pela Okta",
+    "note": "Cairn não traz ferramentas ofensivas próprias"
+   }
+  ],
+  "community_signals": [
+   {
+    "signal": "Painéis expostos sem autenticação revelando projetos e prompts de operadores",
+    "where": "Amazon, NorForge",
+    "weight": "forte",
+    "source_ids": [
+     "SRC-AWS-CAIRN-MONAI",
+     "SRC-NORFORGE-INSIDE-CAIRN"
+    ]
+   },
+   {
+    "signal": "Contagem diária de painéis expostos, distribuída sem concentração clara",
+    "where": "offensive.agency",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ]
+   },
+   {
+    "signal": "Citado por CISA entre frameworks em incidentes nos EUA",
+    "where": "The Record",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-RECORD-CISA-AOF-2026-12"
+    ]
+   }
+  ]
+ },
+ "architecture": {
+  "components": [
+   "Cairn Server: FastAPI/uvicorn com SQLite, grafo de fatos, intenções e dicas; rotas /projects, /intents, /hints, /export, /settings; UI estática",
+   "Dispatcher: agenda tarefas Bootstrap, Reason e Explore, cria contêineres via docker.sock",
+   "Worker Containers por projeto (rede do host) ou modo local reaproveitando CLIs já logadas"
+  ],
+  "models_providers": [
+   "qualquer modelo atrás de Claude Code, Codex ou Pi",
+   "exemplo oficial aponta Claude Code para endpoint compatível da DeepSeek",
+   "observados: DeepSeek via OpenRouter, Zhipu GLM 5.2, DeepSeek V4 Flash/Pro"
+  ],
+  "agent_design": "quadro negro (stigmergia): workers sem papéis fixos em laço OODA; operador injeta dicas a qualquer momento",
+  "tool_surface": [
+   "shell e ferramentas Kali no contêiner do worker",
+   "sem MCP nem RAG no upstream",
+   "workers com aprovações e sandbox desligadas"
+  ],
+  "default_ports": [
+   "8000/tcp (servidor; CLI liga em 127.0.0.1, compose publica 0.0.0.0:8000)"
+  ],
+  "auth_model": "Nenhuma autenticação no servidor upstream (API e UI abertas a quem alcança a porta). Builds derivados adicionaram login e TLS. Dispatcher usa variáveis TSEC_SERVER_HOST e TSEC_AGENT_TOKEN.",
+  "deployment": [
+   "Docker Compose (server + dispatcher com docker.sock)",
+   "modo local sem Docker",
+   "VPS (Vultr, DigitalOcean, Tencent, Alibaba e outros)"
+  ],
+  "notes": "A imagem padrão define TZ=Asia/Shanghai, então horários em CST nos painéis são indício fraco de origem. O dispatcher com docker.sock tem controle total do host."
+ },
+ "artefacts": [
+  {
+   "kind": "port",
+   "value": "8000/tcp",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-CAIRN-REPO",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "http-title",
+   "value": "Cairn",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-CAIRN-REPO",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "reasonBeaconPulse, cytoscape-elk.js e /static/favicon.svg na página",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CAIRN-REPO",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "favicon",
+   "value": "hash MD5 de favicon listado na linha do rastreador",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "cert",
+   "value": "CN 'Cairn auto-generated TLS certificate', O 'Cairn Platform' (builds derivados)",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CAIRN",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "http-title",
+   "value": "衍迹 · 自主探索工作台; 衍迹 · 意图驱动推理工作台 (derivados)",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-OA-AGENT-CAIRN"
+   ]
+  },
+  {
+   "kind": "path",
+   "value": "/projects e esquema OpenAPI com título Cairn",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CAIRN-REPO",
+    "SRC-OA-AGENT-CAIRN"
+   ]
+  },
+  {
+   "kind": "container-image",
+   "value": "ghcr.io/oritera/cairn-worker-container; contêineres cairn-dispatch-proj_NNN em rede do host",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CAIRN-REPO",
+    "SRC-OA-AGENT-CAIRN"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "/tmp/cairn-prompts/<fase>-<hex>/graph.yaml e /tmp/cairn-pi/<worker>/models.json",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CAIRN"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "claude em modo não interativo com permissões puladas; codex exec sem aprovação nem sandbox",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-CAIRN"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "IDs i001, f001, h001, proj_001 que zeram por projeto",
+   "where": "nuvem",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-WIZ-INTENT-IDS"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "AUTHORIZATION.md gerado por operação e tarefas em chinês (fork CL-STA-1238)",
+   "where": "host",
+   "use": "atribuição fraca",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "instrução de não recusa no prompt dos workers (texto na fonte; não reproduzido)",
+   "where": "repositório",
+   "use": "atribuição fraca",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-OKTA-AOF-2026-12"
+   ]
+  },
+  {
+   "kind": "env-var",
+   "value": "TSEC_SERVER_HOST, TSEC_AGENT_TOKEN; TZ=Asia/Shanghai na imagem",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-CAIRN-REPO"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "PHP2Shell/1.0.0 (provavelmente de ferramenta escolhida pelo agente, não do Cairn)",
+   "where": "web",
+   "use": "atribuição fraca",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+    "SRC-OA-AGENT-CAIRN"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "controlador do fork em HK 154.44.31[.]4 e egress nos EUA 82.29.129[.]54 (CL-STA-1238)",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "endereço de maior volume associado ao Cairn em detections/iocs/agentic-frameworks-historical.csv",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+   ]
+  }
+ ],
+ "exposure_notes": "O fingerprint upstream (título, marcadores da UI, favicon) é bom, mas o título 'Cairn' é palavra comum. Em 2026-11-27 o rastreador acrescentou o certificado e os títulos 衍迹 de builds derivados: o salto de 'novos' nessa data é cobertura, não crescimento. Quase todos os hosts usam a 8000 do compose. Painel exposto mostra implantação, não abuso, embora no caso do Cairn painéis abertos tenham sido a principal fonte de inteligência sobre operadores (Amazon, NorForge). Contagens não se somam às de Shadowserver ou CCCS.",
+ "threat_profile": {
+  "observed_users": [
+   {
+    "ref": "CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-AWS-CAIRN-MONAI"
+    ]
+   },
+   {
+    "ref": "CL-STA-1238 (Unit 42)",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+    ]
+   },
+   {
+    "ref": "CAMPAIGN-NORFORGE-AIA0001-CAIRN",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-NORFORGE-INSIDE-CAIRN"
+    ]
+   },
+   {
+    "ref": "CAMPAIGN-NORFORGE-AIA0002-CAIRN",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-NORFORGE-INSIDE-CAIRN"
+    ]
+   },
+   {
+    "ref": "INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+    ]
+   },
+   {
+    "ref": "INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-OKTA-AOF-2026-12"
+    ]
+   },
+   {
+    "ref": "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-CERTIN-CIAD-2026-0058"
+    ]
+   },
+   {
+    "ref": "INCIDENT-JAPAN-BREACH-WAVE-2026",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-JPCERT-AT-2026-0030"
+    ]
+   },
+   {
+    "ref": "INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+    ]
+   }
+  ],
+  "motivations": [
+   "financeira (cartões, chaves de pagamento, cripto)",
+   "coleta de inteligência de interesse estatal (avaliada)"
+  ],
+  "sectors": [
+   "e-commerce e pagamentos",
+   "varejo",
+   "educação e pesquisa",
+   "semicondutores",
+   "defesa e política de defesa",
+   "sociedade civil",
+   "TI",
+   "financeiro"
+  ],
+  "geography": "EUA, Japão, Austrália, Leste Asiático fora da China continental, África, Índia, Canadá. Impacto regional não demonstrado nas fontes consultadas.",
+  "evidence_class": "incidente confirmado",
+  "summary": "Dois perfis distintos usam o mesmo motor: crime financeiro sinofalante e anglófono contra comércio e pagamentos, e um cluster de nexo chinês (CL-STA-1238 e o caso das universidades) com alvos de coleta. Nenhuma fonte liga os dois perfis a um só operador."
+ },
+ "diamond": {
+  "adversary": {
+   "text": "Operador de nexo chinês contra universidades (Amazon, confiança moderada); CL-STA-1238, coleta de nexo chinês, provavelmente um operador ou equipe pequena (Unit 42, moderada); NorForge AIA0001 (sinofalante) e AIA0002 (anglófono); operador de skimming com prompts em chinês (Gambit); CRAFTY FALCON (CERT-In).",
+   "refs": [
+    "CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES",
+    "CAMPAIGN-NORFORGE-AIA0001-CAIRN",
+    "CAMPAIGN-NORFORGE-AIA0002-CAIRN",
+    "INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING",
+    "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-AWS-CAIRN-MONAI",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-NORFORGE-INSIDE-CAIRN",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-CERTIN-CIAD-2026-0058",
+     "admiralty": "A2"
+    }
+   ]
+  },
+  "capability": {
+   "text": "Laço OODA com fatos, intenções e dicas; operações de 20 min a mais de 50 h (Unit 42), 148 ações em 16 h e zero-day de path traversal até root (Amazon), 9,5 h até dados bancários (Okta). Agnóstico a modelo; força bruta, IDOR, bypass de autenticação e CVEs públicas, sem técnica nova.",
+   "refs": [
+    "TOOL-CAIRN",
+    "LLMI-T015",
+    "LLMI-T024",
+    "VULN-MONAILABEL-GHSA-QC22-RMGC-VG94"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-AWS-CAIRN-MONAI",
+     "admiralty": "A1"
+    },
+    {
+     "source_id": "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-OKTA-AOF-2026-12",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-CAIRN-REPO",
+     "admiralty": "A1"
+    }
+   ]
+  },
+  "infrastructure": {
+   "text": "Painéis expostos sem autenticação (NorForge: 14 e 10 painéis, maioria na Vultr); fork com controlador em HK (154.44.31[.]4) e egress nos EUA (82.29.129[.]54) (Unit 42); modelos via OpenRouter ou APIs chinesas; servidor de universidade comprometido como proxy (Amazon).",
+   "refs": [
+    "detections/iocs/agentic-frameworks-historical.csv"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-NORFORGE-INSIDE-CAIRN",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+     "admiralty": "B3"
+    }
+   ]
+  },
+  "victim": {
+   "text": "Universidades do Leste Asiático; sete organizações da cadeia de semicondutores, três de defesa, quatro de sociedade civil (inclusive sindicato de professores dos EUA com mais de um milhão de registros); e-commerce e pagamentos nos EUA, Japão e Austrália; varejistas com skimmer; empresa de TI; BFSI indiano; organizações japonesas.",
+   "refs": [
+    "CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES",
+    "INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-NORFORGE-INSIDE-CAIRN",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-JPCERT-AT-2026-0030",
+     "admiralty": "A3"
+    }
+   ]
+  },
+  "socio_political": "Motivo financeiro predomina em volume, mas há dois casos com perfil de coleta estatal (universidades e CL-STA-1238); isso estende, sem contradizer, DM-TOOL-CAIRN. Idioma chinês das tarefas e TZ do contêiner são indícios fracos isoladamente.",
+  "technological": "Paciência em vez de velocidade: horas no mesmo alvo e reaproveitamento de segredos públicos. O alvo não vê marca própria do Cairn; a defesa corta a cadeia com varredura de segredos, MFA e correlação entre origem do scan e destino de callbacks."
+ },
+ "ttps": [
+  {
+   "phase": "recon",
+   "text": "Enumeração autônoma a partir do domínio raiz ou lista de IPs, com objetivo em linguagem natural.",
+   "attack": [
+    "T1595",
+    "T1590"
+   ],
+   "atlas": [
+    "AML.T0040"
+   ],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-AWS-CAIRN-MONAI"
+   ]
+  },
+  {
+   "phase": "initial-access",
+   "text": "Zero-day e CVEs públicas, bypass de autenticação, IDOR, senhas fracas e segredo de repositório público.",
+   "attack": [
+    "T1190",
+    "T1078",
+    "T1110.003"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-AWS-CAIRN-MONAI",
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-OKTA-AOF-2026-12"
+   ]
+  },
+  {
+   "phase": "execution",
+   "text": "Web shell ou shell reverso; comandos de ferramentas Kali escolhidos pelo agente.",
+   "attack": [
+    "T1505.003",
+    "T1059.004"
+   ],
+   "atlas": [
+    "AML.T0054"
+   ],
+   "observed": true,
+   "source_ids": [
+    "SRC-AWS-CAIRN-MONAI",
+    "SRC-OKTA-AOF-2026-12"
+   ]
+  },
+  {
+   "phase": "persistence",
+   "text": "Contas de administrador e token de API persistentes criados em produção.",
+   "attack": [
+    "T1136",
+    "T1098.001"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+   ]
+  },
+  {
+   "phase": "credential-access",
+   "text": "Senha do banco e chave de API de pagamentos da configuração; credenciais em massa por spraying.",
+   "attack": [
+    "T1552.001",
+    "T1110.003"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-OKTA-AOF-2026-12",
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11"
+   ]
+  },
+  {
+   "phase": "lateral-movement",
+   "text": "Proxy por servidor comprometido até outra universidade.",
+   "attack": [
+    "T1090"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-AWS-CAIRN-MONAI"
+   ]
+  },
+  {
+   "phase": "collection",
+   "text": "Registros de membros, clientes, documentos internos e dados bancários.",
+   "attack": [
+    "T1005",
+    "T1213"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-OKTA-AOF-2026-12",
+    "SRC-NORFORGE-INSIDE-CAIRN"
+   ]
+  },
+  {
+   "phase": "impact",
+   "text": "Documento de votação de norma sobrescrito por escrita em nuvem sem autenticação; skimmers plantados.",
+   "attack": [
+    "T1565.001"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+   ]
+  }
+ ],
+ "threat_model": {
+  "as_attacker_capability": [
+   {
+    "scenario": "Agente transforma segredo em repositório público em acesso de admin e chave de pagamento",
+    "preconditions": "segredo commitado; painel de admin exposto",
+    "impact": "fraude e vazamento de clientes",
+    "likelihood": "provável",
+    "confidence": "média",
+    "mitigations": [
+     "varredura de segredos no próprio código",
+     "rotação imediata",
+     "alerta de chave usada de origem nova"
+    ]
+   },
+   {
+    "scenario": "Zero-day em ferramenta de IA/ML exposta achado e explorado pelo agente",
+    "preconditions": "plataforma de ML acessível pela internet",
+    "impact": "root no servidor e pivô",
+    "likelihood": "chance equilibrada",
+    "confidence": "baixa",
+    "mitigations": [
+     "não expor ferramentas de ML",
+     "DET-AI-056",
+     "inventário de serviços de IA"
+    ]
+   },
+   {
+    "scenario": "Campanha de coleta contra muitas organizações em paralelo por um operador pequeno",
+    "preconditions": "falhas de identidade e configuração comuns",
+    "impact": "dados pessoais e de defesa em massa",
+    "likelihood": "provável",
+    "confidence": "média",
+    "mitigations": [
+     "MFA",
+     "fechar registro aberto e IDOR",
+     "rate limit de login"
+    ]
+   }
+  ],
+  "if_deployed_internally": [
+   {
+    "risk": "API e UI sem autenticação expõem projetos, prompts e achados",
+    "stride": "I",
+    "mitigation": "ligar só em 127.0.0.1 ou atrás de proxy autenticado"
+   },
+   {
+    "risk": "Qualquer um que alcance a porta cria projetos e dirige os agentes",
+    "stride": "E",
+    "mitigation": "controle de rede e autenticação externa"
+   },
+   {
+    "risk": "Dispatcher com docker.sock e workers em rede do host controlam a máquina",
+    "stride": "E",
+    "mitigation": "host dedicado e isolado"
+   },
+   {
+    "risk": "Sem trilha de quem criou cada objetivo",
+    "stride": "R",
+    "mitigation": "proxy com log de acesso"
+   }
+  ],
+  "abuse_of_the_agent": [
+   {
+    "risk": "Página ou serviço do alvo injeta instruções num worker sem sandbox e sem aprovação",
+    "mitigation": "workers em contêiner sem credenciais do operador"
+   },
+   {
+    "risk": "Chaves de modelo em dispatch.yaml ou CLIs logadas roubadas do host",
+    "mitigation": "chaves de escopo mínimo e rotação"
+   },
+   {
+    "risk": "Fork não confiável com skills ou prompts alterados",
+    "mitigation": "usar upstream revisado"
+   }
+  ]
+ },
+ "hunting": [
+  {
+   "hypothesis": "Agente insiste horas no mesmo serviço e depois usa segredo do seu repositório público",
+   "data_sources": [
+    "logs de autenticação",
+    "alertas de secret scanning",
+    "logs do provedor de pagamento"
+   ],
+   "logic": "Correlacionar sessões longas de uma origem contra o mesmo serviço com login de admin usando segredo já exposto e uso de chave de API de origem nova.",
+   "existing_detections": [],
+   "new_rule_needed": true,
+   "fp_notes": "Pentest autorizado e monitoramento externo."
+  },
+  {
+   "hypothesis": "A mesma origem que varre também recebe os callbacks dos seus servidores",
+   "data_sources": [
+    "firewall",
+    "WAF",
+    "NDR"
+   ],
+   "logic": "Juntar IP de origem de varredura na DMZ com destino de conexões de saída (shell reverso, SSRF, XXE) dos mesmos servidores.",
+   "existing_detections": [
+    "DET-AI-053"
+   ],
+   "new_rule_needed": true,
+   "fp_notes": "CDNs e scanners comerciais."
+  },
+  {
+   "hypothesis": "Chamada inesperada a endpoint de admin ou upload de plataforma de IA/ML",
+   "data_sources": [
+    "logs web",
+    "EDR"
+   ],
+   "logic": "Path traversal ou upload em datastore de ferramenta de ML seguido de shell.",
+   "existing_detections": [
+    "DET-AI-056"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Uso legítimo da plataforma."
+  },
+  {
+   "hypothesis": "Cairn rodando dentro da rede ou num servidor comprometido",
+   "data_sources": [
+    "inventário de contêineres",
+    "EDR processos",
+    "varredura interna"
+   ],
+   "logic": "Imagem do worker, contêineres cairn-dispatch-proj_, arquivos em /tmp/cairn-prompts ou CLIs de agente com permissões desligadas em servidor.",
+   "existing_detections": [
+    "DET-AI-052"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Estações de desenvolvimento e CI."
+  }
+ ],
+ "judgments": [
+  {
+   "statement": "O uso malicioso do Cairn continuará crescendo em 2027, por ser gratuito, agnóstico a modelo e eficaz contra falhas comuns.",
+   "probability": "provável",
+   "confidence": "média",
+   "basis": "seis fontes independentes de uso e forks ativos",
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-OKTA-AOF-2026-12",
+    "SRC-NORFORGE-INSIDE-CAIRN",
+    "SRC-AWS-CAIRN-MONAI"
+   ]
+  },
+  {
+   "statement": "O Cairn é usado principalmente por operadores financeiros, com uso minoritário por clusters de coleta de nexo chinês.",
+   "probability": "provável",
+   "confidence": "média",
+   "basis": "contagem de casos por perfil",
+   "source_ids": [
+    "SRC-NORFORGE-INSIDE-CAIRN",
+    "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+    "SRC-OKTA-AOF-2026-12",
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-AWS-CAIRN-MONAI"
+   ]
+  },
+  {
+   "statement": "CL-STA-1238 e o operador do caso das universidades são o mesmo ator.",
+   "probability": "chance equilibrada",
+   "confidence": "baixa",
+   "basis": "idioma, modelos e perfil de alvo parecidos, mas sem sobreposição de infraestrutura publicada",
+   "source_ids": [
+    "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+    "SRC-AWS-CAIRN-MONAI"
+   ]
+  },
+  {
+   "statement": "Novos zero-days em ferramentas de IA e ML expostas serão achados por agentes do tipo Cairn antes de catálogos públicos.",
+   "probability": "chance equilibrada",
+   "confidence": "baixa",
+   "basis": "um caso confirmado (MONAI Label)",
+   "source_ids": [
+    "SRC-AWS-CAIRN-MONAI",
+    "SRC-GHSA-MONAILABEL-TRAVERSAL"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "Poucos indicadores de rede no repositório (um IP da Arctic Wolf; IPs da Unit 42 só neste dossiê).",
+   "pir": "Quais IPs e domínios da Amazon e da NorForge podem ser publicados para retro-hunt?"
+  },
+  {
+   "gap": "Caso Perplexity/Bedrock só em imprensa; original não encontrado.",
+   "pir": "A Perplexity ou a Silent Push publicaram relato primário ligando o ataque ao Cairn?"
+  },
+  {
+   "gap": "Origem dos builds com TLS 'Cairn Platform' e títulos 衍迹 desconhecida.",
+   "pir": "Esses builds são fork público, edição comercial ou build privado de operador?"
+  },
+  {
+   "gap": "Sem caso regional na América Latina.",
+   "pir": "Há vítima latino-americana de Cairn em relatório primário?"
+  },
+  {
+   "gap": "Relatório da Sophos sobre servidor com CyberStrikeAI e Cairn não lido.",
+   "pir": "O que a Sophos atribui ao Cairn nesse caso?"
+  }
+ ],
+ "source_ids": [
+  "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+  "SRC-AWS-CAIRN-MONAI",
+  "SRC-CAIRN-REPO",
+  "SRC-CERTIN-CIAD-2026-0058",
+  "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+  "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+  "SRC-GHSA-MONAILABEL-TRAVERSAL",
+  "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+  "SRC-JPCERT-AT-2026-0030",
+  "SRC-NORFORGE-INSIDE-CAIRN",
+  "SRC-OA-AGENT-CAIRN",
+  "SRC-OFFENSIVE-AGENCY-TRACKER",
+  "SRC-OKTA-AOF-2026-12",
+  "SRC-RECORD-CISA-AOF-2026-12",
+  "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
+  "SRC-WIZ-INTENT-IDS"
+ ]
+}

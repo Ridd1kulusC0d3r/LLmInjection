@@ -1,0 +1,554 @@
+{
+ "meta": {
+  "slug": "cyberstrike",
+  "name": "CyberStrike",
+  "tool_id": null,
+  "hub_id": null,
+  "diamond_id": null,
+  "as_of": "2026-12-21",
+  "tier": "B",
+  "classification": "framework de pentest agêntico",
+  "dual_use": true,
+  "malicious_use_evidence": "não encontrada",
+  "tlp": "CLEAR",
+  "analyst_note": "HOMÔNIMO DISTINTO de CyberStrikeAI (TOOL-CYBERSTRIKEAI). CyberStrike = CyberStrikeus/cyberstrike, TypeScript, AGPL-3.0, fork do OpenCode, porta 4096, pacote npm @cyberstrike-io/cyberstrike. CyberStrikeAI = Ed1s0nZ→AIPentest/CyberStrikeAI, Go, Apache-2.0, C2 embutido, porta 8080, depois da ThreatBook. Os relatos de intrusão (Kaspersky, Elastic, Microsoft, Group-IB, Arctic Wolf) tratam de CyberStrikeAI; a URL da Microsoft termina em '-cyberstrike' e o ioc_match da Arctic Wolf diz 'CyberStrike', mas ambos se referem a CyberStrikeAI. Mantido em RQ-OA-20261123-02, sem promoção a tools.json."
+ },
+ "bluf_pt": "CyberStrike é um agente de pentest de terminal em TypeScript, derivado do OpenCode, que liga qualquer LLM (150+ provedores) a recon, exploração e relatório, com navegador próprio (HackBrowser), motor de tráfego (Vortex), servidores remotos de ferramentas (Bolt) e serviço pago ao lado. Não é o CyberStrikeAI: código, licença, porta e donos diferentes. Não há evidência de uso malicioso em fontes primárias; o que existe é exposição de poucos consoles e marcadores fortes no tráfego dos seus módulos. Julgamento: a confusão de nome é o risco analítico mais imediato; uso por criminosos é plausível mas não demonstrado (chance equilibrada, baixa).",
+ "bluf_en": "CyberStrike is a TypeScript terminal pentest agent forked from OpenCode that connects any LLM (150+ providers) to recon, exploitation and reporting, with its own browser (HackBrowser), traffic engine (Vortex), remote tool servers (Bolt) and a paid tier. It is not CyberStrikeAI: different code, licence, port and owners. Primary sources show no malicious use; there is only a handful of exposed consoles and strong markers in its modules' traffic. Judgment: name confusion is the most immediate analytic risk; criminal use is plausible but undemonstrated (roughly even chance, low confidence).",
+ "identity": {
+  "aliases": [
+   "cyberstrike (CLI e pacote npm)",
+   "CyberStrike Pro (camada paga)"
+  ],
+  "forks_variants": [
+   {
+    "name": "CyberStrikeAI (Ed1s0nZ/AIPentest, Go, C2 embutido)",
+    "relation": "homônimo distinto",
+    "source_ids": [
+     "SRC-CYBERSTRIKEAI-SRC-V181",
+     "SRC-OA-AGENT-CYBERSTRIKEAI"
+    ]
+   },
+   {
+    "name": "OpenCode (base de código do agente)",
+    "relation": "fork",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKE",
+     "SRC-CYBERSTRIKE-REPO"
+    ]
+   },
+   {
+    "name": "Forks públicos atualizados (16 entre os 100 mais estrelados em 2026-11-28)",
+    "relation": "fork",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKE"
+    ]
+   }
+  ],
+  "upstream": [
+   {
+    "url": "https://github.com/CyberStrikeus/cyberstrike",
+    "kind": "repo"
+   },
+   {
+    "url": "https://docs.cyberstrike.io",
+    "kind": "docs"
+   },
+   {
+    "url": "https://www.npmjs.com/package/@cyberstrike-io/cyberstrike",
+    "kind": "package"
+   }
+  ],
+  "license": "AGPL-3.0-only (licença comercial disponível)",
+  "language": [
+   "TypeScript"
+  ],
+  "first_seen": "2026-02",
+  "last_activity": "2026-11-22 (último commit visto em RQ-OA-20261123-02); npm 2.0.0 em 2026-11-07",
+  "maintainer": "CyberStrikeus",
+  "status": "ativo"
+ },
+ "osint": {
+  "repo_metrics": {
+   "stars": 4235,
+   "forks": 959,
+   "as_of": "2026-12-21",
+   "note": "visibility, not prevalence (deps.dev)"
+  },
+  "timeline": [
+   {
+    "date": "2026-02-01",
+    "event": "Primeira versão segundo o rastreador (mês apenas).",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKE"
+    ]
+   },
+   {
+    "date": "2026-03-17",
+    "event": "Pacote npm @cyberstrike-io/cyberstrike criado (1.1.0).",
+    "source_ids": [
+     "SRC-NPM-CYBERSTRIKE-IO"
+    ]
+   },
+   {
+    "date": "2026-11-07",
+    "event": "Versão 2.0.0 no npm (73 versões publicadas).",
+    "source_ids": [
+     "SRC-NPM-CYBERSTRIKE-IO"
+    ]
+   },
+   {
+    "date": "2026-11-22",
+    "event": "Último commit visto ao abrir RQ-OA-20261123-02; rastreador começa a contar consoles.",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKE",
+     "SRC-CYBERSTRIKE-REPO"
+    ]
+   }
+  ],
+  "ecosystem": [
+   {
+    "kind": "package",
+    "name": "@cyberstrike-io/cyberstrike (npm) com binários por plataforma; também Homebrew, Scoop e script de instalação",
+    "note": "6.406 downloads de 20/11 a 19/12/2026; downloads não são usuários"
+   },
+   {
+    "kind": "mcp",
+    "name": "servidores MCP do mesmo ecossistema (navegador, auditoria de nuvem, GitHub, CVE, OSINT)",
+    "note": "instaláveis via npx"
+   },
+   {
+    "kind": "plugin",
+    "name": "extensão de Chrome 'CyberStrike - HackBrowser'",
+    "note": "carregada com flags de depuração"
+   },
+   {
+    "kind": "skill",
+    "name": "biblioteca de 7.600+ documentos de metodologia (OWASP WSTG etc.)",
+    "note": "injetados no contexto do modelo"
+   }
+  ],
+  "community_signals": [
+   {
+    "signal": "Poucos consoles expostos e alguns IPs que também servem CyberStrikeAI",
+    "where": "offensive.agency",
+    "weight": "fraco",
+    "source_ids": [
+     "SRC-OFFENSIVE-AGENCY-TRACKER",
+     "SRC-OA-AGENT-CYBERSTRIKE"
+    ]
+   },
+   {
+    "signal": "Regras Suricata/Sigma escritas a partir do código, não de ataques",
+    "where": "offensive.agency",
+    "weight": "fraco",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKE"
+    ]
+   }
+  ]
+ },
+ "architecture": {
+  "components": [
+   "CLI/TUI em TypeScript (base OpenCode)",
+   "servidor HTTP Hono (modo 'web'/'serve') e frontend estático hospedado ou próprio",
+   "agentes: cyberstrike (acesso total), wstg-agent com 12 subagentes, general, explore",
+   "HackBrowser, Vortex (proxy/DSL com motor de canário), Bolt (servidores remotos de ferramentas pareados por Ed25519)"
+  ],
+  "models_providers": [
+   "Anthropic, OpenAI, Google, Bedrock, Azure, GitHub Copilot, Ollama/LM Studio, OpenRouter e 150+ via models.dev"
+  ],
+  "agent_design": "agente primário com subagentes especialistas; pipeline web com 8 testadores paralelos",
+  "tool_surface": [
+   "shell e arquivos sem sandbox",
+   "navegador automatizado",
+   "ferramentas de segurança locais e remotas (Bolt)",
+   "MCP externo"
+  ],
+  "default_ports": [
+   "4096/tcp (servidor; 127.0.0.1 por padrão, 0.0.0.0 com mDNS)",
+   "4097-4098/tcp (vistos pelo rastreador)"
+  ],
+  "auth_model": "Servidor sem autenticação a menos que CYBERSTRIKE_SERVER_PASSWORD esteja definida (Basic, sem cabeçalho WWW-Authenticate); pedidos de loopback sem cabeçalho de proxy são confiados; arquivos estáticos da UI servidos sem senha; WebSocket aceita o token em parâmetro de consulta.",
+  "deployment": [
+   "npm global",
+   "Homebrew/Scoop",
+   "Cloudflare Tunnel recomendado para acesso remoto",
+   "Bolt em VPS ou Docker"
+  ],
+  "notes": "SECURITY.md declara que não há sandbox e que o modo servidor sem senha é responsabilidade do usuário."
+ },
+ "artefacts": [
+  {
+   "kind": "port",
+   "value": "4096/tcp (4097-4098)",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-CYBERSTRIKE-REPO",
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "http-title",
+   "value": "CyberStrike (atenção: não confundir com CyberStrikeAI)",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "favicon",
+   "value": "hash MD5 de favicon listado na linha do rastreador",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "header",
+   "value": "x-cyberstrike-directory (cabeçalho aceito pela API)",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKE-REPO",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "cyberstrike-capture na página",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "cyberstrike (valor exato, reenviado após desafio anti-bot)",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "método HTTP inventado CSPROBE",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "header",
+   "value": "hosts mam<10 hex>.poison.test em X-Forwarded-Host e cabeçalhos afins",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "uploads cs_<canário>.php/.svg/.jsp/.aspx e extensões duplas",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "cyberstrike/<canal>/<versão>/<cliente> e Referer cyberstrike.io rumo à OpenRouter",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "SNI brain.cyberstrike.io, api. e app.cyberstrike.io de host interno",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKE",
+    "SRC-CYBERSTRIKE-REPO"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "Chrome com --load-extension e --silent-debugger-extension-api; perfis hb2-profile-*",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "env-var",
+   "value": "CYBERSTRIKE_SERVER_PASSWORD, CYBERSTRIKE_TIER, CYBERSTRIKE_OOB_DOMAIN",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKE-REPO",
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "mDNS cyberstrike.local",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKE-REPO"
+   ]
+  }
+ ],
+ "exposure_notes": "Contagem pequena; a porta 4096 vem da herança do OpenCode e muitos hosts podem ser outros forks do OpenCode se o fingerprint fosse só porta. Título 'CyberStrike' é prefixo de 'CyberStrikeAI': conferir o título exato e marcadores próprios (x-cyberstrike-directory, cyberstrike-capture). IPs com CyberStrike e CyberStrikeAI juntos indicam o mesmo operador testando ferramentas ou honeypot, não uso malicioso. Exposição não é prevalência nem prova de abuso.",
+ "threat_profile": {
+  "observed_users": [],
+  "motivations": [],
+  "sectors": [],
+  "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+  "evidence_class": "exposição apenas",
+  "summary": "Sem evidência de uso malicioso em fontes primárias até 2026-12-21. Atribuições de imprensa a 'CyberStrike' referem-se, nos casos conferidos, a CyberStrikeAI."
+ },
+ "diamond": {
+  "adversary": {
+   "text": "Sem evidência de uso malicioso; nenhum operador conhecido.",
+   "refs": [],
+   "evidence": []
+  },
+  "capability": {
+   "text": "Agente sem sandbox com recon, exploração web, AD e nuvem (camada Pro), navegador automatizado e servidores remotos de ferramentas.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CYBERSTRIKE-REPO",
+     "admiralty": "A1"
+    }
+   ]
+  },
+  "infrastructure": {
+   "text": "Consoles na 4096 contados pelo rastreador; SaaS do fornecedor (brain/api/app.cyberstrike.io) e modelos via OpenRouter ou provedores próprios.",
+   "refs": [
+    "RQ-OA-20261123-02"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+     "admiralty": "B3"
+    }
+   ]
+  },
+  "victim": {
+   "text": "Nenhuma vítima documentada.",
+   "refs": [],
+   "evidence": []
+  },
+  "socio_political": "Projeto comercial de segurança ofensiva com camada paga; nada indica afiliação a ator de ameaça.",
+  "technological": "Diferente da maioria dos agentes, seus módulos deixam marcadores literais no tráfego (UA, método CSPROBE, poison.test, cs_<canário>), o que facilita a detecção quando não há modificação."
+ },
+ "ttps": [
+  {
+   "phase": "recon",
+   "text": "Recon e mapeamento de superfície pelo agente e pelo HackBrowser (capacidade documentada).",
+   "attack": [
+    "T1595.002",
+    "T1594"
+   ],
+   "atlas": [
+    "AML.T0040"
+   ],
+   "observed": false,
+   "source_ids": [
+    "SRC-CYBERSTRIKE-REPO"
+   ]
+  },
+  {
+   "phase": "initial-access",
+   "text": "Testes de injeção, autenticação e upload com canário (capacidade documentada).",
+   "attack": [
+    "T1190"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-CYBERSTRIKE-REPO",
+    "SRC-OA-AGENT-CYBERSTRIKE"
+   ]
+  },
+  {
+   "phase": "execution",
+   "text": "Shell local sem sandbox e ferramentas em servidores Bolt.",
+   "attack": [
+    "T1059"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-CYBERSTRIKE-REPO"
+   ]
+  }
+ ],
+ "threat_model": {
+  "as_attacker_capability": [
+   {
+    "scenario": "Criminoso usa a versão aberta para varrer e explorar aplicações web em escala",
+    "preconditions": "chave de modelo e alvos expostos",
+    "impact": "exploração de falhas web comuns",
+    "likelihood": "chance equilibrada",
+    "confidence": "baixa",
+    "mitigations": [
+     "regras para UA cyberstrike, CSPROBE, poison.test e cs_<canário>",
+     "WAF",
+     "correção de upload"
+    ]
+   }
+  ],
+  "if_deployed_internally": [
+   {
+    "risk": "Modo servidor sem senha expõe shell do agente a quem alcança a porta",
+    "stride": "E",
+    "mitigation": "definir CYBERSTRIKE_SERVER_PASSWORD e manter em loopback"
+   },
+   {
+    "risk": "Proxy reverso local sem cabeçalhos de encaminhamento pode ser tratado como loopback confiável",
+    "stride": "S",
+    "mitigation": "usar túnel que envie X-Forwarded-For ou exigir senha sempre"
+   },
+   {
+    "risk": "Chaves de provedores e sessões guardadas no host",
+    "stride": "I",
+    "mitigation": "perfis separados e rotação"
+   },
+   {
+    "risk": "Dados de alvos enviados ao provedor de modelo e ao SaaS do fornecedor",
+    "stride": "I",
+    "mitigation": "modelo local ou contrato de dados"
+   }
+  ],
+  "abuse_of_the_agent": [
+   {
+    "risk": "Conteúdo do alvo injeta instruções num agente com shell sem sandbox",
+    "mitigation": "rodar em VM ou contêiner descartável"
+   },
+   {
+    "risk": "Servidor MCP de terceiros malicioso",
+    "mitigation": "revisar código e fixar versões"
+   },
+   {
+    "risk": "Pacote npm ou script de instalação adulterado",
+    "mitigation": "verificar origem e fixar versão"
+   }
+  ]
+ },
+ "hunting": [
+  {
+   "hypothesis": "Um módulo do CyberStrike testa sua aplicação web",
+   "data_sources": [
+    "logs web",
+    "WAF"
+   ],
+   "logic": "UA exatamente 'cyberstrike', método CSPROBE, poison.test em cabeçalhos de host encaminhado ou upload cs_<canário>.",
+   "existing_detections": [
+    "DET-AI-048"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Pentest autorizado com a mesma ferramenta."
+  },
+  {
+   "hypothesis": "CyberStrike instalado num host interno sem autorização",
+   "data_sources": [
+    "proxy",
+    "DNS/SNI",
+    "EDR"
+   ],
+   "logic": "UA cyberstrike/ em atualização, SNI brain.cyberstrike.io, ou Chrome com extensão HackBrowser.",
+   "existing_detections": [
+    "DET-AI-052"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Equipe de red team interna."
+  },
+  {
+   "hypothesis": "Console CyberStrike exposto na sua faixa",
+   "data_sources": [
+    "varredura externa"
+   ],
+   "logic": "Porta 4096 com título exato e marcadores próprios; separar de CyberStrikeAI na 8080.",
+   "existing_detections": [
+    "DET-AI-052"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Forks do OpenCode na mesma porta."
+  }
+ ],
+ "judgments": [
+  {
+   "statement": "Relatos de imprensa e IOCs rotulados 'CyberStrike' referem-se, na maioria, a CyberStrikeAI.",
+   "probability": "muito provável",
+   "confidence": "média",
+   "basis": "Arctic Wolf conferido no original; Microsoft conforme INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12 (original não reaberto: 403)",
+   "source_ids": [
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+   ]
+  },
+  {
+   "statement": "CyberStrike será documentado em intrusão por fonte primária até o fim do 1º semestre de 2027.",
+   "probability": "chance equilibrada",
+   "confidence": "baixa",
+   "basis": "popularidade e exposição pequenas, sem caso até agora",
+   "source_ids": [
+    "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "Nenhuma fonte primária de uso malicioso; alegações em redes sociais e listas de imprensa não verificadas.",
+   "pir": "Algum fornecedor ou CERT documentou CyberStrike (CyberStrikeus) numa intrusão?"
+  },
+  {
+   "gap": "Diferenças entre a versão aberta e a Pro não são públicas.",
+   "pir": "Que capacidades e marcadores a camada paga acrescenta?"
+  },
+  {
+   "gap": "Quem opera os poucos consoles expostos.",
+   "pir": "Os IPs com CyberStrike e CyberStrikeAI juntos são honeypots, pesquisadores ou operadores?"
+  }
+ ],
+ "source_ids": [
+  "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+  "SRC-CYBERSTRIKE-REPO",
+  "SRC-CYBERSTRIKEAI-SRC-V181",
+  "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+  "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+  "SRC-NPM-CYBERSTRIKE-IO",
+  "SRC-OA-AGENT-CYBERSTRIKE",
+  "SRC-OA-AGENT-CYBERSTRIKEAI",
+  "SRC-OFFENSIVE-AGENCY-TRACKER"
+ ]
+}

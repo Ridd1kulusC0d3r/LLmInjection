@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "slug": "nyxstrike",
+    "name": "NyxStrike",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: servidor MCP de ferramentas ofensivas (derivado do HexStrike AI)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/nyxstrike. Fila: RQ-OA-20261202-22."
+  },
+  "bluf_pt": "NyxStrike é um derivado do HexStrike AI: o histórico começa com os commits dele, e ele mantém o servidor de API que expõe cerca de 200 ferramentas ofensivas a qualquer cliente MCP, somando UI React, motor de decisão e cadeia de evidências. O compose publica a porta 8888 em todas as interfaces, o que favorece exposição acidental. O uso malicioso relatado do HexStrike (Check Point) não se transfere automaticamente ao NyxStrike; não há evidência de uso malicioso deste derivado.",
+  "bluf_en": "NyxStrike derives from HexStrike AI: its history starts with HexStrike commits, and it keeps the API server exposing about 200 offensive tools to any MCP client, adding a React UI, a decision engine and an evidence chain. Its compose file publishes port 8888 on all interfaces, which invites accidental exposure. HexStrike's reported abuse (Check Point) does not carry over automatically; there is no evidence of malicious use of this derivative.",
+  "identity": {
+    "aliases": [
+      "hexstrike-ai-community-edition (forks)"
+    ],
+    "forks_variants": [
+      {
+        "name": "HexStrike AI",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "name": "VhaTer/hexstrike-ai-community-edition",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/CommonHuman-Lab/nyxstrike",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0 (licença comercial sob consulta)",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "2025-07",
+    "last_activity": "2026",
+    "maintainer": "CommonHuman-Lab",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "nyxstrike_mcp.py",
+        "note": "ponte MCP para Claude Desktop, Cursor, VS Code Copilot, OpenCode e outros"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "7 forks atualizados entre os 42 mais estrelados",
+        "where": "GitHub (via rastreador)",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "nyxstrike_server.py (API de ferramentas)",
+      "nyxstrike_mcp.py (ponte MCP)",
+      "UI React",
+      "motor de decisão",
+      "cadeia de evidências"
+    ],
+    "models_providers": [
+      "o do cliente MCP escolhido pelo operador"
+    ],
+    "agent_design": "MCP como plano de controle: o LLM fica no cliente, o servidor executa ferramentas",
+    "tool_surface": [
+      "~200 ferramentas: recon, web, ataques de senha, exploração"
+    ],
+    "default_ports": [
+      "8888 (publicada em todas as interfaces no compose)"
+    ],
+    "auth_model": "Não documentado no README lido; tratar como sem autenticação até verificar",
+    "deployment": [
+      "Python local",
+      "Docker Compose"
+    ],
+    "notes": ""
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "NyxStrike",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "NyxStrike/1.0",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Security-HTTP-Framework/1.0 (Advanced Security Testing); Mozilla/5.0 (Compatible Exploit) — herdados do HexStrike",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "nyxstrike_server.py, nyxstrike_mcp.py",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-NYXSTRIKE"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8888",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-REPO-NYXSTRIKE"
+      ]
+    }
+  ],
+  "exposure_notes": "Só título; um match é provável, nunca confirmado. O host observado responde em 80/443/8443, não em 8888 (proxy provável). Exposição ≠ uso.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso do NyxStrike. O ancestral HexStrike teve abuso discutido em fóruns segundo a Check Point; isso é contexto, não atribuição."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Mesma superfície de ferramentas do HexStrike com camada de decisão e UI.",
+      "refs": [
+        "TOOL-HEXSTRIKE-AI"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-NYXSTRIKE",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Servidor de ferramentas em 8888 e cliente MCP do operador.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Herda a notoriedade do HexStrike AI, cujo abuso foi discutido em fóruns criminosos em 2025.",
+    "technological": "O tráfego ao alvo é o das ferramentas embrulhadas; o UA herdado é o melhor marcador."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varreduras de rede e web via ferramentas embrulhadas",
+      "attack": [
+        "T1595.002",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Ataques de senha disponíveis no arsenal",
+      "attack": [
+        "T1110"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-REPO-NYXSTRIKE"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de serviços expostos",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Cliente MCP comercial dirige o servidor contra muitos alvos",
+        "preconditions": "Servidor acessível ao cliente",
+        "impact": "Recon e exploração em massa",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "DET-AI-048 para UAs herdados",
+          "Limites de taxa"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Porta 8888 em todas as interfaces dá execução de ferramentas a qualquer um na rede",
+        "stride": "E",
+        "mitigation": "Bind em 127.0.0.1 e autenticação no proxy"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições com UAs do HexStrike/NyxStrike chegam ao perímetro.",
+      "data_sources": [
+        "logs web/WAF"
+      ],
+      "logic": "Casar os UAs listados; agrupar por origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Testes autorizados."
+    },
+    {
+      "hypothesis": "Um host interno escuta em 8888 com o servidor de ferramentas.",
+      "data_sources": [
+        "EDR",
+        "varredura interna"
+      ],
+      "logic": "Procurar processos nyxstrike_server.py e escuta em 8888.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-036"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Outros serviços usam 8888."
+    },
+    {
+      "hypothesis": "Um console deste framework roda dentro da nossa rede ou no nosso espaço de endereços sem registro de engajamento autorizado.",
+      "data_sources": [
+        "inventário de ativos",
+        "varredura interna de títulos HTTP e favicons",
+        "EDR (processos e portas)"
+      ],
+      "logic": "Procurar os títulos e hashes de favicon listados nos artefatos e as portas padrão em hosts internos e na nossa faixa pública; cruzar com a lista de testes autorizados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team e laboratórios legítimos; validar com o dono do host antes de agir."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "NyxStrike deriva do HexStrike AI.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Histórico começa com commits do HexStrike e UAs são compartilhados.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-NYXSTRIKE"
+      ]
+    },
+    {
+      "statement": "Há uso malicioso do NyxStrike especificamente.",
+      "probability": "improvável",
+      "confidence": "baixa",
+      "basis": "Nenhuma fonte o cita; apenas um host exposto.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Modelo de autenticação da API não verificado",
+      "pir": "A API em 8888 exige token por padrão?"
+    },
+    {
+      "gap": "Sem dados de adoção",
+      "pir": "Quantos operadores migraram do HexStrike para o NyxStrike?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-REPO-NYXSTRIKE",
+    "SRC-CHECKPOINT-HEXSTRIKE-2025"
+  ]
+}

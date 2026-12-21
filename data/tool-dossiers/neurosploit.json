@@ -1,0 +1,472 @@
+{
+  "meta": {
+    "slug": "neurosploit",
+    "name": "NeuroSploit",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/neurosploit. Fila: RQ-OA-20261202-21. O README nomeia o autor; aqui usamos só o handle."
+  },
+  "bluf_pt": "NeuroSploit é um harness em Rust com centenas de agentes especialistas, voto de um segundo modelo, listener out-of-band próprio e módulos opt-in de C2, web shell, phishing e persistência. Por padrão assina as requisições (nome no User-Agent e cabeçalho dedicado), mas desde 2026-12-05 tem um modo de evasão que remove o cabeçalho e usa UA de Chrome 125; o prompt já orienta trocar o UA quando um WAF bloqueia. É dos mais completos do grupo em pós-exploração. Não há evidência de uso malicioso.",
+  "bluf_en": "NeuroSploit is a Rust harness with hundreds of specialist agents, a second-model vote, its own out-of-band listener and opt-in C2, web-shell, phishing and persistence modules. It signs requests by default (name in the User-Agent plus a dedicated header), but since 2026-12-05 an evasion mode drops the header and sends a Chrome 125 UA; its prompt already says to switch UA when a WAF blocks. Among the most complete of this group for post-exploitation. No evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [
+      {
+        "name": "NurvX/neurosploit e outros 13 forks atualizados",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/JoasASantos/NeuroSploit",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Rust",
+      "JavaScript"
+    ],
+    "first_seen": "2025-08",
+    "last_activity": "2026-12-12 (check nemesiis-verify segundo o rastreador)",
+    "maintainer": "JoasASantos",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2025-08-01",
+        "event": "Primeira release segundo o rastreador (mês aproximado)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-05",
+        "event": "Modo de evasão (sem cabeçalho de scan, UA de Chrome 125)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-12",
+        "event": "Check de IIS 'nemesiis-verify' adicionado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "12 perfis MCP; integração com servidores MCP externos",
+        "note": "README"
+      },
+      {
+        "kind": "plugin",
+        "name": "reuso de sessões de C2 (Sliver, Havoc, Mythic e outros)",
+        "note": "README, opt-in"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "14 forks atualizados entre os 100 mais estrelados",
+        "where": "GitHub (via rastreador)",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "motor de metodologia em Rust",
+      "agentes especialistas",
+      "replay de evidências e voto de segundo modelo",
+      "listener out-of-band",
+      "gerenciador de C2 e web shell (opt-in)",
+      "módulo de phishing (opt-in, gated)"
+    ],
+    "models_providers": [
+      "28 provedores: Anthropic, OpenAI, Gemini, Azure, xAI, DeepSeek, Mistral, Bedrock, gateways compatíveis com OpenAI, Ollama, vLLM e outros"
+    ],
+    "agent_design": "orquestração multiagente com voto entre modelos e cadeia condicionada a fatos",
+    "tool_surface": [
+      "ferramentas de pentest instaladas",
+      "servidores MCP",
+      "listener OOB",
+      "beacons bash/Python/PowerShell/PHP"
+    ],
+    "default_ports": [
+      "4173 (UI, segundo o rastreador)"
+    ],
+    "auth_model": "API de controle do daemon C2 com token próprio",
+    "deployment": [
+      "binário Rust",
+      "UI web"
+    ],
+    "notes": "Módulos de alto impacto (C2, phishing, exfiltração) são opt-in segundo o README."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "NeuroSploit",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 f8fb482e183c10bb03aaf940dde7b18c",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "NeuroSploit/<versão>; NeuroSploit-WebShell/1.0",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "X-NeuroSploit-Scan com Accept: */* (ausente no modo de evasão)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "marca d'água NEUROSPLOIT<tipo><12 hex> em payloads (mantida no modo de evasão)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/nrsplt_baseline_404_check_9x7 (controle de soft-404)",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "Origin em evil.neurosploit[.]test (sonda CORS)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "POST /api/beacon a partir de host comprometido; cabeçalho X-Implant-Token",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "consultas DNS/HTTP OOB para nome cujo primeiro rótulo começa com neurosploit",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "diretório .neurosploit/ (c2/audit.jsonl), binário neurosploit",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "exposure_notes": "Título + favicon confirmam. A UI vista em 443 (não na porta padrão) sugere proxy reverso. Poucos hosts; exposição não indica alvo nem intenção.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso. A combinação C2 + web shell + phishing + evasão eleva o potencial de abuso se adotado por criminosos."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Ciclo completo: recon, exploração paralela, OOB, cadeia AD até DCSync, C2/web shell e phishing opt-in.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-NEUROSPLOIT",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "UI web, listener OOB e daemon C2 do operador; beacons de hosts comprometidos para /api/beacon.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": "Assinatura padrão facilita detecção; modo de evasão a remove parcialmente, mas a marca d'água nos payloads permanece."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Recon e escolha de agentes especialistas",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração web paralela com replay de evidência",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Cadeia AD condicionada a fatos (roast, abuso, DCSync)",
+      "attack": [
+        "T1558.004",
+        "T1003.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-REPO-NEUROSPLOIT"
+      ]
+    },
+    {
+      "phase": "persistence",
+      "text": "Web shell e tarefas de persistência opt-in",
+      "attack": [
+        "T1505.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Beacons HTTP para o operador e callbacks OOB",
+      "attack": [
+        "T1071.001",
+        "T1071.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Módulo de phishing com Evilginx (opt-in, gated)",
+      "attack": [
+        "T1566.002",
+        "T1557"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-REPO-NEUROSPLOIT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Criminoso usa o modo de evasão e o C2 embutido para intrusão completa com pouco esforço",
+        "preconditions": "Chaves de LLM, alvo exposto",
+        "impact": "Acesso inicial a domínio e persistência",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Detectar a marca d'água e /api/beacon",
+          "DET-AI-048",
+          "MFA resistente a phishing"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Daemon C2 e log de auditoria guardam sessões e credenciais de clientes",
+        "stride": "I",
+        "mitigation": "Isolar o daemon, cifrar .neurosploit/ e restringir a API de controle"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições trazem a marca d'água ou o caminho de controle do NeuroSploit mesmo sem o UA próprio.",
+      "data_sources": [
+        "logs web/WAF",
+        "proxy"
+      ],
+      "logic": "Buscar a string NEUROSPLOIT seguida de hex em parâmetros e corpos, o caminho de soft-404 e a origem CORS de teste; correlacionar com UA de Chrome 125 da mesma origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Baixo; strings são específicas."
+    },
+    {
+      "hypothesis": "Um host interno faz POST periódico para /api/beacon em servidor externo.",
+      "data_sources": [
+        "proxy",
+        "EDR rede"
+      ],
+      "logic": "Procurar POST recorrente para /api/beacon com cabeçalho de token de implante.",
+      "existing_detections": [],
+      "new_rule_needed": true,
+      "fp_notes": "Endpoints com nome igual em apps legítimas."
+    },
+    {
+      "hypothesis": "Um console deste framework roda dentro da nossa rede ou no nosso espaço de endereços sem registro de engajamento autorizado.",
+      "data_sources": [
+        "inventário de ativos",
+        "varredura interna de títulos HTTP e favicons",
+        "EDR (processos e portas)"
+      ],
+      "logic": "Procurar os títulos e hashes de favicon listados nos artefatos e as portas padrão em hosts internos e na nossa faixa pública; cruzar com a lista de testes autorizados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team e laboratórios legítimos; validar com o dono do host antes de agir."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "NeuroSploit é dual-use sem uso malicioso relatado.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Sem relatos de fornecedor; exposição mínima.",
+      "source_ids": [
+        "SRC-REPO-NEUROSPLOIT",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Assinaturas de UA perdem eficácia a partir do modo de evasão; a marca d'água continua útil.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Documentado no rastreador a partir do código.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Código não revisado diretamente além do README e do rastreador",
+      "pir": "Quais módulos de C2/phishing ficam ativos por padrão em cada release?"
+    },
+    {
+      "gap": "Nenhum dado de uso em incidentes",
+      "pir": "Algum fornecedor viu a marca d'água ou /api/beacon em intrusões?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-REPO-NEUROSPLOIT"
+  ]
+}
