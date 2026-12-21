@@ -47,10 +47,10 @@ What the repository links to it:
 - 2026-04-15 · [Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LITELLM-GUARDRAIL-TESTER-EXPLOITATION) (exploitation, moderate)
 - 2026-10-10 · [Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10) (defensive-research, moderate)
 - 2026-10 · [Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10) (intrusion, moderate)
-- 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, confirmed)
-- 2025-12-05 · [Langflow CORS and refresh-cookie chain to account takeover and code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-34291) (cors-misconfiguration, confirmed)
-- 2026-05-08 · [LiteLLM proxy SQL injection via authorization header](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42208) (sql-injection, confirmed)
-- 2026-05-08 · [LiteLLM proxy command injection in two endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42271) (command-injection, confirmed)
+- 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, moderate)
+- 2025-12-05 · [Langflow CORS and refresh-cookie chain to account takeover and code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-34291) (cors-misconfiguration, high)
+- 2026-05-08 · [LiteLLM proxy SQL injection via authorization header](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42208) (sql-injection, high)
+- 2026-05-08 · [LiteLLM proxy command injection in two endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42271) (command-injection, high)
 
 Actors whose campaigns use it: TeamPCP. Vendor labels are kept as published and never merged without evidence.
 

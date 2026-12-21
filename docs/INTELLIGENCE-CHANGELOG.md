@@ -2,6 +2,15 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Vulnerabilities and landscape move to ICD 203 confidence
+
+No fact was added. The last two datasets on the legacy confidence scale (confirmed / high / medium / low / unverified) now use ICD 203 (`high`, `moderate`, `low`), by `scripts/tradecraft.py` and the rules in `docs/TRADECRAFT.md` section 2.
+
+- Mapping: confirmed and high → `high`; medium → `moderate`; low and unverified → `low`.
+- `data/vulnerabilities.json`: the single-publisher rule applies; the vendor's or maintainer's own advisory counts as first-party and writes a `confidence_basis` (103 records). Result: high 200, moderate 15 (was confirmed 166, high 41, medium 8). Seven single-publisher records without an advisory source dropped from confirmed/high to moderate.
+- `data/threat-landscape-2026.json`: mapping only (50 items): high 38, moderate 4, low 8.
+- `data/stats.json` now counts vulnerability confidence for the home counters; the "legacy scale" note under the CVE counter is gone. The validator and schemas reject legacy values.
+
 ## 2026-12-21 — ARTEX Arsenal Kit: expansion pack with C2 adapters and fingerprint stripping
 
 - New tool `TOOL-ARTEX-ARSENAL-KIT` (no dossier of its own; `malicious_use_evidence: not-found`), linked to `TOOL-ARTEX` by `REL-1102` (`integrates-with`, observed, moderate).

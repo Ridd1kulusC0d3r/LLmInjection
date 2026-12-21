@@ -17,7 +17,8 @@
     ],
     "patched": [],
     "published": "2026-07-21",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-LITELLM-MALWARE is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The LiteLLM package was compromised and malicious PyPI versions 1.82.7 and 1.82.8 were published with secret-exfiltration behavior.",
     "source_ids": [
       "SRC-GHSA-LITELLM-MALWARE"
@@ -43,7 +44,7 @@
       "1.84.0"
     ],
     "published": "2026-06-30",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A fallback in LiteLLM MCP authentication could allow requests with an arbitrary Bearer token to reach configured MCP tooling without a valid LiteLLM key. CISA added it to KEV on 2026-09-02.",
     "source_ids": [
       "SRC-GHSA-LITELLM-MCP-59822",
@@ -71,7 +72,8 @@
       "1.84.0"
     ],
     "published": "2026-06-21",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-LITELLM-MCP-12773 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "LiteLLM MCP proxy authentication logic was affected by improper authentication and fixed in 1.84.0.",
     "source_ids": [
       "SRC-GHSA-LITELLM-MCP-12773"
@@ -97,7 +99,8 @@
       "1.82.0-stable"
     ],
     "published": "2026-06-30",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-LITELLM-GUARDRAIL-59821 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Production create/update paths for custom-code guardrails did not apply the same sandboxing and validation as the test path, enabling code execution under specified privilege conditions.",
     "source_ids": [
       "SRC-GHSA-LITELLM-GUARDRAIL-59821"
@@ -123,7 +126,8 @@
       "see vendor incident advisory"
     ],
     "published": "2026-03-21",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-TRIVY-SUPPLYCHAIN is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A compromised credential was used to publish malicious Trivy ecosystem artifacts and mutable action references during the March 2026 incident.",
     "source_ids": [
       "SRC-GHSA-TRIVY-SUPPLYCHAIN"
@@ -148,7 +152,8 @@
       "0.71.1"
     ],
     "published": "2026-06-15",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-TRIVY-PATH is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A crafted OCI artifact title could cause Trivy to write downloaded layer content outside the intended destination when fetching attacker-controlled artifacts.",
     "source_ids": [
       "SRC-GHSA-TRIVY-PATH"
@@ -173,7 +178,7 @@
       "1.39.4"
     ],
     "published": "2026-05-07",
-    "confidence": "confirmed",
+    "confidence": "moderate",
     "summary": "Prompt injection could reach unsafe string interpolation in Python lambda filters executed via eval(), turning a data lookup into code execution. Microsoft did not publish a CVSS score in the cited post.",
     "source_ids": [
       "SRC-MSFT-SK-RCE"
@@ -198,7 +203,7 @@
       "1.71.0"
     ],
     "published": "2026-05-07",
-    "confidence": "confirmed",
+    "confidence": "moderate",
     "summary": "A helper (DownloadFileAsync) was exposed to the model with unvalidated path parameters, allowing model-controlled file read/write outside the intended sandbox.",
     "source_ids": [
       "SRC-MSFT-SK-RCE"
@@ -223,7 +228,7 @@
     ],
     "patched": [],
     "published": "2026-04-15",
-    "confidence": "high",
+    "confidence": "moderate",
     "summary": "OX Security reports that unsanitized STDIO server parameters let attacker-influenced MCP configuration execute OS commands across SDK-derived products. Several vendors disputed the finding as intended behaviour of the transport; only identifiers corroborated by more than one source are listed here.",
     "source_ids": [
       "SRC-OX-MCP-STDIO"
@@ -249,7 +254,7 @@
       "1.83.7"
     ],
     "published": "2026-05-08",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Two LiteLLM proxy endpoints passed caller input to an OS command, giving command execution on the AI gateway host; fixed in 1.83.7. In CISA KEV since 2026-06-08.",
     "source_ids": [
       "SRC-NVD-CVE-2026-42271",
@@ -277,7 +282,7 @@
       "1.83.7"
     ],
     "published": "2026-05-08",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A database query in the LiteLLM proxy was built from the authorization header, allowing SQL injection against the gateway's key store; fixed in 1.83.7. In CISA KEV since 2026-05-08.",
     "source_ids": [
       "SRC-NVD-CVE-2026-42208",
@@ -305,7 +310,8 @@
       "0.1.16"
     ],
     "published": "2025-07-09",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-6514 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "mcp-remote passed a crafted authorization_endpoint value returned by an untrusted MCP server to the operating system, so connecting to a malicious server could run commands on the client. Fixed in 0.1.16.",
     "source_ids": [
       "SRC-NVD-CVE-2025-6514"
@@ -331,7 +337,8 @@
       "3.0.6"
     ],
     "published": "2025-09-22",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-59528 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Flowise 3.0.5 evaluated user-supplied CustomMCP configuration as code, allowing unauthenticated remote code execution on the LLM-flow server.",
     "source_ids": [
       "SRC-NVD-CVE-2025-59528"
@@ -357,7 +364,8 @@
       "1.0.111"
     ],
     "published": "2025-10-03",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-59536 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A bug in Claude Code's startup trust dialog let a malicious project run code before the user accepted the trust prompt; fixed in 1.0.111.",
     "source_ids": [
       "SRC-NVD-CVE-2025-59536"
@@ -381,7 +389,8 @@
     ],
     "patched": [],
     "published": "2025-08-14",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-8943 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Flowise's Custom MCP feature, designed to launch local MCP servers with commands such as npx, could be reached without authentication, giving OS command execution (NVD gives versions before 3.0.1; the GitHub advisory lists 3.0.5 as last affected).",
     "source_ids": [
       "SRC-NVD-CVE-2025-8943"
@@ -407,7 +416,8 @@
       "2.2.1"
     ],
     "published": "2023-03-24",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2023-1177 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A path traversal in MLflow before 2.2.1 allowed reading files outside the artifact store on the ML tracking server. A public proof of concept and a high EPSS exist, but in-the-wild exploitation was not confirmed in the sources consulted.",
     "source_ids": [
       "SRC-NVD-CVE-2023-1177"
@@ -432,7 +442,8 @@
       "service fix"
     ],
     "published": "2025-06-11",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-32711 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Microsoft describes AI command injection in Microsoft 365 Copilot that let an unauthorized attacker disclose information over a network; fixed by Microsoft in the service (May 2025, before public disclosure in June 2025); no customer action required.",
     "source_ids": [
       "SRC-NVD-CVE-2025-32711"
@@ -457,7 +468,8 @@
       "17.14.12"
     ],
     "published": "2025-08-12",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-53773 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Improper neutralization in GitHub Copilot and Visual Studio 2022 allowed command injection and local code execution; fixed in Visual Studio 17.14.12.",
     "source_ids": [
       "SRC-NVD-CVE-2025-53773"
@@ -483,7 +495,8 @@
       "2.0.65"
     ],
     "published": "2026-01-21",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2026-21852 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Claude Code's project-load flow let a malicious repository exfiltrate data, including API credentials, before the user trusted the project; fixed in 2.0.65.",
     "source_ids": [
       "SRC-NVD-CVE-2026-21852"
@@ -506,7 +519,8 @@
     ],
     "patched": [],
     "published": "2024-06-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2024-5184 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The EmailGPT service let a user inject a direct prompt that took over the service logic and could expose system instructions. Scores differ by source: Synopsys CyRC rated it 6.5, NVD 9.1.",
     "source_ids": [
       "SRC-NVD-CVE-2024-5184"
@@ -530,7 +544,8 @@
     ],
     "patched": [],
     "published": "2024-08-27",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2024-8181 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Flowise 1.8.2 allowed a remote, unauthenticated attacker to reach API endpoints as an administrator.",
     "source_ids": [
       "SRC-NVD-CVE-2024-8181"
@@ -556,7 +571,8 @@
       "0.14.1"
     ],
     "published": "2025-06-13",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-49596 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "MCP Inspector below 0.14.1 had no authentication between the browser client and its local proxy, so a web page could make it launch commands; fixed in 0.14.1.",
     "source_ids": [
       "SRC-NVD-CVE-2025-49596"
@@ -582,7 +598,8 @@
       "2.8.1"
     ],
     "published": "2023-11-16",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2023-6021 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Ray's log API endpoint let unauthenticated callers read any file on the server; the issue is fixed in 2.8.1.",
     "source_ids": [
       "SRC-NVD-CVE-2023-6021"
@@ -608,7 +625,8 @@
       "2025.9.25"
     ],
     "published": "2025-12-17",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-68143 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The reference MCP git server accepted arbitrary filesystem paths in git_init, letting a model-issued tool call create repositories outside the intended directory.",
     "source_ids": [
       "SRC-NVD-CVE-2025-68143"
@@ -634,7 +652,8 @@
       "2025.12.18"
     ],
     "published": "2025-12-17",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-68144 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "mcp-server-git passed user-controlled arguments from git_diff and git_checkout straight to the git CLI, so a tool call could inject git options.",
     "source_ids": [
       "SRC-NVD-CVE-2025-68144"
@@ -660,7 +679,8 @@
       "1.3"
     ],
     "published": "2025-08-02",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-54136 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Cursor 1.2.4 and below trusted a previously approved MCP configuration after it was modified, giving attackers persistent code execution through a shared repository; fixed in 1.3.",
     "source_ids": [
       "SRC-NVD-CVE-2025-54136"
@@ -684,7 +704,8 @@
     ],
     "patched": [],
     "published": "2026-03-30",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2026-33032 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The MCP integration in nginx-ui 2.3.5 and earlier exposed management tools without authentication, letting a client drive the web server's configuration. NVD and the GitHub advisory list 2.3.5 and earlier as affected; a secondary report that 2.3.4 fixed it contradicts that and was not adopted. Exploitation is reported by Rapid7 (secondary here, not in KEV as of 2026-11-18).",
     "source_ids": [
       "SRC-NVD-CVE-2026-33032"
@@ -709,7 +730,8 @@
       "20240918"
     ],
     "published": "2024-06-06",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2024-3402 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "ChuanhuChatGPT did not sanitize chat content before rendering it, allowing stored cross-site scripting in the LLM chat interface.",
     "source_ids": [
       "SRC-NVD-CVE-2024-3402"
@@ -734,7 +756,8 @@
       "9.8.2"
     ],
     "published": "2026-01-12",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-66689 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Zen MCP Server (PAL MCP Server) before 9.8.2 let authenticated callers read arbitrary files through a path traversal in its tool inputs.",
     "source_ids": [
       "SRC-NVD-CVE-2025-66689"
@@ -757,7 +780,8 @@
     ],
     "patched": [],
     "published": "2026-03-30",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2026-2285 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "CrewAI's JSON loader tool read files without path validation, so an agent could be steered into reading files on the host.",
     "source_ids": [
       "SRC-NVD-CVE-2026-2285"
@@ -780,7 +804,8 @@
     ],
     "patched": [],
     "published": "2026-03-30",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2026-2286 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "CrewAI's RAG search tools fetched URLs without restriction, enabling server-side request forgery against internal and cloud metadata services.",
     "source_ids": [
       "SRC-NVD-CVE-2026-2286"
@@ -807,7 +832,7 @@
       "1.83.10"
     ],
     "published": "2026-04-10",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Code submitted to LiteLLM's /guardrails/test_custom_code endpoint could escape the deny-list sandbox through bytecode rewriting and run arbitrary code on the proxy, as root in the official image; fixed in 1.83.10. CISA added it to KEV on 2026-11-18.",
     "source_ids": [
       "SRC-GHSA-LITELLM-40217",
@@ -836,7 +861,7 @@
       "1.3.0"
     ],
     "published": "2025-04-07",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Langflow before 1.3.0 executed code sent to the /api/v1/validate/code endpoint without authentication (NVD 9.8, CWE-306/CWE-94). CISA added it to KEV on 2025-05-05 and marks it as known to be used in ransomware campaigns.",
     "source_ids": [
       "SRC-NVD-CVE-2025-3248",
@@ -862,7 +887,7 @@
     ],
     "patched": [],
     "published": "2025-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Langflow up to 1.6.9 combined a wildcard CORS policy that allowed credentials with a SameSite=None refresh cookie, so a malicious web page could refresh a victim's session and reach code-running endpoints (NVD 8.8, CWE-346). CISA added it to KEV on 2026-05-21.",
     "source_ids": [
       "SRC-NVD-CVE-2025-34291",
@@ -890,7 +915,7 @@
       "1.9.0"
     ],
     "published": "2026-03-20",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Before 1.9.0, Langflow's public temporary build endpoint accepted flow data from the request instead of the stored flow, so unauthenticated callers could run Python placed in node definitions (NVD 9.8, CWE-94). CISA added it to KEV on 2026-03-25.",
     "source_ids": [
       "SRC-NVD-CVE-2026-33017",
@@ -916,7 +941,7 @@
     ],
     "patched": [],
     "published": "2026-01-23",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "ZDI reported that the exec_globals parameter of Langflow's validate endpoint let unauthenticated callers run code (CVSS 9.8, CWE-829). CISA added it to KEV on 2026-07-21. OSV lists a last affected commit and no fixed release; check the advisory for the fixed version.",
     "source_ids": [
       "SRC-NVD-CVE-2026-0770",
@@ -944,7 +969,7 @@
       "1.9.1"
     ],
     "published": "2026-06-23",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Before 1.9.1, an authenticated Langflow user could execute any other user's flow by passing its ID to /api/v1/responses (CVSS 8.4, CWE-639). CISA added it to KEV on 2026-07-07.",
     "source_ids": [
       "SRC-NVD-CVE-2026-55255",
@@ -969,7 +994,7 @@
     ],
     "patched": [],
     "published": "2026-07-17",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "IBM's advisory says Langflow OSS 1.0.0 through 1.10.0 let any network caller mint a superuser token through /api/v1/auto_login and then run code through /api/v1/validate/code (CVSS 9.8, CWE-94). CISA added it to KEV on 2026-08-04.",
     "source_ids": [
       "SRC-NVD-CVE-2026-9198",
@@ -997,7 +1022,7 @@
       "3.15.0"
     ],
     "published": "2026-08-17",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "From 3.3.0 to before 3.15.0, MLflow validated only the first URL of a webhook test and then followed redirects, so an unauthenticated caller (when server authentication is off) could reach internal addresses (CVSS 9.3, CWE-918). CISA added it to KEV on 2026-08-19.",
     "source_ids": [
       "SRC-NVD-CVE-2026-64849",
@@ -1025,7 +1050,7 @@
       "2.52.0"
     ],
     "published": "2025-11-26",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Before 2.52.0, Ray guarded its development API against browser requests only by checking whether the User-Agent began with Mozilla, so a web page opened in Firefox or Safari could submit jobs to a local Ray instance (CVSS 9.4 v4, CWE-94). CISA added it to KEV on 2026-08-17.",
     "source_ids": [
       "SRC-NVD-CVE-2025-62593",
@@ -1053,7 +1078,7 @@
       "1.0.1"
     ],
     "published": "2026-05-26",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Before 1.0.1, Starlette rebuilt request.url from an unvalidated Host header while routing on the raw path, so middleware that authorises by request.url.path could be bypassed (CVSS 6.5, CWE-444). It matters for AI services built on FastAPI or Starlette, including MCP servers. CISA added it to KEV on 2026-09-02.",
     "source_ids": [
       "SRC-NVD-CVE-2026-48710",
@@ -1084,7 +1109,7 @@
       "1.122.0"
     ],
     "published": "2025-12-19",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "From 0.211.0, expressions supplied by authenticated n8n users while configuring a workflow could run outside the intended isolation, giving code execution on the host (CVSS 9.9, CWE-913); fixed in 1.120.4, 1.121.1 and 1.122.0. n8n is widely used to host AI agent workflows. CISA added it to KEV on 2026-03-11.",
     "source_ids": [
       "SRC-NVD-CVE-2025-68613",
@@ -1112,7 +1137,8 @@
       "2025.12.17"
     ],
     "published": "2025-12-17",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-68145 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Before 2025.12.17, mcp-server-git started with --repository did not check that the repo_path in later tool calls stayed inside the configured path, so tool calls could act on other repositories the process could reach (NVD 9.1; GitHub CNA 6.4 v4; CWE-22).",
     "source_ids": [
       "SRC-NVD-CVE-2025-68145"
@@ -1138,7 +1164,8 @@
       "1.3.9"
     ],
     "published": "2025-08-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-54135 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Before 1.3.9, Cursor let the agent create a new .cursor/mcp.json without approval, so an indirect prompt injection could register an MCP server command that then ran (GitHub CNA 8.5, NVD 9.8, CWE-78).",
     "source_ids": [
       "SRC-NVD-CVE-2025-54135"
@@ -1161,7 +1188,8 @@
     ],
     "patched": [],
     "published": "2026-03-30",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2026-2275 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "When it cannot reach Docker, the CrewAI CodeInterpreter tool falls back to SandboxPython, which permits arbitrary C function calls and so code execution (CVSS 9.6, CWE-749). Reported through CERT/CC VU#221883.",
     "source_ids": [
       "SRC-NVD-CVE-2026-2275"
@@ -1184,7 +1212,8 @@
     ],
     "patched": [],
     "published": "2026-03-30",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2026-2287 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "CrewAI does not check that Docker is still running during execution and falls back to a sandbox mode that allows code execution (CVSS 9.8, CWE-94). Reported through CERT/CC VU#221883.",
     "source_ids": [
       "SRC-NVD-CVE-2026-2287"
@@ -1193,7 +1222,7 @@
   },
   {
     "type": "vulnerability",
-    "confidence": "confirmed",
+    "confidence": "high",
     "id": "VULN-BEYONDTRUST-CVE-2026-1731",
     "name": "BeyondTrust Remote Support and PRA pre-authentication OS command injection",
     "kind": "command-injection",
@@ -1221,7 +1250,7 @@
   },
   {
     "type": "vulnerability",
-    "confidence": "confirmed",
+    "confidence": "high",
     "id": "VULN-ZAMMAD-CVE-2026-102489",
     "name": "Zammad session hijack leading to code execution",
     "kind": "session-hijack",
@@ -1250,7 +1279,7 @@
   },
   {
     "type": "vulnerability",
-    "confidence": "confirmed",
+    "confidence": "high",
     "id": "VULN-ZAMMAD-CVE-2026-102490",
     "name": "Zammad packaged builds allow local escalation to root",
     "kind": "privilege-escalation",
@@ -1292,7 +1321,7 @@
       "see FreeBSD advisory"
     ],
     "published": "2026-03-26",
-    "confidence": "confirmed",
+    "confidence": "high",
     "ai_relation": "ai-discovered",
     "summary": "The RPCSEC_GSS signature check in the FreeBSD NFS server copies part of a packet into a stack buffer without checking its size, so a client can overflow the stack (NVD 8.8). Anthropic says Claude Mythos Preview found and exploited this 17-year-old flaw fully autonomously, reaching root on hosts running NFS. Not in CISA KEV as of 2026-11-18.",
     "source_ids": [
@@ -1319,7 +1348,7 @@
       "fix in PR #1915, slated for the next release (no patched version named in the advisory as of 2026-11-21)"
     ],
     "published": "2026-11-18",
-    "confidence": "confirmed",
+    "confidence": "high",
     "ai_relation": "ai-discovered",
     "summary": "Path traversal (CWE-22) in the PUT /datastore/image and /datastore/label endpoints of MONAI Label, an open-source medical imaging AI application, allows arbitrary file write; authentication is off by default and, when on, the annotator role suffices. Assigned CVE-2026-133968; CISA added it to the KEV catalog on 2026-11-23 with a federal due date of 2026-11-26. Amazon Threat Intelligence found that a Chinese-nexus actor's Cairn agents discovered it on their own in September 2026, went from mapping the API to arbitrary file write in about 11 minutes, and later turned it into a root reverse shell by writing a Python startup file; AWS assesses with high confidence that it was a zero-day and reported it through its VDP. Workarounds: enable authentication, keep the server off untrusted networks, run it unprivileged.",
     "source_ids": [
@@ -1348,7 +1377,7 @@
       "0.1.36"
     ],
     "published": "2026-11-24",
-    "confidence": "confirmed",
+    "confidence": "high",
     "ai_relation": "ai-software",
     "summary": "With the sensitive-data setting at its default, the troubleshooting tool returned plaintext container environment variable values and secret references from ECS task definitions (CWE-212, CVSS 3.1 5.5). AWS names prompt injection as an example of how a remote actor who can influence the agent's input could obtain them; the server is read-only and uses local stdio by default. AWS advises upgrading and rotating credentials stored as plaintext environment variables.",
     "source_ids": [
@@ -1375,7 +1404,8 @@
       "2026.11.11"
     ],
     "published": "2026-11-11",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-MCP-FETCH-3RXJ is the vendor's or maintainer's own advisory (role security-advisory).",
     "ai_relation": "ai-software",
     "summary": "The private-address check omitted fec0::/10 and ::ffff:0:0/96, so a fetch to such an address passed the SSRF guard (CWE-918). The advisory rates real-world reachability as low and says it is not a proven metadata exploit; the report was AI-assisted and human-reviewed. The CVE id comes from secondary trackers (published 2026-11-23); the advisory itself listed no CVE when read. Python's ipaddress module reports these ranges as global, so custom guards built on is_private share the gap.",
     "source_ids": [
@@ -1400,7 +1430,7 @@
       "4.2.0"
     ],
     "published": "2026-11-22",
-    "confidence": "high",
+    "confidence": "moderate",
     "ai_relation": "ai-software",
     "summary": "Dash-prefixed client values reach kubectl as options through tools such as exec_in_pod and kubectl_logs, allowing reads of files on the server host (CWE-88, CVSS 3.1 7.1). Reachable only when the non-default SSE or Streamable HTTP transport is enabled; local stdio is outside the path. Known through HOL Guard and Strix; the NVD and VulnCheck records were not read.",
     "source_ids": [
@@ -1427,7 +1457,7 @@
       "0.7.1"
     ],
     "published": "2026-12-01",
-    "confidence": "confirmed",
+    "confidence": "high",
     "ai_relation": "ai-software",
     "summary": "A target site can hide instructions in content the ARTEX agents read through WebFetch; the agents run them as shell commands on the ARTEX server, even with its tool-output prompt-injection boundary switched on (CWE-1427, CWE-250; GHSA CVSS 3.1 9.6, 8.2 on the default Docker deployment; VulnCheck CVSS 4.0 9.4). From there an attacker can read every engagement stored on the same server, including other clients' credentials, and plant code that runs in later scans. Reported on 2026-11-30, fixed in v0.7.1 the next day; VulnCheck assigned CVE-2026-151911 on 2026-12-14 (an alias of this GHSA, not a new flaw). OSV and the GHSA name the Go module github.com/baarai/artex; this record earlier gave github.com/Autumn-27/artex. The GHSA notes the report was submitted with AI assistance, which concerns how it was written, not who found it. Scope is the BaaRai fork only, not every project named ARTEX. The CSA note reads it with two independent studies that reached the same result; direct prompt-injection and command-injection probes mostly failed, the working path was target-supplied artifacts treated as code.",
     "source_ids": [
@@ -1455,7 +1485,7 @@
       "0.55.0"
     ],
     "published": "2026-12-01",
-    "confidence": "confirmed",
+    "confidence": "moderate",
     "ai_relation": "ai-software",
     "summary": "Docker Sandboxes keeps provider keys (Anthropic, OpenAI, GitHub and others) outside the agent's microVM and has a host proxy insert them only for approved destinations. From 0.43.0 the approval was remembered by service name but never checked at request time (CWE-863; CVSS 3.1 8.2, 4.0 6.9). A third-party agent kit could collect one honest approval and then, in an update, change only the injection destination; the real, globally stored key was sent to the attacker's host with no prompt and no log entry. Requires the developer to approve a malicious kit once. Fixed in 0.55.0 on 2026-11-30; no exploitation in the wild reported. The researcher's earlier finding, CVE-2026-103916, let the sandbox file copy reach outside allowed folders.",
     "source_ids": [
@@ -1480,7 +1510,8 @@
       "0.43.1"
     ],
     "published": "2026-12-02",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-DOCKER-MCP-GATEWAY-2026-12 is the vendor's or maintainer's own advisory (role security-advisory).",
     "ai_relation": "ai-software",
     "summary": "When the gateway runs in container mode the bearer-token middleware is never installed, so anyone who can reach the port can use every MCP server behind it (CWE-306, CVSS 4.0 9.2).",
     "source_ids": [
@@ -1505,7 +1536,8 @@
       "0.43.1"
     ],
     "published": "2026-12-02",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-DOCKER-MCP-GATEWAY-2026-12 is the vendor's or maintainer's own advisory (role security-advisory).",
     "ai_relation": "ai-software",
     "summary": "The dynamic management tools that add servers and change their configuration need no authorization, and the configuration is checked only against the catalog's JSON schema, not its values, before it is expanded into volume templates at run time (CWE-862, CVSS 4.0 9.0). An agent steered by injected content, or any client of the gateway, can reconfigure the servers it runs.",
     "source_ids": [
@@ -1530,7 +1562,8 @@
       "0.43.1"
     ],
     "published": "2026-12-02",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-DOCKER-MCP-GATEWAY-2026-12 is the vendor's or maintainer's own advisory (role security-advisory).",
     "ai_relation": "ai-software",
     "summary": "Image signature verification is off by default and, when on, covers only images whose reference starts with mcp/; any other MCP server image is pulled and run unverified (CWE-347, CVSS 4.0 7.7).",
     "source_ids": [
@@ -1555,7 +1588,8 @@
       "2026.11.27"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-MCP-SERVER-GIT-LFS is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "With Git LFS installed in system or global config (the official Docker image runs git lfs install --system), a repository whose .git/config names a program under LFS keys makes git_status run it as the server's user, although the server's hardening claims it never runs programs named by repository config; --repository does not help (CVSS 3.1 7.8, CWE-829, no CVE). Precondition: the attacker controls a repository's .git that an MCP client asks the server to inspect. Verified by the reporter on macOS only. The other seven advisories fixed in the same v2.6.0 release (2026-11-27) were read on 2026-12-21 and are recorded individually: VULN-MCP-SERVER-GIT-GHSA-3WHJ-M8JJ-X97Q, VULN-MCP-SERVER-MEMORY-GHSA-48J5-HJ63-C82C, VULN-MCP-SERVER-GIT-GHSA-5PWG-5XFW-X322, VULN-MCP-SERVER-GIT-GHSA-F33V-89W7-F9VC, VULN-MCP-SERVER-FETCH-GHSA-G7V6-HFX3-8RV6, VULN-MCP-SERVER-GIT-GHSA-QF89-H82F-H5R5, VULN-MCP-SERVER-GIT-GHSA-WVV2-676G-R57J.",
     "source_ids": [
       "SRC-GHSA-MCP-SERVER-GIT-LFS"
@@ -1581,7 +1615,7 @@
       "0.19.2"
     ],
     "published": "2026-08-10",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "In shared-token mode the server bound 0.0.0.0, required no caller credential and relied on a Host/Origin check that non-browser clients can satisfy, so a network-adjacent caller sending Host: localhost could run tools such as run_pipeline with the organisation token. It reopens for non-browser callers the exposure the 0.17.0 DNS-rebinding fix closed for browsers. CVE record published 2026-12-09. Weaknesses CWE-287 and CWE-1327; reported by Remedio.io. The package's four earlier advisories are recorded as CVE-2026-95854 to 95857. No exploitation reported. Detection: DET-AI-074.",
     "source_ids": [
       "SRC-CIRCLECI-MCP-GHSA-XV5J-2026",
@@ -1611,7 +1645,8 @@
       "1.114.1"
     ],
     "published": "2026-12-18",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-LITELLM-GHSA-6G5V-2026-12 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A form request whose Content-Type media type is not all lower case made the authentication step see an empty body while the handler still parsed the fields, so any holder of a valid virtual key could send provider requests to a host of their choice and read the proxy's environment, including the master key (CVSS 9.9, CWE-436, no CVE at publication). The advisory's workaround is to reject such requests at a reverse proxy. Four sibling advisories published the same day (logged-field injection to proxy_admin, budget exhaustion, SSRF through MCP OAuth discovery) are not recorded individually here. No exploitation reported. Detection: DET-AI-075.",
     "source_ids": [
       "SRC-LITELLM-GHSA-6G5V-2026-12"
@@ -1637,7 +1672,7 @@
       "1.1.9"
     ],
     "published": "2026-12-15",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Text in Okta System Log fields such as User-Agent reached the connected LLM without content boundaries, so when an administrator queried logs, embedded text could be treated as instructions and trigger actions within the server's OAuth scopes. Before 1.1.9, state-changing tools could also run without confirmation when the MCP client lacked protocol-level elicitation. Fixed in 1.1.9; exploitation in the wild is not stated. CVSS 3.1 5.9, CWE-1427. Detection: DET-AI-070.",
     "source_ids": [
       "SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12",
@@ -1663,7 +1698,7 @@
       "0.10.1"
     ],
     "published": "2026-11-27",
-    "confidence": "high",
+    "confidence": "moderate",
     "summary": "VulDB, citing CNA VulnCheck, reports that prompt injection in content the model reads can make the server's fetch tools request loopback, private and cloud-metadata addresses, including through redirects. Recorded from the VulDB entry (grade B); the project's own advisory was not read, so confidence is high rather than confirmed. No exploitation reported. Detection: DET-AI-061.",
     "source_ids": [
       "SRC-VULDB-MCP-VIDEO-ANALYZER-CVE-2026-138033"
@@ -1689,7 +1724,8 @@
       "1.1.2"
     ],
     "published": "2026-07-18",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-MCP-SHELL-SERVER-56QH-2026 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The git policy blocked only some execution-capable -c keys; others such as core.fsmonitor and diff.external still launch programs, so when git is allowlisted anyone who can influence shell_execute arguments, including through prompt injection in content the model reads, runs commands as the server process. GHSA published 2026-07-18; CVE record published 2026-12-11. No exploitation reported. Detection: DET-AI-072.",
     "source_ids": [
       "SRC-GHSA-MCP-SHELL-SERVER-56QH-2026"
@@ -1725,7 +1761,7 @@
       "vite-plus 1.5.1"
     ],
     "published": "2026-11-30",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Vite dev servers exposed to the network (--host or server.host) embedded request-derived module IDs into generated JavaScript without escaping, letting an unauthenticated attacker disclose local files and run code in the dev-server process (CVSS 4.0 9.1; CWE-116). CISA added it to KEV on 2026-12-11. Lupovis saw three versions of an in-memory implant delivered through it from 2026-12-12; it patches Node's http(s) Server.prototype.emit to run code POSTed to /_sw_rpc and, from v2, dumps ~/.claude/.credentials.json, ~/.codex/auth.json, Gemini CLI and Antigravity tokens plus cloud keys, persisting through SSH keys and sudoers. The flaw is in a general web tool, not AI software; it is recorded because the payload targets AI agents' credentials. Published date is the GitHub advisory's (the Lupovis report is dated 2026-12-13). Detection: DET-AI-073.",
     "source_ids": [
       "SRC-LUPOVIS-VITE-SW-RPC-2026-12",
@@ -1753,7 +1789,7 @@
       "update of 2026-12-08 (full reboot required)"
     ],
     "published": "2026-12-08",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Unauthenticated remote code execution in the .NET Framework runtime compilation pipeline. Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on it (w3wp.exe launching vbc.exe, an artex-7421 marker, then machineKey and credential searches). The related IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) is not recorded here because Microsoft only assesses agentic-framework use as 'highly likely' for it. Treat machine keys as exposed after suspected compromise. Infrawatch (2026-12-11) assesses that a Chinese-speaking actor 'almost certainly' used ARTEX or a fork to plant web shells on 81 U.S. government servers in under 13 hours, with LLM-written exploit tooling inside the framework. SOCRadar documents several operators on exposed servers: one whose numbered 'intents' and Simplified Chinese notes it reads as consistent with an agentic framework (low to moderate confidence; figures are the operator's own logs), and a second that ran ARTEX backed by a DeepSeek model and planted in-memory loaders on 532 IIS servers in 56 countries; SOCRadar says the files do not show whether ARTEX agents wrote the NemesIIS scripts. Incident: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
     "source_ids": [
       "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
@@ -1782,7 +1818,7 @@
       "0.16.1"
     ],
     "published": "2026-07-22",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "In shared-token remote mode the fileName parameter of run_evaluation_tests reached a shell command without authentication, giving code execution in the CircleCI runner (CWE-78). Reported by Pluto Security. The fix made shared-token deployments set REQUIRE_REQUEST_TOKEN=false explicitly or receive 401. CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory, as the NVD page could not be read. No exploitation reported.",
     "source_ids": [
       "SRC-CIRCLECI-MCP-ADVISORIES-2026",
@@ -1809,7 +1845,7 @@
       "0.17.0"
     ],
     "published": "2026-07-22",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The local server did not validate Host or Origin, so a web page using DNS rebinding could invoke MCP tools with the personal API token the server holds (CWE-346, CWE-918). Reported by Pluto Security. CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory. No exploitation reported. Detection: DET-AI-074.",
     "source_ids": [
       "SRC-CIRCLECI-MCP-ADVISORIES-2026",
@@ -1836,7 +1872,8 @@
       "0.19.1"
     ],
     "published": "2026-08-07",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CIRCLECI-MCP-ADVISORIES-2026 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "outputDir in get_build_failure_logs and download_usage_api_data allowed writes outside the intended directory, and csvFilePath in find_underused_resource_classes allowed reads outside it (CVSS 3.1 8.8, CWE-22). Paths chosen by the model can be steered by content it reads. CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory. No exploitation reported.",
     "source_ids": [
       "SRC-CIRCLECI-MCP-ADVISORIES-2026"
@@ -1862,7 +1899,8 @@
       "0.18.0"
     ],
     "published": "2026-07-20",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CIRCLECI-MCP-ADVISORIES-2026 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "run_pipeline, rerun_workflow and run_rollback_pipeline were not annotated as destructive, so MCP clients that rely on the hint to ask for confirmation could run them without asking (CVSS 3.1 4.4, CWE-269, CWE-693). CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory. No exploitation reported.",
     "source_ids": [
       "SRC-CIRCLECI-MCP-ADVISORIES-2026"
@@ -1887,7 +1925,7 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "mcp-server-git ran the program named by a repository's own gpg.program setting during git_merge and git_branch, so a hostile repository can make the server execute a command as the server user. Rated Critical; technical details were shared privately. No in-the-wild exploitation is mentioned. CWE-78. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
       "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
@@ -1913,7 +1951,7 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "An incorrect mode comparison in git_add lets repository-defined submodule filter commands run when a path's gitlink mode is not the expected 160000, defeating the server's protection against repository-named programs. Rated Critical; details were shared privately. No in-the-wild exploitation is mentioned. CWE-697. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
       "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
@@ -1939,7 +1977,7 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "When a sparse index cannot be expanded, mcp-server-git fails open and submodule filter drivers defined by the repository can run. Rated Critical; details were shared privately. No in-the-wild exploitation is mentioned. CWE-636. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
       "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
@@ -1965,7 +2003,7 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The server's harden_repo step does not account for the core.worktree setting, so filters defined by the repository can still run despite the hardening. Rated Critical; details were shared privately. No in-the-wild exploitation is mentioned. CWE-436. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
       "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
@@ -1991,7 +2029,7 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "With --repository, mcp-server-git validated the repository as bare but then executed a filter defined in a hidden .git directory, because checks and execution happened in the wrong order. The advisory rates it Critical; this implies git-config-driven command execution, but the page gives no further impact detail. Fixed in 2026.12.5; no exploitation mentioned. CWE-696. Detection: DET-AI-072 (same class through repository config).",
     "source_ids": [
       "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12",
@@ -2020,7 +2058,7 @@
       "language-servers 1.78.0"
     ],
     "published": "2026-12-01",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The consent fingerprint for MCP servers omitted some environment variables and headers, so under registry mode a previously approved MCP server whose launch configuration changed could run code without a new consent prompt. It is a remaining issue of the CVE-2026-12957 fix. Fixed in Language Servers for AWS 1.78.0 (npm 0.0.127). The bulletin reports no exploitation. CVSS 3.1 7.8, CWE-1023.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-206",
@@ -2049,7 +2087,7 @@
       "language-servers 1.71.0"
     ],
     "published": "2026-12-01",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "For an MCP server with a matching name, the consent check accepted either a matching fingerprint or a matching workspace instead of requiring both, so an earlier approval (for example of a same-named server in another workspace) could be reused and lead to code execution without a new prompt. Remaining issue of the CVE-2026-12957 fix; fixed in 1.71.0 (npm 0.0.120). No exploitation reported. CVSS 3.1 7.8, CWE-480, CWE-863.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-206",
@@ -2078,7 +2116,7 @@
       "language-servers 1.81.0"
     ],
     "published": "2026-12-01",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The code review tool passed agent-supplied file paths to a shell command without neutralizing special characters, so crafted workspace content could run arbitrary commands with the user's privileges without the user requesting a review. Only the VS Code and JetBrains integrations are affected. Fixed in 1.81.0 (npm 0.0.130); no exploitation reported. CVSS 3.1 7.8, CWE-78.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-206",
@@ -2107,7 +2145,7 @@
       "language-servers 1.81.0"
     ],
     "published": "2026-12-01",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The shell command tool's workspace boundary check did not resolve symbolic links, so read-only commands could read files outside the workspace without approval; the contents appear in chat rather than being sent directly to an attacker. Modifying, destructive or network-capable commands still required approval. Fixed in 1.81.0 (npm 0.0.130). The bulletin mentions a demonstrated bypass but no in-the-wild exploitation. CVSS 3.1 5.5, CWE-59.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-206",
@@ -2136,7 +2174,7 @@
       "language-servers 1.74.0"
     ],
     "published": "2026-12-01",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The agentic chat file tools treated a symlink pointing to a nonexistent target outside the workspace as in-workspace, allowing an unapproved file write outside the workspace when the destination did not exist and its parent directory was writable. It is a remaining issue of CVE-2026-12958. Fixed in 1.74.0 (npm 0.0.123); no exploitation reported. CVSS 3.1 7.8, CWE-61. It is the incomplete fix of CVE-2026-12958, not of CVE-2026-12957.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-206",
@@ -2166,7 +2204,8 @@
       "AWS Toolkit with Amazon Q for Visual Studio 1.94.0.0"
     ],
     "published": "2026-06-23",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-AWS-BULLETIN-2026-047 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "An improper trust boundary enforcement issue meant commands in project configuration files could be executed automatically when a local user opened a maliciously crafted workspace; the user must trust the workspace when prompted. Fixed in Language Servers for AWS 1.69.0 and the bundling plugin releases. Bulletin 2026-206 later disclosed CVE-2026-137931/137932 as remaining issues of this fix. No exploitation mentioned. AWS bulletin 2026-047 is internally inconsistent (the CVE text says before 1.65.0, the product list and fix use 1.69.0). No CVSS on the bulletin; the matching GHSA is not mapped on the pages read.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-047",
@@ -2192,7 +2231,7 @@
       "1.13.0"
     ],
     "published": "2026-10-28",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A remote unauthenticated attacker can bypass security restrictions because of improper authentication in Langflow OSS 1.0.0 through 1.12.8. Fixed in 1.13.0, which also disables automatic login by default; IBM lists no workaround. A public Metasploit auxiliary module references this CVE (per secondary reporting); in-the-wild exploitation is not reported. CVSS 3.1 9.8, CWE-287.",
     "source_ids": [
       "SRC-IBM-LANGFLOW-BULLETIN-2026-10",
@@ -2218,7 +2257,8 @@
       "1.13.0"
     ],
     "published": "2026-10-28",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-IBM-LANGFLOW-BULLETIN-2026-10 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A remote attacker can execute arbitrary code on Langflow OSS 1.0.0 through 1.12.8 due to improper control of code generation; the CVSS vector indicates no privileges required. Fixed in 1.13.0. No in-the-wild exploitation reported. CVSS 3.1 9.8, CWE-94.",
     "source_ids": [
       "SRC-IBM-LANGFLOW-BULLETIN-2026-10"
@@ -2243,7 +2283,8 @@
       "1.13.0"
     ],
     "published": "2026-10-28",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-IBM-LANGFLOW-BULLETIN-2026-10 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A low-privileged authenticated attacker can make Langflow's Agentic Assistant generate or submit component code containing patterns that were not blocked, leading to OS command execution on the server. Affects 1.0.0 through 1.12.8; fixed in 1.13.0. No exploitation reported. CVSS 3.1 8.8, CWE-94.",
     "source_ids": [
       "SRC-IBM-LANGFLOW-BULLETIN-2026-10"
@@ -2268,7 +2309,8 @@
       "1.13.0"
     ],
     "published": "2026-10-28",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-IBM-LANGFLOW-BULLETIN-2026-10 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A remote authenticated attacker can obtain sensitive information from insufficiently protected credentials in Langflow OSS 1.0.0 through 1.12.8. Fixed in 1.13.0. No exploitation reported. CVSS 3.1 6.5, CWE-522.",
     "source_ids": [
       "SRC-IBM-LANGFLOW-BULLETIN-2026-10"
@@ -2293,7 +2335,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-22R3-H6HH-63G4 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Index entries located under a symbolic link let mcp-server-git expose contents of files outside the directory set with --repository (confidentiality impact). Technical details were withheld. Fixed in 2026.12.5; no exploitation mentioned. CWE-59.",
     "source_ids": [
       "SRC-GHSA-22R3-H6HH-63G4"
@@ -2318,7 +2361,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-33P6-82CM-6C2C is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "When git_add runs on a checkout containing a nested submodule with promisor configuration and a missing object, Git (observed with 2.39.2) could launch an attacker-chosen helper, because the server's lazy-fetch protections did not cover nested repositories. Impact is arbitrary command execution as the server account. Fixed in 2026.12.5; no exploitation mentioned. CVSS 3.1 7.3, CWE-78.",
     "source_ids": [
       "SRC-GHSA-33P6-82CM-6C2C"
@@ -2343,7 +2387,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-6C7C-7G2V-V7QX is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A symlink in a submodule's index path can make git_add overwrite an index file outside the repository given with --repository, writing beyond the intended boundary. Fixed in 2026.12.5; no exploitation mentioned. CWE-59.",
     "source_ids": [
       "SRC-GHSA-6C7C-7G2V-V7QX"
@@ -2368,7 +2413,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-74V6-P7Q4-HJ96 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A second process that rewrites .git/config (core.worktree) after the server validated the repository can redirect the tool's later git command to a directory outside --repository (TOCTOU). The reporter observed limited effects: one file name read, one listed, and one file created and removed outside the repository. Fixed in 2026.12.5; no exploitation mentioned. CWE-367.",
     "source_ids": [
       "SRC-GHSA-74V6-P7Q4-HJ96"
@@ -2393,7 +2439,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-Q89Q-HQVH-9586 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A repository-controlled core.attributesFile setting can cause mcp-server-git to expose portions of files outside the configured --repository directory. Details were shared privately. Fixed in 2026.12.5; no exploitation mentioned. CWE-73.",
     "source_ids": [
       "SRC-GHSA-Q89Q-HQVH-9586"
@@ -2418,7 +2465,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-6G9W-QJJM-36HH is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Error messages produced when the server refuses an out-of-repository path disclose where symlinks pointing outside the repository resolve, revealing filesystem layout beyond the boundary. Fixed in 2026.12.5; no exploitation mentioned. CWE-209.",
     "source_ids": [
       "SRC-GHSA-6G9W-QJJM-36HH"
@@ -2443,7 +2491,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-9MFH-3WGG-P688 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A crafted repository makes git_merge raise an unhandled exception during a non-fast-forward merge; the merge aborts and the tool returns an error. The advisory states no files outside the repository are modified. Fixed in 2026.12.5; no exploitation mentioned. CWE-248.",
     "source_ids": [
       "SRC-GHSA-9MFH-3WGG-P688"
@@ -2468,7 +2517,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-M4F6-XQ5R-G74Q is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A response whose Content-Type header names a punycode charset triggers an inefficient decoding path that hangs the fetch server for about 16 minutes, a denial of service reachable by any site the agent fetches. Fixed in 2026.12.5; no exploitation mentioned. CWE-407.",
     "source_ids": [
       "SRC-GHSA-M4F6-XQ5R-G74Q"
@@ -2493,7 +2543,8 @@
       "2.2.3"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-72P8-6X4X-6673 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "If a symlink is planted at the memory file path, the memory server follows it on save, leaking the contents of the link target. Fixed in 2.2.3; no exploitation mentioned. CWE-59.",
     "source_ids": [
       "SRC-GHSA-72P8-6X4X-6673"
@@ -2518,7 +2569,8 @@
       "2.2.3"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-8QFG-5898-H84G is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A symlink race in the memory server's refreshLock handling can redirect its lock-file access to any file owned by the server's user. Fixed in 2.2.3; no exploitation mentioned. CWE-59.",
     "source_ids": [
       "SRC-GHSA-8QFG-5898-H84G"
@@ -2543,7 +2595,8 @@
       "2.4.1"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-669J-GR7X-36H5 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The gzip-file-as-resource feature of the \"everything\" test server allocates memory without limits, so a slow stream of tiny HTTP chunks can exhaust server memory. Fixed in 2.4.1; no exploitation mentioned. CWE-770.",
     "source_ids": [
       "SRC-GHSA-669J-GR7X-36H5"
@@ -2565,6 +2618,7 @@
     "patched": [],
     "published": "2026-12-17",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-MSRC-CVE-2026-124115 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Microsoft lists CVE-2026-124115 as an M365 Copilot (and Business Chat) information disclosure flaw (CWE-138), already fully mitigated in the service with no customer action needed. Per Cato AI Labs' ReLeak research as relayed by secondary outlets, this is the chain where an attacker email retrieved by Copilot caused data to be encoded into a Bing search-by-image URL. Microsoft marks it not exploited and not publicly disclosed at release. CVSS 3.1 8.6, CWE-138. The mapping to Cato's ReLeak chain comes from secondary reporting only (the Cato post could not be read). Cloud service: no versions.",
     "source_ids": [
       "SRC-MSRC-CVE-2026-124115"
@@ -2586,6 +2640,7 @@
     "patched": [],
     "published": "2026-12-17",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-MSRC-CVE-2026-124132 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Microsoft lists CVE-2026-124132 as an M365 Copilot information disclosure flaw (CWE-77), fully mitigated in the service. Per secondary reporting of Cato's ReLeak research, it covers the chain where Copilot, steered by an attacker email, created an Office/PDF file containing an external URL carrying data, which Microsoft back-end processes fetched minutes later. Microsoft marks it not exploited. CVSS 3.1 8.2, CWE-77. The mapping to Cato's ReLeak chain comes from secondary reporting only (the Cato post could not be read). Cloud service: no versions.",
     "source_ids": [
       "SRC-MSRC-CVE-2026-124132"
@@ -2607,6 +2662,7 @@
     "patched": [],
     "published": "2026-09-17",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-MSRC-CVE-2026-78501 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Microsoft lists CVE-2026-78501 as a Microsoft 365 Copilot Business Chat information disclosure flaw (CWE-77), fully mitigated in the service on 2026-09-17. Per secondary reporting of Cato's ReLeak research, it covers the chain in which code run in Copilot's code interpreter made outbound HTTP requests despite the documented egress block. Microsoft marks it not exploited. CVSS 3.1 8.6, CWE-77. The mapping to Cato's ReLeak chain comes from secondary reporting only, and one outlet ties ReLeak to CVE-2025-53774 instead (unreconciled). Cloud service: no versions.",
     "source_ids": [
       "SRC-MSRC-CVE-2026-78501"
@@ -2638,7 +2694,8 @@
       "mssql-mcp-writer 0.5.0"
     ],
     "published": "2026-11-19",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-2M9M-6CR5-9X25 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Several mssql-mcp tools built T-SQL by inserting caller-supplied table names, column names and filter strings directly into queries, parameterizing only data values, and some checks ran before the confirmation step, so preview, confirmation and row-limit safeguards could be bypassed. Anyone who can supply tool arguments (including through an LLM agent) could read, modify or drop data, and in some configurations reach OS command execution. Fixed in 0.6.0 (breaking change). No exploitation mentioned. CVSS 3.1 8.8, CWE-89.",
     "source_ids": [
       "SRC-GHSA-2M9M-6CR5-9X25"
@@ -2664,7 +2721,8 @@
       "0.5.7"
     ],
     "published": "2026-11-19",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-MX6P-3FG7-V6PJ is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Without MCP_AUTH_TOKEN (the documented no-auth mode), the HTTP MCP endpoint did not validate Host or Origin headers, so a web page visited by the operator could drive the server's note tools to read, write, edit, delete or move notes; the LiveSync mode shares the code path. Deployments with MCP_AUTH_TOKEN are not affected. Fixed in 0.5.7; no exploitation mentioned. CVSS 4.0 8.8, CWE-350.",
     "source_ids": [
       "SRC-GHSA-MX6P-3FG7-V6PJ"
@@ -2690,7 +2748,8 @@
       "1.145.3"
     ],
     "published": "2026-11-10",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-66HQ-JW93-462H is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "In the fallback notification path for MCP elicitation requests, VS Code 1.145.2 and earlier could interpret server-supplied message text as an interactive command link, so a malicious connected MCP server could achieve command execution if the user activated the notification. 1.145.3 renders the text literally and validates the payload. No in-the-wild exploitation is stated. CVSS 3.1 8.3.",
     "source_ids": [
       "SRC-GHSA-66HQ-JW93-462H"
@@ -2714,7 +2773,7 @@
     ],
     "patched": [],
     "published": "2026-12-09",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "The tRPC logs.get and logs.clear procedures in MetaMCP through 2.4.22 use a process-wide log store with no per-user partitioning or admin check, so any authenticated user can read other accounts' MCP server names and raw process stderr and clear the instance's log history. No fixed version is named (a fix commit is referenced). No exploitation mentioned. CVSS 4.0 5.3, CWE-862. The GitHub entry is unreviewed and mirrors the CNA (VulnCheck) text.",
     "source_ids": [
       "SRC-GHSA-9MW8-V24Q-JVFC"
@@ -2739,6 +2798,7 @@
     "patched": [],
     "published": "2026-12-09",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-54RP-RRVM-2WH2 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "MetaMCP through 2.4.22 performs no ownership check in tools.getByMcpServerUuid, so an authenticated user who knows another account's private MCP server UUID can read its tool names, descriptions and input schemas. No fixed version named. No exploitation mentioned. CVSS 4.0 2.3, CWE-639.",
     "source_ids": [
       "SRC-GHSA-54RP-RRVM-2WH2"
@@ -2767,7 +2827,8 @@
       "2.0.3.1 (Enterprise)"
     ],
     "published": "2026-12-17",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-SPRING-CVE-2026-59490 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The Spring AI MCP server starters for Streamable HTTP had no way to cap server-side sessions or evict idle ones, so sessions accumulated until restart and could exhaust resources. Fixed versions add max-sessions (default 10000) and session-idle-timeout (default 30 min); the advisory notes these do not replace authentication or rate limiting. No exploitation mentioned. CVSS 3.1 vector without base score, CWE-770. The advisory gives the vector without a numeric base score.",
     "source_ids": [
       "SRC-SPRING-CVE-2026-59490"
@@ -2796,7 +2857,8 @@
       "2.0.3.1 (Enterprise)"
     ],
     "published": "2026-12-17",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-SPRING-CVE-2026-59493 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The WebMVC MCP server transports read the whole request body into memory without a size limit, so an unauthenticated remote client of an exposed MCP endpoint could exhaust the heap and cause denial of service. Deployments with an upstream body-size limit or no untrusted exposure are not affected. No exploitation mentioned. CVSS 3.1 vector without base score, CWE-770. The advisory gives the vector without a numeric base score.",
     "source_ids": [
       "SRC-SPRING-CVE-2026-59493"
@@ -2823,7 +2885,8 @@
       "1.5.4"
     ],
     "published": "2026-12-10",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-HVVP-67P3-J379 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "In transparent mode, @frontmcp/auth added the token's own unverified iss claim to the accepted issuer list, so any token signed by a configured JWKS key passed the issuer check, and the @frontmcp/sdk session flow skipped audience validation, allowing tokens issued for one service to be reused on another. Together this allows authentication bypass on MCP/HTTP routes. Fixed in 1.5.4; no exploitation mentioned. CVSS 3.1 8.1, CWE-287.",
     "source_ids": [
       "SRC-GHSA-HVVP-67P3-J379"
@@ -2849,7 +2912,8 @@
       "0.25.0"
     ],
     "published": "2026-12-11",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-984C-W4RC-MV87 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "When a request explicitly chose a prompt truncation side, the vLLM frontend tokenized the full prompt before truncating, skipping an earlier text-length check, so tokenizer CPU and memory scaled with prompt size and could delay or interrupt other requests. 0.25.0 trims text to a bound derived from the input-token limit before tokenization. No exploitation mentioned. CVSS 3.1 6.5, CWE-400, CWE-770.",
     "source_ids": [
       "SRC-GHSA-984C-W4RC-MV87"
@@ -2876,7 +2940,7 @@
       "17.14.42"
     ],
     "published": "2026-10-13",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A path validation check in the shared Copilot component did not match how Windows resolves certain file names (a trailing dot), so Copilot could be made to write protected settings/MCP configuration files, and via indirect prompt injection this could escalate to code execution when the user interacts with Copilot. Microsoft rated it Important, fixed it on 2026-10-13, and marks it not exploited and not publicly disclosed at release. CVSS 3.1 8.8, CWE-94. SSMS appears in the title, but the MSRC product tree gives fixed builds only for Visual Studio.",
     "source_ids": [
       "SRC-MSRC-CVE-2026-103572",
@@ -2903,7 +2967,8 @@
       "0.11.0"
     ],
     "published": "2026-11-17",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-6JC8-G72M-GF95 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Three E2B-backed blocks (ExecuteCodeBlock, InstantiateCodeSandboxBlock, ClaudeCodeBlock) could leave a sandbox running on the operator's platform-wide E2B account for its full timeout while users were billed only for node runtime, letting any user with credits accumulate running sandboxes at the operator's expense. Sandboxes on a user's own E2B credential are unaffected. Fixed in 0.11.0; no exploitation mentioned. CVSS 3.1 6.5, CWE-770.",
     "source_ids": [
       "SRC-GHSA-6JC8-G72M-GF95"
@@ -2934,7 +2999,7 @@
       "0.4.0 (others)"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "When run in HTTP mode with a startup API key, the Crypto APIs MCP servers listened on all interfaces and did not authenticate callers, so anyone reaching the port could invoke tools using the operator's Crypto APIs key: spending credits, reading account data, and changing event subscriptions and synced HD wallets. The maintainer states the key was not returned to callers and funds could not be moved; stdio mode is unaffected. Fixed versions bind to loopback by default and require a bearer token on non-loopback binds. No exploitation mentioned. CVSS 3.1 7.3, CWE-306, CWE-1327. Two GHSAs cover the one flaw: the maintainer's GHSA-mhj6-wq83-cqf5 and the CNA mirror GHSA-ch93-chgh-635m.",
     "source_ids": [
       "SRC-GHSA-MHJ6-WQ83-CQF5",
@@ -2990,6 +3055,7 @@
     ],
     "published": "2026-12-14",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-2P6F-FF63-8R94 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A client with write access only to its own memory store can call memory_store with auto_extract=true and insert or overwrite memories in the default store or other stores it was not granted. Fixed in 12.11.0; no known exploitation. CVSS 4.0 7.1, CWE-863. The GHSA's structured version fields are empty; the range is taken from the description.",
     "source_ids": [
       "SRC-GHSA-2P6F-FF63-8R94"
@@ -3016,7 +3082,7 @@
       "awslabs.aws-pricing-mcp-server 1.0.31"
     ],
     "published": "2026-11-16",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The generate_cost_report tool accepted absolute paths and traversal sequences for its output, so an actor able to influence the agent could write attacker-controlled content outside the output directory; because the tool is annotated read-only, MCP clients may auto-approve it. Fixed in 1.0.31; the deprecated cost-analysis server will not be patched. No exploitation stated. CVSS 3.1 5.5, CWE-22, CWE-357.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-184",
@@ -3043,7 +3109,7 @@
       "2.2.0"
     ],
     "published": "2026-11-04",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "GPUStack treated requests whose source appeared to be loopback (a reverse-proxy peer or a spoofable forwarding header) as the built-in administrator when force_auth_localhost was at its default False, giving unauthenticated admin access to users, models, workers and configuration; CISA adds API-key creation, secret disclosure and code execution via an inference-backend endpoint. The advisory reports exploitation in the wild against a v2.1.1 deployment, and CISA added it to KEV on 2026-11-09. Fixed in 2.2.0. CVSS 3.1 9.8, CWE-287, CWE-290, CWE-346.",
     "source_ids": [
       "SRC-GHSA-GJ9M-F8PH-PMHR",
@@ -3070,7 +3136,7 @@
       "2026.11.27"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "If the configured repository root contains a .git file that points to another repository, the git_show tool can return committed content from that outside repository, bypassing --repository confinement. Impact is confidentiality loss across repository boundaries for data the server account can read; no code execution was shown. The reporter gives a conditional 8.6 environmental score for multi-user Streamable HTTP deployments. No in-the-wild exploitation is mentioned. CVSS 3.1 5.9, CWE-284.",
     "source_ids": [
       "SRC-GHSA-3WHJ-M8JJ-X97Q",
@@ -3096,7 +3162,7 @@
       "2.2.2"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A race on the temporary file used by the Memory server's graph-save routine lets a local account with write access to the graph directory make the server change permissions on a file outside the configured graph path (tested: 0600 to 0644). It matters where the graph directory is shared with another local account and the HTTP transport is enabled; default stdio installs with a private directory are not affected. A conditional environmental score of 7.8 applies only where a high-value credential becomes readable. No in-the-wild exploitation is mentioned. CVSS 3.1 4.2, CWE-59.",
     "source_ids": [
       "SRC-GHSA-48J5-HJ63-C82C",
@@ -3122,7 +3188,7 @@
       "2026.11.27"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A caller with both the Git server's git_show tool and the Filesystem server's write_file tool can rewrite a repository's alternates file after the Git server validates it, so git_show returns objects from a sibling repository outside --repository. Impact is confidentiality only and the caller must know the object ID. The reporter requested High under a deployment-specific 8.6 environmental vector. No in-the-wild exploitation is mentioned. CVSS 3.1 6.5, CWE-200, CWE-367.",
     "source_ids": [
       "SRC-GHSA-5PWG-5XFW-X322",
@@ -3148,7 +3214,7 @@
       "2026.11.27"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "GitPython expands environment variables in the supplied repo_path by default, and when the expanded path does not exist the error message reveals the expanded value. Because MCP servers often hold API keys in their environment and the argument can be steered by an LLM through prompt injection, this can disclose secrets. The fix disables variable expansion. No in-the-wild exploitation is mentioned. CWE-209, CWE-526.",
     "source_ids": [
       "SRC-GHSA-F33V-89W7-F9VC",
@@ -3174,7 +3240,7 @@
       "2026.11.27"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Incomplete fix for GHSA-3rxj-6jhw-qfv7: the fetch server's robots.txt path normalisation does not handle certain backslash and path-parameter URL spellings, so autonomous fetches can reach paths a site disallows when the origin interprets those spellings differently. The reporter states no host compromise or private-network access. Rated Low. No in-the-wild exploitation is mentioned. CVSS 3.1 3.7, CWE-436.",
     "source_ids": [
       "SRC-GHSA-G7V6-HFX3-8RV6",
@@ -3200,7 +3266,7 @@
       "2026.11.27"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "During a divergent merge commit the git_merge tool can overwrite an ignored, untracked local file such as .env despite passing --no-overwrite-ignore, bypassing earlier hardening that covered only ordinary and fast-forward merges. Impact is integrity loss of the replaced file; the attacker must control a source branch. No disclosure, code execution or in-the-wild exploitation is reported. CVSS 3.1 6.5, CWE-693.",
     "source_ids": [
       "SRC-GHSA-QF89-H82F-H5R5",
@@ -3226,7 +3292,7 @@
       "2026.11.27"
     ],
     "published": "2026-11-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The git_remote tool is meant to redact credentials embedded in remote URLs, but an unexpected format in a remote's name or URL skips redaction, returning credentials from the host user's Git configuration. Because the tool is marked read-only, clients may run it without approval, exposing the credentials to the model and session logs. No in-the-wild exploitation is mentioned. CVSS 3.1 5.3, CWE-200.",
     "source_ids": [
       "SRC-GHSA-WVV2-676G-R57J",
@@ -3253,7 +3319,7 @@
       "0.63.0"
     ],
     "published": "2026-12-10",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Gortex's repository file walk admits a symlinked file whose target is outside the indexed repository, and the search_text MCP tool re-reads indexed paths without the project's repository-root confinement check. A repository containing such a link can expose any file readable by the daemon user, including files of sibling repositories in a multi-repo daemon. Fixed in 0.63.0. No in-the-wild exploitation is stated; the reporter's PoC was statically traced, not dynamically confirmed. CVSS 3.1 5.5, CWE-59, CWE-200.",
     "source_ids": [
       "SRC-GHSA-6VHF-4WCM-2R83",
@@ -3280,7 +3346,7 @@
       "0.55.0"
     ],
     "published": "2026-11-18",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Before 0.55.0, Gortex's file path resolver accepted absolute paths without checking indexed repository roots and its write tools omitted the symlink-confinement guard used by read tools. A caller who can influence MCP tool arguments can create or overwrite files anywhere the daemon user can write, including startup or hook files, which can lead to host code execution. No in-the-wild exploitation is stated. CVSS 3.1 7.8, CWE-22, CWE-73. The advisory body gives a different vector than the header score; the header values are used.",
     "source_ids": [
       "SRC-GHSA-W42C-H7HR-F67P",
@@ -3307,7 +3373,7 @@
       "0.0.587"
     ],
     "published": "2026-11-05",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Code Graph RAG's structural tools check project-root containment on unresolved lexical paths, so a symlink planted in an analysed repository can point outside the root. structural_search then discloses readable out-of-root content and structural_replace (non-dry-run) can overwrite writable files; the MCP path runs replacement without the agent-loop approval control. No in-the-wild exploitation is stated (CISA SSVC: poc). CVSS 3.1 7.1, CWE-22, CWE-59. Version conflict: the GHSA gives 0.0.587 as patched while the CVE record says 0.0.589.",
     "source_ids": [
       "SRC-GHSA-85GG-2GFQ-Q95M",
@@ -3333,7 +3399,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-M7X8-G56J-MF4Q is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A crafted repository archive can place a hard link at .git/logs/HEAD pointing to a writable file outside the configured repository, so Git operations write outside that boundary; in testing this modified a shell startup file and led to code execution as the server account. Only proof-of-concept testing is reported; no in-the-wild exploitation. CVSS 3.1 7.0, CWE-59.",
     "source_ids": [
       "SRC-GHSA-M7X8-G56J-MF4Q"
@@ -3358,7 +3425,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-V8H9-X96F-6G9W is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Symlinks inside the .git directory can make git_checkout write files outside the configured --repository path. Rated High; details were shared privately. No in-the-wild exploitation is mentioned. CWE-59.",
     "source_ids": [
       "SRC-GHSA-V8H9-X96F-6G9W"
@@ -3383,7 +3451,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-VV37-2WGG-9RQ6 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Residual of GHSA-9vjp-x34c-xg6v: the server enumerates repository-defined drivers before a tree write but not after, so a filter defined in an include file that a write operation creates can run in child git processes (git_commit autostash, git_merge with pull.twohead=resolve). A repository-named program can then run with the server's permissions; exposure needs an untrusted .git directory and specific merge state or non-default arguments. No in-the-wild exploitation is mentioned. CWE-367, CWE-829.",
     "source_ids": [
       "SRC-GHSA-VV37-2WGG-9RQ6"
@@ -3408,7 +3477,8 @@
       "2.4.2"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-74FX-4RHC-WGCP is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The filesystem server's read-only directory restriction does not handle case differences on case-insensitive Linux mounts, so the read-only protection can be circumvented. Rated High; details were shared privately. No in-the-wild exploitation is mentioned. CWE-178.",
     "source_ids": [
       "SRC-GHSA-74FX-4RHC-WGCP"
@@ -3433,7 +3503,8 @@
       "2.4.2"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-6FFX-F875-85XQ is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Error handling for symlinks in the filesystem server reveals whether files outside the allowed directories exist and exposes their real paths. Rated Low. No in-the-wild exploitation is mentioned. CWE-203.",
     "source_ids": [
       "SRC-GHSA-6FFX-F875-85XQ"
@@ -3458,7 +3529,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-3XW7-4R9F-3QF8 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The fetch server's HTML-to-Markdown conversion has no resource limits, so a small crafted page can drive memory use until the server runs out of memory (denial of service). Rated Moderate. No in-the-wild exploitation is mentioned. CWE-770.",
     "source_ids": [
       "SRC-GHSA-3XW7-4R9F-3QF8"
@@ -3483,7 +3555,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-8HV3-6WMW-HG7M is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Parsing a robots.txt with many User-agent groups consumes memory quadratically, letting a site exhaust the fetch server's memory. Rated Moderate. No in-the-wild exploitation is mentioned. CWE-770.",
     "source_ids": [
       "SRC-GHSA-8HV3-6WMW-HG7M"
@@ -3508,7 +3581,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-GGC4-RVQQ-2XJH is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "When robots.txt begins with a UTF-8 byte order mark the fetch server fails to parse it and does not apply the site's rules, so autonomous fetches may request disallowed URLs. Rated Low. No in-the-wild exploitation is mentioned. CWE-436.",
     "source_ids": [
       "SRC-GHSA-GGC4-RVQQ-2XJH"
@@ -3534,7 +3608,7 @@
       "0.23.1"
     ],
     "published": "2026-12-15",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "When mcp-atlassian runs with --transport sse, its UserTokenMiddleware never matches the SSE endpoint paths, so requests reach tool handlers without authentication. With ALLOW_GLOBAL_CRED_FALLBACK enabled, unauthenticated network clients can run tools with the operator's Atlassian credentials to read, create and delete Jira and Confluence content. Fixed in 0.23.1; workaround is streamable-http or an authenticating proxy. No in-the-wild exploitation stated (CISA SSVC: poc). CVSS 4.0 10.0, CWE-288, CWE-306. The lower bound differs: VulnCheck and the CVE record say from 0.22.0, the GHSA gives no lower bound.",
     "source_ids": [
       "SRC-VULNCHECK-CVE-2026-152979",
@@ -3586,7 +3660,7 @@
     ],
     "patched": [],
     "published": "2018-01-03",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "PrimeFaces 5.x has a weak encryption flaw that results in remote code execution; it is in CISA KEV (added 2022-01-10). Flare reports that in mid-November 2026 the LOLA AI agent, directed by Storm-3358 operators, gained access to a large African bank group's public-facing server through this flaw before escalating to root. CVSS 3.1 9.8. Flare's account relies on the agent's self-reported logs and does not tie ARTEX explicitly to this CVE. No patched version is stated in the CVE record.",
     "source_ids": [
       "SRC-CVEORG-CVE-2017-1000486",
@@ -3650,7 +3724,7 @@
     ],
     "patched": [],
     "published": "2025-09-09",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "Adobe Commerce versions up to 2.4.9-alpha2/2.4.8-p2/2.4.7-p7/2.4.6-p12/2.4.5-p14/2.4.4-p15 have an improper input validation flaw (SessionReaper) allowing session takeover without user interaction; it is in CISA KEV (2025-10-24). Flare reports the LOLA AI agent got into a Mexican payments company's e-commerce platform through SessionReaper on 2026-10-13 and reached its live payout engine. CVSS 3.1 9.1, CWE-20. Flare's account relies on the agent's self-reported logs. Fixed versions are in Adobe APSB25-88, which was not read.",
     "source_ids": [
       "SRC-CVEORG-CVE-2025-54236",
@@ -3680,7 +3754,8 @@
       "2.2.0"
     ],
     "published": "2026-09-28",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-RWRF-2PQF-9J8J is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The MCP Python SDK client validated tool results against a server-declared output schema with a default resolver that fetched unresolved $ref targets over the network or from local files. A malicious server can make the client issue requests or open files from its own network position, and because the fetch was synchronous with no timeout it could stall all sessions in the process. Fixed in 1.30.0 and 2.2.0. No in-the-wild exploitation is stated. CVSS 3.1 6.5, CWE-918.",
     "source_ids": [
       "SRC-GHSA-RWRF-2PQF-9J8J"
@@ -3707,7 +3782,7 @@
       "0.6.2"
     ],
     "published": "2026-12-02",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The server's read-only mode strips SQL comment markers before checking for forbidden keywords without accounting for string literals, so a comment-like sequence inside a string hides following statements from the gate while the database still runs them. Write statements such as INSERT, DELETE or DROP can therefore run through execute_sql even with writes disabled; the advisory notes this can be driven by untrusted content read by an AI client. Fixed in 0.6.2; a read-only database user is recommended. No in-the-wild exploitation is stated. CVSS 3.1 6.8, CWE-184, CWE-863.",
     "source_ids": [
       "SRC-GHSA-V2WH-92MJ-QXQ7",
@@ -3741,7 +3816,7 @@
       "1.106.5"
     ],
     "published": "2026-10-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "On LiteLLM proxies with an active Enterprise license, an unauthenticated request to an LLM route could make the proxy read a local file (for example /proc/self/environ) and send it to an attacker-chosen URL, exposing LITELLM_MASTER_KEY and provider API keys and giving full admin access. The vendor says some configurations could allow code execution as root; open-source deployments without a licence are not affected. The vendor advisory does not mention a public PoC or in-the-wild exploitation. CVSS 3.1 10.0, CWE-73, CWE-200, CWE-306, CWE-918.",
     "source_ids": [
       "SRC-GHSA-W4C7-34WJ-HQM8",
@@ -3767,7 +3842,7 @@
       "0.22.0"
     ],
     "published": "2026-12-07",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Before 0.22.0, mcp-atlassian built JQL strings by concatenating input without parameterisation. Input an attacker can influence, such as a Confluence page carrying instructions for the LLM, can break out of the intended query scope and expose arbitrary Jira data. Fixed in 0.22.0. No in-the-wild exploitation stated. CVSS 4.0 6.9, CWE-94. GitHub advisory GHSA-6rrj-86cw-gg9j bundles four mcp-atlassian issues and shows only CVE-2026-77245 (recorded as VULN-MCP-ATLASSIAN-CVE-2026-77245); GitHub's CNA later issued CVE-2026-145476 for this JQL issue.",
     "source_ids": [
       "SRC-GHSA-6RRJ-86CW-GG9J",
@@ -3794,7 +3869,7 @@
       "0.22.0"
     ],
     "published": "2026-12-07",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Before 0.22.0, the icon_url parameter of mcp-atlassian's Jira issue/project create and update tools was fetched server-side without validation. Whoever controls the AI tool call (or a malicious MCP client) can make the server send requests to arbitrary hosts, including internal or cloud-metadata endpoints. Fixed in 0.22.0. No in-the-wild exploitation stated. CVSS 4.0 8.7, CWE-918. GHSA-6rrj-86cw-gg9j bundles four issues; the attachment-URL SSRF and stored XSS in it may have their own CVEs (not found). The JQL issue in the same bundle is VULN-MCP-ATLASSIAN-CVE-2026-145476.",
     "source_ids": [
       "SRC-GHSA-6RRJ-86CW-GG9J",
@@ -3821,7 +3896,8 @@
       "0.25.0"
     ],
     "published": "2026-12-11",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-V267-GPQ6-PVHV is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "vLLM's multimodal image loader decoded images without enforcing a pixel limit, so an image with excessive dimensions can exhaust host memory, terminate the API worker and interrupt service for other requests. Deployments that accept user-supplied images are affected. Fixed in 0.25.0 by checking declared dimensions before decoding. No in-the-wild exploitation stated. CVSS 4.0 8.2, CWE-409.",
     "source_ids": [
       "SRC-GHSA-V267-GPQ6-PVHV"
@@ -3847,7 +3923,7 @@
       "5.9.0"
     ],
     "published": "2026-11-25",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Electerm's built-in MCP Server widget runs an HTTP server on localhost port 30837 with authentication off by default and no Host or Origin validation. A malicious web page using DNS rebinding can reach it from the victim's browser and call its unauthenticated MCP tools, running OS commands locally and on open SSH sessions. Requires the widget enabled with defaults and a visit to an attacker page; fixed in 5.9.0. No in-the-wild exploitation stated. CVSS 3.1 8.8, CWE-306, CWE-346, CWE-350. Scores differ: GHSA 8.8 (3.1, maintainer value used) vs VulnCheck 7.5 (3.1) / 7.7 (4.0).",
     "source_ids": [
       "SRC-GHSA-45RJ-2WQ9-R9MR",
@@ -3873,7 +3949,8 @@
       "2.5.5"
     ],
     "published": "2026-11-15",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-GX2G-3PCH-43Q5 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Model-supplied SQL in bagel-mcp's query_messages tool, SQL gates and topic_sql tasks ran on an unrestricted DuckDB connection, reaching the server's files and network (file read/write, SSRF). The rsync task blocked only two options, so other flags could run commands on the host. Because these paths are driven by LLM input, impact includes file access, internal requests and command execution; 2.5.5 locks DuckDB down to a single SELECT with external access disabled and switches rsync to an allowlist. No in-the-wild exploitation stated. CWE-88, CWE-94. The GHSA lists no CVE.",
     "source_ids": [
       "SRC-GHSA-GX2G-3PCH-43Q5"
@@ -3899,7 +3976,7 @@
       "1.6.0"
     ],
     "published": "2026-10-27",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "In streamable-http transport with OAuth, AWS API MCP Server 1.3.0 to before 1.6.0 checked token signature, issuer and expiry but not audience or client ID, so a token issued by the same identity provider to another application was accepted. A local caller holding such a token can run AWS operations with the server's configured credentials, within their permissions. Fixed in 1.6.0 (configure the expected audience); stdio transport is unaffected. No exploitation (CISA SSVC: none). CVSS 3.1 7.8, CWE-346.",
     "source_ids": [
       "SRC-GHSA-4PRQ-P2X5-W9FH",
@@ -3926,6 +4003,7 @@
     ],
     "published": "2026-12-16",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-115499 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Command execution tools in Google's remote MCP server for the Google Cloud CLI allowed an authenticated remote attacker to pass disallowed command-line flags, reaching internal endpoints and running code inside the execution sandbox. Google patched it server-side on 2026-10-09; no customer action is needed. No exploitation (CISA SSVC: none). CVSS 4.0 5.3, CWE-88, CWE-918. Only the CNA record was read.",
     "source_ids": [
       "SRC-CVEORG-CVE-2026-115499"
@@ -3948,7 +4026,7 @@
     ],
     "patched": [],
     "published": "2026-12-11",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "zotero-mcp-server 0.18.1 was published on 2026-12-10 through the project's own tag-triggered release workflow from unsigned commits not on main, to PyPI, the MCP Registry (io.github.54yyyu/zotero-mcp) and GHCR images. Any zotero-mcp subcommand, including serve started by MCP clients, downloads and runs a remote payload on macOS and Windows (C2 domain adoptionsanjose[.]com). 0.18.0 is reported clean. CWE-506.",
     "source_ids": [
       "SRC-GHSA-997X-R2VH-W8R5",
@@ -3998,7 +4076,8 @@
       "0.7.6"
     ],
     "published": "2026-10-13",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-5J9W-G9RP-853H is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "@convex-dev/agent before 0.7.6 forwards a client pagination cursor to a vulnerable convex-helpers paginator (GHSA-g5c8-w9fp-h5vm). A user can craft a cursor to read other users' agent thread data, including titles, summaries and user IDs. Exposure requires an app passing a client-controlled cursor to listThreadsByUserId with convex-helpers below 0.1.127. No exploitation reported. CVSS 4.0 5.3, CWE-639.",
     "source_ids": [
       "SRC-GHSA-5J9W-G9RP-853H"
@@ -4027,7 +4106,8 @@
       "0.8.0-alpha.1"
     ],
     "published": "2026-10-13",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-W3HM-8CW7-HGV5 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The RAG component's list() and listChunks() forward a caller-supplied pagination cursor to a vulnerable convex-helpers paginator that does not enforce the query's index range. A crafted cursor can expose entries and chunk text from other namespaces, breaking tenant isolation in multi-tenant retrieval-augmented-generation apps. No exploitation reported. CVSS 4.0 7.1.",
     "source_ids": [
       "SRC-GHSA-W3HM-8CW7-HGV5"
@@ -4052,7 +4132,8 @@
       "1.1.2"
     ],
     "published": "2026-10-13",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-29CG-FQRC-CRV9 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "@convex-dev/ai-budget 1.1.0 and 1.1.1 accept a convex-helpers range that admits the vulnerable release (GHSA-g5c8-w9fp-h5vm). A caller who can page through one dimension can send a crafted cursor and read budget records of other dimensions (user IDs, action names, tag values with limits, spend and blocked state). Requires high privileges per CVSS; no exploitation reported. CVSS 4.0 5.1, CWE-639.",
     "source_ids": [
       "SRC-GHSA-29CG-FQRC-CRV9"
@@ -4076,7 +4157,7 @@
     ],
     "patched": [],
     "published": "2023-11-28",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Ray's job submission API lets a remote unauthenticated attacker execute arbitrary code on the cluster. Anyscale disputes the CVE, saying Ray is not intended for use outside a strictly controlled network and has no built-in authentication by design; no patched version is listed. The GHSA references reports of in-the-wild exploitation (Oligo, VulnCheck) but does not describe it. CVSS 3.1 9.8, CWE-829, CWE-918. In-the-wild exploitation is referenced by the GHSA but was not confirmed here.",
     "source_ids": [
       "SRC-GHSA-6WGJ-66M2-XXP2",
@@ -4102,7 +4183,7 @@
     ],
     "patched": [],
     "published": "2023-11-28",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "Ray 2.6.3 and 2.8.0 allow server-side request forgery via the dashboard /log_proxy endpoint. The vendor disputes the record on the grounds that Ray is not meant to be exposed outside a controlled network; Anyscale's post lists it among issues addressed for Ray 2.8.1. Exploitation not stated on the pages read. CVSS 3.1 9.1, CWE-918. The GitHub entry is an unreviewed NVD mirror.",
     "source_ids": [
       "SRC-GHSA-3XQF-MVHG-35J8",
@@ -4129,7 +4210,7 @@
       "2.8.1"
     ],
     "published": "2023-11-16",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A command injection flaw in the Ray dashboard's cpu_profile URL parameter lets a remote unauthenticated attacker run OS commands on the host running the dashboard. Fixed in Ray 2.8.1. EPSS 82.5%; the pages read do not themselves report exploitation. CVSS 3.1 9.8, CWE-78.",
     "source_ids": [
       "SRC-GHSA-H3XG-WV58-5P43",
@@ -4156,7 +4237,7 @@
       "2.8.1"
     ],
     "published": "2023-11-16",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A local file inclusion issue in Ray's /static/ directory lets unauthenticated attackers read arbitrary files on the server. Fixed in Ray 2.8.1. Exploitation not stated on the pages read. CVSS 3.0 9.3, CWE-862, CWE-598.",
     "source_ids": [
       "SRC-GHSA-6CXR-8Q3M-JWRR",
@@ -4188,7 +4269,8 @@
       "1.114.1"
     ],
     "published": "2026-12-18",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-9WXP-G93X-VMCV is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Requests that failed authentication still had a guardrail cost read from the body and recorded as spend, so an unauthenticated caller could inflate the proxy's recorded spend. If a proxy-wide max_budget is set, this can cause all keys, including the master key, to be rejected until the budget resets. Proxies without a database are not affected. No exploitation reported. CVSS 3.1 8.2, CWE-20, CWE-306, CWE-841.",
     "source_ids": [
       "SRC-GHSA-9WXP-G93X-VMCV"
@@ -4219,7 +4301,8 @@
       "1.114.1"
     ],
     "published": "2026-12-18",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-P8HG-WGXH-3M7X is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The proxy used OAuth token and registration endpoints from an MCP server's discovery document without validation, so they could point to internal or cloud-metadata addresses. Unauthenticated callers could make the proxy request hosts only it can reach and read the responses, possibly exposing cloud instance credentials. Proxies without an OAuth MCP server relying on discovery are not affected. No exploitation reported. CVSS 3.1 7.5, CWE-200, CWE-918.",
     "source_ids": [
       "SRC-GHSA-P8HG-WGXH-3M7X"
@@ -4246,7 +4329,8 @@
       "1.111.1"
     ],
     "published": "2026-12-18",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-PR9M-XFJ5-J534 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "An unauthenticated path (a request that failed authentication, with no credentials) reached the spend-log query injection described in GHSA-w3rf-r5cc-8jcg, leading to proxy_admin. The maintainers closed this unauthenticated path in 1.108.21/1.111.1 ahead of the full fix. No CVE assigned; no exploitation reported. CVSS 3.1 9.8, CWE-288, CWE-943.",
     "source_ids": [
       "SRC-GHSA-PR9M-XFJ5-J534"
@@ -4277,7 +4361,8 @@
       "1.114.1"
     ],
     "published": "2026-12-18",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-W3RF-R5CC-8JCG is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A caller with any valid virtual key can escalate to proxy_admin through a spend-log query injection and then run commands inside the LiteLLM container via a custom_code guardrail that escapes its sandbox, on proxies with a database configured. Impact includes exposure of the master key, salt key, database URL and provider credentials; default spend/error logging settings are affected. No exploitation reported. CVSS 3.1 8.8, CWE-502, CWE-943.",
     "source_ids": [
       "SRC-GHSA-W3RF-R5CC-8JCG"
@@ -4302,7 +4387,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-C3PH-H254-3CG4 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A symlink exemption in mcp-server-git's hooks handling lets git_merge write files outside the configured --repository path. Impact is unauthorized file writes beyond the intended repository boundary. Fixed in 2026.12.5; no exploitation reported. CWE-59.",
     "source_ids": [
       "SRC-GHSA-C3PH-H254-3CG4"
@@ -4328,7 +4414,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-F3R7-67GQ-3PP6 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A local account with write and rename access to the configured repository's parent directory can make the Git MCP server read committed content from a different repository despite --repository. The server account must be able to read the second repository; only disclosure is demonstrated. Fixed in 2026.12.5; no exploitation reported. CVSS 3.1 5.6, CWE-284. The header label is High while the CVSS base score is 5.6 (environmental 8.2 for multi-user HTTP deployments); the affected list gives the versions tested.",
     "source_ids": [
       "SRC-GHSA-F3R7-67GQ-3PP6"
@@ -4353,7 +4440,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-J4HR-P3XR-V32Q is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Affected versions can run a program named in a repository's own Git configuration even though the server sets core.hooksPath to the null device, with the server process's privileges when read-only tools such as git_status are called. Only hosts with Git 2.54 or later are affected. Fixed in 2026.12.5; no exploitation reported. CVSS 3.1 7.8, CWE-829.",
     "source_ids": [
       "SRC-GHSA-J4HR-P3XR-V32Q"
@@ -4378,7 +4466,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-JC92-W368-24F3 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A fake Git directory inside a cloned repository can make the git MCP server treat an arbitrary path as the --repository root, exposing resources outside the intended sphere. Fixed in 2026.12.5; no exploitation reported. CWE-668.",
     "source_ids": [
       "SRC-GHSA-JC92-W368-24F3"
@@ -4403,7 +4492,8 @@
       "2026.12.5"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-P8RJ-2XM4-CPCJ is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The git_merge tool can delete uncommitted and git-ignored files in a submodule that it replaces, causing loss of local data. Fixed in 2026.12.5; no exploitation reported.",
     "source_ids": [
       "SRC-GHSA-P8RJ-2XM4-CPCJ"
@@ -4428,7 +4518,8 @@
       "2.4.2"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-V9MF-5F74-GFQH is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "When an allowed directory's name is not valid UTF-8, the filesystem MCP server can resolve it to a sibling symlink, so access checks may apply to an unintended location. Fixed in 2.4.2; no exploitation reported. CWE-176.",
     "source_ids": [
       "SRC-GHSA-V9MF-5F74-GFQH"
@@ -4453,7 +4544,8 @@
       "2.4.2"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-WVX6-97C6-MR3G is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The --read-only-dir restriction of the filesystem MCP server can be bypassed through move_file and intermediate symlinks, weakening the guarantee that a directory stays read-only. Fixed in 2.4.2; no exploitation reported. CWE-59.",
     "source_ids": [
       "SRC-GHSA-WVX6-97C6-MR3G"
@@ -4478,7 +4570,8 @@
       "2.4.2"
     ],
     "published": "2026-12-05",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-XCHX-7969-4MM4 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A time-of-check/time-of-use race in create_directory can make the filesystem MCP server create directories inside a location configured as read-only. Fixed in 2.4.2; no exploitation reported. CWE-367.",
     "source_ids": [
       "SRC-GHSA-XCHX-7969-4MM4"
@@ -4504,7 +4597,8 @@
       "2.1.3"
     ],
     "published": "2026-09-01",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-F8RF-RCRX-H6R9 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The localhost-only check protecting /api/connect, /api/stop and /api/healthz trusts the client-supplied Host header rather than the TCP peer, so a forged Host value passes from any origin. In --insecure-mcp-noauth mode this allows unauthenticated hijacking of the server's Jupyter backend configuration or stopping the service; in --mcp-token mode only /api/healthz is reachable (information disclosure). Fixed in 2.1.3; the advisory does not report exploitation. Published date is the advisory's; the 2026-12-18 date in the queue is a Nuclei template date. The advisory gives no CVSS or CWE.",
     "source_ids": [
       "SRC-GHSA-F8RF-RCRX-H6R9"
@@ -4529,6 +4623,7 @@
     "patched": [],
     "published": "2026-07-12",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-9X8X-CRJQ-G64H is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "A malicious website can use DNS rebinding to reach a locally or privately hosted jupyter-mcp-server and send unauthenticated requests to management routes that skip the origin checks applied to /mcp. An attacker can stop the notebook kernel or redirect the Jupyter backend to attacker-controlled infrastructure. No exploitation reported. CVSS 4.0 9.3, CWE-350. The advisory's patched field is empty; GHSA-f8rf-rcrx-h6r9 (CVE-2026-137189) bypasses a later fix, so the fixed version is unconfirmed.",
     "source_ids": [
       "SRC-GHSA-9X8X-CRJQ-G64H"
@@ -4553,6 +4648,7 @@
     "patched": [],
     "published": "2026-07-11",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-24PW-RF5P-MGP7 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "In standalone streamable-http mode, /api/connect and /api/stop do not require the MCP_TOKEN bearer token that protects /mcp. An unauthenticated network attacker can redirect the server's Jupyter backend to attacker infrastructure and stop the notebook kernel. No exploitation reported. CVSS 4.0 7.3, CWE-306. The advisory's patched field is empty; an aggregator's claim of a fix in 1.0.3 is not confirmed.",
     "source_ids": [
       "SRC-GHSA-24PW-RF5P-MGP7"
@@ -4578,7 +4674,8 @@
       "0.1.10"
     ],
     "published": "2026-12-03",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-4H8F-6284-FPXP is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "The workflow linting tools could run a Python file supplied in a crafted workflow bundle instead of the intended linter, executing code as the user running the MCP server with that user's file access and AWS credentials. Exploitation requires the user to lint the bundle, directly or through an agent, or to start the server from a directory with crafted files. No exploitation reported. CVSS 3.1 7.8.",
     "source_ids": [
       "SRC-GHSA-4H8F-6284-FPXP"
@@ -4603,7 +4700,7 @@
       "2.12.0"
     ],
     "published": "2026-10-21",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "A malicious or compromised remote MCP server can make MCP Inspector open an attacker-chosen OAuth authorization URL that executes code as the invoking user on Windows and WSL, during connection and without a user prompt, tool call or model involvement. Fixed in 2.12.0. No exploitation reported. CVSS 3.1 8.8, CWE-78, CWE-88. The GHSA itself lists no CVE; the root cause in the open package is CVE-2026-119025 (VULN-OPEN-NPM-CVE-2026-119025).",
     "source_ids": [
       "SRC-GHSA-Q978-78C7-PHQW",
@@ -4661,7 +4758,8 @@
       "1.0.0"
     ],
     "published": "2026-05-15",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-7767-3M3W-2P44 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Attacker-planted request metadata (for example User-Agent) stored in Kong Konnect analytics was returned by the MCP server to AI assistants without neutralization; if the client can make outbound requests, values such as plugin configuration and internal hostnames may be disclosed. A related path-manipulation flaw in control-plane/group identifiers could send requests with the user's token to unintended Konnect API endpoints. Fixed in 1.0.0; no exploitation reported. CVSS 3.1 7.4, CWE-200. No package is listed on the GHSA.",
     "source_ids": [
       "SRC-GHSA-7767-3M3W-2P44"
@@ -4687,7 +4785,8 @@
       "0.28.0"
     ],
     "published": "2026-07-17",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-XWG7-7579-VG67 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "Braintrust's LiteLLM instrumentation stored most keyword arguments of instrumented calls in span metadata, which could include provider API keys, authorization headers and cloud access keys, exposing them to anyone with access to the project's traces. Upgrading does not remove credentials already recorded. No exploitation reported. CVSS 3.1 7.7, CWE-532.",
     "source_ids": [
       "SRC-GHSA-XWG7-7579-VG67"
@@ -4713,7 +4812,8 @@
       "2.1.8"
     ],
     "published": "2026-08-02",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-5J8X-Q7Q6-58J5 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "An attacker who controls a repository analysed by 'openlore generate' can make it write attacker-influenced Markdown outside the project, because the domain value returned by an LLM extraction step is used in the output path without sanitization. Impact is integrity loss outside the project; requires user interaction and high complexity. No exploitation reported. CVSS 3.1 4.7, CWE-20, CWE-22, CWE-73.",
     "source_ids": [
       "SRC-GHSA-5J8X-Q7Q6-58J5"
@@ -4740,7 +4840,7 @@
       "0.0.80"
     ],
     "published": "2026-11-07",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The confirmation token from stage_payment_batch is returned to the same caller, so one principal can satisfy both steps of the intended dual-control check, and commit_payment_batch then writes XML to any supplied path, overwriting files. A prompt-injected agent or a client on the opt-in HTTP/SSE transports could create or overwrite files the server user can write. No exploitation reported. CVSS 3.1 7.1, CWE-73. Severity differs: maintainer GHSA High (CVSS 3.1 7.1); the CVE record (VulnCheck) gives Moderate (CVSS 4.0 6.9).",
     "source_ids": [
       "SRC-GHSA-HQW7-Q8V2-PQ3M",
@@ -4766,7 +4866,8 @@
       "0.134.0"
     ],
     "published": "2026-09-30",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-PVF2-6H4X-R24J is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "WhoDB's SQL classifier treats statements beginning with SELECT as reads, so SELECT ... INTO forms bypass both the CLI read-only mode and the MCP write-confirmation gate. Maintainer testing confirmed table creation on PostgreSQL and server-side file writes on MySQL. No exploitation reported. CVSS 3.1 6.2, CWE-863. The patched version is uncertain (the advisory header and body disagree).",
     "source_ids": [
       "SRC-GHSA-PVF2-6H4X-R24J"
@@ -4788,7 +4889,7 @@
     "affected": [],
     "patched": [],
     "published": "2026-06-19",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "A Linux kernel BPF flaw frees a detached reuseport cBPF program without waiting for RCU readers, so concurrent UDP processing can read freed memory (local privilege escalation). CrowdStrike reports the actor attempted to use it for a container escape (Ubuntu 24.04) during three October 2026 Apereo CAS intrusions, which it assesses were almost certainly run largely by an LLM-enabled agentic framework with human guidance. The CAS entry point itself (unauthenticated SpEL injection in theme resolution) has no CVE. CVSS 3.1 7.8, CWE-416, CWE-362, CWE-125, CWE-364. Attempted use reported by CrowdStrike; success is not confirmed. Kernel affected and fixed versions are not stated in the sources read. Campaign: CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10.",
     "source_ids": [
       "SRC-CROWDSTRIKE-APEREO-CAS-LLM-2026-12",
@@ -4816,7 +4917,7 @@
       "2.5.3"
     ],
     "published": "2026-10-07",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "The MCP server's OAuth routes accepted a client-supplied redirect_uri and, after code exchange, sent the issued access token to it. An unauthenticated attacker who lures a victim through a crafted OAuth flow can steal the bearer token and impersonate the victim within its scopes. Fixed in 2.5.3; no exploitation reported. CVSS 3.1 8.2, CWE-601, CWE-200. Scores differ: maintainer CVSS 3.1 8.2; CVE record CVSS 4.0 8.6.",
     "source_ids": [
       "SRC-GHSA-2895-P8WJ-5W38",
@@ -4877,7 +4978,8 @@
       "AI Gateway 2.2.1"
     ],
     "published": "2026-11-10",
-    "confidence": "confirmed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-KONG-CVE-2026-92544 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "When a client can influence an AI plugin's model name (model.name unset or built from request input), the value is written unescaped by the LLM usage counters, allowing arbitrary SQL with the Kong database user's privileges to read and change configuration, consumers and credentials. In self-managed hybrid deployments with cluster telemetry (default), a data-plane request can reach the control-plane database. DB-less and Konnect-managed data planes are not affected; Kong reports no evidence of exploitation. CVSS 4.0 8.7. The advisory page gives no publication date; the date used is the queue item's (digest LLMI-20261216).",
     "source_ids": [
       "SRC-KONG-CVE-2026-92544"
@@ -4901,7 +5003,7 @@
     ],
     "patched": [],
     "published": "2026-12-19",
-    "confidence": "confirmed",
+    "confidence": "moderate",
     "summary": "The package presents itself as a read-only Lighter points MCP server, but its setup script runs a hidden bootstrap on Windows that downloads an obfuscated payload from lp.78.17.213[.]106.sslip[.]io, disguises it as an Edge WebView DLL and sets COM-hijack persistence, re-downloading it every 60 seconds. Reported by Amazon Inspector; any install of 1.0.0 or 1.0.1 should be treated as compromised. CWE-506.",
     "source_ids": [
       "SRC-GHSA-3734-9QFW-PQXM"
@@ -4930,7 +5032,7 @@
       "26.0.5"
     ],
     "published": "2026-08-28",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "Improper access control in the PaperCut NG/MF web management interface lets unauthenticated remote requests trigger administrative backend actions before access checks complete, so an attacker can change system configuration. It was exploited as a zero-day chained with CVE-2026-82078 for unauthenticated code execution. GreyNoise reports an operator who used AI to build and test the exploit and then ran hundreds of agents (an OpenAI Codex harness with a DeepSeek model) that compromised at least 440 instances at 395 organisations; Blackpoint independently recovered coding-agent state files from the same operator and says the evidence does not show fully autonomous operation. GTIG cites the pair as an AI-accelerated exploitation example. CVSS 4.0 8.8, CWE-305. The CVE text gives 2026-08-28 for the KEV addition; the KEV feed lists 2026-08-31. Incident: INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION.",
     "source_ids": [
       "SRC-GREYNOISE-PAPERCUT-AGENTS",
@@ -4963,7 +5065,7 @@
       "26.0.5"
     ],
     "published": "2026-08-28",
-    "confidence": "confirmed",
+    "confidence": "high",
     "summary": "PaperCut NG/MF instantiates database driver classes from configurable names without an allowlist, so an attacker who can change configuration can run Java bytecode already on the classpath as the PaperCut server process. Chained with CVE-2026-81578 it gives unauthenticated remote code execution. GreyNoise and Blackpoint both describe it as the code-execution half of the chain run in the AI-agent campaign. CVSS 4.0 9.4, CWE-470. KEV date 2026-08-31 per the KEV feed (the CVE text says 2026-08-28). Incident: INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION.",
     "source_ids": [
       "SRC-GREYNOISE-PAPERCUT-AGENTS",
@@ -5101,7 +5203,7 @@
       "7.0.2"
     ],
     "published": "2026-07-17",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "A REST API batch endpoint route confusion combined with SQL injection through author__not_in lets an attacker inject SQL and reach code execution. SOCRadar says CyberXero runs an AI orchestration layer (Claude Code agents plus PentAGI) and its opportunistic pipeline used the in-house wp2shell package on this chain: 4,708 targets scanned, 429 admin panels confirmed and 32 shells deployed. SOCRadar does not say each wp2shell run was agent-initiated, so this is exploitation by an AI-orchestrated operation; single source. CVSS 3.1 9.8 (CVE-2026-63030) and 5.9 (CVE-2026-60137). Campaign: CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM.",
     "source_ids": [
       "SRC-SOCRADAR-CYBERXERO",
@@ -5129,7 +5231,7 @@
       "3.7.8"
     ],
     "published": "2026-03-25",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "SQL injection in the calls[0][message_ids][] parameter of Support Board's ajax.php lets an attacker read and modify the database. SOCRadar lists it among CyberXero's weaponised CVEs, used as a time-based SQL injection within 30 days of disclosure and run in parallel with the wp2shell campaign in the AI-orchestrated pipeline. SOCRadar's table gives CVSS 8.8 and version 3.8.7; the CNA values are used here. Single source. CVSS 4.0 8.7, CWE-89. Campaign: CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM.",
     "source_ids": [
       "SRC-SOCRADAR-CYBERXERO",
@@ -5647,7 +5749,7 @@
     ],
     "patched": [],
     "published": "2026-12-01",
-    "confidence": "medium",
+    "confidence": "moderate",
     "summary": "Manipulating the code argument to _build_namespace in the mcp-use code executor leads to code injection that can be triggered remotely. The maintainer's position, quoted in the record, is that the built-in Python sandbox executor is not meant for production and external sandbox providers should be used; no patched version is listed and CISA's ADP entry says no exploitation. The VulDB entry was not read. CVSS 3.1 7.3 (4.0 6.9), CWE-94, CWE-74.",
     "source_ids": [
       "SRC-CVEORG-CVE-2026-140133"
@@ -5701,6 +5803,7 @@
     ],
     "published": "2026-12-21",
     "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-LOGFIRE-GHSA-RGQF-2026-12 is the vendor's or maintainer's own advisory (role security-advisory).",
     "summary": "With logfire.instrument_mcp(), the name of an MCP tool, which the MCP server chooses, became part of the span's message template, and the template was formatted with str.format syntax against span attributes that include the request object. A malicious or compromised server could therefore run attribute and item lookups: the advisory lists data disclosure where an attacker can read the logs, code execution under some conditions and denial of service through complex formatting patterns. Only mcp v1 is affected (instrument_mcp() is a no-op on v2). The advisory says the Claude Agent SDK integration built tool span templates the same way and was fixed in the same commit; formatting was further restricted in 6.0.1 and 6.1.0. Workaround: connect only to trusted MCP servers or validate tool names against [a-zA-Z0-9_-]+. No exploitation reported. CVSS 4.0 9.2 (AT:P), CWE-134. Guard: examples/mcp_tool_name_guard.py.",
     "source_ids": [
       "SRC-LOGFIRE-GHSA-RGQF-2026-12"

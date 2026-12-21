@@ -37,10 +37,10 @@ What the repository links to it:
 - 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
 - 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, moderate)
 - 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, moderate)
-- 2026-12-01 · [ARTEX follows instructions planted in a scanned site and runs them on the operator's server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ARTEX-GHSA-9FQX-7XV3-GJ58) (prompt-injection-rce, confirmed)
-- 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, confirmed)
-- 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, confirmed)
-- 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, confirmed)
+- 2026-12-01 · [ARTEX follows instructions planted in a scanned site and runs them on the operator's server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ARTEX-GHSA-9FQX-7XV3-GJ58) (prompt-injection-rce, high)
+- 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, high)
+- 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, high)
+- 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, high)
 
 ## 2. Test it safely
 

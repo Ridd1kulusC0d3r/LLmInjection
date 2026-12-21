@@ -60,9 +60,9 @@ What the repository links to it:
 - 2025-08 · [s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT) (supply-chain, moderate)
 - 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, moderate)
 - 2026-10 · [VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VT-SKILLS-MEASUREMENT-2026-10) (defensive-research, moderate)
-- 2026-12-02 · [Docker MCP Gateway runs MCP server images without signature verification](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094) (improper-signature-verification, confirmed)
+- 2026-12-02 · [Docker MCP Gateway runs MCP server images without signature verification](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094) (improper-signature-verification, high)
 - 2026-12-21 · [Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LOGFIRE-CVE-2026-156489) (code-injection, high)
-- 2026-03-21 · [Trivy Ecosystem Supply-Chain Compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-TRIVY-CVE-2026-33634) (supply-chain-compromise, confirmed)
+- 2026-03-21 · [Trivy Ecosystem Supply-Chain Compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-TRIVY-CVE-2026-33634) (supply-chain-compromise, high)
 
 Actors whose campaigns use it: GTG-50020, TeamPCP. Vendor labels are kept as published and never merged without evidence.
 

@@ -178,6 +178,26 @@ class SplitRules(unittest.TestCase):
         rec = {"confidence": "confirmed", "source_ids": ["SRC-X"]}
         self.assertEqual(tradecraft.split_confidence(rec, "campaigns", self.ctx("journalism"), set())["evidence_status"], "reported")
 
+    def test_vulnerability_mapping_and_advisory_basis(self):
+        vc = tradecraft.vulnerability_confidence
+        self.assertEqual(vc({"confidence": "medium", "source_ids": ["SRC-X"]}, self.ctx()), {"confidence": "moderate"})
+        self.assertEqual(vc({"confidence": "confirmed", "source_ids": ["SRC-X"]}, self.ctx()), {"confidence": "moderate"})
+        out = vc({"confidence": "confirmed", "source_ids": ["SRC-X"]}, self.ctx("security-advisory"))
+        self.assertEqual(out["confidence"], "high")
+        self.assertIn("SRC-X", out["confidence_basis"])
+        self.assertEqual(vc({"confidence": "moderate", "source_ids": ["SRC-X"]}, self.ctx()), {"confidence": "moderate"})
+
+    def test_no_legacy_confidence_left(self):
+        legacy = set(tradecraft.LEGACY_CONFIDENCE) - set(tradecraft.CONFIDENCE)
+        d = tradecraft.load_all()
+        self.assertFalse({v["confidence"] for v in d["vulnerabilities"]} & legacy)
+        for section in tradecraft.LANDSCAPE_SECTIONS:
+            self.assertFalse({i.get("confidence") for i in d["threat-landscape-2026"][section]} & legacy, section)
+
+    def test_validator_rejects_legacy_vulnerability_confidence(self):
+        self.assertIn("confirmed", validate_intel.LEGACY_CONFIDENCE)
+        self.assertNotIn("confirmed", validate_intel.CONFIDENCE)
+
     def test_repository_data_is_migrated(self):
         before = tradecraft.load_all()
         after = tradecraft.apply(before)
