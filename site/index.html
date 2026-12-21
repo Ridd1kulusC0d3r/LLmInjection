@@ -56,24 +56,22 @@
     <div id="filterChips" class="chips filters" aria-live="polite" hidden></div>
     <p id="dataNotice" class="data-notice" hidden data-i18n="data.notice"></p>
 
+    <button type="button" id="navMenuBtn" class="navmenu-btn" aria-expanded="false" aria-controls="navMenu"><span aria-hidden="true">☰</span> <span data-i18n="nav.menu">Menu</span> <b id="navMenuCur"></b></button>
+    <div id="navMenu" class="navmenu" hidden></div>
     <nav class="tabs" role="tablist" data-i18n-attr="aria-label:tabs.aria" aria-label="Sections">
       <button class="tab active" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" data-tab="overview" data-i18n="tab.overview">overview</button>
       <button class="tab" role="tab" id="tab-news" aria-controls="news" aria-selected="false" tabindex="-1" data-tab="news" data-i18n="tab.news">news</button>
-      <button class="tab" role="tab" id="tab-landscape" aria-controls="landscape" aria-selected="false" tabindex="-1" data-tab="landscape" data-i18n="tab.landscape">landscape</button>
-      <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" tabindex="-1" data-tab="hub" data-i18n="grp.offensive">hub</button>
-      <button class="tab" role="tab" id="tab-graph" aria-controls="graph" aria-selected="false" tabindex="-1" data-tab="graph" data-i18n="tab.graph">graph</button>
-      <button class="tab" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" tabindex="-1" data-tab="timeline" data-i18n="tab.timeline">timeline</button>
-      <button class="tab" role="tab" id="tab-ttps" aria-controls="ttps" aria-selected="false" tabindex="-1" data-tab="ttps" data-i18n="grp.techdef">ttps</button>
-      <button class="tab" role="tab" id="tab-hunting" aria-controls="hunting" aria-selected="false" tabindex="-1" data-tab="hunting" data-i18n="grp.detect">hunting</button>
-      <button class="tab" role="tab" id="tab-threatmodel" aria-controls="threatmodel" aria-selected="false" tabindex="-1" data-tab="threatmodel" data-i18n="tab.threatmodel">threatmodel</button>
-      <button class="tab" role="tab" id="tab-latam" aria-controls="latam" aria-selected="false" tabindex="-1" data-tab="latam" data-i18n="tab.latam">latam</button>
-      <button class="tab" role="tab" id="tab-reports" aria-controls="reports" aria-selected="false" tabindex="-1" data-tab="reports" data-i18n="tab.reports">reports</button>
+      <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" tabindex="-1" data-tab="hub" data-i18n="grp.threats">hub</button>
+      <button class="tab" role="tab" id="tab-ttps" aria-controls="ttps" aria-selected="false" tabindex="-1" data-tab="ttps" data-i18n="grp.techniques">ttps</button>
+      <button class="tab" role="tab" id="tab-hunting" aria-controls="hunting" aria-selected="false" tabindex="-1" data-tab="hunting" data-i18n="grp.defend">hunting</button>
+      <button class="tab" role="tab" id="tab-reports" aria-controls="reports" aria-selected="false" tabindex="-1" data-tab="reports" data-i18n="grp.analysis">reports</button>
       <button class="tab" role="tab" id="tab-ecosystem" aria-controls="ecosystem" aria-selected="false" tabindex="-1" data-tab="ecosystem" data-i18n="tabgrp.reference">ecosystem</button>
     </nav>
     <nav id="subnav" class="subnav" data-i18n-attr="aria-label:subnav.aria" aria-label="Pages in this section" hidden></nav>
 
     <main id="main">
       <section id="overview" class="view active" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+        <div id="personas" class="personas" role="navigation" data-i18n-attr="aria-label:persona.aria" aria-label="Start here"></div>
         <div class="eyebrow" data-i18n="dash.eyebrow">Dashboard</div>
         <h2 data-i18n="dash.title">The state of the evidence</h2>
         <p class="sub"><span data-i18n="dash.sub">Computed from the graph and datasets on every build. Click anything with an underline to open its record.</span> <span data-i18n="dash.filter.hint">Click a bar or a segment to filter the Explorer by it.</span></p>

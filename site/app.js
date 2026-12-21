@@ -126,11 +126,12 @@ function initControls(){
   $("#closeDrawer").onclick=closeDrawer;
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&$("#drawer").classList.contains("open"))closeDrawer();
+    if(e.key==="Escape"&&!$("#navMenu")?.hidden){toggleNavMenu(false);$("#navMenuBtn")?.focus()}
     if(e.key==="Tab"&&$("#drawer").classList.contains("open")&&$("#drawer").contains(document.activeElement))trapFocus(e);
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-filter]")){e.preventDefault();applyFilter(e.target.dataset.filter);return}
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-id]:not(a):not(button)")){e.preventDefault();openNode(e.target.dataset.id)}
   });
-  document.addEventListener("click",e=>{const mx=e.target.closest("[data-mx]");if(mx){openMetric(mx.dataset.mx);return}const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
+  document.addEventListener("click",e=>{if(e.target.closest("#navMenuBtn")){toggleNavMenu();return}const nm=e.target.closest("[data-nm]");if(nm){e.preventDefault();showTab(nm.dataset.nm,true);return}const mx=e.target.closest("[data-mx]");if(mx){openMetric(mx.dataset.mx);return}const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
     const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
     if(e.target.closest(".rlink,.rlink-inline,a.out,a[data-nav]"))return;   /* external links and in-page navigation never open the drawer */
     const el=e.target.closest("[data-id]");if(el&&!el.closest("svg")){if(e.target.closest("a[href]"))e.preventDefault();openNode(el.dataset.id)}});
@@ -152,7 +153,16 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* ---------- tabs, hash, keyboard */
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
-const TAB_GROUPS={news:["news","whatsnew","radar"],landscape:["landscape","trends","countries"],hub:["dossiers","hub","exposure","integrations"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],reports:["reports","pirs","ach","diamond"],ecosystem:["ecosystem","sources","method","releases","languages"]};
+/* seven top-level groups; every older #tab= value is still a page and lands in its group */
+const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","graph"],ecosystem:["ecosystem","sources","method","releases","languages"]};
+const GROUP_LABEL={overview:"tab.overview",news:"tab.news",hub:"grp.threats",ttps:"grp.techniques",hunting:"grp.defend",reports:"grp.analysis",ecosystem:"tabgrp.reference"};
+/* phone: the tab row becomes a menu, so nothing scrolls sideways */
+function renderNavMenu(){
+  const box=$("#navMenu");if(!box)return;
+  box.innerHTML=Object.keys(GROUP_LABEL).map(g=>`<div class="nm-g"><div class="nm-h">${esc(t(GROUP_LABEL[g]))}</div>${(TAB_GROUPS[g]||[g]).filter(p=>document.getElementById(p)).map(p=>`<a href="#tab=${p}" data-nm="${p}"${p===curPage?' aria-current="page"':""}>${esc(t("tab."+p))}</a>`).join("")}</div>`).join("");
+  const cur=$("#navMenuCur");if(cur)cur.textContent=t("tab."+curPage);
+}
+function toggleNavMenu(open){const b=$("#navMenuBtn"),m=$("#navMenu");if(!b||!m)return;open=open??m.hidden;if(open)renderNavMenu();m.hidden=!open;b.setAttribute("aria-expanded",open)}
 const groupOf=name=>Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
 let curPage="overview";
 function renderSubnav(){
@@ -166,7 +176,7 @@ function showTab(name,push){
   curPage=name;document.body.classList.toggle("home",name==="overview");
   document.querySelectorAll(".tab").forEach(x=>{const on=x===tab;x.classList.toggle("active",on);x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===name));
-  tab.setAttribute("aria-controls",name);renderSubnav();
+  tab.setAttribute("aria-controls",name);renderSubnav();toggleNavMenu(false);{const cur=$("#navMenuCur");if(cur)cur.textContent=t("tab."+name)}
   {const bar=tab.parentElement;if(bar&&bar.scrollWidth>bar.clientWidth){const l=tab.offsetLeft-bar.offsetLeft,r=l+tab.offsetWidth;if(l<bar.scrollLeft)bar.scrollLeft=l-24;else if(r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=r-bar.clientWidth+24}}
   if(push)patchHash({tab:name});
   if(dirty.has(name)||name==="integrations")renderView(name);
@@ -272,9 +282,16 @@ function renderMetrics(){
     if(on.length&&!applies.length)line=esc(t("mx.na"));
     return`<div class="stat hc${applies.length?" hc-f":""}"><b>${big}</b><span>${esc(t("stat."+k))}</span>${bar}<em class="hc-l">${line}</em></div>`;
   }).join("");
+  renderPersonas();
   if(st.as_of)$("#metrics").title=t("stat.asof",{date:st.as_of});
   const sp=st.single_publisher,cc=st.counts,why=$("#mxWhy");
   if(why){why.hidden=!(sp&&cc);if(sp&&cc)why.innerHTML=`${esc(t("mx.why",{a:nf(sp.actors||0),at:nf(cc.actors||0),c:nf(sp.campaigns||0),ct:nf(cc.campaigns||0),i:nf(sp.incidents||0),it:nf(cc.incidents||0)}))} <a href="#tab=method" data-nav>${esc(t("method.link"))}</a> · <a href="#tab=releases&amp;rn=RN-2026-12-21-04" data-nav>${esc(t("mx.rn",{id:"RN-2026-12-21-04"}))}</a>`}
+}
+/* Home entry points by reader: each persona gets the three or four places to start */
+const PERSONAS=[["analyst",["reports","pirs","ach","timeline"]],["soc",["hunting","detection","hub","coverage"]],["exec",["reports","whatsnew","landscape","countries"]],["research",["graph","sources","method","matrix"]]];
+function renderPersonas(){
+  const box=$("#personas");if(!box)return;
+  box.innerHTML=`<h2 class="ps-h">${esc(t("persona.title"))}</h2><div class="ps">`+PERSONAS.map(([k,pages])=>`<div class="pc"><h3>${esc(t("persona."+k))}</h3><p>${esc(t("persona."+k+".sub"))}</p><ul>${pages.map(p=>`<li><a href="#tab=${p}" data-nm="${p}">${esc(t("tab."+p))}</a></li>`).join("")}</ul></div>`).join("")+`</div>`;
 }
 /* a segment sets the type and confidence (or reliability) filters and opens the list that shows those records */
 function openMetric(spec){
