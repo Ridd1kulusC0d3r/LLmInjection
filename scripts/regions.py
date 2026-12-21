@@ -47,6 +47,8 @@ NAME_TO_CODE = {
     "spain": "ES", "brazil": "BR", "india": "IN", "russia": "RU", "ukraine": "UA", "north korea": "KP", "israel": "IL",
     "chile": "CL", "ecuador": "EC", "uruguay": "UY", "venezuela": "VE", "costa rica": "CR", "philippines": "PH",
     "indonesia": "ID", "vietnam": "VN", "pakistan": "PK", "turkey": "TR", "poland": "PL", "italy": "IT",
+    "zimbabwe": "ZW", "democratic republic of the congo": "CD", "eswatini": "SZ", "botswana": "BW",
+    "southern africa": "AFRICA",  # no sub-regional code; the countries are listed alongside
 }
 FILES = ("actors", "campaigns", "incidents")
 

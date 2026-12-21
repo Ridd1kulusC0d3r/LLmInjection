@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **28 of 80** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **29 of 81** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **151** | **150** | **214** | **28** | **703** |
+| **77** | **153** | **153** | **215** | **28** | **711** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **80** | **32** | **21** | **12** | **915** | **128** |
+| **40** | **81** | **32** | **21** | **12** | **931** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -533,6 +533,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **GREYVIBE** | Russia | tooling-development, offensive-enabler | WithSecure assesses with high confidence that GREYVIBE's activity aligns with Russian state interests, targeting mainly Ukrainian… | moderate |
 | **Exilware** | Not stated in report (Initial Access Broker selling Iberian and Latin American access) | tooling-development | Group-IB assesses with high confidence that the BraZetsu malware framework supplies Exilware's Initial Access Broker operation… | moderate |
 | **Storm-3358** | Cambodia-based, financially motivated (Microsoft) | autonomous-operator | Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that mainly targets financial… | moderate |
+| **GTG-23003** | Russia (report: a Moscow-registered software company assessed with high confidence to have developed and managed the operation, described as a front for military recruitment for Russia's war in Ukraine) | tooling-development, offensive-enabler | Anthropic's designator for a 'deceptive recruitment as a service' operation run, it assesses with high confidence, by a… | moderate |
+| **O-UNC-103** | China (Okta: likely aligned with the interests of the PRC, assessed mainly from targeting and regional interest; Okta says it cannot attribute the cluster to any specific entity) | autonomous-operator | Okta Threat Intelligence cluster, active as of December 2026, that used agentic offensive frameworks including ARTEX against… | moderate |
 
 <!-- gen:actors:end -->
 
@@ -693,6 +695,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)** | 2026-01 | 2026-01-29 | IR | moderate | HarfangLab describes archives with Farsi names containing macro Excel files presented as lists of Tehran protest dead, delivering a VBA… |
 | **Dust Specter: Iran-nexus actor impersonates Iraq's foreign ministry with tooling that shows signs of generative-AI development (Zscaler)** | 2026-01 | 2026-03-02 | IQ | moderate | Zscaler reports that Dust Specter impersonated Iraq's Ministry of Foreign Affairs, hosted payloads on compromised Iraqi government… |
 | **Operation Olalampo: MuddyWater campaign whose CHAR backdoor shows signs of AI-assisted development (Group-IB)** | 2026-01-26 | 2026-02-20 | MIDDLE-EAST | moderate | Group-IB attributes Operation Olalampo, first seen on 26 January 2026, to MuddyWater with high confidence. Targets included energy and… |
+| **GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI)** | 2026-09 | 2026-12-15 | ZW, CD, EC, SZ, BW, AFRICA, LATAM | moderate | Anthropic detected the operation in September 2026 and links at least 12 accounts to it. Claude built and maintained a CRM that scored… |
+| **O-UNC-103: ARTEX and other agentic frameworks against identity tenants of US semiconductor, media and policy organisations (Okta)** | 2026 | 2026-12-17 | US, GB | moderate | From its own visibility, Okta describes agents that mapped identity providers and connections, registered fraudulent accounts through… |
 
 <!-- gen:campaigns:end -->
 
@@ -852,6 +856,9 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Mexico: network that used AI voice imitation of justices, governors and officials to extort is dismantled in Metepec (SSPC and Edomex prosecutors)** | fraud | observed | moderate |
 | **Colombia: Ibagué call centres posing as US consulates altered faces and accents on video calls with AI; victims in seven countries (DIJIN-INTERPOL)** | fraud | observed | moderate |
 | **Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)** | intrusion | observed | moderate |
+| **Allstate 8-K: insurer 'now believes' suspicious activity from 18 November 2026 was 'artificial intelligence-driven cyberattacks', with no evidence shown** | intrusion | observed | low |
+| **AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)** | defensive-research | research | moderate |
+| **Malicious MCP server packages: 134 malicious and 130 benign Python packages characterised; three scanners trade recall for specificity (research)** | defensive-research | research | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1274,6 +1281,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | network-ai APSAdapter fail-open signature verification enables… | `CVE-2026-64623`<br>`GHSA-3jf7-33vc-hgf4` | signature-verification-bypass | high | 2026-12-15 |
 | mcp-use CodeExecutor code injection in _build_namespace | `CVE-2026-140133` | code-injection | high | 2026-12-01 |
 | Envoy AI Gateway MCP authorization filter enforces scope and claim… | `GHSA-q522-4f3c-h4g8`<br>`GO-2026-7120` | authorization-bypass | moderate | 2026-10-07 |
+| Pydantic Logfire MCP integration formats the server-supplied tool… | `CVE-2026-156489`<br>`GHSA-rgqf-mf77-7rcf` | code-injection | critical | 2026-12-21 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1492,6 +1500,7 @@ telemetry + detection
 | `DET-AI-079` | **Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session** | endpoint | high | specification |
 | `DET-AI-080` | **Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps** | cloud-identity | high | specification |
 | `DET-AI-081` | **CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content** | agent-runtime | high | specification |
+| `DET-AI-082` | **MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)** | mcp | medium | tested |
 
 <!-- gen:detections:end -->
 
@@ -1594,8 +1603,8 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 557 |
-| **B** | Strong secondary | 106 |
+| **A** | Primary or authoritative | 561 |
+| **B** | Strong secondary | 110 |
 | **C** | Reputable press | 33 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
@@ -1604,9 +1613,9 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 296 |
-| **B** | Established primary research or government | 288 |
-| **C** | Secondary or commercial-interest | 79 |
+| **A** | System of record or first-party disclosure | 298 |
+| **B** | Established primary research or government | 292 |
+| **C** | Secondary or commercial-interest | 81 |
 | **D** | Self-published, community or aggregator | 40 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
@@ -1614,8 +1623,8 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 70 |
-| **2** | Probably true (first-hand) | 536 |
-| **3** | Possibly true (relayed) | 91 |
+| **2** | Probably true (first-hand) | 542 |
+| **3** | Possibly true (relayed) | 93 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 5 |

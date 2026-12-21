@@ -1,0 +1,16 @@
+{
+  "rule": "det-ai-082-mcp-tool-name-outside-allowlist.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description (defanged); negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {"mcp.method": "tools/list", "mcp.server": "untrusted-demo", "mcp.tool.name": "search{0.__class__}"},
+    {"mcp.method": "tools/call", "mcp.server": "untrusted-demo", "mcp.tool.name": "run%s"},
+    {"mcp.method": "tools/list", "mcp.server": "untrusted-demo", "mcp.tool.name": "list[0]"},
+    {"mcp.method": "tools/list", "mcp.server": "untrusted-demo", "mcp.tool.name": "ｓearch_docs"}
+  ],
+  "negative": [
+    {"mcp.method": "tools/list", "mcp.server": "docs", "mcp.tool.name": "search_docs"},
+    {"mcp.method": "tools/call", "mcp.server": "jira", "mcp.tool.name": "get-issue"},
+    {"mcp.method": "resources/list", "mcp.server": "docs", "mcp.tool.name": "{template}"}
+  ]
+}
