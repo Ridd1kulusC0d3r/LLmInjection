@@ -59,7 +59,7 @@ class DictionaryTests(unittest.TestCase):
         used = set(re.findall(r'data-i18n="([\w.-]+)"', html))
         for attr in re.findall(r'data-i18n-attr="([^"]+)"', html):
             used |= {pair.split(":")[1].strip() for pair in attr.split(";") if ":" in pair}
-        for name in ("coverage.js", "explore.js", "spaces.js", "reportview.js", "entity.js", "exposure.js", "tools-page.js", "sources-panel.js"):
+        for name in ("coverage.js", "explore.js", "spaces.js", "reportview.js", "entity.js", "exposure.js", "graph.js", "tools-page.js", "sources-panel.js"):
             if (SITE / name).exists():
                 js += (SITE / name).read_text(encoding="utf-8")
         used |= set(re.findall(r'\bt\("([\w.-]+)"', js))

@@ -137,7 +137,9 @@ def build(out: Path) -> None:
     g = out / "graph.json"
     graph = json.loads(g.read_text(encoding="utf-8"))
     g.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (out / "graph-site.json").write_text(json.dumps(site_graph(graph), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    boot, detail = site_graph(graph)
+    (out / "graph-site.json").write_text(json.dumps(boot, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "graph-detail.json").write_text(json.dumps(detail, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # published by the data pipeline when available; the Explorer shows an empty state for {"available": false}
     for name in ("quality.json", "predictions.json", "calibration.json"):
         src = ROOT / "data" / name
@@ -175,26 +177,89 @@ def report_views(out: Path, index: list[dict]) -> list[dict]:
     return rows
 
 
-def site_graph(graph: dict) -> dict:
-    """The copy the Explorer boots from: node.data drops id, type and name when they repeat the node's own id, type
-    and label, and edges are rows under edge_cols (the browser puts both back, see unpackGraph in site/app.js). graph.json stays complete for downloads."""
-    nodes = []
+# Fields the Explorer does not need until a record, a search or a page other than Home or the graph is opened. They go
+# to graph-detail.json, fetched on demand (LAZY.gdetail in site/app.js) and merged back into node.data. Actor summaries
+# stay in the boot file: Home lists them.
+DETAIL_FIELDS = {"summary", "ai_role_evidence", "identifiers", "affected", "patched", "package", "telemetry", "hypothesis",
+                 "attribution_basis", "sources", "external_mappings", "description", "url", "role", "last_verified",
+                 "origin", "goal", "stimulus", "expected", "mode", "risk", "mappings", "use", "scope", "security_focus",
+                 "deployment", "confidence_basis", "aliases", "publisher", "nexus_type", "release_date"}
+BOOT_KEEP = {("actor", "summary")}
+
+
+def _b36(i: int) -> str:
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    out = ""
+    while True:
+        i, r = divmod(i, 36)
+        out = digits[r] + out
+        if not i:
+            return out
+
+
+def _auto_source_edges(nodes: list[dict], edges: list[dict]) -> list[dict]:
+    """The sourced-by edges build_graph.py derives from each record's source_ids (same order, ids and fields);
+    site/app.js rebuilds them the same way, so they are not shipped."""
+    existing = {(e["source"], e["target"], e["relationship"]) for e in edges}
+    out, n_edges = [], len(edges)
+    for n in nodes:
+        for sid in (n.get("data") or {}).get("source_ids", []):
+            key = (n["id"], sid, "sourced-by")
+            if key in existing:
+                continue
+            n_edges += 1
+            out.append({"id": f"AUTO-SRC-{n_edges:04d}", "source": n["id"], "target": sid, "relationship": "sourced-by",
+                        "confidence": (n.get("data") or {}).get("confidence", "high"), "evidence_sources": [sid]})
+            existing.add(key)
+    return out
+
+
+def site_graph(graph: dict) -> tuple[dict, dict]:
+    """The copy the Explorer boots from, and the detail it fetches later. See unpackGraph and mergeDetail in site/app.js.
+
+    Boot file (graph-site.json): node.data keys are short base-36 codes into dkeys (most frequent first); id, type and
+    name are left out of data when they repeat the node's own id, type and label; heavy text fields (DETAIL_FIELDS) go to
+    the detail file. Edges are rows [id, source, target, relationship index, confidence index, evidence_status index or
+    null, evidence_sources]; the sourced-by edges build_graph.py derives from source_ids are rebuilt in the browser.
+    Detail file (graph-detail.json): {node id: {short key: value}} for the fields left out. graph.json stays complete
+    for downloads. Unpacking the boot file and merging the detail gives back graph.json's nodes and edges exactly
+    (tests/test_site_graph.py)."""
+    counts: dict[str, int] = {}
     for n in graph["nodes"]:
-        d = dict(n.get("data") or {})
-        for k, v in (("id", n["id"]), ("type", n["type"]), ("name", n["label"])):
-            if k not in d:
-                d[k] = None  # absent in the source record: keep it absent-like after unpacking
-            elif d[k] == v:
-                d.pop(k)
-        nodes.append({**n, "data": d})
-    # Edges go as rows under one column list: the key names were a third of the edge bytes. A key an edge lacks is
-    # null in its row and stays absent after unpacking (no edge field is null in graph.json).
-    cols = sorted({k for e in graph["edges"] for k in e}, key=lambda k: (k not in EDGE_ORDER, EDGE_ORDER.index(k) if k in EDGE_ORDER else 0, k))
-    rows = [[e.get(k) for k in cols] for e in graph["edges"]]
-    return {**graph, "nodes": nodes, "edges": rows, "edge_cols": cols, "packed": True}
-
-
-EDGE_ORDER = ["id", "source", "target", "relationship", "confidence", "evidence_sources"]
+        for k in n.get("data") or {}:
+            counts[k] = counts.get(k, 0) + 1
+    for k in ("id", "type", "name"):
+        counts.setdefault(k, 0)
+    dkeys = sorted(counts, key=lambda k: (-counts[k], k))
+    code = {k: _b36(i) for i, k in enumerate(dkeys)}
+    types = sorted({n["type"] for n in graph["nodes"]})
+    nodes, detail = [], {}
+    for n in graph["nodes"]:
+        d, det = {}, {}
+        src = n.get("data") or {}
+        for k in ("id", "type", "name"):
+            if k not in src:
+                d[code[k]] = None  # absent in the source record: stays absent after unpacking
+        for k, v in src.items():
+            if k in ("id", "type", "name") and v == {"id": n["id"], "type": n["type"], "name": n["label"]}[k]:
+                continue
+            (det if k in DETAIL_FIELDS and (n["type"], k) not in BOOT_KEEP else d)[code[k]] = v
+        nodes.append([n["id"], types.index(n["type"]), n["label"], d])
+        if det:
+            detail[n["id"]] = det
+    auto = {e["id"] for e in _auto_source_edges(graph["nodes"], [e for e in graph["edges"] if not e["id"].startswith("AUTO-SRC-")])}
+    explicit = [e for e in graph["edges"] if e["id"] not in auto]
+    assert _auto_source_edges(graph["nodes"], explicit) == [e for e in graph["edges"] if e["id"] in auto], "sourced-by edges are not derivable"
+    rels = sorted({e["relationship"] for e in explicit})
+    confs = sorted({e["confidence"] for e in explicit})
+    evs = sorted({e["evidence_status"] for e in explicit if e.get("evidence_status")})
+    allowed = {"id", "source", "target", "relationship", "confidence", "evidence_status", "evidence_sources"}
+    assert all(set(e) <= allowed and "evidence_sources" in e for e in explicit), "edge field the packing does not carry"
+    rows = [[e["id"], e["source"], e["target"], rels.index(e["relationship"]), confs.index(e["confidence"]),
+             evs.index(e["evidence_status"]) if e.get("evidence_status") else None, e["evidence_sources"]] for e in explicit]
+    boot = {"meta": graph["meta"], "packed": 2, "dkeys": dkeys, "types": types, "rels": rels, "confs": confs, "evs": evs,
+            "nodes": nodes, "edges": rows}
+    return boot, {"packed": 2, "detail": detail}
 
 
 def main() -> int:
