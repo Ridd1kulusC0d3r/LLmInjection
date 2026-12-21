@@ -13,7 +13,8 @@ const params=()=>new URLSearchParams(location.hash.slice(1));
 
 async function boot(){
   await setLang(detectLang(),{persist:false});
-  const [g,idx]=await Promise.all([fetch("graph-site.json").then(r=>r.ok?r.json():fetch("graph.json").then(x=>x.json())).then(g=>{if(g.packed)for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}if(g.edge_cols){const c=g.edge_cols;g.edges=g.edges.map(r=>{const e={};c.forEach((k,i)=>{if(r[i]!==null)e[k]=r[i]});return e});delete g.edge_cols}return g}),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null)]);
+  /* graph.json is the complete graph (graph-site.json is the Explorer's split boot copy): a report needs every field */
+  const [g,idx]=await Promise.all([fetch("graph.json").then(r=>r.json()),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null)]);
   R.graph=g;R.idx=idx;
   g.nodes.forEach(n=>R.byId.set(n.id,n));
   g.edges.forEach(e=>{[[e.source,e.target],[e.target,e.source]].forEach(([a,b])=>{(R.adj.get(a)||R.adj.set(a,[]).get(a)).push({e,o:b})})});
