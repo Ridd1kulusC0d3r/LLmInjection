@@ -87,6 +87,8 @@ Generated from `data/actors.json`; every row cites at least one source.
 | **GREYVIBE** | Russia | tooling-development, offensive-enabler | WithSecure assesses with high confidence that GREYVIBE's activity aligns with Russian state interests, targeting mainly Ukrainian… | moderate |
 | **Exilware** | Not stated in report (Initial Access Broker selling Iberian and Latin American access) | tooling-development | Group-IB assesses with high confidence that the BraZetsu malware framework supplies Exilware's Initial Access Broker operation… | moderate |
 | **Storm-3358** | Cambodia-based, financially motivated (Microsoft) | autonomous-operator | Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that mainly targets financial… | moderate |
+| **GTG-23003** | Russia (report: a Moscow-registered software company assessed with high confidence to have developed and managed the operation, described as a front for military recruitment for Russia's war in Ukraine) | tooling-development, offensive-enabler | Anthropic's designator for a 'deceptive recruitment as a service' operation run, it assesses with high confidence, by a… | moderate |
+| **O-UNC-103** | China (Okta: likely aligned with the interests of the PRC, assessed mainly from targeting and regional interest; Okta says it cannot attribute the cluster to any specific entity) | autonomous-operator | Okta Threat Intelligence cluster, active as of December 2026, that used agentic offensive frameworks including ARTEX against… | moderate |
 
 <!-- gen:actors:end -->
 

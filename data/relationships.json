@@ -11047,5 +11047,197 @@
     "evidence_sources": [
       "SRC-MSFT-CICD-CLAUDE-ACTION-2026-06"
     ]
+  },
+  {
+    "id": "REL-915",
+    "type": "relationship",
+    "source": "DET-AI-082",
+    "relationship": "detects",
+    "target": "LLMI-T021",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-LOGFIRE-GHSA-RGQF-2026-12"
+    ]
+  },
+  {
+    "id": "REL-916",
+    "type": "relationship",
+    "source": "DET-AI-082",
+    "relationship": "detects",
+    "target": "LLMI-T011",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-LOGFIRE-GHSA-RGQF-2026-12"
+    ]
+  },
+  {
+    "id": "REL-917",
+    "type": "relationship",
+    "source": "VULN-LOGFIRE-CVE-2026-156489",
+    "relationship": "demonstrates",
+    "target": "LLMI-T021",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-LOGFIRE-GHSA-RGQF-2026-12"
+    ]
+  },
+  {
+    "id": "REL-918",
+    "type": "relationship",
+    "source": "VULN-LOGFIRE-CVE-2026-156489",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-LOGFIRE-GHSA-RGQF-2026-12"
+    ]
+  },
+  {
+    "id": "REL-919",
+    "type": "relationship",
+    "source": "ACTOR-GTG-23003",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12"
+    ]
+  },
+  {
+    "id": "REL-920",
+    "type": "relationship",
+    "source": "CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12"
+    ]
+  },
+  {
+    "id": "REL-921",
+    "type": "relationship",
+    "source": "CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT",
+    "relationship": "uses",
+    "target": "LLMI-T028",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12"
+    ]
+  },
+  {
+    "id": "REL-922",
+    "type": "relationship",
+    "source": "CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT",
+    "relationship": "uses-model-family",
+    "target": "MODEL-FAMILY-CLAUDE",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12"
+    ]
+  },
+  {
+    "id": "REL-923",
+    "type": "relationship",
+    "source": "ACTOR-O-UNC-103",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-O-UNC-103-ARTEX-IDENTITY",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OKTA-O-UNC-103-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "REL-924",
+    "type": "relationship",
+    "source": "CAMPAIGN-O-UNC-103-ARTEX-IDENTITY",
+    "relationship": "uses",
+    "target": "LLMI-T015",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OKTA-O-UNC-103-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "REL-925",
+    "type": "relationship",
+    "source": "CAMPAIGN-O-UNC-103-ARTEX-IDENTITY",
+    "relationship": "uses-tool",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OKTA-O-UNC-103-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "REL-926",
+    "type": "relationship",
+    "source": "INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "claimed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-ALLSTATE-8K-2026-12-15"
+    ]
+  },
+  {
+    "id": "REL-927",
+    "type": "relationship",
+    "source": "INCIDENT-ARXIV-AGENTTRICKSTER-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ARXIV-2612-26660-AGENTTRICKSTER"
+    ]
+  },
+  {
+    "id": "REL-928",
+    "type": "relationship",
+    "source": "INCIDENT-ARXIV-AGENTTRICKSTER-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ARXIV-2612-26660-AGENTTRICKSTER"
+    ]
+  },
+  {
+    "id": "REL-929",
+    "type": "relationship",
+    "source": "INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ARXIV-2612-16868-MALICIOUS-MCP-PACKAGES"
+    ]
+  },
+  {
+    "id": "REL-930",
+    "type": "relationship",
+    "source": "INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T021",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ARXIV-2612-16868-MALICIOUS-MCP-PACKAGES"
+    ]
   }
 ]

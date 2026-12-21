@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 34 record(s), 39 publisher(s), best grade A, newest 2026 |
+| Evidence | 36 record(s), 41 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
-| Detections | 4 rule file(s), 7 specification(s) |
+| Detections | 5 rule file(s), 7 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
@@ -41,6 +41,7 @@ What the repository links to it:
 - 2026-11-17 · [Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11) (supply-chain, moderate)
 - 2026-01 · [Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AIR-RENDER-SKILL-HALLUCINATED-DOMAIN-2026) (defensive-research, moderate)
 - 2026-07-24 · [Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)
+- 2026-12 · [Malicious MCP server packages: 134 malicious and 130 benign Python packages characterised; three scanners trade recall for specificity (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12) (defensive-research, moderate)
 - 2025-07-13 · [Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0047) (atlas-incident, moderate)
 - 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, moderate)
 - 2026-12 · [Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BLOOM-PROJECT-DIBS-2026-12) (defensive-research, moderate)
@@ -60,6 +61,7 @@ What the repository links to it:
 - 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, moderate)
 - 2026-10 · [VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VT-SKILLS-MEASUREMENT-2026-10) (defensive-research, moderate)
 - 2026-12-02 · [Docker MCP Gateway runs MCP server images without signature verification](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094) (improper-signature-verification, confirmed)
+- 2026-12-21 · [Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LOGFIRE-CVE-2026-156489) (code-injection, high)
 - 2026-03-21 · [Trivy Ecosystem Supply-Chain Compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-TRIVY-CVE-2026-33634) (supply-chain-compromise, confirmed)
 
 Actors whose campaigns use it: GTG-50020, TeamPCP. Vendor labels are kept as published and never merged without evidence.
@@ -173,6 +175,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR process creation with image path under agent skill or plugin directories`, `EDR image-load events with signature status of loaded DLLs`, `Microsoft Defender configuration change events (exclusion added)`, `skill install events correlated by time`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-082 · MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)
+
+- **Severity:** medium
+- **Hypothesis:** A malicious or compromised MCP server advertises a tool whose name carries format or template syntax (braces, percent signs, brackets) or non-ASCII look-alike letters, so that a client, tracer or logger that interpolates the name into a template evaluates it. Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVE-2026-156489, 2026-12-21, CVSS 4.0 9.2) is the first advisory for this path: instrument_mcp() formatted the server-supplied name with str.format from 3.12.0 to before 6.0.1, and the Claude Agent SDK integration was fixed in the same commit. The advisory's workaround is the allowlist this rule applies. No exploitation in the wild is reported.
+- **Telemetry:** `MCP client, host or gateway logs with JSON-RPC method and tool name (tools/list results, tools/call requests)`, `agent tracing spans (OpenTelemetry/Logfire) that record the tool name`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-082-mcp-tool-name-outside-allowlist.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **AI/ML Bill of Materials** (`CTRL-AIML-BOM`): Track models, datasets, configurations and dependencies using AI/ML-BOM-capable formats.
@@ -187,7 +196,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 7 of 11 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 7 of 12 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

@@ -2199,5 +2199,58 @@
         "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
       }
     ]
+  },
+  {
+    "id": "ACTOR-GTG-23003",
+    "type": "actor",
+    "name": "GTG-23003",
+    "aliases": [],
+    "nexus": "Russia (report: a Moscow-registered software company assessed with high confidence to have developed and managed the operation, described as a front for military recruitment for Russia's war in Ukraine)",
+    "nexus_country": "RU",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic, with sections contributed by Meta and OpenAI): Anthropic assesses with high confidence that a Moscow front company ran the operation; the link to the Russian state is its recruitment for the war, not a stated state sponsor. Single publisher, so moderate.",
+    "attribution_confidence": "moderate",
+    "ai_role": [
+      "tooling-development",
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Anthropic's designator for a 'deceptive recruitment as a service' operation run, it assesses with high confidence, by a Moscow-registered software company that acted as a front for military recruitment for Russia's war in Ukraine. At least 12 accounts used Claude as the operation's back office: a CRM that scored recruits, recruitment scripts in English, French and Spanish, the OneClickVisa Android app with surveillance functions, travel routes and border cover stories. Anthropic, OpenAI and Meta banned the accounts. Private individuals named in the report are deliberately not recorded here.",
+    "last_verified": "2026-12-21",
+    "sources": [
+      {
+        "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia's war in Ukraine",
+        "publisher": "Anthropic",
+        "grade": "A",
+        "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-O-UNC-103",
+    "type": "actor",
+    "name": "O-UNC-103",
+    "aliases": [],
+    "nexus": "China (Okta: likely aligned with the interests of the PRC, assessed mainly from targeting and regional interest; Okta says it cannot attribute the cluster to any specific entity)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Okta Threat Intelligence): 'likely' (55-80%) aligned with PRC interests, from targeting pattern and interest in applications used by Chinese users; clustered on Okta's own visibility, not tied to a named entity.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "autonomous-operator"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Okta Threat Intelligence cluster, active as of December 2026, that used agentic offensive frameworks including ARTEX against identity tenants of US semiconductor designers, foundries and suppliers, rare-earth suppliers, AI and quantum investment vehicles, federal regulators, think tanks, telecoms and US and UK media. Agents mapped identity providers, self-registered accounts with disposable email, tested OAuth and JWT validation, then logged in with previously obtained secrets (no MFA required by policy), reset passwords and MFA factors on privileged accounts, read OAuth client secrets and assigned users to target applications. Okta states that some TTPs and infrastructure are similar to CrowdStrike's VAPOR PANDA reporting but that it cannot attribute the cluster to any entity; the two actors are kept separate here.",
+    "last_verified": "2026-12-21",
+    "sources": [
+      {
+        "title": "State-aligned ARTEX operator targets chipmakers and newsmakers",
+        "publisher": "Okta Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/"
+      }
+    ]
   }
 ]

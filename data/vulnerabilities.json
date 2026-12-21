@@ -5680,5 +5680,31 @@
       "SRC-OSV-GO-2026-7120"
     ],
     "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LOGFIRE-CVE-2026-156489",
+    "type": "vulnerability",
+    "name": "Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template",
+    "kind": "code-injection",
+    "package": "logfire",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-156489",
+      "GHSA-rgqf-mf77-7rcf"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">=3.12.0, <6.0.1"
+    ],
+    "patched": [
+      "6.0.1"
+    ],
+    "published": "2026-12-21",
+    "confidence": "high",
+    "summary": "With logfire.instrument_mcp(), the name of an MCP tool, which the MCP server chooses, became part of the span's message template, and the template was formatted with str.format syntax against span attributes that include the request object. A malicious or compromised server could therefore run attribute and item lookups: the advisory lists data disclosure where an attacker can read the logs, code execution under some conditions and denial of service through complex formatting patterns. Only mcp v1 is affected (instrument_mcp() is a no-op on v2). The advisory says the Claude Agent SDK integration built tool span templates the same way and was fixed in the same commit; formatting was further restricted in 6.0.1 and 6.1.0. Workaround: connect only to trusted MCP servers or validate tool names against [a-zA-Z0-9_-]+. No exploitation reported. CVSS 4.0 9.2 (AT:P), CWE-134. Guard: examples/mcp_tool_name_guard.py.",
+    "source_ids": [
+      "SRC-LOGFIRE-GHSA-RGQF-2026-12"
+    ],
+    "ai_relation": "ai-software"
   }
 ]

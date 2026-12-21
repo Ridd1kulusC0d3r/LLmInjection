@@ -19485,6 +19485,247 @@
         "notes": "PDF read 2026-12-21. The ethics statement acknowledges dual use; no misuse analysis. Do not add to tools.json unless seen in attacker infrastructure."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261221-01",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "Logfire CVE-2026-156489 (CVSS 4.0 9.2): MCP server-supplied tool name becomes a str.format message template in instrument_mcp(); Claude Agent SDK integration fixed in the same commit",
+      "url": "https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T021",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261221-01] seal: original; new. Pydantic Logfire >=3.12.0,<6.0.1 puts the MCP tool name, which the server controls, into a span message template formatted with str.format syntax, allowing attribute and item lookups on the request object; impacts listed are data disclosure, code execution under some conditions and denial of service. Only mcp v1 is affected; fixed in 6.0.1 and further restricted in 6.1.0. The advisory's workaround is to trust only known MCP servers or validate tool names against [a-zA-Z0-9_-]+.",
+      "identifiers": [
+        "CVE-2026-156489",
+        "GHSA-rgqf-mf77-7rcf",
+        "CWE-134"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "GHSA read in the original 2026-12-21. Promoted as VULN-LOGFIRE-CVE-2026-156489 (ai-software; demonstrates LLMI-T021, LLMI-T011); detection and guard kept."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261221-02",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Anthropic GTG-23003: Claude used as back office (CRM, multilingual scripts, OneClickVisa surveillance app, travel cover stories) for a deceptive recruitment network feeding Russia's war in Ukraine",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 100,
+      "matched_terms": [
+        "LLMI-T014",
+        "LLMI-T028",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261221-02] seal: original; recovered. Anthropic says a Moscow front company ran at least 12 accounts that used Claude to build a recruit-tracking CRM, write recruitment scripts in English, French and Spanish, maintain an Android app with broad surveillance permissions, and rehearse border cover stories; paid Meta ads ran in at least nine countries. Anthropic, OpenAI and Meta banned accounts, and Anthropic published IoCs and a YARA rule. Ecuador is named among target countries and Meta reports attempts in Latin America.",
+      "identifiers": [
+        "GTG-23003"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Report read in the original 2026-12-21. Promoted as ACTOR-GTG-23003 and CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT; defanged domains as printed; YARA rule and private names not stored."
+      },
+      "original_read": true,
+      "brazil_latam_reason": "The report names Ecuador among low-income target countries and relays Meta's finding of recruitment attempts in Latin America; Brazil is not named."
+    },
+    {
+      "id": "RQ-DIG-20261221-03",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Okta Threat Intelligence O-UNC-103: likely PRC-aligned cluster uses ARTEX and other agentic offensive frameworks against US chipmakers, media and identity tenants",
+      "url": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261221-03] seal: original; recovered. Okta assesses with 'likely' confidence that O-UNC-103 is PRC-aligned and says it used agentic offensive frameworks including ARTEX for identity-provider reconnaissance, disposable-email self-registrations, OAuth misconfiguration testing and access with previously obtained secrets, then MFA resets and app assignments. Okta reports overlap with CrowdStrike's VAPOR PANDA reporting and gives detection guidance; the full IOC list is gated to customers.",
+      "identifiers": [
+        "O-UNC-103"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Okta post read in the original 2026-12-21. Promoted as ACTOR-O-UNC-103 (CN, state-aligned, attribution low per 'likely') and CAMPAIGN-O-UNC-103-ARTEX-IDENTITY (uses TOOL-ARTEX); VAPOR PANDA overlap recorded only as Okta's statement, actors not merged."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261221-04",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "digest-threat-report",
+      "title": "Fake fixes on GitHub issues of OpenAI Codex and Anthropic Claude Code: 50 tailored, apparently AI-assisted replies from 36 accounts across 45 repos push a PowerShell in-memory loader",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "published": "2026-12-19",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "[LLMI-20261221-04] seal: secondary; new. As relayed by AI Weekly from BleepingComputer (original not read, fetch failed): accounts created on December 16 posted fake-fix replies on December 19 that reuse each report's error strings and versions and tell users to paste a PowerShell one-liner that assembles a domain from fragments, runs a loader in memory and launches a binary posing as Sysinternals WinObj. The final payload is unidentified, and at least one Claude Code issue reporter appears to have run it.",
+      "identifiers": [],
+      "review": {
+        "decision": "reviewing",
+        "notes": "Original BleepingComputer article could not be fetched on 2026-12-21 (HTTP 403); only the AI Weekly relay was read. Not promoted; retry the original before promoting as a campaign with evidence_status reported."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261221-05",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Allstate Form 8-K: insurer 'now believes' weeks of suspicious activity from 18 Nov 2026 were 'AI-driven cyberattacks'; no technical evidence disclosed",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261221-05] seal: original; recovered. Allstate's 8-K Item 8.01 says suspicious activity beginning November 18, 2026 is now believed to have been AI-driven cyberattacks, that applications were taken offline, disrupting customer service, agent support and new business sales, and that the impact is not expected to be material. The filing names no actor, does not say how AI was used and does not say whether data was accessed.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "8-K read on EDGAR 2026-12-21. Promoted as INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11, evidence_status claimed, confidence low: first teaching case for 'claimed'."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261221-06",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Google Cloud / Mandiant on retail: ARTEX intrusions went from one compromised account to deep access in 15 minutes to four hours; autonomous frameworks seen in 2-25 second bursts",
+      "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T016"
+      ],
+      "summary": "[LLMI-20261221-06] seal: original; recovered. Google Cloud's post, citing GTIG's AI Threat Tracker and Mandiant investigations, says ARTEX, CAIRN and CyberStrikeAI are used against many targets at once, that observed ARTEX intrusions reached deep access in 15 minutes to four hours, and that some retail LLMjacking incidents caused up to $1 million in unauthorized model charges. It lists five priorities: isolate control planes, retire static credentials, remove exposed secrets, guard high-impact APIs and automate volumetric containment.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Post read in the original 2026-12-21. Source SRC-GCLOUD-RETAIL-MACHINE-SPEED-2026-12 and three landscape metrics with caveats; no incident created (vendor blog without victims or method)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261221-07",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Hudson Rock Cavalier adds an Offensive AI Frameworks feed: 2,990 active ARTEX, CyberStrikeAI, PentAGI and HexStrikeAI hosts across 56 countries in the week to 20 Dec",
+      "url": "https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261221-07] seal: original; new. Hudson Rock says its new Cavalier feed tracks exposed consoles and C2 of agentic offensive frameworks, counting 2,990 active hosts across 56 countries and 69 families for the seven days ending December 20, 2026, and 2,286 on December 20 alone. It warns that defenders also run these frameworks for authorized testing, so a match is not proof of compromise.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Post read in the original 2026-12-21. Source SRC-HUDSONROCK-CAVALIER-AOF-FEED-2026-12 and landscape metric METRIC-HUDSONROCK-AOF-HOSTS-7D with the dual-use caveat; no incident created."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261221-08",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "AgentTrickster: auto-generated issue reports induce coding agents to write exploitable code for 110 of 186 real JavaScript vulnerabilities (59.1%) while evading static analysis and tests",
+      "url": "https://arxiv.org/abs/2612.26660",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261221-08] seal: original; recovered. The paper starts from a vulnerability-introducing patch and exploit, rewrites the patch to evade static analysis and refines a malicious issue report using triage, static-analysis and regression-test feedback until a coding agent introduces the flaw; this worked for 110 of 186 server-side JavaScript vulnerabilities. An LLM code reviewer did better when shown only the patch rather than the issue. It is a research demonstration, not observed exploitation.",
+      "identifiers": [
+        "arXiv:2612.26660"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Abstract read on arXiv 2026-12-21. Source and research incident INCIDENT-ARXIV-AGENTTRICKSTER-2026-12 (demonstrated; LLMI-T002, LLMI-T018). The technique idea stays a candidate."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261221-09",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Brazil (Goias): woman arrested over romance scam that used AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000",
+      "url": "https://www.maisgoias.com.br/cidades/mulher-teria-usado-inteligencia-artificial-para-aplicar-golpe-de-r-213-mil-em-goias/",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T014",
+        "brazil-latam"
+      ],
+      "summary": "[LLMI-20261221-09] seal: original; new. Mais Goias, citing the Goias Civil Police, reports a preventive arrest on December 18 in Catalao of a woman suspected of an eight-month romance scam in which she showed AI-generated images of babies she claimed were hers and invented illnesses and deaths, leading the victim to make 206 Pix transfers. Police say a tool called 'IA Contra o Crime' supported the arrest; she is a suspect, not convicted.",
+      "identifiers": [],
+      "review": {
+        "decision": "reviewing",
+        "notes": "Mais Goias page could not be fetched on 2026-12-21 (HTTP 403), so the original was not re-read for promotion. Hold; when promoted: incident, BR, grade C, evidence reported, and never store the suspect's or victim's names."
+      },
+      "original_read": true,
+      "brazil_latam_reason": "Brazilian case: Goias Civil Police arrest in Catalao (GO), losses paid via Pix."
+    },
+    {
+      "id": "RQ-DIG-20261221-10",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Characterizing malicious MCP server packages: 264 labelled Python packages, 8 robust signals; Cisco MCP Scanner, MCP Shield and Snyk Agent Scan trade recall for specificity",
+      "url": "https://arxiv.org/abs/2612.16868",
+      "published": "2026-12-11",
+      "observed_at": "2026-12-21T09:51:10Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T021"
+      ],
+      "summary": "[LLMI-20261221-10] seal: original; retrospective. The authors label 134 malicious and 130 benign Python MCP server packages, find 21 discriminating features of which 8 are robust, and test three scanners: Cisco's source-code configuration had 100% recall and 0% specificity, MCP Shield 3.05% recall, Snyk 71.76% recall and 25.97% specificity. They recommend treating scanner alerts as leads, not proof.",
+      "identifiers": [
+        "arXiv:2612.16868"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Abstract read on arXiv 2026-12-21. Source and research incident INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12 (demonstrated; LLMI-T011, LLMI-T021)."
+      },
+      "original_read": true
     }
   ]
 }

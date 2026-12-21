@@ -2920,5 +2920,54 @@
     "ai_role_evidence": [
       "SRC-GROUPIB-OPERATION-OLALAMPO-2026-02"
     ]
+  },
+  {
+    "id": "CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT",
+    "type": "campaign",
+    "name": "GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-09",
+    "last_seen": "2026-12",
+    "reported": "2026-12-15",
+    "regions": [
+      "Zimbabwe",
+      "Democratic Republic of the Congo",
+      "Ecuador",
+      "Eswatini",
+      "Botswana",
+      "Southern Africa",
+      "Latin America"
+    ],
+    "summary": "Anthropic detected the operation in September 2026 and links at least 12 accounts to it. Claude built and maintained a CRM that scored recruits and tracked them to arrival in Russia, drafted recruitment scripts in English, French and Spanish, maintained the OneClickVisa (later ReloCare) Android app, installed outside Google Play, with surveillance functions, and helped plan travel routes and rehearse cover stories for border agents; it refused to forge bank statements and guarantee letters. Paid ads ran in at least nine countries. Named targets are Zimbabwe, the DRC, Ecuador, Eswatini and Botswana plus at least ten others; Meta's section reports recruitment attempts mainly in Southern Africa and also in Asia, Eastern Europe, Latin America and the Middle East. Ecuador is the only Latin American country named; Brazil is not. Meta removed the network, OpenAI disrupted related activity. Domains printed in the report (defanged): oneclickvisa[.]pro, oneclickvisa-app[.]pro, oneclickvisa[.]net, relocare[.]app, crmocv[.]ru, skalafoundation[.]com, skalafoundation[.]ru, skala-tech[.]com; fake news sites zw-today[.]com, zim-daily[.]com, afri-beat[.]com. The report's YARA rule is not stored.",
+    "source_ids": [
+      "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-O-UNC-103-ARTEX-IDENTITY",
+    "type": "campaign",
+    "name": "O-UNC-103: ARTEX and other agentic frameworks against identity tenants of US semiconductor, media and policy organisations (Okta)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026",
+    "last_seen": "2026-12",
+    "reported": "2026-12-17",
+    "regions": [
+      "United States",
+      "United Kingdom"
+    ],
+    "summary": "From its own visibility, Okta describes agents that mapped identity providers and connections, registered fraudulent accounts through self-service registration with disposable email (mail[.]tm) to test role-based authorization, and probed OAuth for open redirects, weak grant types and unvalidated JWT signatures; in one intrusion reconnaissance and account creation ran 36 hours before first access. No large-scale phishing, stuffing or spraying against Okta or Auth0 endpoints was seen: access came from previously obtained secrets (AD service-account passwords, long-lived management API tokens, session tokens, M2M client secrets), and MFA was not required by policy in every password-based intrusion. Agents then created users, reset passwords and MFA factors on privileged accounts, read OAuth client secrets for persistence and assigned accounts to Office 365, cloud consoles, CI/CD, database and VPN applications. Industries were targeted one after another. Okta notes similarities to CrowdStrike's VAPOR PANDA reporting without attributing to it; full IOCs are gated to Okta customers.",
+    "source_ids": [
+      "SRC-OKTA-O-UNC-103-ARTEX-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-OKTA-O-UNC-103-ARTEX-2026-12"
+    ]
   }
 ]

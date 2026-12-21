@@ -242,6 +242,68 @@
         "grade": "A",
         "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
       }
+    },
+    {
+      "id": "METRIC-MANDIANT-ARTEX-DEEP-ACCESS",
+      "name": "Time for observed ARTEX intrusions to go from one compromised account to deep access",
+      "value": {
+        "from": 15,
+        "to": 240
+      },
+      "unit": "minutes",
+      "timeframe": "Mandiant-observed ARTEX intrusions, relayed by Google Cloud on 2026-12-17",
+      "confidence": "medium",
+      "source": {
+        "publisher": "Google Cloud (citing Mandiant investigations)",
+        "grade": "B",
+        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions"
+      },
+      "caveat": "Vendor thought-leadership post; no sample size, victim set or linked underlying report for this figure."
+    },
+    {
+      "id": "METRIC-MANDIANT-AUTONOMOUS-BURSTS",
+      "name": "Duration of activity bursts of autonomous offensive frameworks seen by Mandiant",
+      "value": {
+        "from": 2,
+        "to": 25
+      },
+      "unit": "seconds",
+      "timeframe": "Mandiant observations, relayed by Google Cloud on 2026-12-17",
+      "confidence": "medium",
+      "source": {
+        "publisher": "Google Cloud (citing Mandiant investigations)",
+        "grade": "B",
+        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions"
+      },
+      "caveat": "No methodology or underlying report is linked; the frameworks behind the bursts are not separated."
+    },
+    {
+      "id": "METRIC-MANDIANT-RETAIL-LLMJACKING-COST",
+      "name": "Unauthorized model charges in a single LLMjacking incident (upper bound)",
+      "value": 1000000,
+      "unit": "USD (up to)",
+      "timeframe": "Mandiant responses to LLMjacking intrusions in retail and adjacent sectors, relayed by Google Cloud on 2026-12-17",
+      "confidence": "medium",
+      "source": {
+        "publisher": "Google Cloud (citing Mandiant investigations)",
+        "grade": "B",
+        "url": "https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions"
+      },
+      "caveat": "An 'up to' figure for 'some incidents'; neither the number of incidents nor a typical value is given."
+    },
+    {
+      "id": "METRIC-HUDSONROCK-AOF-HOSTS-7D",
+      "name": "Active hosts of offensive agentic frameworks (ARTEX, CyberStrikeAI, PentAGI, HexStrikeAI and others) across 56 countries and 69 families",
+      "value": 2990,
+      "unit": "hosts",
+      "timeframe": "Seven days ending 2026-12-20 (2,286 on 2026-12-20 alone)",
+      "confidence": "medium",
+      "source": {
+        "publisher": "Hudson Rock (Cavalier)",
+        "grade": "B",
+        "url": "https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/"
+      },
+      "caveat": "Exposure counts of consoles and C2: defenders also run these frameworks for authorised testing, so a host is not proof of malicious use (Hudson Rock: 'a match alone doesn't establish a compromise'). No per-framework totals are given."
     }
   ],
   "domains": [
