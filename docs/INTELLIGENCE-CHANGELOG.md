@@ -2,6 +2,14 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Digest 2026-12-21: detection, guard and candidates for MCP tool-name template injection
+
+- **Research queue:** 10 digest candidates (`LLMI-20261221-01..10`) imported under `FEED-LLMI-DAILY-DIGEST`.
+- **New detection (provisional):** `DET-AI-PROV-20261221-01` — MCP tool name outside a plain identifier allowlist. Sigma rule `detections/sigma/det-ai-prov-20261221-01-mcp-tool-name-outside-allowlist.yml` (`status: experimental`) with fixture. Relationships `REL-PROV-20261221-01` (detects `LLMI-T021`) and `REL-PROV-20261221-02` (detects `LLMI-T011`), confidence medium.
+- **New source:** `SRC-LOGFIRE-GHSA-RGQF-2026-12` (grade A, Pydantic Logfire advisory GHSA-rgqf-mf77-7rcf / CVE-2026-156489).
+- **New guard:** `examples/mcp_tool_name_guard.py` with `tests/test_mcp_tool_name_guard.py`.
+- **Technique candidates:** `CAND-PROV-20261221-01` (template/format-string injection through agent-facing metadata) and `CAND-PROV-20261221-02` (adversarial issue reports inducing coding-agent vulnerabilities). No technique promoted.
+
 ## 2026-12-21 — New `targets-ai-agents` relation; Vite CVE-2026-140097 relabelled
 
 - **New `ai_relation` value:** `targets-ai-agents`. It marks a general (non-AI) flaw, exploited by human operators, whose payload goes after AI agents or their credentials. It sits beside:
