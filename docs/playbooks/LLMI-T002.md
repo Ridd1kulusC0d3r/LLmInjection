@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 13 record(s), 13 publisher(s), best grade A, newest 2026 |
+| Evidence | 14 record(s), 14 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 4 specification(s) |
 | Controls | 3 |
@@ -29,6 +29,7 @@ What the repository links to it:
 
 - 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, moderate)
 - 2026-11-30 · [Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12) (unintended-access, high)
+- 2026-12 · [AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AGENTTRICKSTER-2026-12) (defensive-research, moderate)
 - 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, moderate)
 - 2025-05-24 · [AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0055) (atlas-exercise, moderate)
 - 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, moderate)

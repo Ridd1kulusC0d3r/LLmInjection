@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 82 record(s), 38 publisher(s), best grade A, newest 2026 |
+| Evidence | 83 record(s), 38 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 0 specification(s) |
 | Controls | 1 |
@@ -53,6 +53,7 @@ What the repository links to it:
 - 2026-04 · [GTG-15001 deceptive dating-app network](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-15001) (campaign, moderate)
 - 2026 · [GTG-20006 Claude-driven espionage operation lifecycle](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-20006) (campaign, moderate)
 - 2025-08 · [GTG-2002 Claude Code data-extortion operation ("vibe hacking")](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-2002-VIBE-HACKING-EXTORTION) (campaign, moderate)
+- 2026-12 · [GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT) (campaign, moderate)
 - 2026 · [GTG-30004 OSINT profiling and malware obfuscation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-30004) (campaign, moderate)
 - 2026 · [GTG-30005 military reconnaissance and surveillance tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-30005) (campaign, moderate)
 - 2026 · [GTG-30006 domestic surveillance malware and phishing tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-30006) (campaign, moderate)
@@ -110,7 +111,7 @@ What the repository links to it:
 - 2026-02-06 · [BeyondTrust Remote Support and PRA pre-authentication OS command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-BEYONDTRUST-CVE-2026-1731) (command-injection, confirmed)
 - 2026-03-26 · [FreeBSD NFS RPCSEC_GSS stack overflow leading to remote root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FREEBSD-CVE-2026-4747) (memory-corruption, confirmed)
 
-Actors whose campaigns use it: APT27, APT41, APT45, Armored Likho, bandcampro, BREEZE COMET, BUGSTER, CL-CRI-1131, CL-CRI-1163, Coral Sleet, Earth Krahang, Earth Naga, Exilware, FunkSec, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-20006, GTG-2002, GTG-30004, GTG-30005, GTG-30006, GTG-34007, GTG-50014, GTG-50027, GTG-50029, GTG-5004, Jade Sleet, LAUNDRY BEAR, RevengeHotels, SANDWORM RELIC, Sapphire Sleet, SilkParasite, STAC6994, Storm-2945, TEMP.Zagros, The Gentlemen, UNC1069, UNC2814, UNC4899, UNC5356, UNC795, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: APT27, APT41, APT45, Armored Likho, bandcampro, BREEZE COMET, BUGSTER, CL-CRI-1131, CL-CRI-1163, Coral Sleet, Earth Krahang, Earth Naga, Exilware, FunkSec, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-20006, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-30006, GTG-34007, GTG-50014, GTG-50027, GTG-50029, GTG-5004, Jade Sleet, LAUNDRY BEAR, RevengeHotels, SANDWORM RELIC, Sapphire Sleet, SilkParasite, STAC6994, Storm-2945, TEMP.Zagros, The Gentlemen, UNC1069, UNC2814, UNC4899, UNC5356, UNC795, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

@@ -8,11 +8,11 @@ Gerado por `scripts/detection_maturity.py` a partir de `data/detections.json`, `
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json` | 52 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 24 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 25 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 80 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 81 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 ## Cobertura por fonte de log
 
@@ -26,8 +26,8 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | Web, WAF e CDN | 13 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
-| Gateway e logs de LLM | 9 | 5 | 5 |
-| Agentes e MCP (tool calls) | 41 | 17 | 17 |
+| Gateway e logs de LLM | 10 | 6 | 6 |
+| Agentes e MCP (tool calls) | 42 | 18 | 18 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 
@@ -115,6 +115,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-079 | Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session | endpoint | high | **N0** | — | não | — | — | — |
 | DET-AI-080 | Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps | cloud-identity | high | **N0** | — | não | — | — | — |
 | DET-AI-081 | CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content | agent-runtime | high | **N0** | — | não | — | — | — |
+| DET-AI-082 | MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters) | mcp | medium | **N2** | Sigma | sim | LLMInjection | 2026-12-21 | — |
 
 ## Como subir de nível
 
