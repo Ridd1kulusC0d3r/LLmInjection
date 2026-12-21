@@ -102,7 +102,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-065 | Subdomain Fan-out Followed by .env, Log, Debug and Traversal Probes on Peripheral Portals | network | medium | **N0** | — | não | — | — | HUNT-008 |
 | DET-AI-066 | CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence) | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-08 | — |
 | DET-AI-067 | Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-12 | — |
-| DET-AI-070 | Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents | identity | high | **N2** | Sigma | sim | LLMInjection | 2026-12-18 | — |
+| DET-AI-070 | Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents | identity | high | **N2** | Sigma | sim | LLMInjection | 2026-12-21 | — |
 | DET-AI-069 | OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-12 | — |
 | DET-AI-068 | Coding Agent Launched by a Hidden or Policy-Bypassing Script Host | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-11 | — |
 | DET-AI-072 | Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent | endpoint | high | **N2** | Sigma | sim | LLMInjection | 2026-12-14 | — |
