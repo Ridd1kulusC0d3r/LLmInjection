@@ -248,6 +248,8 @@ KIND_PT = {"intrusion": "intrusão", "fraud": "fraude", "malware": "malware", "s
 SKIP_KINDS = {"atlas-exercise", "research-artifact", "research-framework", "defensive-research", "observed-research-case"}
 LEAK = re.compile(r"(?i)exfiltrat|stole|stolen|theft|leak|exposed|dump|records|personal data|credentials? (?:taken|stolen)|card")
 AGENT_TOOLS = {"TOOL-ARTEX", "TOOL-ANTIFOX", "TOOL-PENTAGI", "TOOL-CAIRN", "TOOL-CYBERSTRIKEAI", "TOOL-HEXSTRIKE-AI", "TOOL-STRIX", "TOOL-SCOPESENTRY"}
+EVID_PT = {"observed": "observado", "demonstrated": "demonstrado", "reported": "relatado", "claimed": "alegado", "assessed": "avaliado",
+           "disputed": "contestado"}
 REL_PT = {"ai-software": "software de IA", "ai-discovered": "encontrada por IA", "exploited-by-ai-agent": "usada por agente de IA",
           "targets-ai-agents": "falha geral cujo payload mira agentes de IA"}
 
@@ -278,6 +280,9 @@ def generated_sections(fm: dict, cut: str) -> tuple[str, str]:
     agent = {r["source"] for r in rel if (r["relationship"] == "uses-tool" and r["target"] in AGENT_TOOLS)
              or (r["target"] == "LLMI-T015" and r["relationship"] in ("demonstrates", "uses"))}
 
+    def ev_conf(r: dict) -> str:
+        return " · ".join(x for x in (EVID_PT.get(r.get("evidence_status"), ""), CONF_PT.get(r.get("confidence"), "")) if x)
+
     def best(r: dict) -> str:
         ss = [src[i] for i in r.get("source_ids", []) if i in src and src[i].get("url", "").startswith("https://")]
         if not ss:
@@ -305,18 +310,19 @@ def generated_sections(fm: dict, cut: str) -> tuple[str, str]:
         hot = (f"## O mais quente agora\n\nGerado dos datasets do repositório na data de corte ({cut}): tudo o que foi divulgado nos últimos {days} dias, "
                f"do mais recente ao mais antigo. Os títulos ficam em inglês, como nos registros. São {len(rows)} incidentes e campanhas e "
                + (f"{len(kevs)} entrada nova no CISA KEV.\n\n" if len(kevs) == 1 else f"{len(kevs)} entradas novas no CISA KEV.\n\n")
-               + "| Data | Registro | Tipo | Conf. | Sinais | Ferramentas | Fonte principal |\n| --- | --- | --- | --- | --- | --- | --- |\n"
-               + "".join(f"| {w} | {_cell(r['name'])} | {k} | {CONF_PT.get(r.get('confidence'), '')} | {', '.join(f)} | {', '.join(used.get(r['id'], []))} | {best(r)} |\n" for w, r, k, f in rows)
+               + "| Data | Registro | Tipo | Evidência e confiança | Sinais | Ferramentas | Fonte principal |\n| --- | --- | --- | --- | --- | --- | --- |\n"
+               + "".join(f"| {w} | {_cell(r['name'])} | {k} | {ev_conf(r)} | {', '.join(f)} | {', '.join(used.get(r['id'], []))} | {best(r)} |\n" for w, r, k, f in rows)
                + ("\n**Entradas novas no KEV no período:** " + "; ".join(f"{v['identifiers'][0]} ({_cell(v['package'])}, {v['kev_added']})" for v in kevs) + ".\n" if kevs else ""))
     app = ""
     if fm.get("appendix") == "true":
         app += ("\n## Apêndice A. Linha do tempo de incidentes e vazamentos de 2026\n\n"
                 f"Todos os incidentes e campanhas de 2026 nos datasets ({len(events)} registros), excluídos exercícios e artefatos de pesquisa. "
                 "\"Vazamento\" marca registros cujo resumo descreve exfiltração, roubo ou exposição de dados; \"agente de IA\" marca uso de "
-                "framework ofensivo agêntico ou orquestração por agente. A data é a da divulgação primária quando conhecida. A coluna Conf. "
-                "usa os níveis do repositório (alta, moderada, baixa); a letra depois da fonte principal é a confiabilidade dela (A a F).\n\n"
-                "| Data | Registro | Tipo | Confiança | Sinais | Ferramentas | Fonte principal |\n| --- | --- | --- | --- | --- | --- | --- |\n"
-                + "".join(f"| {w} | {_cell(r['name'])} | {k} | {CONF_PT.get(r.get('confidence'), '')} | {', '.join(f)} | {', '.join(used.get(r['id'], []))} | {best(r)} |\n" for w, r, k, f in events))
+                "framework ofensivo agêntico ou orquestração por agente. A data é a da divulgação primária quando conhecida. A coluna de evidência "
+                "e confiança traz o status da evidência (observado, demonstrado, relatado, alegado, avaliado, contestado) e o nível de confiança "
+                "do repositório (alta, moderada, baixa); a letra depois da fonte principal é a confiabilidade dela (A a F).\n\n"
+                "| Data | Registro | Tipo | Evidência e confiança | Sinais | Ferramentas | Fonte principal |\n| --- | --- | --- | --- | --- | --- | --- |\n"
+                + "".join(f"| {w} | {_cell(r['name'])} | {k} | {ev_conf(r)} | {', '.join(f)} | {', '.join(used.get(r['id'], []))} | {best(r)} |\n" for w, r, k, f in events))
         cves = sorted((v for v in vul if any(i.startswith("CVE-") for i in v["identifiers"])), key=lambda v: (v.get("kev_added", ""), v["published"]), reverse=True)
         app += ("\n## Apêndice B. CVEs documentadas\n\n"
                 f"Todas as {len(cves)} vulnerabilidades com CVE nos datasets, conferidas em NVD, GHSA ou aviso do fornecedor. Primeiro as que estão no "
@@ -371,15 +377,13 @@ def view(path: Path, vulns: list[dict], rel: str | None = None, mode: str = "pag
     import report_structure as rs  # noqa: PLC0415
 
     rel = rel or path.relative_to(ROOT).as_posix()
+    import report_source  # noqa: PLC0415
+
     raw = path.read_text(encoding="utf-8")
-    fm, body = front_matter(raw)
+    fm, body = report_source.assemble_text(raw)  # the same assembled text the PDF and DOCX editions render
     link = Linker(vulns, explorer="../" if mode == "page" else "", img_base=IMG_BASE if mode == "page" else "assets/", rel_link=resolve_rel(rel, mode))
     title = fm.get("title") or (re.search(r"^#\s+(.+)$", body, re.M) or [None, path.stem])[1]
     meta = rs.head_meta(body)
-    cutm = re.search(r"Corte (\d{4}-\d{2}-\d{2})", body)
-    hot, app = generated_sections(fm, meta.get("asof") or (cutm.group(1) if cutm else "2026-11-20"))
-    body = place_generated(fm, body, hot, app)
-    body = re.sub(r"<!-- (?:BEGIN|END) cti:[\w-]+ -->\n?", "", body)
     content, _ = render(body, link)
     st = rs.structure(content)
     date = re.search(r"\b(20\d\d-\d\d(?:-\d\d)?)\b", path.stem + " " + body[:800])

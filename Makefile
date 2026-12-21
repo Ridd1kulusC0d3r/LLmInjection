@@ -1,4 +1,4 @@
-.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers
+.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -75,9 +75,15 @@ stix:
 	python3 scripts/export_stix.py
 	python3 scripts/build_misp_feed.py
 
-# editable DOCX of the 2026 report (needs pandoc and Playwright)
+# PDF and DOCX of the 2026 report from the web edition's source (scripts/report_source.py), stamped with the source hash
+# and checked for parity with the web page. Run after every data batch; `make check` fails until both are current.
+# Needs Playwright/Chromium, pandoc, pypdf and poppler-utils, so it runs locally, not in CI.
+report-exports:
+	python3 scripts/build_report_exports.py
+
+# only the editable DOCX of the 2026 report (needs pandoc and Playwright)
 docx:
-	python3 scripts/build_report_docx.py
+	python3 scripts/build_report_exports.py --docx
 
 # everything CI runs, in one command
 check: lint test validate audit sigma
@@ -86,6 +92,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_release_notes.py --check
 	python3 scripts/cti_model.py --check
 	python3 scripts/build_report_numbers.py --check
+	python3 scripts/build_report_exports.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
@@ -125,10 +132,9 @@ cadence:
 navigator:
 	python3 scripts/build_navigator.py
 
-# Print edition of the 2026 AI threat report (needs Playwright/Chromium and poppler-utils)
+# Print editions: the 2026 AI threat report (stamped, see report-exports) and the dossiers (needs Playwright/Chromium and poppler-utils)
 print:
-	python3 scripts/build_print_report.py --out dist/print
-	node scripts/render_print_report.js dist/print reports/pdf/LLMI-RI-2026-11-20-ameacas-sistemas-ia.pdf
+	python3 scripts/build_report_exports.py --pdf
 	python3 scripts/build_print_report.py --out dist/print-artex --dossier reports/dossiers/artex.md
 	node scripts/render_print_report.js dist/print-artex reports/pdf/LLMI-DS-ARTEX.pdf --dossier reports/dossiers/artex.md
 	python3 scripts/build_print_report.py --out dist/print-storm0940 --dossier reports/dossiers/ator-storm-0940.md

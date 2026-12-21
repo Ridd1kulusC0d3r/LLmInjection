@@ -6,15 +6,16 @@ them into one PDF with a two-pass table of contents (page numbers read back from
 
     python scripts/build_print_report.py --out dist/print [--toc toc.json]
 
-Content: the authored report in reports/intel (prose sections) plus sections generated from data/: actor map,
-incident and leak timeline, AI-software KEV entries, AI model mapping, detection matrix, controls by layer and the
-appendices. Illustrations come from assets/report-art.
+Content: the report exactly as the web edition assembles it (scripts/report_source.py: the analyst Markdown in
+reports/intel, its generated numbers and tables, the hot box and appendices A and B), laid out for print, plus print-only
+views generated from data/ at build time: actor map and table, AI model families, detection matrix, controls by layer,
+the sources behind the 2026 records, the ARTEX dossier (appendix G) and the glossary (appendix H). Illustrations come
+from assets/report-art. scripts/build_report_exports.py drives the render and stamps the source hash into the PDF.
 """
 
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import html
 import json
 import re
@@ -22,6 +23,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import build_report_pages as brp
+import report_source
 
 brp.IMG_BASE = (Path(__file__).resolve().parents[1] / "assets").as_uri() + "/"
 
@@ -41,7 +43,6 @@ MODEL_TERMS = {"MODEL-FAMILY-OPENAI-GPT": ["GPT", "OpenAI", "ChatGPT", "Codex"],
                "MODEL-FAMILY-OLLAMA-LOCAL": ["Ollama", "local LLM", "local model"]}
 
 CONF = {"high": "alta", "moderate": "moderada", "low": "baixa", "confirmed": "alta", "medium": "moderada", "unverified": "baixa"}
-EVID = {"observed": "observado", "demonstrated": "demonstrado", "reported": "relatado", "claimed": "alegado", "assessed": "avaliado", "disputed": "contestado"}
 
 GLOSSARY = [
     ("Agente de IA", "Sistema em que um modelo de linguagem escolhe e executa ações (chamar ferramentas, rodar comandos, ler e escrever arquivos) para cumprir um objetivo, com pouca ou nenhuma intervenção humana a cada passo."),
@@ -146,41 +147,6 @@ class Doc:
                 f'<h1>{esc(title)}</h1><p class="lead">{lead}</p><div class="orule"></div></section>')
 
 
-KIND_PT = {"intrusion": "intrusão", "fraud": "fraude", "malware": "malware", "supply-chain": "cadeia de suprimentos", "atlas-incident": "incidente (ATLAS)",
-           "unintended-access": "acesso não intencional", "exploitation": "exploração", "model-extraction": "extração de modelo", "exploit-development": "desenvolvimento de exploit"}
-SKIP_KINDS = {"atlas-exercise", "research-artifact", "research-framework", "defensive-research", "observed-research-case"}
-LEAK = re.compile(r"(?i)exfiltrat|stole|stolen|theft|leak|exposed|dump|personal data|card")
-
-
-def when(r: dict) -> str:
-    return str(r.get("reported") or r.get("date") or r.get("first_seen") or "")
-
-
-def events(inc, cam, rel, src, tools):
-    used = defaultdict(list)
-    for r in rel:
-        if r["relationship"] == "uses-tool":
-            used[r["source"]].append(tools.get(r["target"], r["target"]))
-    agent = {r["source"] for r in rel if (r["relationship"] == "uses-tool" and r["target"] in AGENT_TOOLS)
-             or (r["target"] == "LLMI-T015" and r["relationship"] in ("demonstrates", "uses"))}
-    out = []
-    for r in inc + cam:
-        w = when(r)
-        if not w.startswith("2026") or r.get("kind") in SKIP_KINDS:
-            continue
-        ss = sorted((src[i] for i in r.get("source_ids", []) if i in src and src[i].get("url", "").startswith("https://")), key=lambda x: x.get("reliability") or x.get("grade", "Z"))
-        best = f"[{ss[0].get('publisher') or ss[0]['name']}]({ss[0]['url']}) ({ss[0].get('reliability') or ss[0].get('grade', '?')})" if ss else ""
-        flags = [f for f, ok in (("vazamento", bool(LEAK.search(r.get("summary", "")))), ("agente de IA", r["id"] in agent)) if ok]
-        out.append((w, r, KIND_PT.get(r.get("kind", ""), "campanha"), flags, ", ".join(used.get(r["id"], [])), best.replace("|", "/")))
-    out.sort(key=lambda x: x[0], reverse=True)
-    return out
-
-
-def ev_table(rows) -> str:
-    return ("| Data | Registro | Tipo | Evidência e confiança | Sinais | Ferramentas | Fonte principal |\n| --- | --- | --- | --- | --- | --- | --- |\n"
-            + "\n".join(f"| {w} | {r['name'].replace('|', '/')} | {k} | {' · '.join(x for x in (EVID.get(r.get('evidence_status'), ''), CONF.get(r.get('confidence'), '')) if x)} | {', '.join(f)} | {t} | {b} |" for w, r, k, f, t, b in rows))
-
-
 def kpis(vul, inc, cam) -> list[tuple[str, str]]:
     kev26 = [v for v in vul if str(v.get("kev_added", "")).startswith("2026") and v.get("ai_relation", "ai-software") == "ai-software"]
     rel = data("relationships")
@@ -236,7 +202,7 @@ def actor_map(actors, cam, inc, rel, tools, w=1000, h=760, dark=True, limit=26):
     act_nodes = (with_tools + others)[:limit]
     # alternate nexus groups around the ring so colours spread instead of clumping
     act_nodes.sort(key=lambda x: (x[0].get("nexus") or "zz", x[0]["name"]))
-    used_tools = sorted({t for _, _, ts in act_nodes for t in ts} | {"TOOL-ARTEX"}, key=lambda t: t != "TOOL-ARTEX")
+    used_tools = sorted({t for _, _, ts in act_nodes for t in ts} | {"TOOL-ARTEX"}, key=lambda t: (t != "TOOL-ARTEX", t))
     import math
     cx, cy = w / 2, h / 2 + 10
     tpos = {}
@@ -256,7 +222,7 @@ def actor_map(actors, cam, inc, rel, tools, w=1000, h=760, dark=True, limit=26):
     for a, _n, ts in act_nodes:
         x, y, _ = apos[a["id"]]
         col = NEXUS_COLOR.get(nexus_key(a.get("nexus")), "#9a958a")
-        for t in ts:
+        for t in sorted(ts):
             tx, ty = tpos[t]
             g.append(f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{tx:.0f}" y2="{ty:.0f}" stroke="{col}" stroke-opacity=".45" stroke-width="1.4"/>')
         if not ts:
@@ -282,7 +248,7 @@ def actor_map(actors, cam, inc, rel, tools, w=1000, h=760, dark=True, limit=26):
     return "".join(g), act_nodes
 
 
-def back_cover(css: str, K, code: str, version: str) -> str:
+def back_cover(css: str, K, code: str, version: str, data_as_of: str = "") -> str:
     return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{css}</style></head><body class="back">
 <div class="cv-grid"></div>
 <div class="bk-monsters">{''.join(art(n, "bk-m") for n in ("enxame", "mimico", "parasita", "devorador", "espelho", "rastreador"))}</div>
@@ -291,41 +257,46 @@ def back_cover(css: str, K, code: str, version: str) -> str:
 <p>LLMInjection é inteligência aberta sobre ameaças a sistemas de IA, LLM e agentes. Cada afirmação traz o grau da fonte e o nível de confiança, e cada registro deste relatório pode ser aberto, conferido e reutilizado no Explorer e no repositório.</p>
 <div class="bk-kpis">{''.join(f'<div><b>{esc(v)}</b><span>{esc(lbl)}</span></div>' for v, lbl in K[:3])}</div>
 <div class="bk-links"><div><span>Explorer</span>ridd1kulusc0d3r.github.io/LLmInjection</div><div><span>Repositório</span>github.com/Ridd1kulusC0d3r/LLmInjection</div><div><span>Dados</span>STIX 2.1 · GraphML · API JSON</div></div></div>
-<footer class="cv-foot"><div><b>{code}</b> · {version} · TLP:CLEAR</div><div>Corte {CUT} · gerado {dt.date.today().isoformat()}</div></footer>
+<footer class="cv-foot"><div><b>{code}</b> · {version} · TLP:CLEAR</div><div>Corte {CUT}{f" · dados de {esc(data_as_of)}" if data_as_of else ""}</div></footer>
 </body></html>"""
 
 
+# Print-only subtitle under each section opener, keyed by the section title as the Markdown writes it (without the
+# number), so renumbering never moves a lead to the wrong section. A section without a lead prints without one.
 LEADS = {
-    "1": "A conclusão, o que decidir agora e os julgamentos-chave em ordem de impacto e confiança.",
-    "2": "Evidência e confiança separadas, a regra do publicador único e as notas Admiralty em duas dimensões.",
-    "3": "O que a coleta de dezembro trouxe: skills maliciosas, CVEs ligadas a IA, chaves revendidas, influência, falhas de agentes e Brasil.",
-    "4": "Um dossiê por ferramenta ofensiva acompanhada, separado pelo que a fonte primária mostra.",
-    "5": "A atribuição de país é a que o fornecedor declara, com as ressalvas que ela exige.",
-    "6": "Onde a exploração de 2026 se concentrou, e a velocidade com que aconteceu.",
-    "7": "Os CVEs que importam, o que o KEV registra e o que agentes de IA já encontram.",
-    "8": "Os casos de 2026 com impacto declarado pela fonte, exploração ativa ou técnica nova.",
-    "9": "Quem usou IA contra quem em 2026, com quais ferramentas e quais famílias de modelo.",
-    "10": "ARTEX, Cairn e CyberStrikeAI: adversário, capacidade, infraestrutura e vítima, com evidência graduada.",
-    "11": "CRAFTY FALCON, Storm-0940 e VAPOR PANDA: saque, cadeia de suprimentos e espionagem em escala.",
-    "12": "Onde as unidades de ataque se repetem, onde as fontes calam e qual controle corta cada fronteira.",
-    "13": "Quem opera o ARTEX, o que a IA dá ao atacante e quem é a CRAFTY FALCON, com matriz de Heuer e vieses declarados.",
-    "14": "O que a coleta precisa responder, para quem, e as caçadas ligadas aos diamantes.",
-    "15": "Ativos, fronteiras de confiança e os cenários de abuso que mais se repetem em stacks de IA.",
-    "16": "Cada técnica, o que a detecta, o que já tem regra pronta e o que a testa.",
-    "17": "Hipóteses, consultas de partida e o que fazer quando uma delas confirma.",
-    "18": "Corrigir resolve o CVE da semana; reduzir exposição e privilégio resolve o próximo.",
-    "19": "Onde o harness e os guardrails seguram o agente, e como testá-los.",
-    "20": "Conter, estruturar e sustentar, com indicadores para acompanhar.",
-    "21": "As recomendações em ordem de efeito, com quem costuma conduzir cada uma.",
-    "22": "Os hábitos de quem opera, constrói, usa e analisa, e o que fazer com cada um.",
-    "23": "O que as fontes mostram na região e o que ainda não está demonstrado.",
-    "24": "Hipóteses concorrentes e previsões que podem ser conferidas em 90 dias.",
-    "25": "O que o ano mostrou, o que decide o resultado e o que ainda não se sabe.",
-    "26": "As fontes consultadas, com o endereço completo para conferência.",
-    "C": "Indicadores das ferramentas agênticas com última atividade, validade e status; expirado serve para caça, não para bloqueio.",
-    "D": "Comportamentos que continuam valendo quando o operador troca IP, fork ou user agent.",
-    "E": "Versões, notas de verificação e o material da v3.1 que a v4.0 substituiu.",
-    "F": "CVEs rejeitados, exemplos Sigma e as oportunidades do repositório artex-detections.",
+    "Sumário executivo": "A conclusão, o que decidir agora e os julgamentos-chave em ordem de impacto e confiança.",
+    "Como avaliamos: evidência, confiança e fontes": "Evidência e confiança separadas, a regra do publicador único e as notas Admiralty em duas dimensões.",
+    "Dezembro de 2026: o que entrou na base": "O que a coleta de dezembro trouxe: skills maliciosas, CVEs ligadas a IA, chaves revendidas, influência, falhas de agentes e Brasil.",
+    "Ferramentas ofensivas: um dossiê por ferramenta": "Um dossiê por ferramenta ofensiva acompanhada, separado pelo que a fonte primária mostra.",
+    "Atribuição por país": "A atribuição de país é a que o fornecedor declara, com as ressalvas que ela exige.",
+    "Panorama de ameaças 2026": "Onde a exploração de 2026 se concentrou, e a velocidade com que aconteceu.",
+    "Análise dos CVEs da tabela": "Os CVEs que importam, o que o KEV registra e o que agentes de IA já encontram.",
+    "Cronologia de incidentes de IA em 2026": "Os casos de 2026 com impacto declarado pela fonte, exploração ativa ou técnica nova.",
+    "Atores, campanhas e TTPs": "Quem usou IA contra quem em 2026, com quais ferramentas e quais famílias de modelo.",
+    "Diamond Model: as três ferramentas mais usadas": "ARTEX, Cairn e CyberStrikeAI: adversário, capacidade, infraestrutura e vítima, com evidência graduada.",
+    "Diamond Model: as três campanhas mais relevantes": "CRAFTY FALCON, Storm-0940 e VAPOR PANDA: saque, cadeia de suprimentos e espionagem em escala.",
+    "Attack path, perfis de ataque e modelagem de ameaças": "Onde as unidades de ataque se repetem, onde as fontes calam e qual controle corta cada fronteira.",
+    "Análise de hipóteses concorrentes e red team": "Quem opera o ARTEX, o que a IA dá ao atacante e quem é a CRAFTY FALCON, com matriz de Heuer e vieses declarados.",
+    "Requisitos de inteligência e pacotes de caça": "O que a coleta precisa responder, para quem, e as caçadas ligadas aos diamantes.",
+    "Threat modeling para stacks de IA": "Ativos, fronteiras de confiança e os cenários de abuso que mais se repetem em stacks de IA.",
+    "Threat detection": "Cada técnica, o que a detecta, o que já tem regra pronta e o que a testa.",
+    "Threat hunting": "Hipóteses, consultas de partida e o que fazer quando uma delas confirma.",
+    "Hardening": "Corrigir resolve o CVE da semana; reduzir exposição e privilégio resolve o próximo.",
+    "Harness e guardrails": "Onde o harness e os guardrails seguram o agente, e como testá-los.",
+    "Plano de ação priorizado": "Conter, estruturar e sustentar, com indicadores para acompanhar.",
+    "Recomendações de segurança": "As recomendações em ordem de efeito, com quem costuma conduzir cada uma.",
+    "Camada 8: fator humano": "Os hábitos de quem opera, constrói, usa e analisa, e o que fazer com cada um.",
+    "Brasil e América Latina": "O que as fontes mostram na região e o que ainda não está demonstrado.",
+    "Perspectivas": "Hipóteses concorrentes e previsões que podem ser conferidas em 90 dias.",
+    "Conclusão": "O que o ano mostrou, o que decide o resultado e o que ainda não se sabe.",
+    "Fontes e referências": "As fontes consultadas, com o endereço completo para conferência.",
+    "IOCs com ciclo de vida": "Indicadores das ferramentas agênticas com última atividade, validade e status; expirado serve para caça, não para bloqueio.",
+    "IOAs e TTPs por família": "Comportamentos que continuam valendo quando o operador troca IP, fork ou user agent.",
+    "Histórico de revisões e proveniência": "Versões, notas de verificação e o material da v3.1 que a v4.0 substituiu.",
+    "Material de apoio": "CVEs rejeitados, exemplos Sigma e as oportunidades do repositório artex-detections.",
+    "O mais quente agora": "O que foi divulgado nos dias anteriores à data de corte, gerado dos datasets: incidentes, campanhas e entradas novas no CISA KEV.",
+    "Linha do tempo de incidentes e vazamentos de 2026": "Todos os incidentes e campanhas de 2026 nos datasets, sem exercícios e artefatos de pesquisa.",
+    "CVEs documentadas": "Todas as vulnerabilidades com CVE nos datasets, conferidas em NVD, GHSA ou aviso do fornecedor.",
 }
 
 
@@ -339,19 +310,21 @@ def report_meta(md: str) -> tuple[str, str]:
 
 
 def md_sections(md: str) -> list[tuple[str, str, str]]:
-    """(number or appendix letter, title, body) for every '## N. title' and '## Apêndice X. title' heading, in order."""
-    parts = re.split(r"^## (?:(\d+)|Apêndice ([A-Z]))\.\s+(.+)$", md, flags=re.M)
-    return [(parts[k] or parts[k + 1], parts[k + 2].strip(), parts[k + 3]) for k in range(1, len(parts), 4)]
-
-
-def fm_kpis(fm: dict) -> list[tuple[str, str]]:
-    return [tuple(x.split("|", 1)) for x in fm.get("kpis", "").split(";") if "|" in x]
+    """(number, appendix letter or "", title, body) for every '## ' heading, in order: '## N. title', '## Apêndice X. title'
+    and unnumbered ones such as the generated '## O mais quente agora' (number "")."""
+    out = []
+    parts = re.split(r"^## (.+)$", md, flags=re.M)
+    for k in range(1, len(parts), 2):
+        head, body = parts[k].strip(), parts[k + 1]
+        m = re.match(r"^(?:(\d+)|Apêndice ([A-Z]))\.\s+(.+)$", head)
+        out.append((m.group(1) or m.group(2), m.group(3).strip(), body) if m else ("", head, body))
+    return out
 
 
 def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     global CUT
     out.mkdir(parents=True, exist_ok=True)
-    fm, md = brp.front_matter(REPORT.read_text(encoding="utf-8"))
+    fm, md = report_source.assemble(REPORT)  # the same text the web edition renders, generated blocks included
     version, CUT = report_meta(md)
     vul, inc, cam, rel = data("vulnerabilities"), data("incidents"), data("campaigns"), data("relationships")
     actors, tech, det, ctr, models = data("actors"), data("techniques"), data("detections"), data("controls"), data("models")
@@ -359,7 +332,7 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     src = {s["id"]: s for s in data("sources")}
     tools = {t["id"]: t["name"] for t in data("tools")}
     doc = Doc(vul)
-    K = fm_kpis(fm) or kpis(vul, inc, cam)
+    K = report_source.kpis(fm) or kpis(vul, inc, cam)
     css = (ROOT / "scripts" / "print_report.css").read_text(encoding="utf-8")
     amap_dark, act_nodes = actor_map(actors, cam, inc, rel, tools, dark=True)
     amap_light, _ = actor_map(actors, cam, inc, rel, tools, dark=False)
@@ -392,7 +365,6 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
 </section>""")
     B.append('<section class="page toc"><span class="mk">@@toc@@</span><span class="eyebrow">Sumário</span><h2 class="toc-h">O que está neste relatório</h2><ol class="tocl">@@TOCLIST@@</ol></section>')
 
-    evs = events(inc, cam, rel, src, tools)
     rule = defaultdict(list)
     for p in (ROOT / "detections").glob("*/det-ai-*"):
         rule["-".join(p.name.split("-")[:3]).upper()].append(p.parent.name)
@@ -406,15 +378,6 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
             valid[r["target"]].add(r["source"])
         elif r["relationship"] in ("uses", "demonstrates"):
             evid[r["target"]] += 1
-
-    def hot_block() -> None:
-        since = (dt.date.fromisoformat(CUT) - dt.timedelta(days=int(fm.get("hot_days", 30)))).isoformat()
-        hot = [e for e in evs if e[0][:10] >= since[:len(e[0][:10])]]
-        kev_new = sorted((v for v in vul if v.get("kev_added", "") >= since), key=lambda v: v["kev_added"], reverse=True)
-        B.append(doc.opener("shot", "—", "O mais quente agora", f"O que foi divulgado nos {fm.get('hot_days', 30)} dias até {CUT}: {len(hot)} incidentes e campanhas e {len(kev_new)} entrada(s) nova(s) no CISA KEV."))
-        B.append(doc.render("Gerado dos datasets do repositório na data de corte. Os títulos ficam em inglês, como nos registros; a fonte principal é a de maior confiabilidade, com a letra dela (A a F). \"Vazamento\" marca registros cujo resumo descreve exfiltração, roubo ou exposição de dados; \"agente de IA\" marca uso de framework ofensivo agêntico.\n\n" + ev_table(hot)))
-        if kev_new:
-            B.append(doc.render("**Entradas novas no KEV no período:** " + "; ".join(f"{v['identifiers'][0]} ({v['package']}, {v['kev_added']})" for v in kev_new) + "."))
 
     def summary(body: str) -> None:
         B.append('<div class="kpis">' + "".join(f'<div class="kpi"><b>{esc(v)}</b><span>{esc(lbl)}</span></div>' for v, lbl in K) + "</div>")
@@ -502,20 +465,12 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
             if str(r.get("reported") or r.get("date") or r.get("first_seen") or r.get("published") or "").startswith("2026"):
                 used_src.update(r.get("source_ids", []))
         rel_of = lambda s: s.get("reliability") or s.get("grade", "Z")  # noqa: E731
-        refs = sorted((src[s] for s in used_src if s in src and src[s].get("url", "").startswith("https://")), key=lambda s: (rel_of(s), s.get("publisher", ""), s["name"]))
+        refs = sorted((src[s] for s in used_src if s in src and src[s].get("url", "").startswith("https://")),
+                      key=lambda s: (rel_of(s), s.get("publisher", ""), s["name"], s["id"]))
         B.append(doc.render("### Fontes do relatório autoral\n" + body))
         B.append(doc.render("### Fontes dos registros de 2026"))
         B.append('<p class="note">Fontes que sustentam os registros de 2026 dos datasets, ordenadas pela confiabilidade (A a F) atribuída pelo papel da fonte.</p>')
         B.append('<ol class="refs">' + "".join(f'<li><span class="g {esc(rel_of(s))}">{esc(rel_of(s))}</span> <b>{esc(s.get("publisher", ""))}.</b> {esc(s["name"])}. <a href="{esc(s["url"])}">{esc(s["url"])}</a></li>' for s in refs) + "</ol>")
-
-    def appendix_ab() -> None:
-        B.append(doc.opener("sappA", "A", "Apêndice A: linha do tempo de incidentes e vazamentos de 2026", f"Todos os incidentes e campanhas de 2026 nos datasets ({len(evs)} registros), sem exercícios e artefatos de pesquisa."))
-        B.append(doc.render(ev_table(evs)))
-        B.append(doc.opener("sappB", "B", "Apêndice B: CVEs documentadas", "Todas as vulnerabilidades com CVE nos datasets, conferidas em NVD, GHSA ou aviso do fornecedor."))
-        rel_pt = {"ai-software": "software de IA", "ai-discovered": "achada por IA", "exploited-by-ai-agent": "usada por agente", "targets-ai-agents": "payload mira agente"}
-        cves = sorted((v for v in vul if any(i.startswith("CVE-") for i in v["identifiers"])), key=lambda v: (v.get("kev_added", ""), v["published"]), reverse=True)
-        B.append(doc.render("| CVE | Produto | Falha | Sev. | Corrigida | KEV | Relação com IA |\n| --- | --- | --- | --- | --- | --- | --- |\n" + "\n".join(
-            f"| {', '.join(i for i in v['identifiers'] if i.startswith('CVE-'))} | {soft(brp._cell(v['package']))} | {soft(v['name'].replace('|', '/'))} | {v.get('severity', '')} | {soft((', '.join(v.get('patched') or []) or '—').replace('|', '/'))} | {v.get('kev_added', '')} | {rel_pt.get(v.get('ai_relation', 'ai-software'))} |" for v in cves)).replace("<table", '<table class="cvet"', 1))
 
     def artex_and_glossary() -> None:
         dfm, dmd = brp.front_matter((ROOT / "reports" / "dossiers" / "artex.md").read_text(encoding="utf-8"))
@@ -526,16 +481,17 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
         B.append(doc.opener("sgloss", "H", "Apêndice H: glossário", "Os termos deste relatório, em uma linha cada."))
         B.append('<dl class="gloss">' + "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in GLOSSARY) + "</dl>")
 
-    hooks = {"1": summary, "8": timeline, "9": actors_block, "16": detection_block, "18": hardening_block, "26": sources_block}
-    hot_before = re.match(r"## (\d+)\.", fm.get("hot_before", "")) if fm.get("hot_days") else None
+    def cve_appendix(body: str) -> None:
+        # the long CVE table gets the compact print style; package names and versions wrap inside narrow columns
+        B.append(doc.render(body).replace("<table", '<table class="cvet"', 1))
+
+    hooks = {"1": summary, "8": timeline, "9": actors_block, "16": detection_block, "18": hardening_block, "26": sources_block, "B": cve_appendix}
     for num, title, body in md_sections(md):
-        if hot_before and num == hot_before.group(1):
-            hot_block()
-        if num == "C":
-            appendix_ab()
-        key = f"s{num}" if num.isdigit() else f"sapp{num}"
-        label = f"{int(num):02d}" if num.isdigit() else num
-        B.append(doc.opener(key, label, title if num.isdigit() else f"Apêndice {num}: {title}", LEADS.get(num, "")))
+        if not num and not body.strip():
+            continue
+        key = f"s{num}" if num.isdigit() else f"sapp{num}" if num else "s" + brp.slug(title)[2:]
+        label = f"{int(num):02d}" if num.isdigit() else num or "—"
+        B.append(doc.opener(key, label, title if num.isdigit() or not num else f"Apêndice {num}: {title}", LEADS.get(title, "")))
         if num == "6":
             B.append(brp.kev_chart(vul).replace('href="../#node=', 'href="https://ridd1kulusc0d3r.github.io/LLmInjection/#node='))
         if num == "25":
@@ -552,7 +508,7 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     (out / "toc-keys.json").write_text(json.dumps([k for k, _, _ in doc.toc]), encoding="utf-8")
 
     # ---------- back cover ----------
-    (out / "back.html").write_text(back_cover(css, K, CODE, version), encoding="utf-8")
+    (out / "back.html").write_text(back_cover(css, K, CODE, version, stats.get("as_of", "")), encoding="utf-8")
 
 
 def build_dossier(md_path: Path, out: Path, toc_pages: dict[str, int] | None = None) -> None:

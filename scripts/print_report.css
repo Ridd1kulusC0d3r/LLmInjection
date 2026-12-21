@@ -109,10 +109,12 @@ table{border-collapse:collapse;width:100%;font-size:8pt;line-height:1.38}
 thead th{background:var(--paper2);font:700 6.6pt "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:2.2mm 2.4mm;border-bottom:.5pt solid var(--rule)}
 td{padding:2mm 2.4mm;border-bottom:.4pt solid var(--rule2);vertical-align:top;overflow-wrap:break-word}
 td code{overflow-wrap:anywhere}
+/* seven or more columns (e.g. the hunts table once it gained a tools column): tighter cells and wrap long tokens so nothing runs past the text column */
+table:has(thead th:nth-child(7)) td,table:has(thead th:nth-child(7)) th{padding-left:1.4mm;padding-right:1.4mm}table:has(thead th:nth-child(7)) td:not(:first-child){overflow-wrap:anywhere}table:has(thead th:nth-child(7)) td:first-child{min-width:12mm}table:has(thead th:nth-child(7)) thead th{letter-spacing:.02em}table:has(thead th:nth-child(7)){font-size:7.4pt}
 tbody tr:nth-child(even) td{background:#fbfaf7}
 tr{break-inside:avoid}
 table.dated td:first-child{white-space:nowrap}
-table.cvet{font-size:7.4pt}
+table.cvet{font-size:7.4pt;table-layout:fixed}table.cvet td,table.cvet th{overflow-wrap:anywhere;padding-left:1.6mm;padding-right:1.6mm}table.cvet thead th{letter-spacing:.02em}table.cvet th:nth-child(1){width:15%}table.cvet th:nth-child(2){width:13%}table.cvet th:nth-child(3){width:23%}table.cvet th:nth-child(4){width:9%}table.cvet th:nth-child(5){width:13%}table.cvet th:nth-child(6){width:9%}table.cvet th:nth-child(7){width:9%}table.cvet th:nth-child(8){width:9%}
 .wgrade{display:inline-block;font:800 6.8pt "JetBrains Mono";border-radius:1mm;padding:.2mm 1.2mm;background:var(--paper2);color:var(--ink)}
 .wgrade.g-A{background:var(--ink);color:#fff}
 .tag{display:inline-block;font:700 6.4pt "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;padding:.4mm 1.6mm;border-radius:1mm;background:var(--paper2);color:var(--ink)}
