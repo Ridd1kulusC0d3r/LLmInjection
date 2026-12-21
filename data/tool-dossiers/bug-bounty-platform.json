@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "slug": "bug-bounty-platform",
+    "name": "Bug Bounty Platform",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "C",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/bug-bounty-platform. Sem registro na fila de pesquisa. Repositório inacessível via raw em 2026-12-21."
+  },
+  "bluf_pt": "Bug Bounty Platform é uma bancada local de bug bounty com nove agentes, controlador de escopo e aprovação do dono para requisições ativas, dirigida por modelos compatíveis com OpenAI (DeepSeek por padrão). Segundo o rastreador, o código foi publicado em 2026-12-12 com painel em russo, e o único painel visto online já rodava antes da publicação. Um envelope automático pode aprovar até 200 requisições por dia e programa. Conhecimento limitado ao rastreador; sem evidência de uso malicioso.",
+  "bluf_en": "Bug Bounty Platform is a local bug-bounty workbench with nine agents, a scope controller and owner approval for active requests, driven by OpenAI-compatible models (DeepSeek by default). Per the tracker, code was published on 2026-12-12 with a Russian panel, and the only panel seen online ran before publication. An automatic envelope can approve up to 200 requests a day per program. Knowledge limited to the tracker; no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/AlexHash847/bug-bounty-platform",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT (segundo o rastreador)",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2026-12-06 (painel visto online antes da publicação)",
+    "last_activity": "2026-12",
+    "maintainer": "AlexHash847",
+    "status": "desconhecido"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-06",
+        "event": "Data da página de login em russo servida pelo único painel visto online",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-12",
+        "event": "Código publicado; painel traduzido para inglês quatro horas depois",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "pipeline fixo: plano, recon, intel, web, código, checks, pesquisa, validação, escalonamento, triagem, relatório",
+      "cliente HTTP único com checagem de escopo e log"
+    ],
+    "models_providers": [
+      "compatíveis com OpenAI; DeepSeek por padrão"
+    ],
+    "agent_design": "pipeline de nove agentes com aprovação humana ou envelope automático",
+    "tool_surface": [
+      "requisições HTTP próprias",
+      "crt.sh, Wayback Machine, NVD"
+    ],
+    "default_ports": [
+      "8765 (modo local, loopback, sem senha)",
+      "8443 (modo servidor, senha + TOTP)"
+    ],
+    "auth_model": "Modo servidor com senha e TOTP; modo local sem senha",
+    "deployment": [
+      "executável Windows assinado com certificado autoassinado",
+      "Linux /opt ou /srv"
+    ],
+    "notes": "Verifica escopo, mas não verifica se o operador pode testar o escopo."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Sign in · Bug Bounty Platform / Вход · Bug Bounty Platform",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 a1be3bcdd4d7ac8b7a264ce6403f18ec",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "BugBountyPlatform/1.0 (authorized research; contact owner)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "parâmetro bb_probe=1 e varredura fixa de 17 caminhos comuns (.git/config, .env, actuator, swagger…)",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "cert",
+      "value": "executável assinado com CN=Bug Bounty Platform (autoassinado)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "%LOCALAPPDATA%\\BugBountyPlatform, /opt/bounty, /srv/bounty",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "exposure_notes": "O favicon confirma sozinho; título em russo ou inglês. Um único host histórico; nenhum ativo no corte. Exposição ≠ uso.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso. Painel em russo não indica nacionalidade nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Recon passivo e teste web com aprovação; varredura de caminhos sensíveis.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Painel 8443 (servidor) ou 8765 (local).",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": ""
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Enumeração passiva via crt.sh e Wayback",
+      "attack": [
+        "T1596.003",
+        "T1593"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Varredura de caminhos sensíveis",
+      "attack": [
+        "T1595.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições com UA BugBountyPlatform ou bb_probe=1 chegam ao perímetro.",
+      "data_sources": [
+        "logs web/WAF"
+      ],
+      "logic": "Casar o UA e o parâmetro; ver a varredura dos 17 caminhos na mesma origem.",
+      "existing_detections": [
+        "DET-AI-048",
+        "DET-AI-065"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Programas de bug bounty legítimos."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "A ferramenta foi usada pelo autor antes da publicação.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Painel online datado de 2026-12-06 antes do commit público de 2026-12-12.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Repositório não acessível nesta coleta",
+      "pir": "O repositório foi retirado, renomeado ou tornado privado?"
+    },
+    {
+      "gap": "Código não revisado diretamente",
+      "pir": "O envelope automático vem ativado por padrão?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "meta": {
+    "slug": "pentagi",
+    "name": "PentAGI",
+    "tool_id": "TOOL-PENTAGI",
+    "hub_id": "HUB-PENTAGI",
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "confirmada",
+    "tlp": "CLEAR",
+    "analyst_note": "Várias fontes primárias independentes (GTIG, SOCRadar, CERT-In, Arctic Wolf, Shadowserver, CCCS). Não existe DM-TOOL-PENTAGI; o diamante aqui estende HUB-PENTAGI e DM-CAMP-CRAFTY-FALCON sem contradizê-los. README e compose foram lidos como texto em 2026-12-21; nada foi executado."
+  },
+  "bluf_pt": "PentAGI é uma plataforma multiagente autônoma de pentest, em Go com UI web, da VXControl (Dubai). Roda ferramentas em sandboxes Kali via Docker e guarda memória de longo prazo em pgvector e, opcionalmente, Graphiti. É o terceiro framework agêntico mais visto em infraestrutura ofensiva pelo CCCS (cerca de 14%) e aparece em quatro operações documentadas: telecoms e integradores na Ásia (GTIG), CyberXero contra a Ucrânia (SOCRadar), CRAFTY FALCON contra o setor financeiro indiano (CERT-In) e varreduras em massa medidas pela Arctic Wolf. Defensores devem tratá-lo como ferramenta de ataque comprovada, cujos callbacks em 28000–29999 e o certificado padrão 'PentAGI CA' são os melhores pontos de caça.",
+  "bluf_en": "PentAGI is VXControl's autonomous multi-agent pentest platform (Go, web UI, Dubai). It runs tools in Kali sandboxes through Docker and keeps long-term memory in pgvector and optionally Graphiti. The CCCS ranks it third among agentic frameworks in observed offensive infrastructure (about 14%), and it appears in four documented operations: Asian telecoms and integrators (GTIG), CyberXero against Ukraine (SOCRadar), CRAFTY FALCON against Indian finance (CERT-In), and mass scanning measured by Arctic Wolf. Defenders should treat it as a proven attack tool; its 28000–29999 callbacks and default 'PentAGI CA' certificate are the best hunting hooks.",
+  "identity": {
+    "aliases": [
+      "VXControl (rótulo no painel da Shadowserver)",
+      "Penetration testing Artificial General Intelligence"
+    ],
+    "forks_variants": [
+      {
+        "name": "plataforma de orquestração customizada sobre PentAGI (GTIG)",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+          "SRC-GTIG-ARTEX-2026-10"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/vxcontrol/pentagi",
+        "kind": "repo"
+      },
+      {
+        "url": "https://pentagi.com",
+        "kind": "docs"
+      },
+      {
+        "url": "https://hub.docker.com/r/vxcontrol/pentagi",
+        "kind": "image"
+      },
+      {
+        "url": "https://hub.docker.com/r/vxcontrol/kali-linux",
+        "kind": "image"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Go",
+      "TypeScript"
+    ],
+    "first_seen": "2025-01-04",
+    "last_activity": "2026-12-08",
+    "maintainer": "vxcontrol (VXControl)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 36258,
+      "forks": 5975,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; deps.dev, 97 issues abertas; imagem vxcontrol/pentagi com ~576 mil pulls no Docker Hub"
+    },
+    "timeline": [
+      {
+        "date": "2025-01-04",
+        "event": "Repositório da imagem vxcontrol/pentagi registrado no Docker Hub",
+        "source_ids": [
+          "SRC-DOCKERHUB-VXCONTROL-PENTAGI"
+        ]
+      },
+      {
+        "date": "2026-07",
+        "event": "CyberXero integra PentAGI ao Cobalt Strike contra a Ucrânia (até 2026-10)",
+        "source_ids": [
+          "SRC-SOCRADAR-CYBERXERO"
+        ]
+      },
+      {
+        "date": "2026-08",
+        "event": "Plataforma customizada sobre PentAGI contra organizações na Ásia (até início de outubro)",
+        "source_ids": [
+          "SRC-GTIG-ARTEX-2026-10",
+          "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "event": "CERT-In CIAD-2026-0058: CRAFTY FALCON usa PentAGI com ARTEX, Cairn e CyberStrikeAI",
+        "source_ids": [
+          "SRC-CERTIN-CIAD-2026-0058"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "event": "Shadowserver vê mais de 400 instâncias expostas, depois menos de 200",
+        "source_ids": [
+          "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-21",
+        "event": "CCCS atribui ~14% da infraestrutura de ferramentas ofensivas com IA ao PentAGI",
+        "source_ids": [
+          "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Arctic Wolf publica user agent e o IP de maior volume associados ao PentAGI",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "event": "Última atualização da imagem vxcontrol/pentagi",
+        "source_ids": [
+          "SRC-DOCKERHUB-VXCONTROL-PENTAGI"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "vxcontrol/pentagi, vxcontrol/kali-linux, vxcontrol/scraper, vxcontrol/pgvector",
+        "note": "Docker Hub"
+      },
+      {
+        "kind": "plugin",
+        "name": "Langfuse, Graphiti/Neo4j, Grafana/Prometheus/OTel",
+        "note": "observabilidade e memória opcionais"
+      },
+      {
+        "kind": "package",
+        "name": "instalador interativo e ftester",
+        "note": "Linux, macOS e Windows"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Comunidade em Discord e Telegram",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-PENTAGI-REPO"
+        ]
+      },
+      {
+        "signal": "Coexiste com ARTEX no mesmo IP em parte dos hosts",
+        "where": "offensive.agency agent_pairs",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "backend Go com REST e GraphQL",
+      "frontend web",
+      "PostgreSQL com pgvector",
+      "scraper com navegador",
+      "workers Docker (Kali) por flow",
+      "Graphiti/Neo4j opcional",
+      "Langfuse, Grafana, Prometheus e OTel opcionais",
+      "verificação de atualização em update.pentagi.com"
+    ],
+    "models_providers": [
+      "OpenAI, Azure OpenAI, Anthropic, Gemini, Bedrock, DeepSeek, GLM, Kimi, Qwen, MiniMax, Mistral, xAI",
+      "gateway compatível com OpenAI, Ollama e vLLM"
+    ],
+    "agent_design": "equipe de especialistas (pesquisa, desenvolvimento, infraestrutura) com supervisão de execução, planejamento opcional e agente 'reflector' que responde no lugar do usuário",
+    "tool_surface": [
+      "20+ ferramentas (nmap, metasploit, sqlmap...) no sandbox",
+      "navegador e busca externa (Tavily, Firecrawl, Perplexity, DuckDuckGo...)",
+      "escolha automática de imagem Docker",
+      "memória de abordagens bem-sucedidas entre engajamentos"
+    ],
+    "default_ports": [
+      "8443/tcp HTTPS (UI e API)",
+      "28000–29999/tcp, dois por flow, para callbacks e reverse shells em 0.0.0.0",
+      "5432, 9443, 9187 em loopback"
+    ],
+    "auth_model": "UI com login local; credenciais padrão documentadas existem e o README manda trocá-las. API com Bearer token. OAuth GitHub e Google opcional. A UI publica em 127.0.0.1 por padrão; expor exige PENTAGI_LISTEN_IP. O certificado autoassinado padrão traz 'PentAGI CA'.",
+    "deployment": [
+      "Docker Compose com instalador",
+      "serviço principal como root com docker.sock montado",
+      "dind com TLS recomendado",
+      "multi-instância por TENANT_ID"
+    ],
+    "notes": "Elastic: o compose põe ASK_USER=false, nove prompts de papel abrem com bloco de pré-autorização e nenhuma restrição de alvo vem ativa. As portas de callback contornam ufw porque o Docker as publica direto."
+  },
+  "artefacts": [
+    {
+      "kind": "cert",
+      "value": "issuer O=PentAGI, CN=PentAGI CA; SAN pentagi.local",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "PentAGI",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 c7bf380529c43568d4bcad5e52c90c32, d2fbb03231198e21b2e866363272a3d4, bcfaddafe9133ff84ed893bb71d385a9",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8443/tcp",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-PENTAGI-REPO",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "conexão de host comprometido para 28000–29999/tcp do host PentAGI, em geral duas por engajamento",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-PENTAGI-REPO"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "BifrostBaseline/1.0",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "cada página buscada duas vezes ao mesmo tempo (conteúdo e screenshot)",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "consulta a update.pentagi.com a cada três horas",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-PENTAGI-REPO"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "vxcontrol/pentagi, vxcontrol/kali-linux, vxcontrol/scraper",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-PENTAGI-REPO",
+        "SRC-DOCKERHUB-VXCONTROL-PENTAGI"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/api/v1/swagger/index.html, /api/v1/users/",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-PENTAGI-REPO"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "PENTAGI_LISTEN_IP, DOCKER_PORTS_BASE, DOCKER_PUBLIC_IP, ASK_USER",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-PENTAGI-REPO",
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+      ]
+    }
+  ],
+  "exposure_notes": "É o fingerprint de melhor qualidade do conjunto: certificado padrão, título e três favicons fazem a maioria dos hosts 'confirmados'. A queda de mais de 400 para menos de 200 vista pela Shadowserver em novembro mostra rotação rápida; trate cada IP como perecível. Uma UI exposta em 8443 indica que o operador mudou o bind padrão de loopback. Isso não diz se ele é pentester, pesquisador ou atacante, e não mede uso: as portas de callback e os workers ficam fora do fingerprint.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "CAMPAIGN-PENTAGI-ASIA-TELECOM",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-GTIG-ARTEX-2026-10",
+          "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+        ]
+      },
+      {
+        "ref": "ACTOR-CYBERXERO",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-SOCRADAR-CYBERXERO"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-SOCRADAR-CYBERXERO"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-CERTIN-CIAD-2026-0058"
+        ]
+      },
+      {
+        "ref": "INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      }
+    ],
+    "motivations": [
+      "financeira (IAB, fraude em pagamentos)",
+      "espionagem ou acesso a telecom (não atribuída)"
+    ],
+    "sectors": [
+      "telecomunicações",
+      "integradores de sistemas",
+      "energia e utilities",
+      "bancos, NBFCs, fintechs e pagamentos",
+      "cripto"
+    ],
+    "geography": "Ásia, Índia, Ucrânia, Polônia, China e Paquistão. Cinco instâncias expostas no Brasil no rastreador, sem atividade associada. Impacto regional na América Latina não demonstrado nas fontes consultadas.",
+    "evidence_class": "incidente confirmado",
+    "summary": "A ferramenta mais versátil do conjunto em termos de operador: serve de base para plataforma própria (GTIG), complemento de enxame de agentes com Cobalt Strike (CyberXero) e peça de um kit de quatro frameworks contra pagamentos (CRAFTY FALCON). Nos honeypots da Shadowserver só dois IPs a usavam, mas um deles foi o mais ativo de todos."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Operadores sem atribuição na Ásia (GTIG); CyberXero, IAB russófono com motivação financeira (SOCRadar); CRAFTY FALCON, sem nexo publicado (CERT-In).",
+      "refs": [
+        "CAMPAIGN-PENTAGI-ASIA-TELECOM",
+        "ACTOR-CYBERXERO",
+        "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-SOCRADAR-CYBERXERO",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-CERTIN-CIAD-2026-0058",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Orquestração multiagente com execução autônoma (sem pedir confirmação), memória de abordagens entre engajamentos, varredura de CVE conhecida e caça de credenciais; integração com Cobalt Strike observada.",
+      "refs": [
+        "TOOL-PENTAGI",
+        "LLMI-T015"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-SOCRADAR-CYBERXERO",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Servidor PentAGI com 8443 e faixa de callback 28000–29999. Endereço de maior volume citado pela Arctic Wolf: 185.136.15[.]2. Hospedagem em Oracle, AWS, DigitalOcean e nuvem asiática, sem atribuição. Proxies encadeados contra aeroespacial (GTIG, outubro).",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GTIG-ARTEX-2026-10",
+          "admiralty": "A3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Telecoms e integradores na Ásia; energia e utilities na Ucrânia; NBFCs, fintechs e pagamentos na Índia; centenas de organizações tocadas em minutos por um único IP.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GTIG-ARTEX-2026-10",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-SOCRADAR-CYBERXERO",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-CERTIN-CIAD-2026-0058",
+          "admiralty": "A1"
+        },
+        {
+          "source_id": "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "socio_political": "Projeto de empresa de Dubai, declaradamente para operadores iniciantes; o GTIG descreve o efeito como baixar a barreira para campanhas complexas.",
+    "technological": "Agnóstico de modelo, inclusive local via Ollama e vLLM, o que tira o provedor do modelo do circuito de detecção."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura ampla de VPN, vSphere, Jenkins, Metabase, GeoServer e serviços de IA",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de integradores e telecoms por plataforma baseada no PentAGI",
+      "attack": [
+        "T1190",
+        "T1199"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GTIG-ARTEX-2026-10"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Caça a .env, metadados Git e login padrão do Jenkins",
+      "attack": [
+        "T1552.001",
+        "T1078.001"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Callbacks e reverse shells para a faixa 28000–29999; integração com Cobalt Strike",
+      "attack": [
+        "T1071",
+        "T1571"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-SOCRADAR-CYBERXERO"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Uso de servidores da vítima como relay para serviços de pagamento, banco ou cripto",
+      "attack": [
+        "T1090"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+      ]
+    },
+    {
+      "phase": "impact",
+      "text": "Chamadas de API de pagamento a partir da infraestrutura allowlistada da vítima",
+      "attack": [
+        "T1657"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-CERTIN-CIAD-2026-0058"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador iniciante conduz campanha de varredura e exploração em larga escala",
+        "preconditions": "VPS, chave de modelo ou modelo local",
+        "impact": "comprometimento de borda sem patch em muitas organizações",
+        "likelihood": "muito provável",
+        "confidence": "alta",
+        "mitigations": [
+          "patch de borda",
+          "rate limit e alerta de sondagem iterativa (DET-AI-049)",
+          "remover credenciais de repositório e .env expostos"
+        ]
+      },
+      {
+        "scenario": "Ator financeiro usa PentAGI como parte de kit contra APIs de pagamento",
+        "preconditions": "acesso a servidor allowlistado",
+        "impact": "fraude e transferência para laranjas",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "HUNT-004",
+          "vínculo de chamada de pagamento ao fluxo da aplicação"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Serviço como root com docker.sock: agente controla o daemon do host",
+        "stride": "E",
+        "mitigation": "dind com TLS e sem socket do host"
+      },
+      {
+        "risk": "Portas de callback em 0.0.0.0 contornam ufw",
+        "stride": "I",
+        "mitigation": "regras em DOCKER-USER ou firewall à frente"
+      },
+      {
+        "risk": "Credenciais padrão documentadas",
+        "stride": "S",
+        "mitigation": "trocar no primeiro login; não expor 8443"
+      },
+      {
+        "risk": "Reflector registra respostas do agente como mensagem humana",
+        "stride": "R",
+        "mitigation": "ASK_USER=true e trilha separada de decisões humanas"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Página ou banner do alvo injeta instruções no agente com execução autônoma",
+        "mitigation": "aprovação humana para ações destrutivas; allowlist de destinos"
+      },
+      {
+        "risk": "Código escrito pelo agente fica num repositório compartilhado entre engajamentos e pode carregar artefato envenenado",
+        "mitigation": "limpar a memória entre clientes; TENANT_ID separado"
+      },
+      {
+        "risk": "Chaves de LLM e de busca no .env do servidor",
+        "mitigation": "cofre e chaves de escopo mínimo"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um host nosso conecta a portas 28000–29999 de um servidor externo após atividade suspeita",
+      "data_sources": [
+        "firewall",
+        "NDR",
+        "EDR rede"
+      ],
+      "logic": "Saída para par de portas altas na faixa da PentAGI no mesmo destino, logo após processo de serviço web gerar shell.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Faixa genérica; exigir correlação com processo pai."
+    },
+    {
+      "hypothesis": "Tráfego com user agent BifrostBaseline/1.0 ou busca dupla simultânea de cada página",
+      "data_sources": [
+        "WAF",
+        "logs web"
+      ],
+      "logic": "Pares de requisições idênticas quase simultâneas da mesma origem em muitas URLs, ou o user agent publicado.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pré-carregamento de navegador."
+    },
+    {
+      "hypothesis": "Instância PentAGI dentro da rede",
+      "data_sources": [
+        "inventário TLS",
+        "DNS e proxy",
+        "EDR"
+      ],
+      "logic": "Certificado com emissor PentAGI CA, consultas a update.pentagi.com ou imagens vxcontrol/*.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratório aprovado."
+    },
+    {
+      "hypothesis": "Origem única toca muitos ativos nossos em minutos",
+      "data_sources": [
+        "NDR",
+        "WAF"
+      ],
+      "logic": "Contar destinos distintos por origem em janela de 15 minutos.",
+      "existing_detections": [
+        "DET-AI-049"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Scanners de pesquisa conhecidos."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "PentAGI seguirá entre os três frameworks agênticos mais vistos em infraestrutura ofensiva em 2027",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "14% do CCCS, quatro operações documentadas e imagem com centenas de milhares de pulls",
+      "source_ids": [
+        "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+        "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+        "SRC-SOCRADAR-CYBERXERO",
+        "SRC-CERTIN-CIAD-2026-0058",
+        "SRC-DOCKERHUB-VXCONTROL-PENTAGI"
+      ]
+    },
+    {
+      "statement": "Atores derivarão plataformas próprias do PentAGI, como o GTIG observou",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "licença MIT, arquitetura modular e precedente documentado",
+      "source_ids": [
+        "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+        "SRC-PENTAGI-REPO"
+      ]
+    },
+    {
+      "statement": "Os casos documentados são de um único ator",
+      "probability": "remoto",
+      "confidence": "alta",
+      "basis": "geografias, motivações e rótulos distintos por fontes independentes",
+      "source_ids": [
+        "SRC-GTIG-ARTEX-2026-10",
+        "SRC-SOCRADAR-CYBERXERO",
+        "SRC-CERTIN-CIAD-2026-0058"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Indicadores da plataforma customizada do GTIG",
+      "pir": "Que artefatos distinguem o derivado do upstream?"
+    },
+    {
+      "gap": "Bulletin CSIRT Italia e blog do NCSC citam PentAGI, mas ainda não foram lidos no original (fila)",
+      "pir": "Que CVEs e IoCs esses órgãos ligam ao PentAGI?"
+    },
+    {
+      "gap": "Relação entre Bifrost e PentAGI no user agent da Arctic Wolf",
+      "pir": "BifrostBaseline vem do código upstream, de gateway de modelo ou de derivado?"
+    },
+    {
+      "gap": "Alerta da CISA de 2026-11-30 inacessível",
+      "pir": "Quais incidentes nos EUA envolvem PentAGI?"
+    }
+  ],
+  "source_ids": [
+    "SRC-PENTAGI-REPO",
+    "SRC-DOCKERHUB-VXCONTROL-PENTAGI",
+    "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+    "SRC-GTIG-ARTEX-2026-10",
+    "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+    "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+    "SRC-SOCRADAR-CYBERXERO",
+    "SRC-CERTIN-CIAD-2026-0058",
+    "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

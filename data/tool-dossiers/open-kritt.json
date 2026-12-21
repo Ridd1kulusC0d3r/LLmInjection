@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "slug": "open-kritt",
+    "name": "open-kritt",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente de auditoria de código",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/open-kritt. Fila: RQ-OA-20261202-17."
+  },
+  "bluf_pt": "open-kritt é uma plataforma auto-hospedada em que agentes propõem e validam vulnerabilidades em código-fonte e constroem provas de conceito; não ataca sistemas em produção. Para defensores o impacto é indireto: encurta o tempo entre uma release e um exploit funcional. Portas em loopback por padrão; um console exposto guarda achados sobre o código analisado. Não há evidência de uso malicioso.",
+  "bluf_en": "open-kritt is a self-hosted platform where agents propose and validate vulnerabilities in source code and build proofs of concept; it does not attack running systems. For defenders the impact is indirect: it shortens the time from a release to a working exploit. Ports bind to loopback by default; an exposed console holds findings on the analysed code. No evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "open·kritt",
+      "kritt"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/Kritt-ai/open-kritt",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "JavaScript",
+      "Python"
+    ],
+    "first_seen": "2026-07",
+    "last_activity": "2026",
+    "maintainer": "Kritt-ai",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [],
+    "ecosystem": [],
+    "community_signals": [
+      {
+        "signal": "20 forks atualizados entre os 100 mais estrelados",
+        "where": "GitHub (via rastreador)",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "UI web",
+      "backend Node.js",
+      "PostgreSQL",
+      "executores de agentes"
+    ],
+    "models_providers": [
+      "login Codex",
+      "OpenAI",
+      "Anthropic",
+      "DeepSeek",
+      "OpenRouter",
+      "xAI"
+    ],
+    "agent_design": "agentes que propõem e validam achados em repositórios",
+    "tool_surface": [
+      "leitura de código",
+      "build de PoC em executores"
+    ],
+    "default_ports": [
+      "5173 (UI)",
+      "3002 (backend)",
+      "8090 (visão do executor)"
+    ],
+    "auth_model": "README pede manter a stack privada",
+    "deployment": [
+      "Docker Compose"
+    ],
+    "notes": "GITHUB_TOKEN opcional para repositórios privados."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "kritt",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 2df232e29387b904996ae39123f79362",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "open-kritt-executor-view (interno, não vai ao alvo)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "5173/3002/8090",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-OPEN-KRITT"
+      ]
+    }
+  ],
+  "exposure_notes": "Hosts listados foram expostos contra o padrão loopback. Nada aparece nos logs de alvos; a exposição é risco ao operador (achados e tokens).",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso. Aceleração de descoberta de falhas é o efeito relevante."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Descoberta e validação de vulnerabilidades em código com PoC.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-OPEN-KRITT",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Stack local; sem contato com alvo.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": "Sem sinal de rede no alvo; detecção só no host do operador."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Análise de código-fonte para descobrir vulnerabilidades",
+      "attack": [
+        "T1588.006"
+      ],
+      "atlas": [
+        "AML.T0016"
+      ],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Atacante audita software open source exposto e gera exploit antes do patch ser aplicado",
+        "preconditions": "Acesso ao código",
+        "impact": "Janela menor entre release e exploração",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "Inventário de versões",
+          "Patch rápido de produtos expostos",
+          "security.txt"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Console exposto vaza achados de código e GITHUB_TOKEN",
+        "stride": "I",
+        "mitigation": "Manter loopback e token de escopo mínimo"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Código analisado contém instruções que manipulam o agente ou o executor de PoC",
+        "mitigation": "Executores isolados, sem rede e sem segredos"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um console deste framework roda dentro da nossa rede ou no nosso espaço de endereços sem registro de engajamento autorizado.",
+      "data_sources": [
+        "inventário de ativos",
+        "varredura interna de títulos HTTP e favicons",
+        "EDR (processos e portas)"
+      ],
+      "logic": "Procurar os títulos e hashes de favicon listados nos artefatos e as portas padrão em hosts internos e na nossa faixa pública; cruzar com a lista de testes autorizados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team e laboratórios legítimos; validar com o dono do host antes de agir."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "open-kritt não gera sinal útil em redes de alvos.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Não interage com sistemas em execução.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-OPEN-KRITT"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Sem métricas do repositório",
+      "pir": "Adoção e frequência de releases?"
+    },
+    {
+      "gap": "Isolamento do executor de PoC não verificado",
+      "pir": "O executor roda PoC sem rede?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-REPO-OPEN-KRITT"
+  ]
+}

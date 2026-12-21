@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "slug": "heimdall",
+    "name": "Heimdall",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: agente autônomo de CTF e laboratório de segurança",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Homônimo distinto: 'Heimdall' também é um dashboard de aplicações popular em homelabs; o título sozinho gera falso positivo."
+  },
+  "bluf_pt": "Heimdall (heimdall-agent) é um framework de agente autônomo para CTF e laboratórios autorizados, com executor e observador em dois laços, que ficou no topo de rankings de CTF com IA. A versão atual não tem login e o projeto manda ligar só em 127.0.0.1:8700; uma instância pública significa console sem autenticação. Não há evidência de uso malicioso. O nome colide com um dashboard comum de homelab, então só a combinação de marcadores confirma.",
+  "bluf_en": "Heimdall (heimdall-agent) is an autonomous agent framework for CTF and authorised labs, with an executor and an observer in two loops, that ranked near the top of AI CTF leaderboards. The current version has no login and the project says to bind only to 127.0.0.1:8700; a public instance means an unauthenticated console. There is no evidence of malicious use. The name collides with a common homelab dashboard, so only the combined markers confirm.",
+  "identity": {
+    "aliases": [
+      "heimdall-agent",
+      "heimdall-desk"
+    ],
+    "forks_variants": [
+      {
+        "name": "Heimdall (dashboard de aplicações para homelab)",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/QiantangCredit/heimdall-agent",
+        "kind": "repo"
+      },
+      {
+        "url": "ghcr.io/qiantangcredit/heimdall",
+        "kind": "image"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-10-29",
+    "maintainer": "QiantangCredit (org)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-10-29",
+        "event": "Último commit visto (clone raso).",
+        "source_ids": [
+          "SRC-GH-HEIMDALL-AGENT"
+        ]
+      }
+    ],
+    "ecosystem": [],
+    "community_signals": [
+      {
+        "signal": "README declara Top 2 no desafio Agent+ da Baidu e no TSecBench da Tencent Cloud.",
+        "where": "README",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-GH-HEIMDALL-AGENT"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "plano de controle",
+      "solver (Pi e loop Claude SDK)",
+      "observador",
+      "taps de tráfego",
+      "desk React",
+      "imagem executor"
+    ],
+    "models_providers": [
+      "API compatível com Anthropic (obrigatória para o loop)",
+      "OpenAI-compatível"
+    ],
+    "agent_design": "dois laços: executor (pensamento, ação, observação) e observador que destila um mapa para a rodada seguinte",
+    "tool_surface": [
+      "CLI e skills",
+      "wordlists e base de CVE",
+      "OpenVPN dentro do contêiner"
+    ],
+    "default_ports": [
+      "8700 (desk, ligado a 127.0.0.1 por padrão)"
+    ],
+    "auth_model": "Nenhum login na versão atual (README).",
+    "deployment": [
+      "Docker Compose com imagem GHCR"
+    ],
+    "notes": "Contêiner pede NET_ADMIN e /dev/net/tun para VPN."
+  },
+  "artefacts": [
+    {
+      "kind": "cert",
+      "value": "CN heimdall-desk",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "heimdall-theme (corpo da página)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "Heimdall",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "ghcr.io/qiantangcredit/heimdall (tags latest e executor-latest)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-HEIMDALL-AGENT"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "HEIMDALL_LLM_API_KEY, HEIMDALL_LOOP_API_KEY",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-HEIMDALL-AGENT"
+      ]
+    }
+  ],
+  "exposure_notes": "Exija o certificado 'heimdall-desk' ou 'heimdall-theme'; o título 'Heimdall' sozinho pega o dashboard de homelab. Exposição em 443 contraria o padrão em loopback. Uma única instância não mede uso.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Resolução autônoma de desafios CTF web com baixo consumo de tokens.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-HEIMDALL-AGENT",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Um console em nuvem chinesa; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "TypeScript, Node.js, Docker, API compatível com Anthropic."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Exploração de aplicações web de desafio (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HEIMDALL-AGENT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador adapta o solver de CTF a alvos reais.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Desk sem login exposto dá a qualquer um o controle de tarefas e das chaves de modelo.",
+        "stride": "S",
+        "mitigation": "Manter 127.0.0.1 ou proxy com autenticação."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um console de Heimdall agent no nosso espaço de endereços ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título, favicon)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o certificado CN 'heimdall-desk' e a string 'heimdall-theme' (não o título sozinho) nos próprios ativos; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Heimdall não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; projeto orientado a CTF e benchmarks.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Qualquer instância pública deste agente está sem autenticação.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "README diz que a versão atual não tem login.",
+      "source_ids": [
+        "SRC-GH-HEIMDALL-AGENT"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Origem do certificado 'heimdall-desk'.",
+      "pir": "O certificado vem de config do projeto ou do operador?"
+    },
+    {
+      "gap": "Uso fora de CTF.",
+      "pir": "Há relato de uso contra alvos reais?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-HEIMDALL-AGENT"
+  ]
+}

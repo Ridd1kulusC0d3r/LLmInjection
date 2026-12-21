@@ -1,0 +1,383 @@
+{
+  "meta": {
+    "slug": "autocve",
+    "name": "AutoCVE",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente de auditoria de código",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README, docker-compose.prod.yml e docs/ARCHITECTURE_DESIGN.md lidos como texto; três CVEs da lista do README conferidos no CVE.org (publicados, CNA GitHub_M; o registro não credita a ferramenta). Nada executado."
+  },
+  "bluf_pt": "AutoCVE é uma plataforma web chinesa (AGPL-3.0, Python/TypeScript) em que agentes escolhem projetos open source, auditam o código, verificam a falha num sandbox e escrevem o relatório pronto para pedir CVE. Não toca alvos online, então não gera tráfego a vítimas; seu interesse para defensores é a aceleração da descoberta de vulnerabilidades em software que eles usam, já que o README alega 30 CVEs em 14 projetos numa semana. O compose de produção publica a API em todas as interfaces, monta o socket Docker e traz credenciais padrão documentadas do banco, o que torna um console exposto um risco para o próprio operador. Sem evidência de uso malicioso.",
+  "bluf_en": "AutoCVE is a Chinese web platform (AGPL-3.0, Python/TypeScript) where agents pick open-source projects, audit the code, verify the flaw in a sandbox and write a CVE-ready report. It does not touch online targets, so it generates no traffic to victims; its relevance to defenders is faster discovery of vulnerabilities in software they run, as the README claims 30 CVEs across 14 projects in a week. The production compose publishes the API on all interfaces, mounts the Docker socket and ships documented default database credentials, so an exposed console is a risk to its own operator. No evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/larlarua/AutoCVE",
+        "kind": "repo"
+      },
+      {
+        "url": "ghcr.io/larlarua/autocve-backend, autocve-frontend, autocve-sandbox (v1.0.5)",
+        "kind": "image"
+      },
+      {
+        "url": "https://github.com/larlarua/vulnerability-reports",
+        "kind": "docs"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "2026",
+    "last_activity": "",
+    "maintainer": "larlarua (GitHub)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "API do GitHub bloqueada; visibilidade não mede prevalência"
+    },
+    "timeline": [
+      {
+        "date": "2026-04-30",
+        "event": "CVE-2026-40904 (Chartbrew), um dos CVEs listados no README, publicado",
+        "source_ids": [
+          "SRC-GH-AUTOCVE"
+        ]
+      },
+      {
+        "date": "2026-08-11",
+        "event": "CVE-2026-48765 (Typebot) publicado; o registro não cita a ferramenta",
+        "source_ids": [
+          "SRC-CVEORG-CVE-2026-48765",
+          "SRC-GH-AUTOCVE"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Entra no rastreador offensive.agency (RQ-OA-20261202-02)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "autocve-backend, autocve-frontend, autocve-sandbox (GHCR)",
+        "note": "README fixa v1.0.5"
+      },
+      {
+        "kind": "skill",
+        "name": "Skills por agente",
+        "note": "configuráveis no painel"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "README lista 30 CVEs com relatórios públicos",
+        "where": "README e larlarua/vulnerability-reports",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-GH-AUTOCVE"
+        ]
+      },
+      {
+        "signal": "Histórico de IPs dominado por poucos blocos /24 de um hoster, com a mesma página",
+        "where": "offensive.agency",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "front-end React (3000)",
+      "API FastAPI (8000) com Swagger",
+      "PostgreSQL",
+      "Redis",
+      "sandbox Docker",
+      "Adminer (8080, compose de dev)",
+      "biblioteca de Skills",
+      "modelos de relatório"
+    ],
+    "models_providers": [
+      "configurável no painel ('esquemas de modelo'); provedores não listados no README"
+    ],
+    "agent_design": "Orchestrator com fluxo fixo: Recon, Scan, Triage, Finding (ReAct com FinalizeFinding) e Verification em sandbox",
+    "tool_surface": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash",
+      "PowerShell",
+      "Skill",
+      "FinalizeFinding",
+      "scanners SAST (ex.: Checkmarx opcional)"
+    ],
+    "default_ports": [
+      "3000/tcp (UI)",
+      "8000/tcp (API e /docs)"
+    ],
+    "auth_model": "Login no front-end (rota protegida). Compose de produção traz credenciais padrão documentadas do PostgreSQL e publica 8000 em todas as interfaces.",
+    "deployment": [
+      "docker compose (uma linha via curl do compose de produção)",
+      "build local"
+    ],
+    "notes": "Backend monta /var/run/docker.sock para criar sandboxes, o que dá controle do host a quem comprometer a API."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "AutoCVE",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 f20edcc49f7b035d4ff0b7dd62d67eae",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "autocve_icon.svg",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "3000/tcp e 8000/tcp",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-AUTOCVE"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/docs (Swagger da API em 8000)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-AUTOCVE"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "ghcr.io/larlarua/autocve-backend|frontend|sandbox",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AUTOCVE"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "container com montagem do socket Docker",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-AUTOCVE"
+      ]
+    }
+  ],
+  "exposure_notes": "Duas famílias (título e favicon) confirmam o host. O total histórico alto veio sobretudo de poucos blocos /24 de um único hoster servindo a mesma página, provavelmente uma instalação multi-endereço; por isso a contagem caiu sem que o uso tenha caído na mesma proporção. Console exposto mostra quem audita código, não quem ataca.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso. O impacto plausível é indireto: mais falhas descobertas e divulgadas em software open source, inclusive por quem não divulga."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado; sem evidência de uso malicioso.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Auditoria de código e verificação dinâmica em sandbox com relatório pronto para CVE.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AUTOCVE",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-CVEORG-CVE-2026-48765",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console em 3000 e API em 8000, majoritariamente em nuvens chinesas.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Não se aplica: não ataca alvos online. Projetos auditados recebem relatórios de vulnerabilidade.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Encaixa na linha do tempo de 'falhas achadas por IA'.",
+    "technological": "Sem tráfego a alvos; rastro só na máquina do operador."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Seleção de projetos open source e leitura de código-fonte.",
+      "attack": [
+        "T1592.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AUTOCVE"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Descoberta e verificação de vulnerabilidades em sandbox, gerando PoC.",
+      "attack": [
+        "T1588.006",
+        "T1587.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AUTOCVE"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa a ferramenta para achar falhas e não as divulga, explorando-as depois.",
+        "preconditions": "acesso ao código do software alvo",
+        "impact": "zero-day em software open source",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "patch rápido de advisories",
+          "SBOM e inventário de versões expostas"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "API 8000 publicada em 0.0.0.0 com socket Docker montado",
+        "stride": "E",
+        "mitigation": "bind em loopback e proxy autenticado; não montar o socket ou usar proxy filtrante"
+      },
+      {
+        "risk": "Credenciais padrão documentadas do banco no compose",
+        "stride": "S",
+        "mitigation": "trocar antes de subir"
+      },
+      {
+        "risk": "Código auditado e achados não divulgados ficam no servidor",
+        "stride": "I",
+        "mitigation": "tratar como dado sensível"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Repositório auditado traz instruções que o agente com Bash executa",
+        "mitigation": "sandbox sem rede e sem segredos; DET-AI-019"
+      },
+      {
+        "risk": "Relatório gerado exagera ou inventa falha",
+        "mitigation": "revisão humana antes de reportar"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um host interno roda AutoCVE.",
+      "data_sources": [
+        "inventário de portas",
+        "EDR"
+      ],
+      "logic": "Listener 3000 com título AutoCVE ou favicon conhecido; containers autocve-* com socket Docker montado.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Time de AppSec sancionado."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "AutoCVE não é usado para atacar alvos online.",
+      "probability": "muito provável",
+      "confidence": "alta",
+      "basis": "Arquitetura só audita código e roda verificação em sandbox local.",
+      "source_ids": [
+        "SRC-GH-AUTOCVE",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Ao menos parte dos CVEs listados no README existe e foi publicada.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Três CVEs conferidos no CVE.org; a autoria pela ferramenta não aparece no registro.",
+      "source_ids": [
+        "SRC-CVEORG-CVE-2026-48765",
+        "SRC-GH-AUTOCVE"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Taxa de falsos positivos dos relatórios",
+      "pir": "Quantos relatórios submetidos foram rejeitados pelos mantenedores?"
+    },
+    {
+      "gap": "Datas de release",
+      "pir": "Quando saíram v1.0.0 a v1.0.5?"
+    }
+  ],
+  "source_ids": [
+    "SRC-CVEORG-CVE-2026-48765",
+    "SRC-GH-AUTOCVE",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

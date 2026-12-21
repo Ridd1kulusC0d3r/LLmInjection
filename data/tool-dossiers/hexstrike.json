@@ -1,0 +1,690 @@
+{
+  "meta": {
+    "slug": "hexstrike",
+    "name": "HexStrike AI",
+    "tool_id": "TOOL-HEXSTRIKE-AI",
+    "hub_id": "HUB-OTHERS",
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "outro: servidor MCP que expõe ferramentas ofensivas a clientes LLM",
+    "dual_use": true,
+    "malicious_use_evidence": "confirmada",
+    "tlp": "CLEAR",
+    "analyst_note": "Uso malicioso confirmado por fonte única de alta qualidade (GTIG): uma intrusão de nexo chinês e experimentação por atores, incluindo o pretexto do APT31. A Check Point registrou só discussão em fórum. O código foi lido como texto em raw.githubusercontent.com em 2026-12-21; nada foi executado."
+  },
+  "bluf_pt": "HexStrike AI é um servidor MCP em Python que entrega a qualquer cliente LLM (Claude, Copilot, Cursor) cerca de 150 ferramentas ofensivas prontas. Não tem modelo próprio nem trava de escopo: o servidor Flask escuta em todas as interfaces na porta 8888, sem autenticação, e tem um endpoint que executa comandos arbitrários. O GTIG viu um ator de nexo chinês usá-lo com memória Graphiti contra alvos no Leste Asiático e viu o APT31 usar o enquadramento do próprio projeto como pretexto. Avaliamos como muito provável que continue entre os harnesses mais usados por atores de baixa e média sofisticação, porque é gratuito, popular e agnóstico de modelo.",
+  "bluf_en": "HexStrike AI is a Python MCP server that gives any LLM client about 150 ready-made offensive tools. It has no model of its own and no scope control: the Flask server listens on all interfaces on port 8888 without authentication and exposes an arbitrary command endpoint. GTIG saw a suspected PRC-nexus actor use it with Graphiti memory against East Asian targets, and saw APT31 reuse the project's own framing as a pretext. We assess it very likely to remain among the most used harnesses for low and mid-tier actors, because it is free, popular and model-agnostic.",
+  "identity": {
+    "aliases": [
+      "Hexstrike",
+      "HexStrike AI MCP Agents",
+      "hexstrike-ai"
+    ],
+    "forks_variants": [
+      {
+        "name": "NyxStrike",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "name": "HexForge AI Tools API Server",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/0x4m4/hexstrike-ai",
+        "kind": "repo"
+      },
+      {
+        "url": "https://www.hexstrike.com/",
+        "kind": "docs"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025-08",
+    "last_activity": "",
+    "maintainer": "0x4m4 (README cita OTT Cybersecurity LLC como dona)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 14501,
+      "forks": 3057,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; deps.dev, 138 issues abertas"
+    },
+    "timeline": [
+      {
+        "date": "2025-08-26",
+        "event": "Citrix divulga CVE-2025-7775/7776/8424; fóruns discutem usar o HexStrike contra NetScaler em horas",
+        "source_ids": [
+          "SRC-CHECKPOINT-HEXSTRIKE-2025"
+        ]
+      },
+      {
+        "date": "2025-09-02",
+        "event": "Check Point publica alerta sobre interesse criminoso; nenhuma intrusão confirmada",
+        "source_ids": [
+          "SRC-CHECKPOINT-HEXSTRIKE-2025"
+        ]
+      },
+      {
+        "date": "2026-02-12",
+        "event": "GTIG relata APT31 usando pretexto de 'testar o tooling Hexstrike MCP' no Gemini (atividade de Q4 2025)",
+        "source_ids": [
+          "SRC-GTIG-INTEGRATION"
+        ]
+      },
+      {
+        "date": "2026-05-11",
+        "event": "GTIG relata ator suspeito de nexo chinês usando HexStrike com Graphiti e Strix contra empresa japonesa e plataforma de segurança do Leste Asiático",
+        "source_ids": [
+          "SRC-GTIG-AI-TRACKER-2026-05"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "event": "GTIG registra experimentação com HexStrike AI por atores",
+        "source_ids": [
+          "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README anuncia v7.0 'em breve' com Docker e 250+ ferramentas; versão publicada segue 6.0",
+        "source_ids": [
+          "SRC-HEXSTRIKE-AI-REPO"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "hexstrike_mcp.py (FastMCP, ~151 ferramentas)",
+        "note": "cliente MCP que fala HTTP com o servidor"
+      },
+      {
+        "kind": "plugin",
+        "name": "NyxStrike",
+        "note": "derivado com UI React e ~200 ferramentas MCP; compose publica 8888 em todas as interfaces"
+      },
+      {
+        "kind": "skill",
+        "name": "Zazy Pentest Plugin (não localizado)",
+        "note": "post cita HexStrike MCP; repositório não achado (RQ-DOS-20261202-03)"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Discussão em fórum underground sobre uso contra NetScaler e venda de listas de alvos",
+        "where": "fóruns criminosos (via Check Point)",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-CHECKPOINT-HEXSTRIKE-2025"
+        ]
+      },
+      {
+        "signal": "Coexistência com CyberStrikeAI no mesmo IP na maioria dos hosts listados",
+        "where": "offensive.agency agent_pairs",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "hexstrike_server.py: API Flask com ~156 rotas e motor de decisão",
+      "hexstrike_mcp.py: servidor FastMCP que chama a API por HTTP",
+      "agente de navegador Selenium/Chromium",
+      "proxy mitmproxy",
+      "ferramentas externas instaladas no host (nmap, nuclei, sqlmap, hydra, netexec, prowler...)"
+    ],
+    "models_providers": [
+      "nenhum embutido; usa o modelo do cliente MCP (Claude, GPT, Copilot, qualquer cliente MCP)"
+    ],
+    "agent_design": "servidor de ferramentas; o raciocínio fica no cliente LLM. O README fala em 12+ 'agentes' internos, que são módulos de seleção de ferramenta e de parâmetros",
+    "tool_surface": [
+      "~150 ferramentas de rede, web, senha, binário, nuvem e OSINT",
+      "/api/command executa comando arbitrário com shell",
+      "gerência de processos (/api/processes/*)",
+      "análise de alvo e seleção de ferramenta (/api/intelligence/*)"
+    ],
+    "default_ports": [
+      "8888/tcp (HEXSTRIKE_PORT)"
+    ],
+    "auth_model": "Nenhuma autenticação na API. O README só recomenda 'considerar' autenticação em produção. HEXSTRIKE_HOST tem padrão 127.0.0.1, mas o servidor sobe com host fixo 0.0.0.0.",
+    "deployment": [
+      "git clone + venv + pip",
+      "ferramentas instaladas no próprio host, tipicamente Kali",
+      "cliente MCP local por stdio apontando para http://127.0.0.1:8888"
+    ],
+    "notes": "Elastic confirma escuta em 8888 em todas as interfaces e lista de fora-de-escopo nunca consultada. Qualquer instância exposta é, na prática, execução remota de comando sem autenticação para quem a achar."
+  },
+  "artefacts": [
+    {
+      "kind": "user-agent",
+      "value": "HexStrike-HTTP-Framework/1.0",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "HexStrike-BrowserAgent/1.0",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Mozilla/5.0 (Compatible Exploit)",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "hexstrikeXSSTest123 (marcador de teste XSS do agente de navegador)",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8888/tcp em 0.0.0.0",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "HexStrike (título HTML)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "HexStrike AI Tools API Server is operational (resposta de /health)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "HexForge AI Tools API Server",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": ".hexstrike_api_key",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/api/command, /api/intelligence/analyze-target, /api/processes/dashboard, /health",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "python3 hexstrike_server.py como pai de nmap, nuclei, sqlmap, hydra e similares",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "entrada 'hexstrike-ai' em claude_desktop_config.json ou .vscode/settings.json apontando para hexstrike_mcp.py",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "HEXSTRIKE_PORT, HEXSTRIKE_HOST",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    }
+  ],
+  "exposure_notes": "O rastreador junta cinco strings de banner e título; quase todos os hosts são 'prováveis' (uma família só), nenhum 'confirmado'. A porta principal no rastreador é 8080, não a 8888 do upstream, e a maioria dos IPs também roda CyberStrikeAI. Logo, parte relevante da contagem deve vir de pacotes que embutem HexStrike ou de derivados (HexForge). Uma instância listada prova exposição de uma API de comando sem autenticação; não diz quem a opera, e pode ser vítima de terceiros. Contagem de IP não é prevalência de uso.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-GTIG-AI-TRACKER-2026-05"
+        ]
+      },
+      {
+        "ref": "ACTOR-APT31",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-GTIG-INTEGRATION"
+        ]
+      },
+      {
+        "ref": "CAMPAIGN-APT31-GEMINI-VULN-ANALYSIS",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-GTIG-INTEGRATION"
+        ]
+      },
+      {
+        "ref": "atores em fóruns criminosos (sem nome)",
+        "relation": "assessed",
+        "source_ids": [
+          "SRC-CHECKPOINT-HEXSTRIKE-2025"
+        ]
+      }
+    ],
+    "motivations": [
+      "espionagem (nexo chinês)",
+      "financeira (fóruns, venda de acesso a NetScaler, não confirmada)"
+    ],
+    "sectors": [
+      "tecnologia",
+      "plataformas de cibersegurança",
+      "alvos nos EUA (APT31)"
+    ],
+    "geography": "Japão e Leste Asiático (GTIG); EUA como alvo do APT31. Impacto regional não demonstrado nas fontes consultadas para Brasil e América Latina.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "Uso confirmado pelo GTIG em uma intrusão de nexo chinês, com memória Graphiti para pivotar entre subfinder e httpx. No caso do APT31, o que foi observado é o uso do Gemini com pretexto de teste do HexStrike, não a execução do servidor. A Check Point viu só discussão e alegações em fórum. A Elastic cita observação do GTIG e da Mandiant em resposta a incidentes."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Ator suspeito de nexo chinês sem nome (GTIG). APT31 ligado pelo pretexto. Atores criminosos em fóruns, não identificados.",
+      "refs": [
+        "INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA",
+        "ACTOR-APT31"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GTIG-AI-TRACKER-2026-05",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-GTIG-INTEGRATION",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-CHECKPOINT-HEXSTRIKE-2025",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Ponte MCP para ~150 ferramentas, execução de comando arbitrário e agente de navegador. A inteligência vem do LLM do operador; o servidor não restringe alvo. Com Graphiti, ganha memória do alvo entre sessões.",
+      "refs": [
+        "TOOL-HEXSTRIKE-AI",
+        "LLMI-T015"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-HEXSTRIKE-AI-REPO",
+          "admiralty": "A1"
+        },
+        {
+          "source_id": "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-GTIG-AI-TRACKER-2026-05",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "VPS próprio ou estação Kali com o servidor em 8888; LLM comercial ou local. Nenhum indicador de rede de atacante publicado nas fontes lidas. Instâncias expostas concentram-se em hospedagem asiática, o que não indica operador.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Empresa de tecnologia japonesa e plataforma de cibersegurança do Leste Asiático; alvos nos EUA no caso APT31; dispositivos NetScaler citados em fórum.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GTIG-AI-TRACKER-2026-05",
+          "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-CHECKPOINT-HEXSTRIKE-2025",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "socio_political": "Ferramenta aberta de uma empresa de Dubai, adotada por atores estatais e criminosos sem custo. O enquadramento de 'pesquisador autorizado' do próprio README serve de pretexto contra guardrails.",
+    "technological": "MCP transforma qualquer assistente em operador de ferramentas; a separação entre cliente LLM e servidor de ferramentas tira do provedor do modelo a visão da execução."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Enumeração de subdomínios e sondagem HTTP guiadas por memória Graphiti",
+      "attack": [
+        "T1595.002",
+        "T1590"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-GTIG-AI-TRACKER-2026-05"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Varredura de NetScaler vulnerável discutida em fórum",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-CHECKPOINT-HEXSTRIKE-2025"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de aplicação exposta a partir dos achados",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-CHECKPOINT-HEXSTRIKE-2025",
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Ferramentas lançadas por shell a partir do servidor Python",
+      "attack": [
+        "T1059.004"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Força bruta e envenenamento LLMNR disponíveis como ferramentas (hydra, responder)",
+      "attack": [
+        "T1110",
+        "T1557.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Pretexto de pesquisador para obter planos de teste de um LLM",
+      "attack": [
+        "T1588.007"
+      ],
+      "atlas": [
+        "AML.T0054"
+      ],
+      "observed": true,
+      "source_ids": [
+        "SRC-GTIG-INTEGRATION"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Ator de baixa sofisticação usa um assistente comercial com HexStrike para varrer e explorar CVE recente em massa",
+        "preconditions": "CVE pública com PoC; LLM que aceita o pretexto",
+        "impact": "comprometimento rápido de borda sem patch",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "patch de borda em horas, não dias",
+          "WAF com bloqueio dos user agents do HexStrike",
+          "DET-AI-048"
+        ]
+      },
+      {
+        "scenario": "Ator estatal usa HexStrike com memória persistente para reconhecimento paciente",
+        "preconditions": "infraestrutura própria e modelo sem restrição",
+        "impact": "mapeamento detalhado de superfície e escolha de alvo",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "monitorar sondagem iterativa de uma origem",
+          "reduzir superfície exposta"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "API sem autenticação em 0.0.0.0:8888 permite execução de comando por qualquer um na rede",
+        "stride": "E",
+        "mitigation": "firewall local e proxy autenticado; nunca rodar em host com rota de entrada"
+      },
+      {
+        "risk": "Sem trilha de quem pediu cada comando",
+        "stride": "R",
+        "mitigation": "registrar cliente MCP, ferramenta, argumentos, alvo e aprovação"
+      },
+      {
+        "risk": "Lista de fora-de-escopo ignorada; agente atinge alvo não autorizado",
+        "stride": "T",
+        "mitigation": "allowlist de destino no egress"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Conteúdo hostil do alvo (página, banner) instrui o LLM a rodar comandos via /api/command",
+        "mitigation": "aprovação humana para comandos fora da lista; sandbox descartável"
+      },
+      {
+        "risk": "Instância exposta sequestrada por terceiros como relay de ataque",
+        "mitigation": "bind em loopback e autenticação"
+      },
+      {
+        "risk": "Chaves de nuvem e LLM no host do servidor",
+        "mitigation": "segredos fora do host; credenciais de curta duração"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Tráfego contra nossos sites carrega os user agents ou o marcador XSS do HexStrike",
+      "data_sources": [
+        "WAF",
+        "logs web",
+        "proxy"
+      ],
+      "logic": "Buscar os user agents HexStrike-HTTP-Framework e HexStrike-BrowserAgent e o marcador do projeto em parâmetros; agrupar por origem e janela.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pentest autorizado; confirmar com o time de red team."
+    },
+    {
+      "hypothesis": "Um host interno roda servidor HexStrike",
+      "data_sources": [
+        "EDR processo",
+        "inventário de portas",
+        "scan interno"
+      ],
+      "logic": "Processo Python hexstrike_server.py escutando em 8888 e gerando filhos nmap, nuclei, sqlmap; resposta de /health com o banner do servidor.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratório de segurança aprovado."
+    },
+    {
+      "hypothesis": "Estação de desenvolvedor registrou HexStrike como servidor MCP",
+      "data_sources": [
+        "configuração de cliente MCP",
+        "EDR arquivo"
+      ],
+      "logic": "Entrada nova com hexstrike_mcp.py em config de Claude Desktop, Cursor ou VS Code.",
+      "existing_detections": [
+        "DET-AI-007",
+        "DET-AI-025"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Uso sancionado por AppSec."
+    },
+    {
+      "hypothesis": "Nosso espaço de endereços expõe um HexStrike",
+      "data_sources": [
+        "ASM",
+        "offensive.agency",
+        "Shodan/ONYPHE"
+      ],
+      "logic": "Cruzar nossos prefixos com os fingerprints do rastreador; tratar como incidente.",
+      "existing_detections": [],
+      "new_rule_needed": false,
+      "fp_notes": "Ver HUNT-006."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Atores de baixa e média sofisticação continuarão usando HexStrike em 2027",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "código aberto popular, agnóstico de modelo, interesse criminoso e estatal documentado",
+      "source_ids": [
+        "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+        "SRC-CHECKPOINT-HEXSTRIKE-2025",
+        "SRC-DEPSDEV-PROJECT-METRICS-2026-12"
+      ]
+    },
+    {
+      "statement": "O pretexto do APT31 reaproveitou o enquadramento de exemplo do README do HexStrike",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "o README traz um exemplo de pedido como pesquisador que testa o tooling em site próprio, igual ao pretexto descrito pelo GTIG",
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO",
+        "SRC-GTIG-INTEGRATION"
+      ]
+    },
+    {
+      "statement": "Parte relevante dos hosts 'HexStrike' do rastreador são instalações de CyberStrikeAI ou derivados",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "405 pares no mesmo IP, porta principal 8080 e nenhum host confirmado",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Instâncias expostas são exploráveis por terceiros sem autenticação",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "código lido: bind 0.0.0.0, sem auth e /api/command",
+      "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO",
+        "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Datas de criação do repositório e do último commit não verificadas (GitHub web bloqueado)",
+      "pir": "Quando o repositório foi criado e qual o último release?"
+    },
+    {
+      "gap": "Origem dos fingerprints .hexstrike_api_key e HexForge",
+      "pir": "Qual fork ou pacote adiciona chave de API e o nome HexForge?"
+    },
+    {
+      "gap": "Relação técnica entre CyberStrikeAI e HexStrike nos hosts coexistentes",
+      "pir": "CyberStrikeAI embute ou instala HexStrike por padrão?"
+    },
+    {
+      "gap": "Alerta da CISA de 2026-11-30 inacessível (HTTP 403)",
+      "pir": "Quais incidentes nos EUA a CISA atribui ao HexStrike?"
+    }
+  ],
+  "source_ids": [
+    "SRC-HEXSTRIKE-AI-REPO",
+    "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+    "SRC-CHECKPOINT-HEXSTRIKE-2025",
+    "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+    "SRC-GTIG-AI-TRACKER-2026-05",
+    "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+    "SRC-GTIG-INTEGRATION",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

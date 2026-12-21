@@ -1,0 +1,440 @@
+{
+  "meta": {
+    "slug": "wormxgpt",
+    "name": "WormXGPT",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: terminal LLM multiprovedor com a marca 'WormGPT' (wrapper, não um modelo próprio)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/wormxgpt. Fila: RQ-OA-20261202-04. Contatos de aluguel do README omitidos de propósito."
+  },
+  "bluf_pt": "WormXGPT (gaur-avvv/wormxgpt) é um terminal web em React e um agente CLI sobre dezenas de provedores de LLM comerciais, gratuitos e locais, com servidor MCP próprio e catálogo de servidores MCP remotos. Usa a marca 'WormGPT' e se descreve como 'sem limites, sem filtros', com oferta de aluguel por mensageiros, mas não é o serviço criminoso WormGPT (2023) nem o WormGPT 4 descrito pela Unit 42: não há modelo próprio, e nenhuma fonte liga os dois. O nome sozinho não prova intenção; o risco é de marketing para usuários que buscam acesso sem salvaguardas e de recursos de 'apagamento sem rastro'. Não há evidência de uso malicioso.",
+  "bluf_en": "WormXGPT (gaur-avvv/wormxgpt) is a React web terminal and CLI agent over dozens of commercial, free and local LLM providers, with its own MCP server and a remote MCP catalogue. It uses the 'WormGPT' brand, calls itself 'no limits, no filters' and offers rental through messengers, but it is not the 2023 criminal WormGPT service nor the WormGPT 4 Unit 42 described: it has no model of its own and no source links them. The name alone does not prove intent; the risk is marketing to users seeking guardrail-free access, plus 'zero-trace' deletion features. No evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "WormGPT Red Terminal",
+      "WormGPT Terminal"
+    ],
+    "forks_variants": [
+      {
+        "name": "WormGPT (serviço criminoso de 2023, GPT-J)",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-UNIT42-MALICIOUS-LLMS-2025"
+        ]
+      },
+      {
+        "name": "WormGPT 4 (assinatura via site e Telegram, 2025)",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-UNIT42-MALICIOUS-LLMS-2025"
+        ]
+      },
+      {
+        "name": "keanu-WormGPT (Grok) e xzin0vich-WormGPT (Mixtral)",
+        "relation": "homônimo distinto",
+        "source_ids": []
+      },
+      {
+        "name": "persona 'WormGPT' em prompt de afiliados INC/The Gentlemen",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-SOCRADAR-INC-GENTLEMEN-AI"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/gaur-avvv/wormxgpt",
+        "kind": "repo"
+      },
+      {
+        "url": "https://www.npmjs.com/package/wormxgpt",
+        "kind": "package"
+      }
+    ],
+    "license": "divergente: README diz AGPL-3.0; rastreador registra Apache-2.0",
+    "language": [
+      "TypeScript"
+    ],
+    "first_seen": "2026-01",
+    "last_activity": "2026-12-02 (pacote npm despublicado)",
+    "maintainer": "gaur-avvv",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2026-01-01",
+        "event": "Primeira release segundo o rastreador (mês aproximado)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-06-30",
+        "event": "Pacote npm wormxgpt 3.0.0 publicado",
+        "source_ids": [
+          "SRC-NPM-WORMXGPT"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Pacote npm wormxgpt 3.0.0 despublicado; mesmo dia da entrada na fila de pesquisa",
+        "source_ids": [
+          "SRC-NPM-WORMXGPT"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "npm wormxgpt (despublicado)",
+        "note": "README ainda instrui uso via npx"
+      },
+      {
+        "kind": "mcp",
+        "name": "servidor MCP local (porta 3002) e catálogo de ~100 servidores MCP remotos",
+        "note": "botão para armar todas as ferramentas sem auth"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Oferta de aluguel por Telegram, Discord e Signal no README",
+        "where": "README",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-REPO-WORMXGPT"
+        ]
+      },
+      {
+        "signal": "Descrição 'No limits. No filters. No restrictions'",
+        "where": "descrição do repositório (via rastreador)",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "signal": "Muitos sites e repositórios sem relação reusam o nome WormGPT",
+        "where": "rastreador",
+        "weight": "forte",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "terminal web React/Vite",
+      "agente CLI",
+      "servidor MCP local",
+      "catálogo de MCP remotos",
+      "armazenamento local ligado a fingerprint do dispositivo (IndexedDB)"
+    ],
+    "models_providers": [
+      "77+ provedores segundo o README: Gemini, Claude, OpenAI, DeepSeek, Groq, Mistral, Cerebras, provedores 'sem chave', runtimes locais (Ollama, LM Studio, vLLM)"
+    ],
+    "agent_design": "agente único com chamadas de ferramenta e fallback entre provedores",
+    "tool_surface": [
+      "150+ ferramentas nativas (segundo o README)",
+      "MCP remotos de busca, OSINT, execução de código e scraping"
+    ],
+    "default_ports": [
+      "3000 e 3005 (terminal web)",
+      "3002 (servidor MCP)"
+    ],
+    "auth_model": "Chaves de API guardadas no navegador; sem autenticação de servidor documentada",
+    "deployment": [
+      "npm/Vite",
+      "npx (pacote despublicado)"
+    ],
+    "notes": "Recursos de 'zero-trace deletion' e identidade por fingerprint de hardware; ferramental ofensivo não revisado a fundo."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "WormGPT Red Terminal / WormGPT Terminal",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 5be0a3173f6fc54a7862dda9fe1d223f",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "WormGPT-Agent; WormGPT-Security-Agent/1.0; WormGPT-SecurityAudit",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "IndexedDB wormgpt_v1; identificador DARK-PRIME-X",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-REPO-WORMXGPT"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "3000/3005/3002",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-WORMXGPT"
+      ]
+    }
+  ],
+  "exposure_notes": "O nome WormGPT é usado por muitos sites sem relação: o rastreador só lista hosts com título E favicon deste repositório. Mesmo assim, um host listado não é um serviço criminoso nem prova cliente pagante. Contagens não medem prevalência.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [
+      "comercial (aluguel do terminal, segundo o README)"
+    ],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Projeto que surfa a marca WormGPT. Os relatos de fornecedores (Unit 42, Cato CTRL, SOCRadar) tratam de outros produtos ou de uma persona em prompt; nenhum cita este repositório. Sem evidência de uso malicioso."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. O mantenedor oferece aluguel; isso não mostra clientes nem uso criminoso.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-WORMXGPT",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Acesso unificado a muitos LLMs com prompt de sistema editável, ferramentas e MCP; não remove salvaguardas dos modelos por si.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-WORMXGPT",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Terminal web em 3000/3005, MCP em 3002; provedores de LLM de terceiros e MCP remotos.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ecossistema de 'dark LLMs' vendidos por assinatura (WormGPT 4 a partir de 2025) dá valor de marca ao nome; clones são frequentemente wrappers de modelos comerciais com jailbreak.",
+    "technological": "Wrapper sobre APIs de terceiros: a moderação dos provedores continua sendo a principal barreira."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Requisições web e OSINT via ferramentas e MCP",
+      "attack": [
+        "T1593",
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Execução de ferramentas pelo agente",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [
+        "AML.T0053"
+      ],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "impact",
+      "text": "Prompt de sistema substituível para contornar recusas dos modelos",
+      "attack": [],
+      "atlas": [
+        "AML.T0054"
+      ],
+      "observed": false,
+      "source_ids": [
+        "SRC-REPO-WORMXGPT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Usuário de baixa habilidade aluga o terminal para gerar phishing ou código malicioso via modelos com prompt de jailbreak",
+        "preconditions": "Provedores que aceitem o prompt",
+        "impact": "Ganho marginal; depende do modelo de terceiros",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Moderação dos provedores",
+          "Treinamento antiphishing"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Chaves de API no navegador e MCP remotos sem auth expõem dados a terceiros",
+        "stride": "I",
+        "mitigation": "Não usar com chaves corporativas"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      },
+      {
+        "risk": "Catálogo de ~100 MCP remotos de terceiros pode devolver instruções maliciosas",
+        "mitigation": "Desarmar MCP remotos não revisados"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições com UA começando por WormGPT- chegam aos nossos servidores.",
+      "data_sources": [
+        "logs web/WAF"
+      ],
+      "logic": "Casar o prefixo de UA; agrupar por origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Auditoria planejada com a ferramenta."
+    },
+    {
+      "hypothesis": "Estações corporativas rodam o terminal ou falam com muitos provedores de LLM a partir do navegador.",
+      "data_sources": [
+        "proxy",
+        "EDR"
+      ],
+      "logic": "Procurar acesso local a 3000/3005/3002 com título WormGPT e saída para muitos domínios de API de LLM.",
+      "existing_detections": [
+        "DET-AI-043"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Ferramentas legítimas multiprovedor."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "WormXGPT não é o mesmo produto que o WormGPT criminoso de 2023 nem o WormGPT 4.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "Arquitetura de wrapper multiprovedor; nenhuma fonte de fornecedor cita o repositório.",
+      "source_ids": [
+        "SRC-REPO-WORMXGPT",
+        "SRC-UNIT42-MALICIOUS-LLMS-2025"
+      ]
+    },
+    {
+      "statement": "O projeto é comercializado para usuários que buscam acesso a LLMs sem salvaguardas.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Descrição 'sem filtros', marca WormGPT e oferta de aluguel.",
+      "source_ids": [
+        "SRC-REPO-WORMXGPT",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Há uso criminoso documentado deste repositório.",
+      "probability": "improvável",
+      "confidence": "baixa",
+      "basis": "Nenhum relato encontrado.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Motivo da despublicação do pacote npm em 2026-12-02",
+      "pir": "Foi remoção pelo autor ou pela npm por política?"
+    },
+    {
+      "gap": "Ferramental ofensivo e prompts embutidos não revisados",
+      "pir": "O código traz prompts de jailbreak ou ferramentas ofensivas além de recon?"
+    },
+    {
+      "gap": "Divergência de licença",
+      "pir": "Qual licença vale no arquivo LICENSE?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-REPO-WORMXGPT",
+    "SRC-NPM-WORMXGPT",
+    "SRC-UNIT42-MALICIOUS-LLMS-2025",
+    "SRC-SOCRADAR-INC-GENTLEMEN-AI"
+  ]
+}

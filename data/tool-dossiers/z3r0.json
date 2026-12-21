@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "slug": "z3r0",
+    "name": "Z3r0",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "Z3r0 é uma bancada de red team com IA (React sobre FastAPI) em que um agente líder distribui trabalho a especialistas que rodam ferramentas em sandboxes Docker com egresso controlado. Importa porque o prompt do projeto trata pedidos como autorizados e o tráfego contra o alvo não carrega marca própria. Não há evidência de uso malicioso. Julgamento: o risco observável é o console exposto, não campanhas.",
+  "bluf_en": "Z3r0 is an AI red-team workbench (React on FastAPI) where a lead agent hands work to specialists running tools in Docker sandboxes with managed egress. It matters because the project prompt treats requests as authorised and target traffic carries no marker of its own. There is no evidence of malicious use. Judgement: the observable risk is the exposed console, not campaigns.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/yv1ing/Z3r0",
+        "kind": "repo"
+      },
+      {
+        "url": "https://yv1ing.github.io/Z3r0/en/",
+        "kind": "docs"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-09-04",
+    "maintainer": "yv1ing (handle)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-09-04",
+        "event": "Último commit visto (clone raso).",
+        "source_ids": [
+          "SRC-GH-Z3R0"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Perfil do rastreador lido; entra em RQ-OA-20261202-11.",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "SRC-SGITF-AI-AGENTS"
+        ]
+      }
+    ],
+    "ecosystem": [],
+    "community_signals": [
+      {
+        "signal": "Agradece à comunidade Linux.do no README.",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-GH-Z3R0"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "workbench React",
+      "FastAPI (REST e WebSocket)",
+      "runtime de sessões multiagente",
+      "LightRAG",
+      "PostgreSQL",
+      "hosts Docker gerenciados",
+      "proxy de controle de sandbox",
+      "proxy de egresso"
+    ],
+    "models_providers": [
+      "não especificado no README"
+    ],
+    "agent_design": "líder e especialistas (planner/worker) com grafo de sessão",
+    "tool_surface": [
+      "shell e arquivos na sandbox",
+      "noVNC",
+      "nmap, httpx, navegador, Ghidra, JADX, Tor (segundo o rastreador)",
+      "integração opcional com FOFA"
+    ],
+    "default_ports": [
+      "8000 (config de exemplo em 0.0.0.0, segundo a fila)",
+      "8118 (proxy de egresso dentro do contêiner)"
+    ],
+    "auth_model": "Gestão de usuários no plano de controle; detalhes não lidos.",
+    "deployment": [
+      "Docker"
+    ],
+    "notes": "Egresso por modo direto, HTTP, HTTPS ou SOCKS5 definido pela plataforma."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Z3r0 Console",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 0f2b5d1d65422072b373cbc3e720dd80",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8000/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "proxy local 127.0.0.1:8118 nas variáveis de proxy do contêiner",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-Z3R0"
+      ]
+    }
+  ],
+  "exposure_notes": "Título e favicon são específicos. Uma instância usa porta não padrão. Contagens são pequenas e não medem uso; o egresso pode sair de outros endereços.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Orquestração multiagente com sandboxes, navegador, engenharia reversa e saída por Tor ou SOCKS5.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-Z3R0",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-SGITF-AI-AGENTS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Consoles em VPS de vários provedores; egresso configurável oculta a origem real dos testes.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "FastAPI, React, PostgreSQL, Docker, LightRAG."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento ativo por especialistas (capacidade documentada).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-Z3R0",
+        "SRC-SGITF-AI-AGENTS"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Egresso por proxy ou Tor para mascarar origem (capacidade documentada).",
+      "attack": [
+        "T1090"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-Z3R0",
+        "SRC-SGITF-AI-AGENTS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Z3r0 para reconhecimento e exploração web automatizados, com egresso por proxy ou Tor.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Prompt que presume autorização remove a última barreira contra alvos fora de escopo.",
+        "mitigation": "Allowlist no proxy de egresso, não no prompt."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um console de Z3r0 no nosso espaço de endereços ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título, favicon)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o título 'Z3r0 Console' e o favicon conhecido nos próprios ativos; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Z3r0 não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato de uso; só perfil do rastreador e o próprio repositório.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Provedores de LLM suportados.",
+      "pir": "Quais modelos e provedores o Z3r0 aceita por padrão?"
+    },
+    {
+      "gap": "Autenticação do console exposto.",
+      "pir": "O console exige login por padrão e há credencial inicial?"
+    },
+    {
+      "gap": "Atividade após 2026-09.",
+      "pir": "O projeto segue mantido ou foi abandonado?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-Z3R0",
+    "SRC-SGITF-AI-AGENTS"
+  ]
+}

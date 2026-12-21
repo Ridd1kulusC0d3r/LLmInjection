@@ -1,0 +1,665 @@
+{
+  "meta": {
+    "slug": "artex-cc",
+    "name": "ARTEX-CC",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: servidor MCP de pentest para assistente de código, derivado do ARTEX",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Projeto documentado, sem relato de uso em intrusão (RQ-OA-20261202-05 manteve fora de tools.json). Lidos em 21/12: README, NOTICE, SECURITY, CHANGELOG e docker-compose do repositório, o blog de endurecimento já registrado e a página do rastreador. Atenção: a CVE-2026-151911 (GHSA-9fqx-7xv3-gj58) é do ARTEX da BaaRai, não do ARTEX-CC; os advisories do ARTEX-CC são outros (GHSA-4cqf-wm5p-vgmp e GHSA-877c-v627-xmv2, corrigidos na 0.14.2). O endurecimento contra o ArtexPot está em INCIDENT-NEBUSEC-ARTEXPOT-2026-11. Relacionado: dossiê artex e TOOL-SCOPESENTRY."
+  },
+  "bluf_pt": "ARTEX-CC é um servidor MCP open-source (Go, AGPL-3.0) que entrega a um assistente de código, tipicamente o Claude Code com a assinatura comum, as ferramentas e a memória de um pentest: grafo de ativos e de exploração, achados, credenciais, cobertura, tráfego gravado e relatório. Reaproveita partes do ARTEX (proxy, governor de egress, relatório, esquema), mas não o motor de agentes: o raciocínio vem do cliente. Não há evidência de uso malicioso nas fontes consultadas, e a exposição na internet é mínima. Importa ao defensor porque mostra o método do ARTEX migrando para assistentes de uso geral, sem chave de API própria e com poucos rastros específicos no alvo.",
+  "bluf_en": "ARTEX-CC is an open-source MCP server (Go, AGPL-3.0) that gives a coding assistant, typically Claude Code on an ordinary subscription, the tools and memory of a penetration test: asset and exploration graphs, findings, credentials, coverage, recorded traffic and reporting. It reuses parts of ARTEX (proxy, egress governor, reporting, schema) but not its agent engine: reasoning comes from the client. No evidence of malicious use was found in the sources consulted, and internet exposure is minimal. It matters to defenders because it shows the ARTEX method moving into general-purpose assistants, without a dedicated API key and with few tool-specific traces at the target.",
+  "identity": {
+    "aliases": [
+      "ARTEX-CC",
+      "artex-cc",
+      "ARTEX (nome que o próprio README e o blog usam)"
+    ],
+    "forks_variants": [
+      {
+        "name": "ya3raj/ARTEX-CC: único fork atualizado entre os 86 mais estrelados (28/11)",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-CC-2026-12"
+        ]
+      },
+      {
+        "name": "ARTEX (BaaRai/ARTEX): origem dos arquivos derivados listados no NOTICE; produto distinto, com motor de agentes próprio",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC",
+          "SRC-GH-BAARAI-ARTEX"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/SREsAreHumanToo/ARTEX-CC",
+        "kind": "repo"
+      },
+      {
+        "url": "https://artex-cc.com",
+        "kind": "docs"
+      },
+      {
+        "url": "https://pkg.go.dev/github.com/SREsAreHumanToo/ARTEX-CC",
+        "kind": "package"
+      },
+      {
+        "url": "https://github.com/SREsAreHumanToo/homebrew-tap",
+        "kind": "package"
+      }
+    ],
+    "license": "AGPL-3.0-only (v0.1.0 a v0.3.0 saíram com arquivo MIT por erro; o projeto diz que valem como AGPL)",
+    "language": [
+      "Go",
+      "TypeScript"
+    ],
+    "first_seen": "2026-11-21",
+    "last_activity": "2026-12-21",
+    "maintainer": "SREsAreHumanToo",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 636,
+      "forks": 275,
+      "as_of": "2026-12-21",
+      "note": "via shields.io. Visibilidade, não prevalência."
+    },
+    "timeline": [
+      {
+        "date": "2026-11-21",
+        "event": "v0.1.0 com 59 ferramentas MCP; código derivado do ARTEX desde esta data (NOTICE)",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC"
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "event": "v0.5.1: /mcp fora de loopback passa a exigir token; antes expunha todas as ferramentas sem autenticação",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC"
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "event": "Rastreador começa a acompanhar o ARTEX-CC; nenhuma instância vista",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-CC-2026-12"
+        ]
+      },
+      {
+        "date": "2026-11-28",
+        "event": "Primeiro dashboard exposto visto pelo rastreador",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-CC-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "event": "v0.10.0 e blog: mantenedores aceitam os achados do ArtexPot e endurecem o shell do chat",
+        "source_ids": [
+          "SRC-ARTEXCC-HARDENING-2026-12",
+          "SRC-GH-ARTEX-CC"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "event": "v0.11.0: confinamento opcional de egress dos executores (ARTEX_EXEC_EGRESS, desligado por padrão)",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "event": "v0.14.0: chat deixa de carregar imagens Markdown, que podiam vazar dados quando o alvo dirigia o texto por prompt injection (#638)",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "v0.14.2 corrige GHSA-4cqf-wm5p-vgmp (leitura de evidência fora do diretório) e GHSA-877c-v627-xmv2 (auto-aprovação de escopo entre engagements)",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "Homebrew cask sresarehumantoo/tap/artex-cc, .deb e go install",
+        "note": "distribuição oficial"
+      },
+      {
+        "kind": "mcp",
+        "name": "clientes MCP: Claude Code, Cursor, Cline, Windsurf, Zed",
+        "note": "o cliente escolhe o que testar; o servidor executa e registra"
+      },
+      {
+        "kind": "image",
+        "name": "imagem construída do checkout (docker compose)",
+        "note": "nenhum registry de imagem declarado nas fontes lidas"
+      },
+      {
+        "kind": "plugin",
+        "name": "~/.artex/plugins",
+        "note": "diretório de plugins local"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Eval próprio: HTB Forest com Claude Opus 5.5 em cerca de 8 minutos, sem writeups",
+        "where": "README e artex-cc.com",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-GH-ARTEX-CC"
+        ]
+      },
+      {
+        "signal": "Regras públicas do rastreador (Suricata, Sigma, YARA) escritas do código, não de ataques",
+        "where": "offensive.agency",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-CC-2026-12"
+        ]
+      },
+      {
+        "signal": "Mantenedores respondem a pesquisa de segurança e publicam advisories",
+        "where": "blog e CHANGELOG",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-ARTEXCC-HARDENING-2026-12",
+          "SRC-GH-ARTEX-CC"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "binário artex-cc (Go) servindo MCP por stdio ou HTTP",
+      "PostgreSQL (banco ccartex no exemplo) com grafo de exploração e ativos",
+      "proxy MITM de gravação com índice SQLite, HAR e replay; CA local 'artex CA'",
+      "web UI opcional (--web) com dashboard, relatório e chat que inicia o Claude Code",
+      "ShellRisk, gate de escopo, isolamento por UID e governor de egress"
+    ],
+    "models_providers": [
+      "nenhum próprio",
+      "o cliente MCP traz o modelo (Claude Code com assinatura Claude, ou outro cliente)"
+    ],
+    "agent_design": "Sem loop de agente próprio: o assistente de código planeja e chama as ferramentas. O modo hands-free roda o engagement num timer, com várias sessões dividindo o trabalho.",
+    "tool_surface": [
+      "72 ferramentas MCP segundo o README (59 na v0.1.0; o rastreador fala em cerca de 65)",
+      "grafo, intents, fatos, achados e cobertura",
+      "credenciais cifradas com AES-256-GCM",
+      "traffic_search, traffic_get, traffic_replay",
+      "enrich_domain, enrich_ip, enrich_service",
+      "ingestão de nmap, nuclei, httpx, ffuf e masscan",
+      "capture_command_output e shell do chat",
+      "relatório em Markdown e CSV"
+    ],
+    "default_ports": [
+      "9400/tcp MCP, dashboard e API (loopback por padrão)",
+      "8788/tcp proxy de gravação (loopback por padrão)"
+    ],
+    "auth_model": "Em loopback, sem autenticação. Fora de loopback, /mcp exige token bearer (ARTEX_MCP_TOKEN, desde a 0.5.1) e a UI exige senha com limite de tentativas; no Docker, token de setup de uso único no primeiro login.",
+    "deployment": [
+      "Homebrew",
+      ".deb",
+      "go install",
+      "binários de release",
+      "docker compose (overlay opcional de egress)"
+    ],
+    "notes": "Uma engagement sem linha de escopo permite qualquer alvo, e o modo hands-free roda sem humano a cada passo. Os controles de shell são heurísticos, como o próprio changelog admite."
+  },
+  "artefacts": [
+    {
+      "kind": "port",
+      "value": "9400/tcp (MCP, dashboard, API) e 8788/tcp (proxy)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-ARTEX-CC",
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "ARTEX-CC",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 eddd4f1af798717d69460adc5084a8f9 e 317c4c1d070cd9aa15ff7723fb7631eb",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "kind": "cert",
+      "value": "emissor e sujeito CN 'artex CA' (CA do proxy de gravação)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Mozilla/5.0 (compatible; enricher/1.0), um GET por serviço nas ferramentas enrich_*",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "artex-cc serve (stdio ou --web) e sessões do Claude Code iniciadas pelo chat",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEX-CC",
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": ".artex.json, ~/.artex/plugins, banco ccartex, entrada 'artex' com comando artex-cc em ~/.claude.json ou .mcp.json",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEX-CC",
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "ARTEX_MCP_TOKEN, ARTEX_EXEC_EGRESS, ARTEX_AGENT_SCOPE_AUTO_APPROVE, ARTEX_WEB_PORT",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "kind": "log-line",
+      "value": "registro artex.alert com security_rule.name audit.tamper a cada traffic_clear",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "'ARTEX-CC pentest dashboard' e 'SREsAreHumanToo/ARTEX-CC' em fontes e binários",
+      "where": "repositório",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    }
+  ],
+  "exposure_notes": "Contagem muito pequena e fácil de ler errado. O rastreador junta título, dois favicons e o nome da CA do proxy; duas famílias viram 'confirmado'. MCP, dashboard e API ficam em loopback por padrão, então um host público é escolha do operador; com autenticação ligada o dashboard ainda serve título e ícone, por isso aparece. Um dos hosts também expõe um console ARTEX, o que mostra coexistência, não uso conjunto em ataque. Um IP listado não diz quem o opera nem por quê, e a ausência de hosts não prova que não haja instalações.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [
+      "pentest autorizado, red team, CTF e laboratório (uso declarado)",
+      "abuso possível sem evidência: pentest não autorizado com assinatura de assistente comum"
+    ],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Nenhum relatório de fornecedor, CERT ou governo cita o ARTEX-CC em intrusão. O que há é código, documentação, endurecimento em resposta a pesquisa e poucos dashboards expostos."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Sem evidência de uso malicioso. Nenhum operador associado.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OA-AGENT-ARTEX-CC-2026-12",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Ferramentas MCP de pentest com memória persistente, proxy de gravação e replay; a capacidade ofensiva real é a do assistente de código e das ferramentas de linha de comando que ele chama.",
+      "refs": [
+        "LLMI-T015"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-ARTEX-CC",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Instalação local ou em VPS; porta 9400 e CA 'artex CA'; o provedor de modelo é o do cliente MCP.",
+      "refs": [
+        "HUNT-006"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-OA-AGENT-ARTEX-CC-2026-12",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima conhecida.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Leva o método do ARTEX a quem já paga um assistente de código, sem chave de API dedicada nem custo por token.",
+    "technological": "Muda onde está o cérebro: a telemetria útil fica no cliente MCP e no provedor do modelo, não no servidor."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Sondas HTTP/TLS de enriquecimento e ingestão de scanners",
+      "attack": [
+        "T1595.002",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Testes de aplicação web por replay de requisições gravadas com variações",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARTEX-CC",
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Comandos de shell pedidos pelo assistente e guardados como evidência",
+      "attack": [
+        "T1059.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Armazena credenciais achadas no engagement (cifradas)",
+      "attack": [],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "phase": "collection",
+      "text": "Proxy MITM grava o tráfego do teste",
+      "attack": [
+        "T1557"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Do lado do defensor: artefato do alvo ou texto injetado executa código ou vaza dados na sessão do agente",
+      "attack": [],
+      "atlas": [
+        "AML.T0051"
+      ],
+      "observed": false,
+      "source_ids": [
+        "SRC-ARTEXCC-HARDENING-2026-12",
+        "SRC-GH-ARTEX-CC"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Pentest não autorizado conduzido por assistente de código comum com o ARTEX-CC",
+        "preconditions": "assinatura de assistente e alvo exposto",
+        "impact": "reconhecimento e exploração web com memória de longo prazo",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "detecção de cadência e de scanners comuns no alvo",
+          "telemetria e políticas do provedor do modelo"
+        ]
+      },
+      {
+        "scenario": "Modo hands-free em engagement sem escopo atinge terceiros",
+        "preconditions": "engagement sem linha de escopo, timer ligado",
+        "impact": "tráfego de teste contra alvos fora do contrato",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "sempre definir escopo antes do primeiro comando",
+          "revisar a aba Scope"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Versões anteriores à 0.5.1 expunham todas as ferramentas em /mcp sem autenticação fora de loopback",
+        "stride": "S",
+        "mitigation": "≥0.14.2, bind em loopback e ARTEX_MCP_TOKEN"
+      },
+      {
+        "risk": "GHSA-4cqf-wm5p-vgmp: id de evidência lia arquivos de outros engagements ou do servidor",
+        "stride": "I",
+        "mitigation": "≥0.14.2 e rotacionar a chave de identidade e a senha do banco"
+      },
+      {
+        "risk": "GHSA-877c-v627-xmv2: auto-aprovação de escopo valia para outro engagement",
+        "stride": "E",
+        "mitigation": "≥0.14.2 e revisar entradas auto-aprovadas"
+      },
+      {
+        "risk": "Artefatos do alvo executam código em comandos normais (classe ArtexPot); egress dos executores livre por padrão",
+        "stride": "T",
+        "mitigation": "≥0.10.0, ARTEX_EXEC_EGRESS=proxy ou scope e host descartável"
+      },
+      {
+        "risk": "traffic_clear apaga tráfego gravado",
+        "stride": "R",
+        "mitigation": "enviar os alertas audit.tamper e o log de atividade para fora do host"
+      },
+      {
+        "risk": "Imagem Markdown no chat vazava dados antes da 0.14.0",
+        "stride": "I",
+        "mitigation": "≥0.14.0"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda do alvo dirige a sessão do assistente de código",
+        "mitigation": "tratar saída de ferramenta como dado; aprovação humana para ações de risco"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada ou config plantada redireciona conexões (ssh, kube, aws)",
+        "mitigation": "inspeção de config da 0.10.0 e egress confinado"
+      },
+      {
+        "risk": "Roubo das credenciais do assistente de código ou da assinatura no host do operador",
+        "mitigation": "DET-AI-073 e host dedicado"
+      },
+      {
+        "risk": "Adulteração da configuração MCP do cliente",
+        "mitigation": "monitorar ~/.claude.json e .mcp.json (DET-AI-025)"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "ARTEX-CC instalado ou rodando num endpoint ou servidor nosso",
+      "data_sources": [
+        "EDR: criação de processos",
+        "inventário de arquivos"
+      ],
+      "logic": "Processo artex-cc, entrada MCP chamada 'artex' apontando para artex-cc, arquivo .artex.json ou diretório ~/.artex, banco ccartex.",
+      "existing_detections": [
+        "DET-AI-025",
+        "DET-AI-052"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Time de segurança ofensiva declarado. O rastreador publica uma regra Sigma de processo; o repositório ainda não."
+    },
+    {
+      "hypothesis": "Sonda de enriquecimento do ARTEX-CC nos nossos logs web",
+      "data_sources": [
+        "logs de web, WAF e CDN"
+      ],
+      "logic": "User agent contendo '(compatible; enricher/1.0)', um GET por serviço, seguido de replays com variações a partir da mesma origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "String genérica que outra ferramenta pode reutilizar; a DET-AI-048 não a cobre."
+    },
+    {
+      "hypothesis": "Interceptação TLS por uma CA de pentest dentro da rede",
+      "data_sources": [
+        "logs TLS (Zeek, Suricata)",
+        "inventário de certificados"
+      ],
+      "logic": "Certificados servidos a clientes internos com emissor CN 'artex CA'.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Laboratórios internos de teste."
+    },
+    {
+      "hypothesis": "Assistente de código rodando pentest em loop sem humano",
+      "data_sources": [
+        "EDR",
+        "proxy de saída"
+      ],
+      "logic": "Sessões do Claude Code iniciadas por artex-cc em intervalos regulares, com nmap, nuclei ou ffuf como filhos e tráfego para alvos externos.",
+      "existing_detections": [
+        "DET-AI-068"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Uso aprovado; checar contrato e escopo."
+    },
+    {
+      "hypothesis": "Dashboard ARTEX-CC exposto no nosso espaço de endereços",
+      "data_sources": [
+        "ASM",
+        "exportações do rastreador"
+      ],
+      "logic": "Título ARTEX-CC, favicons ou CA 'artex CA' na 9400 em ativos próprios.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Ver HUNT-006."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Não há uso malicioso documentado do ARTEX-CC nas fontes consultadas até 21/12/2026.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Nenhum relato de fornecedor, CERT ou governo; decisão RQ-OA-20261202-05.",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12",
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "statement": "O método do ARTEX migra para assistentes de código comuns, sem chave de API dedicada.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Proposta declarada do projeto, 636 estrelas em um mês e modo hands-free.",
+      "source_ids": [
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "statement": "A CVE-2026-151911 não afeta o ARTEX-CC.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "A CVE é do WebFetch do motor de agentes da BaaRai, que o NOTICE não lista entre os arquivos derivados; o projeto não publicou nota sobre ela.",
+      "source_ids": [
+        "SRC-CVEORG-CVE-2026-151911",
+        "SRC-GH-ARTEX-CC"
+      ]
+    },
+    {
+      "statement": "A exposição pública do ARTEX-CC segue pequena no 1º trimestre de 2027.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Loopback por padrão e quatro IPs em todo o histórico.",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-CC-2026-12"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Advisories GHSA-4cqf e GHSA-877c lidos só pelo changelog (GitHub 403)",
+      "pir": "Quais versões e severidades os advisories atribuem?"
+    },
+    {
+      "gap": "Sem dado de uso real do modo hands-free",
+      "pir": "Algum provedor de modelo ou fornecedor relatou uso do ARTEX-CC contra terceiros?"
+    },
+    {
+      "gap": "Fork ya3raj/ARTEX-CC não lido",
+      "pir": "O fork remove controles de escopo ou de egress?"
+    },
+    {
+      "gap": "Clientes MCP além do Claude Code não avaliados",
+      "pir": "Os outros clientes respeitam os mesmos bloqueios de shell?"
+    }
+  ],
+  "source_ids": [
+    "SRC-ARTEXCC-HARDENING-2026-12",
+    "SRC-CVEORG-CVE-2026-151911",
+    "SRC-GH-ARTEX-CC",
+    "SRC-GH-BAARAI-ARTEX",
+    "SRC-OA-AGENT-ARTEX-CC-2026-12"
+  ]
+}
