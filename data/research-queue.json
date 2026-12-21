@@ -1065,7 +1065,7 @@
         "CVE-2019-5418"
       ],
       "review": {
-        "decision": "not promoted",
+        "decision": "not promoted; 2026-12-21: re-checked, rejected: not-ai (CVE-2019-5418, GHSA-86g5-2wh3-gc9j; Web framework flaw; an Agent Threat Rules citation is only a detection lead)",
         "notes": "Ruby on Rails Action View file disclosure; not an AI system. ATR cites it only as an SSRF/LFI pattern reference."
       }
     },
@@ -1088,7 +1088,7 @@
         "CVE-2021-21311"
       ],
       "review": {
-        "decision": "not promoted",
+        "decision": "not promoted; 2026-12-21: re-checked, rejected: not-ai (CVE-2021-21311, GHSA-x5r2-hj5c-8jx6; Generic database admin tool; only cited by an Agent Threat Rule as an SSRF example, no AI system involved)",
         "notes": "Adminer SSRF; not an AI system. ATR cites it only as an SSRF pattern reference."
       }
     },
@@ -1416,9 +1416,10 @@
         "CVE-2023-6021"
       ],
       "review": {
-        "decision": "promoted to VULN-RAY-CVE-2023-6021",
+        "decision": "promoted to VULN-RAY-CVE-2023-6021; 2026-12-21 batch: advisories read in the original; also recorded as VULN-RAY-CVE-2023-48022, VULN-RAY-CVE-2023-48023, VULN-RAY-CVE-2023-6019, VULN-RAY-CVE-2023-6020",
         "notes": "NVD record and vendor advisory read on 2026-11-20; KEV and EPSS checked the same day. Technique links are an analyst mapping (medium)."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-ATR-CVE-2025-68143",
@@ -1487,7 +1488,7 @@
         "CVE-2008-2742"
       ],
       "review": {
-        "decision": "not promoted",
+        "decision": "not promoted; 2026-12-21: re-checked, rejected: not-ai (CVE-2008-2742; Achievo is a PHP project-management web app; 'mcpuk' is an FCKeditor file manager, not MCP)",
         "notes": "Achievo file upload (2008); the 'mcpuk' in the path is a file-manager name, not MCP. Not an AI system."
       }
     },
@@ -6296,7 +6297,7 @@
     },
     {
       "id": "RQ-AIT-SRC-835A9221F4",
-      "status": "reviewing",
+      "status": "rejected",
       "source_feed_id": "FEED-AI-ACTOR-TRACKER",
       "source_grade": "D",
       "kind": "source-candidate",
@@ -6312,7 +6313,7 @@
       "summary": "Report cited by a community tracker of threat-actor use of AI (Symantec). Not in any LLMInjection dataset. Press or other secondary publication: look for the primary report it cites.",
       "identifiers": [],
       "review": {
-        "decision": "not promoted",
+        "decision": "not promoted; 2026-12-21: re-checked, rejected: not-ai (CVE-2025-66376, GHSA-h7wg-85fj-3c6g; AI involvement concerns the actor's tooling development, not the vulnerability or an AI agent exploiting it)",
         "notes": "Press article; primary joint advisory (https://www.ic3.gov/CSA/2026/260723.pdf) fetched and recorded instead."
       }
     },
@@ -6452,7 +6453,7 @@
     },
     {
       "id": "RQ-DIG-20261120-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -6470,13 +6471,14 @@
         "GHSA-24pw-rf5p-mgp7"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-JUPYTER-MCP-CVE-2026-77318",
         "notes": "From digest LLMI-20261120. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261120-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -6495,9 +6497,10 @@
         "CVE-2026-77283"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MSSQL-MCP-CVE-2026-63129, VULN-OBSIDIAN-SYNC-MCP-CVE-2026-77283",
         "notes": "From digest LLMI-20261120. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261120-05",
@@ -7436,7 +7439,7 @@
     },
     {
       "id": "RQ-DIG-20261120-47",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -7451,9 +7454,10 @@
       "summary": "[LLMI-20261120-47] seal: secondary; backfill. Source #75 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Ray, type Fonte primária. Consulted as: Resumo de busca. Cited in report sections 4, 13 (consultadas na revisão). Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-RAY-CVE-2023-48022, VULN-RAY-CVE-2023-48023, VULN-RAY-CVE-2023-6019, VULN-RAY-CVE-2023-6020",
         "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261120-48",
@@ -9104,7 +9108,7 @@
     },
     {
       "id": "RQ-DIG-20261121-28",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-vulnerability",
@@ -9124,9 +9128,10 @@
         "CVE-2026-110192"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-LANGFLOW-CVE-2026-93680, VULN-LANGFLOW-CVE-2026-110186, VULN-LANGFLOW-CVE-2026-110193, VULN-LANGFLOW-CVE-2026-110192",
         "notes": "From digest LLMI-20261121. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261121-29",
@@ -9260,7 +9265,7 @@
     },
     {
       "id": "RQ-DIG-20261121-35",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -9278,9 +9283,10 @@
         "CVE-2026-103572"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-VISUAL-STUDIO-COPILOT-CVE-2026-103572",
         "notes": "From digest LLMI-20261121. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-AAD-20261122-01",
@@ -9909,7 +9915,7 @@
     },
     {
       "id": "RQ-DIG-20261125-09",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -9927,9 +9933,10 @@
         "GHSA-rwrf-2pqf-9j8j"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MCP-PYTHON-SDK-CVE-2026-116686",
         "notes": "From digest LLMI-20261125. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261125-10",
@@ -10138,7 +10145,7 @@
     },
     {
       "id": "RQ-DIG-20261125-19",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -10155,13 +10162,14 @@
         "CVE-2026-136630"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-ELECTERM-MCP-CVE-2026-136630",
         "notes": "From digest LLMI-20261125. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261125-20",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -10178,13 +10186,14 @@
         "CVE-2026-136620"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-PAIN001-MCP-CVE-2026-136620",
         "notes": "From digest LLMI-20261125. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261125-21",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -10201,9 +10210,10 @@
         "CVE-2026-132260"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-AUTOGPT-CVE-2026-132260",
         "notes": "From digest LLMI-20261125. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261202-01",
@@ -11164,13 +11174,14 @@
         "GHSA-g7v6-hfx3-8rv6"
       ],
       "review": {
-        "decision": "accepted in part: GHSA-6663-fm5v-gqm5 read in full and promoted as VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5. The 'v2.6.0 fixes eight advisories' framing is not confirmed: no advisory page names v2.6.0. The other advisories of the 18/11 and 27/11 batches stay unrecorded until each page is read",
+        "decision": "accepted: GHSA-6663-fm5v-gqm5 read in full and promoted as VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5; the other seven advisories and the v2.6.0 release notes were read on 2026-12-21 and recorded as VULN-MCP-SERVER-GIT-GHSA-3WHJ-M8JJ-X97Q, VULN-MCP-SERVER-MEMORY-GHSA-48J5-HJ63-C82C, VULN-MCP-SERVER-GIT-GHSA-5PWG-5XFW-X322, VULN-MCP-SERVER-GIT-GHSA-F33V-89W7-F9VC, VULN-MCP-SERVER-FETCH-GHSA-G7V6-HFX3-8RV6, VULN-MCP-SERVER-GIT-GHSA-QF89-H82F-H5R5, VULN-MCP-SERVER-GIT-GHSA-WVV2-676G-R57J",
         "notes": "From digest LLMI-20261129. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261129-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -11189,13 +11200,14 @@
         "GHSA-gx2g-3pch-43q5"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-BAGEL-MCP-GHSA-GX2G-3PCH-43Q5",
         "notes": "From digest LLMI-20261129. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261129-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -11212,9 +11224,10 @@
         "GHSA-pvf2-6h4x-r24j"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-WHODB-GHSA-PVF2-6H4X-R24J",
         "notes": "From digest LLMI-20261129. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261129-05",
@@ -11439,7 +11452,7 @@
     },
     {
       "id": "RQ-DIG-20261130-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -11456,9 +11469,10 @@
         "CVE-2026-138026"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-CRYPTOAPIS-MCP-CVE-2026-138026",
         "notes": "From digest LLMI-20261130. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261130-08",
@@ -11569,7 +11583,7 @@
     },
     {
       "id": "RQ-DIG-20261204-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -11597,9 +11611,10 @@
         "GHSA-m5cv-9xgc-5v4v"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137931, VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137932, VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137933, VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137934, VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137935, VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12957",
         "notes": "From digest LLMI-20261204. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261204-02",
@@ -11716,7 +11731,7 @@
     },
     {
       "id": "RQ-DIG-20261204-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -11735,13 +11750,14 @@
         "GHSA-4h8f-6284-fpxp"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-AWSLABS-HEALTHOMICS-MCP-CVE-2026-142134",
         "notes": "From digest LLMI-20261204. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261204-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -11760,13 +11776,14 @@
         "CVE-2026-115413"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-AWSLABS-API-MCP-CVE-2026-115413",
         "notes": "From digest LLMI-20261204. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261204-09",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -11785,9 +11802,10 @@
         "GHSA-66hq-jw93-462h"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-VSCODE-CVE-2026-120779",
         "notes": "From digest LLMI-20261204. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261204-10",
@@ -11945,7 +11963,7 @@
     },
     {
       "id": "RQ-DIG-20261205-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -11964,9 +11982,10 @@
         "GHSA-v2wh-92mj-qxq7"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-GREPTIMEDB-MCP-CVE-2026-144452",
         "notes": "From digest LLMI-20261205. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261205-07",
@@ -12143,7 +12162,7 @@
       ],
       "summary": "The article says the January-February 2026 FortiGate campaign (600+ devices, 55+ countries) exploited three FortiCloud SSO authentication-bypass CVEs. Amazon's report, as recorded in INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS, says the actor accessed the devices without exploiting any FortiGate vulnerability (exposed management interfaces, weak and reused credentials). Team Cymru links the campaign to CyberStrikeAI but names no CVE. The article also says Team Cymru analysed the 600 devices; Team Cymru's post counts 21 CyberStrikeAI IPs and gives no device count.",
       "review": {
-        "decision": "rejected: contradicted by the primary source",
+        "decision": "rejected: contradicted by the primary source; 2026-12-21: re-checked, rejected: not-ai (CVE-2025-59718, CVE-2025-59719; Network appliance flaw; the AI-campaign link comes only from a secondary LinkedIn/True Hacking claim that contradicts Amazon's report); rejected: not-ai (CVE-2026-24858; Appliance flaw; AI-campaign link only from a secondary, contradicted claim)",
         "notes": "The CVEs are real Fortinet flaws but no source read ties them to this campaign. Keep the incident as Amazon describes it."
       }
     },
@@ -12190,9 +12209,10 @@
         "CVE-2026-52910"
       ],
       "review": {
-        "decision": "accepted: read in the original (CrowdStrike, 2026-12-07); promoted as CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10",
-        "notes": "From digest LLMI-20261209. Read the primary source before promoting. 2026-12-21: CVE-2026-52910 is not the CAS flaw. CrowdStrike says the CAS SpEL injection has no assigned CVE; per the post, CVE-2026-52910 is a Linux kernel privilege-escalation/container-escape attempt in case 1 (that attribution comes from a summary of the page tail; the NVD record could not be read). Not promoted as a vulnerability."
-      }
+        "decision": "accepted: read in the original (CrowdStrike, 2026-12-07); promoted as CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10; 2026-12-21 batch: advisories read in the original; also recorded as VULN-LINUX-KERNEL-CVE-2026-52910",
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting. 2026-12-21: CVE-2026-52910 is not the CAS flaw. CrowdStrike says the CAS SpEL injection has no assigned CVE; CVE-2026-52910 is a Linux kernel BPF reuseport use-after-free (local privilege escalation) that the actor attempted to use for a container escape. Confirmed from the CrowdStrike post and the GitHub advisory entry GHSA-gj4p-2qjv-wchv; recorded as VULN-LINUX-KERNEL-CVE-2026-52910."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261209-03",
@@ -12446,7 +12466,7 @@
     },
     {
       "id": "RQ-DIG-20261218-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12464,14 +12484,14 @@
         "CVE-2026-135413"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-OKTA-MCP-CVE-2026-135413",
         "notes": "From digest LLMI-20261218. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261218-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12490,14 +12510,14 @@
         "GHSA-5j8j-256g-vvp5"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MCP-ATLASSIAN-CVE-2026-152979, VULN-MCP-ATLASSIAN-CVE-2026-152951",
         "notes": "From digest LLMI-20261218. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261218-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-vulnerability",
@@ -12515,14 +12535,14 @@
         "CVE-2026-115499"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-GCLOUD-MCP-CVE-2026-115499",
         "notes": "From digest LLMI-20261218. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261218-06",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-threat-report",
@@ -12539,7 +12559,7 @@
         "CVE-2026-141110"
       ],
       "review": {
-        "decision": null,
+        "decision": "held in the queue 2026-12-21: CVE-2026-141110 (AI-agent claim read only via an aggregator (THN relaying Defused Cyber, honeypot); hold until the original is read)",
         "notes": "From digest LLMI-20261218. Read the primary source before promoting."
       },
       "original_read": false
@@ -12592,7 +12612,7 @@
     },
     {
       "id": "RQ-DIG-20261218-09",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12610,10 +12630,10 @@
         "GHSA-f8rf-rcrx-h6r9"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-JUPYTER-MCP-CVE-2026-137189, VULN-JUPYTER-MCP-CVE-2026-77359",
         "notes": "From digest LLMI-20261218. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261218-10",
@@ -12734,7 +12754,7 @@
     },
     {
       "id": "RQ-DIG-20261212-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12751,7 +12771,7 @@
         "CVE-2026-144435"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-F5-AI-GUARDRAILS-CVE-2026-144435",
         "notes": "From digest LLMI-20261212. Read the primary source before promoting."
       },
       "original_read": true
@@ -12779,14 +12799,14 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
+        "decision": "accepted: release notes read 2026-12-21; recorded as 32 individual records (2026-12-21, each advisory page read): VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545, VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX, VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ, VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238, VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q, VULN-MCP-SERVER-GIT-GHSA-22R3-H6HH-63G4, VULN-MCP-SERVER-GIT-GHSA-33P6-82CM-6C2C, VULN-MCP-SERVER-GIT-GHSA-6C7C-7G2V-V7QX, VULN-MCP-SERVER-GIT-GHSA-M7X8-G56J-MF4Q, VULN-MCP-SERVER-GIT-GHSA-V8H9-X96F-6G9W, VULN-MCP-SERVER-GIT-GHSA-VV37-2WGG-9RQ6, VULN-MCP-SERVER-GIT-GHSA-C3PH-H254-3CG4, VULN-MCP-SERVER-GIT-GHSA-F3R7-67GQ-3PP6, VULN-MCP-SERVER-GIT-GHSA-J4HR-P3XR-V32Q, VULN-MCP-SERVER-GIT-GHSA-JC92-W368-24F3, VULN-MCP-SERVER-FILESYSTEM-GHSA-74FX-4RHC-WGCP, VULN-MCP-SERVER-GIT-GHSA-74V6-P7Q4-HJ96, VULN-MCP-SERVER-GIT-GHSA-Q89Q-HQVH-9586, VULN-MCP-SERVER-GIT-GHSA-6G9W-QJJM-36HH, VULN-MCP-SERVER-GIT-GHSA-9MFH-3WGG-P688, VULN-MCP-SERVER-GIT-GHSA-P8RJ-2XM4-CPCJ, VULN-MCP-SERVER-FETCH-GHSA-M4F6-XQ5R-G74Q, VULN-MCP-SERVER-FETCH-GHSA-3XW7-4R9F-3QF8, VULN-MCP-SERVER-FETCH-GHSA-8HV3-6WMW-HG7M, VULN-MCP-SERVER-FETCH-GHSA-GGC4-RVQQ-2XJH, VULN-MCP-SERVER-MEMORY-GHSA-72P8-6X4X-6673, VULN-MCP-SERVER-MEMORY-GHSA-8QFG-5898-H84G, VULN-MCP-SERVER-EVERYTHING-GHSA-669J-GR7X-36H5, VULN-MCP-SERVER-FILESYSTEM-GHSA-6FFX-F875-85XQ, VULN-MCP-SERVER-FILESYSTEM-GHSA-V9MF-5F74-GFQH, VULN-MCP-SERVER-FILESYSTEM-GHSA-WVX6-97C6-MR3G, VULN-MCP-SERVER-FILESYSTEM-GHSA-XCHX-7969-4MM4",
         "notes": "From digest LLMI-20261212. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261212-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -12806,14 +12826,14 @@
         "CVE-2026-78501"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-M365-COPILOT-CVE-2026-124115, VULN-M365-COPILOT-CVE-2026-124132, VULN-M365-COPILOT-CVE-2026-78501",
         "notes": "From digest LLMI-20261212. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261212-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12832,7 +12852,7 @@
         "GHSA-q978-78c7-phqw"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MCP-INSPECTOR-GHSA-Q978-78C7-PHQW, VULN-OPEN-NPM-CVE-2026-119025",
         "notes": "From digest LLMI-20261212. Read the primary source before promoting."
       },
       "original_read": true
@@ -12905,7 +12925,7 @@
     },
     {
       "id": "RQ-DIG-20261211-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -12923,7 +12943,7 @@
         "MAL-2026-21771"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-ZOTERO-MCP-SERVER-GHSA-997X-R2VH-W8R5",
         "notes": "From digest LLMI-20261211. Read the primary source before promoting."
       },
       "original_read": true
@@ -12946,7 +12966,7 @@
       "summary": "[LLMI-20261211-04] seal: original; recovered. Release v2.7.0 of modelcontextprotocol/servers fixes 32 advisories (5 critical, 11 high, 9 medium, 7 low): mcp-server-git, mcp-server-fetch and mcp-server-time 2026.12.5, server-filesystem 2.4.2, server-memory 2.2.3, server-everything 2.4.1. The five critical mcp-server-git issues involve a repository's own configuration (gpg.program, submodule and filter drivers, including in a hidden .git directory) causing the server to run a program via tools such as git_merge, git_add and git_checkout, or escaping --repository confinement. Earlier versions remain affected; no exploitation reported.",
       "identifiers": [],
       "review": {
-        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
+        "decision": "accepted: release notes read 2026-12-21; recorded as 32 individual records (2026-12-21, each advisory page read): VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545, VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX, VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ, VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238, VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q, VULN-MCP-SERVER-GIT-GHSA-22R3-H6HH-63G4, VULN-MCP-SERVER-GIT-GHSA-33P6-82CM-6C2C, VULN-MCP-SERVER-GIT-GHSA-6C7C-7G2V-V7QX, VULN-MCP-SERVER-GIT-GHSA-M7X8-G56J-MF4Q, VULN-MCP-SERVER-GIT-GHSA-V8H9-X96F-6G9W, VULN-MCP-SERVER-GIT-GHSA-VV37-2WGG-9RQ6, VULN-MCP-SERVER-GIT-GHSA-C3PH-H254-3CG4, VULN-MCP-SERVER-GIT-GHSA-F3R7-67GQ-3PP6, VULN-MCP-SERVER-GIT-GHSA-J4HR-P3XR-V32Q, VULN-MCP-SERVER-GIT-GHSA-JC92-W368-24F3, VULN-MCP-SERVER-FILESYSTEM-GHSA-74FX-4RHC-WGCP, VULN-MCP-SERVER-GIT-GHSA-74V6-P7Q4-HJ96, VULN-MCP-SERVER-GIT-GHSA-Q89Q-HQVH-9586, VULN-MCP-SERVER-GIT-GHSA-6G9W-QJJM-36HH, VULN-MCP-SERVER-GIT-GHSA-9MFH-3WGG-P688, VULN-MCP-SERVER-GIT-GHSA-P8RJ-2XM4-CPCJ, VULN-MCP-SERVER-FETCH-GHSA-M4F6-XQ5R-G74Q, VULN-MCP-SERVER-FETCH-GHSA-3XW7-4R9F-3QF8, VULN-MCP-SERVER-FETCH-GHSA-8HV3-6WMW-HG7M, VULN-MCP-SERVER-FETCH-GHSA-GGC4-RVQQ-2XJH, VULN-MCP-SERVER-MEMORY-GHSA-72P8-6X4X-6673, VULN-MCP-SERVER-MEMORY-GHSA-8QFG-5898-H84G, VULN-MCP-SERVER-EVERYTHING-GHSA-669J-GR7X-36H5, VULN-MCP-SERVER-FILESYSTEM-GHSA-6FFX-F875-85XQ, VULN-MCP-SERVER-FILESYSTEM-GHSA-V9MF-5F74-GFQH, VULN-MCP-SERVER-FILESYSTEM-GHSA-WVX6-97C6-MR3G, VULN-MCP-SERVER-FILESYSTEM-GHSA-XCHX-7969-4MM4",
         "notes": "From digest LLMI-20261211. Read the primary source before promoting."
       },
       "original_read": true
@@ -12987,7 +13007,7 @@
     },
     {
       "id": "RQ-DIG-20261211-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -13004,14 +13024,14 @@
         "CVE-2026-149207"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-PLATFORMATIC-MCP-CVE-2026-149207",
         "notes": "From digest LLMI-20261211. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261211-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -13030,7 +13050,7 @@
         "CVE-2026-149103"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-METAMCP-CVE-2026-149104, VULN-METAMCP-CVE-2026-149103",
         "notes": "From digest LLMI-20261211. Read the primary source before promoting."
       },
       "original_read": false
@@ -13109,7 +13129,7 @@
     },
     {
       "id": "RQ-DIG-20261217-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -13127,14 +13147,14 @@
         "CVE-2026-152951"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MCP-ATLASSIAN-CVE-2026-152979, VULN-MCP-ATLASSIAN-CVE-2026-152951",
         "notes": "From digest LLMI-20261217. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261217-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-vulnerability",
@@ -13151,10 +13171,10 @@
         "CVE-2026-145672"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-LITELLM-CVE-2026-145672",
         "notes": "From digest LLMI-20261217. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-01",
@@ -13891,7 +13911,7 @@
     },
     {
       "id": "RQ-DIG-20261213-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-vulnerability",
@@ -13908,14 +13928,14 @@
         "CVE-2026-144435"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-F5-AI-GUARDRAILS-CVE-2026-144435",
         "notes": "From digest LLMI-20261213. Read the primary source before promoting."
       },
       "original_read": false
     },
     {
       "id": "RQ-DIG-20261213-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-vulnerability",
@@ -13934,10 +13954,10 @@
         "GHSA-7767-3m3w-2p44"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-KONG-KONNECT-MCP-CVE-2026-13341",
         "notes": "From digest LLMI-20261213. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261213-08",
@@ -13983,14 +14003,14 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
+        "decision": "accepted: release notes read 2026-12-21; recorded as 32 individual records (2026-12-21, each advisory page read): VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545, VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX, VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ, VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238, VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q, VULN-MCP-SERVER-GIT-GHSA-22R3-H6HH-63G4, VULN-MCP-SERVER-GIT-GHSA-33P6-82CM-6C2C, VULN-MCP-SERVER-GIT-GHSA-6C7C-7G2V-V7QX, VULN-MCP-SERVER-GIT-GHSA-M7X8-G56J-MF4Q, VULN-MCP-SERVER-GIT-GHSA-V8H9-X96F-6G9W, VULN-MCP-SERVER-GIT-GHSA-VV37-2WGG-9RQ6, VULN-MCP-SERVER-GIT-GHSA-C3PH-H254-3CG4, VULN-MCP-SERVER-GIT-GHSA-F3R7-67GQ-3PP6, VULN-MCP-SERVER-GIT-GHSA-J4HR-P3XR-V32Q, VULN-MCP-SERVER-GIT-GHSA-JC92-W368-24F3, VULN-MCP-SERVER-FILESYSTEM-GHSA-74FX-4RHC-WGCP, VULN-MCP-SERVER-GIT-GHSA-74V6-P7Q4-HJ96, VULN-MCP-SERVER-GIT-GHSA-Q89Q-HQVH-9586, VULN-MCP-SERVER-GIT-GHSA-6G9W-QJJM-36HH, VULN-MCP-SERVER-GIT-GHSA-9MFH-3WGG-P688, VULN-MCP-SERVER-GIT-GHSA-P8RJ-2XM4-CPCJ, VULN-MCP-SERVER-FETCH-GHSA-M4F6-XQ5R-G74Q, VULN-MCP-SERVER-FETCH-GHSA-3XW7-4R9F-3QF8, VULN-MCP-SERVER-FETCH-GHSA-8HV3-6WMW-HG7M, VULN-MCP-SERVER-FETCH-GHSA-GGC4-RVQQ-2XJH, VULN-MCP-SERVER-MEMORY-GHSA-72P8-6X4X-6673, VULN-MCP-SERVER-MEMORY-GHSA-8QFG-5898-H84G, VULN-MCP-SERVER-EVERYTHING-GHSA-669J-GR7X-36H5, VULN-MCP-SERVER-FILESYSTEM-GHSA-6FFX-F875-85XQ, VULN-MCP-SERVER-FILESYSTEM-GHSA-V9MF-5F74-GFQH, VULN-MCP-SERVER-FILESYSTEM-GHSA-WVX6-97C6-MR3G, VULN-MCP-SERVER-FILESYSTEM-GHSA-XCHX-7969-4MM4",
         "notes": "From digest LLMI-20261213. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261213-11",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -14009,7 +14029,7 @@
         "GHSA-q978-78c7-phqw"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MCP-INSPECTOR-GHSA-Q978-78C7-PHQW, VULN-OPEN-NPM-CVE-2026-119025",
         "notes": "From digest LLMI-20261213. Read the primary source before promoting."
       },
       "original_read": true
@@ -14200,7 +14220,7 @@
     },
     {
       "id": "RQ-DIG-20261214-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -14217,7 +14237,7 @@
         "CVE-2026-151186"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MCP-MEMORY-SERVICE-CVE-2026-151186",
         "notes": "From digest LLMI-20261214. Read the primary source before promoting."
       },
       "original_read": false
@@ -14290,14 +14310,14 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
+        "decision": "accepted: release notes read 2026-12-21; recorded as 32 individual records (2026-12-21, each advisory page read): VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545, VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX, VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ, VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238, VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q, VULN-MCP-SERVER-GIT-GHSA-22R3-H6HH-63G4, VULN-MCP-SERVER-GIT-GHSA-33P6-82CM-6C2C, VULN-MCP-SERVER-GIT-GHSA-6C7C-7G2V-V7QX, VULN-MCP-SERVER-GIT-GHSA-M7X8-G56J-MF4Q, VULN-MCP-SERVER-GIT-GHSA-V8H9-X96F-6G9W, VULN-MCP-SERVER-GIT-GHSA-VV37-2WGG-9RQ6, VULN-MCP-SERVER-GIT-GHSA-C3PH-H254-3CG4, VULN-MCP-SERVER-GIT-GHSA-F3R7-67GQ-3PP6, VULN-MCP-SERVER-GIT-GHSA-J4HR-P3XR-V32Q, VULN-MCP-SERVER-GIT-GHSA-JC92-W368-24F3, VULN-MCP-SERVER-FILESYSTEM-GHSA-74FX-4RHC-WGCP, VULN-MCP-SERVER-GIT-GHSA-74V6-P7Q4-HJ96, VULN-MCP-SERVER-GIT-GHSA-Q89Q-HQVH-9586, VULN-MCP-SERVER-GIT-GHSA-6G9W-QJJM-36HH, VULN-MCP-SERVER-GIT-GHSA-9MFH-3WGG-P688, VULN-MCP-SERVER-GIT-GHSA-P8RJ-2XM4-CPCJ, VULN-MCP-SERVER-FETCH-GHSA-M4F6-XQ5R-G74Q, VULN-MCP-SERVER-FETCH-GHSA-3XW7-4R9F-3QF8, VULN-MCP-SERVER-FETCH-GHSA-8HV3-6WMW-HG7M, VULN-MCP-SERVER-FETCH-GHSA-GGC4-RVQQ-2XJH, VULN-MCP-SERVER-MEMORY-GHSA-72P8-6X4X-6673, VULN-MCP-SERVER-MEMORY-GHSA-8QFG-5898-H84G, VULN-MCP-SERVER-EVERYTHING-GHSA-669J-GR7X-36H5, VULN-MCP-SERVER-FILESYSTEM-GHSA-6FFX-F875-85XQ, VULN-MCP-SERVER-FILESYSTEM-GHSA-V9MF-5F74-GFQH, VULN-MCP-SERVER-FILESYSTEM-GHSA-WVX6-97C6-MR3G, VULN-MCP-SERVER-FILESYSTEM-GHSA-XCHX-7969-4MM4",
         "notes": "From digest LLMI-20261214. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261214-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -14318,7 +14338,7 @@
         "CVE-2026-78501"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-M365-COPILOT-CVE-2026-124115, VULN-M365-COPILOT-CVE-2026-124132, VULN-M365-COPILOT-CVE-2026-78501",
         "notes": "From digest LLMI-20261214. Read the primary source before promoting."
       },
       "original_read": true
@@ -14349,7 +14369,7 @@
     },
     {
       "id": "RQ-DIG-20261214-10",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -14368,10 +14388,10 @@
         "GHSA-w4c7-34wj-hqm8"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-LITELLM-CVE-2026-145672",
         "notes": "From digest LLMI-20261214. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261214-11",
@@ -14437,7 +14457,7 @@
         "GHSA-p4f5-76q4-ffq7"
       ],
       "review": {
-        "decision": "accepted: recorded as VULN-VITE-CVE-2026-140097 (2026-12-21)",
+        "decision": "accepted: recorded as VULN-VITE-CVE-2026-140097 (2026-12-21); CVE-2026-140097, GHSA-p4f5-76q4-ffq7: already recorded as VULN-VITE-CVE-2026-140097, enriched 2026-12-21 with the GHSA, versions, CVSS, CWE and KEV date; its ai_relation label is under review (Lupovis describes an operator-run implant)",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": true
@@ -14560,7 +14580,7 @@
     },
     {
       "id": "RQ-DIG-20261215-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -14577,10 +14597,10 @@
         "CVE-2026-150804"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-GSD-CORE-MCP-CVE-2026-150804",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261215-09",
@@ -14607,7 +14627,7 @@
     },
     {
       "id": "RQ-DIG-20261215-10",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -14627,7 +14647,7 @@
         "CVE-2026-78501"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-M365-COPILOT-CVE-2026-124115, VULN-M365-COPILOT-CVE-2026-124132, VULN-M365-COPILOT-CVE-2026-78501",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": true
@@ -14655,14 +14675,14 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
+        "decision": "accepted: release notes read 2026-12-21; recorded as 32 individual records (2026-12-21, each advisory page read): VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545, VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX, VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ, VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238, VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q, VULN-MCP-SERVER-GIT-GHSA-22R3-H6HH-63G4, VULN-MCP-SERVER-GIT-GHSA-33P6-82CM-6C2C, VULN-MCP-SERVER-GIT-GHSA-6C7C-7G2V-V7QX, VULN-MCP-SERVER-GIT-GHSA-M7X8-G56J-MF4Q, VULN-MCP-SERVER-GIT-GHSA-V8H9-X96F-6G9W, VULN-MCP-SERVER-GIT-GHSA-VV37-2WGG-9RQ6, VULN-MCP-SERVER-GIT-GHSA-C3PH-H254-3CG4, VULN-MCP-SERVER-GIT-GHSA-F3R7-67GQ-3PP6, VULN-MCP-SERVER-GIT-GHSA-J4HR-P3XR-V32Q, VULN-MCP-SERVER-GIT-GHSA-JC92-W368-24F3, VULN-MCP-SERVER-FILESYSTEM-GHSA-74FX-4RHC-WGCP, VULN-MCP-SERVER-GIT-GHSA-74V6-P7Q4-HJ96, VULN-MCP-SERVER-GIT-GHSA-Q89Q-HQVH-9586, VULN-MCP-SERVER-GIT-GHSA-6G9W-QJJM-36HH, VULN-MCP-SERVER-GIT-GHSA-9MFH-3WGG-P688, VULN-MCP-SERVER-GIT-GHSA-P8RJ-2XM4-CPCJ, VULN-MCP-SERVER-FETCH-GHSA-M4F6-XQ5R-G74Q, VULN-MCP-SERVER-FETCH-GHSA-3XW7-4R9F-3QF8, VULN-MCP-SERVER-FETCH-GHSA-8HV3-6WMW-HG7M, VULN-MCP-SERVER-FETCH-GHSA-GGC4-RVQQ-2XJH, VULN-MCP-SERVER-MEMORY-GHSA-72P8-6X4X-6673, VULN-MCP-SERVER-MEMORY-GHSA-8QFG-5898-H84G, VULN-MCP-SERVER-EVERYTHING-GHSA-669J-GR7X-36H5, VULN-MCP-SERVER-FILESYSTEM-GHSA-6FFX-F875-85XQ, VULN-MCP-SERVER-FILESYSTEM-GHSA-V9MF-5F74-GFQH, VULN-MCP-SERVER-FILESYSTEM-GHSA-WVX6-97C6-MR3G, VULN-MCP-SERVER-FILESYSTEM-GHSA-XCHX-7969-4MM4",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261215-12",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -14679,14 +14699,14 @@
         "CVE-2026-126816"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-AWSLABS-PRICING-MCP-CVE-2026-126816",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261215-13",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -14705,14 +14725,14 @@
         "GHSA-7767-3m3w-2p44"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-KONG-KONNECT-MCP-CVE-2026-13341",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261215-14",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-vulnerability",
@@ -14729,10 +14749,10 @@
         "CVE-2026-142216"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-GEMINI-MCP-TOOL-CVE-2026-142216",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261215-15",
@@ -14849,7 +14869,7 @@
     },
     {
       "id": "RQ-DIG-20261216-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-vulnerability",
@@ -14867,10 +14887,10 @@
         "CVE-2026-135413"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-OKTA-MCP-CVE-2026-135413",
         "notes": "From digest LLMI-20261216. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261216-06",
@@ -14896,7 +14916,7 @@
     },
     {
       "id": "RQ-DIG-20261216-07",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -14913,7 +14933,7 @@
         "CVE-2026-141110"
       ],
       "review": {
-        "decision": null,
+        "decision": "held in the queue 2026-12-21: CVE-2026-141110 (AI-agent claim read only via an aggregator (THN relaying Defused Cyber, honeypot); hold until the original is read)",
         "notes": "From digest LLMI-20261216. Read the primary source before promoting."
       },
       "original_read": false
@@ -14989,7 +15009,7 @@
     },
     {
       "id": "RQ-DIG-20261216-11",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -15006,7 +15026,7 @@
         "CVE-2026-92544"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-KONG-AI-GATEWAY-CVE-2026-92544",
         "notes": "From digest LLMI-20261216. Read the primary source before promoting."
       },
       "original_read": true
@@ -15195,14 +15215,14 @@
         "GHSA-p8hg-wgxh-3m7x"
       ],
       "review": {
-        "decision": "accepted: recorded as VULN-LITELLM-GHSA-6G5V-V6MM-QQFV (2026-12-21)",
+        "decision": "accepted: recorded as VULN-LITELLM-GHSA-6G5V-V6MM-QQFV (2026-12-21); 2026-12-21 batch: advisories read in the original; also recorded as VULN-LITELLM-GHSA-9WXP-G93X-VMCV, VULN-LITELLM-GHSA-P8HG-WGXH-3M7X, VULN-LITELLM-GHSA-PR9M-XFJ5-J534, VULN-LITELLM-GHSA-W3RF-R5CC-8JCG",
         "notes": "From digest LLMI-20261220. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261220-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -15222,7 +15242,7 @@
         "CWE-770"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-SPRING-AI-MCP-CVE-2026-59490, VULN-SPRING-AI-MCP-CVE-2026-59493",
         "notes": "From digest LLMI-20261220. Read the primary source before promoting."
       },
       "original_read": true
@@ -15278,7 +15298,7 @@
     },
     {
       "id": "RQ-DIG-20261220-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-vulnerability",
@@ -15298,10 +15318,10 @@
         "CWE-94"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-MCP-ATLASSIAN-CVE-2026-145476, VULN-MCP-ATLASSIAN-CVE-2026-77245",
         "notes": "From digest LLMI-20261220. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-1FE4A604C6DAC5B9",
@@ -17058,7 +17078,7 @@
     },
     {
       "id": "RQ-4F6B75AFF350283C",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17080,9 +17100,10 @@
         "GHSA-W42C-H7HR-F67P"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-GORTEX-CVE-2026-87003, VULN-GORTEX-CVE-2026-62964, VULN-CODE-GRAPH-RAG-CVE-2026-87008; held in the queue 2026-12-21: GHSA-6h6w-vhgr-2hp6 (Not readable; advisory search for 'gograph' returns no result. Keep in queue until the advisory is public.)",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-CEFFDCF7BC61B72C",
@@ -17111,7 +17132,7 @@
     },
     {
       "id": "RQ-C57ECCD7C11ECE2A",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17128,9 +17149,10 @@
         "CVE-2025-54236"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-PRIMEFACES-CVE-2017-1000486, VULN-GITLAB-CVE-2023-7028, VULN-ADOBE-COMMERCE-CVE-2025-54236",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-A2264330A30481D4",
@@ -17157,7 +17179,7 @@
     },
     {
       "id": "RQ-4DB18EADE1B99672",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17174,13 +17196,13 @@
         "CVE-2026-34926"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-34926; Enterprise product unrelated to AI; queued only from the KEV feed)",
         "notes": null
       }
     },
     {
       "id": "RQ-5C035F805D87E309",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17197,7 +17219,7 @@
         "CVE-2022-0492"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2022-0492; Generic kernel flaw; no read source ties it to an AI agent)",
         "notes": null
       }
     },
@@ -17226,7 +17248,7 @@
     },
     {
       "id": "RQ-1F9039C9014C794E",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17243,7 +17265,7 @@
         "CVE-2026-63077"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-63077, GHSA-94gx-v738-fx9w; CI server flaw; KEV listing only)",
         "notes": null
       }
     },
@@ -17272,7 +17294,7 @@
     },
     {
       "id": "RQ-0126F338B4454547",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17289,13 +17311,13 @@
         "CVE-2026-75650"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-75650; Enterprise product unrelated to AI; queued only from the KEV feed)",
         "notes": null
       }
     },
     {
       "id": "RQ-9B27FBFFA5B82CC7",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17312,13 +17334,13 @@
         "CVE-2026-71362"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-71362; E-commerce platform; no read source ties it to an AI agent)",
         "notes": null
       }
     },
     {
       "id": "RQ-9568D99F230EF3FE",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17335,13 +17357,13 @@
         "CVE-2026-48356"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-48356, GHSA-p3ch-8535-fp8j; E-commerce platform flaw; KEV listing only)",
         "notes": null
       }
     },
     {
       "id": "RQ-CDB0D11987FD2DFE",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17358,13 +17380,14 @@
         "CVE-2026-102895"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-GPUSTACK-CVE-2026-102895",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-7B1BA021AEBD4DDB",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17381,7 +17404,7 @@
         "CVE-2026-115731"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-115731; Configuration-management server; no read source ties it to an AI agent)",
         "notes": null
       }
     },
@@ -17410,7 +17433,7 @@
     },
     {
       "id": "RQ-3A0BD37D56915FEE",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17427,13 +17450,13 @@
         "CVE-2026-144435"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-F5-AI-GUARDRAILS-CVE-2026-144435",
         "notes": null
       }
     },
     {
       "id": "RQ-D3457C6BCDEDB2FD",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17450,13 +17473,13 @@
         "CVE-2026-136858"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-136858, GHSA-2jpf-2fm5-p992; CI server flaw; KEV listing only)",
         "notes": null
       }
     },
     {
       "id": "RQ-B5D44C54CF410317",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17474,13 +17497,14 @@
         "GHSA-XWG7-7579-VG67"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-BRAINTRUST-CVE-2026-85276",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-BB70CB01A52C77CF",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17498,13 +17522,14 @@
         "GHSA-HVVP-67P3-J379"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-FRONTMCP-CVE-2026-67532",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-0EF3467B48B74643",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17522,13 +17547,13 @@
         "GHSA-MQFW-F48P-2VC8"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-85997, GHSA-mqfw-f48p-2vc8; DNS resolver; the reporter only used generative AI for lab automation and report drafting, not discovery)",
         "notes": null
       }
     },
     {
       "id": "RQ-25C94624CD05D0BE",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17546,9 +17571,10 @@
         "GHSA-5J8X-Q7Q6-58J5"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-OPENLORE-CVE-2026-87001",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-B0BC0E4C586A6038",
@@ -17576,7 +17602,7 @@
     },
     {
       "id": "RQ-D1DDD12D2CE66B53",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17599,13 +17625,14 @@
         "GHSA-W3HM-8CW7-HGV5"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-CONVEX-AGENT-GHSA-5J9W-G9RP-853H, VULN-CONVEX-RAG-GHSA-W3HM-8CW7-HGV5, VULN-CONVEX-AI-BUDGET-GHSA-29CG-FQRC-CRV9; not recorded: GHSA-g5c8-w9fp-h5vm (not-ai: Generic Convex backend helper library; it is the root cause behind the AI Agent and RAG component advisories but is not itself AI software); not recorded: GHSA-3g7g-hwcx-rxxf (not-ai: Generic durable-workflow component, not specific to AI); not recorded: GHSA-2q3g-5mjw-2f42 (not-ai: Cloudflare R2 storage component; not AI); not recorded: GHSA-467c-gp2q-4fvr (not-ai: Document history component; not AI)",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-B423AA6E53BDF498",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-CISA-KEV",
       "source_grade": "A",
       "kind": "known-exploited-vulnerability",
@@ -17622,13 +17649,13 @@
         "CVE-2026-58073"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (CVE-2026-58073; Enterprise product unrelated to AI; queued only from the KEV feed)",
         "notes": null
       }
     },
     {
       "id": "RQ-7ED7A8DBE5545714",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17646,13 +17673,14 @@
         "GHSA-984C-W4RC-MV87"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-VLLM-CVE-2026-59718",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-E353F25921D2828B",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-ADVISORIES",
       "source_grade": "A",
       "kind": "security-advisory",
@@ -17670,13 +17698,14 @@
         "GHSA-V267-GPQ6-PVHV"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-VLLM-CVE-2026-59719",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-15AB7599D9D3C9D6",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-GITHUB-MALWARE",
       "source_grade": "A",
       "kind": "malware-advisory",
@@ -17694,13 +17723,13 @@
         "MAL-2026-22080"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (GHSA-cxq7-g8vg-287x; No AI/LLM/MCP targeting or AI credentials in the advisory)",
         "notes": null
       }
     },
     {
       "id": "RQ-D19E238A69FFF8F9",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-MALWARE",
       "source_grade": "A",
       "kind": "malware-advisory",
@@ -17718,13 +17747,14 @@
         "MAL-2026-22079"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-LIGHTER-POINTS-MCP-GHSA-3734-9QFW-PQXM",
         "notes": null
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-1617084755B1BFDC",
-      "status": "candidate",
+      "status": "rejected",
       "source_feed_id": "FEED-GITHUB-MALWARE",
       "source_grade": "A",
       "kind": "malware-advisory",
@@ -17742,7 +17772,7 @@
         "MAL-2026-22115"
       ],
       "review": {
-        "decision": null,
+        "decision": "rejected: not-ai (GHSA-4fpv-pphj-4c89; Only the package name references Alexa AI; it contains no AI functionality and targets an internal-namespace dependency-confusion scenario)",
         "notes": null
       }
     },
@@ -17848,7 +17878,7 @@
     },
     {
       "id": "RQ-DIG-20261210-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -17869,9 +17899,10 @@
         "CVE-2026-78501"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-M365-COPILOT-CVE-2026-124115, VULN-M365-COPILOT-CVE-2026-124132, VULN-M365-COPILOT-CVE-2026-78501",
         "notes": "From digest LLMI-20261210. Read the primary source before promoting."
-      }
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261210-06",
@@ -17920,14 +17951,14 @@
         "GHSA-pr9m-xfj5-j534"
       ],
       "review": {
-        "decision": "accepted: recorded as VULN-LITELLM-GHSA-6G5V-V6MM-QQFV (2026-12-21)",
+        "decision": "accepted: recorded as VULN-LITELLM-GHSA-6G5V-V6MM-QQFV (2026-12-21); 2026-12-21 batch: advisories read in the original; also recorded as VULN-LITELLM-GHSA-9WXP-G93X-VMCV, VULN-LITELLM-GHSA-P8HG-WGXH-3M7X, VULN-LITELLM-GHSA-PR9M-XFJ5-J534, VULN-LITELLM-GHSA-W3RF-R5CC-8JCG",
         "notes": "From digest LLMI-20261219. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261219-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -17948,7 +17979,7 @@
         "CVE-2023-7028"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-PRIMEFACES-CVE-2017-1000486, VULN-GITLAB-CVE-2023-7028, VULN-ADOBE-COMMERCE-CVE-2025-54236",
         "notes": "From digest LLMI-20261219. Read the primary source before promoting."
       },
       "original_read": true,
@@ -18002,7 +18033,7 @@
     },
     {
       "id": "RQ-DIG-20261219-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-vulnerability",
@@ -18021,10 +18052,10 @@
         "GHSA-rch5-54mr-vxjv"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: advisories read in the original 2026-12-21 (scored by three independent reviewers); recorded as VULN-OKTA-MCP-CVE-2026-135413",
         "notes": "From digest LLMI-20261219. Read the primary source before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261219-06",
@@ -18050,7 +18081,7 @@
     },
     {
       "id": "RQ-DIG-20261219-07",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -18067,7 +18098,7 @@
         "CVE-2026-141110"
       ],
       "review": {
-        "decision": null,
+        "decision": "held in the queue 2026-12-21: CVE-2026-141110 (AI-agent claim read only via an aggregator (THN relaying Defused Cyber, honeypot); hold until the original is read)",
         "notes": "From digest LLMI-20261219. Read the primary source before promoting."
       },
       "original_read": false

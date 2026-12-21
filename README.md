@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **101** | **78** | **28** | **323** |
+| **75** | **115** | **101** | **186** | **28** | **464** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **74** | **32** | **21** | **12** | **746** | **128** |
+| **40** | **74** | **32** | **21** | **12** | **747** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1037,10 +1037,10 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | mcp-server-git runs programs named by a repository's .git/config… | `GHSA-6663-fm5v-gqm5` | command-execution | high | 2026-11-27 |
 | CircleCI MCP server remote transport serves unauthenticated… | `CVE-2026-95858`<br>`GHSA-xv5j-cwgj-22r4` | missing-authentication | critical | 2026-08-10 |
 | LiteLLM proxy mixed-case Content-Type lets any virtual key bypass… | `GHSA-6g5v-v6mm-qqfv` | authentication-bypass | critical | 2026-12-18 |
-| Okta open-source MCP server passes System Log fields to the model as… | `CVE-2026-135413` | prompt-injection | unrated | 2026-12-15 |
+| Okta open-source MCP server passes System Log fields to the model as… | `CVE-2026-135413`<br>`GHSA-rch5-54mr-vxjv` | prompt-injection | moderate | 2026-12-15 |
 | mcp-video-analyzer SSRF via prompt injection: get_frames fetches… | `CVE-2026-138033` | ssrf | unrated | 2026-11-27 |
 | mcp-shell-server allowlisted git runs arbitrary commands through… | `CVE-2026-85735`<br>`GHSA-56qh-7rgp-wfgr` | command-injection | unrated | 2026-07-18 |
-| Vite dev server vulnerability used to plant the '_sw_rpc' implant… | `CVE-2026-140097` | remote-code-execution | unrated | 2026-12-14 |
+| Vite dev server vulnerability used to plant the '_sw_rpc' implant… | `CVE-2026-140097`<br>`GHSA-p4f5-76q4-ffq7` | remote-code-execution | critical | 2026-11-30 |
 | ASP.NET runtime compilation unauthenticated RCE (NemesIIS) exploited… | `CVE-2026-142748` | remote-code-execution | critical | 2026-12-08 |
 | CircleCI MCP server unauthenticated command injection in… | `CVE-2026-95856`<br>`GHSA-m9x7-h9px-p447` | command-injection | critical | 2026-07-22 |
 | CircleCI MCP server DNS rebinding lets a web page call tools with the… | `CVE-2026-95855`<br>`GHSA-jwj7-74jh-p5c4` | missing-authentication | high | 2026-07-22 |
@@ -1051,8 +1051,116 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | mcp-server-git: an unexpandable sparse index lets submodule filter… | `GHSA-crwj-9h86-9238` | command-execution | critical | 2026-12-05 |
 | mcp-server-git harden_repo ignores core.worktree, so… | `GHSA-pjvq-3c9r-6h2q` | command-execution | critical | 2026-12-05 |
 | mcp-server-git checks a bare repository but runs the filter of a… | `GHSA-xg98-h8vw-5545` | command-execution | critical | 2026-12-05 |
-| MCP reference servers v2.7.0: eleven high-severity confinement and… | `GHSA-22r3-h6hh-63g4`<br>`GHSA-33p6-82cm-6c2c`<br>`GHSA-6c7c-7g2v-v7qx`<br>`GHSA-c3ph-h254-3cg4`<br>`GHSA-f3r7-67gq-3pp6`<br>`GHSA-j4hr-p3xr-v32q`<br>`GHSA-jc92-w368-24f3`<br>`GHSA-m7x8-g56j-mf4q`<br>`GHSA-v8h9-x96f-6g9w`<br>`GHSA-vv37-2wgg-9rq6`<br>`GHSA-74fx-4rhc-wgcp` | path-traversal | high | 2026-12-05 |
-| MCP reference servers v2.7.0: sixteen moderate and low fixes (git… | `GHSA-74v6-p7q4-hj96`<br>`GHSA-q89q-hqvh-9586`<br>`GHSA-6g9w-qjjm-36hh`<br>`GHSA-9mfh-3wgg-p688`<br>`GHSA-p8rj-2xm4-cpcj`<br>`GHSA-v9mf-5f74-gfqh`<br>`GHSA-wvx6-97c6-mr3g`<br>`GHSA-xchx-7969-4mm4`<br>`GHSA-6ffx-f875-85xq`<br>`GHSA-3xw7-4r9f-3qf8`<br>`GHSA-8hv3-6wmw-hg7m`<br>`GHSA-ggc4-rvqq-2xjh`<br>`GHSA-m4f6-xq5r-g74q`<br>`GHSA-72p8-6x4x-6673`<br>`GHSA-8qfg-5898-h84g`<br>`GHSA-669j-gr7x-36h5` | path-traversal | moderate | 2026-12-05 |
+| Language Servers for AWS: incomplete MCP server consent fingerprint… | `CVE-2026-137931`<br>`GHSA-g7wj-xm2j-mhq3` | authorization-bypass | high | 2026-12-01 |
+| Language Servers for AWS: incorrect MCP server consent match logic… | `CVE-2026-137932`<br>`GHSA-jx5v-92wj-37jp` | authorization-bypass | high | 2026-12-01 |
+| Language Servers for AWS: OS command injection in the code review tool | `CVE-2026-137933`<br>`GHSA-x53h-xqf8-8m93` | command-injection | high | 2026-12-01 |
+| Language Servers for AWS: workspace boundary bypass via symlink in… | `CVE-2026-137934`<br>`GHSA-j73h-965f-wh4f` | path-traversal | moderate | 2026-12-01 |
+| Language Servers for AWS: file creation outside the workspace via… | `CVE-2026-137935`<br>`GHSA-m5cv-9xgc-5v4v` | path-traversal | high | 2026-12-01 |
+| Language Servers for AWS (Amazon Q Developer): workspace trust… | `CVE-2026-12957` | improper-trust-boundary | unrated | 2026-06-23 |
+| Langflow OSS: unauthenticated authentication bypass | `CVE-2026-93680` | authentication-bypass | critical | 2026-10-28 |
+| Langflow OSS: unauthenticated code execution via improper control of… | `CVE-2026-110186` | code-injection | critical | 2026-10-28 |
+| Langflow OSS: Agentic Assistant can generate component code that runs… | `CVE-2026-110193` | code-injection | high | 2026-10-28 |
+| Langflow OSS: exposure of insufficiently protected credentials | `CVE-2026-110192` | information-disclosure | moderate | 2026-10-28 |
+| mcp-server-git: index entries under a symlink leak files outside… | `GHSA-22r3-h6hh-63g4` | path-traversal | high | 2026-12-05 |
+| mcp-server-git executes a nested submodule transport helper through… | `GHSA-33p6-82cm-6c2c` | command-injection | high | 2026-12-05 |
+| mcp-server-git: submodule index symlink lets git_add overwrite an… | `GHSA-6c7c-7g2v-v7qx` | path-traversal | high | 2026-12-05 |
+| mcp-server-git: concurrent core.worktree rewrite after the check… | `GHSA-74v6-p7q4-hj96` | race-condition | moderate | 2026-12-05 |
+| mcp-server-git: core.attributesFile lets a repo leak parts of files… | `GHSA-q89q-hqvh-9586` | information-disclosure | moderate | 2026-12-05 |
+| mcp-server-git: --repository refusal errors leak where outside… | `GHSA-6g9w-qjjm-36hh` | information-disclosure | low | 2026-12-05 |
+| mcp-server-git: git_merge uncaught StopIteration on a forged tree… | `GHSA-9mfh-3wgg-p688` | denial-of-service | low | 2026-12-05 |
+| mcp-server-fetch: punycode charset in Content-Type hangs the server… | `GHSA-m4f6-xq5r-g74q` | denial-of-service | low | 2026-12-05 |
+| server-memory: planted symlink at the memory file leaks its target on… | `GHSA-72p8-6x4x-6673` | information-disclosure | moderate | 2026-12-05 |
+| server-memory: refreshLock symlink race touches any file the server… | `GHSA-8qfg-5898-h84g` | race-condition | low | 2026-12-05 |
+| server-everything: gzip-file-as-resource memory DoS via one-byte HTTP… | `GHSA-669j-gr7x-36h5` | denial-of-service | moderate | 2026-12-05 |
+| Microsoft 365 Copilot information disclosure (ReLeak chain 1: Bing… | `CVE-2026-124115` | prompt-injection | high | 2026-12-17 |
+| Microsoft 365 Copilot information disclosure (ReLeak chain 2… | `CVE-2026-124132` | prompt-injection | high | 2026-12-17 |
+| Microsoft 365 Copilot Business Chat information disclosure (ReLeak… | `CVE-2026-78501` | prompt-injection | high | 2026-09-17 |
+| mssql-mcp: SQL injection in write tools via unparameterized table… | `CVE-2026-63129`<br>`GHSA-2m9m-6cr5-9x25` | sql-injection | high | 2026-11-19 |
+| obsidian-sync-mcp: missing Host/Origin validation allows… | `CVE-2026-77283`<br>`GHSA-mx6p-3fg7-v6pj` | dns-rebinding | high | 2026-11-19 |
+| VS Code: malicious MCP server elicitation message rendered as a… | `CVE-2026-120779`<br>`GHSA-66hq-jw93-462h` | command-injection | high | 2026-11-10 |
+| MetaMCP: missing authorization on tRPC logs.get and logs.clear | `CVE-2026-149104`<br>`GHSA-9mw8-v24q-jvfc` | missing-authorization | moderate | 2026-12-09 |
+| MetaMCP: IDOR in tools.getByMcpServerUuid exposes other accounts' MCP… | `CVE-2026-149103`<br>`GHSA-54rp-rrvm-2wh2` | idor | low | 2026-12-09 |
+| Spring AI MCP server Streamable HTTP starters: no session cap or idle… | `CVE-2026-59490` | denial-of-service | high | 2026-12-17 |
+| Spring AI mcp-spring-webmvc: unbounded request body enables remote… | `CVE-2026-59493` | denial-of-service | high | 2026-12-17 |
+| FrontMCP: transparent JWT issuer and audience validation bypass | `CVE-2026-67532`<br>`GHSA-hvvp-67p3-j379` | authentication-bypass | high | 2026-12-10 |
+| vLLM: explicit truncation side causes excessive tokenizer resource… | `CVE-2026-59718`<br>`GHSA-984c-w4rc-mv87` | denial-of-service | moderate | 2026-12-11 |
+| Visual Studio Copilot (and SSMS): filename check bypass on MCP/config… | `CVE-2026-103572` | prompt-injection | high | 2026-10-13 |
+| AutoGPT Platform: E2B code-execution blocks leave sandboxes running… | `CVE-2026-132260`<br>`GHSA-6jc8-g72m-gf95` | resource-exhaustion | moderate | 2026-11-17 |
+| Crypto APIs MCP servers: no authentication in Streamable HTTP mode… | `CVE-2026-138026`<br>`GHSA-ch93-chgh-635m`<br>`GHSA-mhj6-wq83-cqf5` | missing-authentication | high | 2026-11-27 |
+| F5 AI Guardrails and AI Red Team: SSRF (exploited) | `CVE-2026-144435` | ssrf | unrated | 2026-12-09 |
+| mcp-memory-service: store-scoped writers can write into other memory… | `CVE-2026-151186`<br>`GHSA-2p6f-ff63-8r94` | authorization-bypass | high | 2026-12-14 |
+| AWS Pricing MCP Server: path traversal and arbitrary write in a… | `CVE-2026-126816`<br>`GHSA-mqm3-w68j-75mw` | path-traversal | moderate | 2026-11-16 |
+| GPUStack: authentication bypass via trusted loopback source grants… | `CVE-2026-102895`<br>`GHSA-gj9m-f8ph-pmhr` | authentication-bypass | critical | 2026-11-04 |
+| mcp-server-git: configured --repository root can be retargeted… | `GHSA-3whj-m8jj-x97q` | access-control-bypass | moderate | 2026-11-27 |
+| server-memory: saveGraph temp-file race lets a symlink change… | `GHSA-48j5-hj63-c82c` | race-condition | moderate | 2026-11-27 |
+| mcp-server-git: git_show reads outside --repository after a… | `GHSA-5pwg-5xfw-x322` | race-condition | moderate | 2026-11-27 |
+| mcp-server-git: repo_path expands environment variables and errors… | `GHSA-f33v-89w7-f9vc` | information-disclosure | moderate | 2026-11-27 |
+| mcp-server-fetch: incomplete robots.txt fix misses backslash and… | `GHSA-g7v6-hfx3-8rv6` | policy-bypass | low | 2026-11-27 |
+| mcp-server-git: git_merge overwrites ignored local files on a… | `GHSA-qf89-h82f-h5r5` | integrity-bypass | low | 2026-11-27 |
+| mcp-server-git: git_remote credential redaction bypass exposes host… | `GHSA-wvv2-676g-r57j` | information-disclosure | moderate | 2026-11-27 |
+| Gortex: indexer follows out-of-repo symlinks, search_text serves… | `CVE-2026-87003`<br>`GHSA-6vhf-4wcm-2r83` | path-traversal | moderate | 2026-12-10 |
+| Gortex: write_file/edit_file/move_inline MCP tools escape repository… | `CVE-2026-62964`<br>`GHSA-w42c-h7hr-f67p` | path-traversal | high | 2026-11-18 |
+| Code Graph RAG: structural_search/structural_replace follow… | `CVE-2026-87008`<br>`GHSA-85gg-2gfq-q95m` | path-traversal | high | 2026-11-05 |
+| mcp-server-git: hard-linked .git/logs/HEAD reflog escapes repository… | `GHSA-m7x8-g56j-mf4q` | path-traversal | high | 2026-12-05 |
+| mcp-server-git: git_checkout writes outside --repository via .git… | `GHSA-v8h9-x96f-6g9w` | path-traversal | high | 2026-12-05 |
+| mcp-server-git: filter defined in an include file created by a git… | `GHSA-vv37-2wgg-9rq6` | command-execution | high | 2026-12-05 |
+| server-filesystem: --read-only-dir bypass on case-insensitive Linux… | `GHSA-74fx-4rhc-wgcp` | authorization-bypass | high | 2026-12-05 |
+| server-filesystem: symlink errors leak existence and real paths of… | `GHSA-6ffx-f875-85xq` | information-disclosure | low | 2026-12-05 |
+| mcp-server-fetch: small page exhausts memory during HTML-to-Markdown… | `GHSA-3xw7-4r9f-3qf8` | denial-of-service | moderate | 2026-12-05 |
+| mcp-server-fetch: robots.txt User-agent groups cause quadratic memory… | `GHSA-8hv3-6wmw-hg7m` | denial-of-service | moderate | 2026-12-05 |
+| mcp-server-fetch: robots.txt ignored when it starts with a UTF-8 BOM | `GHSA-ggc4-rvqq-2xjh` | policy-bypass | low | 2026-12-05 |
+| mcp-atlassian: SSE transport skips UserTokenMiddleware… | `CVE-2026-152979`<br>`GHSA-5j8j-256g-vvp5` | missing-authentication | critical | 2026-12-15 |
+| mcp-atlassian: SSE message endpoint accepts other methods/sub-paths… | `CVE-2026-152951`<br>`GHSA-2w5r-h8v2-c9cx` | authentication-bypass | moderate | 2026-12-15 |
+| PrimeFaces 5.x weak encryption leading to remote code execution, used… | `CVE-2017-1000486` | remote-code-execution | critical | 2018-01-03 |
+| GitLab password reset emails delivered to unverified address, used by… | `CVE-2023-7028` | account-takeover | critical | 2024-01-12 |
+| Adobe Commerce SessionReaper improper input validation (session… | `CVE-2025-54236` | improper-input-validation | critical | 2025-09-09 |
+| MCP Python SDK client fetches server-chosen $ref URLs when validating… | `CVE-2026-116686`<br>`GHSA-rwrf-2pqf-9j8j` | ssrf | moderate | 2026-09-28 |
+| greptimedb-mcp-server: read-only security_gate bypass via comment… | `CVE-2026-144452`<br>`GHSA-v2wh-92mj-qxq7`<br>`GHSA-f634-6rhm-8j48` | sql-injection | moderate | 2026-12-02 |
+| LiteLLM Enterprise proxy: unauthenticated local file read leaks… | `CVE-2026-145672`<br>`GHSA-w4c7-34wj-hqm8`<br>`GHSA-qwjr-vrvc-999g` | information-disclosure | critical | 2026-10-27 |
+| mcp-atlassian: JQL built by concatenation lets LLM-steered input pull… | `CVE-2026-145476` | prompt-injection | moderate | 2026-12-07 |
+| mcp-atlassian: SSRF via icon_url in Jira tools | `CVE-2026-77245`<br>`GHSA-6rrj-86cw-gg9j` | ssrf | high | 2026-12-07 |
+| vLLM: oversized images exhaust server memory in the multimodal image… | `CVE-2026-59719`<br>`GHSA-v267-gpq6-pvhv` | denial-of-service | high | 2026-12-11 |
+| Electerm MCP Server widget: missing Host/Origin validation enables… | `CVE-2026-136630`<br>`GHSA-45rj-2wq9-r9mr` | dns-rebinding | high | 2026-11-25 |
+| bagel-mcp: unsandboxed DuckDB SQL (file read/write, SSRF) and rsync… | `GHSA-gx2g-3pch-43q5` | command-injection | critical | 2026-11-15 |
+| AWS API MCP Server: OAuth mode skips token audience validation | `CVE-2026-115413`<br>`GHSA-4prq-p2x5-w9fh` | authentication-bypass | high | 2026-10-27 |
+| Google Cloud CLI remote MCP server: argument injection and SSRF in… | `CVE-2026-115499` | argument-injection | moderate | 2026-12-16 |
+| Malicious zotero-mcp-server 0.18.1 on PyPI, MCP Registry and GHCR | `GHSA-997x-r2vh-w8r5` | malicious-package | malware | 2026-12-11 |
+| gemini-mcp-tool through 1.1.8: model parameter injects Gemini CLI… | `CVE-2026-142216` | argument-injection | high | 2026-12-02 |
+| Convex Agent listThreadsByUserId can return other users' threads via… | `GHSA-5j9w-g9rp-853h` | authorization-bypass | moderate | 2026-10-13 |
+| Convex RAG list/listChunks can return other namespaces' entries and… | `GHSA-w3hm-8cw7-hgv5` | authorization-bypass | high | 2026-10-13 |
+| Convex AI Budget paginate can return budgets of other dimensions via… | `GHSA-29cg-fqrc-crv9` | authorization-bypass | moderate | 2026-10-13 |
+| Ray arbitrary code execution via jobs submission API (disputed… | `CVE-2023-48022`<br>`GHSA-6wgj-66m2-xxp2` | missing-authentication | critical | 2023-11-28 |
+| Ray /log_proxy SSRF (disputed) | `CVE-2023-48023`<br>`GHSA-3xqf-mvhg-35j8` | ssrf | critical | 2023-11-28 |
+| Ray dashboard OS command injection via cpu_profile parameter | `CVE-2023-6019`<br>`GHSA-h3xg-wv58-5p43` | command-injection | critical | 2023-11-16 |
+| Ray /static/ local file read without authorization | `CVE-2023-6020`<br>`GHSA-6cxr-8q3m-jwrr` | missing-authentication | critical | 2023-11-16 |
+| LiteLLM proxy: unauthenticated requests can add arbitrary spend via… | `GHSA-9wxp-g93x-vmcv` | denial-of-service | high | 2026-12-18 |
+| LiteLLM proxy: OAuth endpoints from MCP discovery document allow SSRF… | `GHSA-p8hg-wgxh-3m7x` | ssrf | high | 2026-12-18 |
+| LiteLLM proxy: unauthenticated proxy_admin takeover via… | `GHSA-pr9m-xfj5-j534` | authentication-bypass | critical | 2026-12-18 |
+| LiteLLM proxy: authenticated spend-log query injection to proxy_admin… | `GHSA-w3rf-r5cc-8jcg` | injection | high | 2026-12-18 |
+| mcp-server-git: hooks symlink exemption lets git_merge write outside… | `GHSA-c3ph-h254-3cg4` | path-traversal | high | 2026-12-05 |
+| mcp-server-git: configured repository root can be retargeted through… | `GHSA-f3r7-67gq-3pp6` | information-disclosure | high | 2026-12-05 |
+| mcp-server-git: config-based hooks (Git 2.54+) run a program on… | `GHSA-j4hr-p3xr-v32q` | code-execution | high | 2026-12-05 |
+| mcp-server-git: fake Git dir in a clone can set the --repository root… | `GHSA-jc92-w368-24f3` | access-control | high | 2026-12-05 |
+| mcp-server-git: git_merge deletes uncommitted and ignored files in a… | `GHSA-p8rj-2xm4-cpcj` | data-loss | low | 2026-12-05 |
+| server-filesystem: non-UTF-8 allowed directory resolves to a sibling… | `GHSA-v9mf-5f74-gfqh` | path-traversal | moderate | 2026-12-05 |
+| server-filesystem: --read-only-dir bypass via move_file and… | `GHSA-wvx6-97c6-mr3g` | access-control | moderate | 2026-12-05 |
+| server-filesystem: create_directory NFC-twin symlink race creates… | `GHSA-xchx-7969-4mm4` | race-condition | moderate | 2026-12-05 |
+| Jupyter MCP Server: Host-header spoof bypasses localhost-only… | `CVE-2026-137189`<br>`GHSA-f8rf-rcrx-h6r9` | authentication-bypass | critical | 2026-09-01 |
+| Jupyter MCP Server: browser DNS rebinding can hijack the Jupyter… | `CVE-2026-77359`<br>`GHSA-9x8x-crjq-g64h` | dns-rebinding | critical | 2026-07-12 |
+| Jupyter MCP Server: unauthenticated /api/connect and /api/stop in… | `CVE-2026-77318`<br>`GHSA-24pw-rf5p-mgp7` | missing-authentication | high | 2026-07-11 |
+| AWS HealthOmics MCP Server: arbitrary code execution in workflow… | `CVE-2026-142134`<br>`GHSA-4h8f-6284-fpxp` | code-execution | high | 2026-12-03 |
+| MCP Inspector: remote MCP server can run code via OAuth authorization… | `GHSA-q978-78c7-phqw` | command-injection | high | 2026-10-21 |
+| open (npm) OS command injection on Windows/WSL, reaching MCP… | `CVE-2026-119025`<br>`GHSA-jgwm-4pmq-r4w4` | command-injection | high | 2026-10-29 |
+| Kong Konnect MCP server: stored prompt injection and credential… | `CVE-2026-13341`<br>`GHSA-7767-3m3w-2p44` | prompt-injection | high | 2026-05-15 |
+| Braintrust LiteLLM instrumentation records provider credentials in… | `CVE-2026-85276`<br>`GHSA-xwg7-7579-vg67` | information-disclosure | high | 2026-07-17 |
+| OpenLore spec-generation writer path traversal via unsanitized… | `CVE-2026-87001`<br>`GHSA-5j8x-q7q6-58j5` | path-traversal | moderate | 2026-08-02 |
+| pain001-mcp commit_payment_batch writes to any path behind a… | `CVE-2026-136620`<br>`GHSA-r4x8-fc29-xm5r`<br>`GHSA-hqw7-q8v2-pq3m` | path-traversal | high | 2026-11-07 |
+| WhoDB read-only mode and MCP write-approval gate bypassed by SELECT… | `GHSA-pvf2-6h4x-r24j` | authorization-bypass | moderate | 2026-09-30 |
+| Linux kernel BPF reuseport cBPF use-after-free, used in a… | `CVE-2026-52910`<br>`GHSA-gj4p-2qjv-wchv` | use-after-free | high | 2026-06-19 |
+| @platformatic/mcp OAuth access-token leak via unvalidated redirect_uri | `CVE-2026-149207`<br>`GHSA-3gq7-wc7v-hqjg`<br>`GHSA-2895-p8wj-5w38` | open-redirect | high | 2026-10-07 |
+| open-gsd gsd-core companion MCP server: unconfined state path allows… | `CVE-2026-150804`<br>`GHSA-gpgh-gj6x-w5cg` | path-traversal | high | 2026-12-14 |
+| Kong AI Gateway / Gateway Enterprise SQL injection via model name in… | `CVE-2026-92544` | sql-injection | high | 2026-11-10 |
+| Malicious code in lighter-points-mcp (PyPI) disguised as an MCP server | `GHSA-3734-9qfw-pqxm` | malicious-package | malware | 2026-12-19 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1365,9 +1473,9 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 259 |
-| **B** | Strong secondary | 33 |
-| **C** | Reputable press | 24 |
+| **A** | Primary or authoritative | 397 |
+| **B** | Strong secondary | 34 |
+| **C** | Reputable press | 26 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 
