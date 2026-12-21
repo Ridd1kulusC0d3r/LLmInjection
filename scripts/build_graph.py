@@ -136,23 +136,60 @@ def stix_type_for(node: dict) -> str:
         "tool": "tool",
     }.get(node["type"], "x-llminjection-object")
 
+IDENTITY = f"identity--{uuid.uuid5(NAMESPACE, 'identity:llminjection')}"
+TLP_CLEAR = "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"  # STIX 2.1 built-in TLP:WHITE, equivalent to TLP:CLEAR
+EXTENSION = f"extension-definition--{uuid.uuid5(NAMESPACE, 'extension:llminjection')}"
+EPOCH = "2026-09-30T00:00:00.000Z"
+STIX_RENAME = {"uses-tool": "uses"}
+STIX_REVERSE = {"conducts": "attributed-to", "mitigated-by": "mitigates"}  # actor conducts campaign; technique mitigated-by control
+CONF = {"confirmed": 95, "high": 80, "medium": 60, "low": 30, "unverified": 10}
+
+
+def stix_ts(value: str) -> str | None:
+    """Turn a record date (YYYY, YYYY-MM or YYYY-MM-DD) into a STIX timestamp; None when it is not a date."""
+    import re  # noqa: PLC0415
+    m = re.fullmatch(r"(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?", str(value or "")[:10])
+    if not m:
+        return None
+    return f"{m.group(1)}-{m.group(2) or '01'}-{m.group(3) or '01'}T00:00:00.000Z"
+
+
+def record_times(data: dict) -> tuple[str, str]:
+    first = [stix_ts(data.get(k)) for k in ("first_seen", "date", "published", "reported", "added")]
+    last = [stix_ts(data.get(k)) for k in ("last_verified", "last_seen", "reported", "published", "date")]
+    created = min((d for d in first if d), default=EPOCH)
+    modified = max([d for d in last if d] + [created])
+    return created, modified
+
+
 def stix_object(node: dict) -> dict:
     st = stix_type_for(node)
     data = node["data"]
+    created, modified = record_times(data)
     obj = {
         "type": st,
         "spec_version": "2.1",
         "id": stix_id(st, node["id"]),
-        "created": "2026-09-30T00:00:00.000Z",
-        "modified": "2026-09-30T00:00:00.000Z",
+        "created": created,
+        "modified": modified,
+        "created_by_ref": IDENTITY,
+        "object_marking_refs": [TLP_CLEAR],
         "name": node["label"],
         "x_llminjection_id": node["id"],
+        "extensions": {EXTENSION: {"extension_type": "new-sdo" if st.startswith("x-") else "toplevel-property-extension"}},
     }
     description = data.get("summary") or data.get("description") or data.get("hypothesis")
     if description:
         obj["description"] = description
+    if data.get("confidence") in CONF:
+        obj["confidence"] = CONF[data["confidence"]]
     if st == "threat-actor":
         obj["threat_actor_types"] = ["unknown"]
+    if st == "x-llminjection-source" and data.get("url"):
+        obj["external_references"] = [{"source_name": data.get("publisher") or node["id"], "url": data["url"],
+                                       "external_id": node["id"]}]
+        if data.get("grade"):
+            obj["x_llminjection_grade"] = data["grade"]
     if st == "vulnerability":
         refs = []
         for identifier in data.get("identifiers", []):
@@ -178,33 +215,64 @@ def stix_object(node: dict) -> dict:
             obj["external_references"] = refs
     return obj
 
-def write_stix(g: dict) -> None:
-    id_map, objects = {}, []
+
+def stix_preamble() -> list[dict]:
+    identity = {"type": "identity", "spec_version": "2.1", "id": IDENTITY, "created": EPOCH, "modified": EPOCH,
+                "name": "LLMInjection", "identity_class": "organization",
+                "description": "LLMInjection open AI-threat intelligence dataset (https://github.com/Ridd1kulusC0d3r/LLmInjection).",
+                "object_marking_refs": [TLP_CLEAR]}
+    extension = {"type": "extension-definition", "spec_version": "2.1", "id": EXTENSION, "created": EPOCH, "modified": EPOCH,
+                 "created_by_ref": IDENTITY, "object_marking_refs": [TLP_CLEAR],
+                 "name": "LLMInjection custom objects and properties",
+                 "description": "x-llminjection-* objects (incident, model, framework, test-case, detection, source) and the "
+                                "x_llminjection_id / x_llminjection_grade properties. Schemas: data/*.json in the repository.",
+                 "schema": "https://github.com/Ridd1kulusC0d3r/LLmInjection/tree/main/schemas",
+                 "version": "1.0.0", "extension_types": ["new-sdo", "toplevel-property-extension"],
+                 "extension_properties": ["x_llminjection_id", "x_llminjection_grade"]}
+    return [identity, extension]
+
+
+def stix_bundle(g: dict) -> dict:
+    id_map, objects = {}, stix_preamble()
+    created_of = {}
     for node in g["nodes"]:
         obj = stix_object(node)
         id_map[node["id"]] = obj["id"]
+        created_of[obj["id"]] = obj["created"]
         objects.append(obj)
-    conf = {"confirmed": 95, "high": 80, "medium": 60, "low": 30, "unverified": 10}
     for edge in g["edges"]:
         if edge["source"] not in id_map or edge["target"] not in id_map:
             continue
+        src, dst = id_map[edge["source"]], id_map[edge["target"]]
+        kind = edge["relationship"]
+        kind = STIX_RENAME.get(kind, kind)
+        if kind in STIX_REVERSE:  # use the STIX 2.1 vocabulary where one exists, reversing direction
+            kind, src, dst = STIX_REVERSE[kind], dst, src
+        when = max(created_of[src], created_of[dst])
         objects.append({
             "type": "relationship",
             "spec_version": "2.1",
             "id": stix_id("relationship", edge["id"]),
-            "created": "2026-09-30T00:00:00.000Z",
-            "modified": "2026-09-30T00:00:00.000Z",
-            "relationship_type": edge["relationship"],
-            "source_ref": id_map[edge["source"]],
-            "target_ref": id_map[edge["target"]],
-            "confidence": conf.get(edge["confidence"], 50),
+            "created": when,
+            "modified": when,
+            "created_by_ref": IDENTITY,
+            "object_marking_refs": [TLP_CLEAR],
+            "relationship_type": kind,
+            "source_ref": src,
+            "target_ref": dst,
+            "confidence": CONF.get(edge["confidence"], 50),
             "x_llminjection_id": edge["id"],
+            "extensions": {EXTENSION: {"extension_type": "toplevel-property-extension"}},
         })
-    bundle = {
+    return {
         "type": "bundle",
         "id": f"bundle--{uuid.uuid5(NAMESPACE, 'bundle:llminjection')}",
         "objects": objects,
     }
+
+
+def write_stix(g: dict) -> None:
+    bundle = stix_bundle(g)
     with (DIST / "llminjection-stix.json").open("w", encoding="utf-8") as handle:
         json.dump(bundle, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
