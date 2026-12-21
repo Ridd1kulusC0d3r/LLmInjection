@@ -116,6 +116,8 @@ def build(out: Path) -> None:
     shutil.copytree(dist / "navigator", out / "navigator")
     from build_feed import build as build_feed  # noqa: PLC0415
     build_feed(out, index)
+    from build_static_pages import build as build_static  # noqa: PLC0415
+    build_static(out)
 
 
 def main() -> int:
