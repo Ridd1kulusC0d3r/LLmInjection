@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 75 record(s), 35 publisher(s), best grade A, newest 2026 |
+| Evidence | 78 record(s), 36 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 0 specification(s) |
 | Controls | 1 |
@@ -74,6 +74,7 @@ What the repository links to it:
 - 2026 · [SANDWORM RELIC Gemini-assisted operations against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SANDWORM-RELIC-UKRAINE-GEMINI-2026) (campaign, confirmed)
 - 2026-08 · [Sapphire Sleet Rust software supply-chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SAPPHIRE-SLEET-RUST-2026-08) (campaign, medium)
 - 2026 · [SHADOW-AETHER-040 agentic intrusions against Latin American governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-040) (campaign, high)
+- 2026-04 · [SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-064) (campaign, medium)
 - 2026-08 · [SilkParasite espionage against Central Asian governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SILKPARASITE-CENTRAL-ASIA) (campaign, medium)
 - 2026 · [STAC6994 agent-driven EDR-evasion development lab](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STAC6994-AGENTIC-EDR-EVASION-LAB) (campaign, confirmed)
 - 2025 · [TEMP.Zagros Gemini-assisted custom malware development](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEMP-ZAGROS-GEMINI-MALWARE-DEV) (campaign, confirmed)
@@ -84,6 +85,7 @@ What the repository links to it:
 - 2025-11 · [COINBAIT phishing kit built with Lovable AI](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC5356-COINBAIT) (campaign, medium)
 - 2025 · [UNC795 Gemini use across the attack lifecycle](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC795-GEMINI-INTRUSION-TOOLING) (campaign, confirmed)
 - 2026-10 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, confirmed)
+- 2025-12 · [Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WATER-SACI-SORVEPOTEL-2025-12) (campaign, high)
 - 2025 · [Carding store maintained with Claude Code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-AI-CARDING-STORE) (fraud, confirmed)
 - 2026 · [CANFAIL and LONGSTREAM: LLM-generated decoy code in Russia-nexus malware against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CANFAIL-LONGSTREAM-LLM-DECOY-CODE) (malware, high)
 - 2026-02 · [EvilTokens AI-enabled email compromise service disrupted](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-EVILTOKENS-AI-BEC-SERVICE) (fraud, confirmed)
@@ -92,6 +94,7 @@ What the repository links to it:
 - 2026 · [Criminal actor uses an AI model to develop a 2FA-bypass zero-day](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-AI-ZERO-DAY) (intrusion, high)
 - 2026-06 · [Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTIO-CLAUDE-DEEPSEEK-INTRUSIONS) (intrusion, confirmed)
 - 2026-06 · [Suspected AI-generated PowerShell script used for Active Directory enumeration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTRESS-VIBE-CODED-AD-ENUMERATION) (intrusion, high)
+- 2025-10 · [Maverick: WhatsApp-spread Brazilian banking trojan written with AI help](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MAVERICK-WHATSAPP-BANKER-2025-10) (malware, confirmed)
 - 2026-11 · [AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12) (intrusion, high)
 - 2026-08 · [Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEURAL-OVERRIDE-RAT-2026) (malware, high)
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, confirmed)

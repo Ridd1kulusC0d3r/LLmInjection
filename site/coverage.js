@@ -114,9 +114,18 @@ function covActorsTable(){
   const legend=`<caption class="mxcap"><div>${techs.map(id=>`<span><span class="id">${esc(id.slice(-4))}</span> ${esc(name[id])}</span>`).join("")}</div></caption>`;
   return legend+head+`<tbody>${rows}</tbody>`;
 }
-/* Case view: AI malware, Brazil and AI fraud, read from case-coverage.json (scripts/build_case_coverage.py), loaded on first use. */
+/* Case view: AI malware, Brazil, AI fraud and agent skill supply chain, read from case-coverage.json (scripts/build_case_coverage.py), loaded on first use. */
 let CASES=null,CASES_LOADING=false;
 const caseTx=o=>(I18N.lang==="pt"?o.pt:o.en)||o.en||"";
+/* Evidence line under each case: AI role, runtime AI shown or not, seen against victims or not, confidence (note and geography on hover). */
+function caseEv(x){
+  const e=x.evidence;if(!e||!e.ai_role)return"";
+  const tip=[e.geography,e.note].filter(Boolean).join(" · ");
+  return`<span class="cev" title="${esc(tip)}"><span class="cev-role ${esc(e.ai_role)}">${esc(t("cov.cases.role."+e.ai_role))}</span>`+
+    `<span class="cev-flag ${e.runtime_ai_confirmed?"yes":"no"}">${esc(t("cov.cases.runtime."+(e.runtime_ai_confirmed?"yes":"no")))}</span>`+
+    `<span class="cev-flag ${e.observed_in_campaign?"yes":"no"}">${esc(t("cov.cases.observed."+(e.observed_in_campaign?"yes":"no")))}</span>`+
+    `<span class="cev-conf">${esc(t("cov.cases.conf",{c:e.confidence}))}</span></span>`;
+}
 function covCasesTable(){
   if(!CASES){
     if(!CASES_LOADING){CASES_LOADING=true;fetch("case-coverage.json").then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{CASES=d||{lanes:[]};renderCoverage()})}
@@ -125,7 +134,7 @@ function covCasesTable(){
   const head=`<thead><tr>${["case","date","region","techniques","direct","via","status"].map(k=>`<th scope="col">${esc(t("cov.cases.th."+k))}</th>`).join("")}</tr></thead>`;
   const body=CASES.lanes.map(l=>{
     const c=l.counts,sum=t("cov.cases.counts",{d:nf(c.direct),t:nf(c.technique),g:nf(c.gap)});
-    const rows=l.cases.map(x=>`<tr><td>${link(x.id,x.name)}<br><span class="id">${esc(x.id)}</span></td><td>${esc(x.date||"–")}</td><td>${esc((x.regions||[]).join(", ")||"–")}</td>`+
+    const rows=l.cases.map(x=>`<tr><td>${link(x.id,x.name)}<br><span class="id">${esc(x.id)}</span>${caseEv(x)}</td><td>${esc(x.date||"–")}</td><td>${esc((x.regions||[]).join(", ")||"–")}</td>`+
       `<td>${x.techniques.map(tq=>link(tq.id,tq.id)).join(" ")||"–"}</td>`+
       `<td>${x.direct.length?x.direct.map(d=>`${link(d.id,d.id)}${d.rule?` <span class="impl rule">${esc(t("cov.rule.short"))}</span>`:""}`).join("<br>"):"–"}${x.hub_families.length?`<br><span class="note">${esc(x.hub_families.join(", "))}</span>`:""}</td>`+
       `<td>${nf(x.via_technique)}${x.via_technique_rules?` <span class="note">(${esc(t("cov.cases.withrule",{n:nf(x.via_technique_rules)}))})</span>`:""}</td>`+
@@ -138,7 +147,7 @@ function renderCoverage(){
   const tbl=$("#coverageTable");
   if(COV.view==="cases"){
     $("#covShowWrap").hidden=true;$("#covFormula").hidden=true;
-    $("#covNote").textContent=CASES?.meta?caseTx(CASES.meta.caveat):t("cov.cases.note");
+    $("#covNote").textContent=CASES?.meta?[caseTx(CASES.meta.caveat),CASES.meta.evidence?caseTx(CASES.meta.evidence):""].filter(Boolean).join(" "):t("cov.cases.note");
     tbl.className="tbl cov cases";tbl.innerHTML=covCasesTable();afterRender();return;
   }
   if(!state.cov){tbl.innerHTML=`<tbody><tr><td class="empty">${esc(t("cov.unavailable"))}</td></tr></tbody>`;return}

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 25 record(s), 16 publisher(s), best grade A, newest 2026-12-02 |
+| Evidence | 30 record(s), 24 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 6 |
 | Detections | 5 rule file(s), 3 specification(s) |
 | Controls | 2 |
@@ -27,6 +27,9 @@ An agent is induced to use an authorized tool outside intended purpose or contex
 
 What the repository links to it:
 
+- 2026-02 · [ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS) (campaign, confirmed)
+- 2026-12 · [ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12) (campaign, confirmed)
+- 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, confirmed)
 - 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, confirmed)
 - 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, confirmed)
 - 2025-07-13 · [Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0047) (atlas-incident, high)
@@ -34,7 +37,9 @@ What the repository links to it:
 - 2026-07-08 · [Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure (AML.CS0068)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0068) (atlas-incident, high)
 - 2026-11 · [Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11) (supply-chain, high)
 - 2026-11 · [ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEBUSEC-ARTEXPOT-2026-11) (defensive-research, medium)
+- 2025-08 · [s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT) (supply-chain, confirmed)
 - 2026-10 · [Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10) (unintended-access, high)
+- 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, confirmed)
 - 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, confirmed)
 - 2026-03-30 · [CrewAI JSON loader arbitrary local file read](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2285) (path-traversal, confirmed)
 - 2026-03-30 · [CrewAI RAG tool server-side request forgery](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2286) (server-side-request-forgery, confirmed)

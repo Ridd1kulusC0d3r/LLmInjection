@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 7 record(s), 5 publisher(s), best grade A, newest 2026-12 |
+| Evidence | 8 record(s), 6 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -33,6 +33,7 @@ What the repository links to it:
 - 2026 · [UNC6201 automated premium LLM account registration and cancellation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN) (campaign, medium)
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
 - 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, high)
+- 2026-10 · [NIK C2: Go implant that relays operator prompts to OpenAI from the victim host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NIK-C2-OPENAI-RELAY-2026-10) (malware, high)
 - 2026-12 · [Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12) (defensive-research, medium)
 
 Actors whose campaigns use it: GTG-50014, GTG-50020, GTG-50029, UNC6201. Vendor labels are kept as published and never merged without evidence.

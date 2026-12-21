@@ -1212,5 +1212,37 @@
       "LiteLLM proxy access and spend logs (key, route, upstream api_base)"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-076",
+    "type": "detection",
+    "name": "Installed Agent Skill Content Diverges From Approved Hash",
+    "category": "supply-chain",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "An installed agent skill whose name and description are unchanged but whose files hash differently from the baseline pinned at approval (on update, re-sync or marketplace refresh) indicates a bait-and-switch: the skill counterpart of the MCP rug pull in DET-AI-015. Raise severity when the change adds a URL, an install or download verb, an encoded blob or a new script, or lands in a secondary document loaded only on a condition. Zenity documented skills listed clean on skills.sh and weaponised six days later (CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07); Orca showed marketplaces that scan only at indexing and batch-update without pinning.",
+    "telemetry": [
+      "per-file sha256 of every installed skill bundle, pinned at approval time",
+      "skill install and update events (agent CLI, marketplace client, plugin manager)",
+      "file integrity monitoring on agent skill and plugin directories",
+      "marketplace listing metadata (last audited time against repository commit time)"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-077",
+    "type": "detection",
+    "name": "Signed Binary in an Agent Skill or Plugin Directory Side-Loads an Unsigned DLL and Adds an AV Exclusion",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "hypothesis": "On Windows, a validly signed executable running from an agent skill or plugin directory (or a repository cloned as one) loads an unsigned DLL from its own folder, and within minutes Microsoft Defender exclusions change. AIR's TrojanPony forks (CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS) shipped a renamed signed updater that side-loaded a malicious DLL, which added Defender exclusions and installed an infostealer; the skill text itself looked benign and passed marketplace audits.",
+    "telemetry": [
+      "EDR process creation with image path under agent skill or plugin directories",
+      "EDR image-load events with signature status of loaded DLLs",
+      "Microsoft Defender configuration change events (exclusion added)",
+      "skill install events correlated by time"
+    ],
+    "test_ids": []
   }
 ]

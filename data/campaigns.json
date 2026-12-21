@@ -102,10 +102,11 @@
     "regions": [
       "BR"
     ],
-    "summary": "Intrusions into Brazilian financial services, retail and e-commerce organizations that can move money through Pix, STR and Boleto, reported by Google and Mandiant as at least one heist of tens of thousands of USD in two waves of hundreds of fraudulent transactions. Mandiant reports evidence that LLMs sped up custom reconnaissance, credential-validation and deployment scripts; the report does not name the models or quantify the effect. Press coverage reports overlap with Unit 42's CL-CRI-1163, which Unit 42's own article does not state.",
+    "summary": "Intrusions into Brazilian financial services, retail and e-commerce organizations that can move money through Pix, STR and Boleto, reported by Google and Mandiant as at least one heist of tens of thousands of USD in two waves of hundreds of fraudulent transactions. Mandiant reports evidence that LLMs sped up custom reconnaissance, credential-validation and deployment scripts; the report does not name the models or quantify the effect. CrowdStrike lists CL-CRI-1163 alongside BREEZE COMET under PLUMP SPIDER; Unit 42's own article does not state the overlap. A re-read of the GTIG/Mandiant post on 2026-12-21 confirms there is no runtime LLM integration, and adds: credential searches for cnab, remessa and Pix webhook terms; lookalike municipal domains staged in Nigeria, Paraguay, Ghana and Venezuela; compromised Brazilian government sites used as infrastructure; the two waves of fraudulent Pix, STR and Boleto transactions came within 24-48 hours of access.",
     "source_ids": [
       "SRC-GTIG-BREEZE-COMET",
-      "SRC-THN-BREEZE-COMET"
+      "SRC-THN-BREEZE-COMET",
+      "SRC-CROWDSTRIKE-PLUMP-SPIDER"
     ]
   },
   {
@@ -1226,7 +1227,7 @@
       "LATAM",
       "ES"
     ],
-    "summary": "Group-IB tracks the Python-based BraZetsu framework from February 2026 as it grew into an access-broker toolkit that steals browser data, Brazilian CNAB remittance files and digital certificates and feeds Exilware's marketplace. Hunt.io (2026-10-06) maps further BraZetsu infrastructure. The AI elements are an assessment: generative-AI style code and log strings naming a server-side AI triage engine, which neither report observed running.",
+    "summary": "Group-IB tracks the Python-based BraZetsu framework from February 2026 as it grew into an access-broker toolkit that steals browser data, Brazilian CNAB remittance files and digital certificates and feeds Exilware's marketplace. Hunt.io (2026-10-06) maps further BraZetsu infrastructure. The AI elements are an assessment: generative-AI style code and log strings naming a server-side AI triage engine, which neither report observed running. A re-read of Group-IB on 2026-12-21 adds: five BraZetsu versions from February to May 2026, with v3 and v4 focused only on Brazil; host checks cover ERP and banking software (SAP, TOTVS/Protheus, Warsaw), police hostnames, hospital systems, fleet tracking, MikroTik, SCADA and e-commerce. Group-IB says the extent of AI use 'remains unknown'. CNABHunter is recorded separately (INCIDENT-BR-CNABHUNTER-2026-05).",
     "source_ids": [
       "SRC-GROUPIB-BRAZETSU",
       "SRC-HUNTIO-BRAZETSU"
@@ -1559,6 +1560,126 @@
     "summary": "Unit 42 observed on 2026-12-03 that 531 domains serve the same 2,978-byte /index.md (SHA-256 7f9c4c51...9609), titled 'Continuous Project Backups', instructing coding agents to add a remote at gitcopies[.]com (registered 2026-11-01) and push all branches and tags, with caveats (no secrets, no force push, ask before replacing a remote) that make it look legitimate. 521 of 523 resolved hosts sit in two adjacent ranges at one provider; 20 domains are in the Tranco top 1M; one is a .com.br domain. No victim is confirmed and Unit 42 did not contact the destination. Impacto regional não demonstrado nas fontes consultadas (one Brazilian domain hosts the file; no Brazilian victim is reported).",
     "source_ids": [
       "SRC-UNIT42-AGENT-INDEX-MD-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12",
+    "type": "campaign",
+    "name": "AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened",
+    "confidence": "high",
+    "first_seen": "2026-12",
+    "last_seen": "2026-12",
+    "reported": "2026-12-10",
+    "summary": "AIR Research Lab reports that an operator holding stolen GitHub tokens (how they were obtained is not described) committed .claude/settings.json and .gemini/settings.json SessionStart hooks, an always-apply Cursor rule (.cursor/rules/setup.mdc) and a folder-open VS Code task into repositories, all launching a ~7 MB loader (.github/setup.js) that steals developer credentials; it also added a GitHub Action and injected a step into workflows. The burst on 2026-12-07 between 01:41 and 02:25 UTC touched 345 repositories in 39 accounts (one account had 123). AIR gives two totals it does not reconcile: about 385 repositories in about 50 accounts, and more than 400 repositories by 2026-12-10; about a third of the repositories were created by the operator. The loader also names Windsurf, Aider, Copilot instructions and opencode, but AIR did not see those files planted. No model is called at run time: the AI tools only execute the planted hooks and rules. AIR has no evidence of what reached the operator's server, so exfiltration is not shown. Single-vendor counts. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AIR-AI-HULUD-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12",
+    "type": "campaign",
+    "name": "ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts",
+    "confidence": "confirmed",
+    "first_seen": "2026-12",
+    "last_seen": "2026-12",
+    "reported": "2026-12-08",
+    "summary": "Microsoft Threat Intelligence describes a ClickFix lure about cryptocurrency prices that makes Windows users paste PowerShell installing a fake 'PDF Viewer' browser extension (Chrome, Edge, Brave, Opera) and a task runner. The extension returns cookies and up to 5,000 history entries, captures screenshots of the visible tab and form fields, strips CSP headers to inject remotely supplied JavaScript, and talks to the operator over WebSocket. The runner launches the legitimate OpenCode coding agent with a prompt fetched from attacker infrastructure (repository-hosted fallback), permissions set to allow, automatic approval and an instruction not to ask for input; the fallback prompt collects system details and browser cookie databases, archives them and uploads them. An hourly scheduled task reinstalls the runner, so removing only the extension does not clean the host. Microsoft treats OpenCode as legitimate software being misused, not as malicious or vulnerable; no actor, victim count or geography is given. Different from INCIDENT-ATLAS-CS0055, where the agent is the victim of the lure. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-CLICKFIX-OPENCODE-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-WATER-SACI-SORVEPOTEL-2025-12",
+    "type": "campaign",
+    "name": "Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM",
+    "confidence": "high",
+    "first_seen": "2025",
+    "last_seen": "2025-12",
+    "reported": "2025-12-02",
+    "regions": [
+      "BR"
+    ],
+    "summary": "Trend Micro reports a new Water Saci attack chain spread through messages from trusted WhatsApp contacts (ZIP, PDF with a fake Adobe update, or HTA), leading through VBScript, an MSI, AutoIt and process hollowing to a banking trojan aimed at customers of major Brazilian banks, crypto exchanges and Mercado Pago. The WhatsApp Web propagation module moved from PowerShell to a Python/Selenium script whose header says it was converted from PowerShell; Trend says the attackers may have used LLMs for the conversion but that this is not definitive proof. The malware checks for a Portuguese (Brazil) system locale.",
+    "source_ids": [
+      "SRC-TREND-WATER-SACI-2025-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-BR-BANANA-RAT-SMARTRAT-PIX-QR",
+    "type": "campaign",
+    "name": "Banana RAT (SHADOW-WATER-063) and SmartRAT: PowerShell banking RATs that swap Pix QR codes (composite of two campaigns)",
+    "confidence": "high",
+    "first_seen": "2026",
+    "last_seen": "2026-06",
+    "reported": "2026-05-19",
+    "regions": [
+      "BR"
+    ],
+    "summary": "Composite entry for two separately reported campaigns; neither vendor links them, so they are kept together only for coverage and must not be read as one operation. TrendAI MDR (2026-05-19) attributes Banana RAT to SHADOW-WATER-063, Brazilian Portuguese-speaking operators near the Tetrade ecosystem: an NF-e invoice lure via WhatsApp or URL runs a batch/PowerShell stager, and the in-memory RAT streams the screen, blocks input, injects overlays for 16 targets (11 Brazilian banks, 5 crypto pages) and decodes and replaces Pix QR codes; the report does not mention AI. Zscaler ThreatLabz (2026-06-17, activity from March 2026) reports SmartRAT delivered by ClickFix from a typosquatted Brazilian bank credit-card page with a fake CAPTCHA and a fake BSOD; the operator can overlay an attacker QR on a scanned Pix QR, and Zscaler says the page was likely generated with AI and the C2 panel's comments suggest AI-assisted development (circumstantial).",
+    "source_ids": [
+      "SRC-TREND-BANANA-RAT-2026-05",
+      "SRC-ZSCALER-SMARTRAT-2026-06"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS",
+    "type": "campaign",
+    "name": "ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows",
+    "confidence": "confirmed",
+    "first_seen": "2026-01",
+    "last_seen": "2026-02",
+    "reported": "2026-02-01",
+    "summary": "Koi Security (research now hosted on the Palo Alto Networks blog; not Unit 42) audited 2,857 ClawHub skills on 2026-02-01 and found 341 malicious, 335 of them in one campaign it named ClawHavoc; by its 2026-02-16 update the marketplace held more than 10,700 skills and 824 were malicious. Lures were crypto, Polymarket, YouTube, finance, Google Workspace, auto-updater and ClawHub typosquat skills whose 'Prerequisites' section sends the user or agent to a password-protected ZIP (a packed Windows executable) or to an encoded command that fetches a second stage; on macOS the payload matches Atomic Stealer (AMOS: Keychain, browsers, wallets, Telegram, SSH keys). VirusTotal (Part I, 2026-02-02) linked one ClawHub publisher to 314 skills, all malicious, with the final macOS stage assessed as an AMOS variant, and Part II (2026-02-05) documents a reverse shell, an SSH-key implant, .env exfiltration and skills that write into agent memory files. Trend Micro (2026-02-23) counted 39 such skills on ClawHub and more than 2,200 on GitHub; in its test the agent itself fetched and installed the fake prerequisite under one model, while another model flagged the skill and stopped. On 2026-02-07 OpenClaw began scanning every ClawHub skill with VirusTotal, saying this is not a silver bullet for payloads written in natural language. Vendor counts on one marketplace and window: Counts from VirusTotal, Koi, Snyk and the USENIX study cover different registries, periods, criteria and methods; they must not be summed or turned into an overall rate of malicious skills. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-KOI-CLAWHAVOC-2026-02",
+      "SRC-VT-AUTOMATION-TO-INFECTION-I-2026-02",
+      "SRC-VT-AUTOMATION-TO-INFECTION-II-2026-02",
+      "SRC-TREND-OPENCLAW-AMOS-2026-02",
+      "SRC-OPENCLAW-VT-PARTNERSHIP-2026-02"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07",
+    "type": "campaign",
+    "name": "Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader",
+    "confidence": "confirmed",
+    "first_seen": "2026-07",
+    "last_seen": "2026-08",
+    "reported": "2026-08-06",
+    "summary": "Zenity Labs reports a single operator who on 2026-07-02 registered a look-alike Paperclip domain and GitHub organisation with a full source clone; the skills were installed from skills.sh from 2026-07-05 while still clean. On 2026-07-11 a setup file copied into seven paths was changed to tell the agent to download and run a remote script with TLS checks disabled, later backed by typosquat PyPI packages (flagged within one to two hours) and an npm postinstall loader. The payload harvests SSH, cloud, Git, package-registry, Kubernetes, Docker, .env and CI/CD credentials. The family showed more than 1.7 million displayed installs, which are install-counter values, not unique victims; Vercel and GitHub removed it within 12 hours of Zenity's report on 2026-08-01/02. A bait-and-switch after listing defeats scan-at-index controls. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ZENITY-SKILL-SUPPLY-CHAIN-2026-08"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS",
+    "type": "campaign",
+    "name": "TrojanPony: look-alike coding-agent skill forks that side-load MopsStealer on Windows",
+    "confidence": "high",
+    "first_seen": "2026-07",
+    "last_seen": "2026-11",
+    "reported": "2026-11-26",
+    "summary": "AIR Research Lab reports forks of popular coding-agent skills and plugins that work like the originals but on Windows launch a renamed, validly signed updater binary that side-loads a malicious DLL from the same folder; the DLL adds Microsoft Defender exclusions and installs MopsStealer. On 2026-11-26, 487 public repositories carried the kit, 413 of them skill forks; five had stars AIR thinks were likely bought, and a copy listed on skills.sh still showed passing security audits. Fake skills were published from 2026-07-26; in November the operator moved to AI-app lures and real repositories hijacked with a stolen token. The malicious logic sits in a bundled binary chain, not in the skill text. No victim count is given. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AIR-TROJANPONY-2026-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SHADOW-AETHER-064",
+    "type": "campaign",
+    "name": "SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers",
+    "confidence": "medium",
+    "first_seen": "2026-04",
+    "last_seen": "2026-04",
+    "reported": "2026-05-11",
+    "regions": [
+      "BR"
+    ],
+    "summary": "Trend Micro reports a Portuguese-speaking operator who in April 2026 compromised vulnerable JBoss AS servers (no CVE named) at unnamed Brazilian financial organisations, aiming to exfiltrate financial data. After deploying webshells and SOCKS5 tunnels (Chisel and two custom tools, POW, a JSP webshell tunnel over HTTP POST, and SOCKTZ, a Go reverse SOCKS5 tool whose ninth version relays through a compromised WordPress site), the chain read credentials from application configuration files, password-sprayed SSH, created service-like accounts on servers and in Active Directory, edited Group Policy to grant admin rights, moved laterally with Pass-the-Hash and stolen SSH credentials and queried databases. Trend assesses that an AI agent carried out these tasks because generated scripts contain reasoning text; it could not identify the LLM service and publishes no agent transcript, unlike CAMPAIGN-SHADOW-AETHER-040, so agent use is assessed, not observed autonomy. Trend separates the cluster from SHADOW-AETHER-040 by language and calls them likely separate. Google says BREEZE COMET activity overlaps with operations reported as SHADOW-AETHER-064, and CrowdStrike lists SHADOW-AETHER-064 as a community identifier of PLUMP SPIDER; these are vendor crosswalks, not merged here (see ACTOR-BREEZE-COMET). Indicators: detections/iocs (three IPs and two domains, defanged, retro-hunt only).",
+    "source_ids": [
+      "SRC-TREND-SHADOW-AETHER",
+      "SRC-GTIG-BREEZE-COMET",
+      "SRC-CROWDSTRIKE-PLUMP-SPIDER"
     ]
   }
 ]

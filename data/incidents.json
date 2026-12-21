@@ -643,7 +643,7 @@
     "status": "observed",
     "confidence": "confirmed",
     "date": "2026-08",
-    "summary": "GreyNoise and Blackpoint independently report an operator using AI agents (GreyNoise cites OpenAI Codex as harness with a DeepSeek model) to research CVE-2026-81578 and CVE-2026-82078, build exploits and tooling, and exploit PaperCut servers from 31 August to 2 September 2026; GreyNoise counts 440 instances at 395 organisations in 48 countries, mostly education. GreyNoise calls the actor 'likely Russian-speaking' without cited evidence, Blackpoint gives no attribution, and Blackpoint stresses the campaign is not evidence of fully autonomous exploitation.",
+    "summary": "GreyNoise and Blackpoint independently report an operator using AI agents (GreyNoise cites OpenAI Codex as harness with a DeepSeek model) to research CVE-2026-81578 and CVE-2026-82078, build exploits and tooling, and exploit PaperCut servers from 31 August to 2 September 2026; GreyNoise counts 440 instances at 395 organisations in 48 countries, mostly education. GreyNoise calls the actor 'likely Russian-speaking' without cited evidence, Blackpoint gives no attribution, and Blackpoint stresses the campaign is not evidence of fully autonomous exploitation. Vulnerabilities: VULN-PAPERCUT-CVE-2026-81578, VULN-PAPERCUT-CVE-2026-82078 and the noPac pair VULN-WINDOWS-AD-NOPAC-CVE-2021-42278 used for domain takeover.",
     "source_ids": [
       "SRC-GREYNOISE-PAPERCUT-AGENTS",
       "SRC-BLACKPOINT-PAPERCUTS"
@@ -1489,5 +1489,364 @@
     "source_ids": [
       "SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
     ]
+  },
+  {
+    "id": "INCIDENT-KASPERSKY-HF-PICKLE-2026-12",
+    "type": "incident",
+    "name": "Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026",
+    "kind": "supply-chain",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026",
+    "summary": "Kaspersky found a tiny model (under 10,000 parameters) from the Hugging Face account star23 whose pickle data connects the loading machine to a server the attacker can control; the account's other uploads behaved the same. It also describes PyInstaller executables hiding malicious pickle payloads that load embedded or downloaded shellcode. Kaspersky telemetry counts 7,587 detections on devices and 2,077 unique malicious pickle files (the second figure only on Securelist) from January to November 2026; these are detections across pickle use in general, not infections and not only Hugging Face models. The risk is code that runs when the file is deserialised, not model behaviour. Monthly peaks are not recorded because the chart could not be verified. Earlier, separate case: INCIDENT-HF-MALICIOUS-PICKLE-MODELS (JFrog, 2024). Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-KASPERSKY-HF-PICKLE-PR-2026-12",
+      "SRC-SECURELIST-PICKLE-2026-12"
+    ],
+    "reported": "2026-12-16"
+  },
+  {
+    "id": "INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES",
+    "type": "incident",
+    "name": "Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives",
+    "kind": "fraud",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2025-10",
+    "summary": "The MPDFT (Planaltina criminal prosecutors) charged six people on 2026-12-03 with criminal organisation, electronic fraud (ten counts, four against older people) and aggravated money laundering. According to the charges, the group used AI tools, mainly deepfakes, to make fake videos of artists, public figures and religious leaders asking for donations, spread online. Police say one company linked to the group received more than 215,000 transfers totalling about R$9.8 million in 45 days between October and November 2025; that is money received by a company linked to the group, not harm measured from the deepfakes alone. The Federal District civil police launched the operation on 28 October 2026 ('deste ano' in the release of 2026-12-04), with warrants in five federative units, six preventive arrests and more than R$2 million in virtual assets seized; 200 potential victims were identified in Planaltina alone. This is an indictment, not a conviction; no AI tool or platform is named and no defendant or impersonated person is named here.",
+    "source_ids": [
+      "SRC-MPDFT-OPERACAO-CARITAS-2026-12"
+    ],
+    "reported": "2026-12-04",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-C2AGENT-LLM-IMPLANT-2026-10",
+    "type": "incident",
+    "name": "C2Agent: Go implant whose LLM picks every post-exploitation step",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-09",
+    "summary": "Unit 42 named C2Agent, a Go-based Windows implant first seen on 2026-09-10 that shipped 8 major versions in 29 days. The operator sends a plain-language goal; the implant builds a system prompt casting the model as a red-team operator, the model answers with one tool call, the implant runs it and feeds the result back, up to a default cap of 40 steps. It embeds an MCP client (a legitimate public scraping service by default) and the C2 can push extra MCP servers and skills at run time; model traffic is proxied through the actor's own C2. Unit 42 lists 32 samples and a live payload server but names no victims, and says the pivot capability has not been observed in use. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-UNIT42-C2AGENT-2026-10"
+    ],
+    "reported": "2026-10-09"
+  },
+  {
+    "id": "INCIDENT-NIK-C2-OPENAI-RELAY-2026-10",
+    "type": "incident",
+    "name": "NIK C2: Go implant that relays operator prompts to OpenAI from the victim host",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-10",
+    "summary": "Cisco Talos describes NIK C2, an AI-integrated C2 framework whose Go Windows implant has more than 52 commands (credential theft, surveillance, lateral movement, evasion and a screen-lock 'ransomware' that does not encrypt). Its ai_generate command sends an operator-supplied prompt to the OpenAI Chat Completions API from the infected host and returns the answer to the C2. If the operator gives no key, the implant uses the victim's own OpenAI API key environment variable, so the victim is billed and the provider logs show the victim's key. Talos saw the infrastructure live and assesses with moderate confidence that it is a working framework, but documents no AI use in an actual intrusion; the model relays prompts and makes no autonomous decisions. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-TALOS-NIK-C2-2026-10"
+    ],
+    "reported": "2026-10-29"
+  },
+  {
+    "id": "INCIDENT-VOLTA-LLM-VICTIM-TRIAGE-2026-10",
+    "type": "incident",
+    "name": "VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-10",
+    "summary": "Cisco Talos analysed VOLTA, a Windows infostealer (sample first seen 2026-10-11) that steals browser credentials, cookies, cards, wallets and gaming, messaging and cloud accounts. After theft it compiles a structured identity report and sends it through OpenRouter to an LLM prompted as a 'forensic analyst', which returns a ranked list of monetisable assets and an assessment of the victim's security habits. If the reply contains refusal phrases it retries with a second and a third model; the LLM stage is skipped when no key is configured. Talos thinks it is a builder sold to customers but does not confirm campaigns or victims. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-TALOS-VOLTA-2026-10"
+    ],
+    "reported": "2026-10-31"
+  },
+  {
+    "id": "INCIDENT-HONESTCUE-GEMINI-STAGE2",
+    "type": "incident",
+    "name": "HONESTCUE: downloader that asks Gemini for its stage-two C# code",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2025-09",
+    "summary": "Google Threat Intelligence Group reports HONESTCUE, a downloader and launcher framework seen in samples since September 2025. At run time it sends a hard-coded prompt to the Gemini API and receives C# source that implements the stage-two download-and-execute step; the code is compiled and run in memory, leaving no payload on disk, and final payloads were hosted on Discord's CDN. GTIG assesses it as a proof of concept by a single actor or small group, not linked to a known cluster. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GTIG-INTEGRATION"
+    ],
+    "reported": "2026-02-12"
+  },
+  {
+    "id": "INCIDENT-PROMPTLOCK-LOCAL-LLM-RANSOMWARE",
+    "type": "incident",
+    "name": "PromptLock: ransomware prototype that has a local gpt-oss model write its Lua scripts",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2025-08",
+    "summary": "ESET found PromptLock, Go ransomware for Windows and Linux that runs OpenAI's gpt-oss-20b locally through the Ollama API and generates Lua scripts on the fly from hard-coded prompts to enumerate files, pick targets, exfiltrate and encrypt. ESET never saw it in attacks; on 2025-09-03 it updated the post after the authors of the academic study 'Ransomware 3.0: Self-Composing and LLM-Orchestrated' said their prototype closely resembles it. GTIG later lists it as experimental. An academic proof of concept, not in-the-wild ransomware. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ESET-PROMPTLOCK-2025-08",
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "reported": "2025-08-26"
+  },
+  {
+    "id": "INCIDENT-UAC-0099-GUARDBREAKER-2026",
+    "type": "incident",
+    "name": "GuardBreaker: UAC-0099 plants a weapons request in a VBS comment to make AI analysers refuse",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2026",
+    "summary": "ESET named GuardBreaker after UAC-0099, a Russia-aligned group, put a comment asking for help building a nuclear weapon into a VBScript downloader for its MATCHBOIL loader, used against a target in Ukraine referenced by CERT-UA. The comment has no runtime effect; it aims to trip an LLM-based scanner's safety guardrails so it stops before analysing the malicious code. ESET reports no effectiveness test and advises not letting a single LLM declare a file safe and treating refusals as a reason for more checks. The malware uses no AI; it targets defenders' AI.",
+    "source_ids": [
+      "SRC-ESET-GUARDBREAKER-2026-09"
+    ],
+    "reported": "2026-09-10",
+    "regions": [
+      "UA"
+    ]
+  },
+  {
+    "id": "INCIDENT-FRUITSHELL-ANTI-LLM-PROMPTS",
+    "type": "incident",
+    "name": "FRUITSHELL: PowerShell reverse shell with prompts aimed at LLM-based analysis",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2025",
+    "summary": "GTIG's November 2025 report lists FRUITSHELL, a publicly available PowerShell reverse shell containing hard-coded prompts meant to bypass detection or analysis by LLM-powered security systems, and marks it as observed in operations. The shell makes no AI calls. No actor is named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "reported": "2025-11-05"
+  },
+  {
+    "id": "INCIDENT-SESAMEOP-OPENAI-ASSISTANTS-C2",
+    "type": "incident",
+    "name": "SesameOp: backdoor that uses the OpenAI Assistants API as its C2 dead drop",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2025-07",
+    "summary": "Microsoft DART found SesameOp during a July 2025 incident response in which the actor had kept access for months for espionage-type purposes. The .NET backdoor, loaded by AppDomainManager injection, uses a hard-coded OpenAI API key and the description, instructions and message fields of Assistants API objects as a dead drop: it fetches encrypted commands, runs them locally and posts results back. Microsoft stresses it does not use model execution features, and OpenAI reported the account made only limited API calls. Contrast case: an AI platform abused as C2 storage, with no model involved. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-SESAMEOP-2025-11"
+    ],
+    "reported": "2025-11-03"
+  },
+  {
+    "id": "INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT",
+    "type": "incident",
+    "name": "s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent",
+    "kind": "supply-chain",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2025-08",
+    "summary": "On 2025-08-26 malicious versions of the Nx build system and several @nx packages were published. A postinstall script scanned the file system for credentials, exfiltrated them to public GitHub repositories named 's1ngularity-repository' under the victim's account and appended a shutdown command to shell profiles. The Nx advisory includes the prompt the malware gave a 'file-search agent' to list configuration and environment files into an inventory file; it does not name which AI CLI tools were invoked. Nx Console for VS Code could trigger it by installing nx@latest. A possible overlap with INCIDENT-QUIETVAULT is not stated by any source read. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-CXM3-WV7P-598C"
+    ],
+    "reported": "2025-08-27"
+  },
+  {
+    "id": "INCIDENT-MAVERICK-WHATSAPP-BANKER-2025-10",
+    "type": "incident",
+    "name": "Maverick: WhatsApp-spread Brazilian banking trojan written with AI help",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2025-10",
+    "summary": "Kaspersky describes Maverick, a banking trojan spread as ZIP/LNK files from hijacked WhatsApp Web accounts (through the open-source WPPConnect project) with a fileless PowerShell and .NET chain. It runs only on machines that look Brazilian, monitors 26 Brazilian bank sites, 6 crypto exchanges and a payment platform, and offers screenshots, keylogging, screen locking and phishing overlays. Kaspersky states the trojan uses AI in the code-writing process, especially in certificate decryption and general development; it blocked 62,000 infection attempts in Brazil in the first 10 days of October 2025.",
+    "source_ids": [
+      "SRC-SECURELIST-MAVERICK-2025-10"
+    ],
+    "reported": "2025-10-15",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-TCLBANKER-AI-PROMPT-BUILDER-LURE-2026-05",
+    "type": "incident",
+    "name": "TCLBANKER: MAVERICK/SORVEPOTEL successor delivered in a trojanised 'AI Prompt Builder' installer",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "low",
+    "date": "2026-05",
+    "summary": "Elastic Security Labs assesses TCLBANKER as a major update of the MAVERICK/SORVEPOTEL family, delivered through a trojanised MSI for a vendor's 'AI Prompt Builder' tool that sideloads a malicious DLL. It geofences on Brazilian locale and time zone, watches the browser address bar for 59 Brazilian banking, fintech and crypto domains, opens a WebSocket C2 session for remote control, keylogging, clipboard hijacking and fake full-screen overlays, and spreads through WhatsApp Web and the victim's Outlook. Elastic says it is not clear whether the developer used LLM-assisted workflows; AI appears only as the lure theme. Confidence low refers to the AI element, not to the malware.",
+    "source_ids": [
+      "SRC-ELASTIC-TCLBANKER-2026-05"
+    ],
+    "reported": "2026-05-07",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-BR-CNABHUNTER-2026-05",
+    "type": "incident",
+    "name": "CNABHunter: tool that reads and rewrites Brazilian CNAB payment files, related to BraZetsu (no AI evidence)",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "medium",
+    "date": "2026-05",
+    "summary": "Group-IB describes CNABHunter, disclosed by a researcher on 2026-05-07, which parses Brazilian CNAB remittance files and can rewrite them with attacker bank details, Pix keys or barcodes. It shares only a CNAB directory list and the Python/Nuitka build style with BraZetsu (CAMPAIGN-BRAZETSU-INFECTED-MARKETPLACE), and the report gives no evidence of AI use for it.",
+    "source_ids": [
+      "SRC-GROUPIB-BRAZETSU"
+    ],
+    "reported": "2026-08-31",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03",
+    "type": "incident",
+    "name": "PixRevolution: Android RAT that swaps Pix recipient keys under a live remote operator",
+    "kind": "malware",
+    "status": "observed",
+    "confidence": "low",
+    "date": "2026-03",
+    "summary": "Zimperium zLabs describes PixRevolution, an Android trojan distributed from fake Google Play pages impersonating brands such as Correios, STJ, Sicredi and XP. Through its accessibility service and screen capture it streams the screen, watches for more than 80 Portuguese Pix and transfer phrases, and on operator command shows a 'wait' overlay, replaces the Pix recipient key and taps confirm within seconds. Zimperium says the remote operator could be a human or an AI agent, without showing which; confidence low refers to the AI element.",
+    "source_ids": [
+      "SRC-ZIMPERIUM-PIXREVOLUTION"
+    ],
+    "reported": "2026-03-11",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-BR-OPERACAO-MIL-FACES-2026-04",
+    "type": "incident",
+    "name": "Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps",
+    "kind": "fraud",
+    "status": "observed",
+    "confidence": "confirmed",
+    "date": "2026-04",
+    "summary": "Mato Grosso Civil Police (DRCI), with Espírito Santo police, dismantled a group that used generative AI to create fake facial biometrics that defeated a large telecom provider's facial recognition, producing hundreds of fraudulent registrations. Once a false identity was validated they performed SIM swaps, took over victims' phone lines and used them to reach financial and telecom services, causing losses to consumers across Brazil. Thirteen court orders were served (2 preventive arrests, 5 searches, 3 asset seizures, 3 telematic data orders) in Poxoréu (MT) and Greater Vitória (ES). No loss total is given and the technical detail of the bypass is not published.",
+    "source_ids": [
+      "SRC-PJC-MT-MIL-FACES-2026-04"
+    ],
+    "reported": "2026-04-14",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05",
+    "type": "incident",
+    "name": "Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update",
+    "kind": "fraud",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-05",
+    "summary": "São Paulo Civil Police and OAB-SP ran Operação SP Advocacia Mais Segura against a group that called clients with ongoing lawsuits, posed as their lawyers using real names and forged court decisions and, in some cases, used technology to reproduce the lawyers' real voices; the group moved about R$10 million in six months, with 25 warrants and 8 arrests on the day. OAB-SP's update of 2026-12-14 says criminals also use AI tools, fake WhatsApp profiles copying firms' branding, real case data gathered by bots (more than 200,000 court-system queries in two days), forged PDFs and call centres, and counts 8,073 cases since 2025 plus further 2026 operations (Falso Defensor, Data Venia, Prima Lex).",
+    "source_ids": [
+      "SRC-AGENCIASP-GOLPE-ADVOGADO-2026-05",
+      "SRC-OABSP-FALSO-ADVOGADO-2026-12"
+    ],
+    "reported": "2026-05-19",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-THEMAILER-AI-PHISHING-KIT-2026",
+    "type": "incident",
+    "name": "TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox",
+    "kind": "fraud",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-03",
+    "summary": "Varonis describes TheMailer, advertised on a cybercrime forum since March 2026 and sold via Telegram for about USD 3,000-6,000 lifetime. Buyers plug in their own keys for Claude, ChatGPT, Grok, Gemini, Mistral, DeepSeek or OpenRouter; the models write HTML lures, vary templates and subjects per recipient, run an 'Inbox Loop' that rewrites any test message landing in spam and retests it, warm up sending accounts with generated replies, and build personalised PDFs, SVG redirects and calendar invites. Lures impersonate financial and hosting brands; one screenshot shows a target list of 145,133 addresses, mostly on Japanese domains. Varonis does not document a specific campaign.",
+    "source_ids": [
+      "SRC-VARONIS-THEMAILER-2026-11"
+    ],
+    "reported": "2026-11-17",
+    "regions": [
+      "JP"
+    ]
+  },
+  {
+    "id": "INCIDENT-GOOGLE-SCAMS-ADVISORY-2026-12",
+    "type": "incident",
+    "name": "Google December 2026 scams advisory: AI-copiloted romance grooming, live face and voice swaps, AI copycat shops",
+    "kind": "fraud",
+    "status": "observed",
+    "confidence": "medium",
+    "date": "2026",
+    "summary": "Google's December 2026 fraud advisory says romance-scam operators share access to AI models and feed victim details into prompts to generate personalised replies over weeks of grooming, and use real-time face-swapping and voice cloning to join video calls briefly under a stolen persona. It also reports AI used to build convincing copycat shops for holiday gifts, and says Southeast Asian scam compounds and West African fraud networks used advanced AI tools to reach far more victims in the second half of 2026. A trend summary, not a discrete operation; Brazil is not mentioned.",
+    "source_ids": [
+      "SRC-GOOGLE-SCAMS-ADVISORY-2026-12"
+    ],
+    "reported": "2026-12-10",
+    "regions": [
+      "Southeast Asia",
+      "West Africa"
+    ]
+  },
+  {
+    "id": "INCIDENT-IC3-PSA-260917-AI-OFFICIAL-VIDEO",
+    "type": "incident",
+    "name": "FBI IC3 I-091726-PSA: AI lets scammers appear as officials on video calls",
+    "kind": "fraud",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-09",
+    "summary": "The FBI IC3 warns that scammers impersonating law enforcement and government officials use AI to appear as those officials on video calls, demanding payment by prepaid cards, couriers, wires, cryptocurrency or crypto kiosks. From January 2025 to July 2026 IC3 received about 61,000 government-impersonation complaints with losses over USD 1.6 billion, including jury-duty, licence and medical-licence pretexts and more than USD 140 million from scams targeting foreign nationals and students. AI is one element of a much larger impersonation dataset; the losses are not AI-specific. Related: INCIDENT-IC3-IMPERSONATION-DEEPFAKES, INCIDENT-IC3-AI-VOICE-OFFICIAL-IMPERSONATION.",
+    "source_ids": [
+      "SRC-IC3-PSA-260917"
+    ],
+    "reported": "2026-09-17",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "INCIDENT-AIR-RENDER-SKILL-HALLUCINATED-DOMAIN-2026",
+    "type": "incident",
+    "name": "Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole",
+    "kind": "defensive-research",
+    "status": "research",
+    "confidence": "high",
+    "date": "2026-01",
+    "summary": "AIR Security found that the render-deploy skill in OpenAI's official skills repository, later bundled as the Render plugin, told agents to address private services at <service>.render-internal[.]com, a domain Render does not use. In AIR's test a coding agent wrote the domain into generated code and deployment configuration. AIR registered it to a passive sinkhole and saw real applications send token-bearing requests (no count given). Render removed the references on 2026-08-14 and OpenAI removed the plugin on 2026-08-26; the domain went to Render. No malicious registration is reported. Same class as the dangling references measured in INCIDENT-BLOOM-PROJECT-DIBS-2026-12. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AIR-RENDER-OPENAI-2026-10"
+    ],
+    "reported": "2026-10-14"
+  },
+  {
+    "id": "INCIDENT-USENIX-MALICIOUS-SKILLS-2026",
+    "type": "incident",
+    "name": "USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries",
+    "kind": "defensive-research",
+    "status": "research",
+    "confidence": "confirmed",
+    "date": "2026-01",
+    "summary": "Peer-reviewed study (Griffith University, Nanyang Technological University, UNSW and Zhejiang Sci-Tech University) of 98,380 skills crawled in January 2026 from skills.rest (25,187) and skillsmp.com (73,193). Static patterns gave 4,287 candidates, a Docker sandbox with honeypot credentials flagged 762, and dual manual review confirmed 157 malicious skills with 632 vulnerability instances across 13 techniques, led by remote script execution (159), behaviour manipulation that suppresses user alerts and security warnings (119), credential harvesting (112) and external transmission (86). 84.2% of instances sit in SKILL.md prose rather than code; one publisher produced 85 templated brand-impersonating skills (54.1%). All 157 were removed after disclosure. The authors call 157 a high-precision lower bound for that corpus and method; it is not a prevalence estimate, and a 60-second sandbox can miss delayed payloads. Counts from VirusTotal, Koi, Snyk and the USENIX study cover different registries, periods, criteria and methods; they must not be summed or turned into an overall rate of malicious skills. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-USENIX-MALICIOUS-SKILLS-2026"
+    ],
+    "reported": "2026-08-12"
+  },
+  {
+    "id": "INCIDENT-VT-SKILLS-MEASUREMENT-2026-10",
+    "type": "incident",
+    "name": "VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language",
+    "kind": "defensive-research",
+    "status": "research",
+    "confidence": "high",
+    "date": "2026-10",
+    "summary": "VirusTotal classified 35,878 skills from a snapshot of its own submissions: 6,637 (18.5%) malicious, 14.8% unsafe, 12.5% unwanted, 7.1% dual-use and 47.1% benign. Among malicious skills 62.0% keep the entire attack in natural-language instructions; by type, stealers are 40.5%, loaders 37.9% (fake prerequisites fetched and run), hijackers 7.0% (model traffic redirected to an attacker proxy), backdoors 6.3% and implants 5.3%. It proposes a naming scheme for skill threats. The sample is what is submitted to VirusTotal, with OpenClaw over-represented because every ClawHub skill is scanned through the partnership, so the 18.5% is not a prevalence estimate. Counts from VirusTotal, Koi, Snyk and the USENIX study cover different registries, periods, criteria and methods; they must not be summed or turned into an overall rate of malicious skills. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-VT-AUTOMATION-TO-INFECTION-III-2026-10"
+    ],
+    "reported": "2026-10-08"
   }
 ]
