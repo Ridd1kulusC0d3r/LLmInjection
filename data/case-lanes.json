@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": {
+      "en": "AI malware, Brazil and AI fraud: defensive coverage by case",
+      "pt": "Malware com IA, Brasil e fraude com IA: cobertura defensiva por caso"
+    },
+    "caveat": {
+      "en": "Coverage is read from the graph: detections that name the case or its hub family directly, and detections reached only through the case's techniques. Technique-level coverage means a rule for the behaviour class exists, not that it was tested against this case.",
+      "pt": "A cobertura é lida do grafo: detecções que citam o caso ou sua família no hub, e detecções alcançadas só pelas técnicas do caso. Cobertura por técnica quer dizer que existe regra para a classe de comportamento, não que ela foi testada contra este caso."
+    }
+  },
+  "lanes": [
+    {
+      "id": "ai-malware",
+      "title": {
+        "en": "Malware that uses AI",
+        "pt": "Malware que usa IA"
+      },
+      "desc": {
+        "en": "Malware that calls a model at run time or was built with one: the model picks actions, writes code or hunts secrets on the host.",
+        "pt": "Malware que chama um modelo em execução ou foi feito com um: o modelo escolhe ações, escreve código ou caça segredos no host."
+      },
+      "cases": [
+        "INCIDENT-NEURAL-OVERRIDE-RAT-2026",
+        "INCIDENT-PROMPTFLUX",
+        "INCIDENT-ATLAS-CS0044",
+        "INCIDENT-PROMPTSPY",
+        "INCIDENT-QUIETVAULT",
+        "INCIDENT-VOIDLINK",
+        "INCIDENT-DUSTMAKER",
+        "INCIDENT-ATLAS-CS0043",
+        "INCIDENT-TUXBOT-V3-LLM-DEVELOPMENT",
+        "INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11",
+        "INCIDENT-SYMANTEC-LLM-GENERATED-LOADERS",
+        "CAMPAIGN-ARMORED-LIKHO-BUSYSNAKE",
+        "INCIDENT-CANFAIL-LONGSTREAM-LLM-DECOY-CODE"
+      ]
+    },
+    {
+      "id": "brazil",
+      "title": {
+        "en": "Brazil and Latin America",
+        "pt": "Brasil e América Latina"
+      },
+      "desc": {
+        "en": "AI-assisted operations with Brazilian or Latin American targets: Pix and e-CNPJ fraud, access brokers, banking and government lures.",
+        "pt": "Operações com IA contra alvos no Brasil ou na América Latina: fraude com Pix e e-CNPJ, brokers de acesso, iscas bancárias e de governo."
+      },
+      "cases": [
+        "CAMPAIGN-BRAZETSU-INFECTED-MARKETPLACE",
+        "CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC",
+        "CAMPAIGN-BR-GOV-GENAI-PIX-PHISHING",
+        "CAMPAIGN-BREEZE-COMET-PAYMENTS",
+        "CAMPAIGN-CL-CRI-1163-BRAZIL-FINANCE",
+        "CAMPAIGN-ARTEX-BRA01-BB-OPENDIR",
+        "CAMPAIGN-REVENGEHOTELS-2025-LLM-VENOMRAT",
+        "INCIDENT-ATOS-ARTEX-LATAM-2026-12",
+        "INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11",
+        "INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION",
+        "CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS"
+      ]
+    },
+    {
+      "id": "ai-fraud",
+      "title": {
+        "en": "Fraud and impersonation with AI",
+        "pt": "Fraude e personificação com IA"
+      },
+      "desc": {
+        "en": "Deepfakes, voice clones, AI-built phishing and fraud services.",
+        "pt": "Deepfakes, clones de voz, phishing feito com IA e serviços de fraude."
+      },
+      "cases": [
+        "INCIDENT-EVILTOKENS-AI-BEC-SERVICE",
+        "INCIDENT-GXC-TEAM-AI-INVOICE-SWAPPER",
+        "INCIDENT-ANTHROPIC-AI-CARDING-STORE",
+        "CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE",
+        "INCIDENT-LOVABLE-PHISHING-ABUSE",
+        "CAMPAIGN-UNC5356-COINBAIT",
+        "CAMPAIGN-UNC1069-GEMINI-CRYPTO-THEFT",
+        "CAMPAIGN-BANDCAMPRO-GEMINI-CLI-C2",
+        "INCIDENT-IC3-AI-VOICE-OFFICIAL-IMPERSONATION",
+        "INCIDENT-GREECE-VOICE-CLONE-GANG",
+        "INCIDENT-IC3-IMPERSONATION-DEEPFAKES",
+        "INCIDENT-WATERPLUM-AI-FACE-SWAP-INTERVIEWS",
+        "CAMPAIGN-JASPER-SLEET-AI-PERSONAS",
+        "INCIDENT-IC3-DEEPFAKE-REMOTE-JOB-APPLICANTS"
+      ]
+    }
+  ]
+}

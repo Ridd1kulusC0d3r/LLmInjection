@@ -86,6 +86,7 @@ def build(out: Path) -> None:
     (out / "landscape.json").write_text(json.dumps(land, ensure_ascii=False), encoding="utf-8")
     run("scripts/build_intel_hub.py", "--json", str(out / "hub.json"))
     run("scripts/build_news.py", "--json", str(out / "news.json"))
+    run("scripts/build_case_coverage.py", "--json", str(out / "case-coverage.json"))
     shutil.copytree(dist / "api", out / "api")
     shutil.copytree(ROOT / "reports", out / "reports")
     shutil.copytree(ROOT / "assets" / "reports", out / "assets" / "reports")

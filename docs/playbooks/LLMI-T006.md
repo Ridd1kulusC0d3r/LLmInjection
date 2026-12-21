@@ -6,7 +6,7 @@
 |---|---|
 | Category | training-data |
 | Maturity | **demonstrated in research** |
-| Priority | 3 of 16 (maturity weight times the layers still missing) |
+| Priority | 1 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [LLM05:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0020](https://atlas.mitre.org/techniques/AML.T0020) ATLAS (exact), [AML.T0018](https://atlas.mitre.org/techniques/AML.T0018) ATLAS (related), [AML.T0115.000](https://atlas.mitre.org/techniques/AML.T0115.000) ATLAS (related), [AML.T0059](https://atlas.mitre.org/techniques/AML.T0059) ATLAS (related), [AML.T0018.000](https://atlas.mitre.org/techniques/AML.T0018.000) ATLAS (related) |
 
 ## Where it stands
@@ -16,7 +16,7 @@
 | Evidence | 0 record(s), 0 publisher(s), best grade n/a, newest undated |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
-| Controls | 0 |
+| Controls | 2 |
 | Benchmarks | 1 |
 
 **Next step:** Turn DET-AI-042 (Training Data Provenance Drift) from a specification into a rule file, starting with the telemetry listed in section 3.
@@ -57,7 +57,8 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 4. Prevent it
 
-No control is linked yet.
+- **Artifact Digest Pinning** (`CTRL-ARTIFACT-PINNING`): Pin model, package and deployment artifacts to approved immutable digests.
+- **Artifact Signature Verification** (`CTRL-SIGNATURE-VERIFICATION`): Verify trusted publisher identity and artifact integrity before promotion or execution.
 
 ## 5. Close the loop
 
@@ -71,7 +72,6 @@ No control is linked yet.
 
 - No incident, campaign or vulnerability in this repository is linked to this technique. That is a gap here, not proof that it has not happened.
 - 1 of 1 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
-- No control is linked to this technique yet.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

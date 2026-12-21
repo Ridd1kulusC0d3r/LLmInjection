@@ -185,8 +185,27 @@ def sources(p: Pages) -> str:
     return "\n".join([f"<h1>Registro de fontes ({len(rows)})</h1>", table(["ID", "Título", "Publicador", "Grau", "Data"], rows)])
 
 
+def cases(p: Pages) -> str:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_case_coverage import build as build_cases  # noqa: PLC0415
+    data = build_cases()
+    st = {"direct": "detecção direta", "technique": "só pela técnica", "gap": "lacuna"}
+    out = [f"<h1>{esc(data['meta']['title']['pt'])}</h1>", f"<p class='note'>{esc(data['meta']['caveat']['pt'])}</p>"]
+    for lane in data["lanes"]:
+        c = lane["counts"]
+        out += [f'<h2 id="{esc(lane["id"])}">{esc(lane["title"]["pt"])}</h2>', f"<p>{esc(lane['desc']['pt'])}</p>",
+                f"<p class='mut'>{c['direct']} com detecção direta · {c['technique']} só pela técnica · {c['gap']} lacuna</p>",
+                table(["Caso", "Data", "Região", "Técnicas", "Detecção direta", "Pela técnica", "Situação"],
+                      [[f"{esc(x['name'])}<br><code>{esc(x['id'])}</code>", esc(x["date"] or "–"), esc(", ".join(x["regions"]) or "–"),
+                        esc(", ".join(t["id"] for t in x["techniques"]) or "–"),
+                        esc(", ".join(d["id"] + (" (regra)" if d["rule"] else "") for d in x["direct"]) or "–"),
+                        esc(f"{x['via_technique']} ({x['via_technique_rules']} com regra)"), esc(st[x["status"]])] for x in lane["cases"]])]
+    return "\n".join(out)
+
+
 PAGES = [("hub.html", "Frameworks ofensivos: IOCs, TTPs e IOAs", hub, "Famílias de frameworks ofensivos agênticos com IOCs, IOAs, caminho de ataque e sinais."),
          ("exposure.html", "Exposição", exposure, "Instâncias expostas de agentes ofensivos por agente, país e provedor."),
+         ("cases.html", "Malware com IA, Brasil e fraude", cases, "Cobertura defensiva por caso: malware que usa IA, operações contra o Brasil e fraude com IA."),
          ("vulnerabilities.html", "Vulnerabilidades", vulnerabilities, "CVEs e advisories ligados a IA, com fontes."),
          ("news.html", "Novidades", news, "Novidades correlacionadas com fontes."),
          ("sources.html", "Fontes", sources, "Registro de fontes com grau e link original.")]

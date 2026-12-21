@@ -44,7 +44,7 @@ function applyCoverageHash(p){
   if(sort&&(sort==="id"||COV_COLS.some(c=>c[0]===sort)))COV.sort=sort;
   if(dir==="asc"||dir==="desc")COV.dir=dir;
   COV.show=COV_SHOW.includes(show)?show:"";
-  COV.view=view==="actors"?"actors":"matrix";
+  COV.view=view==="actors"||view==="cases"?view:"matrix";
   if(state.cov){buildCoverageControls();renderCoverage()}
 }
 function covClick(e){
@@ -114,8 +114,33 @@ function covActorsTable(){
   const legend=`<caption class="mxcap"><div>${techs.map(id=>`<span><span class="id">${esc(id.slice(-4))}</span> ${esc(name[id])}</span>`).join("")}</div></caption>`;
   return legend+head+`<tbody>${rows}</tbody>`;
 }
+/* Case view: AI malware, Brazil and AI fraud, read from case-coverage.json (scripts/build_case_coverage.py), loaded on first use. */
+let CASES=null,CASES_LOADING=false;
+const caseTx=o=>(I18N.lang==="pt"?o.pt:o.en)||o.en||"";
+function covCasesTable(){
+  if(!CASES){
+    if(!CASES_LOADING){CASES_LOADING=true;fetch("case-coverage.json").then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{CASES=d||{lanes:[]};renderCoverage()})}
+    return`<tbody><tr><td class="empty">${esc(t("cov.cases.loading"))}</td></tr></tbody>`;
+  }
+  const head=`<thead><tr>${["case","date","region","techniques","direct","via","status"].map(k=>`<th scope="col">${esc(t("cov.cases.th."+k))}</th>`).join("")}</tr></thead>`;
+  const body=CASES.lanes.map(l=>{
+    const c=l.counts,sum=t("cov.cases.counts",{d:nf(c.direct),t:nf(c.technique),g:nf(c.gap)});
+    const rows=l.cases.map(x=>`<tr><td>${link(x.id,x.name)}<br><span class="id">${esc(x.id)}</span></td><td>${esc(x.date||"–")}</td><td>${esc((x.regions||[]).join(", ")||"–")}</td>`+
+      `<td>${x.techniques.map(tq=>link(tq.id,tq.id)).join(" ")||"–"}</td>`+
+      `<td>${x.direct.length?x.direct.map(d=>`${link(d.id,d.id)}${d.rule?` <span class="impl rule">${esc(t("cov.rule.short"))}</span>`:""}`).join("<br>"):"–"}${x.hub_families.length?`<br><span class="note">${esc(x.hub_families.join(", "))}</span>`:""}</td>`+
+      `<td>${nf(x.via_technique)}${x.via_technique_rules?` <span class="note">(${esc(t("cov.cases.withrule",{n:nf(x.via_technique_rules)}))})</span>`:""}</td>`+
+      `<td><span class="cstat ${esc(x.status)}">${esc(t("cov.cases.st."+x.status))}</span></td></tr>`).join("");
+    return`<tr class="lanehead"><th colspan="7" scope="rowgroup"><b>${esc(caseTx(l.title))}</b> <span class="note">${esc(caseTx(l.desc))} · ${esc(sum)}</span></th></tr>${rows}`;
+  }).join("");
+  return head+`<tbody>${body}</tbody>`;
+}
 function renderCoverage(){
   const tbl=$("#coverageTable");
+  if(COV.view==="cases"){
+    $("#covShowWrap").hidden=true;$("#covFormula").hidden=true;
+    $("#covNote").textContent=CASES?.meta?caseTx(CASES.meta.caveat):t("cov.cases.note");
+    tbl.className="tbl cov cases";tbl.innerHTML=covCasesTable();afterRender();return;
+  }
   if(!state.cov){tbl.innerHTML=`<tbody><tr><td class="empty">${esc(t("cov.unavailable"))}</td></tr></tbody>`;return}
   const s=state.cov.summary,actors=COV.view==="actors";
   $("#covShowWrap").hidden=actors;

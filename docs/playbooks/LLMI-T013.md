@@ -6,7 +6,7 @@
 |---|---|
 | Category | ai-offensive-enabler |
 | Maturity | **observed in the wild** |
-| Priority | 8 of 16 (maturity weight times the layers still missing) |
+| Priority | 4 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [AML.T0102](https://atlas.mitre.org/techniques/AML.T0102) ATLAS (exact), [AML.T0096](https://atlas.mitre.org/techniques/AML.T0096) ATLAS (related) |
 
 ## Where it stands
@@ -16,10 +16,10 @@
 | Evidence | 11 record(s), 6 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 0 specification(s) |
-| Controls | 0 |
+| Controls | 2 |
 | Benchmarks | 0 |
 
-**Next step:** Define a control that prevents or contains this technique and say which test validates it.
+**Next step:** No public benchmark maps to this technique. Check the ecosystem for one, or measure it with your own regression tests.
 
 ## 1. Understand it
 
@@ -87,7 +87,8 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 4. Prevent it
 
-No control is linked yet.
+- **AI Egress Policy** (`CTRL-EGRESS-POLICY`): Restrict and monitor network access to model providers and AI gateways by workload identity.
+- **Script and Unknown Binary Execution Policy** (`CTRL-EXEC-POLICY`): Restrict execution of unsigned or unknown scripts and binaries from user-writable paths, so attacker tooling is stopped by behavior and provenance regardless of how it was written.
 
 ## 5. Close the loop
 
@@ -99,7 +100,6 @@ No control is linked yet.
 
 ## 6. Limits of this page
 
-- No control is linked to this technique yet.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
