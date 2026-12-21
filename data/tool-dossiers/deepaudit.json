@@ -1,0 +1,519 @@
+{
+ "meta": {
+  "slug": "deepaudit",
+  "name": "DeepAudit",
+  "tool_id": null,
+  "hub_id": null,
+  "diamond_id": null,
+  "as_of": "2026-12-21",
+  "tier": "B",
+  "classification": "agente de auditoria de código",
+  "dual_use": true,
+  "malicious_use_evidence": "não encontrada",
+  "tlp": "CLEAR",
+  "analyst_note": "Código lido como texto (ramificação v3.0.0), não executado. A ramificação main ainda mostra o XCodeReviewer 1.2.0. Fila: RQ-OA-20261202-03."
+ },
+ "bluf_pt": "DeepAudit é uma plataforma de auditoria de código com agentes (orquestrador, reconhecimento, análise e verificação) que escreve uma prova de conceito por achado e a executa num contêiner Docker. É o antigo XCodeReviewer renomeado. Os autores creditam à edição fechada 49 CVEs e 6 avisos GHSA. O agente de verificação pode mandar requisições HTTP a uma URL escolhida pelo modelo, sem restrição de endereço, então a ferramenta também toca sistemas vivos. Não encontramos evidência de uso malicioso. O risco mais concreto é para quem a implanta: console exposto com código, chaves e PoCs, socket Docker montado no backend e registro público ligado por padrão.",
+ "bluf_en": "DeepAudit is an agent-based code-audit platform (orchestrator, recon, analysis and verification agents) that writes a proof of concept per finding and runs it in a Docker container. It is the renamed XCodeReviewer. The authors credit its closed edition with 49 CVEs and 6 GHSA advisories. The verification agent can send HTTP requests to a model-chosen URL with no address restriction, so it also touches live systems. We found no evidence of malicious use. The most concrete risk falls on whoever deploys it: an exposed console holding code, keys and PoCs, the Docker socket mounted into the backend, and public sign-up on by default.",
+ "identity": {
+  "aliases": [
+   "XCodeReviewer (nome anterior)"
+  ],
+  "forks_variants": [
+   {
+    "name": "XCodeReviewer 1.x",
+    "relation": "rebrand",
+    "source_ids": [
+     "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+    ]
+   },
+   {
+    "name": "DeepAudit edição fechada (interna)",
+    "relation": "derivado provável",
+    "source_ids": [
+     "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+    ]
+   }
+  ],
+  "upstream": [
+   {
+    "url": "https://github.com/lintsinghua/DeepAudit",
+    "kind": "repo"
+   },
+   {
+    "url": "https://ghcr.io/lintsinghua/deepaudit-backend",
+    "kind": "image"
+   }
+  ],
+  "license": "AGPL-3.0 (DeepAudit 3.x); XCodeReviewer 1.x era MIT",
+  "language": [
+   "Python (FastAPI)",
+   "TypeScript (React)"
+  ],
+  "first_seen": "2025 (XCodeReviewer 1.x); CVEs creditados desde 2025-08",
+  "last_activity": "versão 3.8.5 no README da ramificação v3.0.0",
+  "maintainer": "lintsinghua",
+  "status": "ativo"
+ },
+ "osint": {
+  "repo_metrics": {
+   "stars": null,
+   "forks": null,
+   "as_of": "2026-12-21",
+   "note": "visibility, not prevalence; API do GitHub bloqueada e projeto ausente do deps.dev"
+  },
+  "timeline": [
+   {
+    "date": "2025-08-01",
+    "event": "Primeiros CVEs creditados pelos autores (lista no README; autodeclarado).",
+    "source_ids": [
+     "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "event": "Entra na fila de pesquisa a partir do rastreador offensive.agency.",
+    "source_ids": [
+     "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ]
+   },
+   {
+    "date": "2026-12-20",
+    "event": "Rastreador mostra sete hosts com DeepAudit que também casam com ARTEX.",
+    "source_ids": [
+     "SRC-OA-AGENT-DEEPAUDIT"
+    ]
+   }
+  ],
+  "ecosystem": [
+   {
+    "kind": "image",
+    "name": "ghcr.io/lintsinghua/deepaudit-frontend, -backend, -sandbox",
+    "note": "Espelho ghcr.nju.edu.cn documentado para a China."
+   },
+   {
+    "kind": "package",
+    "name": "Semgrep, Bandit, Gitleaks, TruffleHog, OSV-Scanner, npm audit, Safety",
+    "note": "Ferramentas externas chamadas pelos agentes."
+   }
+  ],
+  "community_signals": [
+   {
+    "signal": "Autores creditam 49 CVEs e 6 GHSA (OpenClaw) à edição fechada; contagem autodeclarada, não verificada um a um.",
+    "where": "README",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+    ]
+   },
+   {
+    "signal": "Sete hosts expostos também rodam ARTEX.",
+    "where": "offensive.agency",
+    "weight": "fraco",
+    "source_ids": [
+     "SRC-OA-AGENT-DEEPAUDIT"
+    ]
+   }
+  ]
+ },
+ "architecture": {
+  "components": [
+   "frontend React servido por nginx",
+   "backend FastAPI",
+   "PostgreSQL e Redis",
+   "RAG com ChromaDB e Tree-sitter",
+   "contêiner de sandbox deepaudit-sandbox",
+   "agentes Orchestrator, Recon, Analysis e Verification"
+  ],
+  "models_providers": [
+   "OpenAI",
+   "Anthropic Claude",
+   "Google Gemini",
+   "DeepSeek",
+   "Qwen",
+   "Zhipu GLM",
+   "Moonshot Kimi",
+   "Baidu",
+   "MiniMax",
+   "Doubao",
+   "Ollama local",
+   "APIs intermediárias compatíveis"
+  ],
+  "agent_design": "Orquestrador planeja e distribui para três subagentes; o de verificação escreve PoC, executa na sandbox e se corrige em caso de falha.",
+  "tool_surface": [
+   "list_files, read_file, search_code",
+   "rag_query, dataflow_analysis, pattern_match",
+   "semgrep, bandit, gitleaks, trufflehog, osv, npm audit, safety",
+   "sandbox_exec (interpretadores, curl, wget, nc)",
+   "sandbox_http (curl para URL escolhida pelo modelo)",
+   "importação de repositórios GitHub, GitLab e Gitea"
+  ],
+  "default_ports": [
+   "3000/tcp (console)",
+   "8000/tcp (API FastAPI, /docs)"
+  ],
+  "auth_model": "Login com administrador inicial definido por variáveis; registro público ligado por padrão no env de exemplo (contas viram membros comuns). O compose de produção traz credenciais padrão de banco documentadas.",
+  "deployment": [
+   "docker compose a partir de imagens no GHCR",
+   "backend monta /var/run/docker.sock para criar sandboxes",
+   "portas 3000 e 8000 publicadas em todas as interfaces no compose de produção"
+  ],
+  "notes": "A sandbox roda sem rede por padrão, mas sandbox_http a troca para bridge e monta a linha do curl como string de shell. MODEL_ALLOWED_ENDPOINTS limita URLs de modelo, não alvos HTTP."
+ },
+ "artefacts": [
+  {
+   "kind": "http-title",
+   "value": "DeepAudit",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-DEEPAUDIT",
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  },
+  {
+   "kind": "favicon",
+   "value": "md5 c0e1513d2d79dda98209cde3885b5f47 (/logo_deepaudit.png)",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-DEEPAUDIT",
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  },
+  {
+   "kind": "port",
+   "value": "3000/tcp console e 8000/tcp API",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  },
+  {
+   "kind": "container-image",
+   "value": "ghcr.io/lintsinghua/deepaudit-sandbox (e espelho ghcr.nju.edu.cn)",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  },
+  {
+   "kind": "env-var",
+   "value": "AGENT_ENABLED, SANDBOX_ENABLED, SANDBOX_IMAGE, MODEL_ALLOWED_ENDPOINTS, PUBLIC_REGISTRATION_ENABLED",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "backend cria contêineres pelo docker.sock; contêiner de sandbox com rede bridge executando curl",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-GH-DEEPAUDIT-SANDBOX-TOOL"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "curl/<versão> padrão (sem User-Agent próprio)",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-GH-DEEPAUDIT-SANDBOX-TOOL"
+   ]
+  }
+ ],
+ "exposure_notes": "Título e favicon são famílias independentes, por isso quase todos os listados são confirmados. Expostos ficam sobretudo em nuvem chinesa (Alibaba, Tencent), coerente com a comunidade do projeto. Um console exposto é risco para o operador (código importado, chaves de modelo, achados e PoCs), não prova de ataque. Sete hosts com ARTEX mostram operadores que juntam ferramentas, sem dizer contra quem. Números são piso e não medem uso.",
+ "threat_profile": {
+  "observed_users": [],
+  "motivations": [
+   "pesquisa de vulnerabilidades e auditoria (uso declarado)",
+   "descoberta de zero-day em código aberto para exploração (avaliado, sem caso)"
+  ],
+  "sectors": [],
+  "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+  "evidence_class": "código apenas",
+  "summary": "Sem evidência de uso malicioso. Os CVEs creditados seguiram divulgação a mantenedores. A capacidade preocupa porque reduz o custo de achar e validar falhas em software de código aberto que outros agentes depois exploram."
+ },
+ "diamond": {
+  "adversary": {
+   "text": "Nenhum adversário identificado.",
+   "refs": [],
+   "evidence": []
+  },
+  "capability": {
+   "text": "Auditoria de código com RAG e ferramentas SAST, geração e execução de PoC em sandbox, e requisições HTTP a URL arbitrária pela ferramenta sandbox_http.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-GH-LINTSINGHUA-DEEPAUDIT",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-GH-DEEPAUDIT-SANDBOX-TOOL",
+     "admiralty": "A1"
+    }
+   ]
+  },
+  "infrastructure": {
+   "text": "Consoles autohospedados em 3000/8000, a maioria em nuvem chinesa; imagens no GHCR; modelos por API ou Ollama.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-OA-AGENT-DEEPAUDIT",
+     "admiralty": "B2"
+    }
+   ]
+  },
+  "victim": {
+   "text": "Nenhuma vítima relatada. Projetos auditados com CVE creditado incluem softwares de gestão, ERP e e-commerce de código aberto.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-GH-LINTSINGHUA-DEEPAUDIT",
+     "admiralty": "A3"
+    }
+   ]
+  },
+  "socio_political": "Corrida pública por CVEs achados por IA; a edição fechada é usada como vitrine de serviços de auditoria.",
+  "technological": "Mesma arquitetura planner/verificador dos agentes ofensivos, aplicada ao código-fonte com validação dinâmica."
+ },
+ "ttps": [
+  {
+   "phase": "recon",
+   "text": "Achar e validar falhas no código-fonte de produtos (desenvolvimento de capacidade).",
+   "attack": [
+    "T1588.006",
+    "T1587.004"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  },
+  {
+   "phase": "credential-access",
+   "text": "Gitleaks e TruffleHog localizam segredos no código importado.",
+   "attack": [
+    "T1552.001"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  },
+  {
+   "phase": "initial-access",
+   "text": "Verificação manda payloads HTTP de teste a URL informada.",
+   "attack": [
+    "T1190"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-DEEPAUDIT-SANDBOX-TOOL"
+   ]
+  },
+  {
+   "phase": "execution",
+   "text": "PoC executada na sandbox com interpretadores e utilitários de rede.",
+   "attack": [
+    "T1059"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-DEEPAUDIT-SANDBOX-TOOL"
+   ]
+  }
+ ],
+ "threat_model": {
+  "as_attacker_capability": [
+   {
+    "scenario": "Operador audita o código de um produto de código aberto, obtém PoCs validadas e depois explora instâncias expostas com outro agente.",
+    "preconditions": "Código do alvo disponível; acesso a modelo.",
+    "impact": "Zero-days e n-days com exploração pronta em menos tempo.",
+    "likelihood": "chance equilibrada",
+    "confidence": "baixa",
+    "mitigations": [
+     "patch rápido de softwares de código aberto expostos",
+     "não publicar instâncias administrativas"
+    ]
+   },
+   {
+    "scenario": "sandbox_http usado contra sistemas de terceiros.",
+    "preconditions": "Operador informa URL viva.",
+    "impact": "Testes de injeção e SSRF com User-Agent curl padrão.",
+    "likelihood": "improvável",
+    "confidence": "baixa",
+    "mitigations": [
+     "WAF e detecção de payloads de teste",
+     "rate limit"
+    ]
+   }
+  ],
+  "if_deployed_internally": [
+   {
+    "risk": "docker.sock montado no backend: RCE no backend vira controle do host.",
+    "stride": "E",
+    "mitigation": "Proxy de socket restrito ou runtime sem root; backend isolado."
+   },
+   {
+    "risk": "Registro público ligado: estranhos usam o console e as chaves de modelo.",
+    "stride": "S",
+    "mitigation": "PUBLIC_REGISTRATION_ENABLED=false e console atrás de VPN."
+   },
+   {
+    "risk": "Código proprietário enviado a provedores de LLM.",
+    "stride": "I",
+    "mitigation": "Ollama ou modelo privado para código sensível, como o próprio SECURITY.md recomenda."
+   },
+   {
+    "risk": "Portas 3000/8000 e credenciais padrão do banco.",
+    "stride": "I",
+    "mitigation": "Bind em loopback, segredos próprios, HTTPS."
+   },
+   {
+    "risk": "Sandbox com rede bridge alcança rede interna e metadados de nuvem.",
+    "stride": "T",
+    "mitigation": "Rede da sandbox com egress só para o alvo do teste; bloquear 169.254.169.254 e faixas internas."
+   }
+  ],
+  "abuse_of_the_agent": [
+   {
+    "risk": "Repositório malicioso com instruções em comentários leva o verificador a chamar URLs internas ou vazar código e chaves.",
+    "mitigation": "Tratar o código auditado como entrada hostil; allowlist de destinos para sandbox_http."
+   },
+   {
+    "risk": "Argumentos do curl montados em string de shell: conteúdo controlado pelo modelo pode alterar o comando na sandbox.",
+    "mitigation": "Passar argumentos como lista, sem shell; manter a sandbox sem privilégios."
+   },
+   {
+    "risk": "Roubo de chaves de modelo e tokens Git de um console exposto.",
+    "mitigation": "Rotação, escopo mínimo de tokens, console não público."
+   }
+  ]
+ },
+ "hunting": [
+  {
+   "hypothesis": "Há console DeepAudit não autorizado na rede ou na nuvem.",
+   "data_sources": [
+    "inventário",
+    "scans internos",
+    "respostas HTTP"
+   ],
+   "logic": "Título DeepAudit, favicon conhecido e portas 3000/8000; confirmar dono e se o registro público está ligado.",
+   "existing_detections": [
+    "DET-AI-052"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Times de AppSec usam a ferramenta legitimamente."
+  },
+  {
+   "hypothesis": "Contêiner de sandbox criado pelo backend faz egress para destino interno ou metadados.",
+   "data_sources": [
+    "eventos do Docker",
+    "NetFlow",
+    "DNS"
+   ],
+   "logic": "Contêiner da imagem deepaudit-sandbox com rede bridge conectando a faixas privadas, link-local ou hosts fora do escopo do teste.",
+   "existing_detections": [
+    "DET-AI-061",
+    "DET-AI-043"
+   ],
+   "new_rule_needed": true,
+   "fp_notes": "Testes autorizados contra ambiente interno de homologação."
+  },
+  {
+   "hypothesis": "Processo de serviço de IA cria contêineres ou shells via docker.sock fora do padrão.",
+   "data_sources": [
+    "auditd",
+    "EDR de contêiner"
+   ],
+   "logic": "Backend FastAPI chamando a API Docker para imagens diferentes da sandbox configurada, ou com rede host.",
+   "existing_detections": [
+    "DET-AI-053"
+   ],
+   "new_rule_needed": true,
+   "fp_notes": "Atualizações e pre-pull da imagem."
+  },
+  {
+   "hypothesis": "Nosso endereço aparece no rastreador como DeepAudit exposto.",
+   "data_sources": [
+    "offensive.agency",
+    "ONYPHE"
+   ],
+   "logic": "Cruzar a lista diária com os nossos blocos de IP.",
+   "existing_detections": [],
+   "new_rule_needed": false,
+   "fp_notes": "Laboratórios de pesquisa."
+  }
+ ],
+ "judgments": [
+  {
+   "statement": "Não há evidência pública de uso malicioso do DeepAudit.",
+   "probability": "muito provável",
+   "confidence": "média",
+   "basis": "Nenhum relato de fornecedor ou governo encontrado; rastreador não cita abuso.",
+   "source_ids": [
+    "SRC-OA-AGENT-DEEPAUDIT"
+   ]
+  },
+  {
+   "statement": "Consoles expostos colocam em risco o próprio operador (código, chaves, PoCs).",
+   "probability": "muito provável",
+   "confidence": "média",
+   "basis": "Registro público padrão, portas em todas as interfaces e conteúdo descrito pelo rastreador.",
+   "source_ids": [
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT",
+    "SRC-OA-AGENT-DEEPAUDIT"
+   ]
+  },
+  {
+   "statement": "A contagem de 49 CVEs reflete capacidade real de achar falhas em projetos de código aberto.",
+   "probability": "provável",
+   "confidence": "baixa",
+   "basis": "Lista autodeclarada com IDs públicos; não checamos cada registro nem a parcela humana.",
+   "source_ids": [
+    "SRC-GH-LINTSINGHUA-DEEPAUDIT"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "Diferenças entre a edição fechada e a pública.",
+   "pir": "Que capacidades a edição fechada tem que a AGPL não tem?"
+  },
+  {
+   "gap": "Métricas do repositório indisponíveis nesta sessão.",
+   "pir": "Quantas estrelas, forks e pulls de imagem o projeto tem?"
+  },
+  {
+   "gap": "Quem opera os sete hosts com ARTEX junto.",
+   "pir": "Esses hosts aparecem em algum relato de intrusão?"
+  },
+  {
+   "gap": "Verificação independente dos CVEs creditados.",
+   "pir": "Os registros CVE creditam o DeepAudit ou só os pesquisadores?"
+  }
+ ],
+ "source_ids": [
+  "SRC-GH-LINTSINGHUA-DEEPAUDIT",
+  "SRC-GH-DEEPAUDIT-SANDBOX-TOOL",
+  "SRC-OA-AGENT-DEEPAUDIT",
+  "SRC-OFFENSIVE-AGENCY-TRACKER"
+ ]
+}

@@ -1,0 +1,459 @@
+{
+  "meta": {
+    "slug": "decepticon",
+    "name": "Decepticon",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Sem registro em tools.json (RQ-OA-20261202-14). Nenhuma fonte primária de uso em intrusão foi encontrada em 2026-12-21. Diferencia-se por embutir C2 (Sliver, Havoc) e foco em cadeia completa de red team. README, arquitetura, compose e changelog foram lidos como texto; nada foi executado."
+  },
+  "bluf_pt": "Decepticon é um agente autônomo de red team em LangGraph, da BitterSecurity, que executa a cadeia inteira: reconhecimento, exploração, escalada, movimento lateral e C2 com Sliver e Havoc em contêineres. A pilha atual publica só em loopback e exige um escopo (RoE) legível por máquina antes da execução. Os poucos hosts expostos são, muito provavelmente, instalações de um painel Next.js antigo, já removido. Não há evidência de uso malicioso nas fontes consultadas. O risco para defensores é a combinação de agente autônomo com C2 pronto, que encurta a pós-exploração caso o projeto seja adotado por atores.",
+  "bluf_en": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it.",
+  "identity": {
+    "aliases": [
+      "Decepticon Autonomous Red Team Platform"
+    ],
+    "forks_variants": [
+      {
+        "name": "AutoBot (BitterSecurity)",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-DECEPTICON-REPO"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "kind": "repo"
+      },
+      {
+        "url": "https://decepticon.red",
+        "kind": "docs"
+      },
+      {
+        "url": "https://pypi.org/project/decepticon/",
+        "kind": "package"
+      },
+      {
+        "url": "ghcr.io/bittersecurity/decepticon-*",
+        "kind": "image"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": [
+      "Python",
+      "Go",
+      "TypeScript",
+      "Rust"
+    ],
+    "first_seen": "2025",
+    "last_activity": "2026-12",
+    "maintainer": "BitterSecurity",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 20639,
+      "forks": 3454,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; deps.dev, 85 issues abertas"
+    },
+    "timeline": [
+      {
+        "date": "2026-05-22",
+        "event": "Primeira versão do SDK no PyPI (decepticon 1.1.0)",
+        "source_ids": [
+          "SRC-PYPI-DECEPTICON"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "event": "Versão 2.2.2 no PyPI; 73 versões publicadas",
+        "source_ids": [
+          "SRC-PYPI-DECEPTICON"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "offensive.agency passa a listar o agente; entrada RQ-OA-20261202-14",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "Revisão do rastreador: sem user agent próprio, perfil 'quiet' de 15 requisições por minuto por host e porta, Havoc compila implantes",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "decepticon (PyPI, SDK cliente)",
+        "note": "extras neo4j e blue"
+      },
+      {
+        "kind": "image",
+        "name": "ghcr.io/bittersecurity/decepticon-{litellm,sandbox,langgraph,cli,c2-sliver,rea,skillogy}",
+        "note": "tag padrão latest"
+      },
+      {
+        "kind": "mcp",
+        "name": "decepticon mcp serve",
+        "note": "registrável em Claude Code e Codex"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/decepticon/SKILL.md e skills de runtime em Skillogy",
+        "note": "catálogo de técnicas em grafo Neo4j"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Listado entre as 15 famílias que a Shadowserver varre; volume pequeno",
+        "where": "Shadowserver",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "LangGraph (API de agentes, checkpoints)",
+      "sandbox Kali com daemon HTTP e sessões tmux",
+      "LiteLLM e PostgreSQL",
+      "Neo4j (grafo de ataque e Skillogy)",
+      "CLI do operador",
+      "cargas sob demanda: Sliver C2, Havoc, BloodHound CE, REA/Ghidra",
+      "prévia de runtime em Rust (Quantum Agent)"
+    ],
+    "models_providers": [
+      "Anthropic, OpenAI, Gemini, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, Ollama",
+      "OAuth de assinaturas (Claude, ChatGPT, Gemini, Copilot, Grok, Perplexity)"
+    ],
+    "agent_design": "orquestrador com OPPLAN e 16 agentes especialistas por fase da kill chain, contexto novo por objetivo",
+    "tool_surface": [
+      "terminal Kali persistente (msfconsole, evil-winrm, sliver-client)",
+      "Sliver e Havoc",
+      "BloodHound CE",
+      "engenharia reversa com Ghidra",
+      "busca e fetch web",
+      "MCP para agentes de código externos"
+    ],
+    "default_ports": [
+      "LiteLLM 4000, LangGraph 2024, Skillogy 9100, Neo4j 7474/7687, PostgreSQL 5432, todas em 127.0.0.1",
+      "3000/tcp do painel Next.js antigo",
+      "Sliver 443, 53 e 8888 (mTLS); Havoc em porta escolhida"
+    ],
+    "auth_model": "Serviços em loopback; o compose documenta credenciais padrão para LiteLLM, PostgreSQL e Neo4j que o operador deve trocar. O RoE de máquina recusa chamadas controladas se faltar configuração. O painel antigo foi removido porque era implantado sem autenticação fora de localhost.",
+    "deployment": [
+      "instalador curl ou PowerShell em decepticon.red",
+      "Docker Compose v2",
+      "pip install decepticon (SDK)"
+    ],
+    "notes": "O contêiner CLI monta o socket Docker do host, outra fronteira de confiança. A própria documentação avisa que LangGraph e Neo4j estão nas duas redes, então a separação sandbox-net/decepticon-net não é isolamento completo."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Decepticon / Autonomous Red Team Platform",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 0d9eb87ab032844a4bed864085981964",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "3000/tcp (painel Next.js legado)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "ghcr.io/bittersecurity/decepticon-sandbox, -langgraph, -c2-sliver",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-DECEPTICON-REPO"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "nomes de contêiner decepticon-*-sandbox, decepticon-*-c2-sliver; redes sandbox-net e decepticon-net",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-DECEPTICON-REPO"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "Sliver 443, 53, 8888 a partir do host do operador",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "decepticon mcp serve registrado em cliente de código",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-DECEPTICON-REPO"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "DECEPTICON_LLM__PROXY_URL, SANDBOX_URL, DECEPTICON_VERSION",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-DECEPTICON-REPO"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "sem user agent próprio; perfil quiet limitado a 15 req/min por host e porta",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+      ]
+    }
+  ],
+  "exposure_notes": "Poucos hosts e quase todos na porta 3000, que é o painel antigo. O código atual não publica nada fora de loopback, então um host listado indica instalação velha ou exposta de propósito. O rastreador confirma por duas famílias (título e favicon). Contagem baixa não prova pouco uso: a pilha atual não aparece em varredura. Um IP listado não diz quem o opera.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso. Nenhum relatório de fornecedor, CERT ou governo lido cita o Decepticon em intrusão. O interesse vem do desenho: cadeia completa com C2 embutido e catálogo de técnicas, o que reduz a habilidade necessária para pós-exploração."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Sem adversário documentado. Sem evidência de uso malicioso.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Agente de red team de cadeia completa com Sliver e Havoc, BloodHound e grafo de ataque. Benchmark XBOW autodeclarado de 102 em 104.",
+      "refs": [
+        "LLMI-T015"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-DECEPTICON-REPO",
+          "admiralty": "A2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Pilha Docker local; C2 Sliver sobre 443/53/8888. Hosts expostos em Namecheap, Hostinger, OVH e nuvem, sem atribuição.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-DECEPTICON",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima documentada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto de empresa de segurança com roadmap comercial (desktop, AutoBot) e comunidade em Discord que troca logs de engajamento.",
+    "technological": "LangGraph, Deep Agents e LiteLLM; transição para runtime em Rust."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento por agente especialista",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-DECEPTICON-REPO"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Movimento lateral e análise de AD com BloodHound",
+      "attack": [
+        "T1021",
+        "T1087.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-DECEPTICON-REPO"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Sessões Sliver ou Havoc criadas pelo agente",
+      "attack": [
+        "T1071.001",
+        "T1573"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-DECEPTICON-REPO",
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Ator adota o Decepticon para ir de acesso inicial a C2 sem operador experiente",
+        "preconditions": "acesso inicial e modelo que aceite o RoE declarado",
+        "impact": "pós-exploração rápida com implante Sliver",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "detecção de Sliver e Havoc",
+          "alerta de shell interativo a partir de serviço exposto"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "CLI monta o socket Docker do host",
+        "stride": "E",
+        "mitigation": "host dedicado; sem socket em hosts compartilhados"
+      },
+      {
+        "risk": "Credenciais padrão documentadas no compose",
+        "stride": "S",
+        "mitigation": "trocar todas antes do primeiro uso"
+      },
+      {
+        "risk": "C2 de laboratório confundido com C2 real pelo SOC",
+        "stride": "R",
+        "mitigation": "registrar engajamento e IPs de C2 aprovados"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Conteúdo do alvo injeta instruções que mudam o OPPLAN",
+        "mitigation": "RoE de máquina com bloqueio de destino e aprovação humana para C2"
+      },
+      {
+        "risk": "Skill envenenada no catálogo Skillogy",
+        "mitigation": "fixar versões de skills e revisar mudanças"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um painel ou pilha Decepticon na nossa rede",
+      "data_sources": [
+        "inventário de contêiner",
+        "EDR",
+        "scan interno"
+      ],
+      "logic": "Imagens ghcr.io/bittersecurity/decepticon-*, contêineres decepticon-* ou título do painel na porta 3000.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Red team interno aprovado."
+    },
+    {
+      "hypothesis": "Implante Sliver ou Havoc saindo de host interno",
+      "data_sources": [
+        "NDR",
+        "proxy",
+        "EDR"
+      ],
+      "logic": "Beacons mTLS ou DNS para infraestrutura nova logo após cadeia de shell a partir de serviço exposto.",
+      "existing_detections": [],
+      "new_rule_needed": true,
+      "fp_notes": "Exercícios de red team."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Decepticon foi usado em intrusão maliciosa documentada até 2026-12-21",
+      "probability": "improvável",
+      "confidence": "média",
+      "basis": "nenhuma fonte primária encontrada; volume de exposição baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON",
+        "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+      ]
+    },
+    {
+      "statement": "Hosts expostos na porta 3000 rodam o painel antigo",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "perfil do rastreador e pilha atual só em loopback",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-DECEPTICON",
+        "SRC-DECEPTICON-REPO"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Quem opera os hosts expostos",
+      "pir": "Algum relatório liga um host Decepticon a atividade contra terceiros?"
+    },
+    {
+      "gap": "Data e versão de remoção do painel Next.js",
+      "pir": "Em que release o painel saiu?"
+    },
+    {
+      "gap": "Uso em fóruns criminosos",
+      "pir": "Há discussão do Decepticon em fóruns underground?"
+    }
+  ],
+  "source_ids": [
+    "SRC-DECEPTICON-REPO",
+    "SRC-PYPI-DECEPTICON",
+    "SRC-OFFENSIVE-AGENCY-DECEPTICON",
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+  ]
+}

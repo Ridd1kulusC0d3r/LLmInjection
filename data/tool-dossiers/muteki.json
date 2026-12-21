@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "slug": "muteki",
+    "name": "Muteki",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "outro: plano de controle de enxame de agentes de código para pentest",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/muteki. Fila: RQ-OA-20261202-10."
+  },
+  "bluf_pt": "Muteki é um plano de controle em Rust/TypeScript que roda um enxame de agentes de código (Claude Code, Codex, Cursor e outros) em fluxos de pentest, bug bounty e CTF. Os workers rodam em contêineres com os prompts de permissão dos assistentes desligados, e a saída de bug bounty passa por um gateway de egress com política do operador. Para defensores, o sinal mais útil é host-side: agentes de código iniciados com flags que pulam permissões. Não há evidência de uso malicioso.",
+  "bluf_en": "Muteki is a Rust/TypeScript control plane that runs a swarm of coding agents (Claude Code, Codex, Cursor and others) on pentest, bug-bounty and CTF workflows. Workers run in containers with the assistants' permission prompts lifted, and bug-bounty egress goes through a policy gateway the operator writes. For defenders the best signal is host-side: coding agents launched with permission-skipping flags. No evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/FishCodeTech/muteki",
+        "kind": "repo"
+      },
+      {
+        "url": "ghcr.io/fishcodetech/muteki-web",
+        "kind": "image"
+      },
+      {
+        "url": "ghcr.io/fishcodetech/muteki-worker",
+        "kind": "image"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Rust",
+      "TypeScript"
+    ],
+    "first_seen": "2026-06",
+    "last_activity": "2026-12 (release pública v0.5.5)",
+    "maintainer": "FishCodeTech",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2026-06-01",
+        "event": "Primeira release segundo o rastreador (mês aproximado)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README aponta v0.5.5 como release pública; código interno sincronizado ao repositório público a cada release",
+        "source_ids": [
+          "SRC-REPO-MUTEKI"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "ghcr.io/fishcodetech/muteki-web, muteki-worker",
+        "note": "imagens de release via Docker Compose"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "console web (Command Deck)",
+      "workers em contêiner com agentes de código",
+      "gateway de egress com política",
+      "conectores de busca de ativos (motores de mapeamento da Internet)",
+      "SQLite local"
+    ],
+    "models_providers": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "outros agentes de código CLI"
+    ],
+    "agent_design": "enxame de agentes de código coordenado por plano de controle",
+    "tool_surface": [
+      "shell dos agentes de código",
+      "busca de ativos em motores de mapeamento"
+    ],
+    "default_ports": [
+      "3001 (console observado)",
+      "3101 (binário local, loopback)"
+    ],
+    "auth_model": "Senha do console definida por variável de ambiente no deploy Docker",
+    "deployment": [
+      "binário único",
+      "Docker Compose"
+    ],
+    "notes": "README recomenda VPS/VM descartável sem dados sensíveis e traz disclaimer de uso autorizado."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Project Muteki — Command Deck / Muteki — Agent 安全工作台",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 4baa12ee1d886601a66e470367ef859a; 2af4fffbfde3f90ada033d31d73db54e",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "agentes de código iniciados com --dangerously-skip-permissions",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "MUTEKI_*",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-MUTEKI"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "muteki.sqlite",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Muteki-SRC/<versão> para motores de busca de ativos",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "ghcr.io/fishcodetech/muteki-web e muteki-worker",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-REPO-MUTEKI"
+      ]
+    }
+  ],
+  "exposure_notes": "Dois títulos e dois favicons; título + ícone confirmam. Poucos hosts; o console exposto mostra o operador, não o alvo. Contagens não medem uso.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso. O risco relevante é operacional: agentes de código sem confirmação humana executando contra alvos."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Orquestra agentes de código comerciais para recon, teste web e exploração em contêineres.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-MUTEKI",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console web (3001/3101), workers em contêiner, gateway de egress.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": "Reaproveita agentes de código de mercado; o tráfego ao alvo é o das ferramentas que eles chamam."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Consulta a motores de mapeamento da Internet por ativos do alvo",
+      "attack": [
+        "T1596.005"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Agentes de código executam comandos sem confirmação humana",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [
+        "AML.T0053"
+      ],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Enxame de agentes de código paraleliza teste de muitos alvos de bug bounty",
+        "preconditions": "Contas de agentes de código e lista de alvos",
+        "impact": "Volume alto de sondagem automatizada",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "Limites de taxa",
+          "DET-AI-048 para assinaturas de scanners"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      },
+      {
+        "risk": "Agentes de código com permissões desligadas executam instruções vindas de conteúdo do alvo",
+        "stride": "E",
+        "mitigation": "Contêiner sem segredos, egress restrito, revisão de comandos"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um agente de código é iniciado em modo sem permissões por um orquestrador em servidor.",
+      "data_sources": [
+        "EDR (linha de comando)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar processos de agentes de código com flags de pular permissões cujo pai é um serviço/orquestrador e não um terminal interativo.",
+      "existing_detections": [
+        "DET-AI-032"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "CI e automações legítimas usam o mesmo modo."
+    },
+    {
+      "hypothesis": "Um console deste framework roda dentro da nossa rede ou no nosso espaço de endereços sem registro de engajamento autorizado.",
+      "data_sources": [
+        "inventário de ativos",
+        "varredura interna de títulos HTTP e favicons",
+        "EDR (processos e portas)"
+      ],
+      "logic": "Procurar os títulos e hashes de favicon listados nos artefatos e as portas padrão em hosts internos e na nossa faixa pública; cruzar com a lista de testes autorizados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team e laboratórios legítimos; validar com o dono do host antes de agir."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Muteki é uma ferramenta dual-use sem uso malicioso relatado.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Somente código e exposição; nenhuma fonte de fornecedor.",
+      "source_ids": [
+        "SRC-REPO-MUTEKI",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Métricas e histórico de commits não coletados (repositório sincronizado por release)",
+      "pir": "Qual o volume de adoção e quem contribui?"
+    },
+    {
+      "gap": "Política do gateway de egress não revisada no código",
+      "pir": "O gateway impede de fato alvos fora do escopo?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-REPO-MUTEKI"
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "meta": {
+    "slug": "luan1aoagent",
+    "name": "LuaN1aoAgent",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Página do rastreador: https://offensive.agency/agent/luan1aoagent. Fila: RQ-OA-20261202-15."
+  },
+  "bluf_pt": "LuaN1aoAgent (鸾鸟) é um framework chinês de pentest autônomo com papéis de planner, executor e observer e um grafo de evidências; a v2 é uma reescrita em TypeScript. Executores rodam em contêiner atrás de um proxy de interceptação e podem alcançar redes remotas por salto SSH ou túnel reverso chisel. O console usa a porta 8787, a mesma da família ARTEX, o que exige cuidado com colisão de fingerprints. Não há evidência de uso malicioso; a Shadowserver o inclui nas varreduras diárias, com poucas instâncias.",
+  "bluf_en": "LuaN1aoAgent is a Chinese autonomous pentest framework with planner, executor and observer roles and an evidence graph; v2 is a TypeScript rewrite. Executors run in a container behind an interception proxy and can reach remote networks through an SSH jump or a chisel reverse tunnel. Its console uses port 8787, the same as the ARTEX family, so fingerprint collisions need care. No evidence of malicious use; Shadowserver scans for it daily and sees few instances.",
+  "identity": {
+    "aliases": [
+      "鸾鸟",
+      "Luanniao",
+      "LuaN1ao"
+    ],
+    "forks_variants": [
+      {
+        "name": "build não publicada derivada da interface pré-2.0.0 (título e ícone próprios)",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "name": "branch v1 / release v1.0.0 (linha anterior)",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-REPO-LUAN1AOAGENT"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/SanMuzZzZz/LuaN1aoAgent",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "TypeScript",
+      "Go"
+    ],
+    "first_seen": "2025-12",
+    "last_activity": "2026-12",
+    "maintainer": "SanMuzZzZz",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub inacessível nesta coleta"
+    },
+    "timeline": [
+      {
+        "date": "2025-12-01",
+        "event": "Primeira release segundo o rastreador (mês aproximado)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "event": "Shadowserver lista 'Luanniao (LuaN1ao) Penetration Agent' entre as famílias varridas (grupo com <100 instâncias)",
+        "source_ids": [
+          "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-28",
+        "event": "Rastreador adiciona fingerprint de build derivada da interface pré-2.0.0",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [],
+    "community_signals": [
+      {
+        "signal": "7 forks atualizados entre os 100 mais estrelados",
+        "where": "GitHub (via rastreador, 2026-11-28)",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "planner (metas, escopo, orçamento)",
+      "executors em contêiner (shell, curl, nmap, Chromium)",
+      "observer com grafo de evidências",
+      "proxy de interceptação com CA própria",
+      "console web"
+    ],
+    "models_providers": [
+      "endpoints compatíveis com OpenAI (completions/responses)"
+    ],
+    "agent_design": "planner/worker com observer e grafo de evidências; tarefas em ondas com dependências",
+    "tool_surface": [
+      "shell",
+      "curl",
+      "nmap",
+      "Chromium",
+      "túnel chisel",
+      "salto SSH",
+      "proxy SOCKS5"
+    ],
+    "default_ports": [
+      "8787 (console, loopback por padrão)",
+      "19090 (servidor chisel)"
+    ],
+    "auth_model": "Console autenticado em loopback; cookie CSRF próprio",
+    "deployment": [
+      "Docker (preferido)",
+      "sandbox Seatbelt/Bubblewrap sem Docker"
+    ],
+    "notes": "README afirma executores sem capabilities, rootfs somente leitura e escopo autorizado como fronteira de rede do contêiner."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "鸾鸟渗透智能体 / AI自动化渗透测试智能体",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 eeb493c80431bc69045d54efbbc43024",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "LuaN1aoAgent/0.1 security-research",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "UA de Chrome 124 sem '(KHTML, like Gecko)' e com versão em duas partes (nenhum navegador real envia)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "cookie luanniao_csrf no console",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8787 (compartilhada com a família ARTEX)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-REPO-LUAN1AOAGENT"
+      ]
+    }
+  ],
+  "exposure_notes": "Fingerprints por título, favicon e string de página; duas famílias independentes confirmam. A porta 8787 coincide com a do ARTEX: não classificar só pela porta. O host listado pelo rastreador também casa fingerprints do ARTEX (co-hospedagem observada, não prova operador comum). Contagens são de exposição, não de uso.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso. Ferramenta de pesquisa com controles de escopo documentados; a capacidade de túnel e pivô é o ponto de atenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Sem evidência de uso malicioso nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest autônomo web/rede com proxy de interceptação, navegador headless e pivô por SSH/chisel.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-REPO-LUAN1AOAGENT",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console em 8787; servidor chisel em 19090; host exposto co-hospedado com ARTEX segundo o rastreador.",
+      "refs": [
+        "TOOL-ARTEX"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "",
+    "technological": "Contêiner com CA própria de interceptação; tráfego com UA próprio ou UA de navegador malformado."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura de serviços e navegação headless dos alvos",
+      "attack": [
+        "T1595.002",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Túnel reverso chisel ou salto SSH para alcançar redes internas",
+      "attack": [
+        "T1572",
+        "T1090"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Construção de grafo de hosts e sessões a partir de evidências",
+      "attack": [
+        "T1018"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa o pivô chisel para testar rede interna a partir de host comprometido",
+        "preconditions": "Acesso prévio a um host interno",
+        "impact": "Descoberta e exploração interna automatizadas",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Bloquear túneis de saída não aprovados",
+          "Alertar processos chisel"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à Internet revela alvos, achados e credenciais coletadas",
+        "stride": "I",
+        "mitigation": "Manter bind em loopback, acesso via VPN/SSH e autenticação forte"
+      },
+      {
+        "risk": "Chaves de provedores de LLM guardadas no host ou no navegador podem ser roubadas",
+        "stride": "I",
+        "mitigation": "Chaves de escopo mínimo, rotação e cofre de segredos"
+      },
+      {
+        "risk": "Execução de ferramentas ofensivas fora do escopo autorizado",
+        "stride": "E",
+        "mitigation": "Lista de alvos permitidos na saída de rede e registro de toda chamada de ferramenta"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection vinda de páginas e respostas dos alvos desvia o agente",
+        "mitigation": "Tratar saída de alvo como dado, aprovação humana para ações ativas (ver DET-AI-063)"
+      },
+      {
+        "risk": "Saída de ferramenta envenenada leva o agente a vazar configuração ou chaves",
+        "mitigation": "Separar segredos do contexto do modelo; monitorar DET-AI-064"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições com o UA de Chrome 124 malformado ou 'LuaN1aoAgent/' chegam aos nossos servidores.",
+      "data_sources": [
+        "logs web/WAF",
+        "proxy"
+      ],
+      "logic": "Filtrar UAs que começam com o nome do projeto ou UA Chrome/124.0 sem o token KHTML; agrupar por origem e janela de tempo.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "UA malformado pode aparecer em scripts genéricos."
+    },
+    {
+      "hypothesis": "Um console deste framework roda dentro da nossa rede ou no nosso espaço de endereços sem registro de engajamento autorizado.",
+      "data_sources": [
+        "inventário de ativos",
+        "varredura interna de títulos HTTP e favicons",
+        "EDR (processos e portas)"
+      ],
+      "logic": "Procurar os títulos e hashes de favicon listados nos artefatos e as portas padrão em hosts internos e na nossa faixa pública; cruzar com a lista de testes autorizados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team e laboratórios legítimos; validar com o dono do host antes de agir."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "O LuaN1aoAgent é um framework de pesquisa dual-use sem uso malicioso relatado.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Repositório com avisos de uso autorizado; nenhuma fonte de fornecedor relata uso.",
+      "source_ids": [
+        "SRC-REPO-LUAN1AOAGENT",
+        "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+      ]
+    },
+    {
+      "statement": "Hosts na porta 8787 podem ser ARTEX ou LuaN1aoAgent; a porta sozinha não distingue.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Porta documentada em ambos.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Métricas do repositório e histórico de releases não coletados (API do GitHub bloqueada)",
+      "pir": "Quantas estrelas, forks e releases a v2 tem e quando saiu?"
+    },
+    {
+      "gap": "Relação do host co-hospedado com ARTEX",
+      "pir": "O mesmo operador roda os dois, ou é um laboratório comparativo?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+    "SRC-REPO-LUAN1AOAGENT"
+  ]
+}

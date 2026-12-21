@@ -1,0 +1,451 @@
+{
+  "meta": {
+    "slug": "strikeagent-atkbrain",
+    "name": "StrikeAgent AtkBrain-Flash",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README lido como texto em 2026-12-21; demais fatos de código (user agents, regras de escopo, container privilegiado) vêm do perfil do rastreador, que leu o fonte. Nada executado."
+  },
+  "bluf_pt": "StrikeAgent AtkBrain-Flash é a edição aberta (AGPL-3.0) de uma plataforma chinesa de pentest guiada por grafo de ataque: um agente mestre planeja, um agente servo executa rodadas com até quatro workers, e até cinco campanhas correm em paralelo sobre listas importadas de alvos, no runtime Pi com DeepSeek por padrão. Importa porque o foco declarado é perímetro externo, há proxy pool opcional, bypass de WAF embutido e o filtro de escopo recusa domínios gov/edu/mil mas não confere alvos dados como IP. A equipe diz que uma edição Pro fechada roda em mais de mil ambientes externos autorizados. Não há relato público de uso malicioso; a co-localização frequente com ARTEX em consoles expostos é o sinal mais forte e ainda assim só indica operadores que testam várias ferramentas.",
+  "bluf_en": "StrikeAgent AtkBrain-Flash is the open edition (AGPL-3.0) of a Chinese attack-graph pentest platform: a master agent plans, a servant agent runs rounds with up to four workers, and up to five campaigns run in parallel on imported target lists, on the Pi runtime with DeepSeek by default. It matters because its stated focus is the external perimeter, it has an optional proxy pool and built-in WAF bypass, and its scope filter refuses gov/edu/mil domains but does not check targets given as IPs. The team says a closed Pro edition runs on over a thousand authorised external environments. No public report of malicious use exists; frequent co-location with ARTEX on exposed consoles is the strongest signal and still only shows operators testing several tools.",
+  "identity": {
+    "aliases": [
+      "AtkBrain-Flash",
+      "StrikeAgent"
+    ],
+    "forks_variants": [
+      {
+        "name": "StrikeAgent AtkBrain Pro (fechado)",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-GH-STRIKEAGENT-ATKBRAIN"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash",
+        "kind": "repo"
+      },
+      {
+        "url": "strikeagent-atkbrain-flash:console (build local)",
+        "kind": "image"
+      }
+    ],
+    "license": "AGPL-3.0-only (licença comercial à parte)",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "2026-09",
+    "last_activity": "",
+    "maintainer": "Yean-Sec (equipe 夜安团队SEC)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "API do GitHub bloqueada; visibilidade não mede prevalência"
+    },
+    "timeline": [
+      {
+        "date": "2026-09",
+        "event": "Primeira versão (rastreador); capturas do README datadas de 2026-09-19",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "SRC-GH-STRIKEAGENT-ATKBRAIN"
+        ]
+      },
+      {
+        "date": "2026-09-19",
+        "event": "README afirma 1º lugar no Tsecbench v1 (avaliação da Tencent)",
+        "source_ids": [
+          "SRC-GH-STRIKEAGENT-ATKBRAIN"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Entra no rastreador offensive.agency (RQ-OA-20261202-06)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "@earendil-works/pi-coding-agent (npm)",
+        "note": "runtime Pi que executa o agente"
+      },
+      {
+        "kind": "image",
+        "name": "strikeagent-atkbrain-flash:console + caddy",
+        "note": "containers strikeagent-atkbrain-flash e strikeagent-atkbrain-caddy"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Co-localização recorrente com ARTEX (8787) no mesmo IP",
+        "where": "offensive.agency agent_pairs",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "signal": "Todos os consoles vistos em nov/2026 servem o mesmo ícone, quase todos em nuvens Alibaba e Tencent",
+        "where": "offensive.agency",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "console web (HTTPS 2334)",
+      "API (2333)",
+      "runtime Pi (modo rpc) com atkbrain-tools",
+      "grafo de ataque",
+      "biblioteca de vulnerabilidades",
+      "memória de técnicas destiladas",
+      "gerador de relatório HTML"
+    ],
+    "models_providers": [
+      "OpenAI-compatível (Chat Completions)",
+      "Anthropic (Messages)",
+      "DeepSeek por padrão segundo o rastreador"
+    ],
+    "agent_design": "mestre/servo: mestre propõe plano, servo executa rodadas com até 4 workers; até 5 campanhas paralelas; segunda verificação e pontuação de achados",
+    "tool_surface": [
+      "nmap",
+      "nuclei",
+      "gobuster",
+      "proxy pool importado",
+      "bypass de WAF",
+      "modo CTF (web, pwn, reverso, misc, cripto)"
+    ],
+    "default_ports": [
+      "2334/tcp (console HTTPS)",
+      "2333/tcp (API)"
+    ],
+    "auth_model": "Caminho de entrada aleatório de 8 caracteres, login com RSA-OAEP, ticket de uso único, Argon2id, bloqueio por IP. Credenciais padrão documentadas existem, com troca exigida no primeiro login.",
+    "deployment": [
+      "Docker compose (rede host; rastreador diz container privilegiado)",
+      "systemd em Linux (atkbrain-flash-backend/frontend.service)"
+    ],
+    "notes": "Raiz 2334/ serve página de apresentação; /login, /api e /.env respondem 404 sem o caminho secreto. Agente conecta direto ao IP real do alvo salvo se o proxy pool for ativado."
+  },
+  "artefacts": [
+    {
+      "kind": "favicon",
+      "value": "md5 e013d6a12f6a25ee1a41e100676ff393",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "2334/tcp (HTTPS autoassinado) e 2333/tcp",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "StrikeAgent-AtkBrain-Flash-identity/1 (sonda de identificação)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "StrikeAgent-AtkBrain-Flash/proxy-check e StrikeAgent-AtkBrain-Flash-triage/1.0",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "python -m atkbrain.main | atkbrain.panel; pi --mode rpc",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "backend/data/security_entry, admin_bootstrap.secret, pi-models.json",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "ATKBRAIN_PI_BIN, ATKBRAIN_ADMIN_PASSWORD",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "atkbrain-flash-backend.service / atkbrain-flash-frontend.service",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    }
+  ],
+  "exposure_notes": "O favicon sozinho confirma o host, e o título é a segunda família. 2334 é a porta padrão, então portas diferentes indicam deploy customizado. Concentração em nuvens chinesas é coerente com a origem do projeto e não indica intenção. Contar implantações, não IPs; listar um IP não diz quem o opera.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso. Co-localização com ARTEX em vários consoles é o único elo com ecossistema citado em incidentes, e só mostra que alguns operadores rodam as duas ferramentas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado; sem evidência de uso malicioso.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Campanhas paralelas sobre listas de alvos até shell no servidor, com bypass de WAF e proxy pool.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GH-STRIKEAGENT-ATKBRAIN",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console em 2334 em VPS de nuvem; alguns IPs também hospedam ARTEX.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Não observado.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Equipe chinesa de red team com edição comercial; foco declarado em perímetro externo.",
+    "technological": "Runtime Pi e LLM online; sonda de identificação nomeada, resto do tráfego usa fingerprint de navegador."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura em espiral de listas de alvos importadas.",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de serviços expostos até shell, com segunda verificação.",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Pool de proxies importado para mascarar origem.",
+      "attack": [
+        "T1090.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Hosts internos achados por SSRF verificado entram no escopo.",
+      "attack": [
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador importa lista de IPs (contorna o filtro de domínios) e roda cinco campanhas por proxy pool.",
+        "preconditions": "VPS, chave de LLM, proxies",
+        "impact": "exploração em massa do perímetro externo",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "patch de borda",
+          "WAF com detecção de cadência de máquina (DET-AI-049)",
+          "DET-AI-048 para a sonda nomeada"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Container privilegiado em rede host",
+        "stride": "E",
+        "mitigation": "rodar em VM isolada, sem privileged"
+      },
+      {
+        "risk": "Credenciais padrão documentadas até a primeira troca",
+        "stride": "S",
+        "mitigation": "trocar no primeiro boot; não expor 2334"
+      },
+      {
+        "risk": "Chave de LLM e relatórios em backend/data",
+        "stride": "I",
+        "mitigation": "permissões restritas e cifragem do volume"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Escopo cresce sozinho por SSRF e por IPs não conferidos",
+        "mitigation": "allowlist de escopo aplicada fora do modelo (egress)"
+      },
+      {
+        "risk": "Conteúdo do alvo injeta instruções no ciclo autônomo",
+        "mitigation": "revisão humana entre rodadas; DET-AI-063"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "A sonda StrikeAgent chega aos nossos serviços.",
+      "data_sources": [
+        "logs web",
+        "WAF"
+      ],
+      "logic": "Buscar o user agent de identificação e, na mesma origem, rajadas com fingerprint de navegador fixo logo depois.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Operador pode trocar a string."
+    },
+    {
+      "hypothesis": "Um host nosso serve o console StrikeAgent.",
+      "data_sources": [
+        "inventário externo",
+        "EDR"
+      ],
+      "logic": "Listener 2334/2333 com o favicon ou título conhecidos, ou serviços atkbrain-flash-*.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Uso sancionado."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Não há uso malicioso documentado de StrikeAgent AtkBrain-Flash em fontes públicas consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Só perfil do rastreador e README; nenhum relatório de fornecedor ou governo.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-STRIKEAGENT-ATKBRAIN"
+      ]
+    },
+    {
+      "statement": "Parte dos operadores de consoles StrikeAgent também roda ARTEX.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Pares de agentes no mesmo IP no rastreador.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Capacidades da edição Pro",
+      "pir": "O que a Pro faz além da Flash e quem a usa?"
+    },
+    {
+      "gap": "Datas de release e commits",
+      "pir": "Qual o ritmo de desenvolvimento após setembro de 2026?"
+    },
+    {
+      "gap": "Uso em intrusão",
+      "pir": "Algum fornecedor viu a sonda nomeada em incidente?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-STRIKEAGENT-ATKBRAIN",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}
