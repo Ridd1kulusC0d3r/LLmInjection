@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Write plain HTML copies of the Explorer's script-rendered views, readable without JavaScript.
+
+The Explorer draws the offensive-frameworks hub, the exposure tracker, vulnerabilities, sources and news in the
+browser, so crawlers, link previews and language models that do not run scripts see an empty page. This writes the
+same data as static pages under <out>/static/, with every source ID resolved to its link, plus sitemap.xml and
+robots.txt at the root. Stdlib only.
+
+    python scripts/build_static_pages.py --out _site          # normally called by build_site.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://ridd1kulusc0d3r.github.io/LLmInjection/"
+REPO = "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/"
+
+CSS = """
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#5d5b55;--line:#dedad0;--acc:#8a3b12;--chip:#f0ece2}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--mut:#a9a69c;--line:#33322e;--acc:#e0915f;--chip:#24231f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}a{color:var(--acc)}h1{font-size:1.6rem;margin:.2em 0 .4em}
+h2{font-size:1.25rem;margin:2em 0 .4em;padding-top:.6em;border-top:1px solid var(--line)}h3{font-size:1rem;margin:1.4em 0 .3em}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;margin-bottom:18px}.mut{color:var(--mut)}
+.note{border-left:3px solid var(--acc);padding:6px 12px;background:var(--chip);margin:12px 0}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 10px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{font-weight:600}
+code{font:.85em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:1px 4px;border-radius:3px;word-break:break-all}
+ol li,ul li{margin:.25em 0}
+"""
+
+
+def esc(s: object) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def load(name: str):
+    return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+
+
+class Pages:
+    def __init__(self) -> None:
+        self.sources = {s["id"]: s for s in load("sources.json")}
+
+    def src(self, sid: str) -> str:
+        s = self.sources.get(sid)
+        if not s or not s.get("url"):
+            return f"<code>{esc(sid)}</code>"
+        grade = f" ({esc(s['grade'])})" if s.get("grade") else ""
+        return f'<a href="{esc(s["url"])}" title="{esc(s.get("name", ""))}"><code>{esc(sid)}</code></a>{grade}'
+
+    def srcs(self, ids) -> str:
+        return ", ".join(self.src(i) for i in ids) or "–"
+
+
+def page(title: str, body: str, path: str, desc: str) -> str:
+    nav = " ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in [
+        ("index.html", "Índice"), ("hub.html", "Frameworks ofensivos"), ("exposure.html", "Exposição"),
+        ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"),
+        ("../", "Explorer interativo")])
+    return f"""<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} · LLMInjection</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}static/{path}"><style>{CSS}</style></head>
+<body><main><nav class="top">{nav}</nav>
+<p class="mut">Versão estática, gerada a partir de <a href="{REPO}data/">data/</a> em cada build. Não precisa de JavaScript.
+Cada ID de fonte leva ao aviso ou relatório original; a nota entre parênteses é o grau da fonte (A a D).</p>
+{body}</main></body></html>
+"""
+
+
+def table(head: list[str], rows: list[list[str]]) -> str:
+    th = "".join(f"<th>{esc(h)}</th>" for h in head)
+    trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="wrap"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+
+
+def hub(p: Pages) -> str:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_intel_hub import PHASE_PT, payload  # noqa: PLC0415
+    data = payload()
+    m = data["meta"]
+    out = [f"<h1>{esc(m['title_pt'])}</h1>", f"<p class='mut'>Corte {esc(m['as_of'])}.</p>", f"<p class='note'>{esc(m['caveat_pt'])}</p>",
+           "<ul>" + "".join(f'<li><a href="#{esc(f["id"].lower())}">{esc(f["name"])}</a> <span class="mut">({esc(f["id"])})</span></li>'
+                            for f in data["families"]) + "</ul>"]
+    for f in data["families"]:
+        out += [f'<h2 id="{esc(f["id"].lower())}">{esc(f["name"])}</h2>', f"<p class='mut'><code>{esc(f['id'])}</code></p>",
+                f"<p>{esc(f['summary']['pt'])}</p>", f"<p class='mut' lang='en'>{esc(f['summary']['en'])}</p>"]
+        if f.get("tool_ids"):
+            out.append("<p>Ferramentas no grafo: " + ", ".join(f"<code>{esc(t)}</code>" for t in f["tool_ids"]) + "</p>")
+        out.append("<h3>IOCs</h3>")
+        if f["iocs"]:
+            out.append(table(["Indicador", "Tipo", "Contexto", "Janela", "Fonte"],
+                             [[f"<code>{esc(r['indicator'])}</code>", esc(r["type"]), esc(r["context"]), esc(r["activity_window"]), p.src(r["source_id"])]
+                              for r in f["iocs"]]))
+            out.append("<p class='mut'>Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca como bloqueio automático.</p>")
+        else:
+            out.append("<p class='mut'>Nenhum IOC de rede publicado pelas fontes registradas.</p>")
+        if f.get("artefacts"):
+            out += ["<h3>Artefatos</h3>", table(["Artefato", "Tipo", "Fonte"],
+                                                 [[f"<code>{esc(a['value'])}</code>", esc(a["kind"]), p.srcs(a["source_ids"])] for a in f["artefacts"]])]
+        out += ["<h3>IOAs (comportamento)</h3>", table(["Comportamento", "Telemetria", "Detecção", "Fonte"],
+                [[esc(i["pt"]), esc(i.get("telemetry", "")), esc(", ".join(i.get("detections", [])) or "–"), p.srcs(i["source_ids"])] for i in f["ioas"]])]
+        out.append("<h3>Caminho de ataque</h3><ol>")
+        for s in f["attack_path"]:
+            att = ", ".join(f'<a href="https://attack.mitre.org/techniques/{esc(t.replace(".", "/"))}/">{esc(t)}</a>' for t in s.get("attack", []))
+            out.append(f"<li><b>{esc(PHASE_PT[s['phase']])}</b>{' (' + att + ')' if att else ''}: {esc(s['pt'])} — {p.srcs(s['source_ids'])}</li>")
+        out.append("</ol>")
+        if f["signals"]:
+            rows = []
+            for s in f["signals"]:
+                refs = ", ".join(f"<code>{esc(r)}</code>" if r.startswith("DET-") else f'<a href="{REPO}{esc(r)}">{esc(Path(r).name)}</a>'
+                                 for r in s.get("refs", [])) or "–"
+                rows.append([esc(s["pt"]), esc(s["kind"]), refs, p.srcs(s["source_ids"])])
+            out += ["<h3>Sinais (regras, caças, alertas)</h3>", table(["Sinal", "Tipo", "Onde", "Fonte"], rows)]
+        if f["records"]:
+            out += ["<h3>Campanhas e incidentes no grafo</h3><ul>"]
+            out += [f"<li><code>{esc(r['id'])}</code> ({esc(r['date'] or 's/d')}, {esc(r['confidence'])}): {esc(r['name'])}</li>" for r in f["records"]]
+            out.append("</ul>")
+    return "\n".join(out)
+
+
+def exposure(p: Pages) -> str:
+    e = json.loads((ROOT / "data" / "exposure" / "offensive-agency.json").read_text(encoding="utf-8"))
+    m, t = e["meta"], e["totals"]
+    out = ["<h1>Exposição de frameworks ofensivos agênticos</h1>",
+           f"<p>Fonte: {p.src(m['source_id'])}, dados de {esc(m['data_by'])}. Dia de referência {esc(m['ref_day'])}; coletado em {esc(m['fetched_at'])}.</p>",
+           f"<p class='mut' lang='en'>{esc(m['method'])}</p>", f"<p class='note' lang='en'>{esc(m['caveat'])}</p>",
+           table(["IPs ativos", "IPs (histórico)", "Novos", "Com mais de um agente", "Com C2 no mesmo IP", "Domínios", "Agentes"],
+                 [[esc(t["active_ips"]), esc(t["all_time_ips"]), esc(t["new_ips"]), esc(t["multi_agent_ips"]), esc(t["ips_with_c2"]),
+                   esc(t["domains"]), esc(t["agents"])]]),
+           "<h2>Por agente</h2>",
+           table(["Agente", "Ativos", "Confirmados", "Prováveis", "Novos", "Histórico", "Porta principal", "Países (top 5)", "Registro"],
+                 [[f'<a href="{esc(a["tracker_url"])}">{esc(a["name"])}</a>', esc(a["active"]), esc(a["confirmed"]), esc(a["probable"]), esc(a["new"]),
+                   esc(a["all_time"]), esc(a.get("main_port", "")), esc(", ".join(f"{c} {n}" for c, n in a.get("countries", [])[:5])),
+                   f"<code>{esc(a['tool_id'])}</code>" if a.get("tool_id") else "–"] for a in e["agents"]]),
+           "<h2>Por país</h2>", table(["País", "IPs ativos"], [[esc(c), esc(n)] for c, n in e["countries"]]),
+           "<h2>América Latina</h2>", f"<p>Total: {esc(e['latam']['total'])}</p>",
+           table(["País", "IPs", "Agentes"], [[esc(c), esc(n), esc(", ".join(f"{k} {v}" for k, v in e["latam"]["by_agent"].get(c, {}).items()))]
+                                              for c, n in e["latam"]["countries"]]),
+           "<h2>Provedores</h2>", table(["Provedor", "IPs"], [[esc(h), esc(n)] for h, n in e["hosters"]]),
+           "<h2>C2 no mesmo IP</h2>", table(["C2", "IPs"], [[esc(c), esc(n)] for c, n in e["c2_same_ip"]]),
+           "<h2>Pares de agentes no mesmo IP</h2>", table(["Par", "IPs"], [[esc(c), esc(n)] for c, n in e["agent_pairs"]]),
+           "<h2>Clusters de build</h2>", table(["Cluster", "Hosts", "Registro"],
+                                               [[f'<a href="{esc(c["tracker_url"])}">{esc(c["slug"])}</a>', esc(c["hosts"]), f"<code>{esc(c.get('tool_id', ''))}</code>"]
+                                                for c in e["clusters"]])]
+    return "\n".join(out)
+
+
+def vulnerabilities(p: Pages) -> str:
+    v = sorted(load("vulnerabilities.json"), key=lambda x: (x.get("published", ""), x["id"]), reverse=True)
+    rows = [[esc(x.get("published", "")), f"{esc(x['name'])}<br><span class='mut'>{esc(x['summary'])}</span>",
+             "<br>".join(f"<code>{esc(i)}</code>" for i in x["identifiers"]), esc(x.get("package", "")), esc(x.get("severity", "")),
+             esc(x.get("ai_relation", "")), p.srcs(x.get("source_ids", []))] for x in v]
+    return "\n".join([f"<h1>Vulnerabilidades ligadas a IA ({len(v)})</h1>",
+                      "<p class='mut'>Relação: <code>ai-software</code> = falha em software de IA; <code>exploited-by-ai-agent</code> = explorada por agente; "
+                      "<code>ai-discovered</code> = encontrada por IA.</p>",
+                      table(["Publicado", "Vulnerabilidade", "IDs", "Pacote", "Severidade", "Relação", "Fontes"], rows)])
+
+
+def news(p: Pages) -> str:
+    items = sorted(load("news.json")["items"], key=lambda x: (x["date"], x["id"]), reverse=True)
+    out = [f"<h1>Novidades ({len(items)})</h1>"]
+    for n in items:
+        out += [f'<h2 id="{esc(n["id"].lower())}">{esc(n["title"]["pt"])}</h2>',
+                f"<p class='mut'><code>{esc(n['id'])}</code> · evento {esc(n.get('event_date', ''))} · {esc(n['status'])}</p>",
+                f"<p>{esc(n['summary']['pt'])}</p>", f"<p>Fontes: {p.srcs(n.get('sources', []))}</p>"]
+        if n.get("regional_note"):
+            out.append(f"<p class='mut'>{esc(n['regional_note'] if isinstance(n['regional_note'], str) else n['regional_note'].get('pt', ''))}</p>")
+        if n.get("updates"):
+            out.append("<ul>" + "".join(f"<li>{esc(u['date'])}: {esc(u['note']['pt'])} — {p.srcs(u.get('sources', []))}</li>" for u in n["updates"]) + "</ul>")
+    return "\n".join(out)
+
+
+def sources(p: Pages) -> str:
+    rows = [[f'<code id="{esc(s["id"].lower())}">{esc(s["id"])}</code>', f'<a href="{esc(s["url"])}">{esc(s.get("name", ""))}</a>' if s.get("url") else esc(s.get("name", "")),
+             esc(s.get("publisher", "")), esc(s.get("grade", "")), esc(s.get("published") or s.get("last_verified", ""))]
+            for s in sorted(p.sources.values(), key=lambda s: s["id"])]
+    return "\n".join([f"<h1>Registro de fontes ({len(rows)})</h1>", table(["ID", "Título", "Publicador", "Grau", "Data"], rows)])
+
+
+PAGES = [("hub.html", "Frameworks ofensivos: IOCs, TTPs e IOAs", hub, "Famílias de frameworks ofensivos agênticos com IOCs, IOAs, caminho de ataque e sinais."),
+         ("exposure.html", "Exposição", exposure, "Instâncias expostas de agentes ofensivos por agente, país e provedor."),
+         ("vulnerabilities.html", "Vulnerabilidades", vulnerabilities, "CVEs e advisories ligados a IA, com fontes."),
+         ("news.html", "Novidades", news, "Novidades correlacionadas com fontes."),
+         ("sources.html", "Fontes", sources, "Registro de fontes com grau e link original.")]
+
+
+def build(out: Path) -> list[str]:
+    p = Pages()
+    d = out / "static"
+    d.mkdir(parents=True, exist_ok=True)
+    for name, title, fn, desc in PAGES:
+        (d / name).write_text(page(title, fn(p), name, desc), encoding="utf-8")
+    idx = "<h1>LLMInjection sem JavaScript</h1><ul>" + "".join(
+        f'<li><a href="{n}">{esc(t)}</a> <span class="mut">— {esc(desc)}</span></li>' for n, t, _, desc in PAGES) + "</ul>"
+    (d / "index.html").write_text(page("Índice estático", idx, "index.html", "Versões estáticas das abas do Explorer."), encoding="utf-8")
+    urls = [SITE, SITE + "static/index.html", *(SITE + "static/" + n for n, *_ in PAGES)]
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    return urls
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args()
+    print(f"static pages: {len(build(a.out)) - 1} written")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
