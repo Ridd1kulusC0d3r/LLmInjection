@@ -355,6 +355,7 @@ th[aria-sort="ascending"] .sortbtn,th[aria-sort="descending"] .sortbtn{color:var
 .chip b{font-weight:600;color:var(--ink-3);opacity:.8}
 .chip.on{color:var(--ink);border-color:var(--rule)}
 .chip:not(.on){opacity:.55;text-decoration:line-through}
+.chips.seg .chip:not(.on){text-decoration:none;color:var(--ink);opacity:.7}
 .chips.filters .chip{background:var(--signal-soft);color:var(--signal);border-color:transparent;text-decoration:none;opacity:1}
 .chip:hover{border-color:var(--signal)}.chip:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 [data-filter]{cursor:pointer;border-radius:8px;transition:background .15s}
