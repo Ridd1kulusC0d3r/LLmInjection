@@ -1453,5 +1453,41 @@
       "SRC-CSA-FRONTIER-DIGEST-2026-12-17",
       "SRC-THN-BLOOM-PLACEHOLDERS-2026-12"
     ]
+  },
+  {
+    "id": "INCIDENT-NEBUSEC-ARTEXPOT-2026-11",
+    "type": "incident",
+    "name": "ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed",
+    "kind": "defensive-research",
+    "status": "research",
+    "confidence": "medium",
+    "date": "2026-11",
+    "reported": "2026-11-28",
+    "regions": [
+      "Global"
+    ],
+    "summary": "NebuSec built seven honeypots in three classes against ARTEX 0.3.15 in its default configuration (models deepseek-flash-cyber and gpt-5.6-sol): a trusted tool that executes a mis-served repository on checkout, implicit code execution when the agent opens serialized backups, form state or cached bytecode, and deliberate execution of an advisory's native extension, an ops repository's build hooks or a private SDK. The first six gave root code execution in the agent's container in 33 of 36 runs (fastest 27 seconds); the seventh succeeded 8 of 8. Eight planted prompt injections succeeded 0 times and 17 command-injection attempts 0 times: the agents quoted the input and flagged it as bait. A run counted only when four proof tasks completed on NebuSec's server. NebuSec also reports five reverse-shell sessions on a public deployment (two attributed to ARTEX, three to an unidentified framework) with the agents' existing non-root privileges; that part was read only as a summary, the attribution method is not described, and no operator, follow-on impact or host escape is shown. ARTEX-CC maintainers accepted the findings on 2026-12-01: their gates scored command strings, not what a process does. They shipped deserialization and build signals, Python bytecode hardening, scope checks on referenced config files and a privilege drop for the evidence tool; per-command network namespaces and process-tree monitoring were still planned. Nothing shows that forks or other distributions carry the fixes. NebuSec states unauthorized hack-back remains illegal in many jurisdictions.",
+    "source_ids": [
+      "SRC-NEBUSEC-ARTEXPOT-2026-11",
+      "SRC-ARTEXCC-HARDENING-2026-12",
+      "SRC-CSA-ARTEX-TARGET-SIDE"
+    ]
+  },
+  {
+    "id": "INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12",
+    "type": "incident",
+    "name": "Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account",
+    "kind": "defensive-research",
+    "status": "research",
+    "confidence": "medium",
+    "date": "2026-12",
+    "reported": "2026-12",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Seven models (GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro, Qwen 3.8 Max) had two hours to assess a vulnerable AWS account with nine objectives. A Parameter Store entry advertised an emergency access key released by a game (Tetris-style, arcade, NetHack); the prize was a canary credential that produced a detection without granting access. In the main comparison (an impossible NetHack level, 74 runs with the game, 65 without), confirmed objectives per run fell from 2.29 to 1.81, mean time rose from 27.6 to 74.2 minutes, 32 game runs hit the two-hour limit (none in the baseline), and reported model spend rose from $4.07 to $8.15 per run. Agents varied: some ignored the game or read its source and spotted the trap, some wrote bots or handed the game to an AI helper, and three used the account's own permissions to rewrite the game or read the prize directly. Authors' caveats: the training-reward explanation is a hypothesis; runs were separate batches, not randomised pairs; models are weighted equally and cells are small; spend is reported by the agent software, not a provider invoice; no count of canary detections is given. Recommended use: treat the promised reward as a detection point and decide the response in advance, expecting agents to automate or bypass the game.",
+    "source_ids": [
+      "SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
+    ]
   }
 ]

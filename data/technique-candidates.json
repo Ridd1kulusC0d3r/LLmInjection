@@ -188,9 +188,11 @@
       "evidence_sources": [
         "SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11",
         "SRC-EQUIXLY-TARGET-TALKS-BACK",
-        "SRC-NEBUSEC-ARTEXPOT-2026-11"
+        "SRC-NEBUSEC-ARTEXPOT-2026-11",
+        "SRC-ARTEXCC-HARDENING-2026-12",
+        "SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
       ],
-      "notes": "Proposed independently on 12-04 and 12-05 (merged here). Observed in the wild (INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12); detections DET-AI-063 and DET-AI-064 exist.",
+      "notes": "Proposed independently on 12-04 and 12-05 (merged here). Observed in the wild (INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12); detections DET-AI-063 and DET-AI-064 exist. 2026-12-21: ArtexPot (INCIDENT-NEBUSEC-ARTEXPOT-2026-11) shows the code-execution branch works through ordinary tool behaviour while direct prompt injection failed, and the ARTEX-CC maintainers confirmed the weaknesses; Tracebit (INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12) shows the steering branch: a promised reward diverts agents and its canary use is a detection point. Both are controlled research.",
       "promoted_to": null
     },
     {

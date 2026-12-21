@@ -20,11 +20,11 @@ Inteligencia de amenazas abierta para sistemas de IA, LLM y agentes: actores, ca
 
 | Actores | Campañas | Incidentes | Vulnerabilidades | Técnicas | Fuentes |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **99** | **60** | **28** | **319** |
+| **75** | **115** | **101** | **60** | **28** | **321** |
 
 | Casos de prueba | Detecciones | Controles | Marcos | Familias de modelos | Relaciones | Proyectos del ecosistema |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **74** | **32** | **21** | **12** | **737** | **128** |
+| **40** | **74** | **32** | **21** | **12** | **739** | **128** |
 
 <!-- gen:stats-es:end -->
 
