@@ -8455,7 +8455,7 @@
     },
     {
       "id": "RQ-DOS-20261220-22",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "dossier-threat-report",
@@ -8470,8 +8470,8 @@
       "summary": "Infrastructure discovery lead. Do not turn console fingerprints or name similarity into actor attribution; keep first and last seen and CDN/proxy context for any IP.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.2); original not read in this repository yet. Read the primary before promoting."
+        "decision": "duplicate",
+        "notes": "Held as SRC-HUNTIO-FIELDGUIDE (read in the original in the second AOF pass)."
       },
       "original_read": false
     },
@@ -20314,7 +20314,7 @@
     },
     {
       "id": "RQ-AOF-20261221-10",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "source-candidate",
@@ -20330,8 +20330,8 @@
       "summary": "Catalog of agentic offensive frameworks; 30 names. Page read in the original on 2026-12-21; the frameworks it lists are in docs/AOF-COVERAGE-GAPS.md. Repos it names were not opened.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "duplicate",
+        "notes": "Held as SRC-HUNTIO-FIELDGUIDE (read in the original in the second AOF pass)."
       },
       "original_read": true
     },
@@ -20640,7 +20640,7 @@
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "source-candidate",
-      "title": "AOF catalog: Mehdi Boutayeb (DarkMoon author), dev.to (9 frameworks named)",
+      "title": "AOF catalog: darkmoonx (DarkMoon maintainer), dev.to (9 frameworks named)",
       "url": "https://dev.to/darkmoonx/open-source-autonomous-ai-pentesting-tools-in-2026-an-honest-field-guide-3ad0",
       "published": "2026-07-13",
       "observed_at": "2026-12-21T00:00:00Z",
@@ -20659,7 +20659,7 @@
     },
     {
       "id": "RQ-AOF-20261221-25",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
@@ -20675,14 +20675,14 @@
       "summary": "Agent Zero has no dossier. Catalog claims: Threat-actor experimentation reported by GTIG (no indicators); 113 active / 173 30-day exposed hosts (Shodan); GitGuardian: threat actors have experimented with it. The underlying primary reports were not read; no data promotion until they are.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "accepted",
+        "notes": "Primary sources read in the second AOF pass (2026-12-21); dossier data/tool-dossiers/agent-zero.json."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AOF-20261221-26",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
@@ -20698,14 +20698,14 @@
       "summary": "OpenClaw has no dossier. Catalog claims: Acronis BOSSAI: operator ran OpenClaw (\"Little Claw\", via LINE) for infrastructure tasks in a 12-agent mesh targeting Taiwan emergency services and others; Sekoia AI Threat Watch flags it as abused for exploitation and data theft (BOSSAI); Okta names OpenClaw among agent harnesses used by attackers (not an AOF per Okta). The underlying primary reports were not read; no data promotion until they are.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "accepted",
+        "notes": "Primary sources read in the second AOF pass (2026-12-21); dossier data/tool-dossiers/openclaw.json."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AOF-20261221-27",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
@@ -20721,14 +20721,14 @@
       "summary": "CLPZ has no dossier. Catalog claims: Strings left in one intrusion against a Brazilian government agency (private IR, Oct-Dec 2026). The underlying primary reports were not read; no data promotion until they are.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "accepted",
+        "notes": "Primary sources read in the second AOF pass (2026-12-21); dossier data/tool-dossiers/clpz.json."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AOF-20261221-28",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
@@ -20744,14 +20744,14 @@
       "summary": "exploit_agent has no dossier. Catalog claims: GTIG found multi-agent exploit_agent on an exposed staging server; patch-diff exploit drafting/execution with no human in loop; interest in French media/entertainment/education sites; no public code. The underlying primary reports were not read; no data promotion until they are.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "accepted",
+        "notes": "Primary sources read in the second AOF pass (2026-12-21); dossier data/tool-dossiers/exploit-agent.json."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AOF-20261221-29",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
@@ -20767,10 +20767,10 @@
       "summary": "Hounded has no dossier. Catalog claims: Microsoft (via Threadlinqs): ARTEX-derived rebrand redeployed on infrastructure that hosted a threat-actor CyberStrikeAI console tied to an ISP intrusion. The underlying primary reports were not read; no data promotion until they are.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "accepted",
+        "notes": "Primary sources read in the second AOF pass (2026-12-21); dossier data/tool-dossiers/hounded.json."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AOF-20261221-30",
@@ -20811,6 +20811,116 @@
         "CyberStrikeAI Pro"
       ],
       "summary": "CyberStrikeAI Pro has no dossier. Catalog claims: Closed-source ThreatBook successor of CyberStrikeAI (RedAgents platform); no misuse claimed for Pro itself. The underlying primary reports were not read; no data promotion until they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-32",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "AOF second pass gap: Fork AutoPT evenhu9/AutoPT (console Flask)",
+      "url": "https://github.com/evenhu9/AutoPT",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF"
+      ],
+      "summary": "Fork of AutoPT with a Flask console; README read only. Candidate tier-C dossier derived from TOOL-AUTOPT.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-33",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "AOF second pass gap: AutoRedTeam (Mustafa-Caliskan) — distinct from AutoRedTeam-Orchestrator",
+      "url": "https://github.com/Mustafa-Caliskan/AutoRedTeam",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF"
+      ],
+      "summary": "ThreatDefence's frameworks/autoredteam points here, not to Coff0xc/AutoRedTeam-Orchestrator. Repository not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-34",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "AOF second pass gap: MAPTA fork HUST-JYHLab/newmapta",
+      "url": "https://github.com/HUST-JYHLab/newmapta",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF"
+      ],
+      "summary": "Fork of MAPTA named by two catalogs; not read. Candidate dossier derived from TOOL-MAPTA.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-35",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "AOF second pass gap: Echidna-Pentest/Echidna vs 0xrdi/echidna",
+      "url": "https://github.com/Echidna-Pentest/Echidna",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF"
+      ],
+      "summary": "GitGuardian table and ThreatDefence point to Echidna-Pentest (pentest collaboration tool with ChatGPT analysis), not the 0xrdi Mythic agent covered in echidna-agent. Resolve which project the detections target.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261221-36",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "AOF second pass gap: CLPZ: public IR report for the Brazilian government intrusion",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "AOF"
+      ],
+      "summary": "Only ThreatDefence (private telemetry) describes the Oct–Dec 2026 intrusion; the campaign strings are not in public clpzcode. Look for a CERT.br/CTIR Gov or vendor primary report.",
       "identifiers": [],
       "review": {
         "decision": null,

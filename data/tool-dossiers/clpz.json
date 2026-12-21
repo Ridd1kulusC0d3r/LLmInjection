@@ -1,0 +1,462 @@
+{
+  "meta": {
+    "slug": "clpz",
+    "name": "CLPZ (clpzcode)",
+    "tool_id": "TOOL-CLPZ",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente de pentest agêntico (CLI, fork do Claude Code)",
+    "dual_use": true,
+    "malicious_use_evidence": "relatada por fonte única",
+    "tlp": "CLEAR",
+    "analyst_note": "Duas coisas diferentes com o mesmo nome: (1) clpzcode, CLI pública de pentest lida no original; (2) o 'kit CLPZ' cujos marcadores apareceram numa intrusão contra um órgão do governo brasileiro, conhecido só pela ThreatDefence. A própria ThreatDefence diz que as strings da campanha não estão no código público; a ligação entre os dois é o nome 'clpz' nos marcadores, não código. Autoria do código não implica autoria da intrusão: não ligar o mantenedor ao caso."
+  },
+  "bluf_pt": "clpzcode é uma CLI de pentest (MIT, publicada em junho de 2026, fork do Claude Code) que recebe um alvo e encadeia sozinha reconhecimento, exploração e escalada, com 29 cadeias de escalada, pipeline de Active Directory, subagentes paralelos e qualquer modelo (xAI, OpenAI, Gemini, Ollama). A ThreatDefence associa o nome CLPZ a uma intrusão de sete semanas contra um órgão do governo brasileiro (outubro a dezembro de 2026), com user agents, rotas plantadas no gateway de API e artefatos no banco que se nomeiam 'clpz'. A fonte é única, a telemetria é privada e as strings da campanha não estão no código público: o uso malicioso do kit CLPZ é relatado, não demonstrado, e o vínculo com o clpzcode é plausível mas não comprovado.",
+  "bluf_en": "clpzcode is a penetration-testing CLI (MIT, published June 2026, a fork of Claude Code) that takes a target and chains recon, exploitation and privilege escalation on its own, with 29 escalation chains, an Active Directory pipeline, parallel sub-agents and any model (xAI, OpenAI, Gemini, Ollama). ThreatDefence ties the name CLPZ to a seven-week intrusion against a Brazilian government agency (October to December 2026), with user agents, API-gateway routes and database artefacts that name themselves 'clpz'. The source is single, the telemetry is private and the campaign strings are not in the public code: malicious use of the CLPZ kit is reported, not demonstrated, and the link to clpzcode is plausible but unproven.",
+  "identity": {
+    "aliases": [
+      "CLPZ",
+      "clpzcode",
+      "@clpz/clpzcode (pacote npm citado no README; não encontrado no registro em 21/12/2026)"
+    ],
+    "forks_variants": [
+      {
+        "name": "Kit CLPZ da campanha: user agents CLPZ-<ferramenta>/1.0 e clpz-<palavra>/1.0, rotas e artefatos de host que não estão no código público (ThreatDefence)",
+        "relation": "variante relatada",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/clpzbug/clpzcode",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code",
+        "kind": "upstream (fork declarado)"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "TypeScript"
+    ],
+    "first_seen": "2026-06",
+    "last_activity": "",
+    "maintainer": "clpzbug (handle)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API e página do GitHub bloqueadas nesta coleta, métricas não lidas; README e LICENSE lidos via raw"
+    },
+    "timeline": [
+      {
+        "date": "2026-06",
+        "event": "clpzcode publicado (segundo a ThreatDefence).",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-10",
+        "event": "Início da campanha de sete semanas contra órgão do governo brasileiro (relato de fonte única).",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "event": "ThreatDefence 2.16.0 acrescenta a pasta CLPZ com regras do código (commit 5721e23) e da telemetria da intrusão.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README e LICENSE do clpzcode lidos no original.",
+        "source_ids": [
+          "SRC-GH-CLPZCODE"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "upstream",
+        "name": "Claude Code",
+        "note": "o README declara que runtime, TUI, modelo de permissão e ferramentas vêm do Claude Code"
+      },
+      {
+        "kind": "provider",
+        "name": "xAI, OpenAI, GitHub Models, Gemini, Ollama, compatíveis com OpenAI",
+        "note": "troca de modelo no meio da sessão; README diz não haver limite de turnos"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "CLI/TUI derivada do Claude Code",
+      "comandos /recon, /hunt, /exploit, /chain, /ad, /security-review",
+      "subagentes paralelos com modelos diferentes",
+      "bandeja de atividade"
+    ],
+    "models_providers": [
+      "xAI Grok",
+      "OpenAI",
+      "Gemini",
+      "GitHub Models",
+      "Ollama",
+      "qualquer endpoint compatível com OpenAI"
+    ],
+    "agent_design": "agente que lê o resultado de cada ferramenta e decide o passo seguinte; subagentes em paralelo por fase",
+    "tool_surface": [
+      "enumeração de subdomínios e endpoints",
+      "fingerprinting",
+      "detecção de 29 classes de falha",
+      "exploração e escalada",
+      "Active Directory (Kerberoasting, ADCS, DCSync)"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; chaves de provedor por variável de ambiente ou /login. Sem servidor nem porta própria.",
+    "deployment": [
+      "npm (segundo o README)",
+      "build a partir do código com Bun"
+    ],
+    "notes": "O README diz para usar só em alvos autorizados, mas o pipeline vai do alvo à escalada sem pausa entre fases. Segundo a ThreatDefence, as sondas embutidas carregam marcadores fixos 'clpz' e o WebFetch usa um user agent que cita o repositório."
+  },
+  "artefacts": [
+    {
+      "kind": "user-agent",
+      "value": "prefixos CLPZ- e clpz- (ex.: CLPZ-PROF/1.0, clpz-diag/1)",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Claude-User (claude-code/99.0.0; +github.com/clpzbug/clpzcode) no WebFetch",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "uri",
+      "value": "parâmetro clpzhost= e caminhos /clpz-probe",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "gateway-route",
+      "value": "rotas clpz-r1046-ws, clpz-http, clpz-mtls, clpz-waf-probe importadas via POST /admin/config",
+      "where": "gateway",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "db-role",
+      "value": "papel de banco clpz_svc; diretório /tmp/clpz_tar; arquivos clpz_<hex>.out e sufixo .clpzbkp",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Ferramenta de linha de comando sem console nem porta: nada a achar por varredura da internet. Os sinais úteis estão nos logs do alvo. Strings da campanha são escolha do operador e podem mudar.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [
+      "não determinada; a sequência relatada inclui fraude roteirizada contra o serviço público e preparação de dados para exfiltração"
+    ],
+    "sectors": [
+      "governo (Brasil, órgão não nomeado)"
+    ],
+    "geography": "Brasil, segundo uma única fonte: a ThreatDefence descreve uma campanha de sete semanas (outubro a dezembro de 2026) contra um órgão do governo brasileiro, a partir de telemetria sanitizada cedida pela equipe de resposta. O órgão não é nomeado e não há relatório público de resposta a incidente; o impacto descrito (fraude roteirizada contra o serviço web, acesso a servidores de aplicação, rotas plantadas no gateway de API, execução no host de banco de dados e dados preparados para exfiltração) não foi verificado de forma independente.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "Fonte única (ThreatDefence, com telemetria privada sanitizada). Sem ator atribuído; endereços em ao menos oito provedores de hospedagem e em ISPs residenciais brasileiros, parte possivelmente proxies residenciais comprometidos. O vínculo do kit com o clpzcode público é o nome, não o código."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não atribuído além do nome do kit. Palavras em português nos user agents (limpeza, estado, medicao) indicam operador ou ferramenta lusófona; isso não identifica autor.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "C3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "CLI agêntica que encadeia reconhecimento, exploração e escalada; na campanha, inclusão de arquivo, login com backdoor dirigido por automação, rotas plantadas via API admin exposta do gateway e execução por superusuário de banco.",
+      "refs": [
+        "TOOL-CLPZ"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CLPZCODE",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "C3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Endereços rotativos em ao menos oito provedores de hospedagem e ISPs residenciais brasileiros; exfiltração por rota plantada no gateway da vítima.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "C3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Órgão do governo brasileiro, descrito só pela forma (serviço web público, servidores de aplicação, gateway de API, banco de dados).",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "C3"
+        }
+      ]
+    },
+    "socio_political": "Primeiro caso nas fontes deste repositório de um kit agêntico nomeado contra o setor público brasileiro; conhecido por fonte única.",
+    "technological": "Fork do Claude Code, Bun/Node, provedores de LLM múltiplos; gateway de API com admin exposto no lado da vítima."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento do serviço web público (relatado).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Inclusão de arquivo num endpoint de relatório como entrada nos servidores de aplicação (relatado).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "persistence",
+      "text": "Importação de config declarativa na API admin exposta do gateway, criando rotas para serviços internos (relatado).",
+      "attack": [
+        "T1505"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Comandos no host de banco via conta de superusuário do banco (relatado).",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "collection",
+      "text": "Dados preparados em /tmp antes da saída (relatado).",
+      "attack": [
+        "T1074.001"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "exfiltration",
+      "text": "Exfiltração por uma das rotas plantadas no gateway (relatado).",
+      "attack": [
+        "T1048"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Cadeias de escalada embutidas, incluindo ADCS e DCSync (capacidade documentada).",
+      "attack": [
+        "T1068",
+        "T1003.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CLPZCODE"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador aponta o clpzcode ou o kit CLPZ para um serviço público e deixa o agente encadear exploração e persistência.",
+        "preconditions": "Falha web explorável e componentes administrativos expostos (gateway, banco).",
+        "impact": "Comprometimento rápido com rotas de relay que contornam o perímetro.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Fechar APIs admin de gateway à internet",
+          "Contas de banco sem superusuário para a aplicação",
+          "Regras de marcadores clpz (DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Sem gate de escopo, o pipeline sai do alvo autorizado.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo e revisão antes de exploração."
+      },
+      {
+        "risk": "Sem limite de turnos, execução longa sem trilha.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta em log externo."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente.",
+        "mitigation": "Tratar saída de ferramenta como dado (DET-AI-063 no lado do alvo)."
+      },
+      {
+        "risk": "Chaves de provedor em variáveis de ambiente roubadas do host do operador.",
+        "mitigation": "Chaves com limite de gasto e rotação."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "O kit CLPZ ou o clpzcode tocou nossos serviços web ou gateway.",
+      "data_sources": [
+        "logs de servidor web, proxy e balanceador",
+        "logs admin do gateway de API"
+      ],
+      "logic": "Procurar user agents com prefixo CLPZ- ou clpz-, o user agent do WebFetch que cita clpzbug/clpzcode, clpzhost= e /clpz-probe; no gateway, POST /admin/config com boundary clpzdecla e rotas clpz-*.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Pentest autorizado com clpzcode; confirme com o dono do engajamento."
+    },
+    {
+      "hypothesis": "Rotas novas no gateway de API levam a serviços internos sem mudança aprovada.",
+      "data_sources": [
+        "config e logs admin do gateway"
+      ],
+      "logic": "Comparar a config atual com a aprovada; alertar em rotas criadas por import declarativo fora da janela de mudança.",
+      "existing_detections": [
+        "DET-AI-065"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Deploys automatizados legítimos; correlacione com o pipeline de CI."
+    },
+    {
+      "hypothesis": "O host de banco roda shell a partir do motor do banco.",
+      "data_sources": [
+        "EDR no host de banco",
+        "auth logs"
+      ],
+      "logic": "Processos de shell e download filhos do serviço de banco; papel clpz_svc ou diretório /tmp/clpz_tar.",
+      "existing_detections": [
+        "DET-AI-045"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Manutenção do DBA."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Um kit que se nomeia CLPZ foi usado numa intrusão contra um órgão do governo brasileiro entre outubro e dezembro de 2026.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Fonte única com telemetria privada; detalhe técnico alto, mas não verificável.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "O kit da campanha deriva do clpzcode público.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "Mesmo nome nos marcadores; as strings da campanha não estão no código público.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GH-CLPZCODE"
+      ]
+    },
+    {
+      "statement": "O clpzcode é capaz de conduzir sozinho reconhecimento, exploração e escalada em alvos web e AD.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "README descreve o pipeline e os comandos; capacidade real não testada aqui.",
+      "source_ids": [
+        "SRC-GH-CLPZCODE"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Relatório primário da intrusão.",
+      "pir": "A equipe de resposta ou o órgão publicarão o relatório, e o CERT.br ou o CTIR Gov registraram o caso?"
+    },
+    {
+      "gap": "Vínculo kit-clpzcode.",
+      "pir": "Algum artefato da campanha aparece em versão do clpzcode, em fork ou em configuração do operador?"
+    },
+    {
+      "gap": "Outros alvos.",
+      "pir": "Os marcadores clpz aparecem em logs de outros órgãos brasileiros?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CLPZCODE",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

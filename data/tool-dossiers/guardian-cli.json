@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "slug": "guardian-cli",
+    "name": "Guardian (guardian-cli)",
+    "tool_id": "TOOL-GUARDIAN-CLI",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico (CLI multiagente)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e LICENSE lidos no original em 21/12/2026; página do repositório lida para métricas. A ThreatDefence aponta 'Guardian' para zakirkun/guardian-cli, mesmo repositório lido aqui. Nada executado."
+  },
+  "bluf_pt": "Guardian (zakirkun/guardian-cli, MIT, v4.0.0) é uma CLI Python de pentest em que agentes planejador, seletor de ferramentas, analista e redator, mais um debate red/blue/juiz, executam workflows YAML sobre cerca de 50 ferramentas comuns, de nmap e nuclei a NetExec, kerbrute e impacket. Suporta sete famílias de provedores, inclusive Ollama local. Declara validação de escopo, portão de confirmação para ferramentas ativas e log de auditoria. Não há evidência de uso malicioso.",
+  "bluf_en": "Guardian (zakirkun/guardian-cli, MIT, v4.0.0) is a Python pentest CLI in which planner, tool-selector, analyst and reporter agents, plus a red/blue/judge debate, run YAML workflows over about 50 standard tools, from nmap and nuclei to NetExec, kerbrute and impacket. It supports seven provider families, including local Ollama. It declares scope validation, a confirmation gate for active tools and an audit log. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "Guardian",
+      "guardian-cli",
+      "Guardian AI Pentest"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/zakirkun/guardian-cli",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "zakirkun (handle)",
+    "status": "ativo (v4.0.0; 38 commits)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 2000,
+      "forks": 380,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21 (exibido como 2.0k estrelas)"
+    },
+    "timeline": [
+      {
+        "date": "2026-06-28",
+        "event": "Commit 51864a81 revisado pela ThreatDefence para regras de detecção.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README descreve a versão 4.0.0 como a mais recente.",
+        "source_ids": [
+          "SRC-GH-GUARDIAN-CLI"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "library",
+        "name": "LangChain",
+        "note": "chamadas de modelo, segundo a ThreatDefence"
+      },
+      {
+        "kind": "integration",
+        "name": "DefectDojo, Slack, SARIF",
+        "note": "exportadores de relatório"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Pasta própria de regras (intel, 13 itens)",
+        "where": "ThreatDefence agentic-attack-detections",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "planejador",
+      "seletor de ferramentas",
+      "analista",
+      "redator",
+      "triagem por debate (red, blue, juiz)",
+      "triagem visual",
+      "base RAG SQLite (CVE, CWE, ATT&CK)",
+      "agendador DAG de workflows"
+    ],
+    "models_providers": [
+      "OpenAI (padrão gpt-4o)",
+      "Anthropic",
+      "Google Gemini",
+      "OpenRouter",
+      "Requesty",
+      "Ollama",
+      "endpoints compatíveis com OpenAI"
+    ],
+    "agent_design": "multiagente com workflows YAML em DAG e retomada de sessão",
+    "tool_surface": [
+      "nmap",
+      "masscan",
+      "nuclei",
+      "sqlmap",
+      "ffuf",
+      "NetExec/crackmapexec",
+      "kerbrute",
+      "impacket-secretsdump",
+      "bloodhound",
+      "Prowler",
+      "garak",
+      "pyrit"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; chaves em config/guardian.yaml ou variáveis de ambiente.",
+    "deployment": [
+      "clone com pip install -e .",
+      "imagem Docker local (segundo a ThreatDefence)"
+    ],
+    "notes": "O README promete modo seguro por padrão e aprovação explícita para ferramentas intrusivas."
+  },
+  "artefacts": [
+    {
+      "kind": "user-agent",
+      "value": "Guardian-CLI/4 (security testing; +authorized engagement)",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "reports/session_<id>.json, logs/ai_audit.log, ~/.guardian/",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GH-GUARDIAN-CLI"
+      ]
+    },
+    {
+      "kind": "command-line",
+      "value": "python -m cli.main workflow run",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-GUARDIAN-CLI"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. CLI sem console web nem API; não há o que achar na internet. No alvo aparece como tráfego das ferramentas embrulhadas e, se usado, o User-Agent da captura de tela.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. O conjunto de ferramentas cobre Active Directory e extração de segredos, o que amplia o dano se for mal usado."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest automatizado de rede, web, nuvem e Active Directory com orquestração de ferramentas comuns.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-GUARDIAN-CLI",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local ou em laboratório; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo de autor individual; não há contexto de campanha.",
+    "technological": "Python, Typer, LangChain, Playwright, SQLite FTS5."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura de rede, web e subdomínios (capacidade documentada).",
+      "attack": [
+        "T1595.002",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-GUARDIAN-CLI"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Força bruta e spraying em Active Directory com kerbrute e NetExec; dump de segredos com impacket (capacidade documentada).",
+      "attack": [
+        "T1110.003",
+        "T1003.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-GUARDIAN-CLI"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Auditoria de nuvem com Prowler e ScoutSuite (capacidade documentada).",
+      "attack": [
+        "T1580"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-GUARDIAN-CLI"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Guardian (guardian-cli) contra alvos sem engajamento.",
+        "preconditions": "Chave de provedor ou modelo local e as ferramentas externas instaladas.",
+        "impact": "Encadeamento rápido de ferramentas conhecidas; nada de técnica nova.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "O User-Agent de captura de tela do Guardian aparece em logs de web ou proxy.",
+      "data_sources": [
+        "logs de servidor web",
+        "proxy"
+      ],
+      "logic": "Procurar o User-Agent Guardian-CLI/4; correlacionar com varredura nuclei/httpx da mesma origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Há uma execução de Guardian em host da empresa fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar cli.main workflow run, logs/ai_audit.log e ~/.guardian/; cruzar com engajamentos aprovados.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Guardian (guardian-cli) não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato público; a ThreatDefence não achou relato de vendor ou CERT em 26/11/2026.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "A popularidade do repositório supera a de outros frameworks deste lote.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Cerca de 2.000 estrelas e 380 forks na página do repositório; estrelas medem visibilidade, não uso.",
+      "source_ids": [
+        "SRC-GH-GUARDIAN-CLI"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Data do último commit.",
+      "pir": "A v4.0.0 é recente ou o projeto está parado?"
+    },
+    {
+      "gap": "Forks.",
+      "pir": "Algum dos 380 forks remove o portão de confirmação ou o modo seguro?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-GUARDIAN-CLI",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

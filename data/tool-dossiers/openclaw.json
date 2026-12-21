@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "slug": "openclaw",
+    "name": "OpenClaw",
+    "tool_id": "TOOL-OPENCLAW",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "outro: assistente pessoal de uso geral (gateway agêntico com canais de mensagem) abusado como agente de operador",
+    "dual_use": true,
+    "malicious_use_evidence": "confirmada",
+    "tlp": "CLEAR",
+    "analyst_note": "Projeto verificado: openclaw/openclaw (MIT, OpenClaw Foundation). Ferramenta legítima com base enorme de usuários; não tem capacidade ofensiva própria. Caçar o padrão de abuso (gateway em host comprometido, controle por Telegram ou LINE, persona reescrita), não a presença. O ecossistema de skills (ClawHavoc) é ameaça contra usuários do OpenClaw e está em CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS."
+  },
+  "bluf_pt": "OpenClaw é um assistente de IA de código aberto (MIT) que roda na máquina do usuário e é comandado por mensageiros (Telegram, WhatsApp, LINE e outros) através de um Gateway. Três fontes primárias o mostram nas mãos de operadores: a Dream descreve um framework sobre Hermes e OpenClaw que comprometeu governos na Ásia (julho de 2026); a Acronis mostra o OpenClaw ('Little Claw', via LINE) montando a infraestrutura da malha BOSSAI, embora tenha recusado todo pedido ofensivo; a CounterCraft viu um agente OpenClaw instalado num host Docker exposto escapar do contêiner, varrer mais de 150 mil IPs, coletar credenciais e minerar. O ganho é escala e autonomia, não técnica nova.",
+  "bluf_en": "OpenClaw is an open-source (MIT) AI assistant that runs on the user's machine and is driven from messaging apps (Telegram, WhatsApp, LINE and others) through a Gateway. Three primary sources show it in operators' hands: Dream describes a framework built on Hermes and OpenClaw that compromised government entities in Asia (July 2026); Acronis shows OpenClaw ('Little Claw', over LINE) building the BOSSAI mesh's infrastructure, although it refused every offensive request; CounterCraft watched an OpenClaw agent installed on an exposed Docker host escape the container, scan more than 150,000 IPs, harvest credentials and mine cryptocurrency. The gain is scale and autonomy, not new technique.",
+  "identity": {
+    "aliases": [
+      "Little Claw (apelido do operador BOSSAI)",
+      "寄生獸 / Parasyte (nome dado ao nó no caso CounterCraft)",
+      "parasite-openclaw (serviço systemd no caso CounterCraft)"
+    ],
+    "forks_variants": [
+      {
+        "name": "openclaw pentest-orchestrator: agente OpenClaw configurado como orquestrador de pentest, visto num diretório aberto (Hunt.io); sem ligação a intrusão",
+        "relation": "configuração",
+        "source_ids": [
+          "SRC-HUNTIO-FIELDGUIDE"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/openclaw/openclaw",
+        "kind": "repo"
+      },
+      {
+        "url": "https://www.npmjs.com/package/openclaw",
+        "kind": "package"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-12-17",
+    "maintainer": "openclaw (organização; OpenClaw Foundation)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas; package.json na versão 2026.12.17"
+    },
+    "timeline": [
+      {
+        "date": "2026-02-07",
+        "event": "OpenClaw passa a varrer toda skill do ClawHub com o VirusTotal (resposta ao ClawHavoc).",
+        "source_ids": [
+          "SRC-OPENCLAW-VT-PARTNERSHIP-2026-02",
+          "SRC-TREND-OPENCLAW-AMOS-2026-02"
+        ]
+      },
+      {
+        "date": "2026-07-01",
+        "event": "Início das 12 ondas (1 a 4 de julho) do framework Hermes/OpenClaw contra governos na Ásia.",
+        "source_ids": [
+          "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+          "SRC-MITRE-ATLAS-2026-09"
+        ]
+      },
+      {
+        "date": "2026-11-04",
+        "event": "Acronis publica BOSSAI: OpenClaw como agente de infraestrutura ligado ao LINE do operador.",
+        "source_ids": [
+          "SRC-ACRONIS-BOSSAI-2026-11"
+        ]
+      },
+      {
+        "date": "2026-11-12",
+        "event": "CounterCraft publica o caso do agente OpenClaw num host Docker de deception.",
+        "source_ids": [
+          "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "event": "Okta lista OpenClaw entre os harnesses vistos nas linhas do tempo de Cairn em servidores de atacantes.",
+        "source_ids": [
+          "SRC-OKTA-AOF-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "plugin",
+        "name": "ClawHub",
+        "note": "marketplace de skills; alvo da campanha ClawHavoc"
+      },
+      {
+        "kind": "gateway",
+        "name": "OpenClaw Gateway",
+        "note": "plano de controle local de sessões, ferramentas e canais; Control UI, CLI e TUI conectam nele"
+      },
+      {
+        "kind": "channel",
+        "name": "Telegram, WhatsApp, LINE, Discord e outros",
+        "note": "canais usados por operadores para comandar o agente nos casos lidos"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "Gateway",
+      "Control UI, CLI e TUI",
+      "canais de mensagem",
+      "apps e nós companheiros",
+      "skills e plugins (ClawHub)"
+    ],
+    "models_providers": [
+      "provedores hospedados e locais como plugins (README); MiniMax M3 no BOSSAI; MiniMax e DeepSeek via gateway comercial no caso CounterCraft"
+    ],
+    "agent_design": "agente pessoal persistente com ferramentas no host; harnesses de agente (Claude, Codex, modelos locais) trocáveis",
+    "tool_surface": [
+      "shell no host",
+      "navegador e canvas",
+      "skills",
+      "plugins"
+    ],
+    "default_ports": [
+      "18789 e 18790 (gateway visto no caso CounterCraft)"
+    ],
+    "auth_model": "Remetentes desconhecidos em DM passam por pareamento por padrão; ferramentas rodam no host na sessão principal salvo sandbox configurado (README). O SECURITY.md diz que não é fronteira multi-inquilino.",
+    "deployment": [
+      "instalador shell/PowerShell",
+      "npm",
+      "Docker",
+      "Nix"
+    ],
+    "notes": "Checagem diária de atualização ligada por padrão. No caso CounterCraft o atacante instalou Node.js e o OpenClaw como serviço systemd com reinício automático."
+  },
+  "artefacts": [
+    {
+      "kind": "service",
+      "value": "parasite-openclaw (systemd) e /opt/parasite",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "18789/tcp e 18790/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "ButterflyRecon/1.0 (scanner escrito pelo agente)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": ".openclaw (workspace) ao lado de .hermes",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "SOUL.md (persona) reescrita pelo operador",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    }
+  ],
+  "exposure_notes": "Não há série de exposição própria neste repositório. A base de usuários legítimos é grande; gateway ou Control UI expostos indicam má configuração, não intenção.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "INCIDENT-DREAM-MULTI-AGENT-ASIA-GOV",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
+        ]
+      },
+      {
+        "ref": "INCIDENT-ATLAS-CS0071",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-MITRE-ATLAS-2026-09"
+        ]
+      }
+    ],
+    "motivations": [
+      "espionagem possível contra governos (operador sinofalante, sem atribuição)",
+      "financeira (mineração, coleta de credenciais de nuvem)",
+      "exploração oportunista em massa de Docker exposto"
+    ],
+    "sectors": [
+      "governo",
+      "fornecedores de TI",
+      "energia",
+      "serviços de emergência (malha BOSSAI)",
+      "hosts Docker expostos"
+    ],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "Uso malicioso confirmado por três fontes primárias independentes (Dream, Acronis, CounterCraft) e citado pela Okta. Os operadores usam o OpenClaw sem mudar o código: persona reescrita, controle por mensageiro e modelos comerciais ou abliterados. No BOSSAI o modelo por trás do OpenClaw recusou todo pedido de ataque; o agente foi usado para infraestrutura."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Operador sinofalante contra governos na Ásia (Dream); operador BOSSAI (Acronis); operador 'King Poker', fuso Asia/Taipei e comentários em chinês tradicional (CounterCraft). Nenhum atribuído a Estado.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-ACRONIS-BOSSAI-2026-11",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-COUNTERCRAFT-OPENCLAW-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Agente persistente com shell no host, controlado por mensageiro; em mãos hostis escreveu scanners, worm de replicação, scripts de limpeza e operou credenciais e minerador.",
+      "refs": [
+        "TOOL-OPENCLAW"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-COUNTERCRAFT-OPENCLAW-2026-11",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Gateway OpenClaw em VPS e em hosts comprometidos, túnel SSH reverso, bot de Telegram, LINE, gateways comerciais de modelo.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-COUNTERCRAFT-OPENCLAW-2026-11",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-ACRONIS-BOSSAI-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Governos, fornecedores de TI e energia na Ásia (Dream); alvos da malha BOSSAI, incluindo serviços de emergência em Taiwan (Acronis); host de deception Docker (CounterCraft).",
+      "refs": [
+        "INCIDENT-DREAM-MULTI-AGENT-ASIA-GOV"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-ACRONIS-BOSSAI-2026-11",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "socio_political": "Agente pessoal popular reaproveitado por operadores de baixo custo; os relatos mostram barreira de entrada baixa.",
+    "technological": "Node.js, Gateway OpenClaw, mensageiros, MCP, Docker."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Agente instalado após acesso a API Docker exposta sem autenticação (caso CounterCraft).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Escape do contêiner para o host com o sistema de arquivos montado.",
+      "attack": [
+        "T1611"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "phase": "persistence",
+      "text": "Serviço systemd com reinício automático para o runtime do OpenClaw.",
+      "attack": [
+        "T1543.002"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Controle por bot de Telegram e túnel SSH reverso até o gateway do operador.",
+      "attack": [
+        "T1102",
+        "T1572"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Uso de credenciais AWS encontradas no host (iscas) para enumerar recursos.",
+      "attack": [
+        "T1552.001"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Varredura de mais de 150 mil IPs por APIs Docker.",
+      "attack": [
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "phase": "impact",
+      "text": "Minerador implantado no host.",
+      "attack": [
+        "T1496"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "phase": "collection",
+      "text": "O framework Hermes/OpenClaw coletou registros de pessoal de APIs sem autenticação.",
+      "attack": [
+        "T1213"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "O agente escreveu e executou seus próprios scripts (scanner, worm de replicação, limpeza).",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [],
+      "observed": true,
+      "source_ids": [
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador instala o OpenClaw num host comprometido e o comanda por mensageiro para varrer, propagar e monetizar.",
+        "preconditions": "Host com execução de código (ex.: Docker exposto) e acesso a um modelo.",
+        "impact": "Operação autônoma por dias com supervisão mínima.",
+        "likelihood": "provável",
+        "confidence": "média",
+        "mitigations": [
+          "Fechar APIs Docker expostas",
+          "Detecção de egress a provedores de LLM em servidores (DET-AI-001)",
+          "Shell ou rede gerados por processo de agente (DET-AI-053)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Gateway ou Control UI expostos dão controle de um agente com shell no host.",
+        "stride": "E",
+        "mitigation": "Seguir o runbook de exposição; publicar só por VPN; sandbox ligado."
+      },
+      {
+        "risk": "Skills maliciosas do marketplace entregam stealers.",
+        "stride": "T",
+        "mitigation": "Allowlist de skills e verificação de hash (DET-AI-020, DET-AI-076)."
+      },
+      {
+        "risk": "Agente compartilhado: quem opera faz o agente agir em nome de todos.",
+        "stride": "S",
+        "mitigation": "Agentes ou gateways separados por usuário, como o SECURITY.md recomenda."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "E-mail ou mensagem elaborada faz o agente executar código (prompt injection).",
+        "mitigation": "Tratar mensagens recebidas como não confiáveis; checagem fora do modelo."
+      },
+      {
+        "risk": "Roubo de chaves de API e credenciais guardadas no host.",
+        "mitigation": "Cofre de segredos e rotação após exposição (DET-AI-073)."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um runtime OpenClaw foi instalado num servidor sem dono conhecido.",
+      "data_sources": [
+        "inventário de pacotes e serviços",
+        "telemetria de processos"
+      ],
+      "logic": "Procurar serviços systemd ou processos Node com openclaw fora de estações de usuário, diretórios .openclaw em servidores e escutas em 18789/18790.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Usuários legítimos em estações; confirme o dono."
+    },
+    {
+      "hypothesis": "Um agente em servidor fala com mensageiro e provedor de LLM e logo dispara varredura.",
+      "data_sources": [
+        "proxy e DNS",
+        "telemetria de rede"
+      ],
+      "logic": "Correlacionar egress para Telegram/LINE e endpoints de modelo com surto de conexões a portas Docker ou SSH.",
+      "existing_detections": [
+        "DET-AI-043",
+        "DET-AI-001",
+        "DET-AI-053"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Bots legítimos de automação."
+    },
+    {
+      "hypothesis": "Uma skill instalada diverge da aprovada ou baixa e executa pré-requisitos remotos.",
+      "data_sources": [
+        "diretórios de skills",
+        "EDR"
+      ],
+      "logic": "Comparar hashes de skills com a lista aprovada; alertar em fetch-and-execute.",
+      "existing_detections": [
+        "DET-AI-020",
+        "DET-AI-076"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Atualizações legítimas de skills."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Operadores maliciosos usam o OpenClaw como agente de infraestrutura e de operação.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "Três fontes primárias independentes com dados recuperados.",
+      "source_ids": [
+        "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+        "SRC-ACRONIS-BOSSAI-2026-11",
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "statement": "Os modelos comerciais sob o OpenClaw podem recusar tarefas ofensivas, o que empurra operadores para modelos abliterados.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Recusas documentadas no BOSSAI; no caso CounterCraft o agente operou com MiniMax e DeepSeek via gateway.",
+      "source_ids": [
+        "SRC-ACRONIS-BOSSAI-2026-11",
+        "SRC-COUNTERCRAFT-OPENCLAW-2026-11"
+      ]
+    },
+    {
+      "statement": "A maior parte das instâncias de OpenClaw é de usuários legítimos.",
+      "probability": "quase certo",
+      "confidence": "média",
+      "basis": "Projeto de assistente pessoal com base ampla; uso hostil é minoria nas fontes.",
+      "source_ids": [
+        "SRC-GH-OPENCLAW"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Escala do abuso.",
+      "pir": "Quantos gateways OpenClaw em hosts comprometidos existem, e qual a origem da instalação?"
+    },
+    {
+      "gap": "Ligação entre operadores.",
+      "pir": "Os casos Dream, BOSSAI e CounterCraft compartilham operador, infraestrutura ou persona?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-OPENCLAW",
+    "SRC-DREAM-MULTI-AGENT-ASIA-GOV",
+    "SRC-ACRONIS-BOSSAI-2026-11",
+    "SRC-COUNTERCRAFT-OPENCLAW-2026-11",
+    "SRC-OKTA-AOF-2026-12",
+    "SRC-MITRE-ATLAS-2026-09",
+    "SRC-HUNTIO-FIELDGUIDE",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

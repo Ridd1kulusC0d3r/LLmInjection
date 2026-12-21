@@ -3,7 +3,7 @@
 Generated 2026-12-21 from 19 public catalogs of agentic offensive frameworks (AOFs), compared with the dossiers in `data/tool-dossiers/` and the tools in `data/tools.json`.
 
 - Distinct frameworks across the catalogs: 185.
-- Without a dossier or tool entry: 129.
+- Without a dossier or tool entry: 99 (129 in the first pass; the second pass on 2026-12-21 wrote dossiers for 30 of them, listed below).
 - Repos below are as the catalogs give them; they were not opened, so nothing here is promoted to `data/`.
 - Priority high: named in a malicious-use report or by two or more catalogs. Score ranks within a priority (10 per malicious-use report, 2 per threat-intel catalog, 1 per curated list, minus 3 for commercial products).
 - Candidates with a malicious-use claim are also in `data/research-queue.json` (RQ-AOF-20261221-*).
@@ -29,45 +29,19 @@ Generated 2026-12-21 from 19 public catalogs of agentic offensive frameworks (AO
 | [SRC-AWESOME-INSIDETRUST](https://github.com/insidetrust/awesome-ai-pentest) | insidetrust (GitHub awesome list) | 2026-11-27 | 50 | sim |
 | [SRC-AWESOME-SKYVANGUARD](https://github.com/skyvanguard/awesome-ai-pentesting) | skyvanguard (GitHub awesome list) | 2026-12 | 46 | sim |
 | [SRC-AWESOME-EVANTHOMASLUKE](https://github.com/EvanThomasLuke/Awesome-AI-Hacking-Agents) | EvanThomasLuke (GitHub awesome list) | 2026 (late | 94 | sim |
-| [SRC-ARXIV-2604.05719](https://arxiv.org/html/2604.05719) | Peng et al., "Hackers or Hallucinators?" (arXiv) | 2026-04-07 | 11 | sim |
-| [SRC-DEVTO-DARKMOON-FIELDGUIDE](https://dev.to/darkmoonx/open-source-autonomous-ai-pentesting-tools-in-2026-an-honest-field-guide-3ad0) | Mehdi Boutayeb (DarkMoon author), dev.to | 2026-07-13 | 9 | sim |
+| [SRC-ARXIV-2604.05719](https://arxiv.org/html/2604.05719) | "Hackers or Hallucinators?" (arXiv paper) | 2026-04-07 | 11 | sim |
+| [SRC-DEVTO-DARKMOON-FIELDGUIDE](https://dev.to/darkmoonx/open-source-autonomous-ai-pentesting-tools-in-2026-an-honest-field-guide-3ad0) | darkmoonx (DarkMoon maintainer), dev.to | 2026-07-13 | 9 | sim |
+
+## Covered in the second pass
+
+Agent Zero, OpenClaw, hackingBuddyGPT, CLPZ, exploit_agent, Hounded, Apex (Pensar), HackSynth, VulnBot, pentest-ai, AutoPT, Pojun, Ares, CTF Agent, echidna, Incalmo, pentest-ai-agents, Sage (Mythic), virga, Agentic Bug Hunter, ARTEMIS, AutoRedTeam-Orchestrator, guardian-cli, MAPTA, CHYing-agent, Clearwing, Cochise, FORANG, RedAI, ycode. Derivatives got their own dossier and a derived-from edge (Hounded, Pojun, FORANG and ycode → ARTEX); the Offensive tools page filters by lineage.
 
 ## Frameworks without coverage
 
 | Framework | Kind | Priority | Score | Named by | Repo (as reported) |
 |---|---|---|---|---|---|
-| Agent Zero | general-agent | high | 16 | 3 | github[.]com/agent0ai/agent-zero |
-| OpenClaw | general-agent | high | 14 | 2 |  |
-| hackingBuddyGPT | research-prototype | high | 13 | 9 | github[.]com/ipa-lab/hackingBuddyGPT |
-| CLPZ | offensive-framework | high | 12 | 1 | github[.]com/clpzbug/clpzcode |
-| exploit_agent | offensive-framework | high | 12 | 1 |  |
-| Hounded | offensive-framework | high | 12 | 1 |  |
-| Apex (Pensar) | offensive-framework | high | 9 | 6 | github[.]com/pensarai/apex |
-| HackSynth | research-prototype | high | 9 | 6 | github[.]com/aielte-research/HackSynth |
-| VulnBot | research-prototype | high | 9 | 6 | github[.]com/KHenryAegis/VulnBot |
-| pentest-ai | offensive-framework | high | 8 | 6 | github[.]com/0xSteph/pentest-ai |
-| AutoPT | research-prototype | high | 7 | 4 | github[.]com/Dizzy-K/AutoPT |
-| Pojun | offensive-framework | high | 7 | 4 | github[.]com/chu0119/Pojun |
-| Ares | offensive-framework | high | 6 | 3 | github[.]com/dreadnode/ares |
-| CTF Agent | research-prototype | high | 6 | 5 | github[.]com/verialabs/ctf-agent |
-| echidna | homonym-unclear | high | 6 | 3 | github[.]com/0xrdi/echidna |
-| Incalmo | research-prototype | high | 6 | 3 | github[.]com/cylabcyberautonomy/Incalmo |
-| pentest-ai-agents | offensive-framework | high | 6 | 4 | github[.]com/0xSteph/pentest-ai-agents |
-| Sage (Mythic) | offensive-framework | high | 6 | 3 | github[.]com/MythicAgents/sage |
-| virga | offensive-framework | high | 6 | 3 | github[.]com/r74tech/virga |
-| Agentic Bug Hunter | offensive-framework | high | 5 | 4 | github[.]com/awarexone/Agentic-Bug-Hunter |
-| ARTEMIS | research-prototype | high | 5 | 4 | github[.]com/Stanford-Trinity/ARTEMIS |
-| AutoRedTeam-Orchestrator | offensive-framework | high | 5 | 3 | github[.]com/Coff0xc/AutoRedTeam-Orchestrator |
-| guardian-cli | homonym-unclear | high | 5 | 4 | github[.]com/zakirkun/guardian-cli |
-| MAPTA | research-prototype | high | 5 | 4 | github[.]com/arthurgervais/mapta |
-| CHYing-agent | research-prototype | high | 4 | 3 | github[.]com/yhy0/CHYing-agent |
 | Claude-Red | offensive-framework | high | 4 | 2 |  |
-| Clearwing | offensive-framework | high | 4 | 3 | github[.]com/Lazarus-ai-OSS/clearwing |
-| Cochise | research-prototype | high | 4 | 3 | github[.]com/andreashappe/cochise |
-| FORANG | offensive-framework | high | 4 | 2 | github[.]com/F0ran9/forang |
 | Mergen MCP | homonym-unclear | high | 4 | 2 |  |
-| RedAI | offensive-framework | high | 4 | 3 | github[.]com/kpolley/redai |
-| ycode | offensive-framework | high | 4 | 2 | github[.]com/2561769445/ycode-auto-pentest |
 | 0security | offensive-framework | high | 3 | 2 | github[.]com/0sec-labs/0 |
 | AutoPentester | offensive-framework | high | 3 | 2 | github[.]com/YasodGinige/AutoPentester |
 | BreachWeave | offensive-framework | high | 3 | 2 | github[.]com/m-sec-org/BreachWeave |

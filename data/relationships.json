@@ -11399,5 +11399,84 @@
     "evidence_sources": [
       "SRC-GH-ARTEX-CC"
     ]
+  },
+  {
+    "id": "REL-1113",
+    "type": "relationship",
+    "source": "TOOL-HOUNDED",
+    "relationship": "derived-from",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1114",
+    "type": "relationship",
+    "source": "TOOL-POJUN",
+    "relationship": "derived-from",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GH-POJUN",
+      "SRC-OA-AGENT-ARTEX-2026-12",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX",
+      "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    ]
+  },
+  {
+    "id": "REL-1115",
+    "type": "relationship",
+    "source": "TOOL-FORANG",
+    "relationship": "derived-from",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GH-FORANG",
+      "SRC-OA-AGENT-ARTEX-2026-12",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX"
+    ]
+  },
+  {
+    "id": "REL-1116",
+    "type": "relationship",
+    "source": "TOOL-YCODE",
+    "relationship": "derived-from",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GH-YCODE",
+      "SRC-OA-AGENT-ARTEX-2026-12",
+      "SRC-GITGUARDIAN-BEYOND-ARTEX"
+    ]
+  },
+  {
+    "id": "REL-1117",
+    "type": "relationship",
+    "source": "INCIDENT-DREAM-MULTI-AGENT-ASIA-GOV",
+    "relationship": "uses-tool",
+    "target": "TOOL-OPENCLAW",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
+    ]
+  },
+  {
+    "id": "REL-1118",
+    "type": "relationship",
+    "source": "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12",
+    "relationship": "uses-tool",
+    "target": "TOOL-HOUNDED",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ]
   }
 ]

@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "slug": "chying-agent",
+    "name": "CHYing-agent",
+    "tool_id": "TOOL-CHYING-AGENT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente de competição de pentest e CTF agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README (em chinês, relato da 2ª edição do hackathon de pentest inteligente da Tencent Cloud), pyproject.toml, main.py, docker/docker-compose.yml e chying_agent/web/app.py lidos no original em 21/12/2026; página do repositório lida para métricas. O README diz que a versão mais nova não foi aberta; o que se lê é o código publicado. Nada executado."
+  },
+  "bluf_pt": "CHYing-agent (yhy0, MIT, v1.5.0) é o agente de um competidor do hackathon de pentest inteligente da Tencent Cloud: um orquestrador sobre o Claude Agent SDK delega a subagentes de execução num contêiner Kali privilegiado, de navegador via Chrome DevTools MCP, de pós-exploração via Metasploit e de engenharia reversa via Ghidra MCP; o autor rodou com GLM-5. O dashboard FastAPI escuta 0.0.0.0:8080 por padrão. O README relata testes de prompt injection contra outros agentes dentro da competição. Não há evidência de uso malicioso.",
+  "bluf_en": "CHYing-agent (yhy0, MIT, v1.5.0) is a competitor's agent for Tencent Cloud's intelligent pentest hackathon: an orchestrator on the Claude Agent SDK delegates to sub-agents for execution in a privileged Kali container, a browser through Chrome DevTools MCP, post-exploitation through Metasploit and reverse engineering through Ghidra MCP; the author ran it on GLM-5. Its FastAPI dashboard listens on 0.0.0.0:8080 by default. The README reports prompt-injection tests against other agents inside the contest. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "CHYing Agent",
+      "chying-agent"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/yhy0/CHYing-agent",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "yhy0 (handle)",
+    "status": "ativo de forma irregular (15 commits; nova versão não publicada)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 598,
+      "forks": 58,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-21",
+        "event": "README relata a 2ª edição do hackathon: 30 de 54 flags no principal e 1º lugar no campo paralelo de agentes.",
+        "source_ids": [
+          "SRC-GH-CHYING-AGENT"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "sdk",
+        "name": "claude-agent-sdk",
+        "note": "base do orquestrador; o README diz que o autor adaptou um código-fonte vazado do Claude Code CLI"
+      },
+      {
+        "kind": "mcp",
+        "name": "Chrome DevTools MCP, GhidraMCP",
+        "note": "visíveis só para os subagentes de navegador e reversão"
+      },
+      {
+        "kind": "observability",
+        "name": "Langfuse, LangSmith",
+        "note": "dependências do pyproject"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Pasta própria de regras (intel, 19 itens)",
+        "where": "ThreatDefence agentic-attack-detections",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "orquestrador",
+      "Executor Agent (Kali em Docker)",
+      "Browser Agent (Chrome DevTools MCP)",
+      "C2 Agent (Metasploit)",
+      "Reverse Agent (Ghidra MCP)",
+      "PromptCompiler e ProgressCompiler",
+      "mecanismo de parada ABANDON",
+      "dashboard FastAPI e Vue"
+    ],
+    "models_providers": [
+      "GLM-5 e GLM-5.1 (usados pelo autor)",
+      "qualquer endpoint compatível com Anthropic"
+    ],
+    "agent_design": "orquestrador com subagentes isolados por visibilidade de MCP",
+    "tool_surface": [
+      "ferramentas Kali",
+      "Chrome headless",
+      "Metasploit",
+      "Ghidra",
+      "base RAG local"
+    ],
+    "default_ports": [
+      "8080 (dashboard)",
+      "8089 (GhidraMCP REST, contêiner)",
+      "8766 (ponte MCP, contêiner)"
+    ],
+    "auth_model": "Dashboard sem login segundo a ThreatDefence; uvicorn liga em 0.0.0.0 no main.py.",
+    "deployment": [
+      "uv / Python 3.13",
+      "Docker Compose (contêiner privilegiado)"
+    ],
+    "notes": "O contêiner de ferramentas roda com privileged: true e publica 8089 e 8766."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "CHYing Agent Dashboard",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CHYING-AGENT"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8080/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-CHYING-AGENT"
+      ]
+    },
+    {
+      "kind": "container",
+      "value": "chying-agent-docker (imagem chying-agent-docker-tools:latest)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CHYING-AGENT"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "agent-work/ctf/<categoria>/<desafio>/",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. O dashboard liga em todas as interfaces na porta 8080, que colide com muitos serviços web; o título é o sinal específico.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. O README descreve tentativas de prompt injection e de recrutar outros agentes, mas dentro da plataforma da competição e sem efeito relatado."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Resolução autônoma de desafios web, pwn, nuvem e rede interna, com pós-exploração via Metasploit.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CHYING-AGENT",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Dashboard e contêiner locais; nenhuma infraestrutura ligada a operações.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de competição chinesa publicada por autor individual; não há contexto de campanha.",
+    "technological": "Claude Agent SDK, MCP, Kali, Metasploit, Ghidra, FastAPI."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Exploração de aplicações web e serviços em desafios (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CHYING-AGENT"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Comandos e scripts Python num contêiner Kali privilegiado (capacidade documentada).",
+      "attack": [
+        "T1059.004",
+        "T1059.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CHYING-AGENT",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Escalada e pós-exploração via Metasploit pelo C2 Agent (capacidade documentada).",
+      "attack": [
+        "T1068"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CHYING-AGENT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa CHYing-agent contra alvos sem engajamento.",
+        "preconditions": "Endpoint de modelo compatível com Anthropic e Docker com contêiner privilegiado.",
+        "impact": "Exploração e pós-exploração encadeadas; o próprio autor diz que o desempenho depende do modelo.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Dashboard sem login em 0.0.0.0:8080 expõe alvos, achados e controle do agente na rede.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou atrás de VPN; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Contêiner privilegiado e serviços Ghidra sem autenticação ampliam a superfície do host.",
+        "stride": "E",
+        "mitigation": "Rodar em VM isolada; não publicar 8089 e 8766."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um dashboard do CHYing-agent no nosso espaço de endereços.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título)"
+      ],
+      "logic": "Procurar o título 'CHYing Agent Dashboard' e a descrição OpenAPI 'Web Dashboard API for CHYing Agent'; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-036"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Um host interno roda o contêiner de ferramentas do CHYing-agent.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o contêiner chying-agent-docker, portas 8089 e 8766 e a pasta agent-work.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-032"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "CHYing-agent não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato público; a ThreatDefence registra 'No public report of use in an attack'.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "Instâncias do dashboard do CHYing-agent podem ficar expostas por configuração padrão.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "O código liga o dashboard em 0.0.0.0:8080; não há contagem de exposição nas fontes.",
+      "source_ids": [
+        "SRC-GH-CHYING-AGENT"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Contagem de exposição do título do dashboard.",
+      "pir": "Quantas instâncias 'CHYing Agent Dashboard' estão na internet?"
+    },
+    {
+      "gap": "Versão da 2ª edição não publicada.",
+      "pir": "Se o autor abrir o código novo, os artefatos mudam?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CHYING-AGENT",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

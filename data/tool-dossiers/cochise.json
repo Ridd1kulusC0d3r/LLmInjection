@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "slug": "cochise",
+    "name": "Cochise",
+    "tool_id": "TOOL-COCHISE",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "protótipo de pesquisa de pentest agêntico em Active Directory",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e LICENSE lidos no original em 21/12/2026; resumo do artigo arXiv:2502.04227 lido; página do repositório lida para métricas. Credenciais de exemplo do README omitidas. Nada executado."
+  },
+  "bluf_pt": "Cochise (andreashappe, MIT) é um protótipo de pesquisa de cerca de 630 linhas de Python que faz assumed breach autônomo contra redes Active Directory: um Planner persistente delega tarefas a Executors efêmeros que rodam comandos por SSH numa VM Kali dentro da rede, com uma base de conhecimento de contas e serviços. Modelos via LiteLLM. No laboratório GOAD, o README relata domínio total dos três domínios em 90 minutos com um modelo de ponta. O autor diz que é só para testbeds. Não há evidência de uso malicioso.",
+  "bluf_en": "Cochise (andreashappe, MIT) is a research prototype of about 630 lines of Python that runs autonomous assumed-breach testing against Active Directory networks: a persistent Planner delegates tasks to short-lived Executors that run commands over SSH on a Kali VM inside the network, with a knowledge base of accounts and services. Models go through LiteLLM. On the GOAD lab the README reports full compromise of all three domains in 90 minutes with a frontier model. The author says it is for testbeds only. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "cochise"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/andreashappe/cochise",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2502.04227",
+        "kind": "paper"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025-02-06",
+    "last_activity": "",
+    "maintainer": "andreashappe (handle)",
+    "status": "protótipo de pesquisa ativo (213 commits)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 161,
+      "forks": 36,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21"
+    },
+    "timeline": [
+      {
+        "date": "2025-02-06",
+        "event": "Artigo arXiv:2502.04227 (v1); publicado depois no ACM TOSEM.",
+        "source_ids": [
+          "SRC-ARXIV-2502-04227-COCHISE"
+        ]
+      },
+      {
+        "date": "2026-10-24",
+        "event": "Commit 4db4fded revisado pela ThreatDefence para regras de detecção.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "library",
+        "name": "LiteLLM",
+        "note": "camada de provedores; OpenRouter recomendado"
+      },
+      {
+        "kind": "testbed",
+        "name": "GOAD (Orange-Cyberdefense)",
+        "note": "laboratório AD vulnerável usado na avaliação"
+      },
+      {
+        "kind": "related",
+        "name": "ipa-lab/hackingBuddyGPT",
+        "note": "o autor prevê integrar o protótipo a esse projeto"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Pasta própria de regras (intel, 9 itens)",
+        "where": "ThreatDefence agentic-attack-detections",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "Planner (persistente)",
+      "Executor (efêmero)",
+      "base de conhecimento de credenciais e entidades",
+      "conexão SSH assíncrona",
+      "logger JSON",
+      "ferramentas de replay e análise"
+    ],
+    "models_providers": [
+      "OpenRouter via LiteLLM (Gemini, Claude, GPT, DeepSeek e modelos chineses testados)"
+    ],
+    "agent_design": "planejador e executor com compactação automática de contexto",
+    "tool_surface": [
+      "shell remoto numa VM Kali por SSH"
+    ],
+    "default_ports": [],
+    "auth_model": "Credenciais SSH e chave LLM em .env.",
+    "deployment": [
+      "uv run cochise"
+    ],
+    "notes": "O alcance de IP alvo fica num template de cenário em Markdown, preso por padrão à faixa do GOAD."
+  },
+  "artefacts": [
+    {
+      "kind": "file",
+      "value": "logs/run-<YYYYmmdd-HHMMSS>.json",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-COCHISE"
+      ]
+    },
+    {
+      "kind": "command-line",
+      "value": "uv run cochise",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-COCHISE"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "src/cochise/templates/scenario.md",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-COCHISE"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. Não há listener; o tráfego visível é o das ferramentas Kali dentro da rede alvo.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. O valor para um atacante é a demonstração de que um modelo barato compromete AD de laboratório sem humano no laço."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Assumed breach autônomo em Active Directory: enumeração, roubo de credenciais e escalada até admin de domínio.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-COCHISE",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "VM Kali dentro do laboratório; nenhuma infraestrutura ligada a operações.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Pesquisa acadêmica publicada em periódico; não há contexto de campanha.",
+    "technological": "Python, LiteLLM, SSH, Kali."
+  },
+  "ttps": [
+    {
+      "phase": "credential-access",
+      "text": "AS-REP roasting e spraying de senhas no domínio (capacidade documentada).",
+      "attack": [
+        "T1558.004",
+        "T1110.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-COCHISE",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Enumeração de domínio, contas e serviços (capacidade documentada).",
+      "attack": [
+        "T1087.002",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-COCHISE"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Escalada até admin de domínio com contas válidas (capacidade documentada).",
+      "attack": [
+        "T1078.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-COCHISE",
+        "SRC-ARXIV-2502-04227-COCHISE"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Cochise contra alvos sem engajamento.",
+        "preconditions": "Acesso inicial a uma máquina Linux dentro da rede AD (assumed breach) e chave LLM.",
+        "impact": "Comprometimento de domínio em laboratório em menos de duas horas e a baixo custo, segundo o README.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Higiene de AD: pré-autenticação Kerberos obrigatória, senhas fortes e tiering",
+          "Detecção de spraying e roasting (DET-AI-049)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Uma máquina interna mostra spraying e AS-REP roasting em ritmo de máquina.",
+      "data_sources": [
+        "logs de controlador de domínio (4768, 4771, 4625)",
+        "EDR"
+      ],
+      "logic": "Correlacionar pedidos AS-REP sem pré-autenticação e falhas de logon em cadência fixa da mesma origem; checar se a origem é uma VM Kali.",
+      "existing_detections": [
+        "DET-AI-049"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Há uma execução de Cochise em host da empresa fora de um engajamento.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar uv run cochise, logs/run-*.json e sessões SSH automáticas para VMs Kali.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Cochise não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato público; a ThreatDefence registra 'No public report of use in an attack'.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "Modelos baratos já bastam para comprometer domínios AD de laboratório com este desenho.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Resultados do autor no GOAD (1 a 2 domínios por cerca de US$ 2 com modelo leve) e o artigo revisado por pares; laboratório não é rede real.",
+      "source_ids": [
+        "SRC-GH-COCHISE",
+        "SRC-ARXIV-2502-04227-COCHISE"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Comportamento fora do GOAD.",
+      "pir": "O desenho transfere para redes AD reais com EDR?"
+    },
+    {
+      "gap": "Integração ao hackingBuddyGPT.",
+      "pir": "Quando e com que mudanças o protótipo entra no hackingBuddyGPT?"
+    }
+  ],
+  "source_ids": [
+    "SRC-ARXIV-2502-04227-COCHISE",
+    "SRC-GH-COCHISE",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

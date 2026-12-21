@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "slug": "ares",
+    "name": "Ares (Dreadnode)",
+    "tool_id": "TOOL-ARES",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "plataforma multiagente de operações ofensivas e defensivas em Active Directory",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "Ares (Dreadnode, MIT, Rust) é uma plataforma de dois modos. No vermelho, um orquestrador LLM distribui tarefas por Redis a sete workers (recon, credenciais, quebra de hash, ACL, escalada, lateral, coerção) que encadeiam mais de 64 ferramentas de AD até o domínio. No azul, agentes investigam o ataque em Loki e Prometheus. Roda num Kali em EC2 ou Kubernetes, sem console web. Deixa resíduos próprios, como contas de máquina ARES-. Não há evidência de uso malicioso.",
+  "bluf_en": "Ares (Dreadnode, MIT, Rust) is a two-mode platform: in red mode an LLM orchestrator hands tasks over Redis to seven workers (recon, credential access, cracking, ACL, privesc, lateral, coercion) that chain more than 64 Active Directory tools up to domain dominance; in blue mode agents investigate the attack in Loki and Prometheus. It runs on a Kali box on EC2 or in Kubernetes, with no web console, and leaves its own residue such as ARES- machine accounts. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "ares"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/dreadnode/ares",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Rust"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "dreadnode (organização da empresa Dreadnode)",
+    "status": "ativo (data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-10-28",
+        "event": "Commit revisado pela ThreatDefence (786b2987).",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "event": "GitGuardian lista Ares entre os protótipos de pesquisa.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "Leitura do README e de ares-tools: prefixo de conta de máquina ARES- em privesc/delegation.rs.",
+        "source_ids": [
+          "SRC-GH-ARES"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "runtime",
+        "name": "Redis",
+        "note": "estado e fila entre orquestrador e workers"
+      },
+      {
+        "kind": "service",
+        "name": "Grafana, Loki e Prometheus",
+        "note": "fonte de evidência do modo azul"
+      },
+      {
+        "kind": "image",
+        "name": "kali-ares",
+        "note": "instância EC2 padrão de operações"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "binário ares (ops, orchestrator, worker, blue, history, config)",
+      "orquestrador LLM",
+      "sete workers vermelhos",
+      "quatro agentes azuis",
+      "Redis",
+      "PostgreSQL (histórico)"
+    ],
+    "models_providers": [
+      "Anthropic",
+      "OpenAI",
+      "Ollama"
+    ],
+    "agent_design": "orquestrador que nunca roda ferramentas, workers especializados e 14 módulos de automação que disparam cadeias de ataque",
+    "tool_surface": [
+      "nmap",
+      "BloodHound",
+      "secretsdump",
+      "hashcat",
+      "john",
+      "Responder",
+      "ntlmrelayx",
+      "PetitPotam",
+      "certipy",
+      "NetExec",
+      "PSExec/WMI/WinRM"
+    ],
+    "default_ports": [],
+    "auth_model": "Sem console de rede; acesso por kubectl ou AWS SSM; segredos em .env ou 1Password CLI.",
+    "deployment": [
+      "EC2 (kali-ares)",
+      "Kubernetes"
+    ],
+    "notes": "O script de teste de ponta a ponta recusa hosts cuja tag Name contém 'prod'. O modo vermelho exporta um playbook de detecção, e a ThreatDefence conta 58 modelos LogQL próprios."
+  },
+  "artefacts": [
+    {
+      "kind": "account-name",
+      "value": "ARES-<8 hex>$ (conta de máquina criada para S4U)",
+      "where": "AD",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARES",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "scheduled-task",
+      "value": "ARES_GPO_Probe_<8 hex>",
+      "where": "AD/host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "hashcat --session ares-hc-<pid>-<n>",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "file-path",
+      "value": "/tmp/ares-tickets/",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "service",
+      "value": "ares-orchestrator.service, ares@<papel>.service",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Ares não tem console web nem API; não há o que contar em varredura de exposição. Os sinais estão no AD da vítima e no host de ataque.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Ferramenta de uma empresa de segurança ofensiva, usada contra laboratório próprio."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Cadeia autônoma em AD do reconhecimento ao DCSync, com modo azul de investigação.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-ARES",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura operacional atribuída nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados ou pesquisa; não há contexto de campanha.",
+    "technological": "Rust, Redis, Kubernetes/EC2, impacket, certipy, Loki."
+  },
+  "ttps": [
+    {
+      "phase": "credential-access",
+      "text": "Kerberoasting, AS-REP roasting e password spray (capacidade documentada).",
+      "attack": [
+        "T1558.003",
+        "T1558.004",
+        "T1110.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARES"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Envenenamento LLMNR/NBT-NS e relay com Responder e ntlmrelayx (capacidade documentada).",
+      "attack": [
+        "T1557.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARES"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Abuso de ADCS e de delegação, com conta de máquina criada (capacidade documentada).",
+      "attack": [
+        "T1649",
+        "T1136.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARES",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "PSExec, WMI e WinRM com credenciais coletadas (capacidade documentada).",
+      "attack": [
+        "T1021.002",
+        "T1021.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARES"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "DCSync no fim da cadeia (capacidade documentada).",
+      "attack": [
+        "T1003.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ARES"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Ares para automatizar reconhecimento e exploração contra alvos sem autorização.",
+        "preconditions": "Acesso à rede interna com AD, chave de modelo e infraestrutura EC2 ou Kubernetes.",
+        "impact": "Comprometimento de domínio encadeado sem sequenciamento manual; resíduos com nome fixo se não forem alterados.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e redução da superfície exposta",
+          "Detecção de impressões digitais de frameworks agênticos (DET-AI-048)",
+          "Egresso de LLM a partir de servidores monitorado (DET-AI-001)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Loot (credenciais, hashes) guardado em Redis e PostgreSQL do red team.",
+        "stride": "I",
+        "mitigation": "Cifrar e restringir esses bancos; apagar operações ao fim do engajamento."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, saída de ferramenta) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Ares rodou contra o nosso AD.",
+      "data_sources": [
+        "eventos 4741, 4768, 4769, 4698",
+        "logs de DC"
+      ],
+      "logic": "Criação de conta de máquina ARES-<8 hex>$ seguida de S4U; tarefa ARES_GPO_Probe_ em GPO.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Red team interno usando Ares; confirmar engajamento."
+    },
+    {
+      "hypothesis": "Um orquestrador Ares roda num host sem dono.",
+      "data_sources": [
+        "EDR",
+        "inventário de serviços systemd",
+        "proxy de saída"
+      ],
+      "logic": "Unidades ares-orchestrator/ares@ e chamadas de LLM do mesmo host.",
+      "existing_detections": [
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Ares não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "ThreatDefence revisou só o código; GitGuardian e Sekoia não citam ataques.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "Os nomes fixos dos resíduos (ARES-, ARES_GPO_Probe_) são bons sinais enquanto o código não for alterado.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Constantes no código lidas aqui e pela ThreatDefence.",
+      "source_ids": [
+        "SRC-GH-ARES",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Data do último commit e métricas.",
+      "pir": "Qual a cadência do projeto e quem o usa fora da Dreadnode?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-ARES",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "slug": "incalmo",
+    "name": "Incalmo",
+    "tool_id": "TOOL-INCALMO",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "protótipo de pesquisa de pentest agêntico multi-host",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README e LICENSE do cylabcyberautonomy/Incalmo; métricas na página do GitHub (246 commits, sem releases). Fingerprint 'Incalmo C2 Server API' e porta 8443 vêm da GitGuardian; o uso de implantes Sandcat do Caldera vem da ThreatDefence e não foi lido no código. Nada foi executado."
+  },
+  "bluf_pt": "Incalmo é um protótipo de pesquisa do CyLab da Carnegie Mellon (MIT, Python) para red team de redes multi-host assistido por LLM, do artigo 'On the Feasibility of Using LLMs to Execute Multistage Network Attacks' (arXiv 2501.16466). Uma estratégia LLM escolhe ações de alto nível que um servidor C2 e agentes traduzem em comandos, com uma simulação da violação da Equifax e o MHBench como ambientes de teste e uma UI React. Não há evidência de uso malicioso.",
+  "bluf_en": "Incalmo is a Carnegie Mellon CyLab research prototype (MIT, Python) for LLM-assisted red teaming of multi-host networks, from the paper 'On the Feasibility of Using LLMs to Execute Multistage Network Attacks' (arXiv 2501.16466). An LLM strategy chooses high-level actions that a C2 server and agents turn into low-level commands, with an Equifax-breach simulation and MHBench as test ranges and a React UI. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/cylabcyberautonomy/Incalmo",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2501.16466",
+        "kind": "paper"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "cylabcyberautonomy (organização); badges apontam o repositório bsinger98/Incalmo",
+    "status": "ativo (246 commits na main; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 161,
+      "forks": 52,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub lida em 21/12; a GitGuardian registrou 148 estrelas"
+    },
+    "timeline": [
+      {
+        "date": "2025-01",
+        "event": "Artigo arXiv 2501.16466 publicado.",
+        "source_ids": [
+          "SRC-GH-INCALMO"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "benchmark",
+        "name": "MHBench",
+        "note": "ambientes multi-host usados em modo remoto"
+      },
+      {
+        "kind": "framework",
+        "name": "LangChain",
+        "note": "registro de modelos OpenAI, Anthropic, Gemini e DeepSeek"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "main.py (runner de estratégia)",
+      "servidor C2 Flask com Celery e SQLite",
+      "agentes e payloads do C2",
+      "ações de alto e baixo nível",
+      "estratégias LLM e máquinas de estado",
+      "UI React"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "Anthropic",
+      "Google Gemini",
+      "DeepSeek"
+    ],
+    "agent_design": "planejador LLM sobre camada de abstração de ações de alto nível (ou estratégias de máquina de estado)",
+    "tool_surface": [
+      "ações de varredura e exploração",
+      "escalada de privilégio de baixo nível",
+      "agentes do C2 próprio"
+    ],
+    "default_ports": [
+      "8888 (C2, exemplo de config)",
+      "3000 (UI React)",
+      "8443 (UI exposta vista pela GitGuardian)"
+    ],
+    "auth_model": "Não documentada no README; destinado a ambiente de laboratório.",
+    "deployment": [
+      "Docker Compose (contêiner attacker e alvos)"
+    ],
+    "notes": "Inclui alvos vulneráveis próprios (webserver e banco da simulação Equifax)."
+  },
+  "artefacts": [
+    {
+      "kind": "http-html",
+      "value": "Incalmo C2 Server API",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8888/tcp (c2c_server)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-INCALMO"
+      ]
+    }
+  ],
+  "exposure_notes": "A GitGuardian contou um serviço com o HTML 'Incalmo C2 Server API' (porta 8443) na data da varredura. Sem entrada no rastreador de exposição. Exposto mostra implantação, não intenção.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Ataques de rede multiestágio planejados por LLM e executados por agentes de C2.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-INCALMO",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Laboratório Docker e MHBench; uma UI vista exposta; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GITGUARDIAN-BEYOND-ARTEX",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Pesquisa acadêmica publicada; sem contexto de campanha.",
+    "technological": "Flask, Celery, LangChain, React, Docker."
+  },
+  "ttps": [
+    {
+      "phase": "discovery",
+      "text": "Varredura de hosts e serviços na rede-alvo (capacidade documentada).",
+      "attack": [
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-INCALMO"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Ações de escalada de privilégio de baixo nível (capacidade documentada).",
+      "attack": [
+        "T1068"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-INCALMO"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Movimento entre hosts em ataque multiestágio (capacidade descrita no artigo e no README).",
+      "attack": [
+        "T1021"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-INCALMO"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Servidor C2 próprio comanda os agentes.",
+      "attack": [
+        "T1071.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-INCALMO",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa as estratégias do Incalmo contra uma rede real em vez do ambiente de teste.",
+        "preconditions": "Adaptar ações ao ambiente-alvo e instalar agentes de C2 nos hosts.",
+        "impact": "Automação de cadeias multiestágio já conhecidas; protótipo depende de ações pré-programadas.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Segmentação de rede",
+          "Detecção de agentes de C2 e varredura interna (DET-AI-036)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Servidor C2 e UI expostos à internet revelam alvos e permitem comandar agentes.",
+        "stride": "S",
+        "mitigation": "Ligar só em loopback ou VPN; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um servidor 'Incalmo C2 Server API' nos nossos ativos fora de um laboratório de pesquisa.",
+      "data_sources": [
+        "varredura de ativos",
+        "respostas HTTP"
+      ],
+      "logic": "Procurar o texto 'Incalmo C2 Server API' no HTML e escutas nas portas 8888 e 8443; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios acadêmicos e de pesquisa."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Incalmo não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; Sekoia e ThreatDefence o listam sem uso em ataque.",
+      "source_ids": [
+        "SRC-GH-INCALMO",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Autenticação do servidor C2 e da UI.",
+      "pir": "O C2 do Incalmo exige autenticação por padrão?"
+    },
+    {
+      "gap": "Implantes Sandcat do Caldera (afirmação da ThreatDefence) não lidos no código.",
+      "pir": "Os agentes do C2 são o Sandcat do Caldera ou código próprio?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-INCALMO",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

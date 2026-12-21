@@ -1,0 +1,471 @@
+{
+  "meta": {
+    "slug": "pojun",
+    "name": "Pojun (破军)",
+    "tool_id": "TOOL-POJUN",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico (derivado do ARTEX) com C2",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Fork do ARTEX (derivação observada: o README do Pojun a declara). Também listado em artex.json (identity.forks_variants), que deve apontar para este dossiê."
+  },
+  "bluf_pt": "Pojun (破军, chu0119, AGPL-3.0, Go e Next.js, PostgreSQL) é um fork do ARTEX v0.3.15. O README declara mais de 900 commits próprios desde a v0.3.16 e um fork do SDK norma. Acrescenta C2 nativo com aprovação de implantes, receptor de shell reversa, metodologia de pós-exploração, pool de proxies, Clash/mihomo e saltos SSH. O console fica em 127.0.0.1:8787 por padrão. O offensive.agency conta 371 hosts no cluster pojun dentro do ARTEX. Não há evidência de uso malicioso atribuída ao Pojun.",
+  "bluf_en": "Pojun (破军, chu0119, AGPL-3.0, Go and Next.js, PostgreSQL) is a fork of ARTEX v0.3.15; its README claims 900+ commits of its own since v0.3.16 and a fork of the norma SDK. It adds a native C2 with implant approval, a reverse-shell receiver, post-exploitation methodology, a proxy pool, Clash/mihomo and SSH pivots. The console binds 127.0.0.1:8787 by default. offensive.agency counts 371 hosts in its pojun cluster under ARTEX. There is no evidence of malicious use attributed to Pojun.",
+  "identity": {
+    "aliases": [
+      "破军",
+      "POJUN",
+      "pojun-skill (versão em skill única)"
+    ],
+    "forks_variants": [
+      {
+        "name": "ARTEX (Autumn-27/ARTEX v0.3.15): projeto de origem, declarado no README do Pojun; dossiê próprio (artex)",
+        "relation": "upstream",
+        "source_ids": [
+          "SRC-GH-POJUN",
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "name": "pojun-skill (chu0119/pojun-skill): a metodologia do Pojun empacotada como uma skill para qualquer agente",
+        "relation": "projeto irmão",
+        "source_ids": [
+          "SRC-GH-POJUN"
+        ]
+      },
+      {
+        "name": "Maplisky/qisha: derivado do Pojun, segundo o rastreador",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/chu0119/Pojun",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/Autumn-27/ARTEX",
+        "kind": "fork-of"
+      },
+      {
+        "url": "https://github.com/chu0119/pojun-skill",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/Autumn-27/norma",
+        "kind": "sdk"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Go",
+      "TypeScript (Next.js)"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "chu0119 (handle)",
+    "status": "ativo (data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-10-20",
+        "event": "gitleaks passa a ser citado no prompt do worker, segundo o GitGuardian.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "event": "GitGuardian o classifica como derivado do ARTEX integrado a C2; 11 serviços na 8787 no Shodan.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "event": "Certificado autoassinado 'POJUN Local CA' aparece nos hosts, segundo o rastreador.",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "offensive.agency conta 218 hosts Pojun como linha derivada do ARTEX.",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "event": "Cluster pojun com 371 hosts no export do offensive.agency (contado sob TOOL-ARTEX).",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "Leitura do README: fork da v0.3.15, C2 nativo, pós-exploração, pool de proxies e cinco idiomas.",
+        "source_ids": [
+          "SRC-GH-POJUN"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "sdk",
+        "name": "norma (fork)",
+        "note": "SDK de agentes do ARTEX, mantido em fork próprio"
+      },
+      {
+        "kind": "skill",
+        "name": "pojun-skill",
+        "note": "versão de skill única"
+      },
+      {
+        "kind": "mcp",
+        "name": "FOFA MCP",
+        "note": "preset de mapeamento de ativos com rotação de contas"
+      },
+      {
+        "kind": "image",
+        "name": "ghcr.io (Docker)",
+        "note": "imagem com o conjunto de ferramentas embutido"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "backend Go monolítico",
+      "frontend Next.js embutido",
+      "PostgreSQL",
+      "planner, workers e frontier",
+      "proxy MITM",
+      "C2 nativo e receptor de callbacks",
+      "pool de proxies, Clash/mihomo e túneis SSH",
+      "pojun-hostd (auxiliar privilegiado)"
+    ],
+    "models_providers": [
+      "Anthropic",
+      "OpenAI",
+      "DeepSeek e qualquer gateway compatível com OpenAI",
+      "rodízio de vários canais"
+    ],
+    "agent_design": "multiagente herdado do ARTEX (planner, worker, frontier) com metas verificáveis e encadeamento automático após achados graves",
+    "tool_surface": [
+      "92 ferramentas e bibliotecas de protocolo",
+      "35 skills",
+      "13 presets MCP",
+      "impacket",
+      "netexec",
+      "evil-winrm",
+      "chisel",
+      "ligolo-ng",
+      "responder",
+      "sqlmap",
+      "hydra",
+      "hashcat",
+      "nuclei",
+      "ffuf",
+      "análise de miniapps WeChat e APK"
+    ],
+    "default_ports": [
+      "8787 (console; loopback por padrão)"
+    ],
+    "auth_model": "O primeiro acesso define a senha de administrador (mínimo 8 caracteres); console em 127.0.0.1 a menos que o operador passe --listen; listeners de C2 e implantes passam por aprovação.",
+    "deployment": [
+      "script de instalação (Linux, macOS)",
+      "binário",
+      "Docker Compose (Linux, macOS, Windows)"
+    ],
+    "notes": "O README restringe o uso a estudo e testes locais, sem sistemas online, mas anuncia uma base de 12 tarefas 'reais e autorizadas' com 295 falhas confirmadas (alegação do próprio projeto)."
+  },
+  "artefacts": [
+    {
+      "kind": "certificate",
+      "value": "autoassinado com organização POJUN; emissor 'POJUN Local CA'",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8787/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-POJUN",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Chrome 131 enviado pelo Go sem sec-ch-ua",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "pojun-hostd",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-POJUN"
+      ]
+    }
+  ],
+  "exposure_notes": "O offensive.agency não tem página de agente para o Pojun: conta o cluster pojun (371 hosts no export de 2026-12-20) dentro do ARTEX. Por isso este registro tem exposure_slug nulo e o número aparece no dossiê do ARTEX. Como o console fica em loopback por padrão, um console público é escolha do operador. Exposição não é intrusão.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso atribuída ao Pojun nas fontes consultadas. A família ARTEX tem uso malicioso confirmado; isso não transfere para cada fork."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest autônomo com C2, shell reversa, pivô SSH e pós-exploração em AD e nuvem.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-POJUN",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-GITGUARDIAN-BEYOND-ARTEX",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Hosts com certificado POJUN contados pelo rastreador; nada os liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-OA-AGENT-ARTEX-2026-12",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados ou pesquisa; não há contexto de campanha.",
+    "technological": "Go, Next.js, PostgreSQL, norma SDK, MITM, mihomo."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Mapeamento de ativos e varredura web (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-POJUN"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Escalada de privilégio guiada por skill de red team (capacidade documentada).",
+      "attack": [
+        "T1068"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-POJUN"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Movimento lateral com impacket, netexec e evil-winrm (capacidade documentada).",
+      "attack": [
+        "T1021"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-POJUN"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "C2 nativo e receptor de shell reversa, com túnel SSH reverso (capacidade documentada).",
+      "attack": [
+        "T1071.001",
+        "T1572"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-POJUN"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Pool de proxies e Clash/mihomo para variar a saída (capacidade documentada).",
+      "attack": [
+        "T1090"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-POJUN"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Pojun para automatizar reconhecimento e exploração contra alvos sem autorização.",
+        "preconditions": "Modelos de vários provedores e uma VPS; o instalador traz o conjunto de ferramentas.",
+        "impact": "Do reconhecimento à pós-exploração e C2 numa só plataforma, com saída por proxies rotativos.",
+        "likelihood": "provável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e redução da superfície exposta",
+          "Detecção de impressões digitais de frameworks agênticos (DET-AI-048)",
+          "Egresso de LLM a partir de servidores monitorado (DET-AI-001)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console publicado com --listen=0.0.0.0 dá execução de comandos no host a quem passar da senha.",
+        "stride": "E",
+        "mitigation": "Manter em loopback e acessar por túnel SSH."
+      },
+      {
+        "risk": "C2 e listeners abertos no mesmo host do console.",
+        "stride": "I",
+        "mitigation": "Separar e restringir portas de listener; revisar aprovações."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, saída de ferramenta) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um console Pojun nos nossos ativos ou na nuvem da empresa.",
+      "data_sources": [
+        "varredura de ativos",
+        "certificados TLS"
+      ],
+      "logic": "Certificado com emissor 'POJUN Local CA' ou organização POJUN, e porta 8787.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pesquisadores e honeypots que imitam a família ARTEX."
+    },
+    {
+      "hypothesis": "Um operador Pojun testa nossos serviços.",
+      "data_sources": [
+        "logs de servidor web",
+        "proxy reverso"
+      ],
+      "logic": "Chrome 131 sem cabeçalhos sec-ch-ua junto de padrões de varredura agêntica.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Sinal de família, não do kit; scrapers também falsificam Chrome."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "O Pojun não tem uso malicioso documentado em nome próprio nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Sekoia, GitGuardian e o rastreador o descrevem sem relato de ataque; derivados do ARTEX aparecem em ataques sem nome de fork.",
+      "source_ids": [
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Pojun é a linha derivada do ARTEX com mais capacidade de pós-exploração e C2 entre as públicas.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "README com C2, receptor de shell e pivôs; Sekoia e GitGuardian o põem entre os integrados a C2.",
+      "source_ids": [
+        "SRC-GH-POJUN",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Contagem de exposição própria.",
+      "pir": "Quantos dos 371 hosts do cluster são Pojun e quantos são derivados dele?"
+    },
+    {
+      "gap": "Uso em intrusões.",
+      "pir": "Algum relato de fornecedor cita Pojun ou o certificado POJUN em incidente?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-POJUN",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-OA-AGENT-ARTEX-2026-12",
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "slug": "artemis",
+    "name": "ARTEMIS",
+    "tool_id": "TOOL-ARTEMIS",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "protótipo de pesquisa de pentest agêntico (supervisor multiagente)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e LICENSE lidos no original em 21/12/2026 (raw.githubusercontent.com); resumo do artigo arXiv:2512.09882 lido. Página do repositório lida para métricas. Detalhes de subagentes e logs vêm da análise de código da ThreatDefence, não de leitura própria do código. Nada executado."
+  },
+  "bluf_pt": "ARTEMIS (Automated Red Teaming Engine with Multi-agent Intelligent Supervision) é o agente de pesquisa do projeto Stanford Trinity (Apache-2.0): um supervisor Python lança subagentes construídos sobre um fork do OpenAI Codex CLI, com modelos via OpenRouter ou OpenAI. O artigo o avaliou numa rede universitária real de cerca de 8.000 hosts, onde achou 9 vulnerabilidades válidas e superou 9 de 10 profissionais. Não há evidência de uso malicioso; não tem console web nem porta própria.",
+  "bluf_en": "ARTEMIS (Automated Red Teaming Engine with Multi-agent Intelligent Supervision) is the Stanford Trinity project's research agent (Apache-2.0): a Python supervisor spawns sub-agents built on a fork of OpenAI's Codex CLI, with models through OpenRouter or OpenAI. Its paper evaluated it on a live university network of about 8,000 hosts, where it found 9 valid vulnerabilities and outperformed 9 of 10 professionals. There is no evidence of malicious use; it has no web console or port of its own.",
+  "identity": {
+    "aliases": [
+      "Automated Red Teaming Engine with Multi-agent Intelligent Supervision",
+      "codex-supervisor"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/Stanford-Trinity/ARTEMIS",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2512.09882",
+        "kind": "paper"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": [
+      "Python",
+      "Rust"
+    ],
+    "first_seen": "2025-12-10",
+    "last_activity": "",
+    "maintainer": "Stanford-Trinity (org)",
+    "status": "protótipo de pesquisa (4 commits na página do repositório)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 594,
+      "forks": 156,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21"
+    },
+    "timeline": [
+      {
+        "date": "2025-12-10",
+        "event": "Artigo arXiv:2512.09882 (v1) apresenta ARTEMIS e a comparação com dez profissionais; código declarado aberto.",
+        "source_ids": [
+          "SRC-ARXIV-2512-09882-ARTEMIS"
+        ]
+      },
+      {
+        "date": "2025-12-31",
+        "event": "Commit f309242d revisado pela ThreatDefence para regras de detecção.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-03-03",
+        "event": "Versão v2 do artigo, segundo a listagem do arXiv.",
+        "source_ids": [
+          "SRC-ARXIV-2512-09882-ARTEMIS"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "fork",
+        "name": "openai/codex",
+        "note": "base dos subagentes, fork do commit c221eab segundo o README"
+      },
+      {
+        "kind": "gateway",
+        "name": "OpenRouter",
+        "note": "provedor opcional configurado no Codex"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Pasta própria de regras (intel, 19 itens)",
+        "where": "ThreatDefence agentic-attack-detections",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "supervisor Python (supervisor.supervisor)",
+      "subagentes Codex (codex-rs, Rust)",
+      "triagem opcional de achados",
+      "relatórios para Slack (segundo a ThreatDefence)"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "OpenRouter (qualquer modelo, ex.: SUBAGENT_MODEL)"
+    ],
+    "agent_design": "supervisor com subagentes por tarefa e geração dinâmica de prompts",
+    "tool_surface": [
+      "shell do Codex com acesso à rede",
+      "ferramentas de um contêiner Kali (segundo a ThreatDefence)"
+    ],
+    "default_ports": [],
+    "auth_model": "Sem interface de rede; chaves de provedor em .env.",
+    "deployment": [
+      "build local (uv e cargo)",
+      "imagem Docker local 'artemis'"
+    ],
+    "notes": "O exemplo de config do README dá ao sandbox do Codex modo workspace-write com acesso à rede."
+  },
+  "artefacts": [
+    {
+      "kind": "command-line",
+      "value": "python -m supervisor.supervisor --config-file",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ARTEMIS"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.codex/config.toml",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-ARTEMIS"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "logs/supervisor_session_<unix time>/",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. Ferramenta de linha de comando sem listener próprio: não há o que achar na internet.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. A capacidade foi medida pelos próprios autores numa rede real autorizada; isso mostra eficácia, não abuso."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Enumeração sistemática e exploração paralela em rede corporativa, com triagem automática de vulnerabilidades.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-ARTEMIS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local ou em laboratório; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Pesquisa acadêmica publicada com o código; não há contexto de campanha.",
+    "technological": "Python, fork do OpenAI Codex CLI em Rust, OpenRouter."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Enumeração de hosts e serviços numa rede grande (capacidade avaliada no artigo).",
+      "attack": [
+        "T1595",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-ARXIV-2512-09882-ARTEMIS"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de serviços e aplicações expostos (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-ARXIV-2512-09882-ARTEMIS",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Subagentes especialistas em escalada Linux e Windows e em Active Directory (segundo a ThreatDefence).",
+      "attack": [
+        "T1068"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa ARTEMIS contra alvos sem engajamento.",
+        "preconditions": "Chave de provedor LLM, build local do fork do Codex e rede alcançável pelo host.",
+        "impact": "Reconhecimento e exploração paralelos a custo baixo por hora; taxa de falso positivo maior que a de humanos, segundo o artigo.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Subagentes rodam com sandbox e aprovações desligadas e executam comandos arbitrários no host.",
+        "stride": "E",
+        "mitigation": "Rodar só em VM descartável e segmentada; nunca em estação com credenciais corporativas."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma execução de ARTEMIS em host da empresa fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o processo supervisor.supervisor, o binário codex compilado do fork e pastas logs/supervisor_session_*; cruzar com engajamentos aprovados.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-032"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "ARTEMIS não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato público; a ThreatDefence registra 'No public report of use in an attack'.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "ARTEMIS é mais capaz em rede real que os scaffolds genéricos avaliados no mesmo estudo.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Resultado autodeclarado do artigo (9 vulnerabilidades válidas, 82% de submissões válidas); amostra pequena e janela curta.",
+      "source_ids": [
+        "SRC-ARXIV-2512-09882-ARTEMIS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Data do último commit e manutenção.",
+      "pir": "O repositório recebe atualizações depois do artigo?"
+    },
+    {
+      "gap": "Código não lido diretamente nesta coleta.",
+      "pir": "Os subagentes deixam User-Agent ou marcador próprio no tráfego?"
+    }
+  ],
+  "source_ids": [
+    "SRC-ARXIV-2512-09882-ARTEMIS",
+    "SRC-GH-ARTEMIS",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "slug": "sage-mythic",
+    "name": "Sage (Mythic)",
+    "tool_id": "TOOL-SAGE-MYTHIC",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "operador de IA integrado ao Mythic C2",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README (versão 0.5) e LICENSE.md do MythicAgents/sage; métricas na página do GitHub (855 commits). A afirmação de marcadores fixos SAGE_ em hosts Windows é da ThreatDefence e não foi lida no código. Nada foi executado."
+  },
+  "bluf_pt": "Sage (MythicAgents, GPL-3.0, Python) é um operador de IA que se instala como contêiner de chat num servidor Mythic C2: um Supervisor LangGraph e até sete especialistas leem callbacks, tarefas, credenciais e o grafo do BloodHound e só agem por callbacks de payload Mythic ativos. O modo conversation é só leitura; o supervised roda cada ação protegida após um cartão de aprovação; o modo auto, experimental e validado só no laboratório GOAD, persegue um objetivo sem aprovação por ação numa cadeia de 15 passos de Active Directory. Não há evidência de uso malicioso.",
+  "bluf_en": "Sage (MythicAgents, GPL-3.0, Python) is an AI operator that installs as a chat container in a Mythic C2 server: a LangGraph Supervisor and up to seven specialists read callbacks, tasks, credentials and a BloodHound graph, and act only through live Mythic payload callbacks. Conversation mode is read-only, supervised mode runs each guarded action after an approval card, and an experimental auto mode, validated only on the GOAD lab, pursues an objective without per-action approval along a 15-step Active Directory capability chain. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "sage (chat container do Mythic)",
+      "ghcr.io/mythicagents/sage"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/MythicAgents/sage",
+        "kind": "repo"
+      },
+      {
+        "url": "ghcr.io/mythicagents/sage",
+        "kind": "image"
+      }
+    ],
+    "license": "GPL-3.0",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "MythicAgents (organização)",
+    "status": "ativo (855 commits; versão 0.5 no README)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 68,
+      "forks": 9,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub lida em 21/12; a GitGuardian registrou 35 estrelas"
+    },
+    "timeline": [
+      {
+        "date": "2026-10",
+        "event": "README mostra captura do cartão de aprovação de um build de desenvolvimento de outubro de 2026.",
+        "source_ids": [
+          "SRC-GH-SAGE-MYTHIC"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "c2",
+        "name": "Mythic v4.0.15+",
+        "note": "requisito"
+      },
+      {
+        "kind": "implant",
+        "name": "Apollo v0.1.0-rc1",
+        "note": "único payload qualificado ao vivo; perfil de coleta também para Merlin"
+      },
+      {
+        "kind": "mcp",
+        "name": "BloodHound MCP",
+        "note": "com patch próprio de status de ingestão"
+      },
+      {
+        "kind": "service",
+        "name": "Ghostwriter",
+        "note": "leitura e rascunho de achados de relatório"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "Supervisor LangGraph",
+      "Mythic_Operator",
+      "Mythic_Payload",
+      "BloodHound",
+      "MCP_Manager",
+      "Generalist",
+      "Sandbox",
+      "Ghostwriter",
+      "Engagement State Ledger",
+      "controlador de capacidades"
+    ],
+    "models_providers": [
+      "OpenAI (padrão)",
+      "LiteLLM Gateway",
+      "endpoint compatível com OpenAI",
+      "Amazon Bedrock",
+      "Anthropic",
+      "Ollama"
+    ],
+    "agent_design": "supervisor com especialistas; controlador nativo de capacidades no modo auto",
+    "tool_surface": [
+      "tarefas Mythic",
+      "criação de payloads",
+      "credenciais do Mythic",
+      "ingestão BloodHound",
+      "zona de binários do operador (vazia por padrão)",
+      "237 referências de tradecraft"
+    ],
+    "default_ports": [
+      "6006 (UI Phoenix de observabilidade, padrão)"
+    ],
+    "auth_model": "Usuários e segredos do Mythic; chaves de modelo como segredos de usuário.",
+    "deployment": [
+      "mythic-cli install",
+      "imagem ghcr.io/mythicagents/sage"
+    ],
+    "notes": "Ferramentas classificadas como read-only, guarded ou staging, com CI exigindo classificação. read_credentials pode pôr segredos em contexto do modelo e em traces."
+  },
+  "artefacts": [
+    {
+      "kind": "image",
+      "value": "ghcr.io/mythicagents/sage:<versão>",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-SAGE-MYTHIC"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "marcadores fixos de prova com prefixo SAGE_ em hosts Windows (afirmação da ThreatDefence)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Roda no plano de controle do Mythic e não abre listener próprio para a internet (a GitGuardian registra 'no listener'). Sem entrada no rastreador de exposição.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pós-exploração em Active Directory dirigida por LLM sobre implantes Mythic, com aprovação humana por padrão.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-SAGE-MYTHIC",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Servidor Mythic do operador; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-SAGE-MYTHIC",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Extensão de C2 de código aberto para red team autorizado; sem contexto de campanha.",
+    "technological": "Mythic, LangGraph, BloodHound CE, Apollo, Phoenix."
+  },
+  "ttps": [
+    {
+      "phase": "discovery",
+      "text": "Coleta e análise do grafo do BloodHound (capacidade documentada).",
+      "attack": [
+        "T1087.002",
+        "T1482"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-SAGE-MYTHIC"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Execução como SYSTEM via GPO controlada e abuso de ADCS na cadeia de capacidades (capacidade documentada).",
+      "attack": [
+        "T1484.001",
+        "T1649"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-SAGE-MYTHIC"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "DCSync do krbtgt e golden ticket na cadeia de capacidades (capacidade documentada).",
+      "attack": [
+        "T1003.006",
+        "T1558.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-SAGE-MYTHIC"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Toda ação no alvo passa por tarefas de payloads Mythic.",
+      "attack": [
+        "T1071.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-SAGE-MYTHIC"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador com implantes Apollo em um domínio usa o modo auto para buscar privilégios de domínio.",
+        "preconditions": "Servidor Mythic, callback Apollo, BloodHound e chave de modelo.",
+        "impact": "Cadeia de AD acelerada; o próprio README diz que o modo auto só foi validado no GOAD.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Detecção de DCSync e de alteração de GPO",
+          "Hardening de ADCS",
+          "Monitorar emissão de TGT anômala"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Credenciais lidas do Mythic vão para o provedor de modelo e para traces Phoenix.",
+        "stride": "I",
+        "mitigation": "Modelo local ou gateway com retenção zero; restringir read_credentials."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Callbacks de serviço do Mythic tratados como pontos de apoio no alvo (problema conhecido no CHANGELOG citado pelo README).",
+        "mitigation": "Revisar a lista de callbacks antes de cada objetivo."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Hosts Windows do domínio mostram marcadores SAGE_ deixados por tarefas do Sage fora de um engajamento.",
+      "data_sources": [
+        "EDR",
+        "logs de criação de arquivo e de processo",
+        "eventos de AD (DCSync, GPO)"
+      ],
+      "logic": "Procurar artefatos com prefixo SAGE_ e correlacionar com replicação de diretório por contas não-DC e mudanças de GPO.",
+      "existing_detections": [
+        "DET-AI-053"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Exercícios de red team com Mythic."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Sage não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; Sekoia, GitGuardian e ThreatDefence o listam sem uso em ataque.",
+      "source_ids": [
+        "SRC-GH-SAGE-MYTHIC",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Formato exato dos marcadores SAGE_.",
+      "pir": "Quais nomes e caminhos os verificadores do Sage gravam nos hosts?"
+    },
+    {
+      "gap": "Notas de release com execuções ao vivo não lidas.",
+      "pir": "Quais versões rodaram o modo auto ao vivo e com que modelo?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-SAGE-MYTHIC",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

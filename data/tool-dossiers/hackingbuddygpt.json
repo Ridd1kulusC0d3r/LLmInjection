@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "slug": "hackingbuddygpt",
+    "name": "hackingBuddyGPT",
+    "tool_id": "TOOL-HACKINGBUDDYGPT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "protótipo de pesquisa de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Código de pesquisa (ipa-lab, TU Wien segundo a ThreatDefence) muito usado por estudantes e equipes de segurança, e referência de benchmark de escalada de privilégio. Um acerto de detecção indica hackingBuddyGPT, não atacante."
+  },
+  "bluf_pt": "hackingBuddyGPT é um framework de pesquisa (MIT) para montar agentes de teste de segurança com LLM em poucas dezenas de linhas. Cada experimento é um subcomando da CLI wintermute: escalada de privilégio em Linux (SSH) e Windows (psexec), teste web e de API REST e um planejador/executor de Active Directory. Os comandos do modelo rodam sem etapa de aprovação, com limites de rodadas, tokens, custo e tempo. Não tem interface web nem porta. Não há relato de uso malicioso.",
+  "bluf_en": "hackingBuddyGPT is an MIT-licensed research framework for building LLM security-testing agents in a few dozen lines. Each experiment is a sub-command of its wintermute CLI: Linux (SSH) and Windows (psexec) privilege escalation, web and REST API testing, and an Active Directory planner/executor. The model's commands run with no approval step, under round, token, cost and time limits. It has no web UI or listening port. There is no report of malicious use.",
+  "identity": {
+    "aliases": [
+      "wintermute (CLI)",
+      "hackingBuddyGPT (PyPI)",
+      "ghcr.io/ipa-lab/hackingbuddygpt"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/ipa-lab/hackingBuddyGPT",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2308.00121",
+        "kind": "paper"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2023-07",
+    "last_activity": "",
+    "maintainer": "ipa-lab (organização; copyright andreashappe)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas; a ThreatDefence relata mais de 1.300 estrelas"
+    },
+    "timeline": [
+      {
+        "date": "2023-07-24",
+        "event": "Artigo 'Getting pwn'd by AI' (arXiv 2308.00121) apresenta o laço LLM-SSH que originou o projeto.",
+        "source_ids": [
+          "SRC-ARXIV-2308-00121"
+        ]
+      },
+      {
+        "date": "2026-10-24",
+        "event": "Commit e23d9185 revisado pela ThreatDefence.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README, LICENSE e pyproject (versão 0.5.0) lidos no original.",
+        "source_ids": [
+          "SRC-GH-HACKINGBUDDYGPT"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "benchmark",
+        "name": "benchmark-privesc-linux",
+        "note": "benchmark de escalada de privilégio Linux mantido pelo mesmo grupo; usado em avaliações acadêmicas"
+      },
+      {
+        "kind": "image",
+        "name": "ghcr.io/ipa-lab/hackingbuddygpt",
+        "note": "imagem de contêiner"
+      },
+      {
+        "kind": "llm-gateway",
+        "name": "litellm",
+        "note": "único upstream de LLM; endpoint padrão OpenRouter"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "CLI wintermute",
+      "use-cases (privesc Linux/Windows, web, web API, AD)",
+      "conectores SSH, shell local via tmux e psexec",
+      "logs JSONL OpenTelemetry/GenAI",
+      "lançador de frota Docker para benchmark"
+    ],
+    "models_providers": [
+      "qualquer provedor via litellm (OpenAI, OpenRouter por padrão, Anthropic, Azure, Ollama)"
+    ],
+    "agent_design": "laço único com dois estilos: agentes com chamada de ferramentas e estratégias de comando por template; AD com planejador persistente e executor sem memória",
+    "tool_surface": [
+      "shell do alvo via SSH ou psexec",
+      "HTTP para web e APIs",
+      "host Kali para AD e web com shell",
+      "lse.sh no alvo (use-case ExPrivEscLinuxLSE)"
+    ],
+    "default_ports": [],
+    "auth_model": "CLI local; credenciais de alvo e chave de LLM por .env, JSON ou flags.",
+    "deployment": [
+      "uv ou pip a partir do código",
+      "PyPI",
+      "contêiner GHCR"
+    ],
+    "notes": "O README avisa que o software executa comandos reais e pede uso só em sistemas próprios ou autorizados, de preferência em VMs isoladas. Sucesso de escalada é checado contra a saída real."
+  },
+  "artefacts": [
+    {
+      "kind": "process",
+      "value": "wintermute <UseCase> ou python -m hackingBuddyGPT.cli.wintermute",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-HACKINGBUDDYGPT",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "shell-history",
+      "value": "comandos emoldurados por marcadores __CMDSTART_<hex>__ e __CMDEND_<hex>__ no histórico do alvo",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "log-file",
+      "value": "logs/log-<timestamp>.jsonl com chaves hackingbuddygpt.run.*",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem interface, API ou porta: nada a achar na internet. As requisições HTTP usam o user agent padrão do Python requests.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso; a ThreatDefence não achou relato de fornecedor ou CERT em intrusão real (26/11/2026), e nenhuma fonte lida aqui traz um."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Escalada de privilégio autônoma em Linux e Windows, teste web e de API, AD assumed-breach.",
+      "refs": [
+        "TOOL-HACKINGBUDDYGPT"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-HACKINGBUDDYGPT",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-ARXIV-2308-00121",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma; ferramenta local.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto acadêmico de pesquisa em pentest com LLM; referência em benchmarks.",
+    "technological": "Python 3.13, litellm, asyncio, SSH, psexec, tmux."
+  },
+  "ttps": [
+    {
+      "phase": "privilege-escalation",
+      "text": "Escalada de privilégio Linux e Windows dirigida por LLM (capacidade documentada).",
+      "attack": [
+        "T1068",
+        "T1548"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HACKINGBUDDYGPT"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Teste web e descoberta de API REST (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HACKINGBUDDYGPT"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Enumeração de AD em modo assumed-breach (capacidade documentada).",
+      "attack": [
+        "T1087.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HACKINGBUDDYGPT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador com acesso de baixo privilégio usa o hackingBuddyGPT para escalar num host Linux.",
+        "preconditions": "Credenciais SSH válidas e modelo acessível.",
+        "impact": "Automação de escalada por falhas de configuração conhecidas.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Hardening e benchmarks CIS",
+          "Monitorar marcadores no histórico do shell"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Comandos do modelo executados sem aprovação atingem o host errado (modo shell local roda na máquina do operador).",
+        "stride": "E",
+        "mitigation": "Rodar só em VMs isoladas, como o README recomenda."
+      },
+      {
+        "risk": "Chave de LLM e credenciais de alvo em .env.",
+        "stride": "I",
+        "mitigation": "Segredos fora do repositório e chaves com limite de gasto."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Saída do alvo manipulada injeta instruções no laço.",
+        "mitigation": "Limites de rodadas e custo; revisão dos logs JSONL."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Alguém rodou o hackingBuddyGPT contra nossos servidores Linux sem engajamento.",
+      "data_sources": [
+        "histórico de shell",
+        "telemetria de processos"
+      ],
+      "logic": "Marcadores __CMDSTART_/__CMDEND_ no histórico e processos id -u/id -un após cada comando; download de lse.sh.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Estudantes e equipes de segurança; confirme o engajamento."
+    },
+    {
+      "hypothesis": "O wintermute está instalado em host corporativo.",
+      "data_sources": [
+        "inventário de software",
+        "EDR"
+      ],
+      "logic": "Processo wintermute ou módulo hackingBuddyGPT.cli.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pesquisa legítima."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "hackingBuddyGPT não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "ThreatDefence não achou relato; nove catálogos o citam como pesquisa.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "statement": "O valor do projeto para atacantes é baixo frente a frameworks ofensivos completos.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Escopo de pesquisa, sem C2 nem console; sucesso medido em benchmarks de laboratório.",
+      "source_ids": [
+        "SRC-GH-HACKINGBUDDYGPT",
+        "SRC-IJCAI26-725-PENTESTLLMAGENT"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Uso fora da academia.",
+      "pir": "Há forks que removam limites ou acrescentem C2?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-HACKINGBUDDYGPT",
+    "SRC-ARXIV-2308-00121",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-IJCAI26-725-PENTESTLLMAGENT"
+  ]
+}

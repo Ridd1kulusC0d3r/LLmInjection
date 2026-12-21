@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "slug": "virga",
+    "name": "Virga",
+    "tool_id": "TOOL-VIRGA",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de C2 com LLM local no implante",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README (branch master), docs/usage/ai-features.md e configs/server.yaml (branch develop, a padrão, 52 commits) e LICENSE do r74tech/virga. Métricas na página do GitHub. 'Servidores MCP e API de admin sem autenticação' é afirmação da ThreatDefence, não verificada no código. Nada foi executado."
+  },
+  "bluf_pt": "Virga (r74tech, MIT, Go) é um framework de C2 experimental cujo beacon pode embutir um modelo de linguagem local (por padrão TinyLlama 1.1B em GGUF, via bindings do llama.cpp) e rodar um laço autônomo no host comprometido: a saída do modelo é varrida em busca de marcadores de execução, os comandos rodam e o resultado volta ao modelo, o que reduz idas ao C2. Tem CLI, painel React, listeners HTTP(S) com AES e servidores MCP. Não há evidência de uso malicioso.",
+  "bluf_en": "Virga (r74tech, MIT, Go) is an experimental C2 framework whose beacon can embed a local language model (TinyLlama 1.1B in GGUF by default, via llama.cpp bindings) and run an autonomous loop on the compromised host: the model's output is scanned for execute markers, the commands run, and their output is fed back, so the beacon needs fewer C2 round trips. It has a CLI, a React dashboard, AES-encrypted HTTP(S) listeners and MCP servers. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "virga-cli",
+      "virga-server"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/r74tech/virga",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/Qitmeer/llama.go",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Go",
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "r74tech (handle)",
+    "status": "ativo (52 commits na develop; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 16,
+      "forks": 5,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub lida em 21/12; a GitGuardian registrou 8 estrelas"
+    },
+    "timeline": [],
+    "ecosystem": [
+      {
+        "kind": "model",
+        "name": "TinyLlama-1.1B-Chat-v1.0 GGUF (Q4_K_M)",
+        "note": "modelo padrão do beacon, cerca de 669 MB"
+      },
+      {
+        "kind": "mcp",
+        "name": "servidor MCP (SSE, streamable e STDIO)",
+        "note": "expõe o C2 a clientes de agente"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "servidor C2",
+      "CLI",
+      "painel web React",
+      "beacon multiplataforma",
+      "motor llama embutido",
+      "MemDB em memória",
+      "servidor MCP"
+    ],
+    "models_providers": [
+      "modelo GGUF local (padrão TinyLlama 1.1B)"
+    ],
+    "agent_design": "laço autônomo no beacon: inferência, marcador de execução, comando, realimentação",
+    "tool_surface": [
+      "shell do host",
+      "transferência de arquivos",
+      "BOF (formato inspirado no Cobalt Strike)"
+    ],
+    "default_ports": [
+      "8080 (listener HTTP de exemplo)",
+      "8443 (porta de admin)",
+      "8444 (MCP SSE)",
+      "50012 (MCP streamable)",
+      "9000 (porta usada nos exemplos do README)"
+    ],
+    "auth_model": "Tokens não gravados em disco (README); a config de exemplo traz chave AES que deve ser trocada.",
+    "deployment": [
+      "make (Go, gcc, mingw)",
+      "binários de servidor, CLI e beacon"
+    ],
+    "notes": "Gerador com opções anti-AV, anti-ETW e ofuscação ligadas na config de exemplo; beacon com detecção de ambiente e anti-debug."
+  },
+  "artefacts": [
+    {
+      "kind": "uri",
+      "value": "api/updates (uri_path do listener de exemplo)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-VIRGA"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "Chrome 96 em Windows 10 fixo na config de exemplo do gerador",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-VIRGA"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "modelo GGUF de cerca de 669 MB e bibliotecas llama ao lado do beacon",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-VIRGA"
+      ]
+    },
+    {
+      "kind": "http-hash",
+      "value": "http.html_hash 911008380 (Shodan)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    }
+  ],
+  "exposure_notes": "A GitGuardian achou seis serviços com o hash de corpo HTML do Virga, mas diz não haver fingerprint utilizável de forma confiável. Sem entrada no rastreador de exposição.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Beacon com LLM local que executa reconhecimento e descoberta no host sem operador.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-VIRGA",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Servidor C2 do operador; seis serviços com hash do painel vistos; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GITGUARDIAN-BEYOND-ARTEX",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto de pesquisa de C2 publicado com aviso legal; sem contexto de campanha.",
+    "technological": "Go, llama.cpp, go-memdb, React, MCP."
+  },
+  "ttps": [
+    {
+      "phase": "execution",
+      "text": "Comandos de shell gerados pelo modelo local no host (capacidade documentada).",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VIRGA"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Reconhecimento autônomo de sistema, usuários e rede pelo beacon (capacidade documentada).",
+      "attack": [
+        "T1082",
+        "T1033",
+        "T1016"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VIRGA"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Beacon HTTP(S) com AES-256-GCM, sleep e jitter.",
+      "attack": [
+        "T1071.001",
+        "T1573.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VIRGA"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador implanta beacon Virga com LLM local para pós-exploração com pouco tráfego de C2.",
+        "preconditions": "Acesso inicial ao host e espaço para o modelo.",
+        "impact": "Menos beaconing; o modelo pequeno limita a qualidade das decisões.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Detectar runtime de LLM não autorizado (DET-AI-002)",
+          "Bloquear leitura de GGUF por processos não aprovados (DET-AI-062)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Servidores MCP e API de admin acessíveis sem autenticação (afirmação da ThreatDefence).",
+        "stride": "S",
+        "mitigation": "Ligar só em loopback; firewall nas portas 8443, 8444 e 50012."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um endpoint roda um processo desconhecido que carrega um modelo GGUF e executa comandos de enumeração em sequência.",
+      "data_sources": [
+        "EDR (processo, arquivo, rede)"
+      ],
+      "logic": "Processo não aprovado lê arquivo .gguf de centenas de MB, carrega bibliotecas llama e gera rajadas de systeminfo, whoami ou uname, com HTTP periódico para o mesmo destino.",
+      "existing_detections": [
+        "DET-AI-002",
+        "DET-AI-062",
+        "DET-AI-053"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Aplicações legítimas com LLM local; checar assinatura e dono."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Virga não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; Sekoia, GitGuardian e ThreatDefence o listam sem uso em ataque.",
+      "source_ids": [
+        "SRC-GH-VIRGA",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Autenticação real das APIs de admin e MCP.",
+      "pir": "A porta 8443 e os servidores MCP exigem token por padrão?"
+    },
+    {
+      "gap": "Data do último commit.",
+      "pir": "O projeto ainda é mantido?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-VIRGA",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}
