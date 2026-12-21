@@ -11293,7 +11293,7 @@
           "extension_type": "new-sdo"
         }
       },
-      "description": "Requests or host artifacts carry the fingerprints an agentic pentest framework leaves while validating findings: user agents that name it, placeholder probe paths and files, a probe header, alg:none JWTs or OAuth callback probes on SSO routes, artifact names on disk, and servers calling webhook or DNS-log services to confirm a hit. Victim-confirmed ARTEX traits (Bitrise, 2026-11): the norma/0.4 web-fetch user agent, self-declared 'authorized pentest' or 'read-only research' user agents that often embed the target's name, and accounts, CI jobs, paths and resources named i<3-6 digits> plus probe, canary, certs or net. Published framework user agents (Elastic): artex-enrich/1.0, CyberStrikeAI-WebShell/1.0, HexStrike-HTTP-Framework/1.0, HexStrike-BrowserAgent/1.0. Intent-ID shapes (Wiz): ARTEX iNNNN up to six digits, often prefixed (pentest-i, artex-i); Cairn i001-style per project. ARTEX derivatives (offensive.agency, 2026-12-02): scopeweaver-selfupdate; pojun-selfupdate (Pojun otherwise sends a Chrome 131 Windows string from Go without sec-ch-ua headers); YCode-recon/0.3 and an X-YC-Junk header (YUELuo); FORANG-DirScan, FORANG/1.0 and forang-selfupdate. The maintained RuoJi6 line has picked a random browser user agent since 2026-11-23, so user-agent matching misses it; its consoles answer 401 with an X-Artex-Auth: basic response header. Other agents (tracker profiles, 2026-12-02): NeuroSploit signs requests with its name in the User-Agent and a dedicated header, switching to a browser User-Agent behind a WAF; T3MP3ST names itself in the User-Agent; CyberStrike modules send a literal User-Agent, an invented HTTP method, Host headers under poison.test and upload files named cs_<canary>. Strix, Cairn, AIDA, Z3r0 and REDCELL put no marker of their own in target traffic, so only behaviour finds them. Durability: the ARTEX Arsenal Kit (TOOL-ARTEX-ARSENAL-KIT, 2026-12) ships stealth and opsec profiles, a strip-fingerprints command and realistic browser user agents that remove these labels from an ARTEX install; a miss by this rule is not evidence that ARTEX was absent. Pair it with network-layer traits the kit itself lists as still observable (TLS/JA3, egress IP, request timing)."
+      "description": "Requests or host artifacts carry the fingerprints an agentic pentest framework leaves while validating findings: user agents that name it, placeholder probe paths and files, a probe header, alg:none JWTs or OAuth callback probes on SSO routes, artifact names on disk, and servers calling webhook or DNS-log services to confirm a hit. Victim-confirmed ARTEX traits (Bitrise, 2026-11): the norma/0.4 web-fetch user agent, self-declared 'authorized pentest' or 'read-only research' user agents that often embed the target's name, and accounts, CI jobs, paths and resources named i<3-6 digits> plus probe, canary, certs or net. Published framework user agents (Elastic): artex-enrich/1.0, CyberStrikeAI-WebShell/1.0, HexStrike-HTTP-Framework/1.0, HexStrike-BrowserAgent/1.0. Intent-ID shapes (Wiz): ARTEX iNNNN up to six digits, often prefixed (pentest-i, artex-i); Cairn i001-style per project. ARTEX derivatives (offensive.agency, 2026-12-02): scopeweaver-selfupdate; pojun-selfupdate (Pojun otherwise sends a Chrome 131 Windows string from Go without sec-ch-ua headers); YCode-recon/0.3 and an X-YC-Junk header (YUELuo); FORANG-DirScan, FORANG/1.0 and forang-selfupdate. The maintained RuoJi6 line has picked a random browser user agent since 2026-11-23, so user-agent matching misses it; its consoles answer 401 with an X-Artex-Auth: basic response header. Other agents (tracker profiles, 2026-12-02): NeuroSploit signs requests with its name in the User-Agent and a dedicated header, switching to a browser User-Agent behind a WAF; T3MP3ST names itself in the User-Agent; CyberStrike modules send a literal User-Agent, an invented HTTP method, Host headers under poison.test and upload files named cs_<canary>. Strix, Cairn, AIDA, Z3r0 and REDCELL put no marker of their own in target traffic, so only behaviour finds them. Durability: the ARTEX Arsenal Kit (TOOL-ARTEX-ARSENAL-KIT, 2026-12) ships stealth and opsec profiles and a strip-fingerprints command that delete ARTEX's opt-in ARTEX-Assessment label from config.json, and its tools send one pinned Chrome 131 on Windows user agent instead of the curl, httpx, nuclei, ffuf and sqlmap defaults; a miss by this rule is not evidence that ARTEX was absent. The files read do not touch intent-ID naming (iNNNN, _i<n>_probe), so those traits should last longer. Pair the rule with what the kit itself lists as still observable: TLS (JA3/JA4) and TCP/IP stack, egress IP, timing and browser fingerprint, for example that Chrome 131 string arriving without sec-ch-ua headers from a non-browser TLS stack."
     },
     {
       "type": "x-llminjection-detection",
@@ -11369,7 +11369,7 @@
           "extension_type": "new-sdo"
         }
       },
-      "description": "A host listens with an agentic offensive framework console, or runs a container image known to be a backdoored build of one, inside the estate: an unsanctioned offensive runtime or an implant."
+      "description": "A host listens with an agentic offensive framework console, or runs a container image known to be a backdoored build of one, inside the estate: an unsanctioned offensive runtime or an implant. Context (2026-12): the ARTEX Arsenal Kit adds an MCP stdio bridge to Sliver, AdaptixC2, Cobalt Strike and generic HTTP C2 and a redirector that listens by default on 8790 (relay 8791), so an ARTEX console found inside the estate can be one hop from a C2 teamserver."
     },
     {
       "type": "x-llminjection-detection",
@@ -30435,6 +30435,32 @@
       "x_llminjection_grade": "A"
     },
     {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--f3694a82-d39a-52af-850c-1a4a9db15853",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "JoasASantos/artex-arsenal-kit repository files beyond the README (kit v1.2.0): SECURITY.md, manifest.json, rules/arsenal-intercept-rules.json, presets/env/{balanced,stealth,lab,opsec}.env, mcps/presets.json, docs/OPSEC-DECOYS.md, docs/STEALTH.md, docs/REDIRECTOR.md, docs/BEST_PRACTICES.md, redirector/README.md, c2/README.md, skills/decoy-honeypot-detection/SKILL.md and its three references (artexpot.md, honeypot-patterns.md, opsec-response.md), custom-tools/decoy_detect.json (metadata) and scripts/artex_kit.py (validate, audit and install paths)",
+      "x_llminjection_id": "SRC-GH-ARTEX-ARSENAL-KIT-FILES",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub (JoasASantos/artex-arsenal-kit)",
+          "url": "https://github.com/JoasASantos/artex-arsenal-kit",
+          "external_id": "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
       "type": "vulnerability",
       "spec_version": "2.1",
       "id": "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
@@ -37653,7 +37679,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Drop-in expansion pack for ARTEX that installs without forking the core: 29 skills (web and API, internal network and Active Directory, cloud, mobile, reverse engineering, exploit development, CVE research, post-exploitation, AI red teaming, C2 and redirector operations, decoy detection), 29 stdlib Python tools, 12 MCP presets created disabled (the README heading says 10), adapters for Sliver, AdaptixC2 and Cobalt Strike plus a generic HTTP bridge naming Mythic, Havoc and Metasploit, a scoped redirector with a reverse-tunnel relay mode, six '[arsenal]' intercept rules that ask or deny on risky actions, JSONL audit ledgers and four environment profiles (balanced, stealth, lab, opsec). The stealth and opsec profiles, a strip-fingerprints command, realistic browser user agents and pacing settings remove the self-declared labels that ARTEX-family detections rely on; the README lists TLS/JA3, egress IP, timing and browser fingerprints as still observable. The README states it is for authorized engagements and does not bypass ARTEX scope, target-gate or approval controls. No evidence of malicious use was found in the sources consulted (2026-12-21). It matters to defenders because it pairs an agentic pentest framework with commercial and open-source C2 and makes fingerprint-based detection of ARTEX less durable."
+      "description": "Drop-in expansion pack for ARTEX that installs without forking the core: 29 skills (web and API, internal network and Active Directory, cloud, mobile, reverse engineering, exploit development, CVE research, post-exploitation, AI red teaming, C2 and redirector operations, decoy detection), 29 stdlib Python tools, 12 MCP presets, all created disabled (manifest and preset file both count 12; a README heading says 10), adapters for Sliver, AdaptixC2 and Cobalt Strike plus a generic HTTP bridge naming Mythic, Havoc and Metasploit, a scoped redirector with a reverse-tunnel relay mode, six '[arsenal]' intercept rules (five ask with a 30-minute timeout that falls to deny, one hard deny on reading the server's own keys) on third-party code download, git clone, package install, remote content piped to a shell and decoy artifact execution, JSONL audit ledgers and four environment profiles (balanced, stealth, lab, opsec). The stealth and opsec profiles and a strip-fingerprints command remove ARTEX's opt-in ARTEX-Assessment user-agent label, turn off the update check, pin one Chrome 131 on Windows user agent for requests and tools and slow the pacing; they do not claim to remove intent-ID or probe-path naming; the README lists TLS/JA3, egress IP, timing and browser fingerprints as still observable. The README states it is for authorized engagements and does not bypass ARTEX scope, target-gate or approval controls. No evidence of malicious use was found in the sources consulted (2026-12-21). A decoy-detection skill and tool teach the agent to spot ArtexPot-style traps and canaries, so those default designs are known to attackers. It matters to defenders because it pairs an agentic pentest framework with commercial and open-source C2 and makes fingerprint-based detection of ARTEX less durable."
     },
     {
       "type": "relationship",
@@ -76748,9 +76774,30 @@
       ],
       "relationship_type": "sourced-by",
       "source_ref": "tool--7949d1ba-1bab-55ef-ad61-20914dd7f72f",
-      "target_ref": "x-llminjection-source--96541a6f-0185-5337-9dd4-d45b80d9c4ea",
+      "target_ref": "x-llminjection-source--f3694a82-d39a-52af-850c-1a4a9db15853",
       "confidence": 85,
       "x_llminjection_id": "AUTO-SRC-1862",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--eb79122e-aa31-512b-a40d-355712d138aa",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--7949d1ba-1bab-55ef-ad61-20914dd7f72f",
+      "target_ref": "x-llminjection-source--96541a6f-0185-5337-9dd4-d45b80d9c4ea",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC-1863",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -88412,6 +88459,7 @@
         "x-llminjection-source--1b0e5633-7a31-5b83-bbb1-99921c37e61d",
         "x-llminjection-source--0037b97f-e95f-5f17-9354-b870be1425d4",
         "x-llminjection-source--12309f08-1fcc-528b-a286-018376056f0b",
+        "x-llminjection-source--f3694a82-d39a-52af-850c-1a4a9db15853",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -90533,6 +90581,7 @@
         "relationship--78baf99b-e131-54cd-a850-eac7e0dd9b50",
         "relationship--b726739e-9ab9-5bac-8e69-f06f04356711",
         "relationship--37a4d999-d266-5bd3-bb58-1265057586b8",
+        "relationship--eb79122e-aa31-512b-a40d-355712d138aa",
         "relationship--2b278171-5d09-5fc6-9006-3bef0770568c",
         "relationship--b33cd07e-a518-52ca-b1ce-907af867697b",
         "relationship--9ac73d1e-9d13-5a2b-8cf9-ed6bf54bdc5a",

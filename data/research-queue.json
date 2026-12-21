@@ -19979,6 +19979,107 @@
       },
       "original_read": false,
       "brazil_latam_reason": "Official CERT or authority of PA."
+    },
+    {
+      "id": "RQ-ARSENAL-20261221-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "c2-operations and stealth-fingerprint-control skill references not read",
+      "url": "https://github.com/JoasASantos/artex-arsenal-kit/tree/main/skills/c2-operations",
+      "published": null,
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "TOOL-ARTEX-ARSENAL-KIT"
+      ],
+      "summary": "The two operator skills that describe C2 and fingerprint tradecraft were not read. Read only to confirm defender-relevant traits (default listener choices, sleep/jitter guidance, user-agent overrides per tool); do not import operational detail.",
+      "identifiers": [
+        "c2-operations",
+        "stealth-fingerprint-control"
+      ],
+      "review": {
+        "decision": "not promoted: original not read",
+        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-ARSENAL-20261221-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Redirector scope and fail-closed checks in redirector/core.py not verified in code",
+      "url": "https://github.com/JoasASantos/artex-arsenal-kit/blob/main/redirector/core.py",
+      "published": null,
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "TOOL-ARTEX-ARSENAL-KIT"
+      ],
+      "summary": "The README says the redirector enforces scope_domains, scope_cidrs and allow_private on http, tcp, dns and on targets extracted from exec, refuses to start without a token and checks redirects hop by hop. Only the documentation was read; the claim is unverified in code.",
+      "identifiers": [
+        "redirector",
+        "scope_cidrs",
+        "allow_private"
+      ],
+      "review": {
+        "decision": "not promoted: original not read",
+        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-ARSENAL-20261221-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Custom tool bodies not read: confirm the HTTP stack behind the pinned Chrome user agent",
+      "url": "https://github.com/JoasASantos/artex-arsenal-kit/tree/main/custom-tools",
+      "published": null,
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "TOOL-ARTEX-ARSENAL-KIT"
+      ],
+      "summary": "Only decoy_detect.json metadata was read. The README says the tools are pure-stdlib Python with a realistic Chrome user agent; that the TLS fingerprint is Python's (a UA/TLS mismatch defenders can hunt) is an inference until the tool bodies are read.",
+      "identifiers": [
+        "custom-tools",
+        "User-Agent",
+        "JA4"
+      ],
+      "review": {
+        "decision": "not promoted: original not read",
+        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-ARSENAL-20261221-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Skill third-party-code-review named by the [arsenal] rule messages is not among the kit's 29 skills",
+      "url": "https://github.com/JoasASantos/artex-arsenal-kit",
+      "published": null,
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "TOOL-ARTEX-ARSENAL-KIT"
+      ],
+      "summary": "Three [arsenal] rule messages send the agent to a skill called third-party-code-review, which the kit README does not list. It may be an ARTEX built-in; check the BaaRai/ARTEX skills directory before citing it.",
+      "identifiers": [
+        "third-party-code-review"
+      ],
+      "review": {
+        "decision": "not promoted: original not read",
+        "notes": "Follow-up of the ARTEX Arsenal Kit read of 2026-12-21 (SRC-GH-ARTEX-ARSENAL-KIT-FILES). Nothing in data/ depends on this item."
+      },
+      "original_read": false
     }
   ]
 }

@@ -79,7 +79,7 @@ Contagens de `data/stats.json` em 2026-12-21. Confiança na escala ICD 203; "obs
 | Incidentes | 153 | 22 | 128 | 3 | 57 | 131 |
 | Relações no grafo | 932 | 48 | 871 | 13 | 238 | 851 |
 
-**Fontes:** 712. Confiabilidade A 298, B 292, C 82, D 40; credibilidade 1 70, 2 542, 3 94, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 81 (N0 52, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 139 casos distintos. **Dossiês de ferramenta:** 41. **IOCs:** 172.
+**Fontes:** 713. Confiabilidade A 298, B 292, C 83, D 40; credibilidade 1 70, 2 542, 3 95, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 81 (N0 52, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 139 casos distintos. **Dossiês de ferramenta:** 41. **IOCs:** 172.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes

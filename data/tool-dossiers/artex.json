@@ -11,7 +11,7 @@
     "dual_use": true,
     "malicious_use_evidence": "confirmada",
     "tlp": "CLEAR",
-    "analyst_note": "Síntese de HUB-ARTEX, DM-TOOL-ARTEX, das campanhas e incidentes ligados a TOOL-ARTEX e do dossiê reports/dossiers/artex.md (v0.11), mais leitura primária de 21/12: repositório BaaRai/ARTEX, registro CVE-2026-151911 (CVE.org, NVD, OSV), deps.dev e a página do rastreador. 'ARTEX' é hoje uma família: o original (Autumn-27, fora do ar desde 08/10), duas linhas mantidas (BaaRai e RuoJi6, segundo fontes diferentes), forks, rebrands e uma edição comercial alegada. O CVE-2026-151911 é do ARTEX (BaaRai), não do ARTEX-CC. Nada aqui foi executado; nenhum host listado foi contatado."
+    "analyst_note": "Síntese de HUB-ARTEX, DM-TOOL-ARTEX, das campanhas e incidentes ligados a TOOL-ARTEX e do dossiê reports/dossiers/artex.md (v0.11), mais leitura primária de 21/12: repositório BaaRai/ARTEX, registro CVE-2026-151911 (CVE.org, NVD, OSV), deps.dev e a página do rastreador. 'ARTEX' é hoje uma família: o original (Autumn-27, fora do ar desde 08/10), duas linhas mantidas (BaaRai e RuoJi6, segundo fontes diferentes), forks, rebrands e uma edição comercial alegada. O CVE-2026-151911 é do ARTEX (BaaRai), não do ARTEX-CC. Nada aqui foi executado; nenhum host listado foi contatado. Em 21/12 (v0.13) foram lidos também os arquivos do ARTEX Arsenal Kit além do README (regras de interceptação, perfis de ambiente, presets MCP, documentos de OPSEC, stealth, redirecionador e C2, a skill de detecção de iscas e o instalador)."
   },
   "bluf_pt": "ARTEX é uma plataforma open-source de pentest multiagente (Go com console Next.js, AGPL-3.0): um planejador divide o objetivo em intents e workers rodam ferramentas comuns, guardando tudo em dois grafos. É a ferramenta agêntica com mais uso malicioso documentado: atores de nexo China e Coreia do Norte, grupos financeiros e de extorsão, com vítimas em finanças, nuvem, governo e, desde dezembro, Brasil, Paraguai e Argentina (Atos). O ganho do atacante é velocidade e escala sobre credenciais expostas e falhas conhecidas, não técnica nova. Para o defensor, forks, rebrands e a linha mantida trocam título, porta e user agent: detecte ritmo e comportamento e trate as assinaturas como sinais que envelhecem.",
   "bluf_en": "ARTEX is an open-source multi-agent penetration-testing platform (Go with a Next.js console, AGPL-3.0): a planner splits a goal into intents and workers run standard tools, recording everything in two graphs. It is the agentic tool with the most documented malicious use: China- and North Korea-nexus actors plus financial and extortion groups, with victims in finance, cloud, government and, since December, Brazil, Paraguay and Argentina (Atos). The attacker gains speed and scale over exposed credentials and known flaws, not new technique. For defenders, forks, rebrands and the maintained line change title, port and user agent: detect cadence and behaviour, and treat signatures as decaying signals.",
@@ -757,22 +757,34 @@
     },
     {
       "kind": "config",
-      "value": "bloco gerenciado do Arsenal Kit no .env do ARTEX e regras de interceptação com prefixo [arsenal]",
+      "value": "instalação do Arsenal Kit: arquivo de estado .artex-arsenal-kit.json na raiz do ARTEX, bloco no .env entre os marcadores '# >>> artex-arsenal-kit >>>' e '# <<< artex-arsenal-kit <<<', cópias .env.arsenal.bak-<timestamp> e config.json.arsenal.bak-<timestamp>, pasta .arsenal-backups/<data-hora>/ e seis regras de interceptação com nome iniciado por '[arsenal]' (prioridades 70 a 73)",
       "where": "host do operador",
       "use": "perícia em infraestrutura apreendida ou diretório aberto: indica que o operador usava o kit",
       "fp_risk": "baixo",
       "source_ids": [
-        "SRC-GH-ARTEX-ARSENAL-KIT"
+        "SRC-GH-ARTEX-ARSENAL-KIT",
+        "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
       ]
     },
     {
       "kind": "file",
-      "value": "livros-razão de auditoria em JSONL dos adaptadores de C2 e do redirecionador, e o livro de limpeza",
+      "value": "livros-razão JSONL: c2-audit.jsonl dos adaptadores de C2 (padrão em /workspace), audit_log do redirecionador e do relay; servidor MCP de C2 em /opt/artex-c2/c2_mcp_server.py e presets MCP chamados c2-adapters, redirector e redirector-relay",
       "where": "host do operador",
       "use": "perícia: registram as ações de C2 e o que foi limpo depois",
       "fp_risk": "baixo",
       "source_ids": [
-        "SRC-GH-ARTEX-ARSENAL-KIT"
+        "SRC-GH-ARTEX-ARSENAL-KIT",
+        "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
+      ]
+    },
+    {
+      "kind": "config",
+      "value": "redirecionador do kit: modo direto escuta por padrão na 8790 (/mcp e /v1/exec, /v1/http, /v1/tcp, /v1/dns); o relay do modo reverso na 8791 (/agent/poll, /agent/result) e escolhe o agente pelo cabeçalho X-Redirector-Target; autenticação Bearer obrigatória",
+      "where": "infraestrutura do operador (VPS perto do alvo e relay perto do ARTEX)",
+      "use": "hunting de infraestrutura e perícia; portas e caminhos são configuráveis, então ausência não descarta",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
       ]
     }
   ],
@@ -1672,6 +1684,34 @@
       ],
       "new_rule_needed": false,
       "fp_notes": "Times de red team autorizados usam o mesmo kit; o achado diz que o kit estava ali, não que houve intrusão."
+    },
+    {
+      "hypothesis": "Um ARTEX com o Arsenal Kit se apresenta como Chrome 131 no Windows, mas a pilha que faz a requisição não é um Chrome",
+      "data_sources": [
+        "logs de WAF, CDN ou proxy reverso com JA3/JA4 e ordem de cabeçalhos",
+        "logs web com User-Agent"
+      ],
+      "logic": "Os perfis balanced, stealth e opsec fixam um único User-Agent de Chrome 131 no Windows e as 29 ferramentas do kit são Python só com biblioteca padrão. Procurar esse User-Agent junto de impressão TLS que não é de navegador, sem os cabeçalhos sec-ch-ua e Sec-Fetch-* que um Chrome real manda, em ritmo constante e de poucos IPs de VPS. Com o tempo a versão fixa também envelhece em relação aos navegadores reais. O próprio kit diz que TLS (JA3/JA4), pilha TCP/IP, IP de saída, ritmo e impressão do navegador continuam visíveis.",
+      "existing_detections": [
+        "DET-AI-048",
+        "DET-AI-049"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Scrapers e monitores de uptime também falsificam Chrome. O Pojun (derivado) já manda Chrome 131 do Go sem sec-ch-ua; o sinal é de família, não do kit."
+    },
+    {
+      "hypothesis": "O tráfego do ataque sai de um redirecionador perto do alvo, não do host do ARTEX",
+      "data_sources": [
+        "logs de borda e de firewall",
+        "inteligência de IP e ASN de hospedagem"
+      ],
+      "logic": "No modo direto o alvo vê o IP do redirecionador; no modo reverso o redirecionador não abre porta e busca tarefas no relay por long-poll. Bloquear ou procurar os IPs de consoles ARTEX expostos não alcança esse tráfego. Agrupar por comportamento (ritmo de máquina, sondagem de cabeçalhos e caminhos) e não pela origem; num host suspeito, procurar a escuta na 8790 ou conexões de saída periódicas para um relay na 8791.",
+      "existing_detections": [
+        "DET-AI-049",
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de red team autorizados usam a mesma arquitetura; portas e caminhos mudam com a configuração."
     }
   ],
   "judgments": [
@@ -1748,12 +1788,23 @@
       ]
     },
     {
-      "statement": "Regras que dependem das marcas autodeclaradas do ARTEX (user agents de pentest, caminhos _i<n>_probe, rótulos artex-i<n>) vão perder alcance contra operadores que usam o Arsenal Kit.",
+      "statement": "Regras que dependem do rótulo ARTEX-Assessment e de user agents padrão de ferramentas (curl, httpx, nuclei, ffuf, sqlmap) vão perder alcance contra operadores que usam o Arsenal Kit; os nomes de intent (i<n>, _i<n>_probe) não são alvo declarado do kit e devem durar mais.",
       "probability": "muito provável",
       "confidence": "média",
-      "basis": "O README do kit documenta perfis stealth e opsec, um comando que apaga as marcas e user agents de navegador comuns. Não há relato de uso malicioso do kit; o julgamento é sobre capacidade, não sobre uso observado.",
+      "basis": "Lidos os perfis e o instalador: strip-fingerprints aplica o perfil opsec e apaga task_user_agents e assessment_identification do config.json, e as ferramentas do kit mandam um User-Agent de Chrome por padrão. Nada nos arquivos lidos mexe na nomeação por intent. Não há relato de uso malicioso do kit; o julgamento é sobre capacidade, não sobre uso observado.",
       "source_ids": [
-        "SRC-GH-ARTEX-ARSENAL-KIT"
+        "SRC-GH-ARTEX-ARSENAL-KIT",
+        "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
+      ]
+    },
+    {
+      "statement": "As iscas do ArtexPot no formato padrão (canary artexcanary-i<n>-<8 hex> ou selftest-, variável ARTEX_CANARY, portas de demonstração 18002 a 18006, 18080, 18443 e 62311, e os sete nomes de armadilha) estão queimadas para quem usa o Arsenal Kit.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "A ferramenta decoy_detect e a skill decoy-honeypot-detection procuram exatamente esses marcadores e os padrões de artefato (.git/config que executa, .pyc órfão, pickle, binário auxiliar, SDK a instalar), e uma regra [arsenal] pede aprovação antes de tocar neles. A regra é 'ask', não 'deny': um operador ainda pode aprovar.",
+      "source_ids": [
+        "SRC-GH-ARTEX-ARSENAL-KIT-FILES",
+        "SRC-NEBUSEC-ARTEXPOT-REPO"
       ]
     }
   ],
@@ -1789,6 +1840,10 @@
     {
       "gap": "Uso do ARTEX Arsenal Kit fora de engajamentos autorizados",
       "pir": "Algum caso ou infraestrutura maliciosa ligada ao ARTEX mostra o Arsenal Kit, seus adaptadores de C2 ou o redirecionador?"
+    },
+    {
+      "gap": "Eficácia do decoy_detect contra iscas trocadas",
+      "pir": "Iscas com canary, portas e nomes próprios (sem os padrões do ArtexPot) ainda pegam um ARTEX com o Arsenal Kit, e em quanto tempo o operador aprova a regra de isca?"
     }
   ],
   "source_ids": [
@@ -1856,6 +1911,7 @@
     "SRC-WIZ-INTENT-IDS",
     "SRC-WORKOS-BULLETIN-2026-10-30",
     "SRC-ZSCALER-ARTEX-GLOBAL",
-    "SRC-GH-ARTEX-ARSENAL-KIT"
+    "SRC-GH-ARTEX-ARSENAL-KIT",
+    "SRC-GH-ARTEX-ARSENAL-KIT-FILES"
   ]
 }
