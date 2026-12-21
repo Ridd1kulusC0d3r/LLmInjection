@@ -64,11 +64,14 @@ def page(title: str, body: str, path: str, desc: str) -> str:
         ("index.html", "Índice"), ("hub.html", "Ferramentas ofensivas"), ("exposure.html", "Exposição"), ("dossiers.html", "Dossiês"),
         ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"), ("radar.html", "Radar de fontes"),
         ("analysis.html", "PIRs, ACH, Diamond"), ("actors-by-country.html", "Atores por país"), ("method.html", "Método e confiança"),
-        ("release-notes.html", "Notas de versão"), ("../", "Explorer interativo")])
+        ("release-notes.html", "Notas de versão"), ("e/index.html", "Páginas por entidade"), ("en/index.html", "English"), ("../", "Explorer interativo")])
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · LLMInjection</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{SITE}static/{path}"><style>{CSS}</style></head>
+<link rel="canonical" href="{SITE}static/{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="LLMInjection">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}static/{path}">
+<meta property="og:image" content="{SITE}assets/brand/icon-512.png"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary">
+<style>{CSS}</style></head>
 <body><main><nav class="top">{nav}</nav>
 <p class="mut">Versão estática, gerada a partir de <a href="{REPO}data/">data/</a> em cada build. Não precisa de JavaScript.
 Cada ID de fonte leva ao aviso ou relatório original; a nota entre parênteses é o grau da fonte (A a D).</p>

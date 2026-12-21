@@ -42,13 +42,14 @@ const conf=c=>c?`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" 
    Everything else is fetched the first time a page that uses it opens (see LAZY and VIEW_NEEDS). */
 async function load(){
   const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [g,l,d,sm]=await Promise.all([fetch("graph-site.json").then(r=>r.ok?r.json():fetch("graph.json").then(x=>x.json())).then(unpackGraph),fetch("landscape.json").then(r=>r.json()),opt("intelligence-diff.json"),opt("explorer-summary.json")]);
-  Object.assign(state,{graph:g,landscape:l,diff:d,sum:sm});
+  /* Home shows only what changed in the latest diff; the summary carries those IDs, so the full intelligence-diff.json is not fetched */
+  const [g,l,sm]=await Promise.all([fetch("graph-site.json").then(r=>r.ok?r.json():fetch("graph.json").then(x=>x.json())).then(unpackGraph),fetch("landscape.json").then(r=>r.json()),opt("explorer-summary.json")]);
+  Object.assign(state,{graph:g,landscape:l,diff:sm?.changes||null,sum:sm});
   await setLang(detectLang(),{persist:false});
-  initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
+  filtersFromHash(new URLSearchParams(location.hash.slice(1)));initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }
-/* graph-site.json leaves out node.data.id/type/name where they repeat the node itself; put them back. */
-function unpackGraph(g){if(g&&g.packed)for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}return g}
+/* graph-site.json leaves out node.data.id/type/name where they repeat the node itself and sends edges as rows; put them back. */
+function unpackGraph(g){if(g&&g.packed){for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}if(g.edge_cols){const c=g.edge_cols;g.edges=g.edges.map(r=>{const e={};c.forEach((k,i)=>{if(r[i]!==null)e[k]=r[i]});return e});delete g.edge_cols}}return g}
 /* ---------- lazy data: one fetch per file, shared by every page that needs it */
 const LAZY={
   eco:["ecosystem.json",d=>{state.eco=Array.isArray(d)?d:[];fillEcoFilters()}],
@@ -66,10 +67,18 @@ const LAZY={
   releases:["release-notes-view.json",d=>{EX.releases=d}],
   countries:["geo-view.json",d=>{EX.countries=d}],
   whatsnew:["whats-new.json",d=>{EX.whatsnew=d}],
-  search:["search-index.json",d=>{EX.search=d}]
+  search:["search-index.json",d=>{EX.search=d}],
+  /* page code loaded on first use, so the home page does not pay for it */
+  js_rep:["reportview.js",()=>{}],
+  js_p1:["entity.js",()=>{}],
+  xref:["entity-xref.json",d=>{state.xref=d||{}}],
+  quality:["quality.json",d=>{state.quality=d}],
+  preds:["predictions.json",d=>{state.preds=d}],
+  calib:["calibration.json",d=>{state.calib=d}]
 };
+const loadScript=u=>new Promise(res=>{const s=document.createElement("script");s.src=u;s.onload=()=>res(true);s.onerror=()=>res(null);document.head.appendChild(s)});
 const loaded={},done=new Set();
-function need(keys){return Promise.all(keys.map(k=>loaded[k]||(loaded[k]=fetch(LAZY[k][0]).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LAZY[k][1](d);done.add(k);return d}))))}
+function need(keys){return Promise.all(keys.map(k=>loaded[k]||(loaded[k]=(LAZY[k][0].endsWith(".js")?loadScript(LAZY[k][0]):fetch(LAZY[k][0]).then(r=>r.ok?r.json():null).catch(()=>null)).then(d=>{LAZY[k][1](d);done.add(k);return d}))))}
 const have=keys=>keys.every(k=>done.has(k));
 function visibleNodes(){
   const q=norm(state.search);
@@ -86,7 +95,8 @@ function fillSelect(sel,allKey,values,labelFn,current){
 const byLabel=fn=>(a,b)=>fn(a).localeCompare(fn(b),I18N.locale);
 function buildFilters(){
   fillSelect($("#typeFilter"),"filter.type.all",[...new Set(state.graph.nodes.map(n=>n.type))].sort(byLabel(typeLabel)),typeLabel,state.type);
-  fillSelect($("#regionFilter"),"filter.region.any",[...new Set(state.graph.nodes.flatMap(n=>n.data.regions||[]))].sort(),x=>x,state.region);
+  {const rl=x=>/^[A-Z]{2}$/.test(x)&&typeof ccName==="function"?`${ccName(x)} (${x})`:tOr("region."+x,x);
+    fillSelect($("#regionFilter"),"filter.region.any",[...new Set(state.graph.nodes.flatMap(n=>n.data.regions||[]))].sort(byLabel(rl)),rl,state.region)}
   const present=new Set(state.graph.nodes.map(n=>n.data.confidence).filter(Boolean));
   CONF_ORDER=CONF_ALL.filter(c=>present.has(c));
   fillSelect($("#confidenceFilter"),"filter.conf.any",CONF_ORDER,confLabel,state.confidence);
@@ -122,11 +132,14 @@ function initControls(){
   $("#closeDrawer").onclick=closeDrawer;
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&$("#drawer").classList.contains("open"))closeDrawer();
+    if(e.key==="Escape"&&!$("#navMenu")?.hidden){toggleNavMenu(false);$("#navMenuBtn")?.focus()}
     if(e.key==="Tab"&&$("#drawer").classList.contains("open")&&$("#drawer").contains(document.activeElement))trapFocus(e);
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-filter]")){e.preventDefault();applyFilter(e.target.dataset.filter);return}
     if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("[data-id]:not(a):not(button)")){e.preventDefault();openNode(e.target.dataset.id)}
   });
-  document.addEventListener("click",e=>{const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
+  document.addEventListener("click",e=>{if(e.target.closest("#navMenuBtn")){toggleNavMenu();return}
+    const pg=e.target.closest("[data-pg]");if(pg){const [k,v]=pg.dataset.pg.split(":");patchHash({[k]:+v?v:null});PAGERS[k]?.();return}
+    const fc=e.target.closest("[data-facet]");if(fc){const [k,v]=fc.dataset.facet.split(":");state[k]=state[k]===v?"":v;patchHash({sp:null});renderAll();return}const nm=e.target.closest("[data-nm]");if(nm){e.preventDefault();showTab(nm.dataset.nm,true);return}const mx=e.target.closest("[data-mx]");if(mx){openMetric(mx.dataset.mx);return}const f=e.target.closest("[data-filter]");if(f){applyFilter(f.dataset.filter);return}
     const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
     if(e.target.closest(".rlink,.rlink-inline,a.out,a[data-nav]"))return;   /* external links and in-page navigation never open the drawer */
     const el=e.target.closest("[data-id]");if(el&&!el.closest("svg")){if(e.target.closest("a[href]"))e.preventDefault();openNode(el.dataset.id)}});
@@ -148,8 +161,17 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* ---------- tabs, hash, keyboard */
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
-const TAB_GROUPS={news:["news","whatsnew","radar"],landscape:["landscape","trends","countries"],hub:["dossiers","hub","exposure","integrations"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],reports:["reports","pirs","ach","diamond"],ecosystem:["ecosystem","sources","method","releases","languages"]};
-const groupOf=name=>Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
+/* seven top-level groups; every older #tab= value is still a page and lands in its group */
+const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","graph","compare"],ecosystem:["ecosystem","sources","quality","method","glossary","releases","languages"]};
+const GROUP_LABEL={overview:"tab.overview",news:"tab.news",hub:"grp.threats",ttps:"grp.techniques",hunting:"grp.defend",reports:"grp.analysis",ecosystem:"tabgrp.reference"};
+/* phone: the tab row becomes a menu, so nothing scrolls sideways */
+function renderNavMenu(){
+  const box=$("#navMenu");if(!box)return;
+  box.innerHTML=Object.keys(GROUP_LABEL).map(g=>`<div class="nm-g"><div class="nm-h">${esc(t(GROUP_LABEL[g]))}</div>${(TAB_GROUPS[g]||[g]).filter(p=>document.getElementById(p)).map(p=>`<a href="#tab=${p}" data-nm="${p}"${p===curPage?' aria-current="page"':""}>${esc(t("tab."+p))}</a>`).join("")}</div>`).join("");
+  const cur=$("#navMenuCur");if(cur)cur.textContent=t("tab."+curPage);
+}
+function toggleNavMenu(open){const b=$("#navMenuBtn"),m=$("#navMenu");if(!b||!m)return;open=open??m.hidden;if(open)renderNavMenu();m.hidden=!open;b.setAttribute("aria-expanded",open)}
+const groupOf=name=>name==="entity"?"hub":Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
 let curPage="overview";
 function renderSubnav(){
   const nav=$("#subnav");if(!nav)return;const grp=groupOf(curPage),pages=TAB_GROUPS[grp];
@@ -162,7 +184,7 @@ function showTab(name,push){
   curPage=name;document.body.classList.toggle("home",name==="overview");
   document.querySelectorAll(".tab").forEach(x=>{const on=x===tab;x.classList.toggle("active",on);x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===name));
-  tab.setAttribute("aria-controls",name);renderSubnav();
+  tab.setAttribute("aria-controls",name);renderSubnav();toggleNavMenu(false);{const cur=$("#navMenuCur");if(cur)cur.textContent=t("tab."+name)}
   {const bar=tab.parentElement;if(bar&&bar.scrollWidth>bar.clientWidth){const l=tab.offsetLeft-bar.offsetLeft,r=l+tab.offsetWidth;if(l<bar.scrollLeft)bar.scrollLeft=l-24;else if(r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=r-bar.clientWidth+24}}
   if(push)patchHash({tab:name});
   if(dirty.has(name)||name==="integrations")renderView(name);
@@ -185,6 +207,7 @@ function applyHash(){
   const p=new URLSearchParams(location.hash.slice(1));
   const l=p.get("lang");if(l&&l!==I18N.lang&&LANGS.some(x=>x.code===l)){switchLang(l);return}
   applyCoverageHash(p);
+  if(filtersFromHash(p)&&state.graph)renderAll();
   if(p.has("focus")||G.focus){const f=p.get("focus")||null;if(f!==G.focus){G.focus=f;G.view=null;renderGraph();if(f)requestAnimationFrame(()=>graphSelect(f))}}
   if(p.has("pick")||G.pick.length){const k=(p.get("pick")||"").split(",").filter(Boolean);if(k.join()!==G.pick.join()){G.pick=k;renderPick()}}
   if(p.has("tlf")||state.tlf){const x=p.get("tlf")||"";if(x!==(state.tlf||"")){state.tlf=x;invalidate("timeline")}}
@@ -193,21 +216,24 @@ function applyHash(){
   if(p.get("fam")&&p.get("fam")!==SP.hubSel){SP.hubSel=p.get("fam");invalidate("hub")}
   if(p.get("report")&&p.get("report")!==SP.report){SP.report=p.get("report");invalidate("reports")}
   if(typeof applyExploreHash==="function")applyExploreHash(p);
-  if(p.get("tab"))showTab(p.get("tab"),false);
+  if(p.get("entity")&&p.get("entity")!==state.entity){state.entity=p.get("entity");dirty.add("entity")}
+  if(["compare","predictions"].includes(p.get("tab")))dirty.add(p.get("tab"));
+  if(p.get("tab"))showTab(p.get("tab"),false);else if(p.get("entity"))showTab("entity",false);
   if(!p.get("node")&&$("#drawer").classList.contains("open"))closeDrawer();
   if(p.get("node")){const tb=nodeTab(p.get("node"));if(tb&&!p.get("tab"))showTab(tb,false);openNode(p.get("node"),false)}
 }
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
-  reports:["reports","sub"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
-  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[]};
+  reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
+  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
   hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
   news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
-  diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases()};
+  diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
+  entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),glossary:()=>renderGlossary(),predictions:()=>renderPredictions()};
 const dirty=new Set(Object.keys(VIEW_RENDER));
 function renderView(name){
   const fn=VIEW_RENDER[name];if(!fn)return;const deps=VIEW_NEEDS[name]||[];
@@ -237,12 +263,54 @@ function exportCsv(kind){
 }
 
 /* ---------- renderers */
+/* headline counts: the big number is the total from data/stats.json (the graph is the fallback); beneath it a thin bar
+   splits the records by ICD 203 confidence (sources by Admiralty reliability). With a confidence, evidence or region filter
+   on, the big number becomes the filtered count and the total fades beside it. Segments open the matching records. */
+const MX=[["actors","actor"],["campaigns","campaign"],["incidents","incident"],["vulnerabilities","vulnerability"],["techniques","technique"],["sources","source"]];
+const MX_SHADE={confirmed:1,high:1,moderate:.45,medium:.45,low:.2,unverified:.1,A:1,B:.62,C:.34,D:.16};
 function renderMetrics(){
-  /* headline counts come from data/stats.json (one source of counts, with its as_of); the graph is the fallback */
-  const S=state.sum?.stats?.counts,c={};state.graph.nodes.forEach(n=>c[n.type]=(c[n.type]||0)+1);
-  const v=k=>S&&S[k]!=null?S[k]:c[{actors:"actor",campaigns:"campaign",incidents:"incident",vulnerabilities:"vulnerability",techniques:"technique",sources:"source"}[k]];
-  $("#metrics").innerHTML=["actors","campaigns","incidents","vulnerabilities","techniques","sources"].map(k=>stat(nf(v(k)||0),t("stat."+k))).join("");
-  if(state.sum?.stats?.as_of)$("#metrics").title=t("stat.asof",{date:state.sum.stats.as_of});
+  const st=state.sum?.stats||{},S=st.counts,by={};state.graph.nodes.forEach(n=>(by[n.type]=by[n.type]||[]).push(n));
+  const on=[["confidence",n=>n.data.confidence],["evidence",n=>n.data.evidence_status],["region",n=>(n.data.regions||[]).length?n.data.regions:null]].filter(([k])=>state[k]);
+  const hit=(n,k,get)=>{const v=get(n);return Array.isArray(v)?v.includes(state[k]):v===state[k]};
+  $("#metrics").innerHTML=MX.map(([k,ty])=>{
+    const all=by[ty]||[],total=S&&S[k]!=null?S[k]:all.length;
+    const applies=on.filter(([,get])=>all.some(n=>get(n)!=null));
+    const rows=applies.length?all.filter(n=>applies.every(([f,get])=>hit(n,f,get))):all;
+    const big=applies.length?`${nf(rows.length)}<small>${esc(t("mx.of",{n:nf(total)}))}</small>`:nf(total);
+    const src=ty==="source",field=src?n=>n.data.reliability:n=>n.data.confidence;
+    const order=src?["A","B","C","D","E","F"]:CONF_ALL,cnt={};
+    const fromStats=!applies.length&&!src&&st.confidence?.[k];
+    if(fromStats)Object.assign(cnt,fromStats);else rows.forEach(n=>{const v=field(n);if(v)cnt[v]=(cnt[v]||0)+1});
+    const segs=order.filter(v=>cnt[v]);
+    let bar,line;
+    if(!segs.length){bar=`<span class="hc-bar hc-none" aria-hidden="true"></span>`;line=esc(t(on.length&&!applies.length?"mx.na":"mx.noscale"))}
+    else{
+      const lab=v=>src?v:confLabel(v).toLowerCase();
+      const tip=v=>src?t("mx.seg.src",{n:nf(cnt[v]),g:v}):t("mx.seg",{type:t("stat."+k),n:nf(cnt[v]),c:lab(v)});
+      bar=`<span class="hc-bar" role="group" aria-label="${esc(t(src?"mx.bar.rel":"mx.bar.conf",{type:t("stat."+k)}))}">${segs.map(v=>`<button type="button" data-mx="${ty}:${v}" style="flex-grow:${cnt[v]};--o:${MX_SHADE[v]??.3}" title="${esc(tip(v))}" aria-label="${esc(tip(v))}"></button>`).join("")}</span>`;
+      line=(src?esc(t("mx.rel"))+" ":(ty==="vulnerability"?`<abbr title="${esc(t("mx.legacy.tip"))}">${esc(t("mx.legacy"))}</abbr> `:""))+segs.map(v=>`${nf(cnt[v])} ${esc(lab(v))}`).join(" · ");
+    }
+    if(on.length&&!applies.length)line=esc(t("mx.na"));
+    return`<div class="stat hc${applies.length?" hc-f":""}"><b>${big}</b><span>${esc(t("stat."+k))}</span>${bar}<em class="hc-l">${line}</em></div>`;
+  }).join("");
+  renderPersonas();
+  if(st.as_of)$("#metrics").title=t("stat.asof",{date:st.as_of});
+  const sp=st.single_publisher,cc=st.counts,why=$("#mxWhy");
+  if(why){why.hidden=!(sp&&cc);if(sp&&cc)why.innerHTML=`${esc(t("mx.why",{a:nf(sp.actors||0),at:nf(cc.actors||0),c:nf(sp.campaigns||0),ct:nf(cc.campaigns||0),i:nf(sp.incidents||0),it:nf(cc.incidents||0)}))} <a href="#tab=method" data-nav>${esc(t("method.link"))}</a> · <a href="#tab=releases&amp;rn=RN-2026-12-21-04" data-nav>${esc(t("mx.rn",{id:"RN-2026-12-21-04"}))}</a>`}
+}
+/* Home entry points by reader: each persona gets the three or four places to start */
+const PERSONAS=[["analyst",["reports","pirs","ach","timeline"]],["soc",["hunting","detection","hub","coverage"]],["exec",["reports","whatsnew","landscape","countries"]],["research",["graph","sources","method","matrix"]]];
+function renderPersonas(){
+  const box=$("#personas");if(!box)return;
+  box.innerHTML=`<h2 class="ps-h">${esc(t("persona.title"))}</h2><div class="ps">`+PERSONAS.map(([k,pages])=>`<div class="pc"><h3>${esc(t("persona."+k))}</h3><p>${esc(t("persona."+k+".sub"))}</p><ul>${pages.map(p=>`<li><a href="#tab=${p}" data-nm="${p}">${esc(t("tab."+p))}</a></li>`).join("")}</ul></div>`).join("")+`</div>`;
+}
+/* a segment sets the type and confidence (or reliability) filters and opens the list that shows those records */
+function openMetric(spec){
+  const [ty,v]=spec.split(":");state.type=ty;$("#typeFilter").value=ty;
+  if(ty==="source"){state.rel=v;state.confidence="";$("#confidenceFilter").value=""}else{state.confidence=v;$("#confidenceFilter").value=v}
+  renderAll();
+  if(ty==="actor"){$("#actors")?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  showTab(ty==="source"?"sources":"timeline",true);
 }
 function renderActors(){
   const ns=visibleNodes().filter(n=>n.type==="actor");
@@ -445,8 +513,24 @@ function renderTimeline(){
   $("#timelineList").innerHTML=items.slice(0,lim).map(({n,f,date})=>`<div class="d">${esc(date)}</div><div class="e" data-id="${esc(n.id)}"><div class="kind">${esc(typeLabel(n.type))}${(n.data.regions||[]).length?" · "+esc(n.data.regions.join(", ")):""}${badges(n,f)?` <span class="tlbs">${badges(n,f)}</span>`:""}</div><h3>${esc(n.label)}</h3><p>${esc(n.data.summary||"")}</p><div style="margin-top:6px">${conf(n.data.confidence)}${tradecraft(n.data)}</div>${linksRow(n.id,3)}</div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
   const more=$("#tlMore");if(more){more.hidden=items.length<=lim;more.textContent=t("common.more",{n:nf(Math.max(0,items.length-lim))});more.onclick=()=>{state.tlLimit=lim+100;renderTimeline();afterRender()}}
 }
+/* a numbered pager: the page lives in the URL under its own key, so a paged list can be shared */
+const PAGE_SIZE=60;
+function pager(total,page,key){
+  const pages=Math.ceil(total/PAGE_SIZE);if(pages<=1)return"";
+  const from=page*PAGE_SIZE+1,to=Math.min(total,(page+1)*PAGE_SIZE);
+  const nums=[...new Set([0,page-1,page,page+1,pages-1].filter(i=>i>=0&&i<pages))].sort((x,y)=>x-y);
+  let last=-1;const btns=nums.map(i=>{const gap=i-last>1?`<span class="pg-gap">…</span>`:"";last=i;return`${gap}<button type="button" data-pg="${key}:${i}"${i===page?' aria-current="page" class="on"':""}>${i+1}</button>`}).join("");
+  return`<nav class="pager" aria-label="${esc(t("pg.aria"))}"><span class="pg-info">${esc(t("pg.info",{from:nf(from),to:nf(to),n:nf(total)}))}</span><button type="button" data-pg="${key}:${page-1}"${page?"":" disabled"}>← ${esc(t("pg.prev"))}</button>${btns}<button type="button" data-pg="${key}:${page+1}"${page<pages-1?"":" disabled"}>${esc(t("pg.next"))} →</button></nav>`;
+}
+const PAGERS={sp:()=>{renderSources();afterRender();$("#sources").scrollIntoView({block:"start"})}};
 function renderSources(){
-  $("#sourceList").innerHTML=visibleNodes().filter(n=>n.type==="source"&&(!state.grade||n.data.grade===state.grade)).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("")||`<p class="empty">${esc(t("common.nothing"))}</p>`;
+  const base=visibleNodes().filter(n=>n.type==="source");
+  const rows=base.filter(n=>(!state.grade||n.data.grade===state.grade)&&(!state.rel||n.data.reliability===state.rel));
+  const cnt=(k,v)=>base.filter(n=>n.data[k]===v).length;
+  const facet=(k,label,vals)=>`<div class="facet"><span class="facet-l">${esc(label)}</span>${vals.filter(v=>cnt(k==="rel"?"reliability":"grade",v)).map(v=>`<button type="button" class="chip${state[k]===v?" on":""}" data-facet="${k}:${v}" aria-pressed="${state[k]===v}">${esc(v)} <b>${nf(cnt(k==="rel"?"reliability":"grade",v))}</b></button>`).join("")}</div>`;
+  const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE)),page=Math.min(Math.max(0,+new URLSearchParams(location.hash.slice(1)).get("sp")||0),pages-1);
+  const list=rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""}${n.data.reliability?` · Admiralty ${esc(n.data.reliability+(n.data.credibility||""))}`:""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("");
+  $("#sourceList").innerHTML=`<div class="facets">${facet("rel",t("mx.rel"),["A","B","C","D","E","F"])}${facet("grade",t("pg.grade"),["A","B","C","D","E"])}</div>`+(list?pager(rows.length,page,"sp")+`<div class="src">${list}</div>`+pager(rows.length,page,"sp"):`<p class="empty">${esc(t("common.nothing"))}</p>`);
 }
 /* what's new: the records themselves, each with its own date and the changelog entry that mentions it */
 function renderWhatsNew(){
@@ -513,7 +597,7 @@ function applyFilter(spec){
     patchHash({show:show||null,view:null});renderCoverage();showTab("coverage",true)}
 }
 function renderChips(){
-  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>x],["grade",state.grade,g=>grade(g)]].filter(c=>c[1]);
+  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>tOr("region."+x,x)],["grade",state.grade,g=>grade(g)],["rel",state.rel,g=>t("mx.relchip",{g})]].filter(c=>c[1]);
   $("#filterChips").innerHTML=chips.map(([k,v,lab])=>`<button type="button" class="chip on" data-unset="${k}" title="${esc(t("filter.clear"))}">${esc(t("filter.active",{f:lab(v)}))}<span aria-hidden="true">×</span></button>`).join("");
   $("#filterChips").hidden=!chips.length;
   document.querySelectorAll("[data-filter]").forEach(el=>{const [k,v]=el.dataset.filter.split(":");el.classList.toggle("sel",(k==="confidence"&&state.confidence===v)||(k==="grade"&&state.grade===v))});
@@ -584,12 +668,21 @@ function openNode(id,push=true){
   const sources=[...srcIds.map(s=>`<li><a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.label)}</a> <span class="id">${esc(grade(s.data.grade))}${s.data.reliability?` · Admiralty ${esc(s.data.reliability+(s.data.credibility||""))}`:""} · ${esc(s.data.publisher||"")}</span></li>`),...srcObj.map(s=>`<li><a class="out" href="${esc(s.url)}" rel="noopener">${esc(s.title||s.url)}</a> <span class="id">${esc(grade(s.grade||""))} · ${esc(s.publisher||"")}</span></li>`)].join("");
   const mapped=(n.data.external_mappings||[]).map(m=>`<li><a class="out" href="${esc(m.url)}" rel="noopener">${esc(m.framework)} ${esc(m.id)}</a> <span class="id">${esc(m.relation)} · ${esc(m.name)}</span></li>`).join("");
   const tools=n.type==="technique"?state.eco.filter(e=>(e.techniques||[]).includes(id)):[];
-  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${n.type==="tool"&&dosLinkFor(id)?`<p><a class="export primary" href="${esc(dosLinkFor(id))}" data-nav>${esc(t("dos.open"))} →</a></p>`:""}${conf(n.data.confidence)}${tradecraft(n.data,true)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
+  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${["actor","campaign","incident","tool","vulnerability","detection"].includes(n.type)?`<p><a class="export" href="#tab=entity&entity=${encodeURIComponent(n.id)}" data-nav data-close>${esc(t("ent.open"))} →</a></p>`:""}${n.type==="tool"&&dosLinkFor(id)?`<p><a class="export primary" href="${esc(dosLinkFor(id))}" data-nav>${esc(t("dos.open"))} →</a></p>`:""}${conf(n.data.confidence)}${tradecraft(n.data,true)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
   const d=$("#drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");
   $("#closeDrawer").focus();
 }
+/* the global filters live in the URL, so a filtered view can be shared and survives a reload */
+const FILTER_HASH={type:"type",confidence:"conf",evidence:"ev",region:"region",rel:"rel",grade:"grade"};
+const FILTER_SEL={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"};
+function filtersFromHash(p){
+  let ch=false;
+  for(const [k,h] of Object.entries(FILTER_HASH)){const v=p.get(h)||"";if(v!==(state[k]||"")){state[k]=v;ch=true;const sel=FILTER_SEL[k]&&$(FILTER_SEL[k]);if(sel)sel.value=v}}
+  return ch;
+}
 function renderAll(){
   if(!state.graph)return;
+  patchHash(Object.fromEntries(Object.entries(FILTER_HASH).map(([k,h])=>[h,state[k]||null])));
   Object.keys(VIEW_RENDER).forEach(v=>dirty.add(v));
   renderMetrics();renderView(curPage);afterRender();
 }

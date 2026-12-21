@@ -28,7 +28,8 @@ def run(*args: str) -> None:
 
 
 REPO = "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/"
-KIND_BY_DIR = {"dossiers": "dossier", "intel": "intel", "trends": "trends", "templates": "template", "intake": "intake"}
+KIND_BY_DIR = {"dossiers": "dossier", "intel": "intel", "trends": "trends", "templates": "template", "intake": "intake",
+               "flash": "flash", "weekly": "weekly", "quarterly": "quarterly"}
 
 
 def report_index(platform: dict) -> list[dict]:
@@ -113,6 +114,7 @@ def build(out: Path) -> None:
     from build_report_pages import build as build_pages  # noqa: PLC0415
     pages = {r["path"]: r["page"] for r in build_pages(out / "relatorios")}
     index = [{**r, "page": pages[r["path"]]} if r["path"] in pages else r for r in report_index(platform)]
+    index = report_views(out, index)
     (out / "reports.json").write_text(json.dumps({"repo": REPO, "reports": index, "rule_files": by_det,
                                                   "external_rules": {k: {"publisher": "ThreatDefence", "urls": v} for k, v in external.items()}},
                                                  ensure_ascii=False, indent=1), encoding="utf-8")
@@ -134,11 +136,46 @@ def build(out: Path) -> None:
     graph = json.loads(g.read_text(encoding="utf-8"))
     g.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "graph-site.json").write_text(json.dumps(site_graph(graph), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # published by the data pipeline when available; the Explorer shows an empty state for {"available": false}
+    for name in ("quality.json", "predictions.json", "calibration.json"):
+        src = ROOT / "data" / name
+        (out / name).write_text(src.read_text(encoding="utf-8") if src.exists() else '{"available": false}', encoding="utf-8")
+    from build_entity_pages import build as build_entities  # noqa: PLC0415
+    build_entities(out, index)
+
+
+def report_views(out: Path, index: list[dict]) -> list[dict]:
+    """One structured fragment per report (reports-view/<n>.json) for the Explorer's Reports page, and the landing
+    metadata on each index row: product type, the main report, version, cut-off, TLP, downloads and the BLUF excerpt."""
+    import build_report_pages as brp  # noqa: PLC0415
+    import report_structure as rs  # noqa: PLC0415
+
+    vulns = json.loads((ROOT / "data" / "vulnerabilities.json").read_text(encoding="utf-8"))
+    vdir = out / "reports-view"
+    vdir.mkdir(exist_ok=True)
+    rows = []
+    for n, r in enumerate(index):
+        src = out / r["path"]
+        if not src.is_file():
+            rows.append(r)
+            continue
+        v = brp.view(src, vulns, rel=r["path"], mode="spa", kind=r["kind"])
+        name = f"reports-view/{n:03d}-{Path(r['path']).stem}.json"
+        (out / name).write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        bluf = rs.text(v["bluf"])
+        rows.append({**r, "product": v["product"] if r["kind"] != "platform" else "platform", "view": name,
+                     **{k: v[k] for k in ("code", "version", "tlp", "asof", "docx", "minutes") if v.get(k)},
+                     "bluf": bluf[:320] + ("…" if len(bluf) > 320 else ""), "kj": len(v["kj"]), "sections": len(v["sections"]),
+                     "appendices": len(v["appendices"])})
+    intel = [r for r in rows if r.get("product") == "intel"]
+    if intel:
+        max(intel, key=lambda r: (r.get("asof") or r.get("date") or ""))["main"] = True
+    return rows
 
 
 def site_graph(graph: dict) -> dict:
     """The copy the Explorer boots from: node.data drops id, type and name when they repeat the node's own id, type
-    and label (the browser puts them back, see unpackGraph in site/app.js). graph.json stays complete for downloads."""
+    and label, and edges are rows under edge_cols (the browser puts both back, see unpackGraph in site/app.js). graph.json stays complete for downloads."""
     nodes = []
     for n in graph["nodes"]:
         d = dict(n.get("data") or {})
@@ -148,7 +185,14 @@ def site_graph(graph: dict) -> dict:
             elif d[k] == v:
                 d.pop(k)
         nodes.append({**n, "data": d})
-    return {**graph, "nodes": nodes, "packed": True}
+    # Edges go as rows under one column list: the key names were a third of the edge bytes. A key an edge lacks is
+    # null in its row and stays absent after unpacking (no edge field is null in graph.json).
+    cols = sorted({k for e in graph["edges"] for k in e}, key=lambda k: (k not in EDGE_ORDER, EDGE_ORDER.index(k) if k in EDGE_ORDER else 0, k))
+    rows = [[e.get(k) for k in cols] for e in graph["edges"]]
+    return {**graph, "nodes": nodes, "edges": rows, "edge_cols": cols, "packed": True}
+
+
+EDGE_ORDER = ["id", "source", "target", "relationship", "confidence", "evidence_sources"]
 
 
 def main() -> int:

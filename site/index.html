@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Open threat intelligence for LLM, AI and agentic systems: actors, campaigns, techniques, detections and evidence.">
   <title>LLMInjection · AI Threat Landscape</title>
+  <link rel="canonical" href="https://ridd1kulusc0d3r.github.io/LLmInjection/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="LLMInjection">
+  <meta property="og:title" content="LLMInjection · AI Threat Landscape">
+  <meta property="og:description" content="Open threat intelligence for LLM, AI and agentic systems: actors, campaigns, techniques, detections and evidence.">
+  <meta property="og:url" content="https://ridd1kulusc0d3r.github.io/LLmInjection/"><meta property="og:image" content="https://ridd1kulusc0d3r.github.io/LLmInjection/assets/brand/icon-512.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317150f'/%3E%3Crect x='6' y='13' width='20' height='6' fill='%23b43c0e'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <link rel="alternate" type="application/atom+xml" title="LLMInjection · relatórios e novos registros" href="feed.xml">
@@ -12,7 +18,7 @@
   <link rel="alternate" type="application/atom+xml" title="LLMInjection · radar de fontes (pistas não validadas)" href="radar.xml">
   <link rel="alternate" type="text/html" href="static/index.html" title="Static version (no JavaScript)">
 </head>
-<body>
+<body class="home">
   <noscript><p style="padding:12px 16px;margin:0">Este Explorer usa JavaScript. Versão estática, com os mesmos dados e links das fontes: <a href="static/index.html">static/</a> (ferramentas ofensivas, exposição, vulnerabilidades, novidades, fontes, radar de fontes).</p></noscript>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <header class="mast">
@@ -40,6 +46,7 @@
         </div>
       </div>
       <div id="metrics" class="strip"></div>
+      <p id="mxWhy" class="mx-why" hidden></p>
     </div>
   </header>
 
@@ -55,24 +62,22 @@
     <div id="filterChips" class="chips filters" aria-live="polite" hidden></div>
     <p id="dataNotice" class="data-notice" hidden data-i18n="data.notice"></p>
 
+    <button type="button" id="navMenuBtn" class="navmenu-btn" aria-expanded="false" aria-controls="navMenu"><span aria-hidden="true">☰</span> <span data-i18n="nav.menu">Menu</span> <b id="navMenuCur"></b></button>
+    <div id="navMenu" class="navmenu" hidden></div>
     <nav class="tabs" role="tablist" data-i18n-attr="aria-label:tabs.aria" aria-label="Sections">
       <button class="tab active" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" data-tab="overview" data-i18n="tab.overview">overview</button>
       <button class="tab" role="tab" id="tab-news" aria-controls="news" aria-selected="false" tabindex="-1" data-tab="news" data-i18n="tab.news">news</button>
-      <button class="tab" role="tab" id="tab-landscape" aria-controls="landscape" aria-selected="false" tabindex="-1" data-tab="landscape" data-i18n="tab.landscape">landscape</button>
-      <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" tabindex="-1" data-tab="hub" data-i18n="grp.offensive">hub</button>
-      <button class="tab" role="tab" id="tab-graph" aria-controls="graph" aria-selected="false" tabindex="-1" data-tab="graph" data-i18n="tab.graph">graph</button>
-      <button class="tab" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" tabindex="-1" data-tab="timeline" data-i18n="tab.timeline">timeline</button>
-      <button class="tab" role="tab" id="tab-ttps" aria-controls="ttps" aria-selected="false" tabindex="-1" data-tab="ttps" data-i18n="grp.techdef">ttps</button>
-      <button class="tab" role="tab" id="tab-hunting" aria-controls="hunting" aria-selected="false" tabindex="-1" data-tab="hunting" data-i18n="grp.detect">hunting</button>
-      <button class="tab" role="tab" id="tab-threatmodel" aria-controls="threatmodel" aria-selected="false" tabindex="-1" data-tab="threatmodel" data-i18n="tab.threatmodel">threatmodel</button>
-      <button class="tab" role="tab" id="tab-latam" aria-controls="latam" aria-selected="false" tabindex="-1" data-tab="latam" data-i18n="tab.latam">latam</button>
-      <button class="tab" role="tab" id="tab-reports" aria-controls="reports" aria-selected="false" tabindex="-1" data-tab="reports" data-i18n="tab.reports">reports</button>
+      <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" tabindex="-1" data-tab="hub" data-i18n="grp.threats">hub</button>
+      <button class="tab" role="tab" id="tab-ttps" aria-controls="ttps" aria-selected="false" tabindex="-1" data-tab="ttps" data-i18n="grp.techniques">ttps</button>
+      <button class="tab" role="tab" id="tab-hunting" aria-controls="hunting" aria-selected="false" tabindex="-1" data-tab="hunting" data-i18n="grp.defend">hunting</button>
+      <button class="tab" role="tab" id="tab-reports" aria-controls="reports" aria-selected="false" tabindex="-1" data-tab="reports" data-i18n="grp.analysis">reports</button>
       <button class="tab" role="tab" id="tab-ecosystem" aria-controls="ecosystem" aria-selected="false" tabindex="-1" data-tab="ecosystem" data-i18n="tabgrp.reference">ecosystem</button>
     </nav>
     <nav id="subnav" class="subnav" data-i18n-attr="aria-label:subnav.aria" aria-label="Pages in this section" hidden></nav>
 
     <main id="main">
       <section id="overview" class="view active" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+        <div id="personas" class="personas" role="navigation" data-i18n-attr="aria-label:persona.aria" aria-label="Start here"></div>
         <div class="eyebrow" data-i18n="dash.eyebrow">Dashboard</div>
         <h2 data-i18n="dash.title">The state of the evidence</h2>
         <p class="sub"><span data-i18n="dash.sub">Computed from the graph and datasets on every build. Click anything with an underline to open its record.</span> <span data-i18n="dash.filter.hint">Click a bar or a segment to filter the Explorer by it.</span></p>
@@ -210,19 +215,47 @@
         </p>
       </section>
 
+      <section id="entity" class="view" role="tabpanel" aria-labelledby="tab-hub" tabindex="0">
+        <div id="entityBody"></div>
+      </section>
+      <section id="compare" class="view" role="tabpanel" aria-labelledby="tab-reports" tabindex="0">
+        <div class="eyebrow" data-i18n="cmp.eyebrow">Side by side</div>
+        <h2 data-i18n="tab.compare">Compare</h2>
+        <p class="sub" data-i18n="cmp.sub">Two or three actors, campaigns, incidents, tools, vulnerabilities or detections next to each other: confidence, evidence, dates, sources and the records they share.</p>
+        <div id="compareBody"></div>
+      </section>
+      <section id="quality" class="view" role="tabpanel" aria-labelledby="tab-ecosystem" tabindex="0">
+        <div class="eyebrow" data-i18n="q.eyebrow">Data quality</div>
+        <h2 data-i18n="tab.quality">Data quality</h2>
+        <p class="sub" data-i18n="q.sub">How much of the record rests on one publisher, how old it is, what is orphaned or missing evidence fields, and which indicators have expired.</p>
+        <div id="qualityBody"></div>
+      </section>
+      <section id="predictions" class="view" role="tabpanel" aria-labelledby="tab-reports" tabindex="0">
+        <div class="eyebrow" data-i18n="pred.eyebrow">Accountability</div>
+        <h2 data-i18n="tab.predictions">Predictions</h2>
+        <p class="sub" data-i18n="pred.sub">Forecasts the reports made, with the probability given at the time, the date they resolve and how they turned out, plus how well the stated probabilities matched outcomes.</p>
+        <div id="predBody"></div>
+      </section>
+      <section id="glossary" class="view" role="tabpanel" aria-labelledby="tab-ecosystem" tabindex="0">
+        <div class="eyebrow" data-i18n="gl.eyebrow">Terms</div>
+        <h2 data-i18n="tab.glossary">Glossary</h2>
+        <p class="sub" data-i18n="gl.sub">The terms the reports and the Explorer use, in one place.</p>
+        <p><input id="glFilter" type="search" class="gl-filter" data-i18n-attr="placeholder:gl.filter;aria-label:gl.filter" placeholder="Filter terms" aria-label="Filter terms"></p>
+        <div id="glossaryBody"></div>
+      </section>
       <section id="sources" class="view" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
         <div class="eyebrow" data-i18n="src.eyebrow">Evidence</div>
         <div class="head-row"><h2 data-i18n="src.title">Source registry</h2><button class="export" type="button" data-export="sources" data-i18n="common.export">Export CSV</button></div>
         <p class="sub" data-i18n="src.sub">A = primary or authoritative.</p>
-        <div id="sourceList" class="src"></div>
+        <div id="sourceList"></div>
       </section>
 
       <section id="reports" class="view" role="tabpanel" aria-labelledby="tab-reports" tabindex="0">
         <div class="eyebrow" data-i18n="rep.eyebrow"></div>
         <h2 data-i18n="rep.title"></h2>
         <p class="sub" data-i18n="rep.sub"></p>
-        <div id="subscribe" class="subbox"></div>
         <div id="reportList"></div>
+        <div id="subscribe" class="subbox"></div>
         <div id="reportView" class="rview" hidden></div>
       </section>
 
