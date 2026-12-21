@@ -141,6 +141,12 @@ def build(out: Path) -> None:
     for name in ("quality.json", "predictions.json", "calibration.json"):
         src = ROOT / "data" / name
         (out / name).write_text(src.read_text(encoding="utf-8") if src.exists() else '{"available": false}', encoding="utf-8")
+    # analytic registers (I&W, key assumptions, collection gaps) for site/cti-*.js; victimology and attribution history as is
+    import cti_products  # noqa: PLC0415
+    (out / "cti-views.json").write_text(json.dumps(cti_products.site_payload(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for name in ("victimology.json", "attribution-history.json"):
+        doc = json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+        (out / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     from build_entity_pages import build as build_entities  # noqa: PLC0415
     build_entities(out, index)
 

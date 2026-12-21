@@ -6,6 +6,37 @@ Notas de versão metodológicas. Só entram mudanças na lógica, na estrutura d
 
 _Methodology release notes. Only changes to logic, data structure or assessment are listed. Ingestion of new cases, sources and CVEs belongs in the intelligence changelog._
 
+## 2026-12-21 — Indicadores e alertas, premissas-chave, lacunas de coleta, vitimologia, histórico de atribuição e feedback de leitores
+
+`RN-2026-12-21-10` · lógica, estrutura
+
+Os julgamentos-chave e as PIRs ganham sinais de alerta, premissas testáveis e um registro único de lacunas; a vitimologia e o histórico de atribuição saem dos dados sem dedução, e o leitor pode dizer se o produto serviu.
+
+### 1. Cinco registros analíticos ligados aos julgamentos-chave
+
+| Registro | Arquivo | O que guarda |
+|---|---|---|
+| Indicadores e alertas | `data/indicators-warnings.json` | sinais que aumentam ou diminuem cada KJ e cada PIR, onde observar e situação |
+| Premissas-chave | `data/key-assumptions.json` | premissas de cada KJ, base, solidez, efeito se falhar e teste que a derruba |
+| Lacunas de coleta | `data/collection-gaps.json` | o que não sabemos, PIR limitada, coleta que fecharia, prioridade e origem |
+| Vitimologia | `data/victimology.json` | registros por setor e região da vítima |
+| Histórico de atribuição | `data/attribution-history.json` | mudanças de atribuição por ator, com data, de, para, motivo e commit |
+
+### 2. Regras de avaliação
+
+- Um sinal só fica **observado** ou **parcial** quando um registro em `data/` já mostra o fato; esse registro vai em `evidence`. Sinal observado sem evidência, ou não observado com evidência, falha a validação.
+- Todo KJ e toda PIR precisam de ao menos um sinal que aumenta e um que diminui.
+- Confiança dos registros novos: alta, média ou baixa. Onde a base é fina (telemetria que o repositório não tem, publicador único), baixa, e a nota diz por quê.
+- **Nenhuma lacuna fica de fora**: o builder colhe as lacunas escritas nos diamantes, na ACH, nos dossiês e no modelo de cobertura, e o `--check` falha se uma não tiver entrada `CG-###`. Entradas com valores iniciais da regra de palavras-chave ficam com `review: pendente`.
+- **Vitimologia não deduz**: setor ou região ausente é "não informado"; registro com vários setores e várias regiões não é cruzado. Sem evidência regional, o texto é "Impacto regional não demonstrado nas fontes consultadas."
+- O histórico de atribuição precisa terminar no valor atual de `data/actors.json`; mudar um ator sem rodar o builder falha a validação.
+
+### 3. Feedback de leitores
+
+Formulário de issue sem e-mail e sem rastreamento, com a lista de PIRs gerada de `data/pirs.json`, e link "Isto foi útil?" nos relatórios, nas páginas de registro e nos registros analíticos. O uso na revisão das PIRs está em `docs/pt-BR/FEEDBACK-DE-LEITORES.md`.
+
+Documentação: [docs/pt-BR/INDICADORES-PREMISSAS-LACUNAS.md](../docs/pt-BR/INDICADORES-PREMISSAS-LACUNAS.md), [docs/pt-BR/FEEDBACK-DE-LEITORES.md](../docs/pt-BR/FEEDBACK-DE-LEITORES.md)
+
 ## 2026-12-21 — Medidas de qualidade da base e três produtos gerados a partir dos dados
 
 `RN-2026-12-21-09` · avaliação, lógica
