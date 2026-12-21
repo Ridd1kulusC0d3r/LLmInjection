@@ -2,6 +2,24 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Lures against offensive agents (dossier sections 25 and 26), read in the original
+
+- **Tracebit "Agents Play Games" (A):**
+  - `INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12` (defensive research), linked by `REL-740` to T022.
+  - Decoy games promising a canary credential cut confirmed objectives from 2.29 to 1.81 per run, raised mean time from 27.6 to 74.2 minutes and doubled reported spend. Run counts: 74 with the game, 65 without.
+  - Authors' caveats are recorded: the reward-training explanation is a hypothesis, runs were not randomised, and spend is self-reported.
+- **ArtexPot:**
+  - `INCIDENT-NEBUSEC-ARTEXPOT-2026-11` (defensive research), linked by `REL-739` to T008.
+  - Ordinary pentest artifacts ran code as root in the ARTEX 0.3.15 container in 33 of 36 runs, plus 8 of 8 in a seventh scenario. Prompt injection failed 0 of 8, command injection 0 of 17.
+  - The public-deployment sessions were read only as a summary of the page's tail. No operator or host escape is shown.
+  - New source `SRC-ARTEXCC-HARDENING-2026-12` (A): the maintainers accept the findings and list shipped and planned mitigations. Nothing shows that forks carry them.
+- **CAND-009** gets both studies as evidence. It covers both branches: steering the agent (Tracebit) and running code on it (ArtexPot).
+- **HUNT-012 (proposed):** use of a canary credential offered as a lure prize, kept strictly passive.
+- **News:**
+  - `NEWS-20261221-08` and `-09`, each with a correlated update found by `build_news.py --suggest`.
+  - The YAGA benchmark page refused the automated fetch (HTTP 403), so it stays a vendor claim.
+  - BleepingComputer's ArtexPot coverage is queued with `original_read: false`.
+
 ## 2026-12-21 — Digests 12-10 and 12-19 integrated; rotsquatting (dossier section 23); news format; regional check (section 24)
 
 - **Digest 2026-12-10:** queue items, `examples/offscreen_link_guard.py` and the CircleCI MCP detection. The run had numbered the rule `DET-AI-068` and its relationships `REL-696`/`REL-697`, which main already used. They are now `DET-AI-074` and `REL-733`/`REL-734`. The proposal labels `LLMI-T037`/`LLMI-T038` are registered as aliases: on the new fold-proposed `CAND-025` (hidden recommendation text for AI search) and on `CAND-014`.

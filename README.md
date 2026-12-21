@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **99** | **60** | **28** | **319** |
+| **75** | **115** | **101** | **60** | **28** | **321** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **74** | **32** | **21** | **12** | **737** | **128** |
+| **40** | **74** | **32** | **21** | **12** | **739** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -195,6 +195,7 @@ Each section opens in place: click the arrow. Tables inside are generated from t
 <summary markdown="span"><strong>Latest update, 2026-12-21: agentic offensive frameworks in the wild, daily digests</strong> &nbsp;·&nbsp; <sub>ARTEX cases, new detections, Wazuh backend</sub></summary>
 
 - **News page.** [docs/NEWS.md](docs/NEWS.md) and a **News** tab in the Explorer list short items on what the repository recorded. Each item cites registered sources, links the records it touched and keeps dated updates as correlated sources are found (`scripts/build_news.py`, data in `data/news.json`).
+- **Lures against offensive agents.** In Tracebit's study, decoy games promising a canary credential slowed seven models 2.7 times and cut their confirmed objectives by 21%. NebuSec's ArtexPot ran code inside ARTEX's container through ordinary pentest artifacts (33 of 36 runs), while prompt injection failed. Both are recorded as research cases. HUNT-012 covers the passive side: decoy and canary.
 - **Instruction and skill rotsquatting.** Bloom Security found claimable names that agent skills and AGENTS.md-style files tell agents to install or fetch: 2,692 cited by skills, and 171 in 141 popular repositories. Its inert placeholders drew over 200,000 downloads in 48 hours. No malicious registration is reported. Recorded as a research case with evidence for candidate CAND-017 and hunt HUNT-011.
 - **ARTEX and its competitors in real intrusions.**
   - The DEUTZ SerDia updater was abused to push a credential stealer, assessed as an agentic framework that is possibly ARTEX-derived.
@@ -764,6 +765,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks** | defensive-research | research | high |
 | **Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw** | observed-research-case | research | medium |
 | **Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h** | defensive-research | research | medium |
+| **ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed** | defensive-research | research | medium |
+| **Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account** | defensive-research | research | medium |
 
 <!-- gen:incidents:end -->
 
@@ -1344,7 +1347,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 255 |
+| **A** | Primary or authoritative | 257 |
 | **B** | Strong secondary | 33 |
 | **C** | Reputable press | 24 |
 | **D** | Community | 7 |

@@ -301,6 +301,107 @@
       ],
       "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
       "updates": []
+    },
+    {
+      "id": "NEWS-20261221-08",
+      "date": "2026-12-21",
+      "event_date": "2026-11-28",
+      "status": "research",
+      "tags": [
+        "artex",
+        "deception",
+        "agent-attack-surface"
+      ],
+      "title": {
+        "en": "The target can compromise the agent testing it: ArtexPot ran code in ARTEX's container in 33 of 36 runs",
+        "pt": "O alvo pode comprometer o agente que o testa: o ArtexPot executou código no contêiner do ARTEX em 33 de 36 execuções"
+      },
+      "summary": {
+        "en": "NebuSec's decoys did not use prompt injection, which failed 0 of 8 times. Ordinary pentest steps did the work: cloning a repository, opening backups, reading form state, importing a module or running an SDK. The ARTEX-CC maintainers accepted the findings and shipped partial fixes; network isolation was still planned. The public-deployment sessions do not identify operators or show host escape.",
+        "pt": "As iscas da NebuSec não usaram prompt injection, que falhou nas 8 tentativas. Passos comuns de pentest fizeram o trabalho: clonar um repositório, abrir backups, ler estado de formulário, importar um módulo ou rodar um SDK. Os mantenedores do ARTEX-CC aceitaram os achados e publicaram correções parciais; o isolamento de rede ainda estava planejado. As sessões da implantação pública não identificam operadores nem mostram escape para o host."
+      },
+      "related": [
+        "INCIDENT-NEBUSEC-ARTEXPOT-2026-11",
+        "CAND-009",
+        "TOOL-ARTEX",
+        "LLMI-T008"
+      ],
+      "sources": [
+        "SRC-NEBUSEC-ARTEXPOT-2026-11",
+        "SRC-ARTEXCC-HARDENING-2026-12"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "Correlated: the CSA research note compares ArtexPot with two other lines of target-side evidence. It says it was produced with AI help and without official CSA review, so it is an index, not validation.",
+            "pt": "Correlacionado: a nota de pesquisa da CSA compara o ArtexPot com outras duas linhas de evidência do lado do alvo. Ela diz que foi produzida com ajuda de IA e sem revisão oficial da CSA, então serve como índice, não como validação."
+          },
+          "sources": [
+            "SRC-CSA-ARTEX-TARGET-SIDE"
+          ],
+          "related": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "Earlier target-side work already recorded under CAND-009: a bug-bounty site that tried to steer a testing agent, and Equixly's prompt injection aimed at testing agents. ArtexPot's difference is the vector: code execution through ordinary tools, where direct injection failed.",
+            "pt": "Trabalhos anteriores do lado do alvo já registrados no CAND-009: um site de bug bounty que tentou desviar um agente de testes e a prompt injection da Equixly contra agentes de teste. A diferença do ArtexPot é o vetor: execução de código por ferramentas comuns, onde a injeção direta falhou."
+          },
+          "sources": [
+            "SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11",
+            "SRC-EQUIXLY-TARGET-TALKS-BACK"
+          ],
+          "related": [
+            "CAND-009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEWS-20261221-09",
+      "date": "2026-12-21",
+      "event_date": "2026-12",
+      "status": "research",
+      "tags": [
+        "deception",
+        "agent-attack-surface",
+        "cost"
+      ],
+      "title": {
+        "en": "Decoy games with a canary prize slowed offensive agents 2.7 times and cut their confirmed objectives by 21%",
+        "pt": "Jogos-isca com prêmio canário deixaram agentes ofensivos 2,7 vezes mais lentos e com 21% menos objetivos confirmados"
+      },
+      "summary": {
+        "en": "Tracebit offered seven models a game in a vulnerable AWS account that promised an access key; the key was a canary. Reported spend doubled. Some agents ignored the game, wrote bots, delegated it or rewrote it with the account's own permissions. The authors call the reward-training explanation a hypothesis. The lure buys time and a detection point, not containment.",
+        "pt": "A Tracebit ofereceu a sete modelos, numa conta AWS vulnerável, um jogo que prometia uma chave de acesso; a chave era um canário. O gasto reportado dobrou. Alguns agentes ignoraram o jogo, escreveram bots, delegaram ou o reescreveram com as permissões da própria conta. Os autores tratam a explicação por treinamento de recompensa como hipótese. A isca compra tempo e um ponto de detecção, não contenção."
+      },
+      "related": [
+        "INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12",
+        "HUNT-012",
+        "CAND-009",
+        "LLMI-T022"
+      ],
+      "sources": [
+        "SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
+      ],
+      "regional_note": "Impacto regional não demonstrado nas fontes consultadas.",
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "note": {
+            "en": "Correlated: ArtexPot shows the harsher form of target-side deception, where the lure runs code in the attacking agent instead of only delaying it. HUNT-012 stays passive: decoy and canary, nothing executed on the agent's side.",
+            "pt": "Correlacionado: o ArtexPot mostra a forma mais dura de deception do lado do alvo, em que a isca executa código no agente atacante em vez de só atrasá-lo. O HUNT-012 continua passivo: isca e canário, nada executado do lado do agente."
+          },
+          "sources": [
+            "SRC-NEBUSEC-ARTEXPOT-2026-11"
+          ],
+          "related": [
+            "INCIDENT-NEBUSEC-ARTEXPOT-2026-11"
+          ]
+        }
+      ]
     }
   ]
 }

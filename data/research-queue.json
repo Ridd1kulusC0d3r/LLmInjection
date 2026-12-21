@@ -13317,7 +13317,7 @@
       ],
       "review": {
         "decision": "reviewing",
-        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible."
+        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible. 2026-12-21: hackersec.com refused the automated fetch (HTTP 403), so the methodology is still unread; the dossier's section 25 describes it as an internal lab benchmark with no public scenario set, corpus or run logs."
       },
       "original_read": false
     },
@@ -18286,6 +18286,72 @@
         "notes": "Read in the original on 2026-12-21 (post date relative, about 2026-12-18). Idea only; it fits the deception and counter-agent material already recorded (CAND-009). Promote only with a measured deployment or a published tool with results."
       },
       "original_read": true
+    },
+    {
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-21T13:00:00Z",
+      "identifiers": [],
+      "source_grade": "A",
+      "id": "RQ-DOS-20261221-03",
+      "status": "accepted",
+      "kind": "dossier-defensive-research",
+      "title": "Tracebit Research: Agents Play Games, decoy games promising a canary credential divert offensive agents in AWS",
+      "url": "https://agentic.tracebit.com/agents-play-games",
+      "published": "2026-12",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T022",
+        "CAND-009",
+        "deception"
+      ],
+      "summary": "Dossier section 25. Controlled study, seven models, 74 vs 65 runs in the main comparison.",
+      "review": {
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12 with INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12 and HUNT-012."
+      },
+      "original_read": true
+    },
+    {
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-21T13:00:00Z",
+      "identifiers": [],
+      "source_grade": "A",
+      "id": "RQ-DOS-20261221-04",
+      "status": "accepted",
+      "kind": "dossier-vendor-response",
+      "title": "ARTEX-CC maintainers: hardening ARTEX against honeypot chains (response to ArtexPot)",
+      "url": "https://artex-cc.com/blog/when-the-target-fights-back/",
+      "published": "2026-12-01",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "CAND-009",
+        "LLMI-T008"
+      ],
+      "summary": "Dossier section 26. Maintainers accept the ArtexPot findings; four mitigation areas shipped, network namespaces and process-tree monitoring planned.",
+      "review": {
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; promoted as SRC-ARTEXCC-HARDENING-2026-12 in INCIDENT-NEBUSEC-ARTEXPOT-2026-11."
+      },
+      "original_read": true
+    },
+    {
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-21T13:00:00Z",
+      "identifiers": [],
+      "source_grade": "C",
+      "id": "RQ-DOS-20261221-05",
+      "status": "candidate",
+      "kind": "dossier-journalism",
+      "title": "BleepingComputer: ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
+      "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+      "published": "2026-12-06",
+      "relevance_score": 50,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Secondary coverage cited by dossier section 26 for the public deployment. Not read here.",
+      "original_read": false
     }
   ]
 }

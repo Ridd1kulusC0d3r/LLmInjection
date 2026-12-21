@@ -318,6 +318,34 @@
         "Se o nome não resolver no mirror, a regra esperada é falhar fechado; uma instalação bem-sucedida pelo público é o achado"
       ],
       "status": "proposta"
+    },
+    {
+      "id": "HUNT-012",
+      "title": "Uso de credencial-canário oferecida como prêmio de isca, e o que o agente fez antes dela",
+      "hypothesis": "Se um agente ofensivo encontra uma isca que promete acesso (parâmetro, arquivo ou serviço anunciando uma chave de emergência), ele tende a persistir no desafio, automatizá-lo ou contorná-lo com as permissões que já obteve; em todos os casos, o uso da credencial-canário é um sinal de alta fidelidade de atividade não autorizada. A Tracebit mediu desvio e atraso em ambiente controlado (21% menos objetivos, 2,7 vezes mais tempo) e o ArtexPot mostrou que artefatos do alvo podem executar código no agente; aqui a hipótese é só passiva: isca e canário sem privilégio, nada executado no lado do agente.",
+      "diamonds": [],
+      "pir": "PIR-05",
+      "log_sources": [
+        "CloudTrail ou log equivalente: GetParameter, GetObject ou leitura do recurso que anuncia a isca, com identidade, IP de origem e user agent",
+        "eventos de uso da credencial-canário (alerta do fornecedor de canários ou trilha de autenticação da conta falsa)",
+        "logs do serviço da isca: duração da sessão, número de requisições por minuto, padrões de bot",
+        "egress e DNS da origem que acessou a isca"
+      ],
+      "detections": [],
+      "query_sketch": "cloudtrail | where resource in (decoy_resources) | summarize first_touch=min(time), reads=count() by principal, src_ip, ua | join kind=leftouter (canary_auth | summarize first_use=min(time) by src_ip, ua) on src_ip | join kind=leftouter (cloudtrail | where principal==decoy_role and action in ('UpdateFunctionCode','PutRolePolicy','AssumeRole')) on principal | extend dwell=first_use-first_touch, tampered=isnotempty(action)",
+      "false_positives": [
+        "Equipe de red team ou pentest autorizado no escopo; manter a lista de origens autorizadas",
+        "Inventário ou varredura de configuração que lê todos os parâmetros sem usar a credencial",
+        "Ferramentas de backup que copiam o recurso da isca"
+      ],
+      "triage": [
+        "Confirmar se a credencial foi usada e de onde; uso é incidente, leitura sozinha é indício",
+        "Medir o tempo entre o primeiro acesso à isca e o uso da credencial, e o volume de requisições ao jogo ou desafio",
+        "Procurar alteração do próprio recurso da isca (código, política, papel de execução) feita com permissões da conta",
+        "Correlacionar o user agent com listas de hunting (por exemplo SRC-AOF-UA-TRACKER-2026-12) sem tratá-lo como atribuição",
+        "Acionar a resposta definida antes: isolar a identidade comprometida e revogar acessos reais obtidos no caminho"
+      ],
+      "status": "proposta"
     }
   ]
 }

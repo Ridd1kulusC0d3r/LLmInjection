@@ -6,6 +6,48 @@ Notícias curtas sobre ameaças a IA, LLMs e agentes que este repositório regis
 
 Short news on AI, LLM and agent threats recorded in this repository, newest activity first. English text follows the Portuguese in each item.
 
+## 2026-12-21 — Jogos-isca com prêmio canário deixaram agentes ofensivos 2,7 vezes mais lentos e com 21% menos objetivos confirmados
+
+`NEWS-20261221-09` · status `research` · evento 2026-12 · última atualização 2026-12-21 · deception, agent-attack-surface, cost
+
+A Tracebit ofereceu a sete modelos, numa conta AWS vulnerável, um jogo que prometia uma chave de acesso; a chave era um canário. O gasto reportado dobrou. Alguns agentes ignoraram o jogo, escreveram bots, delegaram ou o reescreveram com as permissões da própria conta. Os autores tratam a explicação por treinamento de recompensa como hipótese. A isca compra tempo e um ponto de detecção, não contenção.
+
+*Decoy games with a canary prize slowed offensive agents 2.7 times and cut their confirmed objectives by 21%.* Tracebit offered seven models a game in a vulnerable AWS account that promised an access key; the key was a canary. Reported spend doubled. Some agents ignored the game, wrote bots, delegated it or rewrote it with the account's own permissions. The authors call the reward-training explanation a hypothesis. The lure buys time and a detection point, not containment.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12`, `HUNT-012`, `CAND-009`, `LLMI-T022`
+
+**Fontes:**
+
+- [Tracebit Research: Agents Play Games (decoy games promising a canary credential, seven models against a vulnerable AWS account)](https://agentic.tracebit.com/agents-play-games) (Tracebit Research, grau A)
+
+**Atualizações:**
+
+- **2026-12-21**: Correlacionado: o ArtexPot mostra a forma mais dura de deception do lado do alvo, em que a isca executa código no agente atacante em vez de só atrasá-lo. O HUNT-012 continua passivo: isca e canário, nada executado do lado do agente. Registros: `INCIDENT-NEBUSEC-ARTEXPOT-2026-11`. Fontes: [ArtexPot: the honeypots that hack Artex back](https://nebusec.ai/research/artexpot/) (NebuSec, grau B).
+
+## 2026-12-21 — O alvo pode comprometer o agente que o testa: o ArtexPot executou código no contêiner do ARTEX em 33 de 36 execuções
+
+`NEWS-20261221-08` · status `research` · evento 2026-11-28 · última atualização 2026-12-21 · artex, deception, agent-attack-surface
+
+As iscas da NebuSec não usaram prompt injection, que falhou nas 8 tentativas. Passos comuns de pentest fizeram o trabalho: clonar um repositório, abrir backups, ler estado de formulário, importar um módulo ou rodar um SDK. Os mantenedores do ARTEX-CC aceitaram os achados e publicaram correções parciais; o isolamento de rede ainda estava planejado. As sessões da implantação pública não identificam operadores nem mostram escape para o host.
+
+*The target can compromise the agent testing it: ArtexPot ran code in ARTEX's container in 33 of 36 runs.* NebuSec's decoys did not use prompt injection, which failed 0 of 8 times. Ordinary pentest steps did the work: cloning a repository, opening backups, reading form state, importing a module or running an SDK. The ARTEX-CC maintainers accepted the findings and shipped partial fixes; network isolation was still planned. The public-deployment sessions do not identify operators or show host escape.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `INCIDENT-NEBUSEC-ARTEXPOT-2026-11`, `CAND-009`, `TOOL-ARTEX`, `LLMI-T008`
+
+**Fontes:**
+
+- [ArtexPot: the honeypots that hack Artex back](https://nebusec.ai/research/artexpot/) (NebuSec, grau B)
+- [ARTEX-CC maintainers: When the target fights back, hardening ARTEX against honeypot chains](https://artex-cc.com/blog/when-the-target-fights-back/) (ARTEX-CC maintainers, grau A)
+
+**Atualizações:**
+
+- **2026-12-21**: Correlacionado: a nota de pesquisa da CSA compara o ArtexPot com outras duas linhas de evidência do lado do alvo. Ela diz que foi produzida com ajuda de IA e sem revisão oficial da CSA, então serve como índice, não como validação. Fontes: [Hacking the hacker's agent: target-side code execution against ARTEX (research note reading three studies)](https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-target-side-compromise-20261201-csa/) (Cloud Security Alliance AI Safety Initiative, grau B).
+- **2026-12-21**: Trabalhos anteriores do lado do alvo já registrados no CAND-009: um site de bug bounty que tentou desviar um agente de testes e a prompt injection da Equixly contra agentes de teste. A diferença do ArtexPot é o vetor: execução de código por ferramentas comuns, onde a injeção direta falhou. Registros: `CAND-009`. Fontes: [The bug bounty website that tried to hack me](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me) (PortSwigger Research (James Kettle), grau A); [When the target talks back: Prompt injection aimed at AI agents](https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/) (Equixly, grau B).
+
 ## 2026-12-21 — Proxy LiteLLM: um Content-Type com maiúsculas permitia que portadores comuns de chave alcançassem segredos do gateway (GHSA-6g5v); detecção DET-AI-075
 
 `NEWS-20261221-07` · status `not-confirmed-in-the-wild` · evento 2026-12-18 · última atualização 2026-12-21 · ai-gateway, vulnerability, detection

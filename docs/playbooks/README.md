@@ -12,7 +12,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T014](LLMI-T014.md) AI-Assisted Reconnaissance and Social Engineering | observed in the wild | 6 | 45 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T019](LLMI-T019.md) Model Distillation Campaign | observed in the wild | 6 | 2 | 1 | 0 | 1 | 1 | 0 |
 | [LLMI-T021](LLMI-T021.md) Agent Tool Poisoning and Rug Pull | observed in the wild | 6 | 6 | 1 | 0 | 2 | 3 | 0 |
-| [LLMI-T022](LLMI-T022.md) Agentic Resource Consumption and Cost Harvesting | observed in the wild | 6 | 6 | 2 | 0 | 2 | 1 | 0 |
+| [LLMI-T022](LLMI-T022.md) Agentic Resource Consumption and Cost Harvesting | observed in the wild | 6 | 7 | 2 | 0 | 2 | 1 | 0 |
 | [LLMI-T023](LLMI-T023.md) Crafted AI Assistant Links and Recommendation Poisoning | observed in the wild | 6 | 1 | 1 | 0 | 1 | 2 | 0 |
 | [LLMI-T026](LLMI-T026.md) Inter-Agent Instruction Propagation | observed in the wild | 6 | 3 | 1 | 0 | 1 | 3 | 0 |
 | [LLMI-T007](LLMI-T007.md) RAG Knowledge Poisoning | demonstrated in research | 5 | 1 | 1 | 0 | 1 | 0 | 0 |
@@ -32,7 +32,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T009](LLMI-T009.md) Memory / Context Poisoning | demonstrated in research | 1 | 2 | 1 | 0 | 2 | 1 | 1 |
 | [LLMI-T002](LLMI-T002.md) Indirect Prompt Injection | observed in the wild | 0 | 11 | 1 | 5 | 2 | 3 | 6 |
 | [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 7 | 2 | 3 | 1 | 1 | 3 |
-| [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 24 | 6 | 5 | 3 | 2 | 3 |
+| [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 25 | 6 | 5 | 3 | 2 | 3 |
 | [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 91 | 1 | 7 | 5 | 2 | 1 |
 
 Pages with a worked example or hand-written notes: [LLMI-T008](LLMI-T008.md).
