@@ -7,7 +7,7 @@ Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/a
 ## Resumo
 
 1. <!-- BEGIN data:latam-count -->
-Os dados têm **18 campanhas e 13 incidentes** marcados com uma região da América Latina (e 6 atores). Em 8 deles uma fonte mostra modelo ou agente em operação (`ai_role_basis: runtime-observed`); nos demais a IA é afirmada pela fonte, não demonstrada ou só um rótulo.
+Os dados têm **18 campanhas e 14 incidentes** marcados com uma região da América Latina (e 6 atores). Em 8 deles uma fonte mostra modelo ou agente em operação (`ai_role_basis: runtime-observed`); nos demais a IA é afirmada pela fonte, não demonstrada ou só um rótulo.
 <!-- END data:latam-count -->
    As seções abaixo detalham os conjuntos com evidência de IA em fontes primárias: BREEZE COMET (fraude em sistemas de pagamento no Brasil), SHADOW-AETHER-040 (governos, México), CL-CRI-1131 (México e Equador), a operação agêntica contra fornecedores de ERP, e-CNPJ e Pix, e o BRA-01.
 2. Nesses conjuntos, a IA aparece **acelerando a produção de ferramentas ou a execução de comandos** (scripts de reconhecimento, validação de credenciais, implantação; no SHADOW-AETHER-040, um agente executando comandos sob supervisão). O relatório da Trend observa que a IA "não cria" vulnerabilidades nem falhas de configuração, e o acesso inicial relatado para o BREEZE COMET segue sendo força bruta de senhas e ligações se passando por suporte de TI.
@@ -20,6 +20,7 @@ Tabela gerada a partir dos dados por `scripts/build_panorama.py` (não edite à 
 <!-- BEGIN data:latam-records -->
 | Registro | Região | Relatado em | Evidência | Confiança (ICD 203) | Papel da IA | Fonte |
 |---|---|---|---|---|---|---|
+| Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000 (`INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12`) | BR | 2026-12-20 | relatado | moderada | IA afirmada pela fonte | [Mais Goiás](https://www.maisgoias.com.br/cidades/mulher-teria-usado-inteligencia-artificial-para-aplicar-golpe-de-r-213-mil-em-goias/) |
 | GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI) (`CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT`) | ZW, CD, EC, SZ, BW, AFRICA, LATAM | 2026-12-15 | observado | moderada | IA vista em operação | [Anthropic](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia) |
 | CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection (`INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11`) | SOUTH-AMERICA | 2026-12-10 | avaliado | moderada | IA vista em operação | [Group-IB](https://www.group-ib.com/blog/cybersuperman-ai-agent/) |
 | ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina (`INCIDENT-ATOS-ARTEX-LATAM-2026-12`) | BR, PY, AR | 2026-12-07 | avaliado | moderada | IA vista em operação | [Atos Threat Research Center](https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america) |

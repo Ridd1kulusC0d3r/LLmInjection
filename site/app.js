@@ -48,8 +48,28 @@ async function load(){
   await setLang(detectLang(),{persist:false});
   filtersFromHash(new URLSearchParams(location.hash.slice(1)));initControls();buildFilters();renderAll();applyHash();if(typeof loadRelated==="function")loadRelated();
 }
-/* graph-site.json leaves out node.data.id/type/name where they repeat the node itself and sends edges as rows; put them back. */
-function unpackGraph(g){if(g&&g.packed){for(const n of g.nodes){const d=n.data||(n.data={});if(!("id"in d))d.id=n.id;if(!("type"in d))d.type=n.type;if(!("name"in d))d.name=n.label}if(g.edge_cols){const c=g.edge_cols;g.edges=g.edges.map(r=>{const e={};c.forEach((k,i)=>{if(r[i]!==null)e[k]=r[i]});return e});delete g.edge_cols}}return g}
+/* graph-site.json (built by site_graph in scripts/build_site.py): node rows [id, type index, label, data with base-36 keys
+   into dkeys]; id, type and name are filled back from the row unless the record marks them absent (null). Edge rows are
+   [id, source, target, relationship, confidence, evidence_status, evidence_sources] as indexes into rels/confs/evs; the
+   sourced-by edges build_graph.py derives from source_ids are rebuilt here in the same order with the same ids. Heavy
+   text fields come later from graph-detail.json (mergeDetail). graph.json, the fallback, is already complete. */
+function unpackGraph(g){
+  if(!g||g.packed!==2){if(g)g.complete=true;return g}
+  const K=g.dkeys,T=g.types;
+  g.nodes=g.nodes.map(([id,ti,label,d])=>{const data={};for(const c in d)data[K[parseInt(c,36)]]=d[c];
+    if(!("id"in data))data.id=id;if(!("type"in data))data.type=T[ti];if(!("name"in data))data.name=label;return{id,type:T[ti],label,data}});
+  g.edges=g.edges.map(([id,source,target,r,c,e,src])=>{const x={id,source,target,relationship:g.rels[r],confidence:g.confs[c]};if(e!==null)x.evidence_status=g.evs[e];x.evidence_sources=src;return x});
+  const seen=new Set(g.edges.map(e=>e.source+"\u0000"+e.target+"\u0000"+e.relationship));let n=g.edges.length;
+  for(const nd of g.nodes)for(const sid of nd.data.source_ids||[]){const k=nd.id+"\u0000"+sid+"\u0000sourced-by";if(seen.has(k))continue;seen.add(k);n++;
+    g.edges.push({id:"AUTO-SRC-"+String(n).padStart(4,"0"),source:nd.id,target:sid,relationship:"sourced-by",confidence:"confidence"in nd.data?nd.data.confidence:"high",evidence_sources:[sid]})}
+  return g;
+}
+/* the fields graph-site.json leaves out (summaries, hypotheses, URLs...), merged into node.data on first need */
+function mergeDetail(d){
+  const g=state.graph;if(!g||g.complete||!d?.detail)return;const K=g.dkeys,by=new Map(g.nodes.map(n=>[n.id,n]));
+  for(const id in d.detail){const n=by.get(id);if(!n)continue;const x=d.detail[id];for(const c in x)n.data[K[parseInt(c,36)]]=x[c]}
+  g.complete=true;
+}
 /* ---------- lazy data: one fetch per file, shared by every page that needs it */
 const LAZY={
   eco:["ecosystem.json",d=>{state.eco=Array.isArray(d)?d:[];fillEcoFilters()}],
@@ -76,6 +96,8 @@ const LAZY={
   js_dm:["detection-matrix.js",()=>{}],
   dm:["detection-matrix.json",d=>{SP.dm=d}],
   js_tl:["timeline-lanes.js",()=>{}],
+  js_graph:["graph.js",()=>{}],
+  gdetail:["graph-detail.json",d=>mergeDetail(d)],
   xref:["entity-xref.json",d=>{state.xref=d||{}}],
   quality:["quality.json",d=>{state.quality=d}],
   preds:["predictions.json",d=>{state.preds=d}],
@@ -109,7 +131,7 @@ function buildFilters(){
   fillSelect($("#evidenceFilter"),"filter.evid.any",EVID_ORDER.filter(c=>ev.has(c)),evLabel,state.evidence);
   fillEcoFilters();
   const legend=CONF_ORDER.map(c=>`<span title="${esc(t("confnote."+c))}">${conf(c)}</span>`).join("")+`<span class="conf"><svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">${confShape("")}</svg>${esc(t("conf.notrated"))}</span>`;
-  $("#confLegend").innerHTML=$("#graphLegend").innerHTML=legend;
+  $("#confLegend").innerHTML=legend;
   buildCoverageControls();
   {const m=state.landscape.meta||{};const el=$("#asof");el.textContent=t("mast.asof",{date:m.data_updated||m.as_of||"n/a"});if(m.as_of)el.title=t("mast.curated",{date:m.as_of});}
   $("#dataNotice").hidden=I18N.lang==="en";
@@ -121,7 +143,8 @@ function fillEcoFilters(){
 }
 function initControls(){
   if(typeof initSearch==="function")initSearch();
-  $("#search").addEventListener("input",e=>{state.search=e.target.value;renderAll()});
+  /* search reads every field of a record, so the first keystroke brings in the record detail */
+  $("#search").addEventListener("input",e=>{state.search=e.target.value;if(state.graph.complete)renderAll();else need(["gdetail"]).then(renderAll)});
   $("#typeFilter").addEventListener("change",e=>{state.type=e.target.value;renderAll()});
   $("#regionFilter").addEventListener("change",e=>{state.region=e.target.value;renderAll()});
   $("#confidenceFilter").addEventListener("change",e=>{state.confidence=e.target.value;renderAll()});
@@ -148,7 +171,6 @@ function initControls(){
     const u=e.target.closest("[data-unset]");if(u){const k=u.dataset.unset;state[k]="";const sel={type:"#typeFilter",confidence:"#confidenceFilter",evidence:"#evidenceFilter",region:"#regionFilter"}[k];if(sel)$(sel).value="";renderAll();return}
     if(e.target.closest(".rlink,.rlink-inline,a.out,a[data-nav]"))return;   /* external links and in-page navigation never open the drawer */
     const el=e.target.closest("[data-id]");if(el&&!el.closest("svg")){if(e.target.closest("a[href]"))e.preventDefault();openNode(el.dataset.id)}});
-  initGraphControls();
   $("#theme").onclick=()=>{
     const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
     const next=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=next;
@@ -194,7 +216,7 @@ function showTab(name,push){
   if(push)patchHash({tab:name});
   if(dirty.has(name)||name==="integrations")renderView(name);
   /* the graph is laid out while hidden; size the first view once it has real dimensions */
-  if(name==="graph"&&G.full&&!G.sized&&$("#graphSvg").clientWidth){G.sized=true;graphStart()}
+  if(name==="graph"&&G.full&&!G.sized&&$("#graphSvg").clientWidth&&typeof graphStart==="function"){G.sized=true;graphStart()}
 }
 function tabKeys(e){
   const tabs=[...document.querySelectorAll(".tab")],i=tabs.indexOf(e.currentTarget);
@@ -213,7 +235,9 @@ function applyHash(){
   const l=p.get("lang");if(l&&l!==I18N.lang&&LANGS.some(x=>x.code===l)){switchLang(l);return}
   applyCoverageHash(p);
   if(filtersFromHash(p)&&state.graph)renderAll();
-  if(p.has("focus")||G.focus){const f=p.get("focus")||null;if(f!==G.focus){G.focus=f;G.view=null;renderGraph();if(f)requestAnimationFrame(()=>graphSelect(f))}}
+  /* graph pivot: focus=ID, or node=ID when the graph tab is asked for (the record drawer opens as well); gmode, gdepth and path=A~B */
+  {const f=p.get("focus")||(p.get("tab")==="graph"?p.get("node"):null)||null,m=p.get("gmode")==="overview"?"overview":"ego",dp=["1","2"].includes(p.get("gdepth"))?p.get("gdepth"):"chain",pa=p.get("path")||null;
+    if(f!==G.focus||m!==G.mode||dp!==G.depth||pa!==G.path){Object.assign(G,{focus:f,mode:m,depth:dp,path:pa,view:null});invalidate("graph")}}
   if(p.has("pick")||G.pick.length){const k=(p.get("pick")||"").split(",").filter(Boolean);if(k.join()!==G.pick.join()){G.pick=k;renderPick()}}
   if(p.has("tlf")||state.tlf){const x=p.get("tlf")||"";if(x!==(state.tlf||"")){state.tlf=x;invalidate("timeline")}}
   if(p.has("tech")||state.tech){const x=p.get("tech")||"";if(x!==state.tech){state.tech=x;const s=$("#tlTech");if(s)s.value=x;invalidate("timeline")}}
@@ -231,7 +255,7 @@ function applyHash(){
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],timeline:["js_tl"],detection:["reports","dm","js_dm"],trends:["reports"],
-  reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
+  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
   radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
@@ -241,8 +265,10 @@ const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains(
   diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
   entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),glossary:()=>renderGlossary(),predictions:()=>renderPredictions()};
 const dirty=new Set(Object.keys(VIEW_RENDER));
+/* Home and the graph render from the boot graph; every other page waits for the record detail (graph-detail.json) */
+const BOOT_VIEWS=new Set(["overview","graph"]);
 function renderView(name){
-  const fn=VIEW_RENDER[name];if(!fn)return;const deps=VIEW_NEEDS[name]||[];
+  const fn=VIEW_RENDER[name];if(!fn)return;const deps=[...(VIEW_NEEDS[name]||[]),...(BOOT_VIEWS.has(name)||state.graph?.complete?[]:["gdetail"])];
   if(!have(deps)){const box=document.getElementById(name);if(box&&!box.querySelector(".lazy-note"))box.insertAdjacentHTML("beforeend",`<p class="note lazy-note">${esc(t("common.loading"))}</p>`);
     need(deps).then(()=>{box?.querySelector(".lazy-note")?.remove();if(curPage===name||dirty.has(name))renderView(name)});return}
   dirty.delete(name);fn();afterRender();
@@ -338,10 +364,11 @@ function renderLandscape(){
   $("#leads").innerHTML=(L.research_queue||[]).map(q=>`<div class="dom"><header><h3 style="font-weight:500">${esc(q.claim)}</h3></header><p>${esc(q.reason)}</p><div class="tags"><span>${esc(q.status)}</span></div></div>`).join("");
 }
 /* ---------- graph: curved edges, pan and zoom on the viewBox, a pinned selection, type toggles */
-const G={hidden:new Set(),sel:null,view:null,full:null,anim:0,focus:null,pick:[]};
+/* sources, frameworks, models and test cases start hidden: sources are evidence in the record drawer, not nodes */
+const G={hidden:new Set(["source","framework","model","test-case"]),sel:null,view:null,full:null,anim:0,focus:null,pick:[],mode:"ego",depth:"chain",path:null};
 /* the report basket: records picked in the graph, opened together as an on-demand report page */
 const reportHref=(ids,depth=1)=>`report.html#ids=${ids.map(encodeURIComponent).join(",")}&depth=${depth}&lang=${I18N.lang}`;
-function setPick(ids){G.pick=[...new Set(ids)].filter(id=>state.graph.nodes.some(n=>n.id===id)).slice(0,40);patchHash({pick:G.pick.length?G.pick.join(","):null});renderPick();if(G.sel)graphSelect(G.sel)}
+function setPick(ids){G.pick=[...new Set(ids)].filter(id=>state.graph.nodes.some(n=>n.id===id)).slice(0,40);patchHash({pick:G.pick.length?G.pick.join(","):null});renderPick();if(G.sel&&typeof graphSelect==="function")graphSelect(G.sel)}
 function renderPick(){
   const box=$("#graphPick");if(!box)return;
   box.hidden=!G.pick.length;if(!G.pick.length){box.innerHTML="";return}
@@ -357,129 +384,7 @@ function egoIds(id){
   first.filter(x=>["campaign","incident","vulnerability","actor"].includes(nodes.get(x)?.type)).forEach(x=>hop(x).forEach(y=>keep.add(y)));
   return keep;
 }
-function setView(v,animate=true){
-  const svg=$("#graphSvg"),from=G.view||v;cancelAnimationFrame(G.anim);
-  const apply=b=>{G.view=b;svg.setAttribute("viewBox",`${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.w.toFixed(1)} ${b.h.toFixed(1)}`)};
-  if(!animate||matchMedia("(prefers-reduced-motion:reduce)").matches){apply(v);return}
-  const t0=performance.now(),D=280,ease=k=>1-Math.pow(1-k,3);
-  const step=now=>{const k=Math.min(1,(now-t0)/D),e=ease(k),m=a=>from[a]+(v[a]-from[a])*e;apply({x:m("x"),y:m("y"),w:m("w"),h:m("h")});if(k<1)G.anim=requestAnimationFrame(step)};
-  G.anim=requestAnimationFrame(step);
-}
-const graphAR=()=>{const svg=$("#graphSvg");return svg.clientWidth/Math.max(1,svg.clientHeight)||1.6};
-function clampView(v){const f=G.full,ar=graphAR(),maxW=Math.max(f.w*1.1,f.h*ar*1.05),w=Math.min(Math.max(v.w,f.w/8),maxW),h=w/ar;
-  const x=w>=f.w?f.x+(f.w-w)/2:Math.min(Math.max(v.x,f.x-40),f.x+f.w-w+40),y=h>=f.h?f.y+(f.h-h)/2:Math.min(Math.max(v.y,f.y-20),f.y+f.h-h+20);return{x,y,w,h}}
-function zoomAt(factor,cx,cy,animate=true){
-  const v=G.view;if(!v)return;const w=v.w*factor,h=v.h*factor;
-  cx??=v.x+v.w/2;cy??=v.y+v.h/2;
-  setView(clampView({x:cx-(cx-v.x)*factor,y:cy-(cy-v.y)*factor,w,h}),animate);
-}
-/* fit the columns to the width and start at the top; the graph is taller than wide, so it scrolls vertically */
-function graphFit(){const f=G.full,ar=graphAR(),w=f.w+20,h=w/ar;setView({x:f.x-10,y:f.y,w,h})}
-/* first view: labels at reading size, top-left; Fit and Whole graph are one click away */
-function graphStart(){const svg=$("#graphSvg"),f=G.full,ar=graphAR(),w=Math.min(f.w+20,Math.max(900,svg.clientWidth*1.05)),h=w/ar;setView({x:f.x-10,y:f.y,w,h},false)}
-function graphOverview(){const f=G.full,ar=graphAR();let h=f.h+20,w=h*ar;if(w<f.w){w=f.w;h=w/ar}setView(clampView({x:0,y:0,w,h}))}
-function graphSelect(id,{center=false}={}){
-  const svg=$("#graphSvg");G.sel=id;
-  const near=new Set(id?[id]:[]);
-  svg.querySelectorAll(".edge").forEach(l=>{const hit=!!id&&(l.dataset.a===id||l.dataset.b===id);l.classList.toggle("on",hit);if(hit){near.add(l.dataset.a);near.add(l.dataset.b)}});
-  svg.querySelectorAll(".node").forEach(g=>{g.classList.toggle("dim",!!id&&!near.has(g.dataset.nid));g.classList.toggle("on",g.dataset.nid===id);g.setAttribute("aria-pressed",g.dataset.nid===id)});
-  svg.classList.toggle("has-sel",!!id);
-  const card=$("#graphSel");
-  if(!id){card.hidden=true;return}
-  const n=state.graph.nodes.find(x=>x.id===id),links=[...near].filter(x=>x!==id).map(x=>state.graph.nodes.find(y=>y.id===x)).filter(Boolean).sort((a,b)=>TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type));
-  card.hidden=false;
-  card.innerHTML=`<div class="gsel-head"><span class="eyebrow">${esc(t("graph.selected"))} · ${esc(typeLabel(n.type))}</span><h3>${esc(n.label)}</h3><div class="gsel-meta">${n.data.confidence?conf(n.data.confidence):""}<span class="id">${esc(n.id)}</span></div></div>
-    <p class="note">${esc(t("graph.linked",{n:nf(links.length)}))}</p>
-    ${reportLinks(id).length?`<p class="note" style="margin-top:8px">${esc(t("rl.here",{n:reportLinks(id).length}))}</p>${linksRow(id,3)}<button type="button" class="export" data-explode="${esc(id)}">${esc(t("rl.explode"))}</button>`:""}
-    <ul class="gsel-list">${links.slice(0,40).map(x=>`<li><button type="button" class="gsel-go" data-go="${esc(x.id)}"><span class="gsel-type">${esc(typeLabel(x.type))}</span>${esc(x.label)}</button></li>`).join("")}</ul>
-    <div class="gsel-actions gsel-report"><button type="button" class="export${G.pick.includes(id)?" on":""}" data-pick="${esc(id)}" aria-pressed="${G.pick.includes(id)}">${esc(t(G.pick.includes(id)?"srp.picked":"srp.pick"))}</button><a class="export" href="${esc(reportHref(G.pick.includes(id)?G.pick:[...G.pick,id]))}" target="_blank" rel="noopener">${esc(t(G.pick.length&&!(G.pick.length===1&&G.pick[0]===id)?"srp.openwith":"srp.openone"))} ↗</a></div>
-    <div class="gsel-actions"><button type="button" class="export primary" data-open="${esc(id)}">${esc(t("graph.open"))}</button>${G.focus===id?"":`<button type="button" class="export" data-focus="${esc(id)}">${esc(t("graph.focus"))}</button>`}<button type="button" class="export" data-clear>${esc(t("graph.clear"))}</button></div>`;
-  const g=svg.querySelector(`.node[data-nid="${CSS.escape(id)}"]`),m=g&&G.view?g.transform.baseVal.consolidate()?.matrix:null;
-  if(center&&m){const v=G.view;setView(clampView({x:m.e-v.w/2+80,y:m.f-v.h/2,w:v.w,h:v.h}))}
-  /* the card floats over the right side of the graph: keep the selected node and its label in the part it leaves free */
-  else if(m&&getComputedStyle(card).position==="absolute"){
-    const v=G.view,sw=svg.clientWidth||1,free=v.w*Math.max(.35,(sw-card.offsetWidth-36)/sw),label=v.w*170/sw;
-    if(m.e+label>v.x+free||m.e<v.x+10)setView({x:m.e-free*.45,y:v.y,w:v.w,h:v.h});
-  }
-}
-function renderGraph(){
-  const ego=G.focus&&state.graph.nodes.some(n=>n.id===G.focus)?egoIds(G.focus):null;
-  const all=visibleNodes().filter(n=>!ego||ego.has(n.id)).slice(0,1200);
-  const fn=ego&&state.graph.nodes.find(n=>n.id===G.focus);
-  $("#graphFocus").innerHTML=fn?`<button type="button" class="chip on" data-unfocus title="${esc(t("graph.unfocus"))}">${esc(t("graph.focused",{name:fn.label}))}<span aria-hidden="true">×</span></button><button type="button" class="chip" data-explode="@focus">${esc(t("rl.focus"))}</button><a class="chip" href="${esc(reportHref([G.focus]))}" target="_blank" rel="noopener">${esc(t("srp.focusreport"))} ↗</a>`:"";
-  $("#graphFocus").hidden=!fn;
-  const present=[...TYPE_ORDER.filter(x=>all.some(n=>n.type===x)),...[...new Set(all.map(n=>n.type))].filter(x=>!TYPE_ORDER.includes(x))];
-  $("#graphTypes").innerHTML=present.map(x=>{const on=!G.hidden.has(x),c=all.filter(n=>n.type===x).length;return`<button type="button" class="chip${on?" on":""}" data-gtype="${esc(x)}" aria-pressed="${on}" title="${esc(t("graph.legend.toggle"))}">${esc(typeLabel(x))}<b>${c}</b></button>`}).join("");
-  const nodes=all.filter(n=>!G.hidden.has(n.type)),ids=new Set(nodes.map(n=>n.id));
-  const edges=state.graph.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
-  $("#graphCount").textContent=t("graph.count",{n:nf(nodes.length),e:nf(edges.length)});
-  const types=present.filter(x=>!G.hidden.has(x));
-  const W=Math.max(900,types.length*190),pad=44,rowH=24,top=64,groups=types.map(x=>nodes.filter(n=>n.type===x));
-  const H=top+Math.max(1,...groups.map(g=>g.length))*rowH+30,pos={};
-  const colX=i=>types.length===1?W/2:pad+i*(W-2*pad-150)/(types.length-1);
-  types.forEach((x,i)=>groups[i].forEach((n,j)=>pos[n.id]={x:colX(i),y:top+j*rowH,col:i,row:j}));
-  const svg=$("#graphSvg");G.full={x:0,y:0,w:W,h:H};
-  const curve=(a,b)=>{const dx=(b.x-a.x)*.5;return`M${a.x} ${a.y}C${a.x+dx} ${a.y} ${b.x-dx} ${b.y} ${b.x} ${b.y}`};
-  svg.innerHTML=`<rect class="gbg" x="-5000" y="-5000" width="${W+10000}" height="${H+10000}"/>`+
-    types.map((x,i)=>`<text class="gcol" x="${colX(i)-6}" y="30">${esc(typeLabel(x))} · ${groups[i].length}</text><line class="gcol-rule" x1="${colX(i)-6}" x2="${colX(i)+150}" y1="40" y2="40"/>`).join("")+
-    `<g class="edges">`+edges.map(e=>`<path class="edge" data-a="${esc(e.source)}" data-b="${esc(e.target)}" d="${curve(pos[e.source],pos[e.target])}"/>`).join("")+`</g>`+
-    nodes.map((n,k)=>{const p=pos[n.id],name=`${n.label} (${typeLabel(n.type)}, ${n.data.confidence?confLabel(n.data.confidence):t("conf.notrated")})`;return`<g class="node" data-nid="${esc(n.id)}" data-col="${p.col}" data-row="${p.row}" tabindex="${k===0?0:-1}" role="button" aria-pressed="false" aria-label="${esc(name)}" transform="translate(${p.x} ${p.y})" style="color:var(--ink)"><title>${esc(name)}</title><rect class="hit" x="-10" y="-11" width="168" height="22" rx="6"/><g transform="translate(-6 -6)">${confShape(n.data.confidence)}</g><text x="12" y="4">${esc(n.label.length>23?n.label.slice(0,22)+"…":n.label)}</text></g>`}).join("");
-  if(!G.view||!svg.dataset.ready){svg.dataset.ready="1";G.view=null;requestAnimationFrame(()=>graphStart())}else setView(clampView(G.view),false);
-  if(G.sel&&ids.has(G.sel))graphSelect(G.sel);else graphSelect(null);
-  const hover=(id,on)=>{if(G.sel)return;
-    const near=new Set([id]);svg.querySelectorAll(".edge").forEach(l=>{const hit=l.dataset.a===id||l.dataset.b===id;l.classList.toggle("on",on&&hit);if(hit){near.add(l.dataset.a);near.add(l.dataset.b)}});
-    svg.querySelectorAll(".node").forEach(g=>{g.classList.toggle("dim",on&&!near.has(g.dataset.nid));g.classList.toggle("on",on&&g.dataset.nid===id)})};
-  svg.onmouseover=e=>{const g=e.target.closest(".node");if(g)hover(g.dataset.nid,true)};
-  svg.onmouseout=e=>{const g=e.target.closest(".node");if(g)hover(g.dataset.nid,false)};
-  svg.onfocusin=e=>{const g=e.target.closest(".node");if(g)hover(g.dataset.nid,true)};
-  svg.onfocusout=e=>{const g=e.target.closest(".node");if(g)hover(g.dataset.nid,false)};
-  /* drag pans, a click without movement selects; Ctrl/Cmd + wheel zooms around the pointer */
-  let drag=null;
-  const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect(),v=G.view;return{x:v.x+(cx-r.left)/r.width*v.w,y:v.y+(cy-r.top)/r.height*v.h}};
-  svg.onpointerdown=e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,v:{...G.view},moved:false,id:e.pointerId}};
-  svg.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    if(!drag.moved&&Math.hypot(dx,dy)<4)return;
-    if(!drag.moved){drag.moved=true;svg.setPointerCapture(drag.id);svg.classList.add("panning")}
-    const r=svg.getBoundingClientRect();setView(clampView({...drag.v,x:drag.v.x-dx/r.width*drag.v.w,y:drag.v.y-dy/r.height*drag.v.h}),false)};
-  svg.onpointerup=e=>{const d=drag;drag=null;svg.classList.remove("panning");if(!d||d.moved)return;
-    const g=e.target.closest(".node");if(g){graphSelect(G.sel===g.dataset.nid?null:g.dataset.nid);g.focus({preventScroll:true})}else graphSelect(null)};
-  svg.onpointercancel=()=>{drag=null;svg.classList.remove("panning")};
-  svg.onwheel=e=>{
-    if(e.ctrlKey||e.metaKey){e.preventDefault();const p=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY>0?1.15:1/1.15,p.x,p.y,false);return}
-    /* plain wheel scrolls the graph; at its top or bottom edge the page takes over */
-    const v=G.view,r=svg.getBoundingClientRect(),dy=e.deltaY/r.height*v.h,dx=e.deltaX/r.width*v.w,next=clampView({...v,x:v.x+dx,y:v.y+dy});
-    if(Math.abs(next.y-v.y)<.5&&Math.abs(next.x-v.x)<.5)return;
-    e.preventDefault();setView(next,false)};
-  svg.ondblclick=e=>{const g=e.target.closest(".node");if(g)openNode(g.dataset.nid);else{const p=toSvg(e.clientX,e.clientY);zoomAt(1/1.6,p.x,p.y)}};
-  /* roving tabindex: one tab stop for the graph, arrows move between nodes */
-  svg.onkeydown=e=>{
-    const g=e.target.closest(".node");if(!g)return;
-    if(e.key==="Enter"){e.preventDefault();openNode(g.dataset.nid);return}
-    if(e.key===" "){e.preventDefault();graphSelect(G.sel===g.dataset.nid?null:g.dataset.nid);return}
-    if(e.key==="Escape"&&G.sel){graphSelect(null);return}
-    if(e.key==="+"||e.key==="="){zoomAt(1/1.3);return}if(e.key==="-"){zoomAt(1.3);return}if(e.key==="0"){graphFit();return}
-    const col=+g.dataset.col,row=+g.dataset.row,nodesEl=[...svg.querySelectorAll(".node")];
-    const inCol=c=>nodesEl.filter(n=>+n.dataset.col===c).sort((a,b)=>a.dataset.row-b.dataset.row);
-    let next=null;
-    if(e.key==="ArrowDown")next=inCol(col)[row+1];
-    else if(e.key==="ArrowUp")next=inCol(col)[row-1];
-    else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
-      for(let c=col+(e.key==="ArrowRight"?1:-1);c>=0&&c<types.length&&!next;c+=(e.key==="ArrowRight"?1:-1)){const list=inCol(c);if(list.length)next=list[Math.min(row,list.length-1)]}
-    }else return;
-    e.preventDefault();
-    if(next){nodesEl.forEach(n=>n.tabIndex=-1);next.tabIndex=0;next.focus()}
-  };
-}
-function initGraphControls(){
-  $("#graphTools").onclick=e=>{const b=e.target.closest("button");if(!b)return;({in:()=>zoomAt(1/1.3),out:()=>zoomAt(1.3),fit:graphFit,all:graphOverview})[b.dataset.zoom]?.()};
-  $("#graphTypes").onclick=e=>{const b=e.target.closest("[data-gtype]");if(!b)return;const x=b.dataset.gtype;G.hidden.has(x)?G.hidden.delete(x):G.hidden.add(x);G.view=null;renderGraph()};
-  const setFocus=id=>{G.focus=id;G.view=null;patchHash({focus:id});renderGraph();if(id)requestAnimationFrame(()=>graphSelect(id))};
-  $("#graphFocus").onclick=e=>{if(e.target.closest("[data-unfocus]"))setFocus(null)};
-  $("#graphPick").onclick=e=>{const u=e.target.closest("[data-unpick]");if(u)setPick(G.pick.filter(x=>x!==u.dataset.unpick));else if(e.target.closest("[data-unpick-all]"))setPick([])};
-  $("#graphSel").onclick=e=>{const go=e.target.closest("[data-go]"),op=e.target.closest("[data-open]"),fo=e.target.closest("[data-focus]"),pk=e.target.closest("[data-pick]");
-    if(pk){const x=pk.dataset.pick;setPick(G.pick.includes(x)?G.pick.filter(y=>y!==x):[...G.pick,x])}else if(fo)setFocus(fo.dataset.focus);else if(go)graphSelect(go.dataset.go,{center:true});else if(op)openNode(op.dataset.open);else if(e.target.closest("[data-clear]"))graphSelect(null)};
-  window.addEventListener("resize",()=>{if(G.view)setView(clampView(G.view),false)});
-}
+/* the graph page itself (layout, pivot, overview, insight panel) lives in graph.js, loaded on first visit (LAZY.js_graph) */
 function techStats(){
   const nodes=new Map(state.graph.nodes.map(n=>[n.id,n]));
   return state.graph.nodes.filter(n=>n.type==="technique").map(n=>{
@@ -659,6 +564,7 @@ function closeDrawer(){
 const SKIP=new Set(["id","type","name","summary","evidence_status","ai_role_basis","reliability","credibility","attribution_confidence","maturity_level","source_ids","sources","external_mappings","label","hypothesis","verification"]);
 function openNode(id,push=true){
   const n=state.graph.nodes.find(x=>x.id===id);if(!n)return;
+  if(!state.graph.complete){need(["gdetail"]).then(()=>openNode(id,push));return}
   if(n.type==="technique"&&!have(["eco"])){need(["eco"]).then(()=>openNode(id,push));return}
   if(n.type==="tool"&&!have(["dosidx"])){need(["dosidx"]).then(()=>openNode(id,push));return}
   if(push)patchHash({node:id});
