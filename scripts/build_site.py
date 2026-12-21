@@ -28,7 +28,8 @@ def run(*args: str) -> None:
 
 
 REPO = "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/"
-KIND_BY_DIR = {"dossiers": "dossier", "intel": "intel", "trends": "trends", "templates": "template", "intake": "intake"}
+KIND_BY_DIR = {"dossiers": "dossier", "intel": "intel", "trends": "trends", "templates": "template", "intake": "intake",
+               "flash": "flash", "weekly": "weekly", "quarterly": "quarterly"}
 
 
 def report_index(platform: dict) -> list[dict]:

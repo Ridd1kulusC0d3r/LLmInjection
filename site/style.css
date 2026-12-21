@@ -793,3 +793,8 @@ table.cmp thead th{font-weight:600}table.cmp tbody th{font:600 11px var(--sans);
 .gloss>div{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius-sm);padding:14px 16px}
 .gloss dt{font:700 15px var(--sans);margin:0 0 4px}.gloss dd{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
 @media (max-width:640px){.gloss{grid-template-columns:minmax(0,1fr)}}
+.pred-list{display:grid;gap:12px;margin-top:14px}.pred{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius);padding:16px 18px}
+.pred h3{margin:8px 0 6px;font:600 16px/1.4 var(--sans)}.pred-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pred-due{list-style:none;padding:0;margin:0}.pred-due li{padding:4px 0;font-size:14px}.pred-due time{font:500 12.5px var(--mono)}
+.q-ids{margin:6px 0;font-size:13px}.q-ids summary{cursor:pointer;color:var(--ink-2)}
+tr.ioc-expired code.ioc{text-decoration:line-through;text-decoration-color:var(--signal)}tr.ioc-expired td{color:var(--ink-3)}

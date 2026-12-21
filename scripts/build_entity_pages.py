@@ -39,7 +39,7 @@ L = {
            "index": "Páginas por entidade", "other": "English version", "undated": "sem data", "in": "entrada", "out": "saída",
            "static": "Versão estática gerada a partir de graph.json em cada build. Não adiciona fatos.",
            "c": {"high": "alta", "moderate": "moderada", "low": "baixa", "confirmed": "confirmada", "medium": "média"},
-           "dossier": "Dossiê da ferramenta", "report": "Relatório"},
+           "dossier": "Dossiê da ferramenta", "report": "Relatório", "exposure": "Exposição na internet"},
     "en": {"lang": "en", "type": {"actor": "Actor", "campaign": "Campaign", "incident": "Incident", "tool": "Tool",
                                  "vulnerability": "Vulnerability", "detection": "Detection"},
            "conf": "Confidence", "evid": "Evidence status", "facts": "Record data", "timeline": "Timeline",
@@ -49,7 +49,7 @@ L = {
            "index": "All entity pages", "other": "Versão em português", "undated": "undated", "in": "incoming", "out": "outgoing",
            "static": "Static version built from graph.json on every build. It adds no facts.",
            "c": {"high": "high", "moderate": "moderate", "low": "low", "confirmed": "confirmed", "medium": "medium"},
-           "dossier": "Tool dossier", "report": "Report"},
+           "dossier": "Tool dossier", "report": "Report", "exposure": "Internet exposure"},
 }
 
 CSS = """
@@ -104,9 +104,17 @@ def xref(out: Path, graph: dict, index: list[dict]) -> dict[str, list[dict]]:
         for nid, pats in tokens.items():
             if any(p.search(text) for p in pats):
                 found.setdefault(nid, []).append({"t": r["title"], "h": href, "k": "report", "r": r["path"]})
+    tools_file = ROOT / "data" / "tools.json"
+    for tool in json.loads(tools_file.read_text(encoding="utf-8")) if tools_file.exists() else []:
+        if tool.get("dossier_slug"):
+            found.setdefault(tool["id"], []).append({"t": tool["name"], "h": f"static/dossier-{tool['dossier_slug']}.html", "k": "dossier",
+                                                     "slug": tool["dossier_slug"]})
+        if tool.get("exposure_slug"):
+            found.setdefault(tool["id"], []).append({"t": tool["name"], "h": "static/exposure.html", "k": "exposure",
+                                                     "slug": tool["exposure_slug"]})
     for f in sorted((ROOT / "data" / "tool-dossiers").glob("*.json")):
         meta = json.loads(f.read_text(encoding="utf-8"))["meta"]
-        if meta.get("tool_id"):
+        if meta.get("tool_id") and not any(a["k"] == "dossier" for a in found.get(meta["tool_id"], [])):
             found.setdefault(meta["tool_id"], []).append({"t": meta["name"], "h": f"static/dossier-{f.stem}.html", "k": "dossier",
                                                           "slug": f.stem})
     return found

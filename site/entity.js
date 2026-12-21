@@ -44,7 +44,7 @@ function renderEntity(id){
   document.title=`${n.label} · LLMInjection`;
   const groups={};rels.forEach(r=>{const k=r.out?tOr("rel."+r.rel,r.rel):t("rel.incoming",{rel:tOr("rel."+r.rel,r.rel)});(groups[k]=groups[k]||[]).push(r)});
   const watched=wlGet().includes(id);
-  const alsoHref=a=>a.k==="dossier"&&typeof dosHref==="function"&&a.slug?dosHref(a.slug):a.r?`#tab=reports&report=${encodeURIComponent(a.r)}`:a.h;
+  const alsoHref=a=>a.k==="dossier"&&typeof dosHref==="function"&&a.slug?dosHref(a.slug):a.k==="exposure"?"#tab=exposure":a.r?`#tab=reports&report=${encodeURIComponent(a.r)}`:a.h;
   box.innerHTML=`<p class="ent-back"><button type="button" class="export" data-ent-back>← ${esc(t("ent.back"))}</button></p>
   <header class="ent-head"><div class="eyebrow">${esc(typeLabel(n.type))}</div><h2>${esc(n.label)}</h2>
     <p class="id">${esc(n.id)}${nodeDate(n)?` · ${esc(nodeDate(n))}`:""}</p>
@@ -61,7 +61,7 @@ function renderEntity(id){
     <section class="dp"><h3>${esc(t("drawer.relationships"))}</h3>${Object.keys(groups).length?Object.entries(groups).map(([k,v])=>`<div class="grp"><h4>${esc(k)} · ${v.length}</h4><ul>${v.map(r=>`<li>${entLink(r)} ${conf(r.confidence)}</li>`).join("")}</ul></div>`).join(""):`<p class="empty">${esc(t("ent.empty"))}</p>`}</section>
     <section class="dp"><h3>${esc(t("drawer.evidence"))}</h3><p class="note">${esc(t("ent.adm"))}</p>
       ${sources.length?`<ul class="ent-src">${sources.map(s=>`<li>${s.data.url?`<a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.label)}</a>`:esc(s.label)} <span class="id">${esc(s.data.publisher||"")}${adm(s)?` · Admiralty ${esc(adm(s))}`:""}</span></li>`).join("")}</ul>`:`<p class="empty">${esc(t("ent.empty"))}</p>`}</section>
-    <section class="dp"><h3>${esc(t("ent.also"))}</h3>${also.length?`<ul>${also.map(a=>`<li><a href="${esc(alsoHref(a))}"${a.h&&a.h.endsWith(".html")&&a.k!=="dossier"?"":" data-nav"}>${esc(a.t)}</a> <span class="id">${esc(t("ent.k."+a.k))}</span></li>`).join("")}</ul>`:`<p class="empty">${esc(t("ent.empty"))}</p>`}</section>
+    <section class="dp"><h3>${esc(t("ent.also"))}</h3>${also.length?`<ul>${also.map(a=>`<li><a href="${esc(alsoHref(a))}"${a.h&&a.h.endsWith(".html")&&a.k==="report"?"":" data-nav"}>${esc(a.t)}</a> <span class="id">${esc(t("ent.k."+a.k))}</span></li>`).join("")}</ul>`:`<p class="empty">${esc(t("ent.empty"))}</p>`}</section>
   </div>`;
   if(curPage==="entity")$("#entity").scrollIntoView({block:"start"});
 }
@@ -98,62 +98,67 @@ document.addEventListener("click",e=>{
   const r=e.target.closest("[data-cmp-rm]");if(r){const ids=(new URLSearchParams(location.hash.slice(1)).get("ids")||"").split(",").filter(x=>x&&x!==r.dataset.cmpRm);location.hash=`#tab=compare&ids=${encodeURIComponent(ids.join(","))}`}
 });
 
-/* ---------- data quality (data/quality.json from the data pipeline) and what stats.json already says */
-const qLabel=k=>tOr("q.k."+k,String(k).replace(/[_-]/g," "));
-function qValue(k,v){
-  if(typeof v==="number")return`<div class="stat"><b>${Number.isInteger(v)?nf(v):nf(v,{maximumFractionDigits:2})}</b><span>${esc(qLabel(k))}</span></div>`;
-  return"";
-}
-function qBlock(k,v){
-  if(v==null||typeof v==="number"||typeof v==="boolean")return"";
-  if(typeof v==="string")return`<p><b>${esc(qLabel(k))}:</b> ${esc(v)}</p>`;
-  if(Array.isArray(v)){
-    if(!v.length)return`<h3 class="sect">${esc(qLabel(k))}</h3><p class="empty">${esc(t("ent.empty"))}</p>`;
-    if(typeof v[0]!=="object")return`<h3 class="sect">${esc(qLabel(k))} · ${nf(v.length)}</h3><p class="id">${v.slice(0,60).map(x=>esc(x)).join(", ")}${v.length>60?" …":""}</p>`;
-    const cols=[...new Set(v.slice(0,50).flatMap(o=>Object.keys(o)))].slice(0,6);
-    return`<h3 class="sect">${esc(qLabel(k))} · ${nf(v.length)}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(qLabel(c))}</th>`).join("")}</tr></thead><tbody>${v.slice(0,50).map(o=>`<tr>${cols.map(c=>{const x=o[c];const id=typeof x==="string"&&state.graph.nodes.some(n=>n.id===x);return`<td>${id?`<a href="#" data-id="${esc(x)}">${esc(x)}</a>`:esc(Array.isArray(x)?x.join(", "):typeof x==="object"&&x?JSON.stringify(x):x??"")}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>${v.length>50?`<p class="note">${esc(t("q.more",{n:nf(v.length-50)}))}</p>`:""}`;
-  }
-  const nums=Object.entries(v).filter(([,x])=>typeof x==="number");
-  if(nums.length&&nums.length===Object.keys(v).length){const mx=Math.max(1,...nums.map(([,x])=>x));const pct=nums.every(([,x])=>x<=1);
-    return`<h3 class="sect">${esc(qLabel(k))}</h3><div class="bars sm">${nums.map(([a,x])=>`<div class="bar"><span>${esc(qLabel(a))}</span><i style="width:${(100*x/(pct?1:mx)).toFixed(1)}%"></i><b>${pct?nf(x,{style:"percent",maximumFractionDigits:0}):nf(x)}</b></div>`).join("")}</div>`}
-  return`<div class="dp q-sub"><h3>${esc(qLabel(k))}</h3><div class="strip q-strip">${Object.entries(v).map(([a,x])=>qValue(a,x)).join("")}</div>${Object.entries(v).map(([a,x])=>qBlock(a,x)).join("")}</div>`;
-}
+/* ---------- data quality: data/quality.json (scripts/data_quality.py) and the narrower stats.json view */
+const pct=x=>x==null?"—":nf(x,{style:"percent",maximumFractionDigits:1});
+const idsList=(ids)=>(ids||[]).map(id=>state.graph.nodes.some(n=>n.id===id)?`<a href="#" data-id="${esc(id)}">${esc(id)}</a>`:`<code>${esc(id)}</code>`).join(", ");
 function renderQuality(){
   const box=$("#qualityBody");if(!box)return;
   const Q=state.quality,st=state.sum?.stats;
-  const fromStats=st?`<div class="dp"><h3>${esc(t("q.stats"))}</h3><p class="note">${esc(t("q.stats.sub",{date:st.as_of||""}))}</p>
-    <div class="bars sm">${["actors","campaigns","incidents","relationships"].filter(k=>st.single_publisher?.[k]!=null&&st.counts?.[k]).map(k=>`<div class="bar"><span>${esc(t("q.single",{type:tOr("stat."+k,k)}))}</span><i style="width:${(100*st.single_publisher[k]/st.counts[k]).toFixed(1)}%"></i><b>${nf(st.single_publisher[k]/st.counts[k],{style:"percent",maximumFractionDigits:0})}</b></div>`).join("")}</div>
-    ${st.sources?.reliability?`<h3 class="sect">${esc(t("q.rel"))}</h3><div class="bars sm">${Object.entries(st.sources.reliability).map(([g,n])=>`<div class="bar"><span>${esc(g)}</span><i style="width:${(100*n/Math.max(...Object.values(st.sources.reliability))).toFixed(1)}%"></i><b>${nf(n)}</b></div>`).join("")}</div>`:""}
+  const fromStats=st?`<div class="dp"><h3>${esc(t("q.stats"))}</h3><p class="note">${esc(t("q.stats.sub",{date:st.as_of||""}))} ${esc(t("q.scope.stats"))}</p>
+    <div class="bars sm">${["actors","campaigns","incidents"].filter(k=>st.single_publisher?.[k]!=null&&st.counts?.[k]).map(k=>`<div class="bar"><span>${esc(t("q.single",{type:tOr("stat."+k,k)}))}</span><i style="width:${(100*st.single_publisher[k]/st.counts[k]).toFixed(1)}%"></i><b>${pct(st.single_publisher[k]/st.counts[k])}</b></div>`).join("")}</div>
     <p class="links"><a href="#tab=method" data-nav>${esc(t("method.link"))}</a><a href="#tab=releases&rn=RN-2026-12-21-04" data-nav>${esc(t("mx.rn",{id:"RN-2026-12-21-04"}))}</a></p></div>`:"";
-  if(!Q||Q.available===false){box.innerHTML=`<p class="caveat">${esc(t("q.none"))}</p>${fromStats}`;return}
-  const meta=["as_of","generated_by","generated","version"],top=Object.entries(Q).filter(([k])=>!meta.includes(k));
-  box.innerHTML=`${Q.as_of?`<p class="note">${esc(t("stat.asof",{date:Q.as_of}).replace("stats.json","quality.json"))}</p>`:""}
-    <div class="strip q-strip">${top.map(([k,v])=>qValue(k,v)).join("")}</div>${top.map(([k,v])=>qBlock(k,v)).join("")}${fromStats}`;
+  if(!Q||Q.available===false||!Q.summary){box.innerHTML=`<p class="caveat">${esc(t("q.none"))}</p>${fromStats}`;return}
+  const S=Q.summary,D=Q.datasets||{},P=Q.publisher_concentration||{},A=Q.verification_age||{},I=Q.iocs||{};
+  const ds=Object.keys(D);
+  box.innerHTML=`<p class="note">${esc(t("q.asof",{date:Q.meta?.as_of||"",n:nf(S.records||0),sets:ds.map(k=>tOr("stat."+k,k)).join(", ")}))}</p>
+  <div class="strip q-strip">${stat(pct(S.single_source_share),t("q.k.single_source_share"))}${stat(pct(S.single_publisher_share),t("q.k.single_publisher_share"))}${stat(pct(S.top5_publisher_share),t("q.k.top5"))}${stat(pct(S.orphan_share),t("q.k.orphan_share"))}${stat(nf(S.missing_evidence||0),t("q.k.missing_evidence"))}${stat(nf(S.iocs_past_valid_until||0),t("q.k.expired"))}</div>
+  <p class="note">${esc(t("q.scope.note"))}</p>
+  <h3 class="sect">${esc(t("q.bydataset"))}</h3>
+  <div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th></th><th class="num">${esc(t("q.k.records"))}</th><th class="num">${esc(t("q.k.single_source_share"))}</th><th class="num">${esc(t("q.k.single_publisher_share"))}</th><th class="num">${esc(t("q.k.orphan_share"))}</th><th class="num">${esc(t("q.k.missing_evidence"))}</th></tr></thead><tbody>
+  ${ds.map(k=>{const r=D[k];return`<tr><th scope="row">${esc(tOr("stat."+k,k))}</th><td class="num">${nf(r.records||0)}</td><td class="num">${pct(r.single_source_share)}</td><td class="num">${pct(r.single_publisher_share)}</td><td class="num">${pct(r.orphan_share)}</td><td class="num">${nf(r.missing_evidence||0)}</td></tr>`}).join("")}</tbody></table></div>
+  ${ds.map(k=>{const r=D[k],parts=[["q.orphans",r.orphan_ids],["q.missing",r.missing_evidence_records],["q.singlesrc",r.single_source_ids]].filter(([,v])=>Array.isArray(v)&&v.length);
+    return parts.length?`<details class="q-ids"><summary>${esc(tOr("stat."+k,k))}: ${esc(t("q.ids"))}</summary>${parts.map(([l,v])=>`<p><b>${esc(t(l))}</b> ${idsList(v)}</p>`).join("")}</details>`:""}).join("")}
+  <p class="note">${esc(Q.meta?.note||"")}</p>
+  <div class="dash two">
+    <div class="dp"><h3>${esc(t("q.pubconc"))}</h3><p class="note">${esc(t("q.pubconc.sub",{c:nf(P.citations||0),p:nf(P.publishers||0),hhi:nf(P.hhi??0,{maximumFractionDigits:3})}))}</p>
+      <div class="bars sm">${(P.top||[]).slice(0,10).map(x=>`<div class="bar"><span>${esc(x.publisher)}</span><i style="width:${(100*x.share/Math.max(...(P.top||[]).map(y=>y.share))).toFixed(1)}%"></i><b>${pct(x.share)}</b></div>`).join("")}</div></div>
+    <div class="dp"><h3>${esc(t("q.age"))}</h3><div class="table-wrap"><table class="tbl"><thead><tr><th></th><th class="num">${esc(t("q.k.records"))}</th><th class="num">${esc(t("q.median"))}</th><th class="num">${esc(t("q.max"))}</th><th class="num">&gt;90</th></tr></thead><tbody>
+      ${Object.entries(A).map(([k,v])=>`<tr><th scope="row">${esc(tOr("stat."+k,k))}</th><td class="num">${nf(v.records||0)}</td><td class="num">${nf(v.median_days??0)}</td><td class="num">${nf(v.max_days??0)}</td><td class="num">${nf(Object.entries(v.buckets||{}).filter(([b])=>b!=="0-90"&&b!=="missing").reduce((a,[,n])=>a+n,0))}</td></tr>`).join("")}</tbody></table></div><p class="note">${esc(t("q.age.note"))}</p>
+      <h3 class="sect">${esc(t("q.iocs"))}</h3><p>${esc(t("q.iocs.line",{n:nf(I.total||0),a:nf(I.by_status?.active||0),e:nf(I.by_status?.expired||0)}))} <a href="#tab=integrations" data-nav>${esc(t("tab.integrations"))}</a></p></div>
+  </div>${fromStats}`;
 }
 
-/* ---------- predictions and calibration (data/predictions.json, data/calibration.json) */
-const pList=P=>Array.isArray(P)?P:(P?.predictions||P?.items||[]);
-function predCell(p,...keys){for(const k of keys)if(p[k]!=null&&p[k]!=="")return p[k];return""}
+/* ---------- predictions (data/predictions.json) and calibration (data/calibration.json, scripts/calibration.py) */
+const ICD_PT={"quase sem chance":"almost-no-chance","muito improvável":"very-unlikely","improvável":"unlikely","chance equilibrada":"even-chance","provável":"likely","muito provável":"very-likely","quase certo":"almost-certain"};
+const CONF_PT={alta:"high",moderada:"moderate",baixa:"low"};
+const icdLabel=term=>ICD_PT[term]?t("icd."+ICD_PT[term]):term;
 function renderPredictions(){
   const box=$("#predBody");if(!box)return;
-  const P=state.preds,C=state.calib,list=pList(P);
+  const P=state.preds,C=state.calib,list=P?.predictions||[];
   if(!P||P.available===false||!list.length){box.innerHTML=`<p class="caveat">${esc(t("pred.none"))}</p>`;return}
-  const status=p=>String(predCell(p,"status","outcome_status","state")||"open");
-  const counts={};list.forEach(p=>{const s=status(p);counts[s]=(counts[s]||0)+1});
+  const counts={};list.forEach(p=>{counts[p.status]=(counts[p.status]||0)+1});
   const want=new URLSearchParams(location.hash.slice(1)).get("pst")||"";
-  const rows=list.filter(p=>!want||status(p)===want);
-  const prob=p=>{const v=predCell(p,"probability","p","likelihood");return typeof v==="number"?nf(v,{style:"percent",maximumFractionDigits:0}):esc(v)};
-  const bins=Array.isArray(C?.bins)?C.bins:Array.isArray(C?.buckets)?C.buckets:[];
-  const pt=b=>[+predCell(b,"predicted","p","forecast","bin_mid","mean_probability"),+predCell(b,"observed","hit_rate","frequency","actual"),+predCell(b,"n","count")||0];
-  const pts=bins.map(pt).filter(([x,y])=>isFinite(x)&&isFinite(y));
+  const rows=list.filter(p=>!want||p.status===want).sort((a,b)=>String(a.resolve_by).localeCompare(String(b.resolve_by)));
+  const pt=I18N.lang==="pt";
+  const due=(C?.due||[]).map(d=>`<li><time>${esc(d.resolve_by)}</time> · ${esc(t("pred.due.n",{n:nf(d.open)}))}</li>`).join("");
+  const pts=(C?.buckets||[]).filter(b=>b.resolved>0&&b.observed_rate!=null).map(b=>[b.forecast,b.observed_rate,b.resolved,b.term]);
   const W=260,H=260,sx=x=>20+x*(W-30),sy=y=>H-20-y*(H-30);
-  const diag=pts.length?`<svg class="calib" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("pred.calib.aria"))}"><title>${esc(t("pred.calib.aria"))}</title><rect x="20" y="10" width="${W-30}" height="${H-30}" fill="none" stroke="var(--rule-2)"/><line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="var(--ink-3)" stroke-dasharray="4 4"/>${pts.map(([x,y,n])=>`<circle cx="${sx(x).toFixed(1)}" cy="${sy(y).toFixed(1)}" r="${Math.max(3,Math.min(10,2+Math.sqrt(n)))}" fill="var(--signal)" fill-opacity=".75"><title>${esc(`${nf(x,{style:"percent"})} → ${nf(y,{style:"percent"})} (n=${n})`)}</title></circle>`).join("")}<text x="${W/2}" y="${H-4}" font-size="10" text-anchor="middle" fill="var(--ink-3)">${esc(t("pred.calib.x"))}</text><text x="8" y="${H/2}" font-size="10" text-anchor="middle" fill="var(--ink-3)" transform="rotate(-90 8 ${H/2})">${esc(t("pred.calib.y"))}</text></svg>`:"";
-  const brier=C&&typeof (C.brier??C.brier_score)==="number"?C.brier??C.brier_score:null;
-  box.innerHTML=`<div class="strip q-strip">${stat(nf(list.length),t("pred.total"))}${Object.entries(counts).map(([k,n])=>stat(nf(n),tOr("pred.st."+k,k))).join("")}${brier!=null?stat(nf(brier,{maximumFractionDigits:3}),t("pred.brier")):""}</div>
-    ${diag?`<div class="dp pred-cal"><h3>${esc(t("pred.calib"))}</h3>${diag}<p class="note">${esc(t("pred.calib.note"))}</p></div>`:C&&C.available!==false?"":`<p class="note">${esc(t("pred.nocalib"))}</p>`}
+  const diag=pts.length?`<svg class="calib" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("pred.calib.aria"))}"><title>${esc(t("pred.calib.aria"))}</title><rect x="20" y="10" width="${W-30}" height="${H-30}" fill="none" stroke="var(--rule-2)"/><line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="var(--ink-3)" stroke-dasharray="4 4"/>${pts.map(([x,y,n,term])=>`<circle cx="${sx(x).toFixed(1)}" cy="${sy(y).toFixed(1)}" r="${Math.max(3,Math.min(10,2+Math.sqrt(n)))}" fill="var(--signal)" fill-opacity=".75"><title>${esc(`${icdLabel(term)}: ${nf(y,{style:"percent"})} (n=${n})`)}</title></circle>`).join("")}</svg>`:"";
+  const made=(C?.buckets||[]).filter(b=>b.made).map(b=>`<div class="bar"><span>${esc(icdLabel(b.term))} <span class="id">${esc(b.band)}</span></span><i style="width:${(100*b.made/Math.max(...C.buckets.map(x=>x.made||0))).toFixed(1)}%"></i><b>${nf(b.made)}</b></div>`).join("");
+  box.innerHTML=`<div class="strip q-strip">${stat(nf(list.length),t("pred.total"))}${Object.entries(counts).map(([k,n])=>stat(nf(n),tOr("pred.st."+k,k))).join("")}${stat(C?.brier==null?"—":nf(C.brier,{maximumFractionDigits:3}),t("pred.brier"))}${stat(nf(C?.counts?.overdue||0),t("pred.overdue"))}</div>
+    ${C&&C.available!==false?`<div class="dash two"><div class="dp"><h3>${esc(t("pred.calib"))}</h3>${diag||`<p class="note">${esc(t("pred.calib.wait",{n:nf(C.brier_resolved||0)}))}</p>`}<div class="bars sm">${made}</div>${diag?`<p class="note">${esc(t("pred.calib.note"))}</p>`:""}</div>
+      <div class="dp"><h3>${esc(t("pred.duelist"))}</h3><ul class="pred-due">${due}</ul><p class="links"><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/PREDICTIONS.md" rel="noopener">PREDICTIONS.md</a></p></div></div>`:`<p class="note">${esc(t("pred.nocalib"))}</p>`}
+    <p class="note">${esc(P.meta?.policy||"")}</p>
     <div class="tlf chips seg" role="group">${[["",t("tl.f.all"),list.length],...Object.entries(counts).map(([k,n])=>[k,tOr("pred.st."+k,k),n])].map(([k,l,n])=>`<a class="chip${want===k?" on":""}" href="#tab=predictions${k?`&pst=${encodeURIComponent(k)}`:""}" data-nav>${esc(l)} <b>${nf(n)}</b></a>`).join("")}</div>
-    <div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>ID</th><th>${esc(t("pred.statement"))}</th><th>${esc(t("rep.kj.prob"))}</th><th>${esc(t("th.conf"))}</th><th>${esc(t("pred.made"))}</th><th>${esc(t("pred.due"))}</th><th>${esc(t("pred.status"))}</th></tr></thead>
-    <tbody>${rows.map(p=>`<tr><td class="id">${esc(predCell(p,"id"))}</td><td>${esc(predCell(p,"statement","claim","title","text"))}</td><td>${prob(p)}</td><td>${conf(predCell(p,"confidence"))}</td><td class="id">${esc(predCell(p,"made","created","date","issued"))}</td><td class="id">${esc(predCell(p,"resolve_by","due","deadline","horizon"))}</td><td>${esc(tOr("pred.st."+status(p),status(p)))}${predCell(p,"outcome")?` · ${esc(predCell(p,"outcome"))}`:""}</td></tr>`).join("")}</tbody></table></div>`;
+    <div class="pred-list">${rows.map(p=>{const subj=p.subject&&state.graph.nodes.find(n=>n.id===p.subject);return`<article class="pred" id="${esc(p.id)}">
+      <div class="pred-meta"><span class="id">${esc(p.id)}</span><span class="kj-prob">${esc(icdLabel(p.probability?.term||""))} <span class="kj-scale">${esc(p.probability?.band||"")}</span></span>${p.confidence?conf(CONF_PT[p.confidence]||p.confidence):`<span class="id">${esc(t("pred.noconf"))}</span>`}<span class="tcb">${esc(tOr("pred.st."+p.status,p.status))}</span></div>
+      <h3>${esc(pt?p.statement:(p.statement_en||p.statement))}</h3>
+      <dl class="facts"><dt>${esc(t("pred.made"))}</dt><dd>${esc(p.made_on||"")}</dd><dt>${esc(t("pred.due"))}</dt><dd>${esc(p.resolve_by||"")}${p.horizon?` · ${esc(p.horizon)}`:""}</dd>
+      ${subj?`<dt>${esc(t("pred.subject"))}</dt><dd>${ENT_TYPES.includes(subj.type)?`<a href="${entHref(subj.id)}" data-nav>${esc(subj.label)}</a>`:`<a href="#" data-id="${esc(subj.id)}">${esc(subj.label)}</a>`}</dd>`:""}
+      ${p.resolution_criteria?`<dt>${esc(t("pred.criteria"))}</dt><dd>${esc(p.resolution_criteria)}</dd>`:""}
+      ${p.origin?.file?`<dt>${esc(t("pred.origin"))}</dt><dd><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/${esc(p.origin.file)}" rel="noopener">${esc(p.origin.file)}</a> <span class="id">${esc(p.origin.pointer||"")}</span></dd>`:""}
+      ${p.resolution?`<dt>${esc(t("pred.resolution"))}</dt><dd>${esc(typeof p.resolution==="string"?p.resolution:p.resolution.note||JSON.stringify(p.resolution))}</dd>`:""}</dl>
+      ${(p.sources||[]).length?`<p class="links">${(p.sources||[]).map(sid=>{const s=state.graph.nodes.find(n=>n.id===sid);return s?.data?.url?`<a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.data.publisher||s.label)}</a>`:`<code>${esc(sid)}</code>`}).join("")}</p>`:""}</article>`}).join("")}</div>`;
 }
 
 /* ---------- glossary: the terms the reports and the Explorer use */

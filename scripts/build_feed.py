@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://ridd1kulusc0d3r.github.io/LLmInjection/"
 TITLE = "LLMInjection · Ameaças a sistemas de IA"
 SUBTITLE = "Relatórios, tendências semanais e novos registros de incidentes, campanhas e vulnerabilidades em IA, LLM e agentes."
-KIND_PT = {"intel": "Relatório", "dossier": "Dossiê", "trends": "Tendências da semana", "landscape": "Threat Landscape mensal", "platform": "Relatório da plataforma"}
+KIND_PT = {"intel": "Relatório", "dossier": "Dossiê", "trends": "Tendências da semana", "flash": "Alerta rápido", "weekly": "Resumo semanal", "quarterly": "Julgamentos trimestrais", "landscape": "Threat Landscape mensal", "platform": "Relatório da plataforma"}
 
 
 def _date(s: str) -> str:

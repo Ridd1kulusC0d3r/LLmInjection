@@ -95,7 +95,8 @@ function fillSelect(sel,allKey,values,labelFn,current){
 const byLabel=fn=>(a,b)=>fn(a).localeCompare(fn(b),I18N.locale);
 function buildFilters(){
   fillSelect($("#typeFilter"),"filter.type.all",[...new Set(state.graph.nodes.map(n=>n.type))].sort(byLabel(typeLabel)),typeLabel,state.type);
-  fillSelect($("#regionFilter"),"filter.region.any",[...new Set(state.graph.nodes.flatMap(n=>n.data.regions||[]))].sort(),x=>x,state.region);
+  {const rl=x=>/^[A-Z]{2}$/.test(x)&&typeof ccName==="function"?`${ccName(x)} (${x})`:tOr("region."+x,x);
+    fillSelect($("#regionFilter"),"filter.region.any",[...new Set(state.graph.nodes.flatMap(n=>n.data.regions||[]))].sort(byLabel(rl)),rl,state.region)}
   const present=new Set(state.graph.nodes.map(n=>n.data.confidence).filter(Boolean));
   CONF_ORDER=CONF_ALL.filter(c=>present.has(c));
   fillSelect($("#confidenceFilter"),"filter.conf.any",CONF_ORDER,confLabel,state.confidence);
@@ -596,7 +597,7 @@ function applyFilter(spec){
     patchHash({show:show||null,view:null});renderCoverage();showTab("coverage",true)}
 }
 function renderChips(){
-  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>x],["grade",state.grade,g=>grade(g)],["rel",state.rel,g=>t("mx.relchip",{g})]].filter(c=>c[1]);
+  const chips=[["type",state.type,typeLabel],["confidence",state.confidence,confLabel],["evidence",state.evidence,evLabel],["region",state.region,x=>tOr("region."+x,x)],["grade",state.grade,g=>grade(g)],["rel",state.rel,g=>t("mx.relchip",{g})]].filter(c=>c[1]);
   $("#filterChips").innerHTML=chips.map(([k,v,lab])=>`<button type="button" class="chip on" data-unset="${k}" title="${esc(t("filter.clear"))}">${esc(t("filter.active",{f:lab(v)}))}<span aria-hidden="true">×</span></button>`).join("");
   $("#filterChips").hidden=!chips.length;
   document.querySelectorAll("[data-filter]").forEach(el=>{const [k,v]=el.dataset.filter.split(":");el.classList.toggle("sel",(k==="confidence"&&state.confidence===v)||(k==="grade"&&state.grade===v))});

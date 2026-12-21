@@ -23,9 +23,9 @@ function intRows(){
 }
 function intTable(){
   const D=INT.data,rows=intRows();
-  const body=rows.map(r=>{const v=intRefang(r.indicator);
+  const body=rows.map(r=>{const v=intRefang(r.indicator);const expired=r.status==="expired"||(r.valid_until&&r.valid_until<new Date().toISOString().slice(0,10));
     const links=D.tools.filter(t=>t.pivots&&t.pivots[r.type]).map(t=>`<a class="pv" href="${esc(intPivot(t.pivots[r.type],v))}" target="_blank" rel="noopener noreferrer nofollow" title="${esc(t.name)}">${esc(intShort(t.name))}</a>`).join("");
-    return`<tr><td><code class="ioc">${esc(r.indicator)}</code><div class="id">${esc(r.type)} · ${esc(r.family)}</div></td><td>${esc(r.context)}<div>${srcChips([r.source_id])}</div></td><td class="id">${esc(r.status)}${r.last_seen?`<br>${esc(r.last_seen)}`:""}</td><td><div class="pvs">${links}</div></td></tr>`}).join("");
+    return`<tr${expired?' class="ioc-expired"':""}><td><code class="ioc">${esc(r.indicator)}</code><div class="id">${esc(r.type)} · ${esc(r.family)}</div></td><td>${esc(r.context)}<div>${srcChips([r.source_id])}</div></td><td class="id">${r.valid_until||r.first_seen?iocValidity(r).replace(/^<br>/,""):`${esc(r.status||"")}${r.last_seen?`<br>${esc(r.last_seen)}`:""}`}${r.to_block===true?`<br><span class="tcb">${esc(t("ioc.block"))}</span>`:r.to_block===false?`<br><span class="tcb">${esc(t("ioc.noblock"))}</span>`:""}</td><td><div class="pvs">${links}</div></td></tr>`}).join("");
   return`<p class="note">${esc(t("int.ioc.count",{n:nf(rows.length),all:nf(D.iocs.length)}))}</p><div class="table-wrap" tabindex="0"><table class="tbl intioc"><thead><tr><th>${esc(t("hub.ind"))}</th><th>${esc(t("hub.ctx"))}</th><th>${esc(t("int.status"))}</th><th>${esc(t("int.pivot"))}</th></tr></thead><tbody>${body||`<tr><td colspan="4" class="empty">${esc(t("int.ioc.none"))}</td></tr>`}</tbody></table></div>`;
 }
 function renderIntegrations(){

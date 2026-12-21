@@ -2,7 +2,7 @@
    masthead → BLUF → ranked key judgments → analysis with a side table of contents → appendices, collapsed.
    The structure comes from the build (reports-view/<n>.json, see scripts/report_structure.py); this file only lays it out.
    Loaded on demand the first time the Reports page opens. */
-const PROD_GROUPS=[["alert",["alert"]],["weekly",["weekly"]],["monthly",["monthly"]],["quarterly",["quarterly"]],["dossier",["dossier","actor"]],["threatmodel",["threatmodel"]],["intel",["intel"]]];
+const PROD_GROUPS=[["alert",["alert"]],["weekly",["weekly"]],["trends",["trends"]],["monthly",["monthly"]],["quarterly",["quarterly"]],["dossier",["dossier","actor"]],["threatmodel",["threatmodel"]],["intel",["intel"]]];
 const PROD_OTHER=["platform","diff","intake","report","template"];
 function renderSubscribe(){
   const b=$("#subscribe");if(!b)return;const c=SP.sub||{};

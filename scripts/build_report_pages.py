@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/"
-DIRS = ("intel", "dossiers", "trends")
+DIRS = ("intel", "dossiers", "trends", "flash", "weekly", "quarterly")
 # Where report figures (assets/tcem) are served from; the print edition points it at the files on disk.
 IMG_BASE = "../assets/"
 TAGS = {"EXP": "exploração", "SC": "cadeia de suprimentos", "PI": "injeção de prompt", "OFF": "uso ofensivo",
@@ -376,7 +376,7 @@ def view(path: Path, vulns: list[dict], rel: str | None = None, mode: str = "pag
     docx = fm.get("docx") or (f"reports/docx/{Path(pdf).stem}.docx" if pdf else "")
     docx = docx if docx and (ROOT / docx).exists() else ""
     words = len(re.sub(r"<[^>]+>", " ", content).split())
-    kind = kind or {"dossiers": "dossier", "trends": "trends", "intel": "intel"}.get(path.parent.name, "report")
+    kind = kind or {"dossiers": "dossier", "trends": "trends", "intel": "intel", "flash": "flash", "weekly": "weekly", "quarterly": "quarterly"}.get(path.parent.name, "report")
     return {"path": rel, "title": title, "kind": kind, "product": rs.product_of(rel, kind, title, fm), "date": meta.get("asof") or (date.group(1) if date else ""),
             "code": meta.get("code") or path.stem.upper(), "version": meta.get("version", ""), "tlp": meta.get("tlp", "TLP:CLEAR"),
             "asof": meta.get("asof", ""), "pdf": pdf, "docx": docx, "md": rel, "github": REPO + rel, "minutes": max(1, round(words / 220)),

@@ -270,7 +270,7 @@ def subheads(section_html: str) -> list[tuple[str, str]]:
 
 # ---------------------------------------------------------------------------------------------- product types
 
-PRODUCTS = ["intel", "alert", "weekly", "monthly", "quarterly", "dossier", "actor", "threatmodel", "diff", "platform", "intake", "report", "template"]
+PRODUCTS = ["intel", "alert", "weekly", "trends", "monthly", "quarterly", "dossier", "actor", "threatmodel", "diff", "platform", "intake", "report", "template"]
 
 
 def product_of(rel: str, kind: str, title: str, fm: dict) -> str:
@@ -288,8 +288,10 @@ def product_of(rel: str, kind: str, title: str, fm: dict) -> str:
         return "quarterly"
     if kind == "intel":
         return "intel"
-    if kind == "trends":
+    if kind == "weekly":
         return "weekly"
+    if kind == "trends":
+        return "trends"
     if kind == "landscape":
         return "diff" if stem.endswith("-diff") else "monthly"
     if kind == "dossier":
