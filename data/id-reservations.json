@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "purpose": "Identifier blocks reserved by parallel branches, and dated waivers for the original_read promotion rule. Written by scripts/reserve_ids.py; checked by make check.",
+    "how": "python3 scripts/reserve_ids.py --reserve PREFIX --count N --purpose TEXT, commit this file first, then use the ids. Close the block with --close FIRST_ID after merge.",
+    "stale_after_days": 14
+  },
+  "reservations": [
+    {
+      "prefix": "REL",
+      "first": "REL-915",
+      "last": "REL-1099",
+      "count": 185,
+      "branch": "claude/digest-20261221",
+      "reserved_on": "2026-12-21",
+      "status": "closed",
+      "closed_on": "2026-12-21",
+      "purpose": "2026-12-21 digest relationships; recorded from the note in scripts/link_actor_incidents.py (REL-915 to REL-930 used, merged in #116). The rest of the block stays retired."
+    }
+  ],
+  "waivers": [
+    {
+      "queue_id": "RQ-DIG-20261211-08",
+      "until": "2027-01-31",
+      "records": [
+        "VULN-METAMCP-CVE-2026-149104",
+        "VULN-METAMCP-CVE-2026-149103"
+      ],
+      "reason": "The review decision says the advisories were read in the original on 2026-12-21, but the item still carries original_read false. Set the flag in research-queue.json (owned by the queue branch) or demote the records."
+    },
+    {
+      "queue_id": "RQ-DIG-20261213-06",
+      "until": "2027-01-31",
+      "records": [
+        "VULN-F5-AI-GUARDRAILS-CVE-2026-144435"
+      ],
+      "reason": "The review decision says the advisories were read in the original on 2026-12-21, but the item still carries original_read false."
+    },
+    {
+      "queue_id": "RQ-DIG-20261214-04",
+      "until": "2027-01-31",
+      "records": [
+        "VULN-MCP-MEMORY-SERVICE-CVE-2026-151186"
+      ],
+      "reason": "The review decision says the advisories were read in the original on 2026-12-21, but the item still carries original_read false."
+    },
+    {
+      "queue_id": "RQ-3A0BD37D56915FEE",
+      "until": "2027-01-31",
+      "records": [
+        "VULN-F5-AI-GUARDRAILS-CVE-2026-144435"
+      ],
+      "reason": "The review decision says the advisories were read in the original on 2026-12-21, but the item has no original_read field."
+    },
+    {
+      "queue_id": "RQ-B0BC0E4C586A6038",
+      "until": "2027-01-31",
+      "records": [
+        "VULN-CIRCLECI-MCP-CVE-2026-95858"
+      ],
+      "reason": "Accepted with no original_read field; the decision does not say whether the original was read. Confirm and set the flag, or demote the record."
+    }
+  ]
+}

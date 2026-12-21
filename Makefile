@@ -82,6 +82,7 @@ check: lint test validate audit sigma
 	python3 scripts/export_stix.py --check
 	python3 scripts/build_wazuh.py --check
 	python3 scripts/assign_ids.py --check
+	python3 scripts/reserve_ids.py --check
 	python3 scripts/build_news.py --check
 	python3 scripts/build_case_coverage.py --check
 	python3 scripts/build_exposure_brief.py --check
