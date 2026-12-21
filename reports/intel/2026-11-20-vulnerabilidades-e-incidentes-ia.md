@@ -1069,11 +1069,11 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json` | 46 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 24 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 25 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 74 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 75 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
@@ -1085,8 +1085,8 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | Web, WAF e CDN | 12 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 18 | 7 | 4 |
-| Gateway e logs de LLM | 9 | 5 | 5 |
-| Agentes e MCP (tool calls) | 36 | 17 | 17 |
+| Gateway e logs de LLM | 10 | 6 | 6 |
+| Agentes e MCP (tool calls) | 37 | 18 | 18 |
 | Código, CI e registros de pacote | 16 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->

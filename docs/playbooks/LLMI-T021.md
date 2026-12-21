@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 6 record(s), 4 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 0 rule file(s), 2 specification(s) |
+| Detections | 0 rule file(s), 3 specification(s) |
 | Controls | 3 |
 | Benchmarks | 0 |
 
@@ -71,6 +71,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `aggregated tools/list across all configured servers`, `server-to-tool ownership map`, `tool-name token matches inside foreign descriptions`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-PROV-20261221-01 · MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)
+
+- **Severity:** medium
+- **Hypothesis:** A malicious or compromised MCP server advertises a tool whose name carries format or template syntax (braces, percent signs, brackets) or non-ASCII look-alike letters, so that a client, tracer or logger that interpolates the name into a template evaluates it. Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVE-2026-156489, 2026-12-21, CVSS 4.0 9.2) is the first advisory for this path: instrument_mcp() formatted the server-supplied name with str.format from 3.12.0 to before 6.0.1, and the Claude Agent SDK integration was fixed in the same commit. The advisory's workaround is the allowlist this rule applies. No exploitation in the wild is reported.
+- **Telemetry:** `MCP client, host or gateway logs with JSON-RPC method and tool name (tools/list results, tools/call requests)`, `agent tracing spans (OpenTelemetry/Logfire) that record the tool name`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **MCP Explicit User Consent** (`CTRL-MCP-CONSENT`): Require clear user consent before connecting servers or invoking consequential tools.
@@ -87,7 +94,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 3 of 3 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
