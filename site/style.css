@@ -570,7 +570,6 @@ body:not(.home) .mast-title,body:not(.home) #metrics{display:none}
 .caveat p{margin:.3em 0}
 .noreg{font-size:12.5px;color:var(--ink-3);font-style:italic}
 .warn{border-left:3px solid var(--signal);padding:6px 12px;background:var(--signal-soft);border-radius:6px}
-.bluf{font:17px/1.5 var(--serif);border-left:3px solid var(--signal);padding:4px 0 4px 14px;margin:12px 0}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 .dv{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius-sm);padding:12px 14px;min-width:0;overflow-wrap:anywhere}
 .dv h4{margin:0 0 6px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -606,5 +605,15 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px 16px}
   .mdl{grid-template-columns:1fr;gap:2px 0}.mdl dd{margin-bottom:8px}
   .lskip{display:none}
   .strip[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .sresults{position:fixed;left:16px;right:16px;top:auto;max-height:60vh}
+  .sresults{position:static;margin-top:6px;max-height:60vh}
 }
+.rn{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius);padding:16px 18px;margin:0 0 14px;min-width:0;overflow-wrap:anywhere}
+.rn h3{margin:.4em 0 .3em}.rn-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font:12px var(--mono);color:var(--ink-3)}
+.rn details summary{cursor:pointer;font-weight:600;margin:6px 0}
+.rn-body ul,.rn-body ol{padding-left:1.3em}.rn-body li{margin:.25em 0}.rn-body h4{margin:1.2em 0 .4em}
+.rn-body .table-wrap{margin:8px 0}.rn-body .table-wrap .tbl{min-width:560px}
+.chips.seg{margin:0 0 12px}.chips.seg .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (min-width:900px){.tabs .tab{padding-left:7px;padding-right:7px}}
+@media(max-width:860px){.sbox{flex:0 0 auto;width:100%}}
+.sres b{display:block;font:600 14px/1.35 var(--sans);color:var(--ink)}.sres .id{display:block;font-size:11.5px;color:var(--ink-3)}
+.ach-concl{border-left:3px solid var(--signal);background:var(--paper-2);padding:10px 14px;margin:12px 0;border-radius:6px}

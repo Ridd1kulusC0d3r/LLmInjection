@@ -184,6 +184,10 @@ def search_index(reports: list[dict] | None = None) -> dict:
     for n in load("news.json")["items"]:
         add(n["id"], "news", n["title"].get("pt") or n["title"].get("en", n["id"]), [n["title"].get("en", ""), *(n.get("tags") or [])],
             f"#tab=news&news={n['id']}", n.get("date", ""))
+    if (DATA / "release-notes.json").exists():
+        for n in load("release-notes.json")["notes"]:
+            add(n["id"], "release", n["title"].get("pt") or n["title"].get("en", n["id"]), [n["title"].get("en", ""), *n.get("kinds", [])],
+                f"#tab=releases&rn={n['id']}", n.get("date", ""))
     for p in load("pirs.json")["pirs"]:
         add(p["id"], "pir", p["question"], [p.get("consumer", "")], f"#tab=pirs&pir={p['id']}")
     for a in load("ach.json")["analyses"]:
@@ -261,7 +265,7 @@ def provisional_nexus(text: str | None) -> tuple[str | None, str]:
     if not t or low.startswith(("not stated", "unattributed", "unknown")):
         kind = "criminal" if "financially motivated" in low else "hacktivist" if "hacktiv" in low else "unattributed"
         return None, kind
-    head = re.split(r"[(,;]| nexus| state| based|-based", t, maxsplit=1)[0].strip().lower()
+    head = re.split(r"[(,;]| nexus|-nexus| state| based|-based", t, maxsplit=1)[0].strip().lower()
     code = COUNTRY.get(head)
     kind = "criminal" if "financially motivated" in low else "other"
     return code, kind
@@ -424,7 +428,9 @@ def check(diff: dict | None = None) -> list[str]:
 
 def write(out: Path, diff: dict | None, reports: list[dict] | None = None) -> list[str]:
     # geo-view.json is the site's enriched view; the canonical data/actors-by-country.json reaches api/v1 through build_api.py
-    files = {"analysis.json": analysis(), "search-index.json": search_index(reports), "geo-view.json": actors_by_country(),
+    from release_notes_view import view as release_notes  # noqa: PLC0415
+
+    files = {"release-notes-view.json": release_notes(), "analysis.json": analysis(), "search-index.json": search_index(reports), "geo-view.json": actors_by_country(),
              "explorer-summary.json": explorer_summary(out)}
     if diff is not None:
         files["whats-new.json"] = whats_new(diff)

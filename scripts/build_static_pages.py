@@ -64,7 +64,7 @@ def page(title: str, body: str, path: str, desc: str) -> str:
         ("index.html", "Índice"), ("hub.html", "Ferramentas ofensivas"), ("exposure.html", "Exposição"), ("dossiers.html", "Dossiês"),
         ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"), ("radar.html", "Radar de fontes"),
         ("analysis.html", "PIRs, ACH, Diamond"), ("actors-by-country.html", "Atores por país"), ("method.html", "Método e confiança"),
-        ("../", "Explorer interativo")])
+        ("release-notes.html", "Notas de versão"), ("../", "Explorer interativo")])
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · LLMInjection</title><meta name="description" content="{esc(desc)}">
@@ -316,7 +316,7 @@ def method(p: Pages) -> str:
         out.append(f'<h2 id="m-{s}">{esc(d[f"method.{s}.h"])}</h2><p>{esc(d[f"method.{s}.p"])}</p>')
         out.append(table(["Termo", "Significado"], [[f"<b>{esc(d[f'method.{s}.{i}.k'])}</b>", esc(d[f"method.{s}.{i}.v"])] for i in secs[s]]))
     out.append(f'<p class="mut">Regras completas: <a href="{REPO}docs/TRADECRAFT.md">TRADECRAFT.md</a>, <a href="{REPO}docs/METHODOLOGY.md">METHODOLOGY.md</a>, '
-               f'<a href="{REPO}docs/SOURCE-GRADING.md">SOURCE-GRADING.md</a>.</p>')
+               f'<a href="{REPO}docs/SOURCE-GRADING.md">SOURCE-GRADING.md</a>. Mudanças de método: <a href="release-notes.html">Notas de versão</a>.</p>')
     return "\n".join(out)
 
 
@@ -357,6 +357,24 @@ def countries(p: Pages) -> str:
     return "\n".join(out)
 
 
+def release_notes(p: Pages) -> str:
+    """Methodology release notes in pt-BR, bodies rendered from Markdown at build time."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from release_notes_view import view  # noqa: PLC0415
+
+    kind = {"logic": "lógica", "structure": "estrutura", "assessment": "avaliação"}
+    v = view()
+    out = ["<h1>Notas de versão metodológicas</h1>", f'<p class="note">{esc(v["scope"]["pt"])}</p>',
+           f'<p class="mut">Como ler as escalas: <a href="method.html">Método e confiança</a>. Ingestão de casos: '
+           f'<a href="{REPO}docs/INTELLIGENCE-CHANGELOG.md">changelog de inteligência</a>.</p>']
+    for n in v["notes"]:
+        docs = ", ".join(f'<a href="{esc(d["url"])}">{esc(d["path"])}</a>' for d in n["docs"])
+        out.append(f'<h2 id="{esc(n["id"])}">{esc(n["title"]["pt"])}</h2><p class="mut">{esc(n["date"])} · <code>{esc(n["id"])}</code> · '
+                   f'{esc(", ".join(kind.get(k, k) for k in n["kinds"]))}</p><p><b>{esc(n["summary"]["pt"])}</b></p>'
+                   f'<details><summary>Ler a nota completa</summary>{n["body_html"]["pt"]}</details>' + (f'<p class="mut">Documentos: {docs}</p>' if docs else ""))
+    return "\n".join(out)
+
+
 PAGES = [("hub.html", "Ferramentas ofensivas: IOCs, TTPs e IOAs", hub, "Famílias de ferramentas ofensivas agênticas com IOCs, IOAs, caminho de ataque e sinais."),
          ("exposure.html", "Exposição", exposure, "Instâncias expostas de agentes ofensivos por agente, país e provedor."),
          ("cases.html", "Malware com IA, Brasil e fraude", cases, "Cobertura defensiva por caso: malware que usa IA, operações contra o Brasil e fraude com IA."),
@@ -366,6 +384,7 @@ PAGES = [("hub.html", "Ferramentas ofensivas: IOCs, TTPs e IOAs", hub, "Família
          ("sources.html", "Fontes", sources, "Registro de fontes com grau e link original."),
          ("analysis.html", "PIRs, ACH e Modelo Diamond", analysis, "Requisitos prioritários de inteligência, hipóteses concorrentes e diamantes, com fontes."),
          ("actors-by-country.html", "Atores por país", countries, "Nexo de país atribuído pelas fontes citadas e geografia das vítimas, mantidos separados."),
+         ("release-notes.html", "Notas de versão", release_notes, "Mudanças na lógica, na estrutura dos dados ou na forma de avaliar, com data e explicação."),
          ("method.html", "Método e confiança", method, "Como ler status de evidência, confiança ICD 203, código Admiralty e papel da IA."),
          ("radar.html", "Radar de fontes", radar, "Pistas recentes de blogs, notícias, artigos, CVEs e repositórios sobre ameaças a IA, e fontes ainda não registradas.")]
 

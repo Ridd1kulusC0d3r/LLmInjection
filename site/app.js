@@ -63,6 +63,7 @@ const LAZY={
   translations:["translations.json",d=>{state.translations=d}],
   radar:["radar.json",d=>{EX.radar=d}],
   analysis:["analysis.json",d=>{EX.analysis=d}],
+  releases:["release-notes-view.json",d=>{EX.releases=d}],
   countries:["geo-view.json",d=>{EX.countries=d}],
   whatsnew:["whats-new.json",d=>{EX.whatsnew=d}],
   search:["search-index.json",d=>{EX.search=d}]
@@ -147,7 +148,7 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* ---------- tabs, hash, keyboard */
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
-const TAB_GROUPS={news:["news","whatsnew","radar"],landscape:["landscape","trends","countries"],hub:["dossiers","hub","exposure","integrations"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],reports:["reports","pirs","ach","diamond"],ecosystem:["ecosystem","sources","method","languages"]};
+const TAB_GROUPS={news:["news","whatsnew","radar"],landscape:["landscape","trends","countries"],hub:["dossiers","hub","exposure","integrations"],ttps:["ttps","coverage","matrix"],hunting:["hunting","detection"],reports:["reports","pirs","ach","diamond"],ecosystem:["ecosystem","sources","method","releases","languages"]};
 const groupOf=name=>Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
 let curPage="overview";
 function renderSubnav(){
@@ -200,13 +201,13 @@ function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{techniq
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
   reports:["reports","sub"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
-  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[]};
+  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
   hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
   news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
-  diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod()};
+  diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases()};
 const dirty=new Set(Object.keys(VIEW_RENDER));
 function renderView(name){
   const fn=VIEW_RENDER[name];if(!fn)return;const deps=VIEW_NEEDS[name]||[];
@@ -459,8 +460,8 @@ function renderWhatsNew(){
   const rows=W.items.filter(r=>(!EX.wnType||r.type===EX.wnType)&&(!EX.wnStatus||r.status===EX.wnStatus));
   const lab=r=>r.href?(r.href.startsWith("#node=")?`<a href="#" data-id="${esc(r.id)}">${esc(r.label)}</a>`:`<a href="${esc(r.href)}" data-nav>${esc(r.label)}</a>`):esc(r.label);
   body.innerHTML=`<p class="note">${esc(t("new.base",{base:W.baseline||"–",cur:(W.current||"").slice(0,10)}))}${W.counts?.relationship?" · "+esc(t("new.rels",{n:nf(W.counts.relationship)})):""}</p>
-    <div class="chips filters" role="group" aria-label="${esc(t("new.filter"))}"><button type="button" class="chip${EX.wnType?"":" on"}" data-wnt="">${esc(t("new.all"))}<b>${nf(W.items.length)}</b></button>${types.map(([k,n])=>`<button type="button" class="chip${EX.wnType===k?" on":""}" data-wnt="${esc(k)}">${esc(tOr("stype."+k,typeLabel(k)))}<b>${nf(n)}</b></button>`).join("")}</div>
-    <div class="chips filters" role="group" aria-label="${esc(t("new.filter.status"))}">${["","added","changed","removed"].map(k=>`<button type="button" class="chip${EX.wnStatus===k?" on":""}" data-wns="${k}">${esc(k?t("new."+k):t("new.all"))}</button>`).join("")}</div>
+    <div class="chips seg" role="group" aria-label="${esc(t("new.filter"))}"><button type="button" class="chip${EX.wnType?"":" on"}" data-wnt="">${esc(t("new.all"))}<b>${nf(W.items.length)}</b></button>${types.map(([k,n])=>`<button type="button" class="chip${EX.wnType===k?" on":""}" data-wnt="${esc(k)}">${esc(tOr("stype."+k,typeLabel(k)))}<b>${nf(n)}</b></button>`).join("")}</div>
+    <div class="chips seg" role="group" aria-label="${esc(t("new.filter.status"))}">${["","added","changed","removed"].map(k=>`<button type="button" class="chip${EX.wnStatus===k?" on":""}" data-wns="${k}">${esc(k?t("new."+k):t("new.all"))}</button>`).join("")}</div>
     <div class="table-wrap" tabindex="0" style="margin-top:14px"><table class="tbl wn"><thead><tr><th>${esc(t("th.date"))}</th><th>${esc(t("th.status"))}</th><th>${esc(t("th.type"))}</th><th>${esc(t("th.record"))}</th><th>${esc(t("new.th.log"))}</th></tr></thead><tbody>${rows.slice(0,EX.wnLimit).map(r=>`<tr><td class="id">${esc(r.date||"–")}${r.date_kind?`<br><span class="note">${esc(tOr("new.dk."+r.date_kind,r.date_kind))}</span>`:""}</td><td><span class="tlb wn-${esc(r.status)}">${esc(t("new."+r.status))}</span></td><td>${esc(tOr("stype."+r.type,typeLabel(r.type)))}</td><td>${lab(r)}<br><span class="id">${esc(r.id)}</span></td><td>${r.changelog?`<span class="id">${esc(r.changelog.date)}</span> ${esc(r.changelog.title)}`:"–"}</td></tr>`).join("")||`<tr><td colspan="5">${esc(t("new.nochanges"))}</td></tr>`}</tbody></table></div>
     ${rows.length>EX.wnLimit?`<p><button type="button" class="export" data-wnmore>${esc(t("common.more",{n:nf(rows.length-EX.wnLimit)}))}</button></p>`:""}`;
   body.querySelectorAll("[data-wnt]").forEach(b=>b.onclick=()=>{EX.wnType=b.dataset.wnt;EX.wnLimit=120;renderWhatsNew();afterRender()});

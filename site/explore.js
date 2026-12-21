@@ -1,7 +1,7 @@
 /* Explorer pages built from read-only build outputs (scripts/build_explorer_data.py, build_tool_dossiers.py,
    source_radar.py): global search, tool dossiers, source radar, PIRs, ACH, Diamond Model, actors by country and
    the method page. Every file is fetched on first use through need() in app.js. Loaded before app.js. */
-const EX={search:null,radar:null,analysis:null,countries:null,whatsnew:null,dossier:null,dosCache:{},tier:"",geo:"origin",wnType:"",wnStatus:"",wnLimit:120,sel:-1};
+const EX={releases:null,search:null,radar:null,analysis:null,countries:null,whatsnew:null,dossier:null,dosCache:{},tier:"",geo:"origin",wnType:"",wnStatus:"",wnLimit:120,sel:-1};
 const exLang=()=>I18N.lang;
 /* pt text first in Portuguese; other languages read English when the record has it, with a visible marker */
 const ptOnly=()=>exLang()==="pt"?"":`<p class="note lang-note">${esc(t("ex.ptonly"))}</p>`;
@@ -59,7 +59,7 @@ function renderDossiers(){
   if(EX.dossier&&dosRow(EX.dossier)){renderDossier(EX.dossier);return}
   const tiers=["A","B","C"],rows=I.index.filter(x=>!EX.tier||x.tier===EX.tier).sort((a,b)=>(b.active||0)-(a.active||0)||a.name.localeCompare(b.name));
   box.innerHTML=`<p class="note">${esc(t("dos.tiers"))} ${methodLink()}</p>
-    <div class="chips filters" role="group" aria-label="${esc(t("dos.tier"))}"><button type="button" class="chip${EX.tier?"":" on"}" data-dtier="" aria-pressed="${!EX.tier}">${esc(t("dos.all"))}<b>${nf(I.index.length)}</b></button>${tiers.map(k=>`<button type="button" class="chip${EX.tier===k?" on":""}" data-dtier="${k}" aria-pressed="${EX.tier===k}">${esc(t("dos.tier.n",{t:k}))}<b>${nf(I.index.filter(x=>x.tier===k).length)}</b></button>`).join("")}</div>
+    <div class="chips seg" role="group" aria-label="${esc(t("dos.tier"))}"><button type="button" class="chip${EX.tier?"":" on"}" data-dtier="" aria-pressed="${!EX.tier}">${esc(t("dos.all"))}<b>${nf(I.index.length)}</b></button>${tiers.map(k=>`<button type="button" class="chip${EX.tier===k?" on":""}" data-dtier="${k}" aria-pressed="${EX.tier===k}">${esc(t("dos.tier.n",{t:k}))}<b>${nf(I.index.filter(x=>x.tier===k).length)}</b></button>`).join("")}</div>
     <div class="rcards dcards" style="margin-top:16px">${rows.map(x=>`<a class="rcard" href="${esc(dosHref(x.slug))}" data-nav><span class="eyebrow">${esc(t("dos.tier.n",{t:x.tier}))} · ${esc(t("dos.malicious"))}: ${esc(x.malicious_use_evidence)}</span><b>${esc(x.name)}</b><span class="note">${esc((blufOf(x)||"").slice(0,170))}${(blufOf(x)||"").length>170?"…":""}</span><span class="id">${x.active!=null?esc(t("dos.active",{n:nf(x.active)}))+" · ":""}${esc(x.as_of)}</span></a>`).join("")}</div>`;
   box.querySelectorAll("[data-dtier]").forEach(b=>b.onclick=()=>{EX.tier=b.dataset.dtier;renderDossiers()});
 }
@@ -84,7 +84,7 @@ async function renderDossier(slug){
     <div class="eyebrow">${esc(t("dos.eyebrow"))} · TLP:${esc(m.tlp)}</div><h2 id="dosTitle">${esc(m.name)}</h2>
     <p class="note">${esc(t("dos.meta",{tier:m.tier,date:m.as_of}))} · ${esc(m.classification)} · ${esc(m.dual_use?t("dos.dual"):t("dos.notdual"))} · ${esc(t("dos.malicious"))}: <b>${esc(m.malicious_use_evidence)}</b></p>
     <p class="links dwhere"><span class="id">${esc(t("dos.where"))}</span>${where.join("")}</p>
-    <h3 class="sect">BLUF</h3><p class="bluf">${esc(blufOf(d))}</p>${exLang()!=="pt"&&exLang()!=="en"?`<p class="note lang-note">${esc(t("ex.enonly"))}</p>`:""}
+    <p class="bluf">${esc(blufOf(d))}</p>${exLang()!=="pt"&&exLang()!=="en"?`<p class="note lang-note">${esc(t("ex.enonly"))}</p>`:""}
     ${ptOnly()}
     <dl class="facts">${fact("dos.f.aliases",(i.aliases||[]).join(", "))}${fact("dos.f.maint",i.maintainer)}${fact("dos.f.status",i.status)}${fact("dos.f.license",i.license)}${fact("dos.f.first",i.first_seen)}${fact("dos.f.last",i.last_activity)}</dl>
     ${e?`<h3 class="sect">${esc(t("dos.exposure"))}</h3><div class="strip" style="grid-template-columns:repeat(4,1fr)">${stat(nf(e.active),t("exp.active"))}${stat(nf(e.confirmed),t("exp.confirmed"))}${stat(nf(e.new),t("exp.new"))}${stat(nf(e.all_time),t("dos.alltime"))}</div><p class="note">${esc(d.exposure_notes||t("dos.exposure.note"))}</p>`:""}
@@ -140,7 +140,7 @@ function renderAch(){
     <div class="table-wrap" tabindex="0"><table class="tbl achm"><thead><tr><th>${esc(t("ach.th.ev"))}</th><th>${esc(t("ach.th.grade"))}</th><th>${esc(t("ach.th.diag"))}</th>${hs.map(h=>`<th class="num">${esc(h.id)}</th>`).join("")}</tr></thead>
     <tbody>${a.evidence.map(e=>`<tr><td>${esc(e.text)}<br><span class="id">${esc(e.source_ref.publisher||e.source)}</span></td><td>${esc(e.grade)}</td><td>${esc(e.diagnosticity)}</td>${hs.map(h=>`<td class="num"><span class="achr ${ACH_CLS[e.ratings[h.id]]||""}">${esc(e.ratings[h.id]||"–")}</span></td>`).join("")}</tr>`).join("")}
     <tr class="achs"><th colspan="3">${esc(t("ach.score"))}</th>${hs.map(h=>`<td class="num"><b>${esc(String(a.scores[h.id]))}</b></td>`).join("")}</tr></tbody></table></div>
-    <p class="bluf"><b>${esc(t("ach.conclusion"))}:</b> ${esc(a.conclusion.preferred)} · ${esc(a.conclusion.likelihood)} · ${esc(t("dos.th.conf"))} ${esc(a.conclusion.confidence)}. ${esc(a.conclusion.text)}</p>
+    <p class="ach-concl"><b>${esc(t("ach.conclusion"))}:</b> ${esc(a.conclusion.preferred)} · ${esc(a.conclusion.likelihood)} · ${esc(t("dos.th.conf"))} ${esc(a.conclusion.confidence)}. ${esc(a.conclusion.text)}</p>
     ${a.red_team?`<p class="note"><b>${esc(t("ach.redteam"))}:</b> ${esc(a.red_team)}</p>`:""}
     ${(a.indicators_of_change||[]).length?`<p class="note"><b>${esc(t("ach.change"))}:</b></p><ul>${a.indicators_of_change.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${(a.gaps||[]).length?`<p class="note"><b>${esc(t("dos.gaps"))}:</b> ${a.gaps.map(esc).join(" · ")}</p>`:""}</article>`}).join("");
@@ -164,7 +164,7 @@ function renderDiamonds(){
 function renderCountries(){
   const box=$("#geoBody"),C=EX.countries;if(!box)return;if(!C){box.innerHTML=`<p class="empty">${esc(t("an.none"))}</p>`;return}
   const prov=C.mode==="provisional-from-nexus-text";
-  const tabs=`<div class="chips filters" role="group" aria-label="${esc(t("geo.view"))}">${["origin","victim"].map(k=>`<button type="button" class="chip${EX.geo===k?" on":""}" data-geo="${k}" aria-pressed="${EX.geo===k}">${esc(t("geo.view."+k))}</button>`).join("")}</div>`;
+  const tabs=`<div class="chips seg" role="group" aria-label="${esc(t("geo.view"))}">${["origin","victim"].map(k=>`<button type="button" class="chip${EX.geo===k?" on":""}" data-geo="${k}" aria-pressed="${EX.geo===k}">${esc(t("geo.view."+k))}</button>`).join("")}</div>`;
   const caveat=`<div class="caveat"><p><b>${esc(t("geo.caveat.h"))}</b> ${esc(t("geo.caveat"))}</p>${prov?`<p>${esc(t("geo.provisional"))}</p>`:""}<p>${methodLink()}</p></div>`;
   const noReg=`<span class="noreg">${esc(t("geo.noregional"))}</span>`;
   const actorLine=a=>`<li>${nodeChip(a.id,a.name)} <span class="id">${esc(tOr("geo.type."+(a.nexus_type||"unclassified"),a.nexus_type||""))}</span><br><span class="note"><b>${esc(t("geo.basis"))}:</b> ${esc(a.attribution_basis||(prov?t("geo.basis.text",{text:a.nexus_text||"–"}):"–"))}</span><br><span class="note"><b>${esc(t("geo.attrconf"))}:</b> ${esc(a.attribution_confidence?tOr("geo.conf."+a.attribution_confidence,a.attribution_confidence):t("geo.conf.none"))} · <b>${esc(t("geo.reccconf"))}:</b> ${esc(confLabel(a.record_confidence))}${a.evidence_status?` · <b>${esc(t("evid.label"))}:</b> ${esc(evLabel(a.evidence_status))}`:""}${a.publishers.length?` · <b>${esc(t("geo.vendors"))}:</b> ${esc(a.publishers.join(", "))}`:""}</span></li>`;
@@ -176,7 +176,7 @@ function renderCountries(){
     /* no actor-incident relationship exists yet, so every incident count would read 0: say so instead of showing a column of zeros */
     const showInc=rows.some(g=>(g.incident_count||0)>0);
     body=`<p class="note">${esc(t("geo.origin.sub"))}${showInc?"":" "+esc(t("geo.noinc"))}</p><div class="table-wrap" tabindex="0"><table class="tbl geo"><thead><tr><th>${esc(t("geo.th.country"))}</th><th class="num">${esc(t("geo.th.actors"))}</th><th class="num">${esc(t("geo.th.campaigns"))}</th>${showInc?`<th class="num">${esc(t("geo.th.incidents"))}</th>`:""}<th>${esc(t("geo.th.roles"))}</th><th>${esc(t("geo.attrconf"))}</th><th>${esc(t("geo.th.where"))}</th></tr></thead><tbody>${rows.map(g=>{const acts=(g.actors||[]).map(id=>C.actors[id]).filter(Boolean);
-      return`<tr><td><b>${esc(g.country?ccName(g.country):t("geo.unattributed"))}</b>${g.country?` <span class="id">${esc(g.country)}</span>`:""}<details><summary class="id">${esc(t("geo.actors.list",{n:nf(acts.length)}))}</summary><ul class="plain geoacts">${acts.map(actorLine).join("")}</ul></details></td><td class="num">${nf(g.actor_count||0)}</td><td class="num">${nf(g.campaign_count||0)}</td>${showInc?`<td class="num">${nf(g.incident_count||0)}</td>`:""}<td>${roles(g)}</td><td class="id">${confSum(g)||esc(t("geo.conf.none"))}</td><td>${(g.victim_regions||[]).length?esc(g.victim_regions.slice(0,6).join(", ")):noReg}</td></tr>`}).join("")}</tbody></table></div>`;
+      return`<tr><td><b>${esc(g.country?ccName(g.country):t("geo.unattributed"))}</b>${g.country?` <span class="id">${esc(g.country)}</span>`:""}<details><summary class="id">${esc(t("geo.actors.list",{n:nf(acts.length)}))}</summary><ul class="plain geoacts">${acts.map(actorLine).join("")}</ul></details></td><td class="num">${nf(g.actor_count||0)}</td><td class="num">${nf(g.campaign_count||0)}</td>${showInc?`<td class="num">${nf(g.incident_count||0)}</td>`:""}<td>${roles(g)}</td><td class="id">${confSum(g)||esc(t("geo.conf.none"))}</td><td>${(g.victim_regions||[]).length?esc(g.victim_regions.slice(0,6).map(r=>/^[A-Z]{2}$/.test(r)?ccName(r):r).join(", ")):noReg}</td></tr>`}).join("")}</tbody></table></div>`;
   }else{
     const V=C.victims,max=Math.max(1,...V.countries.map(v=>v.campaign_count+v.incident_count));
     body=`<p class="note">${esc(t("geo.victim.sub",{n:nf(V.without_geography)}))}</p>
@@ -197,12 +197,26 @@ const METHOD_SECTIONS=[["sep",["source","evidence","confidence"]],["evid",["obse
 function renderMethod(){
   const box=$("#methodBody");if(!box)return;
   box.innerHTML=METHOD_SECTIONS.map(([s,items])=>`<section class="msec" id="m-${s}"><h3>${esc(t("method."+s+".h"))}</h3><p>${esc(t("method."+s+".p"))}</p><dl class="mdl">${items.map(k=>`<dt>${esc(t("method."+s+"."+k+".k"))}</dt><dd>${esc(t("method."+s+"."+k+".v"))}</dd>`).join("")}</dl></section>`).join("")+
-    `<p class="links"><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/METHODOLOGY.md" rel="noopener">METHODOLOGY.md</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/SOURCE-GRADING.md" rel="noopener">SOURCE-GRADING.md</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/TRADECRAFT.md" rel="noopener">TRADECRAFT.md</a><a class="out" href="static/method.html">${esc(t("radar.static"))}</a></p>`;
+    `<p class="links"><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/METHODOLOGY.md" rel="noopener">METHODOLOGY.md</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/SOURCE-GRADING.md" rel="noopener">SOURCE-GRADING.md</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/TRADECRAFT.md" rel="noopener">TRADECRAFT.md</a><a class="out" href="static/method.html">${esc(t("radar.static"))}</a></p><p class="links"><a href="#tab=releases" data-nav>${esc(t("rn.link"))} →</a></p>`;
+}
+
+/* ---------- methodology release notes: only logic, structure or assessment changes (ingestion goes to the changelog).
+   Bodies arrive as HTML rendered at build time by scripts/release_notes_view.py; pt for Portuguese, en for every other locale. */
+function renderReleases(){
+  const box=$("#rnBody"),R=EX.releases;if(!box)return;if(!R){box.innerHTML=`<p class="empty">${esc(t("an.none"))}</p>`;return}
+  const L=exLang()==="pt"?"pt":"en",want=new URLSearchParams(location.hash.slice(1)).get("rn");
+  box.innerHTML=`<p class="caveat">${esc(R.scope[L])}</p>${L!=="pt"&&exLang()!=="en"?`<p class="note">${esc(t("rn.enonly"))}</p>`:""}
+    <p class="links"><a href="#tab=method" data-nav>${esc(t("method.link"))}</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/RELEASE-NOTES.md" rel="noopener">RELEASE-NOTES.md</a><a class="out" href="https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/docs/INTELLIGENCE-CHANGELOG.md" rel="noopener">${esc(t("new.th.log"))}</a><a class="out" href="static/release-notes.html">${esc(t("radar.static"))}</a></p>
+    ${R.notes.length?R.notes.map(n=>`<article class="rn" id="${esc(n.id)}"><div class="rn-meta"><time datetime="${esc(n.date)}">${esc(n.date)}</time> <span class="id">${esc(n.id)}</span> ${n.kinds.map(k=>`<span class="tcb rn-${esc(k)}">${esc(t("rn.kind."+k))}</span>`).join("")}</div>
+      <h3>${esc(n.title[L])}</h3><p>${esc(n.summary[L])}</p>
+      <details${want===n.id?" open":""}><summary>${esc(t("rn.more"))}</summary><div class="rn-body md">${n.body_html[L]}</div>
+      ${n.docs.length?`<p class="links">${n.docs.map(d=>`<a class="out" href="${esc(d.url)}" rel="noopener">${esc(d.path)}</a>`).join("")}</p>`:""}</details></article>`).join(""):`<p class="empty">${esc(t("rn.none"))}</p>`}`;
 }
 
 /* ---------- hash parameters owned by these pages */
 function applyExploreHash(p){
   const d=p.get("dossier")||null;if(d!==EX.dossier){EX.dossier=d;invalidate("dossiers")}
   const g=p.get("geo")==="victim"?"victim":"origin";if(g!==EX.geo){EX.geo=g;invalidate("countries")}
+  if(p.get("rn"))invalidate("releases");
   ["pir","ach","dm"].forEach((k,i)=>{if(p.get(k))invalidate(["pirs","ach","diamond"][i])});
 }
