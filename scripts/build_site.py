@@ -135,6 +135,8 @@ def build(out: Path) -> None:
     graph = json.loads(g.read_text(encoding="utf-8"))
     g.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "graph-site.json").write_text(json.dumps(site_graph(graph), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    from build_entity_pages import build as build_entities  # noqa: PLC0415
+    build_entities(out, index)
 
 
 def report_views(out: Path, index: list[dict]) -> list[dict]:

@@ -69,7 +69,8 @@ const LAZY={
   search:["search-index.json",d=>{EX.search=d}],
   /* page code loaded on first use, so the home page does not pay for it */
   js_rep:["reportview.js",()=>{}],
-  js_p1:["entity.js",()=>{}]
+  js_p1:["entity.js",()=>{}],
+  xref:["entity-xref.json",d=>{state.xref=d||{}}]
 };
 const loadScript=u=>new Promise(res=>{const s=document.createElement("script");s.src=u;s.onload=()=>res(true);s.onerror=()=>res(null);document.head.appendChild(s)});
 const loaded={},done=new Set();
@@ -154,7 +155,7 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
 /* seven top-level groups; every older #tab= value is still a page and lands in its group */
-const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","graph"],ecosystem:["ecosystem","sources","method","releases","languages"]};
+const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","graph","compare"],ecosystem:["ecosystem","sources","method","releases","languages"]};
 const GROUP_LABEL={overview:"tab.overview",news:"tab.news",hub:"grp.threats",ttps:"grp.techniques",hunting:"grp.defend",reports:"grp.analysis",ecosystem:"tabgrp.reference"};
 /* phone: the tab row becomes a menu, so nothing scrolls sideways */
 function renderNavMenu(){
@@ -163,7 +164,7 @@ function renderNavMenu(){
   const cur=$("#navMenuCur");if(cur)cur.textContent=t("tab."+curPage);
 }
 function toggleNavMenu(open){const b=$("#navMenuBtn"),m=$("#navMenu");if(!b||!m)return;open=open??m.hidden;if(open)renderNavMenu();m.hidden=!open;b.setAttribute("aria-expanded",open)}
-const groupOf=name=>Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
+const groupOf=name=>name==="entity"?"hub":Object.keys(TAB_GROUPS).find(g=>TAB_GROUPS[g].includes(name))||name;
 let curPage="overview";
 function renderSubnav(){
   const nav=$("#subnav");if(!nav)return;const grp=groupOf(curPage),pages=TAB_GROUPS[grp];
@@ -208,7 +209,9 @@ function applyHash(){
   if(p.get("fam")&&p.get("fam")!==SP.hubSel){SP.hubSel=p.get("fam");invalidate("hub")}
   if(p.get("report")&&p.get("report")!==SP.report){SP.report=p.get("report");invalidate("reports")}
   if(typeof applyExploreHash==="function")applyExploreHash(p);
-  if(p.get("tab"))showTab(p.get("tab"),false);
+  if(p.get("entity")&&p.get("entity")!==state.entity){state.entity=p.get("entity");dirty.add("entity")}
+  if(p.get("tab")==="compare")dirty.add("compare");
+  if(p.get("tab"))showTab(p.get("tab"),false);else if(p.get("entity"))showTab("entity",false);
   if(!p.get("node")&&$("#drawer").classList.contains("open"))closeDrawer();
   if(p.get("node")){const tb=nodeTab(p.get("node"));if(tb&&!p.get("tab"))showTab(tb,false);openNode(p.get("node"),false)}
 }
@@ -216,13 +219,14 @@ function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{techniq
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],detection:["reports"],trends:["reports"],
   reports:["reports","sub","js_rep"],hub:["hub","dosidx"],exposure:["exp","hub","dosidx"],dossiers:["dosidx","hub","exp"],news:["news"],languages:["translations"],
-  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[]};
+  radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx"],compare:["js_p1"]};
 const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains()},landscape:()=>renderLandscape(),whatsnew:()=>renderWhatsNew(),
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
   hunting:()=>renderHunting(),detection:()=>renderDetection(),exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
   news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
-  diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases()};
+  diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
+  entity:()=>renderEntity(state.entity),compare:()=>renderCompare()};
 const dirty=new Set(Object.keys(VIEW_RENDER));
 function renderView(name){
   const fn=VIEW_RENDER[name];if(!fn)return;const deps=VIEW_NEEDS[name]||[];
@@ -641,7 +645,7 @@ function openNode(id,push=true){
   const sources=[...srcIds.map(s=>`<li><a class="out" href="${esc(s.data.url)}" rel="noopener">${esc(s.label)}</a> <span class="id">${esc(grade(s.data.grade))}${s.data.reliability?` · Admiralty ${esc(s.data.reliability+(s.data.credibility||""))}`:""} · ${esc(s.data.publisher||"")}</span></li>`),...srcObj.map(s=>`<li><a class="out" href="${esc(s.url)}" rel="noopener">${esc(s.title||s.url)}</a> <span class="id">${esc(grade(s.grade||""))} · ${esc(s.publisher||"")}</span></li>`)].join("");
   const mapped=(n.data.external_mappings||[]).map(m=>`<li><a class="out" href="${esc(m.url)}" rel="noopener">${esc(m.framework)} ${esc(m.id)}</a> <span class="id">${esc(m.relation)} · ${esc(m.name)}</span></li>`).join("");
   const tools=n.type==="technique"?state.eco.filter(e=>(e.techniques||[]).includes(id)):[];
-  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${n.type==="tool"&&dosLinkFor(id)?`<p><a class="export primary" href="${esc(dosLinkFor(id))}" data-nav>${esc(t("dos.open"))} →</a></p>`:""}${conf(n.data.confidence)}${tradecraft(n.data,true)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
+  $("#drawerBody").innerHTML=`<div class="eyebrow">${esc(typeLabel(n.type))}</div><h2 id="drawerTitle">${esc(n.label)}</h2><p class="id">${esc(n.id)}</p>${["actor","campaign","incident","tool","vulnerability","detection"].includes(n.type)?`<p><a class="export" href="#tab=entity&entity=${encodeURIComponent(n.id)}" data-nav data-close>${esc(t("ent.open"))} →</a></p>`:""}${n.type==="tool"&&dosLinkFor(id)?`<p><a class="export primary" href="${esc(dosLinkFor(id))}" data-nav>${esc(t("dos.open"))} →</a></p>`:""}${conf(n.data.confidence)}${tradecraft(n.data,true)}${n.data.summary?`<p style="margin-top:12px">${esc(n.data.summary)}</p>`:""}${n.data.hypothesis?`<p style="margin-top:12px">${esc(n.data.hypothesis)}</p>`:""}${facts?`<dl class="facts">${facts}</dl>`:""}${rel?`<h3>${esc(t("drawer.relationships"))}</h3>${rel}`:""}${mapped?`<h3>${esc(t("drawer.mappings"))}</h3><ul>${mapped}</ul>`:""}${tools.length?`<h3>${esc(t("drawer.tools"))}</h3><ul>${tools.map(e=>`<li><a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.owner)}/${esc(e.name)}</a> <span class="id">${esc(tOr("ecoclass."+e.evidence_class,e.evidence_class))}</span></li>`).join("")}</ul>`:""}${sources?`<h3>${esc(t("drawer.evidence"))}</h3><ul>${sources}</ul>`:""}<details><summary>${esc(t("drawer.raw"))}</summary><pre>${esc(JSON.stringify(n.data,null,2))}</pre></details>`;
   const d=$("#drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");
   $("#closeDrawer").focus();
 }

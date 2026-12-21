@@ -752,3 +752,23 @@ details.appx>summary::-webkit-details-marker{display:none}
 .pc a:hover{border-color:var(--signal);color:var(--signal)}
 @media (max-width:980px){.ps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ps{grid-template-columns:1fr}}
+
+/* 16. entity pages, comparison */
+.ent-back{margin:0 0 10px}
+.ent-head h2{margin:2px 0 4px;font-size:clamp(26px,4vw,40px);line-height:1.1;overflow-wrap:anywhere}
+.ent-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ent-sum{max-width:75ch;font-size:16px;line-height:1.55;margin:10px 0 14px}
+.ent-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.ent-grid .dp:first-child{grid-row:span 2}
+.ent-tl{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:2px solid var(--rule-2)}
+.ent-tl li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:6px 0;font-size:13.5px}
+.ent-tl li:before{content:"";position:absolute;left:-20px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid var(--signal)}
+.ent-tl time{font:500 12px var(--mono);color:var(--ink-3)}
+.ent-src li{margin:4px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;min-width:560px}table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+table.cmp thead th{font-weight:600}table.cmp tbody th{font:600 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);width:150px}
+.cmp-add{display:inline-flex;gap:8px;align-items:center;margin:16px 0;font-size:13px}.cmp-add select{max-width:min(420px,70vw)}
+@media (max-width:980px){.ent-grid{grid-template-columns:minmax(0,1fr)}.ent-grid .dp:first-child{grid-row:auto}}
+@media (max-width:640px){.ent-tl li{grid-template-columns:minmax(0,1fr);gap:0}}
+.ent-more{display:inline}.ent-more summary{display:inline;cursor:pointer;color:var(--signal);font-size:13px}.ent-more[open]{display:block}
