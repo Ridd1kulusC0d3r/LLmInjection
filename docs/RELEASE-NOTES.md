@@ -37,7 +37,7 @@ Uma conclusão só pode ser **alta** com pelo menos **dois publicadores diferent
 | APT28 | 1 relatório do Google (GTIG) | confirmado | observado + moderada | Fonte única |
 | TeamPCP | Endor Labs + Wiz | alta | observado + alta | Duas empresas diferentes viram a mesma coisa |
 
-Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram". Cerca de 89% da base se apoia numa fonte só, então a queda de alta para moderada foi grande: atores com confiança alta passaram de 65 para 4, campanhas de 129 para 14, incidentes de 129 para 22. Nenhum dado foi apagado; só o rótulo ficou honesto.
+Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram". Cerca de 88% da base (atores, campanhas e incidentes) se apoia num único publicador, então a queda de alta para moderada foi grande: atores com confiança alta passaram de 65 para 4, campanhas de 129 para 14, incidentes de 129 para 22. Nenhum dado foi apagado; só o rótulo ficou honesto.
 
 Exceção: quando a **própria vítima** divulga o incidente, a fonte é primária e justifica confiança alta. A regra escreveu essa justificativa em 6 incidentes.
 

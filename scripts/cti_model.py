@@ -86,8 +86,19 @@ class Intel:
     def grade(self, src: str) -> str:
         return self.sources.get(src, {}).get("grade", "F")
 
+    def reliability(self, src: str) -> str:
+        """Source reliability A-F (docs/TRADECRAFT.md section 4); the legacy grade only when reliability is missing."""
+        s = self.sources.get(src, {})
+        return s.get("reliability") or s.get("grade", "F")
+
     def admiralty(self, ev: dict) -> str:
-        return f"{self.grade(ev['source'])}{ev['credibility']}"
+        return f"{self.reliability(ev['source'])}{ev['credibility']}"
+
+
+def report_as_of() -> date:
+    """The report's cut date ("Corte YYYY-MM-DD" in its header): IOC lifecycle in the report is computed at that date."""
+    m = re.search(r"Corte (\d{4}-\d{2}-\d{2})", REPORT.read_text(encoding="utf-8"))
+    return date.fromisoformat(m.group(1)) if m else date.fromisoformat(load_data("diamond-model")["meta"]["as_of"])
 
 
 def load_iocs() -> list[dict]:
@@ -278,7 +289,7 @@ def ach_scores(IX: Intel, a: dict) -> dict[str, float]:
     """Weighted inconsistency score per hypothesis (Heuer): only negative ratings count, closer to 0 is better."""
     out = {h["id"]: 0.0 for h in a["hypotheses"]}
     for ev in a["evidence"]:
-        w = GRADE_WEIGHT.get(IX.grade(ev["source"]), 0.3)
+        w = GRADE_WEIGHT.get(IX.reliability(ev["source"]), 0.3)
         for h, r in ev["ratings"].items():
             out[h] += min(ACH_SCALE[r], 0) * w
     return {h: round(v, 2) for h, v in out.items()}
@@ -515,7 +526,7 @@ def block_ach(IX: Intel) -> str:
         L.append("| Evidência | Fonte | " + " | ".join(h["id"] for h in hy) + " | Diagnosticidade |")
         L.append("| --- | --- | " + " | ".join("---" for _ in hy) + " | --- |")
         for ev in a["evidence"]:
-            L.append(f"| {cell(ev['text'])} | `{ev['source']}` ({IX.grade(ev['source'])}) | " +
+            L.append(f"| {cell(ev['text'])} | `{ev['source']}` ({IX.reliability(ev['source'])}) | " +
                      " | ".join(ev["ratings"][h["id"]] for h in hy) + f" | {diagnosticity(ev)} |")
         L.append("| **Inconsistência ponderada** | | " + " | ".join(f"**{sc[h['id']]}**" for h in hy) + " | |")
         c = a["conclusion"]
@@ -568,7 +579,7 @@ def block_iocs(IX: Intel, as_of: date) -> str:
          "| Indicador | Tipo | Contexto | Última atividade | Expira | Status | Fonte (Admiralty) |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for r, lc in rows:
         L.append(f"| `{r['indicator']}` | {r['type']} | {cell(r['context'])} | {lc['last_seen'] or '—'} | {lc['expires'] or '—'} | "
-                 f"{lc['status']} | `{r['source_id']}` ({IX.grade(r['source_id'])}2) |")
+                 f"{lc['status']} | `{r['source_id']}` ({IX.reliability(r['source_id'])}2) |")
     return "\n".join(L) + "\n"
 
 
@@ -579,7 +590,7 @@ def block_ioas(IX: Intel) -> str:
     for f in IX.hub.values():
         for x in f["ioas"]:
             L.append(f"| {f['name']} | {cell(x['pt'])} | {cell(x.get('telemetry', '—'))} | {', '.join(x.get('detections', [])) or 'lacuna'} | "
-                     f"{', '.join('`' + s + '` (' + IX.grade(s) + ')' for s in x.get('source_ids', []))} |")
+                     f"{', '.join('`' + s + '` (' + IX.reliability(s) + ')' for s in x.get('source_ids', []))} |")
     L += ["", "**TTPs por família (attack path).**", "", "| Família | Fase | Comportamento | ATT&CK |", "| --- | --- | --- | --- |"]
     for f in IX.hub.values():
         for s in f["attack_path"]:
@@ -613,12 +624,13 @@ def write_doc(IX: Intel, as_of: date) -> None:
              "`data/pirs.json`, `data/hunts.json`, `data/intel-hub.json` e `detections/iocs/`. Não edite à mão: edite os dados e rode `make cti`.", "",
              "## Método", "",
              "- **Diamond Model.** Quatro vértices por unidade de análise (ferramenta ou campanha) com evidências citadas e código Admiralty por evidência.",
-             "- **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (grau A-D do registro de fontes; E e F não usados). "
+             "- **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (campo `reliability`, A a F por papel da fonte, regras em "
+             "`docs/TRADECRAFT.md`; o grau legado só quando falta). "
              "Número = credibilidade da informação: 1 confirmada por outra fonte independente, 2 observada diretamente pela fonte, 3 inferida pela fonte, "
              "4 duvidosa, 6 não avaliável.",
              "- **ICD 203.** Julgamentos usam só os sete termos de probabilidade (" + ", ".join(f"{t} {ICD_RANGES[t]}" for t in ICD_TERMS) +
              ") e uma confiança separada (baixa, moderada, alta) que mede a qualidade da base, não a probabilidade.",
-             "- **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pelo grau da fonte. O validador falha se a conclusão "
+             "- **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pela confiabilidade da fonte. O validador falha se a conclusão "
              "escrita divergir da matriz.",
              f"- **Seleção do top 3.** Ferramentas por grau no grafo ({', '.join(tools)}); campanhas por 3 × ferramentas do top 3 usadas + fontes + "
              f"peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo ({', '.join(camps)}). O validador falha se os diamantes deixarem de bater com a fórmula.", "",
@@ -652,7 +664,8 @@ def main() -> int:
         for p in write_svgs(IX):
             print(f"wrote {p.relative_to(ROOT)}")
     if args.report or run_all:
-        REPORT.write_text(replace_blocks(REPORT.read_text(encoding="utf-8"), blocks(IX, "../../assets/reports/", as_of)), encoding="utf-8")
+        rep_as_of = date.fromisoformat(args.as_of) if args.as_of else report_as_of()
+        REPORT.write_text(replace_blocks(REPORT.read_text(encoding="utf-8"), blocks(IX, "../../assets/reports/", rep_as_of)), encoding="utf-8")
         write_doc(IX, as_of)
         print(f"wrote {REPORT.relative_to(ROOT)} blocks and {DOC.relative_to(ROOT)}")
     return 0
