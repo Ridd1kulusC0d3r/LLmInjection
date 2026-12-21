@@ -2,6 +2,19 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Pending AI CVEs resolved: CircleCI MCP mapping, MCP servers v2.7.0, Apereo CAS
+
+- **CircleCI MCP server:** the five GHSA pages were read. Each names its CVE, so the mapping is confirmed from the GitHub side; the NVD pages did not render.
+  - New: `VULN-CIRCLECI-MCP-CVE-2026-95856` (command injection, critical), `-95855` (DNS rebinding, high, DET-AI-074), `-95857` (path traversal, high), `-95854` (missing destructiveHint, moderate).
+  - `VULN-CIRCLECI-MCP-CVE-2026-95858` gets its exact affected range (>=0.16.1 <=0.19.1).
+  - New source `SRC-CIRCLECI-MCP-ADVISORIES-2026` (A).
+- **modelcontextprotocol/servers v2.7.0 (2026-12-05), from the release notes and advisory list:**
+  - The five critical mcp-server-git advisories are recorded individually (`VULN-MCP-SERVER-GIT-GHSA-3R4G-…`, `-72H3-…`, `-CRWJ-…`, `-PJVQ-…`, `-XG98-…`).
+  - The 11 high and 16 moderate/low advisories are grouped as `VULN-MCP-SERVERS-V2-7-0-HIGH` and `-MODERATE-LOW`.
+  - The advisory pages themselves were not read, so no CVSS or CWE is given.
+  - Three later low advisories (2026-12-11 and 2026-12-18) are outside v2.7.0 and are not recorded.
+- **Apereo CAS:** CVE-2026-52910 is not the CAS flaw. CrowdStrike says the CAS SpEL injection has no assigned CVE, and the post refers to CVE-2026-52910 as a Linux kernel privilege-escalation attempt. That attribution comes from a summary of the page tail. The queue item is annotated and nothing is promoted.
+
 ## 2026-12-21 — AI CVE backfill: seven advisories already read promoted to vulnerabilities
 
 The vulnerability list had stopped at 2026-12-02, although several advisories read since then already backed detections and news. Promoted (original or recorded source read):
