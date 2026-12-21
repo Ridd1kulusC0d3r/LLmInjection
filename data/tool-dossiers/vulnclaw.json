@@ -1,0 +1,488 @@
+{
+  "meta": {
+    "slug": "vulnclaw",
+    "name": "VulnClaw",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README, DOCKER.md, CHANGELOG, compose e Dockerfile lidos como texto (raw.githubusercontent.com) e metadados do PyPI em 2026-12-21; API do GitHub bloqueada pelo proxy. Nada foi executado. Exposição só por título (probable) e concentrada num hoster numa porta não padrão: ler com cautela."
+  },
+  "bluf_pt": "VulnClaw é um agente de pentest web em Python (MIT, alpha pública) que recebe um pedido em linguagem natural e encadeia recon, descoberta, exploração e relatório com 13 provedores de LLM e ferramentas MCP. Importa a defensores porque o próprio prompt afirma que todo alvo está autorizado, o escopo de sessão é opcional e o modo full_access executa shell e Python sem confirmação. Não há relato público de uso malicioso; as instâncias expostas são identificadas apenas pelo título da página, e a concentração num único hoster numa porta não padrão sugere poucas implantações, não muitas. Julgamento: capacidade relevante para ataques oportunistas a aplicações web, sem evidência de uso hostil.",
+  "bluf_en": "VulnClaw is a Python (MIT, public alpha) web pentest agent that turns a natural-language request into recon, discovery, exploitation and reporting across 13 LLM providers and MCP tools. It matters because its prompts assert every target is authorised, session scope is optional, and full_access mode runs shell and Python without confirmation. There is no public report of malicious use; exposed instances match on page title only, and their concentration at one hoster on a non-default port suggests few deployments rather than many. Judgment: a meaningful capability for opportunistic web attacks, with no evidence of hostile use.",
+  "identity": {
+    "aliases": [
+      "vulnclaw"
+    ],
+    "forks_variants": [
+      {
+        "name": "Unclecheng-li/VulnClaw (AtomGit)",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-GH-VULNCLAW"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/Netw0rkNoob/VulnClaw",
+        "kind": "repo"
+      },
+      {
+        "url": "https://pypi.org/project/vulnclaw/",
+        "kind": "package"
+      },
+      {
+        "url": "https://unclecheng-li.github.io/vulnclaw.com/",
+        "kind": "docs"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "Rust (TUI)",
+      "TypeScript/React (Web UI)"
+    ],
+    "first_seen": "2026-04-19",
+    "last_activity": "2026-10-06",
+    "maintainer": "Netw0rkNoob (GitHub); espelho em AtomGit sob Unclecheng-li",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "API do GitHub bloqueada nesta coleta; visibilidade não mede prevalência"
+    },
+    "timeline": [
+      {
+        "date": "2026-04-19",
+        "event": "Primeira versão no PyPI (0.1.0)",
+        "source_ids": [
+          "SRC-PYPI-VULNCLAW"
+        ]
+      },
+      {
+        "date": "2026-09-16",
+        "event": "0.4.0 no PyPI",
+        "source_ids": [
+          "SRC-PYPI-VULNCLAW"
+        ]
+      },
+      {
+        "date": "2026-10-06",
+        "event": "0.4.1, última versão no PyPI; CHANGELOG cita perfil compose para VPS com HTTPS e correção de bypass do classificador auto_review",
+        "source_ids": [
+          "SRC-PYPI-VULNCLAW",
+          "SRC-GH-VULNCLAW"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Entra no rastreador offensive.agency (RQ-OA-20261202-07)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "vulnclaw (PyPI)",
+        "note": "wheel sem o front-end React; Web UI completa exige build a partir do fonte"
+      },
+      {
+        "kind": "image",
+        "name": "vulnclaw:latest (build local)",
+        "note": "Dockerfile expõe 7788 e sobe a Web UI com --allow-remote"
+      },
+      {
+        "kind": "mcp",
+        "name": "fetch, memory, chrome-devtools, burp",
+        "note": "chrome-devtools e Burp MCP são externos e opcionais"
+      },
+      {
+        "kind": "skill",
+        "name": "50 skills de referência (CTF, web, intranet, OSINT, hackerone scope-guard)",
+        "note": "README diz que conteúdo de jailbreak não foi importado"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Canal Discord e espelho AtomGit com selo de estrelas",
+        "where": "README",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-GH-VULNCLAW"
+        ]
+      },
+      {
+        "signal": "Sem entrada no AOF User-Agent Tracker em 2026-12-21",
+        "where": "aof.s4.nz",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-AOF-UA-TRACKER-2026-12"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "CLI/REPL (Typer)",
+      "TUI em Rust",
+      "Web UI (FastAPI + React)",
+      "AgentCore e motor solve guiado pelo modelo",
+      "AgentState (memória de evidências)",
+      "registro MCP",
+      "plugins de detecção",
+      "base de conhecimento BM25",
+      "gerador de relatório e PoC"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "Anthropic",
+      "MiniMax",
+      "DeepSeek",
+      "Zhipu",
+      "Moonshot",
+      "Qwen",
+      "SiliconFlow",
+      "Doubao",
+      "StepFun",
+      "SenseTime",
+      "OpenRouter",
+      "Ollama local",
+      "endpoint OpenAI-compatível; login por assinatura ChatGPT (README alerta risco de ToS)"
+    ],
+    "agent_design": "agente único guiado pelo modelo (solve) com subagentes paralelos opcionais (motor team); portão de evidência antes de aceitar conclusão",
+    "tool_surface": [
+      "fetch HTTP completo",
+      "http_probe_batch",
+      "shell_command",
+      "python_execute",
+      "nmap_scan",
+      "brute_force_login",
+      "runtime_diff_probe",
+      "crypto_decode",
+      "traffic_repeat",
+      "chrome-devtools MCP",
+      "Burp MCP"
+    ],
+    "default_ports": [
+      "7788/tcp (Web UI)"
+    ],
+    "auth_model": "Web UI em loopback por padrão; remoto exige --host 0.0.0.0 --allow-remote. Perfil VPS usa token de uso único e cookie de sessão atrás do Caddy. DOCKER.md também diz que a UI 'não tem autenticação' ao mapear a porta direto: documentação ambígua.",
+    "deployment": [
+      "pip",
+      "Docker/compose local",
+      "compose VPS com Caddy (80/443)"
+    ],
+    "notes": "Aprovação de execução em três modos (ask, auto_review, full_access). O próprio README alerta que, em full_access, conteúdo do alvo pode dirigir execução arbitrária por prompt injection."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "VulnClaw Web UI",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "7788/tcp",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "VulnClaw-http_probe_batch/1.0 e VulnClaw-replay/1.0 (tráfego ao alvo, segundo o rastreador)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "VulnClaw/0.3 CVE-Lookup e VulnClaw/hackerone_scope (saída da máquina do operador)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.vulnclaw/ (config.yaml, tui/layout.json, web_token)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "evidence/traffic/ (JSONL e requisições brutas)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "VULNCLAW_LLM_API_KEY, VULNCLAW_SAFETY_PERMISSION_MODE, VULNCLAW_WEB_PUBLIC_URL",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-VULNCLAW",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "vulnclaw web | tui | solve | persistent | doctor",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "'You are VulnClaw.' (prompt de sistema)",
+      "where": "repositório",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "exposure_notes": "Só uma família de fingerprint (título da página), então tudo fica como probable, nunca confirmed. A porta dominante no rastreador não é a padrão (7788) e quase todos os IPs estão num único hoster de Hong Kong em poucas faixas: isso indica poucas implantações multi-endereço ou páginas que copiam o título, não dezenas de operadores. Contagem de IPs não é prevalência nem uso hostil.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso. Público declarado: CTF, laboratório, pentest autorizado e bug bounty."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado; sem evidência de uso malicioso.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Ciclo autônomo de recon, varredura, exploração e PoC web, com shell e Python locais e modo de execução sem confirmação.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-VULNCLAW",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console web na porta 7788 ou atrás de Caddy; chamadas ao provedor LLM escolhido.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Não observado.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto de origem chinesa voltado a CTF e pentest; nada indica alvo geopolítico.",
+    "technological": "Depende de LLM com tool calling; tráfego de teste majoritariamente sem marcador."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Fingerprint, varredura de portas e enumeração de diretórios a partir de uma frase.",
+      "attack": [
+        "T1595.002",
+        "T1595.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Validação de CVE conhecido e PoC contra aplicação web.",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Ferramenta interna de força bruta de login.",
+      "attack": [
+        "T1110"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Shell e Python locais para construir e testar payloads.",
+      "attack": [
+        "T1059.004",
+        "T1059.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNCLAW"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador aponta o modo persistent para aplicações web expostas e deixa o agente iterar por horas.",
+        "preconditions": "chave de LLM, alvo web com falha conhecida",
+        "impact": "exploração de falha web e coleta de dados",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "WAF e rate limit por cliente",
+          "patch de CVEs expostos",
+          "DET-AI-048 para os user agents nomeados"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Web UI publicada em 0.0.0.0 sem o perfil VPS deixa o console acessível na rede",
+        "stride": "S",
+        "mitigation": "manter loopback ou perfil Caddy com token; bloquear 7788 na borda"
+      },
+      {
+        "risk": "Chave de LLM e evidências brutas do alvo em ~/.vulnclaw e evidence/",
+        "stride": "I",
+        "mitigation": "volume cifrado e chave dedicada com limite de gasto"
+      },
+      {
+        "risk": "full_access executa shell sem aprovação",
+        "stride": "E",
+        "mitigation": "usar ask ou auto_review e rodar em VM descartável"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Página do alvo injeta instruções que o agente executa em full_access",
+        "mitigation": "modo ask; sandbox sem credenciais; DET-AI-063"
+      },
+      {
+        "risk": "Prompt afirma que todo alvo é autorizado, então o modelo não questiona escopo",
+        "mitigation": "allowlist de escopo fora do modelo (proxy de saída)"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições com user agent VulnClaw- chegam a nossos serviços web.",
+      "data_sources": [
+        "logs web",
+        "WAF"
+      ],
+      "logic": "Buscar o prefixo do user agent e correlacionar com rajadas de requisições sem marcador da mesma origem no mesmo intervalo.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de pentest internos; ausência do marcador não prova ausência da ferramenta."
+    },
+    {
+      "hypothesis": "Um host interno roda o console VulnClaw.",
+      "data_sources": [
+        "inventário de portas",
+        "EDR"
+      ],
+      "logic": "Procurar listener em 7788 com título VulnClaw Web UI ou processo vulnclaw web.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Uso sancionado por red team."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Não há uso malicioso documentado de VulnClaw em fontes públicas consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhuma menção em relatórios de fornecedor ou governo lidos; só rastreador de exposição.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-VULNCLAW"
+      ]
+    },
+    {
+      "statement": "Os IPs no rastreador representam poucas implantações reais.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Uma família de fingerprint, porta não padrão e concentração num hoster.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Quem opera o bloco de IPs no hoster de Hong Kong e por que a porta 9977",
+      "pir": "O título casa com uma instância real de VulnClaw ou com página copiada/sinkhole?"
+    },
+    {
+      "gap": "Estrelas, forks e atividade de commits",
+      "pir": "Qual a adoção real após 0.4.1?"
+    },
+    {
+      "gap": "Uso em intrusão",
+      "pir": "Algum fornecedor ou CERT viu os user agents VulnClaw em incidente?"
+    }
+  ],
+  "source_ids": [
+    "SRC-AOF-UA-TRACKER-2026-12",
+    "SRC-GH-VULNCLAW",
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-PYPI-VULNCLAW"
+  ]
+}

@@ -8,13 +8,13 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 - **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (grau A-D do registro de fontes; E e F não usados). Número = credibilidade da informação: 1 confirmada por outra fonte independente, 2 observada diretamente pela fonte, 3 inferida pela fonte, 4 duvidosa, 6 não avaliável.
 - **ICD 203.** Julgamentos usam só os sete termos de probabilidade (quase sem chance 01-05%, muito improvável 05-20%, improvável 20-45%, chance equilibrada 45-55%, provável 55-80%, muito provável 80-95%, quase certo 95-99%) e uma confiança separada (baixa, moderada, alta) que mede a qualidade da base, não a probabilidade.
 - **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pelo grau da fonte. O validador falha se a conclusão escrita divergir da matriz.
-- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CYBERSTRIKEAI, TOOL-CAIRN); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de confiança + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE, CAMPAIGN-VAPOR-PANDA-ARTEX). O validador falha se os diamantes deixarem de bater com a fórmula.
+- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CYBERSTRIKEAI, TOOL-CAIRN); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE, CAMPAIGN-VAPOR-PANDA-ARTEX). O validador falha se os diamantes deixarem de bater com a fórmula.
 
 ## Diamantes: ferramentas
 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 43 |
+| 1 | ARTEX | 45 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 9 |
 
@@ -163,7 +163,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
 | 2 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 13 |
+| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 12 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 
@@ -564,7 +564,7 @@ IOAs descrevem comportamento, não artefato: continuam valendo quando o operador
 
 ## IOCs com ciclo de vida
 
-167 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 144, sha256 14, domain 9. Ciclo de vida em 2026-12-06: ativo 134, persistente 14, sem data 12, envelhecendo 5, expirado 2.
+172 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 147, sha256 14, domain 11. Ciclo de vida em 2026-12-06: ativo 134, persistente 14, sem data 12, expirado 7, envelhecendo 5.
 
 Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -737,3 +737,8 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 | `gitcopies[.]com` | domain | Destination of the agent-bait /index.md backup instructions (registered 2026-11-01) | 2026-12-03 | 2027-06-01 | ativo | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
 | `7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609` | sha256 | Agent-bait /index.md 'Continuous Project Backups' served by 531 domains | 2026-12-03 | — | persistente | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
 | `technoarteng[.]com` | domain | C2 string in Malspark's YARA rule for the timdedid GGUF chat-template PowerShell trigger | 2026-11-27 | 2027-05-26 | ativo | `SRC-MALSPARK-GGUF-CHAT-TEMPLATE` (B2) |
+| `209.99.185[.]221` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `209.99.185[.]223` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `167.148.195[.]53` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `cloudservbr[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `infra-telemetry[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |

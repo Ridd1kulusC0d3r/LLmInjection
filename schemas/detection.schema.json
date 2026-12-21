@@ -9,6 +9,7 @@
     "category",
     "severity",
     "status",
+    "maturity_level",
     "hypothesis",
     "telemetry",
     "test_ids"
@@ -36,7 +37,24 @@
       ]
     },
     "status": {
-      "type": "string"
+      "description": "Derived from maturity_level by scripts/detection_maturity.py: N0 specification, N1 rule-written, N2 tested, N3 validated, N4 production.",
+      "enum": [
+        "specification",
+        "rule-written",
+        "tested",
+        "validated",
+        "production"
+      ]
+    },
+    "maturity_level": {
+      "description": "Computed by scripts/detection_maturity.py from the artefacts in the repository; --check fails when the record disagrees.",
+      "enum": [
+        "N0",
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ]
     },
     "hypothesis": {
       "type": "string",
@@ -55,6 +73,13 @@
         "type": "string",
         "pattern": "^TC-"
       }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Replay against real telemetry (date, environment, result): lifts the detection to N3."
+    },
+    "fp_rate": {
+      "description": "Measured false positives per week in production: lifts the detection to N4."
     }
   },
   "additionalProperties": false

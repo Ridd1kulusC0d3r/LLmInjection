@@ -1,0 +1,643 @@
+{
+ "meta": {
+  "slug": "viper",
+  "name": "Viper",
+  "tool_id": null,
+  "hub_id": null,
+  "diamond_id": null,
+  "as_of": "2026-12-21",
+  "tier": "B",
+  "classification": "plataforma C2 com IA",
+  "dual_use": true,
+  "malicious_use_evidence": "não encontrada",
+  "tlp": "CLEAR",
+  "analyst_note": "Código fechado: só documentação e imagem Docker são públicas, então arquitetura e artefatos vêm do fornecedor e do rastreador, não de leitura de código. Fila: RQ-OA-20261202-01 (não promovido a tools.json)."
+ },
+ "bluf_pt": "Viper (FunnyWolf) é uma plataforma de red team e C2 de código fechado sobre o Metasploit, com console web, mais de 100 módulos de pós-exploração, um agente LLM embutido e um servidor MCP que deixa um cliente de IA externo executar comandos em sessões Meterpreter e módulos do Metasploit. Para o defensor importa por dois motivos: é C2 pronto e gratuito, e o fornecedor documenta como esconder o console de scanners. Não encontramos relato público de uso em intrusão; Brandefense chega à mesma conclusão. Os consoles expostos mostram implantação, não abuso, e a contagem é dominada por uma única implantação em Hong Kong.",
+ "bluf_en": "Viper (FunnyWolf) is a closed-source red-team and C2 platform built on Metasploit, with a web console, 100+ post-exploitation modules, a built-in LLM agent and an MCP server that lets an external AI client run Meterpreter commands and Metasploit modules. It matters because it is free, ready-made C2 and the vendor documents how to hide the console from scanners. We found no public report of its use in an intrusion, and Brandefense says the same. Exposed consoles show deployment, not abuse, and one Hong Kong deployment dominates the count.",
+ "identity": {
+  "aliases": [
+   "VIPER",
+   "viperrtp",
+   "Viper Red Team Platform"
+  ],
+  "forks_variants": [
+   {
+    "name": "viper-plugins (viper-redteam)",
+    "relation": "derivado provável",
+    "source_ids": [
+     "SRC-GH-FUNNYWOLF-VIPER-PLUGINS"
+    ]
+   },
+   {
+    "name": "Viper (Python, malware/VirusTotal framework)",
+    "relation": "homônimo distinto",
+    "source_ids": []
+   }
+  ],
+  "upstream": [
+   {
+    "url": "https://github.com/FunnyWolf/Viper",
+    "kind": "repo"
+   },
+   {
+    "url": "https://www.viperrtp.com/",
+    "kind": "docs"
+   },
+   {
+    "url": "https://hub.docker.com/r/viperplatform/viper",
+    "kind": "image"
+   },
+   {
+    "url": "https://github.com/FunnyWolf/viper-plugins",
+    "kind": "repo"
+   }
+  ],
+  "license": "proprietária (edições Community gratuita e Professional; repositório só com documentação)",
+  "language": [
+   "fechado; módulos customizados em Python"
+  ],
+  "first_seen": "2020-05",
+  "last_activity": "2026-04-01 (tag latest no Docker Hub)",
+  "maintainer": "FunnyWolf",
+  "status": "ativo"
+ },
+ "osint": {
+  "repo_metrics": {
+   "stars": 5373,
+   "forks": 715,
+   "as_of": "2026-12-21",
+   "note": "visibility, not prevalence"
+  },
+  "timeline": [
+   {
+    "date": "2020-05-01",
+    "event": "Primeira versão (mês informado pelo rastreador).",
+    "source_ids": [
+     "SRC-OA-AGENT-VIPER"
+    ]
+   },
+   {
+    "date": "2025-03-29",
+    "event": "Repositório viperplatform/viper criado no Docker Hub.",
+    "source_ids": [
+     "SRC-DOCKERHUB-VIPERPLATFORM-VIPER"
+    ]
+   },
+   {
+    "date": "2026-04-01",
+    "event": "Última atualização da tag latest da imagem oficial.",
+    "source_ids": [
+     "SRC-DOCKERHUB-VIPERPLATFORM-VIPER"
+    ]
+   },
+   {
+    "date": "2026-10-11",
+    "event": "CVE-2026-108584 publicado pela VulDB: credenciais embutidas em .git/config na imagem até 3.1.11.",
+    "source_ids": [
+     "SRC-CVE-2026-108584"
+    ]
+   },
+   {
+    "date": "2026-11-21",
+    "event": "Brandefense/Odin publica perfil de detecção e afirma não haver relato público de intrusão com Viper.",
+    "source_ids": [
+     "SRC-BRANDEFENSE-ODIN-VIPER"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "event": "Entra na fila de pesquisa a partir do rastreador offensive.agency.",
+    "source_ids": [
+     "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ]
+   }
+  ],
+  "ecosystem": [
+   {
+    "kind": "image",
+    "name": "viperplatform/viper",
+    "note": "Imagem fechada; 12.947 pulls em 2026-12-21 (visibilidade, não prevalência)."
+   },
+   {
+    "kind": "mcp",
+    "name": "Worker/mcpserver.py",
+    "note": "MCP por SSE na porta 8000 com caminho aleatório por instância."
+   },
+   {
+    "kind": "plugin",
+    "name": "viper-redteam (Claude Code)",
+    "note": "Plugin do próprio autor com skills e agentes sobre o MCP do Viper."
+   }
+  ],
+  "community_signals": [
+   {
+    "signal": "Listado em catálogos de servidores MCP e de plugins para assistentes de código.",
+    "where": "catálogos MCP/plugins",
+    "weight": "fraco",
+    "source_ids": [
+     "SRC-GH-FUNNYWOLF-VIPER-PLUGINS"
+    ]
+   },
+   {
+    "signal": "Fornecedor diz que vendedores de inteligência marcam a porta 60000 como C2 e ensina a esconder o console.",
+    "where": "documentação oficial",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-VIPERRTP-DOCS"
+    ]
+   },
+   {
+    "signal": "Alguns hosts com Viper também têm rótulos de Vshell, Havoc e PentAGI; o rastreador não atribui isso a abuso do Viper.",
+    "where": "offensive.agency",
+    "weight": "fraco",
+    "source_ids": [
+     "SRC-OA-AGENT-VIPER"
+    ]
+   }
+  ]
+ },
+ "architecture": {
+  "components": [
+   "console web (HTTPS)",
+   "Metasploit Framework e msfrpcd",
+   "listeners e sessões Meterpreter",
+   "mais de 100 módulos de pós-exploração",
+   "agente LLM embutido",
+   "servidor MCP (SSE)",
+   "automação com notificações (Telegram, DingTalk, SMTP e outros)",
+   "grafo de pivô e roteamento"
+  ],
+  "models_providers": [
+   "OpenAI (chave de API exigida pelo agente)",
+   "LangSmith (rastreamento opcional)"
+  ],
+  "agent_design": "Agente único dentro da plataforma, guiado por linguagem natural; o MCP expõe as mesmas operações a um cliente externo (o autor documenta Cursor e Claude Code).",
+  "tool_surface": [
+   "consulta de hosts, sessões, handlers, rotas e port forwards",
+   "execução de comandos Meterpreter e shell em sessões",
+   "leitura de arquivos de loot",
+   "busca, informação e execução de módulos do Metasploit",
+   "nmap, wafw00f, whois, subfinder e nuclei (versão da documentação)",
+   "envio de e-mail"
+  ],
+  "default_ports": [
+   "60000/tcp (console HTTPS)",
+   "8000/tcp (MCP SSE)",
+   "55552-55553/tcp (RPC do Metasploit, citado pela Brandefense)"
+  ],
+  "auth_model": "Login próprio no console; existem credenciais padrão documentadas e o CVE-2026-108584 relata credenciais embutidas na imagem. O MCP não tem autenticação descrita além do caminho aleatório na URL, que funciona como segredo.",
+  "deployment": [
+   "contêiner Docker viper-c a partir de viperplatform/viper",
+   "script de instalação e licença em viperrtp.com",
+   "diretório /root/VIPER no host"
+  ],
+  "notes": "A documentação do MCP não cita TLS; o plugin do autor diz que HTTP ou HTTPS servem e recomenda HTTPS. A lista de ferramentas MCP mudou entre a documentação e o plugin."
+ },
+ "artefacts": [
+  {
+   "kind": "port",
+   "value": "60000/tcp com título VIPER",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER",
+    "SRC-VIPERRTP-DOCS"
+   ]
+  },
+  {
+   "kind": "http-title",
+   "value": "VIPER (só conta na porta 60000)",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER"
+   ]
+  },
+  {
+   "kind": "favicon",
+   "value": "md5 a7469955bff5e489d2270d9b389064e1 / fc623329e7a8dc2f2beeedf270ad9289 (uma família)",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER"
+   ]
+  },
+  {
+   "kind": "cert",
+   "value": "certificado autoassinado da imagem (sha256 4de3278507c89d2242a12c20b74878e3); consoles escondidos regeneram com CN/O de 8 hex",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER"
+   ]
+  },
+  {
+   "kind": "header",
+   "value": "401 com Basic realm \"root\" escrito pelo script de ocultação (md5 de cabeçalho 3efd6893b539ca71889dec8f2a798189)",
+   "where": "web",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER",
+    "SRC-VIPERRTP-DOCS"
+   ]
+  },
+  {
+   "kind": "path",
+   "value": "URL MCP no formato :8000/<uuid>/sse",
+   "where": "rede",
+   "use": "detecção",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-VIPERRTP-DOCS",
+    "SRC-GH-FUNNYWOLF-VIPER-PLUGINS"
+   ]
+  },
+  {
+   "kind": "path",
+   "value": "URIs /api/v1/msf/ no console (regra Suricata da Brandefense, exige inspeção TLS)",
+   "where": "rede",
+   "use": "detecção",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-BRANDEFENSE-ODIN-VIPER"
+   ]
+  },
+  {
+   "kind": "container-image",
+   "value": "viperplatform/viper; contêiner viper-c",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-DOCKERHUB-VIPERPLATFORM-VIPER",
+    "SRC-OA-AGENT-VIPER"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "/root/VIPER e /root/viper/Worker/mcpserver.py",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER",
+    "SRC-VIPERRTP-DOCS"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "DNS/SNI viperrtp.com (instalação e licença)",
+   "where": "rede",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "sessões Meterpreter para listeners da plataforma; handler em porta inesperada (ex.: 3389)",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-BRANDEFENSE-ODIN-VIPER"
+   ]
+  }
+ ],
+ "exposure_notes": "Conte implantações, não endereços: um único host em Hong Kong (SonderCloud) responde em 244 endereços na porta 8080 e domina o total. Confirmado exige duas famílias independentes (título, favicon, certificado, cabeçalho). O título VIPER é genérico e só vale na porta 60000; o certificado da imagem pega consoles movidos. Como o fornecedor ensina a esconder o console, o número é piso. Concentração em HK/CN reflete onde a ferramenta é popular e onde há hospedagem barata, não intenção. IP listado não diz quem opera nem por quê.",
+ "threat_profile": {
+  "observed_users": [],
+  "motivations": [
+   "teste de intrusão e red team autorizados (uso declarado)",
+   "C2 de baixo custo para qualquer operador (avaliado, sem caso público)"
+  ],
+  "sectors": [],
+  "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+  "evidence_class": "exposição apenas",
+  "summary": "Sem evidência de uso malicioso. Nenhum relato de fornecedor ou governo consultado cita Viper numa intrusão; a Brandefense diz o mesmo. A coocorrência com rótulos de Vshell e Havoc em poucos hosts é sinal fraco e não atribui nada."
+ },
+ "diamond": {
+  "adversary": {
+   "text": "Sem adversário identificado. Usuários declarados são red teams; nenhum ator rastreado foi ligado ao Viper nas fontes.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-BRANDEFENSE-ODIN-VIPER",
+     "admiralty": "B2"
+    }
+   ]
+  },
+  "capability": {
+   "text": "C2 completo sobre Metasploit (payloads Windows/Linux/macOS, Meterpreter, pivô, mais de 100 módulos ATT&CK), agente LLM e MCP que executa comandos em sessões e módulos sob ordem de um cliente de IA.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-GH-FUNNYWOLF-VIPER",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-GH-FUNNYWOLF-VIPER-PLUGINS",
+     "admiralty": "A2"
+    }
+   ]
+  },
+  "infrastructure": {
+   "text": "Console HTTPS em 60000 ou movido atrás de desafio 401; MCP em 8000; imagem Docker oficial; licença em viperrtp.com. VPS em HK/CN predominam entre os expostos.",
+   "refs": [],
+   "evidence": [
+    {
+     "source_id": "SRC-OA-AGENT-VIPER",
+     "admiralty": "B2"
+    },
+    {
+     "source_id": "SRC-VIPERRTP-DOCS",
+     "admiralty": "A2"
+    }
+   ]
+  },
+  "victim": {
+   "text": "Nenhuma vítima relatada.",
+   "refs": [],
+   "evidence": []
+  },
+  "socio_political": "Ferramenta gratuita que se compara a Cobalt Strike e Brute Ratel; baixa o custo de C2 para quem não paga licença.",
+  "technological": "Camada de gestão sobre Metasploit, não implante novo; o MCP transforma o C2 em ferramenta para agentes de IA."
+ },
+ "ttps": [
+  {
+   "phase": "c2",
+   "text": "Sessões Meterpreter e handlers geridos pelo console.",
+   "attack": [
+    "T1071.001",
+    "T1573"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-FUNNYWOLF-VIPER",
+    "SRC-BRANDEFENSE-ODIN-VIPER"
+   ]
+  },
+  {
+   "phase": "execution",
+   "text": "Comandos em sessões Meterpreter/shell disparados pelo agente ou via MCP.",
+   "attack": [
+    "T1059"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-FUNNYWOLF-VIPER-PLUGINS"
+   ]
+  },
+  {
+   "phase": "recon",
+   "text": "nmap, subfinder, nuclei, wafw00f e whois expostos como ferramentas MCP.",
+   "attack": [
+    "T1595.002",
+    "T1596"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-VIPERRTP-DOCS"
+   ]
+  },
+  {
+   "phase": "lateral-movement",
+   "text": "Grafo de pivô, rotas e port forwards.",
+   "attack": [
+    "T1090",
+    "T1572"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-FUNNYWOLF-VIPER",
+    "SRC-VIPERRTP-DOCS"
+   ]
+  },
+  {
+   "phase": "collection",
+   "text": "Leitura de arquivos de loot pelo MCP.",
+   "attack": [
+    "T1005"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-FUNNYWOLF-VIPER-PLUGINS"
+   ]
+  },
+  {
+   "phase": "credential-access",
+   "text": "Módulos de pós-exploração do Metasploit (capacidade, não observado).",
+   "attack": [
+    "T1003"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-GH-FUNNYWOLF-VIPER"
+   ]
+  }
+ ],
+ "threat_model": {
+  "as_attacker_capability": [
+   {
+    "scenario": "Operador usa Viper como C2 gratuito e o esconde atrás de porta alta e desafio 401.",
+    "preconditions": "Acesso inicial obtido por outro meio; VPS.",
+    "impact": "Pós-exploração e pivô com tooling Metasploit conhecido.",
+    "likelihood": "chance equilibrada",
+    "confidence": "baixa",
+    "mitigations": [
+     "EDR com detecção de Meterpreter em memória",
+     "alertar Meterpreter em portas inesperadas",
+     "bloquear viperrtp.com fora de equipes autorizadas"
+    ]
+   },
+   {
+    "scenario": "Agente de IA conduz pós-exploração pelo MCP, executando módulos e comandos em lote.",
+    "preconditions": "Servidor MCP ligado e URL em posse do agente.",
+    "impact": "Ritmo de máquina na pós-exploração, com o mesmo tráfego do Metasploit.",
+    "likelihood": "provável",
+    "confidence": "baixa",
+    "mitigations": [
+     "correlacionar rajadas de comandos por sessão (HUNT-009)",
+     "controles de memória e egress"
+    ]
+   }
+  ],
+  "if_deployed_internally": [
+   {
+    "risk": "URL do MCP vazada dá controle das sessões a quem a tiver.",
+    "stride": "E",
+    "mitigation": "MCP só em loopback ou VPN, com TLS; girar a URL a cada engajamento."
+   },
+   {
+    "risk": "Credenciais padrão ou embutidas na imagem (CVE-2026-108584).",
+    "stride": "S",
+    "mitigation": "Trocar credenciais, atualizar além de 3.1.11 e não expor o console."
+   },
+   {
+    "risk": "Console em 60000 exposto à internet.",
+    "stride": "I",
+    "mitigation": "VPN ou mTLS; registrar instâncias autorizadas."
+   },
+   {
+    "risk": "Prompts, saídas e dados de alvo enviados a OpenAI e, se ligado, LangSmith.",
+    "stride": "I",
+    "mitigation": "Avaliar o que vai ao provedor; desligar rastreamento externo."
+   },
+   {
+    "risk": "Ações do agente sem trilha de aprovação.",
+    "stride": "R",
+    "mitigation": "Logar cliente MCP, ferramenta, argumentos e alvo."
+   }
+  ],
+  "abuse_of_the_agent": [
+   {
+    "risk": "Saída de host comprometido (arquivo, banner, loot) com instruções que o agente segue.",
+    "mitigation": "Tratar saída de sessão como dado; confirmação humana para módulos e comandos."
+   },
+   {
+    "risk": "Roubo da chave OpenAI ou da URL MCP de um console exposto.",
+    "mitigation": "Segredos fora do console; rotação; console não público."
+   }
+  ]
+ },
+ "hunting": [
+  {
+   "hypothesis": "Há console ou MCP do Viper no nosso espaço de endereços ou na nuvem sem registro.",
+   "data_sources": [
+    "inventário de ativos",
+    "scans internos",
+    "certificados TLS"
+   ],
+   "logic": "Procurar o certificado da imagem e o padrão de CN de 8 hex, 401 com realm root, título VIPER em 60000 e caminhos /<uuid>/sse em 8000; comparar com a lista de red teams autorizados.",
+   "existing_detections": [
+    "DET-AI-052",
+    "DET-AI-036"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Equipes internas de red team; confirme com o dono antes de agir."
+  },
+  {
+   "hypothesis": "Um endpoint fala com viperrtp.com ou baixa viperplatform/viper sem ser de red team.",
+   "data_sources": [
+    "DNS",
+    "proxy/SNI",
+    "registro de pulls de imagem"
+   ],
+   "logic": "Alertar resolução ou SNI de viperrtp.com e criação do contêiner viper-c ou de /root/VIPER fora dos hosts sancionados.",
+   "existing_detections": [
+    "DET-AI-052"
+   ],
+   "new_rule_needed": true,
+   "fp_notes": "Pesquisadores e laboratórios."
+  },
+  {
+   "hypothesis": "Sessão Meterpreter ativa sai de host sem papel de teste.",
+   "data_sources": [
+    "EDR (memória, threads remotas)",
+    "NetFlow/egress"
+   ],
+   "logic": "Alocação e threads remotas em memória correlacionadas com conexão de saída persistente em porta incomum, inclusive 3389, em até 10 minutos.",
+   "existing_detections": [
+    "DET-AI-048"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Exercícios autorizados; o Meterpreter não é exclusivo do Viper."
+  },
+  {
+   "hypothesis": "Pós-exploração em ritmo de agente via MCP.",
+   "data_sources": [
+    "EDR de processos",
+    "logs de comando"
+   ],
+   "logic": "Rajadas sub-segundo de comandos por sessão separadas por pausas longas.",
+   "existing_detections": [
+    "DET-AI-045"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Scripts de automação legítimos."
+  }
+ ],
+ "judgments": [
+  {
+   "statement": "Não há relato público de uso do Viper em intrusão nas fontes consultadas.",
+   "probability": "quase certo",
+   "confidence": "média",
+   "basis": "Busca em fornecedores e governo, e a mesma conclusão da Brandefense; relatos privados podem existir.",
+   "source_ids": [
+    "SRC-BRANDEFENSE-ODIN-VIPER",
+    "SRC-OA-AGENT-VIPER"
+   ]
+  },
+  {
+   "statement": "Viper já foi usado por operadores maliciosos sem relato público.",
+   "probability": "chance equilibrada",
+   "confidence": "baixa",
+   "basis": "C2 gratuito, documentação de ocultação e coocorrência com Vshell/Havoc em poucos hosts; nada disso é evidência direta.",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER",
+    "SRC-VIPERRTP-DOCS"
+   ]
+  },
+  {
+   "statement": "A contagem de expostos superestima implantações distintas.",
+   "probability": "quase certo",
+   "confidence": "alta",
+   "basis": "244 endereços de um único host em 8080.",
+   "source_ids": [
+    "SRC-OA-AGENT-VIPER"
+   ]
+  },
+  {
+   "statement": "Quem obtém a URL do MCP consegue executar comandos nas sessões ativas.",
+   "probability": "muito provável",
+   "confidence": "média",
+   "basis": "Documentação não descreve autenticação além do caminho aleatório; ferramentas incluem execução de comandos.",
+   "source_ids": [
+    "SRC-VIPERRTP-DOCS",
+    "SRC-GH-FUNNYWOLF-VIPER-PLUGINS"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "Código fechado: sem leitura de como o agente decide ou se pede aprovação.",
+   "pir": "O agente LLM do Viper executa módulos sem confirmação humana?"
+  },
+  {
+   "gap": "Nenhum caso de intrusão público.",
+   "pir": "Algum fornecedor ou CERT recuperou console, imagem ou log do Viper numa intrusão?"
+  },
+  {
+   "gap": "CVE-2026-108584 sem aviso do fornecedor.",
+   "pir": "Qual versão corrige a falha e se houve exploração?"
+  },
+  {
+   "gap": "Quem opera o cluster SonderCloud de 244 endereços.",
+   "pir": "É laboratório, revenda ou operação ofensiva?"
+  }
+ ],
+ "source_ids": [
+  "SRC-GH-FUNNYWOLF-VIPER",
+  "SRC-VIPERRTP-DOCS",
+  "SRC-GH-FUNNYWOLF-VIPER-PLUGINS",
+  "SRC-DOCKERHUB-VIPERPLATFORM-VIPER",
+  "SRC-CVE-2026-108584",
+  "SRC-BRANDEFENSE-ODIN-VIPER",
+  "SRC-OA-AGENT-VIPER",
+  "SRC-OFFENSIVE-AGENCY-TRACKER",
+  "SRC-DEPSDEV-PROJECT-METRICS-2026-12"
+ ]
+}

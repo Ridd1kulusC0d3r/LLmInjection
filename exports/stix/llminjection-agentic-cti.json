@@ -22,7 +22,7 @@
       "type": "tool",
       "id": "tool--02efba3f-04cb-5ddb-af88-ad9dd7bd5aef",
       "name": "ARTEX",
-      "description": "Multi-agent, LLM-driven penetration-testing platform: an operator sets a target and objective, a planner agent chooses steps and worker agents run standard tools, sharing findings. Reported in use by state-aligned and financially motivated actors since August 2026; its own consoles are often exposed to the internet. Spectrum's census (2026-11-18) counted 2,335 exposed offensive AI consoles, 47 distinct ARTEX variants (forks, private builds, renamed consoles such as ScopeWeaver) and 179 ARTEX consoles that a default-title search misses. Code-level traits confirmed by a victim and a code reading: agents are built on the norma SDK, whose web-fetch tool hard-codes the user agent norma/0.4; each worker runs in a directory named i<intent-id>, so the names it creates carry i<number>; the default system prompt tells every agent it belongs to an authorized penetration test, which surfaces as self-declared 'authorized pentest' user agents (Bitrise). The console listens on TCP 8787 and the first visitor sets the admin password; every tool call passes an approval gate whose destructive-command and .gov/.edu rules are on by default but editable, whose exfiltration-pipe rule is off by default, and whose optional LLM-delegated approval allows the call if the judging model fails or times out (15 s) (0xuki code reading, 2026-10-08). In November 2026 the China-based security company ThreatBook claimed ownership of ARTEX and began selling an 'ARTEX Pro', alongside a CyberStrikeAI Enterprise Edition (Microsoft, 2026-11-25). An optional model pool switches providers or keys when one fails, so a campaign is not bound to one provider's safety controls. Intent IDs (iNNNN) come from one per-installation PostgreSQL sequence that never resets, so they climb across targets: Wiz saw values up to i808807 and uses them to link activity across rotating proxies and clouds, not to identify operators. ARTEX itself was exposed to its targets until v0.7.1 (VULN-ARTEX-GHSA-9FQX-7XV3-GJ58). Derivative lines the offensive.agency tracker counts as ARTEX (2026-12-02): the maintained RuoJi6 line (755 hosts behind HTTP Basic authentication, random browser user agents since 2026-11-23), ScopeWeaver (276, an English and Korean rebuild), Pojun (218, forked from v0.3.15 and extended with privilege escalation, lateral movement and reverse-shell listeners), YUELuo and FORANG (a few hosts, adding WAF bypass, web-shell management and their own C2). The Canadian Centre for Cyber Security puts about 46% of the AI-enabled offensive tool infrastructure it observed on ARTEX and says the project had been copied more than 12,000 times when it closed on 2026-10-08. Microsoft saw an operator replace a CyberStrikeAI console with a modified ARTEX rebranded 'Hounded' (2026-12-01).",
+      "description": "Multi-agent, LLM-driven penetration-testing platform: an operator sets a target and objective, a planner agent chooses steps and worker agents run standard tools, sharing findings. Reported in use by state-aligned and financially motivated actors since August 2026; its own consoles are often exposed to the internet. Spectrum's census (2026-11-18) counted 2,335 exposed offensive AI consoles, 47 distinct ARTEX variants (forks, private builds, renamed consoles such as ScopeWeaver) and 179 ARTEX consoles that a default-title search misses. Code-level traits confirmed by a victim and a code reading: agents are built on the norma SDK, whose web-fetch tool hard-codes the user agent norma/0.4; each worker runs in a directory named i<intent-id>, so the names it creates carry i<number>; the default system prompt tells every agent it belongs to an authorized penetration test, which surfaces as self-declared 'authorized pentest' user agents (Bitrise). The console listens on TCP 8787 and the first visitor sets the admin password; every tool call passes an approval gate whose destructive-command and .gov/.edu rules are on by default but editable, whose exfiltration-pipe rule is off by default, and whose optional LLM-delegated approval allows the call if the judging model fails or times out (15 s) (0xuki code reading, 2026-10-08). In November 2026 the China-based security company ThreatBook claimed ownership of ARTEX and began selling an 'ARTEX Pro', alongside a CyberStrikeAI Enterprise Edition (Microsoft, 2026-11-25). An optional model pool switches providers or keys when one fails, so a campaign is not bound to one provider's safety controls. Intent IDs (iNNNN) come from one per-installation PostgreSQL sequence that never resets, so they climb across targets: Wiz saw values up to i808807 and uses them to link activity across rotating proxies and clouds, not to identify operators. ARTEX itself was exposed to its targets until v0.7.1 (VULN-ARTEX-GHSA-9FQX-7XV3-GJ58). Derivative lines the offensive.agency tracker counts as ARTEX (2026-12-02): the maintained RuoJi6 line (755 hosts behind HTTP Basic authentication, random browser user agents since 2026-11-23), ScopeWeaver (276, an English and Korean rebuild), Pojun (218, forked from v0.3.15 and extended with privilege escalation, lateral movement and reverse-shell listeners), YUELuo and FORANG (a few hosts, adding WAF bypass, web-shell management and their own C2). The Canadian Centre for Cyber Security puts about 46% of the AI-enabled offensive tool infrastructure it observed on ARTEX and says the project had been copied more than 12,000 times when it closed on 2026-10-08. Microsoft saw an operator replace a CyberStrikeAI console with a modified ARTEX rebranded 'Hounded' (2026-12-01). From its first commit (2026-07-26) ARTEX shipped an asset sync that bulk-reads a ScopeSentry instance over MCP without an approval prompt and a ScopeSentry skill that exposes all 17 ScopeSentry MCP tools, scan-task creation included, to agents; in the original code ScopeSentry project roots were added to the engagement scope, which BaaRai's fork stopped from granting sandbox egress on 2026-12-01, while ScopeWeaver still uses the original call. On 2026-10-08 the Autumn-27 profile posted a statement that ARTEX had been abused by malicious actors, that the author was not involved, and that the project would stop updating and go closed source; ScopeSentry stayed public. BaaRai/ARTEX is a continuation fork that kept Autumn-27's history and the github.com/Autumn-27/artex module path; it is not a rename or organisation move. Containment depends on the build, not the family: the maintained BaaRai/ARTEX line made a per-task execution sandbox the default in v0.7.1 (2026-12-01), with a per-task egress proxy enforcing a deny-by-default, operator-approved domain and CIDR allowlist that blocks metadata, private and loopback ranges unless approved; turning the sandbox off remains a logged degraded mode, and egress-bypass fixes kept landing afterwards (for example, task block rules not applied to sandbox egress, #802, fixed 2026-12-12). Old Autumn-27 copies, most forks and rebrands seen in attacks, and installs with the sandbox off lack this. ibl.ai describes its own default-deny network lock around a pinned ARTEX build, offered as part of a paid service (vendor claim, C3).",
       "tool_types": [
         "exploitation",
         "remote-access"
@@ -117,6 +117,41 @@
           "source_name": "NebuSec",
           "external_id": "SRC-NEBUSEC-ARTEXPOT-REPO",
           "url": "https://github.com/NebuSec/ArtexPot"
+        },
+        {
+          "source_name": "GitHub (Autumn-27, preserved by BaaRai/ARTEX)",
+          "external_id": "SRC-GH-ARTEX-SCOPESENTRY-SYNC",
+          "url": "https://github.com/BaaRai/ARTEX/blob/main/server/sync_scopesentry.go"
+        },
+        {
+          "source_name": "GitHub (cskwork)",
+          "external_id": "SRC-GH-SCOPEWEAVER-SYNC",
+          "url": "https://github.com/cskwork/scopeweaver"
+        },
+        {
+          "source_name": "GitHub (Autumn-27)",
+          "external_id": "SRC-GH-AUTUMN27-STATEMENT-20261008",
+          "url": "https://github.com/Autumn-27/Autumn-27/blob/main/README.md"
+        },
+        {
+          "source_name": "BaaRai/ARTEX maintainers (GitHub)",
+          "external_id": "SRC-BAARAI-ARTEX-CHANGELOG-071",
+          "url": "https://github.com/BaaRai/ARTEX/blob/main/CHANGELOG.md"
+        },
+        {
+          "source_name": "BaaRai/ARTEX maintainers (GitHub)",
+          "external_id": "SRC-BAARAI-ARTEX-SANDBOX-DOC",
+          "url": "https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md"
+        },
+        {
+          "source_name": "BaaRai/ARTEX (GitHub issue tracker)",
+          "external_id": "SRC-BAARAI-ARTEX-ISSUE-802",
+          "url": "https://github.com/BaaRai/ARTEX/issues/802"
+        },
+        {
+          "source_name": "ibl.ai",
+          "external_id": "SRC-IBLAI-ARTEX-NETLOCK-2026-11",
+          "url": "https://ibl.ai/updates/artex-default-deny-network-lock-leak-test"
         }
       ]
     },
@@ -9282,6 +9317,166 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "type": "indicator",
+      "id": "indicator--e52552c8-7209-5a10-bce2-44d0856969b0",
+      "name": "209.99.185[.]221",
+      "description": "SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '209.99.185.221']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-30T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:expirado",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Trend Micro",
+          "external_id": "SRC-TREND-SHADOW-AETHER",
+          "url": "https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html"
+        }
+      ],
+      "valid_until": "2026-07-29T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--1316298f-8279-5b6d-b51a-b47ddb9a5b7e",
+      "name": "209.99.185[.]223",
+      "description": "SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '209.99.185.223']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-30T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:expirado",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Trend Micro",
+          "external_id": "SRC-TREND-SHADOW-AETHER",
+          "url": "https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html"
+        }
+      ],
+      "valid_until": "2026-07-29T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--c5dd3678-37d5-58f4-b376-2a71b8f8919c",
+      "name": "167.148.195[.]53",
+      "description": "SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '167.148.195.53']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-30T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:expirado",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Trend Micro",
+          "external_id": "SRC-TREND-SHADOW-AETHER",
+          "url": "https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html"
+        }
+      ],
+      "valid_until": "2026-07-29T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--4aba218c-1646-5b3f-93a8-fd6523ea6966",
+      "name": "cloudservbr[.]com",
+      "description": "SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'cloudservbr.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-30T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:expirado",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Trend Micro",
+          "external_id": "SRC-TREND-SHADOW-AETHER",
+          "url": "https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html"
+        }
+      ],
+      "valid_until": "2026-10-27T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--95a5fa93-2df0-5aab-ba2d-6faad5669665",
+      "name": "infra-telemetry[.]com",
+      "description": "SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'infra-telemetry.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-30T00:00:00.000Z",
+      "confidence": 85,
+      "labels": [
+        "lifecycle:expirado",
+        "use:retro-hunt"
+      ],
+      "external_references": [
+        {
+          "source_name": "Trend Micro",
+          "external_id": "SRC-TREND-SHADOW-AETHER",
+          "url": "https://www.trendmicro.com/en_us/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html"
+        }
+      ],
+      "valid_until": "2026-10-27T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
       "id": "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
       "name": "DET-AI-002 Unauthorized Local LLM Runtime",
       "indicator_types": [
@@ -10411,6 +10606,11 @@
         "indicator--1dd9fd0b-ac8b-5134-a9cc-3bf9744c5191",
         "indicator--586b9c30-cdeb-5e50-afb9-d20374beb901",
         "indicator--4e91b81a-7738-5871-9cae-5445159050e6",
+        "indicator--e52552c8-7209-5a10-bce2-44d0856969b0",
+        "indicator--1316298f-8279-5b6d-b51a-b47ddb9a5b7e",
+        "indicator--c5dd3678-37d5-58f4-b376-2a71b8f8919c",
+        "indicator--4aba218c-1646-5b3f-93a8-fd6523ea6966",
+        "indicator--95a5fa93-2df0-5aab-ba2d-6faad5669665",
         "indicator--b4b92658-9a4c-56d9-8272-85dd7f12f4e9",
         "indicator--7a404971-841e-59fe-ae96-f5d969bcce3e",
         "indicator--f67bc3b4-4ca0-5654-b809-e28be0ec27da",

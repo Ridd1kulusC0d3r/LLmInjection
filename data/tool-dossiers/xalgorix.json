@@ -1,0 +1,569 @@
+{
+  "meta": {
+    "slug": "xalgorix",
+    "name": "Xalgorix",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "relatada por fonte única",
+    "tlp": "CLEAR",
+    "analyst_note": "NCSC (A) cita Xalgorix só numa lista de ferramentas ligadas a ataques, sem incidente ou IOC. README, go.mod e compose lidos como texto; versões pelo proxy Go e pulls pelo Docker Hub em 2026-12-21. Nada executado."
+  },
+  "bluf_pt": "Xalgorix é um pentester de IA em Go (Apache-2.0) com console web embutido, metodologia de 22 fases e um verificador independente que reexplora cada achado; tem também oferta comercial em nuvem. Importa porque o NCSC o cita entre ferramentas usadas em ataques recentes, a imagem Docker passa de 90 mil pulls, e a versão 4.6.232 (15/12/2026) tornou o tráfego anônimo por padrão, eliminando user agents e tokens que várias regras usavam. Os padrões do projeto são defensáveis (console em loopback, recusa de alvos locais, limite de 10 req/s), mas suportam rotação de proxies e callbacks Interactsh públicos. Julgamento: uso hostil mencionado por fonte A, sem detalhe; detecção por assinatura de tráfego ficou mais fraca.",
+  "bluf_en": "Xalgorix is a Go AI pentester (Apache-2.0) with an embedded web console, a 22-phase methodology and an independent verifier that re-exploits each finding; it also has a commercial cloud offer. It matters because the NCSC names it among tools used in recent attacks, its Docker image has over 90,000 pulls, and version 4.6.232 (2026-12-15) made traffic anonymous by default, removing the user agents and tokens several rules relied on. Defaults are defensible (loopback console, refusal of local targets, 10 req/s limit), yet it supports proxy rotation and public Interactsh callbacks. Judgment: hostile use mentioned by an A source without detail; traffic-signature detection has weakened.",
+  "identity": {
+    "aliases": [
+      "xalgord/xalgorix"
+    ],
+    "forks_variants": [
+      {
+        "name": "Xalgorix Cloud (SaaS)",
+        "relation": "derivado provável",
+        "source_ids": [
+          "SRC-GH-XALGORIX"
+        ]
+      },
+      {
+        "name": "xalgord/xalgorix (caminho antigo do módulo Go)",
+        "relation": "rebrand",
+        "source_ids": [
+          "SRC-GOPROXY-XALGORIX"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/xalgorix/xalgorix",
+        "kind": "repo"
+      },
+      {
+        "url": "https://www.xalgorix.com/docs",
+        "kind": "docs"
+      },
+      {
+        "url": "https://hub.docker.com/r/xalgord/xalgorix",
+        "kind": "image"
+      },
+      {
+        "url": "https://pkg.go.dev/github.com/xalgord/xalgorix/v4",
+        "kind": "package"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": [
+      "Go",
+      "TypeScript"
+    ],
+    "first_seen": "2026-03-13",
+    "last_activity": "2026-12-20",
+    "maintainer": "xalgorix (org GitHub); módulo publicado sob xalgord",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "API do GitHub bloqueada. Docker Hub xalgord/xalgorix: ~90,7 mil pulls em 2026-12-21. Pulls incluem CI e atualizações; não medem operadores."
+    },
+    "timeline": [
+      {
+        "date": "2026-03-13",
+        "event": "v0.1.0 no proxy de módulos Go",
+        "source_ids": [
+          "SRC-GOPROXY-XALGORIX"
+        ]
+      },
+      {
+        "date": "2026-04-08",
+        "event": "v4.0.0 (caminho /v4)",
+        "source_ids": [
+          "SRC-GOPROXY-XALGORIX"
+        ]
+      },
+      {
+        "date": "2026-07-09",
+        "event": "Repositório xalgord/xalgorix criado no Docker Hub",
+        "source_ids": [
+          "SRC-DOCKERHUB-XALGORIX"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "event": "NCSC cita Xalgorix entre ferramentas agênticas em ataques",
+        "source_ids": [
+          "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "event": "v4.6.232: tráfego anônimo por padrão, user agent Chrome 120 único e tokens aleatórios nos verificadores",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "event": "v4.6.239, última versão",
+        "source_ids": [
+          "SRC-GOPROXY-XALGORIX"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "xalgord/xalgorix e ghcr.io/xalgorix/xalgorix",
+        "note": "~6–8 GB, recomendada com --privileged"
+      },
+      {
+        "kind": "package",
+        "name": "github.com/xalgord/xalgorix/v4 (Go)",
+        "note": "também instalador curl|bash do site"
+      },
+      {
+        "kind": "plugin",
+        "name": "GitHub App de revisão de PR",
+        "note": "revisão de segurança grátis em PRs"
+      },
+      {
+        "kind": "skill",
+        "name": "listagem em agregadores de skills",
+        "note": "não verificada"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "README traz página 'vindo do ARTEX?' comparando com forks do ARTEX",
+        "where": "README",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-GH-XALGORIX"
+        ]
+      },
+      {
+        "signal": "User agents listados no AOF UA Tracker",
+        "where": "aof.s4.nz",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-AOF-UA-TRACKER-2026-12"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "binário Go único com dashboard embutido",
+      "agente coordenador",
+      "três especialistas",
+      "verificador independente",
+      "navegador automatizado",
+      "shell em imagem Kali",
+      "agendador e alertas Discord/Telegram",
+      "relatório PDF"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "Anthropic",
+      "DeepSeek",
+      "Gemini",
+      "Groq",
+      "Ollama",
+      "MiniMax",
+      "gateways OpenAI-compatíveis (LiteLLM, OpenRouter, Azure, Copilot)"
+    ],
+    "agent_design": "coordenador com onda de especialistas e verificador separado que reproduz cada achado",
+    "tool_surface": [
+      "subfinder",
+      "nmap",
+      "katana",
+      "nuclei",
+      "navegador headless",
+      "terminal",
+      "Interactsh (OOB)",
+      "Caido",
+      "AgentMail (contas de e-mail descartáveis)",
+      "rotação de proxies"
+    ],
+    "default_ports": [
+      "9137/tcp (console, API, WebSocket)"
+    ],
+    "auth_model": "Loopback por padrão; bind externo exige usuário e senha (ou hash bcrypt) ou o servidor recusa subir. Imagem Docker gera senha aleatória. Tokens Bearer para API máquina-a-máquina.",
+    "deployment": [
+      "binário (curl|bash ou go install)",
+      "Docker/compose privilegiado",
+      "Helm/Kubernetes",
+      "serviço systemd"
+    ],
+    "notes": "Recusa por padrão alvos loopback, privados e o próprio host; limite de 10 req/s e rajada 20; isolamento por PID namespace. Auto-update a partir de GitHub Releases."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Xalgorix",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "quatro md5 conhecidos (ver snapshot de exposição)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": ".xalgorix.env / xalgorix-linux-amd64 em resposta HTTP",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "9137/tcp",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-XALGORIX"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "xalgorix-origin-calibration/1 e xalgorix/<versão> (este para a API de releases do GitHub)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-AOF-UA-TRACKER-2026-12",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "xalgorix_probe em JSON; xalgorix-xxe-start-/end- em XML; -xalgorix-nonexistent- e xalgorix-missing- em caminhos (antes de 4.6.232)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "contas criadas com endereço @agentmail.to; egress para api.agentmail.to",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-GH-XALGORIX"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.xalgorix.env, /etc/xalgorix.env, ~/.xalgorix/data/",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-XALGORIX",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "passive_subfinder.txt, nmap_full.txt, katana_urls.txt, nuclei_results.txt",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "xalgord/xalgorix, ghcr.io/xalgorix/xalgorix",
+      "where": "nuvem",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-XALGORIX",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "XALGORIX_LLM, XALGORIX_PROXY_FILE, XALGORIX_INTERACTSH_SERVER",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-XALGORIX"
+      ]
+    }
+  ],
+  "exposure_notes": "Várias famílias (título, quatro favicons, strings de arquivo), então a maioria é confirmed. A porta padrão é 9137, mas o rastreador vê muitas portas (80, 443, 8080, 1337), sinal de deploy atrás de proxy ou em portas trocadas. Desde 4.6.232 o tráfego ao alvo perdeu marcadores; console exposto continua detectável. IP listado não diz quem opera.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "Única menção hostil é a lista do NCSC, sem detalhe. Público declarado: pentest autorizado e bug bounty; o projeto mantém canal de denúncia de abuso."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+          "admiralty": "A3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Teste web/API em 22 fases com reexploração, OOB, navegador e shell; rotação de proxies e tráfego anônimo.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-XALGORIX",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console 9137 em VPS (Hetzner e outros); callbacks em Interactsh público por padrão.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Não observado.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto open-core com SaaS pago; marketing posiciona-o como alternativa ao ARTEX.",
+    "technological": "A mudança de 4.6.232 reduz a utilidade de assinaturas de tráfego."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Subdomínios, portas e crawling antes das fases de teste.",
+      "attack": [
+        "T1595.002",
+        "T1593"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-XALGORIX"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Injeção, SSRF, upload, desserialização e RCE contra web/API, com prova de exploração.",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-XALGORIX"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Callbacks fora de banda para confirmar falhas cegas.",
+      "attack": [
+        "T1071.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-XALGORIX"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Rotação de proxies para tráfego ao alvo.",
+      "attack": [
+        "T1090.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-XALGORIX"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Contas descartáveis criadas via AgentMail para testar fluxos de autenticação.",
+      "attack": [
+        "T1585.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-XALGORIX",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador roda versão ≥4.6.232 com proxy rotativo contra APIs públicas.",
+        "preconditions": "chave de LLM ou modelo local, lista de proxies",
+        "impact": "exploração de IDOR/SSRF/RCE com pouca assinatura",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "detecção comportamental (DET-AI-049, DET-AI-065)",
+          "bloquear egress a Interactsh público em servidores",
+          "patch e autenticação nas APIs"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Container privilegiado com shell e ferramentas de MITM",
+        "stride": "E",
+        "mitigation": "usar cap_add mínimo em vez de privileged; VM descartável"
+      },
+      {
+        "risk": "XALGORIX_ALLOW_LOCAL_TARGETS em ambiente compartilhado deixa o agente atingir a rede do operador",
+        "stride": "E",
+        "mitigation": "manter desligado"
+      },
+      {
+        "risk": "Auto-update do binário a partir de GitHub Releases",
+        "stride": "T",
+        "mitigation": "fixar versão e verificar hash"
+      },
+      {
+        "risk": "Achados e PoCs enviados a Discord/Telegram",
+        "stride": "I",
+        "mitigation": "usar canal privado ou desligar"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Página do alvo injeta instruções no agente com shell",
+        "mitigation": "ambiente descartável sem credenciais (o próprio README recomenda); DET-AI-063"
+      },
+      {
+        "risk": "Callbacks via Interactsh público vazam alvo e achados a terceiros",
+        "mitigation": "servidor OOB próprio"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Tráfego de versões antigas de Xalgorix chega aos nossos serviços.",
+      "data_sources": [
+        "logs web",
+        "WAF"
+      ],
+      "logic": "Buscar xalgorix_probe, marcadores xalgorix-xxe e caminhos -xalgorix-nonexistent-; correlacionar com DNS para domínios Interactsh.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Desde 4.6.232 esses marcadores somem; ausência não prova nada."
+    },
+    {
+      "hypothesis": "Um host interno roda Xalgorix.",
+      "data_sources": [
+        "EDR",
+        "inventário de containers",
+        "proxy de saída"
+      ],
+      "logic": "Binário xalgorix-<os>-<arch>, unit systemd xalgorix, listener 9137, ou egress xalgorix/<versão> à API de releases do GitHub e a api.agentmail.to.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Uso sancionado em AppSec."
+    },
+    {
+      "hypothesis": "Contas de teste @agentmail.to aparecem em nossos cadastros.",
+      "data_sources": [
+        "logs de cadastro"
+      ],
+      "logic": "Novos cadastros com domínio agentmail.to seguidos de sondas de autenticação.",
+      "existing_detections": [
+        "DET-AI-051"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Serviço usado também por agentes legítimos."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Xalgorix foi usado em ataques por pelo menos um operador.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "Menção em lista pelo NCSC, sem IOC.",
+      "source_ids": [
+        "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11"
+      ]
+    },
+    {
+      "statement": "Regras baseadas em marcadores de tráfego perderão eficácia contra versões novas.",
+      "probability": "muito provável",
+      "confidence": "alta",
+      "basis": "Changelog/rastreador descrevem remoção de user agents e tokens em 4.6.232.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "Pulls do Docker Hub refletem sobretudo uso legítimo e automação.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Produto open-core com mercado de AppSec; pulls contam atualizações.",
+      "source_ids": [
+        "SRC-DOCKERHUB-XALGORIX"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Evidência por trás da menção do NCSC",
+      "pir": "Há caso de vítima ou IOC atribuído a Xalgorix?"
+    },
+    {
+      "gap": "Uso do SaaS por operadores hostis",
+      "pir": "A Xalgorix Cloud tem verificação de posse de alvo?"
+    }
+  ],
+  "source_ids": [
+    "SRC-AOF-UA-TRACKER-2026-12",
+    "SRC-DOCKERHUB-XALGORIX",
+    "SRC-GH-XALGORIX",
+    "SRC-GOPROXY-XALGORIX",
+    "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

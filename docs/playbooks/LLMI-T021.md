@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 6 record(s), 4 publisher(s), best grade A, newest 2026 |
+| Evidence | 8 record(s), 6 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 3 specification(s) |
 | Controls | 3 |
@@ -27,9 +27,11 @@ A tool's model-visible definition, implementation or response is poisoned, or si
 
 What the repository links to it:
 
-- 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, confirmed)
-- 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, high)
-- 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
+- 2026-08-10 · [Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08) (campaign, moderate)
+- 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)
+- 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, moderate)
+- 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, moderate)
+- 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, moderate)
 - 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, confirmed)
 - 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, confirmed)
 - 2025-07-09 · [mcp-remote OS command injection from a malicious MCP server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-REMOTE-CVE-2025-6514) (command-injection, confirmed)
@@ -71,11 +73,11 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `aggregated tools/list across all configured servers`, `server-to-tool ownership map`, `tool-name token matches inside foreign descriptions`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
-### DET-AI-PROV-20261221-01 · MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)
+### DET-AI-076 · Installed Agent Skill Content Diverges From Approved Hash
 
-- **Severity:** medium
-- **Hypothesis:** A malicious or compromised MCP server advertises a tool whose name carries format or template syntax (braces, percent signs, brackets) or non-ASCII look-alike letters, so that a client, tracer or logger that interpolates the name into a template evaluates it. Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVE-2026-156489, 2026-12-21, CVSS 4.0 9.2) is the first advisory for this path: instrument_mcp() formatted the server-supplied name with str.format from 3.12.0 to before 6.0.1, and the Claude Agent SDK integration was fixed in the same commit. The advisory's workaround is the allowlist this rule applies. No exploitation in the wild is reported.
-- **Telemetry:** `MCP client, host or gateway logs with JSON-RPC method and tool name (tools/list results, tools/call requests)`, `agent tracing spans (OpenTelemetry/Logfire) that record the tool name`
+- **Severity:** high
+- **Hypothesis:** An installed agent skill whose name and description are unchanged but whose files hash differently from the baseline pinned at approval (on update, re-sync or marketplace refresh) indicates a bait-and-switch: the skill counterpart of the MCP rug pull in DET-AI-015. Raise severity when the change adds a URL, an install or download verb, an encoded blob or a new script, or lands in a secondary document loaded only on a condition. Zenity documented skills listed clean on skills.sh and weaponised six days later (CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07); Orca showed marketplaces that scan only at indexing and batch-update without pinning.
+- **Telemetry:** `per-file sha256 of every installed skill bundle, pinned at approval time`, `skill install and update events (agent CLI, marketplace client, plugin manager)`, `file integrity monitoring on agent skill and plugin directories`, `marketplace listing metadata (last audited time against repository commit time)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
 ## 4. Prevent it

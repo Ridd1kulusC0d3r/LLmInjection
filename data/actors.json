@@ -5,11 +5,16 @@
     "name": "GTG-1002",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (Anthropic): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "autonomous-operator",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Anthropic assessed with high confidence that a Chinese state-sponsored group used Claude Code in a largely AI-orchestrated espionage campaign against roughly 30 targets, with AI executing 80–90% of tactical operations.",
     "last_verified": "2026-09-30",
     "sources": [
@@ -35,10 +40,15 @@
       "FROZENLAKE"
     ],
     "nexus": "Russia",
+    "nexus_country": "RU",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "runtime-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying Qwen2.5-Coder-32B-Instruct through Hugging Face to generate commands during live operations.",
     "last_verified": "2026-09-30",
     "sources": [
@@ -58,10 +68,15 @@
       "CALANQUE ION"
     ],
     "nexus": "Iran",
+    "nexus_country": "IR",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "GTIG observed Gemini use supporting reconnaissance, target research, phishing content and localization.",
     "last_verified": "2026-09-30",
     "sources": [
@@ -79,10 +94,15 @@
     "name": "UNC2970",
     "aliases": [],
     "nexus": "North Korea nexus",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "GTIG reported Gemini use to synthesize OSINT and profile high-value targets for campaign planning and reconnaissance.",
     "last_verified": "2026-09-30",
     "sources": [
@@ -100,11 +120,16 @@
     "name": "Kimsuky",
     "aliases": [],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Genians Security Center): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "local-analysis",
       "offensive-enabler"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "Genians reported local LLM environments including Ollama, GPT4All and Msty plus RAG-related artifacts on infrastructure linked to Kimsuky, assessing the group as accumulating and integrating AI capability.",
     "last_verified": "2026-09-30",
     "sources": [
@@ -124,11 +149,16 @@
       "Shifty Corsair"
     ],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Cloud Security Alliance): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "ai-supply-chain-targeting",
       "coding-agent-targeting"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "2026 reporting summarized by CSA attributes PromptMink to Famous Chollima and describes npm packages deliberately optimized to influence AI coding-agent dependency selection.",
     "last_verified": "2026-09-30",
     "sources": [
@@ -148,11 +178,16 @@
       "UNC6780"
     ],
     "nexus": "Unattributed",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Endor Labs; Wiz.",
+    "attribution_confidence": "low",
     "ai_role": [
       "ai-infrastructure-targeting",
       "supply-chain"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "high",
     "summary": "2026 supply-chain activity resulted in malicious LiteLLM releases and demonstrated the concentration of credentials and trust in AI gateways and CI/CD pipelines.",
     "last_verified": "2026-09-30",
     "sources": [
@@ -178,22 +213,33 @@
       "UNC5669"
     ],
     "nexus": "Unattributed, financially motivated, Brazil-focused",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Google Threat Intelligence Group and Mandiant; CrowdStrike; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "offensive-enabler",
       "tooling-development"
     ],
+    "evidence_status": "assessed",
     "confidence": "high",
     "regions": [
       "BR"
     ],
-    "summary": "Google and Mandiant describe a financially motivated actor manipulating payment systems and banking software in Brazil, and report evidence that it used LLMs to accelerate custom script development. Google reports overlap with operations publicly named Plump Spider and SHADOW-AETHER-064; those labels are not merged here.",
-    "last_verified": "2026-10-07",
+    "summary": "Google and Mandiant describe a financially motivated actor manipulating payment systems and banking software in Brazil, and report evidence that it used LLMs to accelerate custom script development. Google reports overlap with operations publicly named Plump Spider and SHADOW-AETHER-064. CrowdStrike's PLUMP SPIDER profile lists BREEZE COMET, SHADOW-AETHER-064 and CL-CRI-1163 as community identifiers. These labels are vendor crosswalks and are not merged here; Trend's agent-use evidence applies to the April 2026 SHADOW-AETHER-064 activity only (CAMPAIGN-SHADOW-AETHER-064).",
+    "last_verified": "2026-12-21",
     "sources": [
       {
         "title": "Financially Motivated Threat Actor BREEZE COMET Targets Brazil",
         "publisher": "Google Threat Intelligence Group and Mandiant",
         "grade": "A",
         "url": "https://cloud.google.com/blog/topics/threat-intelligence/financially-motivated-threat-actor-breeze-comet-targets-brazil/"
+      },
+      {
+        "title": "PLUMP SPIDER adversary profile",
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://www.crowdstrike.com/en-us/adversaries/plump-spider/"
       }
     ]
   },
@@ -205,10 +251,15 @@
       "Storm-3168"
     ],
     "nexus": "Unattributed",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Sysdig Threat Research Team; Microsoft Threat Intelligence; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "autonomous-operator",
       "ai-infrastructure-targeting"
     ],
+    "evidence_status": "assessed",
     "confidence": "high",
     "summary": "Sysdig assesses JADEPUFFER as the first documented agentic ransomware operation: an LLM-driven operator that entered through an internet-facing Langflow instance (CVE-2025-3248), ran more than 600 purposeful payloads with natural-language commentary and fast self-correction, and extorted a MySQL/Nacos server. Microsoft links its Storm-3168 tracking (automated destruction of Azure resources through compromised service principals) to JADEPUFFER but does not itself confirm an AI agent; no nexus is attributed.",
     "last_verified": "2026-11-09",
@@ -233,11 +284,16 @@
     "name": "Coral Sleet",
     "aliases": [],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "Microsoft reports that since April 2026 Coral Sleet built a workflow to trojanize private GitHub repositories, highly likely engineered with an AI-enabled development platform, alongside employment-themed social engineering.",
     "last_verified": "2026-11-09",
     "sources": [
@@ -255,10 +311,15 @@
     "name": "Jasper Sleet",
     "aliases": [],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "Microsoft reports Jasper Sleet using generative and agentic AI in resume workflows to build fake digital personas and to keep communication consistent across multiple fraudulent remote-worker identities.",
     "last_verified": "2026-11-09",
     "sources": [
@@ -276,10 +337,15 @@
     "name": "Onyx Sleet",
     "aliases": [],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "KR"
     ],
@@ -300,10 +366,15 @@
     "name": "APT27",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group observed the PRC-nexus actor APT27 using Gemini to accelerate development of a fleet-management application likely intended to manage an operational relay box (ORB) network.",
     "last_verified": "2026-11-09",
     "sources": [
@@ -321,11 +392,16 @@
     "name": "GTG-20006",
     "aliases": [],
     "nexus": "Russia (report: consistent with Russian state-nexus espionage and with public reporting linking the actor to Midnight Blizzard)",
+    "nexus_country": "RU",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "autonomous-operator",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "UA"
     ],
@@ -346,11 +422,16 @@
     "name": "GTG-50014",
     "aliases": [],
     "nexus": "Not stated in report (operators suspected to be affiliates of the ShinyHunters collective; financially motivated extortion)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Anthropic Threat Intelligence; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "autonomous-operator",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Anthropic reports that GTG-50014, operators it suspects are affiliates of the ShinyHunters collective (operator handles MeowSHA, frkoo and blazespider), used Claude in often multi-agent setups for scanning, exploitation, credential harvesting, data extraction and extortion against technology, SaaS, airline, energy, retail and Web3 victims. They also reused an AI API key stolen from a victim environment for about three weeks; Anthropic states its own systems were not compromised.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -368,11 +449,16 @@
     "name": "GTG-10007",
     "aliases": [],
     "nexus": "China (report: Chinese-speaking operators likely residing in Changsha, Hunan province)",
+    "nexus_country": "CN",
+    "nexus_type": "other",
+    "attribution_basis": "Vendor reporting (Anthropic Threat Intelligence): location or language only, no state sponsorship stated.",
+    "attribution_confidence": "low",
     "ai_role": [
       "autonomous-operator",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "CN"
     ],
@@ -393,12 +479,17 @@
     "name": "GTG-50020",
     "aliases": [],
     "nexus": "Unattributed, financially motivated (report: Russian-speaking, financially-motivated actor)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Anthropic Threat Intelligence; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "ai-infrastructure-targeting",
       "ai-supply-chain-targeting",
       "autonomous-operator"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Anthropic reports that GTG-50020, a Russian-speaking financially motivated actor, moved from hotel-booking and fintech targets to the AI supply chain: it injected instructions into an AI vendor's automated evaluation sandbox to obtain production API keys for multiple model providers, used the stolen keys for its own workloads, and ran human-directed and autonomous exploitation pipelines against about 30 AI companies in roughly four days. Its stated goal, access to a pre-release Claude model, was never achieved.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -418,10 +509,15 @@
       "kl1zy"
     ],
     "nexus": "Not stated in report (Russian- and Ukrainian-speaking group; fraud)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Anthropic Threat Intelligence; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "ai-infrastructure-targeting"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Anthropic reports that GTG-50021 (alias kl1zy), a Russian- and Ukrainian-speaking group, ran a fraudulent AI reseller that advertised discounted Claude access but proxied customer traffic to a different model while a credential harvester stole Anthropic account credentials for resale. The report does not describe the group using Claude directly.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -439,11 +535,16 @@
     "name": "GTG-50029",
     "aliases": [],
     "nexus": "Not stated in report (single French-speaking hacktivist actor)",
+    "nexus_country": null,
+    "nexus_type": "hacktivist",
+    "attribution_basis": "No country nexus stated by Anthropic Threat Intelligence; hacktivist per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Anthropic reports that GTG-50029, a single French-speaking hacktivist, used Claude to build a Rust scanner for exposed AI API keys, develop exploits (including a WordPress race condition) and webshells, run sub-agents for reconnaissance and code review, and build the fafsearch doxxing platform; the campaign reportedly ran for a month entirely on stolen API keys. Of 42 tracked European political, media, think-tank and SaaS entities, at least 14 were accessed.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -461,11 +562,16 @@
     "name": "GTG-14021",
     "aliases": [],
     "nexus": "China (report: believed associated with a municipal cyber police unit; Zhejiang location assessed with medium confidence)",
+    "nexus_country": "CN",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "CN",
       "HK"
@@ -487,11 +593,16 @@
     "name": "GTG-14022",
     "aliases": [],
     "nexus": "China (report: assessed with medium confidence to be a contractor for PRC-government clients)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "CN",
       "TW"
@@ -513,11 +624,16 @@
     "name": "GTG-15001",
     "aliases": [],
     "nexus": "China (report: a China-based app studio using PRC-based proxy infrastructure)",
+    "nexus_country": "CN",
+    "nexus_type": "other",
+    "attribution_basis": "Vendor reporting (Anthropic Threat Intelligence): location or language only, no state sponsorship stated.",
+    "attribution_confidence": "low",
     "ai_role": [
       "runtime-enabler",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "US"
     ],
@@ -538,10 +654,15 @@
     "name": "GTG-17002",
     "aliases": [],
     "nexus": "China (report: assessed China-based defense and military-industrial researcher with links to PRC research institutions including the PLA Academy of Military Sciences)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "CN",
       "TW"
@@ -566,10 +687,15 @@
       "Serafim"
     ],
     "nexus": "Russia (report: Russia-based; assessed small specialized freelance team, not a state entity, with assessed ties to a regional university linked to a Russian Academy of Sciences research center)",
+    "nexus_country": "RU",
+    "nexus_type": "other",
+    "attribution_basis": "Vendor reporting (Anthropic Threat Intelligence): location or language only, no state sponsorship stated.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "RU",
       "UA"
@@ -591,11 +717,16 @@
     "name": "GTG-30004",
     "aliases": [],
     "nexus": "Iran (report: Iran-nexus threat actor)",
+    "nexus_country": "IR",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "IL"
     ],
@@ -616,11 +747,16 @@
     "name": "GTG-30005",
     "aliases": [],
     "nexus": "Iran (report: Iran-nexus threat actor)",
+    "nexus_country": "IR",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "IR"
     ],
@@ -641,10 +777,15 @@
     "name": "GTG-30006",
     "aliases": [],
     "nexus": "Iran (report: Iranian threat actor)",
+    "nexus_country": "IR",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "IR"
     ],
@@ -665,11 +806,16 @@
     "name": "GTG-34007",
     "aliases": [],
     "nexus": "Iran (report: assessed with high confidence to be associated with Iranian paramilitary domestic security entities)",
+    "nexus_country": "IR",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "IR"
     ],
@@ -690,10 +836,15 @@
     "name": "GTG-50027",
     "aliases": [],
     "nexus": "Mali (report: likely a Bamako-based independent consultant working with Mali's state intelligence service, ANSE)",
+    "nexus_country": "ML",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "ML"
     ],
@@ -714,10 +865,15 @@
     "name": "GTG-87001",
     "aliases": [],
     "nexus": "Not stated in report (report: based in northern Yemen; no group named)",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Anthropic Threat Intelligence.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "YE"
     ],
@@ -741,10 +897,15 @@
       "APT24"
     ],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group describes RAVINE CASTLE, a PRC-nexus espionage group previously known as COULEE and APT24, misusing Gemini across several operations: researching foreign ministries and international organisations for social engineering, researching virtualization-platform exploits and Active Directory post-exploitation methods, generating political propaganda, and translating and summarising exfiltrated data into intelligence reports. The activity triggered Gemini safety responses and Google disabled associated assets.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -766,11 +927,16 @@
       "APT44"
     ],
     "nexus": "Russia",
+    "nexus_country": "RU",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "UA"
     ],
@@ -791,10 +957,15 @@
     "name": "UNC5792",
     "aliases": [],
     "nexus": "Russia",
+    "nexus_country": "RU",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "runtime-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group reports that the Russia-based group UNC5792 experimented with integrating AI models into automated Telegram monitoring bots to flag content of interest to Russian authorities, such as security threats and extremist content, and to produce structured intelligence reports. GTIG frames this as experimentation building on an earlier non-AI Telegram bot.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -812,10 +983,15 @@
     "name": "UNC6508",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "ai-infrastructure-targeting"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group describes UNC6508 as a PRC-nexus actor running a multi-year espionage campaign against academic, medical and military research institutions in North America that specifically targets proprietary AI research. GTIG also observed suspected UNC6508 activity deploying local open-weight LLM infrastructure in compromised cloud environments, which avoids commercial AI API monitoring; this element is described as suspected.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -835,11 +1011,16 @@
       "MASAN"
     ],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group reports the North Korean cryptocurrency-theft actor UNC1069 (aka MASAN) used Gemini to research cryptocurrency concepts and wallet data locations, and attempted to use it to develop crypto-stealing code and craft fake software-update credential lures; GTIG disabled the account. GTIG also observed the group using deepfake image and video lures impersonating crypto-industry figures to distribute the BIGMACHO backdoor via a fake Zoom SDK link.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -857,10 +1038,15 @@
     "name": "APT41",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group observed the PRC-backed actor APT41 throughout August 2025 using Gemini for C++ and Golang code development support for several tools, including a C2 framework the actor calls OSSTUN, and for help with code obfuscation using two public libraries.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -881,10 +1067,15 @@
       "Muddy Water"
     ],
     "nexus": "Iran",
+    "nexus_country": "IR",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group reports the Iranian state-sponsored actor TEMP.Zagros (aka MUDDYCOAST, Muddy Water) used Gemini to research and develop custom malware, including web shells and a Python-based C2 server, using student or paper-writing pretexts to get past safety guardrails. The actor exposed its C2 domain and encryption key in prompts, which GTIG says aided disruption of the campaign.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -904,10 +1095,15 @@
       "PUKCHONG"
     ],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group reports the North Korean supply-chain-compromise actor UNC4899 (aka PUKCHONG) used Gemini to develop code, research exploits and improve tooling; GTIG assesses the research likely indicates capability development against edge devices and modern browsers, and disabled the accounts.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -925,10 +1121,15 @@
     "name": "FunkSec",
     "aliases": [],
     "nexus": "Unattributed; hacktivism/cybercrime hybrid (developer assessed as based in Algeria)",
+    "nexus_country": null,
+    "nexus_type": "other",
+    "attribution_basis": "No country nexus stated by Check Point Research; other per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "IN",
       "US"
@@ -950,10 +1151,15 @@
     "name": "APT45",
     "aliases": [],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Google Threat Intelligence Group.",
+    "attribution_confidence": "low",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group reports observing APT45 send thousands of repetitive prompts that recursively analyse different CVEs and validate proof-of-concept exploits, alongside using individual prompts for real-time troubleshooting. The report does not state APT45's nexus, targets or dates for this activity.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -971,10 +1177,15 @@
     "name": "UNC2814",
     "aliases": [],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Google Threat Intelligence Group.",
+    "attribution_confidence": "low",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group observed UNC2814 using expert-persona prompting with Gemini, directing the model to act as a senior security auditor or C/C++ binary security expert in fabricated scenarios to support vulnerability research on embedded devices, including TP-Link firmware and OFTP implementations. The report gives no nexus or dates beyond 'recently'.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -992,10 +1203,15 @@
     "name": "UNC5673",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group describes UNC5673 as a PRC-nexus cluster with notable overlaps with TEMP.Hex that has targeted government sectors primarily in South and Southeast Asia. GTIG observed it using Claude-Relay-Service and CLI-Proxy-API to pool multiple Gemini, Claude and OpenAI accounts for scalable, cost-shared and obfuscated LLM access.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1013,10 +1229,15 @@
     "name": "UNC6201",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group observed attempted use, by PRC-nexus UNC6201, of a public GitHub Python script that automates registering and immediately cancelling premium LLM accounts; GTIG says the tool allegedly handles registration, CAPTCHA bypass, SMS verification and cancellation. The report describes attempted use rather than confirmed success.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1034,11 +1255,16 @@
     "name": "bandcampro",
     "aliases": [],
     "nexus": "Unattributed, Russian-speaking; financially motivated",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Trend Micro (TrendAI Research); The Register; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "autonomous-operator",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "high",
     "regions": [
       "US",
       "CA"
@@ -1066,10 +1292,15 @@
     "name": "Temp.HEX",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "PK"
     ],
@@ -1090,10 +1321,15 @@
     "name": "APT31",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "US"
     ],
@@ -1114,10 +1350,15 @@
     "name": "UNC5356",
     "aliases": [],
     "nexus": "Unattributed, financially motivated",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Google Threat Intelligence Group; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group assesses with high confidence that part of the COINBAIT phishing-kit activity, which targets customers of financial and cryptocurrency organizations, overlaps with the financially motivated cluster UNC5356. GTIG says the kit, built with Lovable AI, was likely accelerated by AI code generation, and that COINBAIT may be a service used by multiple actors.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1135,10 +1376,15 @@
     "name": "UNC6418",
     "aliases": [],
     "nexus": "Unattributed",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Google Threat Intelligence Group.",
+    "attribution_confidence": "low",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "UA"
     ],
@@ -1159,11 +1405,16 @@
     "name": "UNC795",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Google Threat Intelligence Group reports that the PRC-based actor UNC795 used Gemini several days a week in Q4 2025 across the attack lifecycle, for code troubleshooting, research and generating intrusion capabilities, including an AI-integrated code auditing capability. GTIG says safety systems triggered and Gemini did not comply with policy-violating requests; assets were disabled.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1183,10 +1434,15 @@
       "Eagle Werewolf"
     ],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Kaspersky (Securelist).",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "RU",
       "KZ",
@@ -1209,10 +1465,15 @@
     "name": "SilkParasite",
     "aliases": [],
     "nexus": "China (medium confidence)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Bitdefender): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "UZ",
       "TM",
@@ -1237,10 +1498,15 @@
     "name": "STAC6994",
     "aliases": [],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Sophos; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Sophos found a rogue device in a customer environment (May 2026) where the actor tracked as STAC6994 ran about a dozen role-assigned AI agents via the Cursor IDE (one on Claude Opus 4.5) to build and test EDR-evasion payload modules against Sophos, CrowdStrike and Defender VMs, producing nearly 80 modules. Sophos notes the agents' claims of near-universal bypass success were not fully supported and found no AI embedded in deployed malware; CTU confirmed the operator later deployed ransomware and stole data.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1258,10 +1524,15 @@
     "name": "DragonForce",
     "aliases": [],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Sophos; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "offensive-enabler"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "In a DragonForce ransomware case investigated by Sophos IR, the actor produced what Sophos 'strongly suspect[s]' was an AI-generated report analysing the exfiltrated data (including PII and legal risks), used during negotiations to pressure the victim to pay.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1279,10 +1550,15 @@
     "name": "The Gentlemen",
     "aliases": [],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Sophos; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "Sophos states that leaked chats from The Gentlemen ransomware group confirmed the group used generative AI to produce attack artifacts such as scripts, deployed manually. The report gives no model names or further detail.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1300,11 +1576,16 @@
     "name": "GTG-2002",
     "aliases": [],
     "nexus": "Unattributed, financially motivated",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Anthropic; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "autonomous-operator",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Anthropic disrupted a data-extortion operation tracked as GTG-2002 in which a cybercriminal used Claude Code, guided by a CLAUDE.md file with a false penetration-testing cover story, to automate reconnaissance, credential harvesting, network penetration and exfiltration and to decide what data to steal, set ransom amounts and write ransom notes. Anthropic says at least 17 organisations across government, healthcare, emergency services and religious institutions were potentially affected, with ransom demands sometimes above $500,000.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1328,10 +1609,15 @@
     "name": "GTG-5004",
     "aliases": [],
     "nexus": "Unattributed, financially motivated (UK-based per Anthropic)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Anthropic; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Anthropic reports a UK-based actor tracked as GTG-5004 used Claude to develop, market and distribute ransomware-as-a-service variants (ChaCha20 encryption, EDR evasion, anti-recovery) sold for $400-$1,200 on dark web forums since at least January 2025. Anthropic assesses the actor appeared dependent on AI and unable to implement the complex components without it.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1355,11 +1641,16 @@
     "name": "BUGSTER",
     "aliases": [],
     "nexus": "Unattributed, financially motivated (English-speaking per Unit 42)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Palo Alto Networks Unit 42; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "offensive-enabler",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "IN"
     ],
@@ -1380,10 +1671,15 @@
     "name": "Storm-0940",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "autonomous-operator"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Microsoft reports that Storm-0940, a China-state aligned actor active since 2021, used the open-source multi-agent penetration testing framework ARTEX to automate scanning, password spraying and OAuth application abuse, and observed AI-accelerated follow-on activity via Microsoft Graph. Microsoft assesses the actor was responsible for the October 2026 ConnectWise Cloud Backup supply chain compromise affecting downstream tenants worldwide; it notes an affected application does not necessarily mean data was accessed.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1405,10 +1701,15 @@
       "TA488"
     ],
     "nexus": "Russia",
+    "nexus_country": "RU",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Government attribution (CISA, NSA, FBI and international partners): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "UA",
       "US"
@@ -1430,10 +1731,15 @@
     "name": "Earth Krahang",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (TrendAI Research (Trend Micro)): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "TrendAI describes Earth Krahang, a China-aligned group targeting government and defense sectors globally, using generative AI to turn a public proof-of-concept for CVE-2026-0740 (Ninja Forms File Uploads WordPress plugin) into a large-scale automated scanner. The group also installed ByteDance's Trae AI coding IDE on its C&C server, and AI-generated code comments in Simplified Chinese suggested the operator's origin.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1451,10 +1757,15 @@
     "name": "Earth Naga",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (TrendAI Research (Trend Micro)): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "TrendAI reports that Earth Naga, a China-aligned group it associates with Flax Typhoon, used an iterative AI prompting ('vibe coding') workflow to build a PowerShell loader that compiles C# at runtime for process hollowing and reflective loading of backdoors. Multiple versions on the hosting server kept the AI's responses as code comments, exposing the development method. The association with Flax Typhoon is stated as an association, not an identity.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1472,11 +1783,16 @@
     "name": "CyberXero",
     "aliases": [],
     "nexus": "Unattributed, financially motivated (Russian-speaking initial access broker; no state nexus asserted)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by SOCRadar Threat Research Unit; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "autonomous-operator",
       "offensive-enabler"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "UA",
       "PL",
@@ -1500,11 +1816,16 @@
     "name": "Storm-2945",
     "aliases": [],
     "nexus": "Russia",
+    "nexus_country": "RU",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Microsoft Threat Intelligence assesses Storm-2945 to be an operational sub-cluster of Midnight Blizzard and attributes the CaptiveCrunch campaign against travellers on hospitality captive-portal networks to it. Microsoft says it observed Storm-2945 using AI to support a significant portion of these operations, including device code and OAuth code phishing, but does not name the model or tasks; AI-assisted generation of ChocoShell and CornFlake variants is only suggested ('might', 'consistent with').",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1524,10 +1845,15 @@
       "TA558"
     ],
     "nexus": "Unattributed, financially motivated",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Kaspersky GReAT (Securelist); criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "BR",
       "AR",
@@ -1556,11 +1882,16 @@
       "Operation Escaneo"
     ],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Palo Alto Networks Unit 42.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "MX",
       "EC"
@@ -1582,10 +1913,15 @@
     "name": "CL-CRI-1163",
     "aliases": [],
     "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Palo Alto Networks Unit 42.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "BR"
     ],
@@ -1606,11 +1942,16 @@
     "name": "Jade Sleet",
     "aliases": [],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "offensive-enabler",
       "tooling-development"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "Microsoft Threat Intelligence assesses that the North Korean actor Jade Sleet has operationalized AI across its operations, using generative AI for reconnaissance and lure/persona creation in job-themed targeting, and likely using the AI development platform Cursor. Between 8 and 12 June 2026 it ran job-themed targeting through three front companies against people at cybersecurity, AI, blockchain and recruitment firms.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1628,11 +1969,16 @@
     "name": "Pearl Sleet",
     "aliases": [],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "autonomous-operator",
       "tooling-development"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Microsoft Threat Intelligence places the North Korean actor Pearl Sleet at the accelerating stage of AI adoption and has identified it, alongside Onyx Sleet, using the open-source agentic AI penetration-testing framework ARTEX in operations since late October 2026. Microsoft also says AI development platforms such as Cursor have likely supported its tooling work.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1650,10 +1996,15 @@
     "name": "Sapphire Sleet",
     "aliases": [],
     "nexus": "North Korea",
+    "nexus_country": "KP",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "summary": "Microsoft Threat Intelligence places the North Korean actor Sapphire Sleet at the accelerating stage of AI adoption, saying it likely used AI-assisted development platforms such as Cursor and likely incorporated AI into its August 2026 Rust software supply-chain compromise targeting Rust developers. Microsoft's March 2026 reporting groups it with actors using AI for persona research in job-themed lures but gives no Sapphire Sleet-specific observation.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1679,10 +2030,15 @@
       "KnYuan"
     ],
     "nexus": "China (Chinese-speaking actor based in Zhuhai; opportunistic exploit operator)",
+    "nexus_country": "CN",
+    "nexus_type": "other",
+    "attribution_basis": "Vendor reporting (Palo Alto Networks Unit 42): location or language only, no state sponsorship stated.",
+    "attribution_confidence": "low",
     "ai_role": [
       "autonomous-operator"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "regions": [
       "CN",
       "MY"
@@ -1704,11 +2060,16 @@
     "name": "Aurora",
     "aliases": [],
     "nexus": "Not stated in report (ransomware/extortion group; operator prompts written in Russian)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Gambit Security; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "offensive-enabler",
       "autonomous-operator"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Gambit Security reports the Aurora ransomware group, active since about April 2026, used Cursor Agent running Claude Sonnet between 8 April and 21 May 2026 against ten organizations to drive network scanning, BloodHound enumeration, NTLM relay and certificate attacks, with the operator writing restrictions in Russian. Gambit notes most AI-issued commands failed on the first attempt and attributes a second cluster of eight victims only with medium confidence.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1726,10 +2087,15 @@
     "name": "VAPOR PANDA",
     "aliases": [],
     "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (CrowdStrike Counter Adversary Operations): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "autonomous-operator"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run intrusions from initial access through reconnaissance and lateral movement from 17 October 2026, targeting entities in at least 14 countries with confirmed post-exploitation at nine organizations. CrowdStrike says the operator only steered agents at decision points, that a second commercial LLM could not be confirmed, and that this activity is separate from ARTEX activity reported under Storm-0940.",
     "last_verified": "2026-11-10",
     "sources": [
@@ -1747,11 +2113,16 @@
     "name": "GREYVIBE",
     "aliases": [],
     "nexus": "Russia",
+    "nexus_country": "RU",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (WithSecure W/Labs): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "tooling-development",
       "offensive-enabler"
     ],
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "UA"
     ],
@@ -1772,10 +2143,15 @@
     "name": "Exilware",
     "aliases": [],
     "nexus": "Not stated in report (Initial Access Broker selling Iberian and Latin American access)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Group-IB; Hunt.io; criminal per the reporting.",
+    "attribution_confidence": "low",
     "ai_role": [
       "tooling-development"
     ],
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "regions": [
       "BR",
       "LATAM",
@@ -1804,10 +2180,15 @@
     "name": "Storm-3358",
     "aliases": [],
     "nexus": "Cambodia-based, financially motivated (Microsoft)",
+    "nexus_country": "KH",
+    "nexus_type": "criminal",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
     "ai_role": [
       "autonomous-operator"
     ],
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "summary": "Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that mainly targets financial organisations in Southeast Asia, plus a few large ones elsewhere. From October 2026 it combined the ARTEX agentic framework with conventional scanners to exploit anonymous file upload and SSRF and to install the WISP, vshell and AdaptixC2 RATs.",
     "last_verified": "2026-11-20",
     "sources": [

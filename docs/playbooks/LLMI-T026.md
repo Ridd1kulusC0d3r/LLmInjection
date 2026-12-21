@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 3 record(s), 2 publisher(s), best grade A, newest 2026-07-01 |
+| Evidence | 4 record(s), 3 publisher(s), best grade A, newest 2026-07-25 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 3 |
@@ -27,9 +27,10 @@ Injected instructions or operational data move between agents, sub-agents or orc
 
 What the repository links to it:
 
-- 2024-03-05 · [Morris II Worm: RAG-Based Attack (AML.CS0024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0024) (atlas-exercise, confirmed)
-- 2026-07-01 · [Multi-Agent Framework Compromises Taiwanese Government Systems (AML.CS0071)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0071) (atlas-incident, high)
-- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, high)
+- 2026-07-25 · [Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07) (unintended-access, high)
+- 2024-03-05 · [Morris II Worm: RAG-Based Attack (AML.CS0024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0024) (atlas-exercise, moderate)
+- 2026-07-01 · [Multi-Agent Framework Compromises Taiwanese Government Systems (AML.CS0071)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0071) (atlas-incident, moderate)
+- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, moderate)
 
 ## 2. Test it safely
 

@@ -13,13 +13,13 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 7 record(s), 5 publisher(s), best grade A, newest 2026-12 |
+| Evidence | 14 record(s), 12 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 2 |
-| Detections | 0 rule file(s), 2 specification(s) |
+| Detections | 0 rule file(s), 3 specification(s) |
 | Controls | 1 |
 | Benchmarks | 0 |
 
-**Next step:** Turn DET-AI-008 (Agent Loop or Budget Exhaustion) from a specification into a rule file, starting with the telemetry listed in section 3.
+**Next step:** Turn DET-AI-080 (Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps) from a specification into a rule file, starting with the telemetry listed in section 3.
 
 ## 1. Understand it
 
@@ -27,13 +27,20 @@ Inputs coerce a model or agent into expensive reasoning, recursive planning or t
 
 What the repository links to it:
 
-- 2026-05 · [GTG-50014 AI-driven smash-and-grab intrusions and extortion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50014) (campaign, confirmed)
-- 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, confirmed)
-- 2026-07 · [GTG-50029 hacktivist campaign against European political entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50029) (campaign, confirmed)
-- 2026 · [UNC6201 automated premium LLM account registration and cancellation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN) (campaign, medium)
-- 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
-- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, high)
-- 2026-12 · [Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12) (defensive-research, medium)
+- 2026-01 · [Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE) (campaign, moderate)
+- 2026-04 · [ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026) (campaign, moderate)
+- 2026-05 · [GTG-50014 AI-driven smash-and-grab intrusions and extortion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50014) (campaign, moderate)
+- 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, moderate)
+- 2026-07 · [GTG-50029 hacktivist campaign against European political entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50029) (campaign, moderate)
+- 2026 · [LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026) (campaign, moderate)
+- 2025-11 · [ShadowRay 2.0: unauthenticated Ray Jobs API turns AI GPU clusters into a self-propagating miner botnet (Oligo)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOWRAY-2-RAY-CLUSTER-BOTNET) (campaign, moderate)
+- 2026 · [UNC6201 automated premium LLM account registration and cancellation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN) (campaign, moderate)
+- 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, moderate)
+- 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, moderate)
+- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, moderate)
+- 2026-10 · [NIK C2: Go implant that relays operator prompts to OpenAI from the victim host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NIK-C2-OPENAI-RELAY-2026-10) (malware, moderate)
+- 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
+- 2026-12 · [Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12) (defensive-research, moderate)
 
 Actors whose campaigns use it: GTG-50014, GTG-50020, GTG-50029, UNC6201. Vendor labels are kept as published and never merged without evidence.
 
@@ -82,6 +89,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `token-usage`, `tool-call-count`, `session-id`, `budget-events`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-080 · Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps
+
+- **Severity:** high
+- **Hypothesis:** A principal that is not the infrastructure-as-code pipeline enables a managed model service the account never used, creates new model API keys, or deletes model invocation logging; or one key sends many minimal-token requests across models in a short window (key validation). GTIG/Mandiant list these as LLMjacking precursors (CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026), and Wiz saw stolen keys tested within 30 minutes of a vendor breach before Bedrock call floods (CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026).
+- **Telemetry:** `cloud audit logs for model-service enablement, key creation and logging-configuration changes`, `model invocation logs with token counts per key and model`, `billing anomaly alerts for model services`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Agent Action and Resource Budgets** (`CTRL-ACTION-BUDGET`): Apply hard limits to iterations, tool calls, tokens, time and cost.
@@ -96,7 +110,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 3 of 3 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

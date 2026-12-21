@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "slug": "vulnerator-ai",
+    "name": "Vulnerator AI",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "Vulnerator AI usa o Hermes Agent (Nous Research) num laço OODA que dirige um contêiner Kali via MCP, com navegador Playwright e proxy Caido, e uma GUI web na porta 9100. A própria documentação diz que não há gate de escopo, consentimento ou auditoria por padrão. Não há evidência de uso malicioso. A série histórica tem um pico curto de instâncias, de causa não determinada.",
+  "bluf_en": "Vulnerator AI runs Nous Research's Hermes Agent in an OODA loop that drives a Kali container over MCP, with a Playwright browser, a Caido proxy and a web GUI on port 9100. Its own docs say there is no scope gate, consent or audit by default. There is no evidence of malicious use. The history shows a short spike of instances whose cause is unknown.",
+  "identity": {
+    "aliases": [
+      "vulnerator-mcp",
+      "vulnerator-web"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/irraz/vulnerator-ai",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-12-02",
+    "maintainer": "irraz (handle)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-01",
+        "event": "Último commit na leitura do ECO-128.",
+        "source_ids": [
+          "SRC-GH-VULNERATOR-AI"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Registrado como ECO-128; último commit visto nesta coleta.",
+        "source_ids": [
+          "SRC-GH-VULNERATOR-AI"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "vulnerator-mcp",
+        "note": "porta de entrada MCP sobre a API de runs do Hermes; BugTraceAI e Claude Code citados como clientes"
+      },
+      {
+        "kind": "image",
+        "name": "nousresearch/hermes-agent",
+        "note": "dependência pinada"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "ooda-agent (Hermes)",
+      "Kali com servidor MCP",
+      "vulnerator-mcp",
+      "vulnerator-web",
+      "Caido e caido-director",
+      "Playwright"
+    ],
+    "models_providers": [
+      "Mistral Large 4 (primário)",
+      "GLM-5.3 Flash (fallback)"
+    ],
+    "agent_design": "agente único em laço OODA",
+    "tool_surface": [
+      "nmap",
+      "nuclei",
+      "ffuf",
+      "sqlmap",
+      "Prowler",
+      "navegador",
+      "Caido"
+    ],
+    "default_ports": [
+      "9100 (GUI)",
+      "8642 (API de runs do Hermes)",
+      "8700 (MCP interno)",
+      "9119 e 9120 (dashboard e webapp Hermes)"
+    ],
+    "auth_model": "GUI com HTTP Basic fail-closed; senha padrão documentada que deve ser trocada; tokens gerados no install para Hermes e MCP.",
+    "deployment": [
+      "Docker Compose"
+    ],
+    "notes": "Caido abre pré-autenticado como guest via proxy da GUI."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Vulnerator Console",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 f27e45fa2a7d35d46111f1ca15f27c43",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "9100/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-VULNERATOR-AI"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "HERMES_API_SERVER_KEY, VULNERATOR_MCP_INBOUND_TOKEN",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-VULNERATOR-AI"
+      ]
+    }
+  ],
+  "exposure_notes": "Título e favicon são específicos; a porta 9100 colide com impressoras (JetDirect). A série teve um pico de três dias muito acima do normal, depois voltou a poucas unidades; causa não determinada (laboratório, honeypot ou artefato de coleta). Não leia o total histórico como adoção.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest autônomo sobre Kali via MCP, sem guardrails por padrão.",
+      "refs": [
+        "ECO-128"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-VULNERATOR-AI",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "GUIs expostas em VPS na Ásia; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "Hermes Agent, MCP, Kali, Caido, Playwright."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura e fuzzing web (capacidade documentada).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNERATOR-AI"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Auditoria de nuvem com Prowler (capacidade documentada).",
+      "attack": [
+        "T1580"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNERATOR-AI"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Vulnerator AI para reconhecimento e exploração web automatizados.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Aceleração de varredura e validação de falhas conhecidas; o tráfego é o das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      },
+      {
+        "risk": "Senha padrão da GUI expõe evidências e saída bruta de ferramentas.",
+        "stride": "I",
+        "mitigation": "Trocar senha e publicar 9100 só por túnel SSH ou VPN."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um console de Vulnerator AI no nosso espaço de endereços ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título, favicon)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o título 'Vulnerator Console' e o favicon nos próprios ativos; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Um cliente MCP interno usa o vulnerator-mcp para atacar alvos sem engajamento.",
+      "data_sources": [
+        "configs MCP",
+        "logs de proxy"
+      ],
+      "logic": "Procurar entradas MCP com a imagem vulnerator-ai-mcp e acessos à porta 8642.",
+      "existing_detections": [
+        "DET-AI-025",
+        "DET-AI-058"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Vulnerator AI não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; ECO-128 registrou o mesmo.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "statement": "O pico de instâncias foi transitório e não reflete adoção duradoura.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Série volta a poucas unidades logo depois; causa desconhecida.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Causa do pico de três dias.",
+      "pir": "O pico foi um honeypot, um laboratório coletivo ou erro de fingerprint?"
+    },
+    {
+      "gap": "Marca no tráfego.",
+      "pir": "As ferramentas usam User-Agent próprio?"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-VULNERATOR-AI"
+  ]
+}

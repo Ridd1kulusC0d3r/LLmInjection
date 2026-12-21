@@ -27,7 +27,7 @@ Malicious or manipulated corpus content changes retrieval-driven behavior.
 
 What the repository links to it:
 
-- 2024-03-05 · [Morris II Worm: RAG-Based Attack (AML.CS0024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0024) (atlas-exercise, confirmed)
+- 2024-03-05 · [Morris II Worm: RAG-Based Attack (AML.CS0024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0024) (atlas-exercise, moderate)
 
 ## 2. Test it safely
 

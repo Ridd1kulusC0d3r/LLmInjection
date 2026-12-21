@@ -8,6 +8,8 @@
     "name",
     "publisher",
     "grade",
+    "reliability",
+    "credibility",
     "role",
     "url",
     "last_verified"
@@ -27,6 +29,7 @@
       "type": "string"
     },
     "grade": {
+      "description": "Legacy single-letter grade, kept for backward compatibility. reliability and credibility supersede it.",
       "enum": [
         "A",
         "B",
@@ -34,6 +37,23 @@
         "D",
         "E"
       ]
+    },
+    "reliability": {
+      "description": "Admiralty source reliability, derived by rule from role and grade (docs/TRADECRAFT.md, scripts/tradecraft.py): A system of record or first-party disclosure, B established primary research or government, C secondary or commercial-interest reporting, D self-published, community or aggregator, E unreliable, F cannot be judged.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    },
+    "credibility": {
+      "description": "Admiralty information credibility, derived by rule: 1 confirmed by other publishers wherever cited, 2 probably true (first-hand), 3 possibly true (relayed), 4 doubtful (demonstrations, marketing), 5 improbable, 6 cannot be judged.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
     },
     "role": {
       "type": "string"
@@ -45,6 +65,11 @@
     "last_verified": {
       "type": "string",
       "format": "date"
+    },
+    "published": {
+      "type": "string",
+      "description": "Publication date at the precision the source gives: YYYY-MM-DD, YYYY-MM or YYYY.",
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
     }
   },
   "additionalProperties": false

@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "slug": "redamon",
+    "name": "RedAmon",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "relatada por fonte única",
+    "tlp": "CLEAR",
+    "analyst_note": "Rótulo mais próximo do que existe: NCSC e Arctic Wolf (ambos A) citam RedAmon só em listas de frameworks ligados a atividade maliciosa, sem IOC, incidente ou detalhe técnico atribuído a ele. README e CHANGELOG lidos como texto em 2026-12-21; nada executado."
+  },
+  "bluf_pt": "RedAmon é uma plataforma auto-hospedada e multiusuário de pentest com IA (MIT): pipeline de recon determinístico alimenta um grafo Neo4j e um agente LangGraph usa Metasploit, Hydra, Nuclei e shell Kali, com reverse shells, sub-agentes paralelos e servidor MCP de 51 ferramentas. Para defensores, é dos poucos projetos desse grupo citados por fontes A (NCSC e Arctic Wolf) entre ferramentas usadas em ataques, mas nenhuma delas atribui um incidente ou IOC concreto a RedAmon. O projeto tem guardrails fortes de fábrica (bloqueio fixo de .gov/.mil/.edu/.int, RoE, aprovação de ferramentas), que um operador hostil pode desligar ou contornar num fork. Julgamento: uso malicioso é plausível e foi mencionado, mas permanece não demonstrado em detalhe.",
+  "bluf_en": "RedAmon is a self-hosted, multi-tenant AI pentest platform (MIT): a deterministic recon pipeline feeds a Neo4j graph and a LangGraph agent drives Metasploit, Hydra, Nuclei and a Kali shell, with reverse shells, parallel sub-agents and a 51-tool MCP server. It is one of the few tools in this group that A-grade sources (NCSC, Arctic Wolf) name among frameworks used in attacks, but neither ties a concrete incident or IOC to it. The project ships strong default guardrails (hard block on .gov/.mil/.edu/.int, rules of engagement, tool approval) that a hostile operator could disable or strip in a fork. Judgment: malicious use is plausible and has been mentioned, but remains undemonstrated in detail.",
+  "identity": {
+    "aliases": [
+      "Redamon"
+    ],
+    "forks_variants": [
+      {
+        "name": "forks públicos (ex.: jlamai/redamon, l0cs/redamon)",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "name": "espelho SourceForge redamon.mirror",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/samugit83/redamon",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/samugit83/redamon/wiki",
+        "kind": "docs"
+      },
+      {
+        "url": "https://www.redamon.org",
+        "kind": "docs"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "2025-12",
+    "last_activity": "2026-12-18",
+    "maintainer": "samugit83 (GitHub)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "API do GitHub bloqueada; rastreador registra muitos forks ativos. Visibilidade, não prevalência."
+    },
+    "timeline": [
+      {
+        "date": "2025-12",
+        "event": "Primeira versão segundo o rastreador (CHANGELOG 1.0.0 sem data)",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "SRC-GH-REDAMON"
+        ]
+      },
+      {
+        "date": "2026-02-08",
+        "event": "1.1.0",
+        "source_ids": [
+          "SRC-GH-REDAMON"
+        ]
+      },
+      {
+        "date": "2026-04-18",
+        "event": "4.0.0",
+        "source_ids": [
+          "SRC-GH-REDAMON"
+        ]
+      },
+      {
+        "date": "2026-10-12",
+        "event": "7.0.0",
+        "source_ids": [
+          "SRC-GH-REDAMON"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "event": "NCSC cita RedAmon entre frameworks agênticos em ataques recentes",
+        "source_ids": [
+          "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "Arctic Wolf cita RedAmon entre frameworks observados em conexão com atividade maliciosa; tabela de IOC não tem linha RedAmon",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "event": "8.0.2/8.0.3 corrigem escape de tooltip (dados do alvo renderizados como HTML) e outros bugs de segurança",
+        "source_ids": [
+          "SRC-GH-REDAMON"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "event": "8.0.7, versão atual (arquivo VERSION)",
+        "source_ids": [
+          "SRC-GH-REDAMON"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "servidor MCP RedAmon (51 ferramentas, 18 permissões)",
+        "note": "um agente externo (Claude Code, Codex) pode dirigir a plataforma; 'Agent in the Loop'"
+      },
+      {
+        "kind": "plugin",
+        "name": "MCP Tool Plugins (34 presets) e catálogo de plugins assinado Ed25519",
+        "note": "plugins rodam isolados sem internet nem credenciais"
+      },
+      {
+        "kind": "image",
+        "name": "containers redamon-agent, redamon-recon, redamon-kali, redamon-webapp",
+        "note": "build local; Kali por usuário"
+      },
+      {
+        "kind": "skill",
+        "name": "Agent Skills, Chat Skills, Tradecraft",
+        "note": "biblioteca de conhecimento do operador"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Listado com 11 user agents fixos no AOF UA Tracker",
+        "where": "aof.s4.nz",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-AOF-UA-TRACKER-2026-12"
+        ]
+      },
+      {
+        "signal": "Co-localizado no mesmo IP com ARTEX, Strix e BugTraceAI em alguns hosts",
+        "where": "offensive.agency",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER"
+        ]
+      },
+      {
+        "signal": "Mencionado em lista por NCSC e Arctic Wolf",
+        "where": "blogs NCSC e Arctic Wolf",
+        "weight": "moderado",
+        "source_ids": [
+          "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "webapp Next.js",
+      "agente LangGraph (ReAct)",
+      "recon-orchestrator",
+      "docker-broker filtrante",
+      "Neo4j (grafo de superfície e EvoGraph)",
+      "PostgreSQL",
+      "Kali sandbox por usuário",
+      "servidores MCP de ferramentas",
+      "GVM/OpenVAS opcional",
+      "CypherFix (triagem e PR de correção)",
+      "plataforma de plugins"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "Anthropic",
+      "Google Gemini",
+      "DeepSeek",
+      "Zhipu GLM",
+      "Moonshot Kimi",
+      "Qwen",
+      "xAI",
+      "Mistral",
+      "OpenRouter",
+      "AWS Bedrock",
+      "endpoint OpenAI-compatível (Ollama, vLLM)",
+      "Agent in the Loop (Claude Code ou Codex via MCP)"
+    ],
+    "agent_design": "agente raiz ReAct em três fases (informacional, exploração, pós-exploração) com 'Fireteam' de sub-agentes paralelos sem recursão",
+    "tool_surface": [
+      "Naabu",
+      "Nmap/NSE",
+      "Nuclei",
+      "Metasploit",
+      "Hydra",
+      "sqlmap",
+      "OpenVAS",
+      "shell Kali (PTY no navegador)",
+      "reverse shells e handlers",
+      "GitHub secret hunter",
+      "scanner de supply chain",
+      "busca web e Shodan"
+    ],
+    "default_ports": [
+      "3000/tcp (webapp)"
+    ],
+    "auth_model": "Contas com papéis admin/padrão criadas no install; tokens MCP por usuário; WebSocket com ticket assinado; postura fail-closed. Deploy público usa nginx+TLS, allowlist de CIDR do operador e fail2ban.",
+    "deployment": [
+      "docker compose via redamon.sh",
+      "deploy single-host por SSH (EC2, DigitalOcean, Hetzner)"
+    ],
+    "notes": "Projeto publica modelo de ameaça STRIDE e afirma guardrail fixo contra alvos governamentais, militares, educacionais e intergovernamentais; guardrail por LLM para outros domínios."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "RedAmon",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 620b55364a1b370943ceeab58e1f49a3 / dca9c654ddce6aa63d1187c509a89345",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "Security reconnaissance and vulnerability assessment dashboard",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "famílias RedAmon/1.0, RedAmon/4.7, RedAmon-JsRecon/1.0, RedAmon-CachePoison/1.0, RedAmon-AISurfaceRecon/1.0 (tráfego ao alvo)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-AOF-UA-TRACKER-2026-12",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "RedAmon-Tradecraft/2.0, RedAmon-WorkspaceImport/1.0, RedAmon-plugin-manager/1 (saída do operador)",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-AOF-UA-TRACKER-2026-12",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "subdomínio canário sob redamon-poc.invalid em X-Forwarded-Host/X-Host/Forwarded",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "parâmetros rdmncb= e rdmnwafprobe=; método HTTP inventado RDMNNOOP; marcador rEdAm0n1337XsS",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER",
+        "SRC-AOF-UA-TRACKER-2026-12"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "X-Title: RedAmon Agent para openrouter.ai a partir de host interno",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "redamon-agent, redamon-recon, redamon-kali, redamon-webapp; redes orchestrator-net, pentest-net, codefix-net",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "3000/tcp",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-REDAMON"
+      ]
+    }
+  ],
+  "exposure_notes": "Três famílias de fingerprint (título, favicon, texto), então a maioria dos hosts é confirmed. A porta padrão é 3000; 80/443 aparecem em deploys com nginx. Parte dos IPs são fronts de CDN compartilhados, que não são do operador. Co-localização com ARTEX em alguns IPs é sinal de operador que testa várias ferramentas, não prova de intrusão. Contagem diária não mede uso hostil.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+        ]
+      }
+    ],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "Duas fontes A citam RedAmon de passagem entre frameworks ligados a ataques; a Arctic Wolf atribui as intrusões detalhadas a ARTEX e ao fork AntiFox, não a RedAmon. Sem ator, campanha ou vítima nomeados para RedAmon."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhuma fonte atribui operador hostil específico a RedAmon.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+          "admiralty": "A3"
+        },
+        {
+          "source_id": "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+          "admiralty": "A3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Recon em larga escala, validação de CVE, força bruta, Metasploit, reverse shells, pós-exploração e movimento lateral, com sub-agentes paralelos.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-REDAMON",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Console Next.js em 3000 ou atrás de nginx; Kali por usuário; LLM externo (OpenRouter visível por cabeçalho).",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Não observado para RedAmon especificamente.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Projeto comercialmente orientado, com guardrails anti-governo; NCSC enquadra a onda de ataques agênticos como exploração mais rápida de falhas antigas.",
+    "technological": "Muitos marcadores fixos no código facilitam detecção, mas um fork pode removê-los."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Pipeline paralelo de subdomínios, portas, serviços e recursos a partir de domínio, IP, CIDR ou lote.",
+      "attack": [
+        "T1595.001",
+        "T1595.002",
+        "T1590"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDAMON"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Validação e exploração de CVE com Metasploit e Nuclei.",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDAMON"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Teste de credenciais com Hydra; caça a segredos em repositórios e buckets.",
+      "attack": [
+        "T1110",
+        "T1552.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDAMON"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Handlers Metasploit e reverse/bind shells geridos pelo painel.",
+      "attack": [
+        "T1219",
+        "T1071.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDAMON"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Fase de pós-exploração com enumeração e movimento lateral.",
+      "attack": [
+        "T1021"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDAMON"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador remove o guardrail de domínios num fork e varre lotes de domínios com aprovação de ferramentas desligada.",
+        "preconditions": "fork modificado, chave de LLM, VPS",
+        "impact": "exploração rápida de falhas expostas e shell em servidores web",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "DET-AI-048 para user agents e marcadores RedAmon",
+          "patch e MFA nos serviços expostos",
+          "rate limit por token (recomendação NCSC)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console em 3000 exposto fora do deploy endurecido",
+        "stride": "S",
+        "mitigation": "usar deploy single-host com allowlist de CIDR ou VPN"
+      },
+      {
+        "risk": "Grafo Neo4j concentra mapa completo de ataque e credenciais testadas",
+        "stride": "I",
+        "mitigation": "tratar como dado sensível; cifrar volume"
+      },
+      {
+        "risk": "Token MCP com kali:exec dá shell a um agente externo",
+        "stride": "E",
+        "mitigation": "não conceder kali:exec; revogar tokens não usados"
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Dados do alvo renderizados como HTML no painel (corrigido na 8.0.x)",
+        "mitigation": "manter versão atual; CSP no webapp"
+      },
+      {
+        "risk": "Repositório lido pelo CodeFix dirigiu argumento de rg que executava programa (corrigido)",
+        "mitigation": "atualizar; rodar CodeFix sem tokens amplos"
+      },
+      {
+        "risk": "Prompt injection no conteúdo do alvo contra o agente de exploração",
+        "mitigation": "aprovação de ferramentas ligada; DET-AI-063"
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Tráfego com user agents, parâmetros ou cabeçalhos RedAmon chega aos nossos serviços.",
+      "data_sources": [
+        "logs web",
+        "WAF",
+        "proxy reverso"
+      ],
+      "logic": "Buscar as famílias de user agent RedAmon, o método RDMNNOOP, os parâmetros rdmncb/rdmnwafprobe e o canário redamon-poc.invalid em cabeçalhos de host encaminhado; agrupar por origem e janela.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pentests contratados; forks podem trocar todas as strings."
+    },
+    {
+      "hypothesis": "Um host interno roda RedAmon ou chama openrouter.ai com X-Title RedAmon Agent.",
+      "data_sources": [
+        "proxy de saída",
+        "EDR",
+        "inventário de containers"
+      ],
+      "logic": "Containers redamon-*, redes pentest-net/orchestrator-net, ou cabeçalho X-Title RedAmon Agent em egress.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Red team sancionado."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "RedAmon foi usado por pelo menos alguns operadores em atividade hostil.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "NCSC e Arctic Wolf citam o nome em listas, sem IOC nem incidente atribuído.",
+      "source_ids": [
+        "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+      ]
+    },
+    {
+      "statement": "As intrusões detalhadas da Arctic Wolf não foram feitas com RedAmon.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "A Arctic Wolf atribui web shells e acesso a segredos AWS a ARTEX e AntiFox; nenhuma linha de IOC rotulada RedAmon.",
+      "source_ids": [
+        "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+      ]
+    },
+    {
+      "statement": "Os marcadores fixos de RedAmon são úteis para detecção enquanto o operador não usar fork limpo.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Muitas strings nomeadas no código-fonte; rastreadores comunitários as listam.",
+      "source_ids": [
+        "SRC-AOF-UA-TRACKER-2026-12",
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Qual evidência levou NCSC e Arctic Wolf a citar RedAmon",
+      "pir": "Há IOC, user agent ou caso de vítima atribuído a RedAmon?"
+    },
+    {
+      "gap": "Proporção de forks com guardrails removidos",
+      "pir": "Algum fork público desativa o bloqueio fixo de domínios ou a aprovação de ferramentas?"
+    }
+  ],
+  "source_ids": [
+    "SRC-AOF-UA-TRACKER-2026-12",
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+    "SRC-GH-REDAMON",
+    "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+  ]
+}

@@ -69,7 +69,7 @@ def graph():
                     "source": n["id"],
                     "target": source_id,
                     "relationship": "sourced-by",
-                    "confidence": n["data"].get("confidence", "confirmed"),
+                    "confidence": n["data"].get("confidence", "high"),
                     "evidence_sources": [source_id],
                 })
                 existing.add(key)
@@ -142,7 +142,7 @@ EXTENSION = f"extension-definition--{uuid.uuid5(NAMESPACE, 'extension:llminjecti
 EPOCH = "2026-09-30T00:00:00.000Z"
 STIX_RENAME = {"uses-tool": "uses"}
 STIX_REVERSE = {"conducts": "attributed-to", "mitigated-by": "mitigates"}  # actor conducts campaign; technique mitigated-by control
-CONF = {"confirmed": 95, "high": 80, "medium": 60, "low": 30, "unverified": 10}
+CONF = {"confirmed": 95, "high": 85, "moderate": 60, "medium": 60, "low": 30, "unverified": 10}  # ICD 203 values plus the legacy scale
 
 
 def stix_ts(value: str) -> str | None:

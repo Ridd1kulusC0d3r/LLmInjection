@@ -27,8 +27,8 @@ Model output is rendered or executed downstream without validation, so markdown 
 
 What the repository links to it:
 
-- 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, confirmed)
-- 2025-08-18 · [Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot (AML.CS0060)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0060) (atlas-exercise, confirmed)
+- 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, moderate)
+- 2025-08-18 · [Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot (AML.CS0060)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0060) (atlas-exercise, moderate)
 - 2024-06-06 · [ChuanhuChatGPT stored cross-site scripting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CHUANHUCHATGPT-CVE-2024-3402) (improper-output-handling, confirmed)
 - 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, confirmed)
 

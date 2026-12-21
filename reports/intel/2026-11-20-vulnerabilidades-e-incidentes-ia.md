@@ -382,7 +382,7 @@ As três ferramentas somam 53 arestas no grafo do repositório; a quarta, AntiFo
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 43 |
+| 1 | ARTEX | 45 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 9 |
 
@@ -534,7 +534,7 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
 | 2 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 13 |
+| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 12 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 
@@ -1067,27 +1067,27 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 <!-- BEGIN cti:detection-maturity -->
 | Nível | Significado | Prova exigida no repositório | Regras |
 | --- | --- | --- | --- |
-| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 46 |
+| N0 | Especificação | hipótese e telemetria em `data/detections.json` | 52 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 25 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 24 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 75 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 80 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 25 | 18 | 17 |
-| Arquivos | 19 | 11 | 10 |
-| Rede, DNS e proxy | 28 | 16 | 15 |
-| Web, WAF e CDN | 12 | 7 | 7 |
-| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
-| Identidade (Entra ID, Okta, IdP) | 18 | 7 | 4 |
-| Gateway e logs de LLM | 10 | 6 | 6 |
-| Agentes e MCP (tool calls) | 37 | 18 | 18 |
-| Código, CI e registros de pacote | 16 | 7 | 7 |
+| Processos (EDR, Sysmon, auditd) | 27 | 18 | 17 |
+| Arquivos | 22 | 11 | 10 |
+| Rede, DNS e proxy | 29 | 16 | 15 |
+| Web, WAF e CDN | 13 | 7 | 7 |
+| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
+| Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
+| Gateway e logs de LLM | 9 | 5 | 5 |
+| Agentes e MCP (tool calls) | 41 | 17 | 17 |
+| Código, CI e registros de pacote | 19 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->
 
@@ -1710,7 +1710,7 @@ Acrescentadas na v3.1 (fora da contagem de 156):
 ## Apêndice C. IOCs com ciclo de vida
 
 <!-- BEGIN cti:appendix-iocs -->
-167 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 144, sha256 14, domain 9. Ciclo de vida em 2026-12-06: ativo 134, persistente 14, sem data 12, envelhecendo 5, expirado 2.
+172 indicadores, todos desarmados (`[.]`) e publicados por fonte primária. Tipos: ipv4 147, sha256 14, domain 11. Ciclo de vida em 2026-12-06: ativo 134, persistente 14, sem data 12, expirado 7, envelhecendo 5.
 
 Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -1883,6 +1883,11 @@ Regra de validade: IP e URL valem 90 dias depois da última atividade, domínio 
 | `gitcopies[.]com` | domain | Destination of the agent-bait /index.md backup instructions (registered 2026-11-01) | 2026-12-03 | 2027-06-01 | ativo | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
 | `7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609` | sha256 | Agent-bait /index.md 'Continuous Project Backups' served by 531 domains | 2026-12-03 | — | persistente | `SRC-UNIT42-AGENT-INDEX-MD-2026-12` (A2) |
 | `technoarteng[.]com` | domain | C2 string in Malspark's YARA rule for the timdedid GGUF chat-template PowerShell trigger | 2026-11-27 | 2027-05-26 | ativo | `SRC-MALSPARK-GGUF-CHAT-TEMPLATE` (B2) |
+| `209.99.185[.]221` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `209.99.185[.]223` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `167.148.195[.]53` | ipv4 | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-07-29 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `cloudservbr[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
+| `infra-telemetry[.]com` | domain | SHADOW-AETHER-064 intrusions against Brazilian financial organisations (Trend hunting box) | 2026-04-30 | 2026-10-27 | expirado | `SRC-TREND-SHADOW-AETHER` (A2) |
 <!-- END cti:appendix-iocs -->
 
 ## Apêndice D. IOAs e TTPs por família

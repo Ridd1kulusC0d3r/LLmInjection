@@ -19,7 +19,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 <a id="hub-artex"></a>
 
-Plataforma open-source multiagente de pentest e C2: um modelo planejador quebra um objetivo em linguagem natural em intents para agentes executores. O repositório original fechou em 08/10/2026; forks, rebrands e uma edição comercial continuam. ARTEX e forks eram mais de 60% dos orquestradores de pentest por IA vistos pela Cloudflare e cerca de 70% dos frameworks expostos nas varreduras diárias da Shadowserver.
+Plataforma open-source multiagente de pentest e C2: um modelo planejador quebra um objetivo em linguagem natural em intents para agentes executores. O repositório original fechou em 08/10/2026; forks, rebrands e uma edição comercial continuam. ARTEX e forks eram mais de 60% dos orquestradores de pentest por IA vistos pela Cloudflare e cerca de 70% dos frameworks expostos nas varreduras diárias da Shadowserver. A contenção depende do build: a linha mantida BaaRai/ARTEX tem sandbox por tarefa e egress deny-by-default por padrão desde a v0.7.1 (01/12/2026); cópias antigas e a maioria dos forks usados em ataques não têm ou desligam isso.
 
 Ferramentas no grafo: `TOOL-ARTEX` · `TOOL-ANTIFOX`
 
@@ -239,39 +239,39 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 ### Campanhas e incidentes no grafo
 
 - `INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12` (2026-12, high): DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived
-- `INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12` (2026-12, high): ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution
-- `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (2026-12, medium): ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina
-- `INCIDENT-BITRISE-ARTEX-2026-11` (2026-11-13, confirmed): ARTEX-class intrusion at Bitrise through a dormant test bot account
-- `INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11` (2026-11-01, confirmed): Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX
-- `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (2026-11, high): CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection
-- `INCIDENT-EYE-ARTEX-IR` (2026-11, confirmed): Eye Security incident response to an ARTEX-driven intrusion
-- `INCIDENT-EC-ARTEX-2026-11` (2026-11, medium): European Commission staff systems disrupted; CERT-EU found ARTEX in use
-- `INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11` (2026-11, medium): One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)
-- `CAMPAIGN-ARTEX-AWS` (2026-11, high): ARTEX activity in AWS accounts with compromised IAM keys
-- `CAMPAIGN-ANTIFOX-AWS-IIS` (2026-11, medium): AntiFox (ARTEX fork) intrusions against IIS applications and AWS
-- `INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE` (2026-10-30, confirmed): ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool
-- `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10` (2026-10, high): Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)
-- `INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026` (2026-10, high): Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)
-- `CAMPAIGN-VAPOR-PANDA-ARTEX` (2026-10, confirmed): VAPOR PANDA ARTEX-driven global espionage campaign
-- `CAMPAIGN-STORM-3358-ARTEX-FINANCE` (2026-10, confirmed): Storm-3358 ARTEX-driven intrusions against financial organisations
-- `CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL` (2026-10, medium): ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)
-- `CAMPAIGN-PEARL-SLEET-ARTEX` (2026-10, confirmed): Pearl Sleet operations using the ARTEX agentic penetration-testing framework
-- `CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026` (2026-10, high): FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)
-- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, confirmed): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
-- `CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE` (2026-10, medium): ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)
-- `CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT` (2026-10, medium): ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)
-- `CAMPAIGN-ARTEX-IT-SOFTWARE-VENDORS` (2026-10, high): ARTEX-using actor targeting IT and software vendors (overlaps Storm-0940)
-- `CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS` (2026-10, high): ARTEX abuse of password-reset pages and exposed APIs to reach cloud access
-- `CAMPAIGN-ARTEX-HARVESTER` (2026-10, medium): ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)
-- `CAMPAIGN-ARTEX-EXPOSED-SECRETS` (2026-10, high): ARTEX-driven search and abuse of secrets exposed on GitHub
+- `INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12` (2026-12, moderate): ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution
+- `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (2026-12, moderate): ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina
+- `INCIDENT-BITRISE-ARTEX-2026-11` (2026-11-13, high): ARTEX-class intrusion at Bitrise through a dormant test bot account
+- `INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11` (2026-11-01, moderate): Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX
+- `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (2026-11, moderate): CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection
+- `INCIDENT-EYE-ARTEX-IR` (2026-11, moderate): Eye Security incident response to an ARTEX-driven intrusion
+- `INCIDENT-EC-ARTEX-2026-11` (2026-11, moderate): European Commission staff systems disrupted; CERT-EU found ARTEX in use
+- `INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11` (2026-11, moderate): One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)
+- `CAMPAIGN-ARTEX-AWS` (2026-11, moderate): ARTEX activity in AWS accounts with compromised IAM keys
+- `CAMPAIGN-ANTIFOX-AWS-IIS` (2026-11, moderate): AntiFox (ARTEX fork) intrusions against IIS applications and AWS
+- `INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE` (2026-10-30, high): ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool
+- `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10` (2026-10, moderate): Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)
+- `INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026` (2026-10, moderate): Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)
+- `CAMPAIGN-VAPOR-PANDA-ARTEX` (2026-10, moderate): VAPOR PANDA ARTEX-driven global espionage campaign
+- `CAMPAIGN-STORM-3358-ARTEX-FINANCE` (2026-10, moderate): Storm-3358 ARTEX-driven intrusions against financial organisations
+- `CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL` (2026-10, moderate): ARTEX-driven campaign against about 100 financial and digital-asset organizations (Sophos CTU)
+- `CAMPAIGN-PEARL-SLEET-ARTEX` (2026-10, moderate): Pearl Sleet operations using the ARTEX agentic penetration-testing framework
+- `CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026` (2026-10, moderate): FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)
+- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, high): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
+- `CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE` (2026-10, moderate): ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)
+- `CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT` (2026-10, moderate): ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)
+- `CAMPAIGN-ARTEX-IT-SOFTWARE-VENDORS` (2026-10, moderate): ARTEX-using actor targeting IT and software vendors (overlaps Storm-0940)
+- `CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS` (2026-10, moderate): ARTEX abuse of password-reset pages and exposed APIs to reach cloud access
+- `CAMPAIGN-ARTEX-HARVESTER` (2026-10, moderate): ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)
+- `CAMPAIGN-ARTEX-EXPOSED-SECRETS` (2026-10, moderate): ARTEX-driven search and abuse of secrets exposed on GitHub
 - `CAMPAIGN-ARTEX-BRA01-BB-OPENDIR` (2026-10, low): BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)
-- `INCIDENT-TAG-217-SOUTH-KOREA-FINANCE` (2026-09, medium): TAG-217 ARTEX-linked intrusions at South Korean financial institutions
-- `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, medium): Wave of intrusions at Japanese organisations, including AI pentest platforms
+- `INCIDENT-TAG-217-SOUTH-KOREA-FINANCE` (2026-09, moderate): TAG-217 ARTEX-linked intrusions at South Korean financial institutions
+- `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, moderate): Wave of intrusions at Japanese organisations, including AI pentest platforms
 - `CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE` (2026-09, high): Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise
-- `CAMPAIGN-ONYX-SLEET-AI-LURES` (2026-08, high): Onyx Sleet AI-generated lures against South Korea
+- `CAMPAIGN-ONYX-SLEET-AI-LURES` (2026-08, moderate): Onyx Sleet AI-generated lures against South Korea
 - `CAMPAIGN-ARTEX-MULTI-MODEL-OPERATOR` (2026-08, high): Chinese-speaking ARTEX multi-model operator targeting 19 markets
-- `CAMPAIGN-ARTEX-EXTORTION-AND-PRC-CLUSTERS` (2026-08, confirmed): ARTEX agentic offensive framework use by extortion groups and suspected PRC-nexus clusters
-- `INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN` (2026, high): ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)
+- `CAMPAIGN-ARTEX-EXTORTION-AND-PRC-CLUSTERS` (2026-08, high): ARTEX agentic offensive framework use by extortion groups and suspected PRC-nexus clusters
+- `INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN` (2026, moderate): ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)
 
 ## CyberStrikeAI
 
@@ -333,14 +333,14 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
-- `INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12` (2026-11, high): AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console
-- `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (2026-11, high): CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection
-- `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10` (2026-10, high): Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)
-- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, confirmed): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
-- `INCIDENT-CYBERSTRIKEAI-AWS-2026-10` (2026-09-30, high): AWS intrusion run from a CyberStrikeAI server
-- `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, medium): Wave of intrusions at Japanese organisations, including AI pentest platforms
-- `INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS` (2026-01, confirmed): AI-augmented mass access to FortiGate devices
-- `CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM` (2026, high): CyberStrikeAI intrusions at education organisations in Africa and Latin America
+- `INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12` (2026-11, moderate): AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console
+- `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (2026-11, moderate): CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection
+- `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10` (2026-10, moderate): Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)
+- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, high): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
+- `INCIDENT-CYBERSTRIKEAI-AWS-2026-10` (2026-09-30, moderate): AWS intrusion run from a CyberStrikeAI server
+- `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, moderate): Wave of intrusions at Japanese organisations, including AI pentest platforms
+- `INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS` (2026-01, moderate): AI-augmented mass access to FortiGate devices
+- `CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM` (2026, moderate): CyberStrikeAI intrusions at education organisations in Africa and Latin America
 
 ## Cairn
 
@@ -398,13 +398,13 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
-- `CAMPAIGN-NORFORGE-AIA0002-CAIRN` (2026-10, high): NorForge AIA0002: English-language Cairn operator after card and crypto theft
-- `CAMPAIGN-NORFORGE-AIA0001-CAIRN` (2026-10, high): NorForge AIA0001: Chinese-language Cairn operator seeking e-commerce access
-- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, confirmed): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
-- `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, medium): Wave of intrusions at Japanese organisations, including AI pentest platforms
-- `INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING` (2026-09, confirmed): Autonomous AI agents used to compromise online retailers and plant card skimmers
-- `CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES` (2026-09, high): Cairn autonomous agents against East Asian universities (MONAI Label zero-day)
-- `INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY` (2026, high): Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)
+- `CAMPAIGN-NORFORGE-AIA0002-CAIRN` (2026-10, moderate): NorForge AIA0002: English-language Cairn operator after card and crypto theft
+- `CAMPAIGN-NORFORGE-AIA0001-CAIRN` (2026-10, moderate): NorForge AIA0001: Chinese-language Cairn operator seeking e-commerce access
+- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, high): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
+- `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, moderate): Wave of intrusions at Japanese organisations, including AI pentest platforms
+- `INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING` (2026-09, moderate): Autonomous AI agents used to compromise online retailers and plant card skimmers
+- `CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES` (2026-09, moderate): Cairn autonomous agents against East Asian universities (MONAI Label zero-day)
+- `INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY` (2026, moderate): Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)
 
 ## PentAGI
 
@@ -454,15 +454,15 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
-- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, confirmed): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
-- `CAMPAIGN-PENTAGI-ASIA-TELECOM` (2026-08, medium): PentAGI-based orchestration against Asian telecoms and system integrators
-- `CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM` (2026-07, confirmed): CyberXero Claude Code agent swarm against Ukrainian critical infrastructure
+- `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, high): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
+- `CAMPAIGN-PENTAGI-ASIA-TELECOM` (2026-08, moderate): PentAGI-based orchestration against Asian telecoms and system integrators
+- `CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM` (2026-07, moderate): CyberXero Claude Code agent swarm against Ukrainian critical infrastructure
 
 ## PentestCode, HexStrike AI, Strix e frameworks sem nome
 
 <a id="hub-others"></a>
 
-A categoria cresce mais rápido que os nomes: a Cloudflare viu mais de 50 famílias sondando clientes em três dias, a Shadowserver varre 15 famílias (PentestCode com cerca de 600 expostos em 23/11), e dois dos servidores que a SpyCloud examinou rodavam frameworks que ela não ligou ao ARTEX, entre eles a operação brasileira de e-CNPJ e Pix.
+A categoria cresce mais rápido que os nomes: a Cloudflare viu mais de 50 famílias sondando clientes em três dias, a Shadowserver varre 15 famílias (a contagem 'PentestCode', cerca de 600 expostos em 23/11, é do homônimo Arpitpm23/pentestcode, não do s0ld13rr/pentestcode acompanhado aqui), e dois dos servidores que a SpyCloud examinou rodavam frameworks que ela não ligou ao ARTEX, entre eles a operação brasileira de e-CNPJ e Pix.
 
 Ferramentas no grafo: `TOOL-HEXSTRIKE-AI` · `TOOL-STRIX`
 
@@ -506,8 +506,8 @@ Nenhum IOC de rede publicado pelas fontes registradas.
 
 ### Campanhas e incidentes no grafo
 
-- `INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING` (2026-09, confirmed): Autonomous AI agents used to compromise online retailers and plant card skimmers
-- `INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA` (2026, confirmed): Agentic Hexstrike and Strix operations against East Asian targets
+- `INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING` (2026-09, moderate): Autonomous AI agents used to compromise online retailers and plant card skimmers
+- `INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA` (2026, moderate): Agentic Hexstrike and Strix operations against East Asian targets
 
 ## Neural Override (RAT que pede a próxima ação ao LLM)
 

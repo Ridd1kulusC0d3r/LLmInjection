@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 2 record(s), 2 publisher(s), best grade A, newest 2026-06 |
+| Evidence | 3 record(s), 4 publisher(s), best grade A, newest 2026-06 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 2 |
@@ -27,7 +27,8 @@ Untrusted user input attempts to alter instruction priority or application behav
 
 What the repository links to it:
 
-- 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, confirmed)
+- 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, moderate)
+- 2026-04-17 · [Meta's AI support assistant used to take over Instagram accounts through account recovery (about 20,225 accounts per state filings)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-META-AI-SUPPORT-INSTAGRAM-TAKEOVER-2026) (intrusion, high)
 - 2024-06-05 · [EmailGPT direct prompt injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-EMAILGPT-CVE-2024-5184) (prompt-injection, confirmed)
 
 Actors whose campaigns use it: GTG-50020. Vendor labels are kept as published and never merged without evidence.

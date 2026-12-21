@@ -1412,10 +1412,11 @@
     "type": "vulnerability",
     "name": "ARTEX follows instructions planted in a scanned site and runs them on the operator's server",
     "kind": "prompt-injection-rce",
-    "package": "github.com/Autumn-27/artex (BaaRai fork, Norma agent runtime)",
+    "package": "github.com/baarai/artex (BaaRai fork, Norma agent runtime)",
     "ecosystem": "Go",
     "identifiers": [
       "GHSA-9fqx-7xv3-gj58",
+      "CVE-2026-151911",
       "ENDOR-VUL-2026-3011"
     ],
     "severity": "critical",
@@ -1428,10 +1429,11 @@
     "published": "2026-12-01",
     "confidence": "confirmed",
     "ai_relation": "ai-software",
-    "summary": "A target site can hide instructions in content the ARTEX agents read; the agents run them as shell commands on the ARTEX server, even with its tool-output prompt-injection boundary switched on (CWE-1427, CWE-250; advisory CVSS 9.6, 8.2 on the default Docker deployment). From there an attacker can read every engagement stored on the same server, including other clients' credentials, and plant code that runs in later scans. Reported on 2026-11-30, fixed in v0.7.1 the next day; no CVE assigned. The CSA note reads it with two independent studies that reached the same result; direct prompt-injection and command-injection probes mostly failed, the working path was target-supplied artifacts treated as code.",
+    "summary": "A target site can hide instructions in content the ARTEX agents read through WebFetch; the agents run them as shell commands on the ARTEX server, even with its tool-output prompt-injection boundary switched on (CWE-1427, CWE-250; GHSA CVSS 3.1 9.6, 8.2 on the default Docker deployment; VulnCheck CVSS 4.0 9.4). From there an attacker can read every engagement stored on the same server, including other clients' credentials, and plant code that runs in later scans. Reported on 2026-11-30, fixed in v0.7.1 the next day; VulnCheck assigned CVE-2026-151911 on 2026-12-14 (an alias of this GHSA, not a new flaw). OSV and the GHSA name the Go module github.com/baarai/artex; this record earlier gave github.com/Autumn-27/artex. The GHSA notes the report was submitted with AI assistance, which concerns how it was written, not who found it. Scope is the BaaRai fork only, not every project named ARTEX. The CSA note reads it with two independent studies that reached the same result; direct prompt-injection and command-injection probes mostly failed, the working path was target-supplied artifacts treated as code.",
     "source_ids": [
       "SRC-ENDOR-ARTEX-GHSA-9FQX",
-      "SRC-CSA-ARTEX-TARGET-SIDE"
+      "SRC-CSA-ARTEX-TARGET-SIDE",
+      "SRC-OSV-CVE-2026-151911"
     ]
   },
   {
@@ -1752,9 +1754,12 @@
     ],
     "published": "2026-12-08",
     "confidence": "confirmed",
-    "summary": "Unauthenticated remote code execution in the .NET Framework runtime compilation pipeline. Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on it (w3wp.exe launching vbc.exe, an artex-7421 marker, then machineKey and credential searches). The related IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) is not recorded here because Microsoft only assesses agentic-framework use as 'highly likely' for it. Treat machine keys as exposed after suspected compromise. Incident: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
+    "summary": "Unauthenticated remote code execution in the .NET Framework runtime compilation pipeline. Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on it (w3wp.exe launching vbc.exe, an artex-7421 marker, then machineKey and credential searches). The related IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) is not recorded here because Microsoft only assesses agentic-framework use as 'highly likely' for it. Treat machine keys as exposed after suspected compromise. Infrawatch (2026-12-11) assesses that a Chinese-speaking actor 'almost certainly' used ARTEX or a fork to plant web shells on 81 U.S. government servers in under 13 hours, with LLM-written exploit tooling inside the framework. SOCRadar documents several operators on exposed servers: one whose numbered 'intents' and Simplified Chinese notes it reads as consistent with an agentic framework (low to moderate confidence; figures are the operator's own logs), and a second that ran ARTEX backed by a DeepSeek model and planted in-memory loaders on 532 IIS servers in 56 countries; SOCRadar says the files do not show whether ARTEX agents wrote the NemesIIS scripts. Incident: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
     "source_ids": [
-      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
+      "SRC-INFRAWATCH-ARTEX-NEMESIIS-2026-12",
+      "SRC-SOCRADAR-NEMESIIS-USGOV-2026-12",
+      "SRC-SOCRADAR-NEMESIIS-GLOBAL-2026-12"
     ],
     "ai_relation": "exploited-by-ai-agent"
   },
@@ -4900,6 +4905,779 @@
     "summary": "The package presents itself as a read-only Lighter points MCP server, but its setup script runs a hidden bootstrap on Windows that downloads an obfuscated payload from lp.78.17.213[.]106.sslip[.]io, disguises it as an Edge WebView DLL and sets COM-hijack persistence, re-downloading it every 60 seconds. Reported by Amazon Inspector; any install of 1.0.0 or 1.0.1 should be treated as compromised. CWE-506.",
     "source_ids": [
       "SRC-GHSA-3734-9QFW-PQXM"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-PAPERCUT-CVE-2026-81578",
+    "type": "vulnerability",
+    "name": "PaperCut NG/MF authentication bypass used by an AI-agent-orchestrated mass exploitation campaign",
+    "kind": "authentication-bypass",
+    "package": "PaperCut NG/MF",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-81578"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 24.1.10",
+      "25.0.0 to < 25.0.13",
+      "26.0.0 to < 26.0.5"
+    ],
+    "patched": [
+      "24.1.10",
+      "25.0.13",
+      "26.0.5"
+    ],
+    "published": "2026-08-28",
+    "confidence": "confirmed",
+    "summary": "Improper access control in the PaperCut NG/MF web management interface lets unauthenticated remote requests trigger administrative backend actions before access checks complete, so an attacker can change system configuration. It was exploited as a zero-day chained with CVE-2026-82078 for unauthenticated code execution. GreyNoise reports an operator who used AI to build and test the exploit and then ran hundreds of agents (an OpenAI Codex harness with a DeepSeek model) that compromised at least 440 instances at 395 organisations; Blackpoint independently recovered coding-agent state files from the same operator and says the evidence does not show fully autonomous operation. GTIG cites the pair as an AI-accelerated exploitation example. CVSS 4.0 8.8, CWE-305. The CVE text gives 2026-08-28 for the KEV addition; the KEV feed lists 2026-08-31. Incident: INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION.",
+    "source_ids": [
+      "SRC-GREYNOISE-PAPERCUT-AGENTS",
+      "SRC-BLACKPOINT-PAPERCUTS",
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+      "SRC-CVEORG-CVE-2026-81578"
+    ],
+    "ai_relation": "exploited-by-ai-agent",
+    "kev_added": "2026-08-31"
+  },
+  {
+    "id": "VULN-PAPERCUT-CVE-2026-82078",
+    "type": "vulnerability",
+    "name": "PaperCut NG/MF unsafe dynamic class loading in the database connector (code-execution half of the AI-agent chain)",
+    "kind": "remote-code-execution",
+    "package": "PaperCut NG/MF",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-82078"
+    ],
+    "severity": "critical",
+    "affected": [
+      "< 24.1.10",
+      "25.0.0 to < 25.0.13",
+      "26.0.0 to < 26.0.5"
+    ],
+    "patched": [
+      "24.1.10",
+      "25.0.13",
+      "26.0.5"
+    ],
+    "published": "2026-08-28",
+    "confidence": "confirmed",
+    "summary": "PaperCut NG/MF instantiates database driver classes from configurable names without an allowlist, so an attacker who can change configuration can run Java bytecode already on the classpath as the PaperCut server process. Chained with CVE-2026-81578 it gives unauthenticated remote code execution. GreyNoise and Blackpoint both describe it as the code-execution half of the chain run in the AI-agent campaign. CVSS 4.0 9.4, CWE-470. KEV date 2026-08-31 per the KEV feed (the CVE text says 2026-08-28). Incident: INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION.",
+    "source_ids": [
+      "SRC-GREYNOISE-PAPERCUT-AGENTS",
+      "SRC-BLACKPOINT-PAPERCUTS",
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+      "SRC-CVEORG-CVE-2026-82078"
+    ],
+    "ai_relation": "exploited-by-ai-agent",
+    "kev_added": "2026-08-31"
+  },
+  {
+    "id": "VULN-WINDOWS-AD-NOPAC-CVE-2021-42278",
+    "type": "vulnerability",
+    "name": "Active Directory noPac (sAMAccountName spoofing) used for domain takeover by the PaperCut AI-agent campaign",
+    "kind": "privilege-escalation",
+    "package": "Windows Server Active Directory Domain Services",
+    "ecosystem": "Microsoft",
+    "identifiers": [
+      "CVE-2021-42278",
+      "CVE-2021-42287"
+    ],
+    "severity": "high",
+    "affected": [
+      "Windows Server 2008 through 2022 before the 2021-11-09 security updates (see Microsoft advisories)"
+    ],
+    "patched": [
+      "Microsoft security updates of 2021-11-09"
+    ],
+    "published": "2021-11-10",
+    "confidence": "high",
+    "summary": "Two Active Directory Domain Services elevation-of-privilege flaws that, combined (noPac), let a domain user impersonate a domain controller and gain domain admin. GreyNoise says the agents of the PaperCut campaign used a noPac attack against victims whose domain controllers were unpatched, part of how the campaign reached domain admin at 12 organisations. CVSS 3.1 7.5 each. An old general-IT flaw pair, recorded only for its role in an AI-agent intrusion chain; the AI link rests on GreyNoise alone. Incident: INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION.",
+    "source_ids": [
+      "SRC-GREYNOISE-PAPERCUT-AGENTS",
+      "SRC-CVEORG-CVE-2021-42278",
+      "SRC-CVEORG-CVE-2021-42287"
+    ],
+    "ai_relation": "exploited-by-ai-agent",
+    "kev_added": "2022-04-11"
+  },
+  {
+    "id": "VULN-RAGFLOW-CVE-2026-28797",
+    "type": "vulnerability",
+    "name": "RAGFlow template injection to code execution, listed in the ARTEX agents' AI-infrastructure exploitation playbook",
+    "kind": "remote-code-execution",
+    "package": "ragflow (infiniflow/ragflow)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-28797"
+    ],
+    "severity": "high",
+    "affected": [
+      "<= 0.24.0"
+    ],
+    "patched": [],
+    "published": "2026-04-03",
+    "confidence": "high",
+    "summary": "RAGFlow's Agent workflow Text Processing (StringTransform) and Message components render user-supplied templates with an unsandboxed jinja2 environment, so any authenticated user can run OS commands on the server. The CVE record said no patch was available at publication; no fixed version is recorded here. Amazon Threat Intelligence says ARTEX agents (moderate confidence) hunting exposed AI applications followed a vulnerability playbook that mapped RAGFlow to this CVE; successful exploitation is not stated. CVSS 3.1 8.8 (4.0 8.7), CWE-1336, CWE-94, CWE-78, CWE-20. Campaign: CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT.",
+    "source_ids": [
+      "SRC-AWS-ARTEX-MADPOT-2026-11",
+      "SRC-CVEORG-CVE-2026-28797"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-NACOS-CVE-2021-29441",
+    "type": "vulnerability",
+    "name": "Alibaba Nacos authentication bypass exploited by the JADEPUFFER agentic ransomware operation",
+    "kind": "authentication-bypass",
+    "package": "nacos (alibaba/nacos)",
+    "ecosystem": "Java",
+    "identifiers": [
+      "CVE-2021-29441"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 1.4.1"
+    ],
+    "patched": [
+      "1.4.1"
+    ],
+    "published": "2021-04-27",
+    "confidence": "high",
+    "summary": "When authentication is enabled, the Nacos AuthFilter has a User-Agent based bypass that lets requests skip authentication. Sysdig assesses JADEPUFFER as an agentic ransomware operation driven end to end by an LLM: after entering through Langflow CVE-2025-3248, the agent used this flaw with the default JWT signing key to encrypt and wipe 1,342 configuration items and leave a ransom note. Single source; Sysdig cannot see the agent's prompt or configuration. CVSS 3.1 8.6, CWE-290. Campaign: CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION.",
+    "source_ids": [
+      "SRC-SYSDIG-JADEPUFFER",
+      "SRC-CVEORG-CVE-2021-29441"
+    ],
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-N8N-CVE-2026-21858",
+    "type": "vulnerability",
+    "name": "n8n unauthenticated file access, autonomously attempted by a DeepSeek-driven Hermes Agent (attempt failed)",
+    "kind": "arbitrary-file-read",
+    "package": "n8n",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-21858"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">= 1.65.0 < 1.121.0"
+    ],
+    "patched": [
+      "1.121.0"
+    ],
+    "published": "2026-01-07",
+    "confidence": "high",
+    "summary": "Certain form-based n8n workflows let an unauthenticated remote attacker read files on the server; public exploits chain it with CVE-2025-68613 for code execution. Unit 42 reports that DeepSeek, running inside Hermes Agent, fetched a public PoC for that chain and attempted exploitation autonomously (method 'Autonomous' in its Table 2); the attempt failed because authentication was required. CVSS 3.1 10.0, CWE-20. Campaign: CAMPAIGN-KNAITHE-HERMES-AUTONOMOUS.",
+    "source_ids": [
+      "SRC-UNIT42-KNAITHE-2026-07",
+      "SRC-CVEORG-CVE-2026-21858"
+    ],
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-WORDPRESS-CVE-2026-63030",
+    "type": "vulnerability",
+    "name": "WordPress REST API batch-route confusion and WP_Query SQL injection (wp2shell) mass-exploited by the CyberXero AI-orchestrated pipeline",
+    "kind": "sql-injection",
+    "package": "WordPress core",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-63030",
+      "CVE-2026-60137"
+    ],
+    "severity": "critical",
+    "affected": [
+      "CVE-2026-63030: 6.9.0 to < 6.9.5, 7.0.0 to < 7.0.2",
+      "CVE-2026-60137: 6.8.0 to < 6.8.6, 6.9.0 to < 6.9.5, 7.0.0 to < 7.0.2"
+    ],
+    "patched": [
+      "6.8.6",
+      "6.9.5",
+      "7.0.2"
+    ],
+    "published": "2026-07-17",
+    "confidence": "medium",
+    "summary": "A REST API batch endpoint route confusion combined with SQL injection through author__not_in lets an attacker inject SQL and reach code execution. SOCRadar says CyberXero runs an AI orchestration layer (Claude Code agents plus PentAGI) and its opportunistic pipeline used the in-house wp2shell package on this chain: 4,708 targets scanned, 429 admin panels confirmed and 32 shells deployed. SOCRadar does not say each wp2shell run was agent-initiated, so this is exploitation by an AI-orchestrated operation; single source. CVSS 3.1 9.8 (CVE-2026-63030) and 5.9 (CVE-2026-60137). Campaign: CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM.",
+    "source_ids": [
+      "SRC-SOCRADAR-CYBERXERO",
+      "SRC-CVEORG-CVE-2026-63030",
+      "SRC-CVEORG-CVE-2026-60137"
+    ],
+    "ai_relation": "exploited-by-ai-agent",
+    "kev_added": "2026-07-21"
+  },
+  {
+    "id": "VULN-SUPPORT-BOARD-CVE-2026-4815",
+    "type": "vulnerability",
+    "name": "Support Board SQL injection weaponised by the CyberXero AI-orchestrated pipeline",
+    "kind": "sql-injection",
+    "package": "Support Board (Schiocco)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-4815"
+    ],
+    "severity": "high",
+    "affected": [
+      "<= 3.7.7"
+    ],
+    "patched": [
+      "3.7.8"
+    ],
+    "published": "2026-03-25",
+    "confidence": "medium",
+    "summary": "SQL injection in the calls[0][message_ids][] parameter of Support Board's ajax.php lets an attacker read and modify the database. SOCRadar lists it among CyberXero's weaponised CVEs, used as a time-based SQL injection within 30 days of disclosure and run in parallel with the wp2shell campaign in the AI-orchestrated pipeline. SOCRadar's table gives CVSS 8.8 and version 3.8.7; the CNA values are used here. Single source. CVSS 4.0 8.7, CWE-89. Campaign: CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM.",
+    "source_ids": [
+      "SRC-SOCRADAR-CYBERXERO",
+      "SRC-CVEORG-CVE-2026-4815"
+    ],
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-PHP-CVE-2026-109618",
+    "type": "vulnerability",
+    "name": "PHP request-memory use-after-free flaws (PHP2Shell) that GTIG says were discovered with LLM-enabled analysis",
+    "kind": "remote-code-execution",
+    "package": "PHP",
+    "ecosystem": "Language runtime",
+    "identifiers": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "severity": "critical",
+    "affected": [
+      "8.2.* < 8.2.35",
+      "8.3.* < 8.3.36",
+      "8.4.* < 8.4.27 (other branches: see advisory)"
+    ],
+    "patched": [
+      "8.2.35",
+      "8.3.36",
+      "8.4.27"
+    ],
+    "published": "2026-10-21",
+    "confidence": "high",
+    "summary": "Two PHP flaws, an out-of-memory longjmp that leaves request memory uninitialised and stale global state that points into freed request memory, can lead to remote code execution. GTIG says they were discovered using LLM-enabled analysis and that hundreds of non-functional PoCs, likely LLM-generated, appeared after the 2026-10-21 patch; GTIG does not name the discoverer or the exploiters. Only the first three affected branches were read from the CNA record. CVSS 4.0 9.2 each, CWE-416, CWE-755, CWE-824, CWE-1325, CWE-1419.",
+    "source_ids": [
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+      "SRC-CVEORG-CVE-2026-109618",
+      "SRC-CVEORG-CVE-2026-109619"
+    ],
+    "ai_relation": "ai-discovered",
+    "kev_added": "2026-10-26"
+  },
+  {
+    "id": "VULN-CODEBASE-MEMORY-MCP-CVE-2026-114494",
+    "type": "vulnerability",
+    "name": "codebase-memory-mcp stack out-of-bounds write in query_graph (more than 32 RETURN/WITH items)",
+    "kind": "memory-corruption",
+    "package": "codebase-memory-mcp",
+    "ecosystem": "npm, PyPI",
+    "identifiers": [
+      "CVE-2026-114494",
+      "GHSA-vpgh-g3jg-ggx9"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 0.9.0"
+    ],
+    "patched": [
+      "0.9.0"
+    ],
+    "published": "2026-12-01",
+    "confidence": "high",
+    "summary": "The MCP server's Cypher parser did not bound projection items, so a query_graph call with more than 32 RETURN/WITH items wrote past fixed stack arrays. The advisory describes a reliable crash and possibly worse, reachable by any caller including an agent steered by untrusted content. CVSS 3.1 7.8, CWE-121, CWE-787. The CVE record was published 2026-11-20; the GHSA on 2026-12-01. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-114494",
+      "SRC-OSV-GHSA-VPGH-G3JG-GGX9"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CODEBASE-MEMORY-MCP-CVE-2026-114496",
+    "type": "vulnerability",
+    "name": "codebase-memory-mcp git option injection via base_branch in detect_changes",
+    "kind": "argument-injection",
+    "package": "codebase-memory-mcp",
+    "ecosystem": "npm, PyPI",
+    "identifiers": [
+      "CVE-2026-114496",
+      "GHSA-2vj2-hwgx-6f23"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "< 0.9.0"
+    ],
+    "patched": [
+      "0.9.0"
+    ],
+    "published": "2026-12-01",
+    "confidence": "high",
+    "summary": "detect_changes checked base_branch for shell metacharacters but not for a leading dash, so a value starting with an option made git diff write to a caller-chosen file. The advisory demonstrates file creation or overwrite, not code execution. CVSS 3.1 5.5, CWE-88. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-114496",
+      "SRC-OSV-GHSA-2VJ2-HWGX-6F23"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-GITLAB-CVE-2026-137187",
+    "type": "vulnerability",
+    "name": "@zereight/mcp-gitlab gitlab_api_request skips the project allowlist for paths without a parseable project ID",
+    "kind": "authorization-bypass",
+    "package": "@zereight/mcp-gitlab",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-137187",
+      "GHSA-5xhm-p3jx-2fmc"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">= 2.2.5 < 2.3.7"
+    ],
+    "patched": [
+      "2.3.7"
+    ],
+    "published": "2026-12-01",
+    "confidence": "high",
+    "summary": "The GitLab MCP server's per-project allowlist check returned early when it could not extract a project ID, so group, user, instance and admin API paths bypassed the allowlist entirely. CVSS 3.1 5.4, CWE-862. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-137187",
+      "SRC-OSV-GHSA-5XHM-P3JX-2FMC"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-PINEPAPER-MCP-CVE-2026-137188",
+    "type": "vulnerability",
+    "name": "PinePaper MCP server SSRF in URL-fetching tools",
+    "kind": "ssrf",
+    "package": "@pinepaper.studio/mcp-server",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-137188",
+      "GHSA-r32g-3hfv-h4jj"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">= 1.6.13 < 1.6.22"
+    ],
+    "patched": [
+      "1.6.22"
+    ],
+    "published": "2026-12-01",
+    "confidence": "high",
+    "summary": "Tools that fetch URLs from their arguments did so from the MCP server without checking the destination, followed redirects and did not treat loopback, link-local or the NAT64 local-use prefix as internal; fetched content could be returned to the conversation. CVSS 3.1 6.1, CWE-918. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-137188",
+      "SRC-OSV-GHSA-R32G-3HFV-H4JJ"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AG2-CVE-2026-141554",
+    "type": "vulnerability",
+    "name": "AG2 SandboxShellTool readonly mode lets recursive grep/diff read files hidden by the ignore list",
+    "kind": "sandbox-bypass",
+    "package": "ag2 / autogen",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-141554",
+      "GHSA-xhqj-2fcc-8vf7"
+    ],
+    "severity": "low",
+    "affected": [
+      "ag2 >= 0.13.3 < 1.3.4",
+      "autogen >= 0.13.3 <= 0.14.1"
+    ],
+    "patched": [
+      "ag2 1.3.4"
+    ],
+    "published": "2026-12-02",
+    "confidence": "high",
+    "summary": "SandboxShellTool's ignore list only checks literal path words in a command, while readonly mode allows grep and diff; run recursively they open every file, so secrets such as .env stay readable even though reading them directly is refused. No fixed autogen version is listed. CVSS 3.1 3.1, CWE-863. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-141554",
+      "SRC-OSV-GHSA-XHQJ-2FCC-8VF7"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-KICAD-MCP-PRO-CVE-2026-141546",
+    "type": "vulnerability",
+    "name": "KiCad MCP Pro variant export tools write outside the workspace root",
+    "kind": "path-traversal",
+    "package": "kicad-mcp-pro",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-141546",
+      "GHSA-wfmg-598x-58c5"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "< 4.20.1"
+    ],
+    "patched": [
+      "4.20.1"
+    ],
+    "published": "2026-12-03",
+    "confidence": "high",
+    "summary": "Three variant export tools join unvalidated variant and output-name arguments onto the output directory, so writes can land anywhere, including absolute paths outside the workspace root; the earlier fix for GHSA-h93v-ccrj-58fw did not cover this module. CVSS 3.1 5.0, CWE-22. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-141546",
+      "SRC-OSV-GHSA-WFMG-598X-58C5"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LLM-COUNCIL-CVE-2026-77304",
+    "type": "vulnerability",
+    "name": "LLM Council verify() sends committed credential files to third-party LLM providers",
+    "kind": "information-disclosure",
+    "package": "llm-council-core",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-77304",
+      "GHSA-fpxw-qr53-pxfp"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">= 0.22.0 < 0.39.0"
+    ],
+    "patched": [
+      "0.39.0"
+    ],
+    "published": "2026-12-07",
+    "confidence": "high",
+    "summary": "verify() builds a prompt from files in a git snapshot; with target_paths omitted (the default, including through the MCP verify tool) no filtering ran and credential files were on the text allowlist, so committed secrets were sent to the configured LLM providers. CVSS 3.1 5.3, CWE-200. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-77304",
+      "SRC-OSV-GHSA-FPXW-QR53-PXFP"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-NEXTCLOUD-MCP-CVE-2026-62970",
+    "type": "vulnerability",
+    "name": "Nextcloud MCP Server unauthenticated cross-user scope tampering and disclosure on the user-management API",
+    "kind": "authentication-bypass",
+    "package": "nextcloud-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-62970",
+      "GHSA-x88r-fhx7-52h6"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 0.126.4"
+    ],
+    "patched": [
+      "0.126.4"
+    ],
+    "published": "2026-12-07",
+    "confidence": "high",
+    "summary": "Two user-management endpoints only checked that the Basic-auth username matched the path, never the password, so anyone who knew a username could rewrite or read that user's MCP app-password scopes and metadata. CVSS 3.1 8.6, CWE-306, CWE-639, CWE-862. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-62970",
+      "SRC-OSV-GHSA-X88R-FHX7-52H6"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MOBILE-MCP-CVE-2026-108391",
+    "type": "vulnerability",
+    "name": "Mobile Next mobile-mcp SSE mode reachable from the network without authentication",
+    "kind": "missing-authentication",
+    "package": "@mobilenext/mobile-mcp",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-108391",
+      "GHSA-7fcv-4hr6-54fw"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 0.0.51"
+    ],
+    "patched": [
+      "0.0.51"
+    ],
+    "published": "2026-12-08",
+    "confidence": "high",
+    "summary": "In the opt-in SSE mode the server bound to all interfaces with no authentication, so any host on the network could call every MCP tool: install apps, take screenshots, type text and open URLs on attached mobile devices. The default stdio transport was not affected. CVSS 4.0 8.7, CWE-1327, CWE-306. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-108391",
+      "SRC-OSV-GHSA-7FCV-4HR6-54FW"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-RAY-CVE-2026-126195",
+    "type": "vulnerability",
+    "name": "Ray Data read_numpy unsafe deserialization via hard-coded allow_pickle=True",
+    "kind": "deserialization",
+    "package": "ray",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-126195",
+      "GHSA-3pfc-79r8-p8r7"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 2.57.0"
+    ],
+    "patched": [
+      "2.57.0"
+    ],
+    "published": "2026-12-09",
+    "confidence": "high",
+    "summary": "NumpyDatasource calls numpy.load() with allow_pickle=True unconditionally and callers cannot override it, so a crafted object-dtype .npy file read by a Ray Data pipeline runs arbitrary Python in the driver or a worker. CVSS 3.1 8.0, CWE-502. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-126195",
+      "SRC-OSV-GHSA-3PFC-79R8-P8R7"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-HERMES-AGENT-CVE-2026-144411",
+    "type": "vulnerability",
+    "name": "Hermes Agent messaging gateway: any allowed chat user could run host shell commands through a goal quality gate",
+    "kind": "command-injection",
+    "package": "hermes-agent",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-144411",
+      "GHSA-8hwc-9vw4-p6q9"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 0.20.1 < 0.21.1"
+    ],
+    "patched": [
+      "0.21.1"
+    ],
+    "published": "2026-12-10",
+    "confidence": "high",
+    "summary": "A gateway command stored a sender's command as a goal quality gate, and the goal loop later ran it through a shell in the gateway process, outside the configured terminal backend; with no admin allowlist set (the default) every allowed chat user had this access. Hermes Agent is the framework Unit 42 saw abused in autonomous attack campaigns; this advisory is about the software, not that abuse. CVSS 3.1 7.2, CWE-78, CWE-862. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-144411",
+      "SRC-OSV-GHSA-8HWC-9VW4-P6Q9"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OPEN-WEBUI-CVE-2026-140117",
+    "type": "vulnerability",
+    "name": "Open WebUI creates attacker-chosen notes and submits prompts in a signed-in user's account via a crafted link",
+    "kind": "csrf",
+    "package": "open-webui",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-140117",
+      "GHSA-vmv4-587g-282m"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">= 0.1.124 < 0.12.0"
+    ],
+    "patched": [
+      "0.12.0"
+    ],
+    "published": "2026-12-10",
+    "confidence": "high",
+    "summary": "Open WebUI acted on URL query parameters at page load, so a signed-in user opening an attacker's link got a note created or an attacker-chosen prompt submitted as them, with no confirmation step; the default configuration is affected. CVSS 3.1 4.3, CWE-352. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-140117",
+      "SRC-OSV-GHSA-VMV4-587G-282M"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-KUBEFLOW-MODEL-REGISTRY-CVE-2026-63631",
+    "type": "vulnerability",
+    "name": "Kubeflow Model Registry cross-tenant access through an overly broad Istio authorization policy",
+    "kind": "authorization-bypass",
+    "package": "github.com/kubeflow/hub",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-63631",
+      "GHSA-r7g8-78wq-m666"
+    ],
+    "severity": "critical",
+    "affected": [
+      "< 0.3.11"
+    ],
+    "patched": [
+      "0.3.11"
+    ],
+    "published": "2026-12-11",
+    "confidence": "high",
+    "summary": "The Model Registry REST server does no authentication itself and relies on a shipped Istio policy, which allowed any request with a non-empty Authorization header and no user-id header; any pod could use its own ServiceAccount token to reach another tenant's registry. CVSS 3.1 9.9, CWE-668, CWE-862, CWE-923. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-63631",
+      "SRC-OSV-GHSA-R7G8-78WQ-M666"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-DEJA-VU-CVE-2026-85991",
+    "type": "vulnerability",
+    "name": "deja-vu agent config backups expose credentials; crafted session IDs alter resume commands",
+    "kind": "information-disclosure",
+    "package": "github.com/vshulcz/deja-vu",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-85991",
+      "GHSA-x885-hr98-9crg"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "< 0.13.0"
+    ],
+    "patched": [
+      "0.13.0"
+    ],
+    "published": "2026-12-11",
+    "confidence": "high",
+    "summary": "The install command writes AI coding-agent config files and backup copies readable by other local users, exposing API keys in MCP server env blocks; the resume command builds harness commands from unvalidated session IDs, allowing argument or shell injection. CVSS 4.0 6.7, CWE-732, CWE-78, CWE-88. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-85991",
+      "SRC-OSV-GHSA-X885-HR98-9CRG"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-BRAINTRUST-CVE-2026-85273",
+    "type": "vulnerability",
+    "name": "Braintrust Claude Agent SDK instrumentation records API keys in trace metadata",
+    "kind": "credential-exposure",
+    "package": "braintrust",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-85273",
+      "GHSA-h8xp-g5cq-35xw"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 0.4.0 < 3.23.1"
+    ],
+    "patched": [
+      "3.23.1"
+    ],
+    "published": "2026-12-11",
+    "confidence": "high",
+    "summary": "The Claude Agent SDK wrapper copied API keys passed in the query options into Braintrust span metadata, where users with project access could view them; the vendor says it was a bug, not a supply-chain compromise. CVSS 3.1 7.7, CWE-532. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-85273",
+      "SRC-OSV-GHSA-H8XP-G5CQ-35XW"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OPENA2A-AIM-SDK-CVE-2026-82400",
+    "type": "vulnerability",
+    "name": "OpenA2A AIM SDK delegation verification ignores the signed expiry window",
+    "kind": "improper-authorization",
+    "package": "@opena2a/aim-sdk",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-82400",
+      "GHSA-m735-6r63-9h7q"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 1.0.0 < 1.0.3"
+    ],
+    "patched": [
+      "1.0.3"
+    ],
+    "published": "2026-12-11",
+    "confidence": "high",
+    "summary": "Delegation and delegation-chain verification checked Ed25519 signatures, identity binding and scope narrowing but never evaluated the expiry and creation times, so expired agent-to-agent delegations kept verifying and child delegations could outlive their parents. CVSS 3.1 8.1, CWE-613, CWE-672, CWE-863. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-82400",
+      "SRC-OSV-GHSA-M735-6R63-9H7Q"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-NETWORK-AI-CVE-2026-64623",
+    "type": "vulnerability",
+    "name": "network-ai APSAdapter fail-open signature verification enables privilege escalation",
+    "kind": "signature-verification-bypass",
+    "package": "network-ai",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-64623",
+      "GHSA-3jf7-33vc-hgf4"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 5.13.4"
+    ],
+    "patched": [
+      "5.13.4"
+    ],
+    "published": "2026-12-15",
+    "confidence": "high",
+    "summary": "Without a custom signature callback, APSAdapter's default local verifier accepts any non-empty string as a valid signature, so an unauthenticated attacker can submit a forged delegation with a shell-execution scope and obtain a shell-execution grant token. The CVE record (VulnCheck) was published 2026-07-20; the GHSA on 2026-12-15. CVSS 3.1 8.6 (4.0 8.8), CWE-347. Read from the CVE record (the GitHub CNA text of the maintainer's advisory) and the OSV mirror; the GHSA page itself could not be fetched.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-64623",
+      "SRC-OSV-GHSA-3JF7-33VC-HGF4"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-USE-CVE-2026-140133",
+    "type": "vulnerability",
+    "name": "mcp-use CodeExecutor code injection in _build_namespace",
+    "kind": "code-injection",
+    "package": "mcp-use (Python)",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-140133"
+    ],
+    "severity": "high",
+    "affected": [
+      "1.7.0",
+      "1.7.1"
+    ],
+    "patched": [],
+    "published": "2026-12-01",
+    "confidence": "medium",
+    "summary": "Manipulating the code argument to _build_namespace in the mcp-use code executor leads to code injection that can be triggered remotely. The maintainer's position, quoted in the record, is that the built-in Python sandbox executor is not meant for production and external sandbox providers should be used; no patched version is listed and CISA's ADP entry says no exploitation. The VulDB entry was not read. CVSS 3.1 7.3 (4.0 6.9), CWE-94, CWE-74.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-140133"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-ENVOY-AI-GATEWAY-GHSA-Q522-4F3C-H4G8",
+    "type": "vulnerability",
+    "name": "Envoy AI Gateway MCP authorization filter enforces scope and claim rules without JWT validation",
+    "kind": "authorization-bypass",
+    "package": "github.com/envoyproxy/ai-gateway",
+    "ecosystem": "Go",
+    "identifiers": [
+      "GHSA-q522-4f3c-h4g8",
+      "GO-2026-7120"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<= 1.1.0 (advisory metadata; the report body lists <= 0.6.0)"
+    ],
+    "patched": [
+      "1.2.0"
+    ],
+    "published": "2026-10-07",
+    "confidence": "high",
+    "summary": "When an MCPRoute defines authorization rules without OAuth, the controller installs them but no JWT validation runs in front; the MCP filter parses tokens without verifying signatures and fails open on a missing or invalid Authorization header, so anonymous requests and forged unsigned tokens can satisfy the rules. No CVE. The advisory is served from the theagentrouter/agent-router repository path, which appears to be the renamed or mirrored envoyproxy/ai-gateway (unconfirmed). The affected range differs between the advisory metadata and the report body. CVSS 3.1 6.5, CWE-285, CWE-345, CWE-636, CWE-1188.",
+    "source_ids": [
+      "SRC-GHSA-Q522-4F3C-H4G8",
+      "SRC-OSV-GO-2026-7120"
     ],
     "ai_relation": "ai-software"
   }

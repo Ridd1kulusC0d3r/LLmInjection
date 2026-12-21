@@ -8,6 +8,7 @@
     "source",
     "relationship",
     "target",
+    "evidence_status",
     "confidence",
     "evidence_sources"
   ],
@@ -31,14 +32,29 @@
       "type": "string",
       "minLength": 1
     },
-    "confidence": {
+    "evidence_status": {
+      "description": "What kind of evidence backs the record (docs/TRADECRAFT.md): observed first-hand by a cited source, demonstrated in research or a lab, only reported by relaying sources, claimed by the actor, a seller or a party without forensics, assessed (an analytic judgment or mapping), or disputed by another source.",
       "enum": [
-        "confirmed",
-        "high",
-        "medium",
-        "low",
-        "unverified"
+        "observed",
+        "demonstrated",
+        "reported",
+        "claimed",
+        "assessed",
+        "disputed"
       ]
+    },
+    "confidence": {
+      "description": "ICD 203 analytic confidence in the record's judgment. high requires sources from at least two publishers, or a confidence_basis.",
+      "enum": [
+        "high",
+        "moderate",
+        "low"
+      ]
+    },
+    "confidence_basis": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Why the record is held at high confidence although its sources come from a single publisher."
     },
     "evidence_sources": {
       "type": "array",

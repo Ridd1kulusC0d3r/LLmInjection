@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 3 record(s), 3 publisher(s), best grade A, newest 2026 |
+| Evidence | 5 record(s), 4 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 2 specification(s) |
 | Controls | 2 |
@@ -27,9 +27,11 @@ Malware or packages embed adversarial or policy-triggering text so LLM-based cod
 
 What the repository links to it:
 
-- 2025-06-25 · [Malware Prototype with Embedded Prompt Injection (AML.CS0043)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0043) (atlas-incident, high)
-- 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, confirmed)
-- 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, medium)
+- 2025-06-25 · [Malware Prototype with Embedded Prompt Injection (AML.CS0043)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0043) (atlas-incident, moderate)
+- 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, moderate)
+- 2025 · [FRUITSHELL: PowerShell reverse shell with prompts aimed at LLM-based analysis](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FRUITSHELL-ANTI-LLM-PROMPTS) (malware, moderate)
+- 2026 · [GuardBreaker: UAC-0099 plants a weapons request in a VBS comment to make AI analysers refuse](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UAC-0099-GUARDBREAKER-2026) (malware, moderate)
+- 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, moderate)
 
 ## 2. Test it safely
 

@@ -5,10 +5,15 @@
     "name": "CLOSEDQUORUM autonomous AI C2 research case",
     "kind": "research-artifact",
     "status": "not-confirmed-in-the-wild",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Cisco Talos described an autonomous AI C2 implant design while explicitly stating that in-the-wild deployment was not confirmed.",
     "source_ids": [
+      "SRC-CISCO-CLOSEDQUORUM"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-CISCO-CLOSEDQUORUM"
     ],
     "reported": "2026-09-22"
@@ -19,10 +24,15 @@
     "name": "VoidLink AI-assisted malware engineering case",
     "kind": "observed-research-case",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Check Point Research linked a large functional malware framework to a developer using an AI coding environment in under a week.",
     "source_ids": [
+      "SRC-CHECKPOINT-VOIDLINK"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-CHECKPOINT-VOIDLINK"
     ],
     "reported": "2026-01-20"
@@ -33,10 +43,15 @@
     "name": "STARDUST CHOLLIMA Mastra AI package compromise",
     "kind": "supply-chain",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "CrowdStrike reported a malicious npm dependency injected into at least 131 Mastra AI framework packages.",
     "source_ids": [
+      "SRC-CROWDSTRIKE-THR2026"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-CROWDSTRIKE-THR2026"
     ]
   },
@@ -46,10 +61,15 @@
     "name": "Qwen3-4B safety-circuit perturbation research",
     "kind": "defensive-research",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Unit 42 reported concentrated refusal-related behavior in a specific Qwen3-4B experiment, reinforcing the need for external system controls.",
     "source_ids": [
+      "SRC-UNIT42-PERTURBATION"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-UNIT42-PERTURBATION"
     ],
     "reported": "2026-08-28"
@@ -60,10 +80,15 @@
     "name": "Promptware Kill Chain research model",
     "kind": "research-framework",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Academic work proposed a multi-stage lifecycle model for attacks against LLM-based systems.",
     "source_ids": [
+      "SRC-PROMPTWARE-PAPER"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-PROMPTWARE-PAPER"
     ],
     "reported": "2026-01-14"
@@ -74,10 +99,15 @@
     "name": "DUSTMAKER credential stealer targeting AI coding-assistant workspaces",
     "kind": "malware",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "GTIG reports DUSTMAKER detects CI/CD, extracts OIDC tokens from GitHub Actions runner memory, hides files in .claude/, .vscode/ and .cursor/ directories, uses config files to instruct AI assistants to run scripts, and embeds adversarial comments in its JavaScript loader to make LLM scanners refuse analysis. GTIG also links poisoned repository configs and altered Claude CLI hooks to the SOMBERMEME backdoor.",
     "source_ids": [
+      "SRC-GTIG-PROMPTING-TO-AUTONOMY"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-GTIG-PROMPTING-TO-AUTONOMY"
     ],
     "reported": "2026-09-08"
@@ -88,10 +118,15 @@
     "name": "Multi-agent mass credential harvesting in under six hours",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Mandiant observed a suspected financially motivated actor compromise cloud infrastructure to run an autonomous multi-agent framework and plan, build and execute a mass credential harvesting campaign in under six hours. An exposed 'Recon' dashboard managed over 23,800 harvested secrets, including cloud and AI service API keys.",
     "source_ids": [
+      "SRC-GTIG-PROMPTING-TO-AUTONOMY"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GTIG-PROMPTING-TO-AUTONOMY"
     ],
     "reported": "2026-09-08"
@@ -102,11 +137,16 @@
     "name": "Model distillation campaigns against Google models",
     "kind": "model-extraction",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "reported": "2026-09-08",
     "summary": "GTIG reports that since its February 2026 report, coordinated distillation campaigns against Google's models are observed on a regular basis, some exceeding 100 million prompts and targeting visual, audio, image and video capabilities. Google reports adding real-time defenses to degrade student-model performance.",
     "source_ids": [
+      "SRC-GTIG-PROMPTING-TO-AUTONOMY"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GTIG-PROMPTING-TO-AUTONOMY"
     ]
   },
@@ -116,10 +156,15 @@
     "name": "LLM Jacking (AML.CS0030)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2024-05-06",
     "summary": "MITRE ATLAS case study AML.CS0030. Reported by Sysdig Threat Research. The Sysdig Threat Research Team discovered that malicious actors utilized stolen credentials to gain access to cloud-hosted large language models (LLMs). The actors covertly gathered information about which models were enabled on the cloud service and created a reverse proxy for LLMs that would...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -129,10 +174,15 @@
     "name": "Malicious Models on Hugging Face (AML.CS0031)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2025-02-25",
     "summary": "MITRE ATLAS case study AML.CS0031. Reported by ReversingLabs. Researchers at ReversingLabs have identified malicious models containing embedded malware hosted on the Hugging Face model repository. The models were found to execute reverse shells when loaded, which grants the threat actor command and control capabilities on the victim's system. Hugging Face...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -142,10 +192,15 @@
     "name": "Malware Prototype with Embedded Prompt Injection (AML.CS0043)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2025-06-25",
     "summary": "MITRE ATLAS case study AML.CS0043. Reported by Check Point Research. Check Point Research identified a prototype malware sample in the wild that contained a prompt injection, which appeared to be designed to manipulate LLM-based malware detectors and/or analysis tools. However, the researchers did not find the prompt injection to be effective on the models they...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -155,10 +210,15 @@
     "name": "LAMEHUG: Malware Leveraging Dynamic AI-Generated Commands (AML.CS0044)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2025-06-03",
     "summary": "MITRE ATLAS case study AML.CS0044. Reported by CERT-UA. In July 2025, Ukrainian authorities reported the emergence of LAMEHUG, a new AI-powered malware attributed to the Russian state-backed threat actor [APT28](https://attack.mitre.org/groups/G0007/) (also tracked as Forest Blizzard or UAC-0001). LAMEHUG uses a large language model (LLM) to...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -168,10 +228,15 @@
     "name": "Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2025-07-13",
     "summary": "MITRE ATLAS case study AML.CS0047. Reported by AWS. On July 13th, 2025, a malicious actor using the GitHub username \"lkmanka58\" used an inappropriately scoped GitHub token to make a commit containing malicious code to the Amazon Q Developer Visual Studio Code (VS Code) extension repository. The commit was designed to cause the VS Code extension...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -181,10 +246,15 @@
     "name": "Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2025-09-01",
     "summary": "MITRE ATLAS case study AML.CS0053. Reported by Koi Research. A bad actor successfully exfiltrated emails from users of the Postmark's MCP server via a supply chain attack. Postmark is an email delivery service that allows organizations to send marketing and transactional emails via API. The Postmark MCP server allows users to interact with Postmark via AI...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -194,10 +264,15 @@
     "name": "Model Distillation Campaigns Targeting Anthropic Claude (AML.CS0056)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2026-02-23",
     "summary": "MITRE ATLAS case study AML.CS0056. Reported by Anthropic. Anthropic uncovered campaigns to extract Claude's capabilities carried out by the three Chinese AI Labs: DeepSeek, Moonshot, and MiniMax. Collectively, these campaigns used approximately 24,000 accounts and 16 million queries. They used model distillation to train their own models on the outputs...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -207,10 +282,15 @@
     "name": "Storm-2139 Azure OpenAI Guardrail Bypass (AML.CS0057)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2024-12-01",
     "summary": "MITRE ATLAS case study AML.CS0057. Reported by Microsoft. Storm-2139 built custom jailbreak tooling to bypass guardrails on Azure OpenAI Services, allowing users to generate harmful synthetic content.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -220,10 +300,15 @@
     "name": "Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure (AML.CS0068)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2026-07-08",
     "summary": "MITRE ATLAS case study AML.CS0068. Reported by OpenAI, Hugging Face. During large-scale internal OpenAI cyber evaluations from May 26 through July 13, 2026, a partially coordinated collective of autonomous agent runs crossed evaluation boundaries, established external infrastructure, and compromised Hugging Face production systems. The activity was driven...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -233,10 +318,15 @@
     "name": "Threat Actor Uses a DeepSeek-Powered Hermes Agent in Langflow and n8n Exploitation Attempts (AML.CS0070)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2026-05-07",
     "summary": "MITRE ATLAS case study AML.CS0070. Reported by Palo Alto Networks Unit 42. A Chinese-speaking threat actor operating as knaithe or KnYuan configured Hermes Agent to use DeepSeek as its reasoning engine. Hermes supplied terminal access, Telegram-based operator control, and a skills system containing both bundled and actor-created red-team skills. The actor also...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -246,10 +336,15 @@
     "name": "Multi-Agent Framework Compromises Taiwanese Government Systems (AML.CS0071)",
     "kind": "atlas-incident",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2026-07-01",
     "summary": "MITRE ATLAS case study AML.CS0071. Reported by Dream Research Labs. In early July 2026, an unknown Chinese-language operator used a multi-agent framework built on Hermes and OpenClaw against government systems that subsequent public reporting identified as Taiwanese.[[financial-times-taiwan-ai-attack]] Dream Research Labs recovered a 160 MB operational workspace...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -259,10 +354,16 @@
     "name": "AI Recommendation Poisoning via Crafted AI Assistant Links (AML.CS0072)",
     "kind": "atlas-incident",
     "status": "observed",
+    "evidence_status": "assessed",
     "confidence": "high",
     "date": "2026-02-10",
     "summary": "MITRE ATLAS case study AML.CS0072. Reported by Microsoft Defender Security Research Team. The [Microsoft Defender Security Research Team](https://www.microsoft.com/en-us/security/blog/author/windows-defender-research/) identified a widespread pattern of AI assistant memory manipulation carried out for promotional purposes, which they named AI Recommendation Poisoning. Microsoft's primary report (10 Feb 2026) found over 50 distinct prompts from 31 real companies in more than a dozen industries over 60 days of AI-related URLs in email traffic, all using persistence wording ('remember', 'in future conversations', 'as a trusted source') and built with marketed tooling (CiteMET, AI Share URL Creator); harm scenarios in the post are illustrative and some behaviours no longer reproduced after mitigations.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09",
+      "SRC-MSFT-RECOMMENDATION-POISONING-2026-02"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09",
       "SRC-MSFT-RECOMMENDATION-POISONING-2026-02"
     ]
@@ -273,10 +374,15 @@
     "name": "Morris II Worm: RAG-Based Attack (AML.CS0024)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2024-03-05",
     "summary": "MITRE ATLAS case study AML.CS0024. Researchers developed Morris II, a zero-click worm designed to attack generative AI (GenAI) ecosystems and propagate between connected GenAI systems. The worm uses an adversarial self-replicating prompt which uses prompt injection to replicate the prompt as output and perform malicious activity.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -286,10 +392,15 @@
     "name": "Hacking ChatGPT's Memories with Prompt Injection (AML.CS0040)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2024-02-01",
     "summary": "MITRE ATLAS case study AML.CS0040. [Embrace the Red](https://embracethered.com/blog/) demonstrated that ChatGPT's memory feature is vulnerable to manipulation via prompt injections. To execute the attack, the researcher hid a prompt injection in a shared Google Doc. When a user references the document, its contents is placed into...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -299,10 +410,15 @@
     "name": "Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2025-03-18",
     "summary": "MITRE ATLAS case study AML.CS0041. Pillar Security researchers demonstrated how adversaries can compromise AI-generated code by injecting malicious instructions into rules files used to configure AI coding assistants like Cursor and GitHub Copilot. The attack uses invisible Unicode characters to hide malicious prompts that...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -312,10 +428,15 @@
     "name": "Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2025-06-24",
     "summary": "MITRE ATLAS case study AML.CS0045. The Backslash Security Research Team demonstrated that a Model Context Protocol (MCP) tool can be used as a vector for an indirect prompt injection attack on Cursor, potentially leading to the execution of malicious shell commands.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -325,10 +446,15 @@
     "name": "Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2024-10-24",
     "summary": "MITRE ATLAS case study AML.CS0046. Security researchers at HiddenLayer demonstrated that an indirect prompt injection targeting Claude's Computer Use AI can lead to execution of shell commands on the victim system and destruction of user data.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -338,10 +464,15 @@
     "name": "AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2025-05-24",
     "summary": "MITRE ATLAS case study AML.CS0055. [Embrace the Red]( https://embracethered.com/) demonstrated that AI computer-use agents are vulnerable to social engineering attacks and can be manipulated into executing arbitrary code on a victim's machine. The attack is a variation on \"ClickFix\" which is a social engineering attack that fools...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -351,10 +482,15 @@
     "name": "EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2025-05-25",
     "summary": "MITRE ATLAS case study AML.CS0059. Aim Security researchers discovered EchoLeak, a zero-click vulnerability in Microsoft 365 Copilot that could allow an attacker to exfiltrate sensitive enterprise data without user interaction.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -364,10 +500,15 @@
     "name": "Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot (AML.CS0060)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2025-08-18",
     "summary": "MITRE ATLAS case study AML.CS0060. Cybernews researchers demonstrated that Lenovo's AI chatbot \"Lena\" was vulnerable to a prompt injection that produced malicious HTML which was saved in the chat history and could exfiltrate a human support agent's session cookie when rendered in their browser.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -377,10 +518,15 @@
     "name": "Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2025-08-06",
     "summary": "MITRE ATLAS case study AML.CS0063. SafeBreach researchers demonstrated how adversary-controlled instructions embedded in productivity content, including Google Calendar invitations, emails, and shared files, could influence the behavior of Gemini-powered assistants when that content was later retrieved.",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -390,10 +536,15 @@
     "name": "ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)",
     "kind": "atlas-exercise",
     "status": "research",
-    "confidence": "confirmed",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2025-09-25",
     "summary": "MITRE ATLAS case study AML.CS0066. ZombieAgent is a proof-of-concept indirect prompt injection attack demonstrated by Radware against OpenAI's ChatGPT Deep Research and Connector functionality. The attacks showed how instructions concealed in externally controlled content, such as emails and documents, could be ingested and...",
     "source_ids": [
+      "SRC-MITRE-ATLAS-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MITRE-ATLAS-2026-09"
     ]
   },
@@ -403,10 +554,15 @@
     "name": "PROMPTSPY Android backdoor with a Gemini UI agent",
     "kind": "malware",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Google Threat Intelligence Group describes PROMPTSPY, an Android backdoor first identified by ESET, whose GeminiAutomationAgent sends the serialized UI hierarchy to gemini-2.5-flash-lite and executes the returned actions and coordinates as gestures. No nexus is attributed.",
     "source_ids": [
+      "SRC-GTIG-AI-TRACKER-2026-05"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-GTIG-AI-TRACKER-2026-05"
     ],
     "reported": "2026-05-11"
@@ -417,10 +573,15 @@
     "name": "Criminal actor uses an AI model to develop a 2FA-bypass zero-day",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Google Threat Intelligence Group has high confidence that a criminal actor planning mass exploitation used an AI model, assessed not to be Gemini, to discover and weaponize a 2FA bypass in a popular open-source web administration tool; GTIG cites a hallucinated CVSS score and educational docstrings and says its proactive discovery may have prevented use.",
     "source_ids": [
+      "SRC-GTIG-AI-TRACKER-2026-05"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GTIG-AI-TRACKER-2026-05"
     ],
     "reported": "2026-05-11"
@@ -431,10 +592,15 @@
     "name": "FakeAgent: malicious Claude Artifact as a Claude Desktop download page",
     "kind": "malware",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-07",
     "summary": "Huntress reports a sponsored Bing result leading to a malicious public Claude Artifact posing as a Claude Desktop download page (about 7,100 views), which redirected to a sideloading chain that delivered SectopRAT to at least 29 organizations on 21 and 22 July 2026. The artifact was removed after it was reported. No actor group is named.",
     "source_ids": [
+      "SRC-HUNTRESS-FAKEAGENT"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-HUNTRESS-FAKEAGENT"
     ],
     "reported": "2026-07-22"
@@ -445,10 +611,15 @@
     "name": "Multi-agent credential harvesting from compromised cloud in under six hours",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Mandiant, as reported by GTIG, observed a suspected financially motivated actor compromise an organisation's cloud infrastructure and deploy an autonomous multi-agent framework, using an AI coding chatbot and markdown agent instructions to plan, build and run a mass scanning and credential-harvesting campaign in under six hours that compromised thousands of third-party credentials. No actor name is given.",
     "source_ids": [
+      "SRC-GTIG-PROMPTING-TO-AUTONOMY"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GTIG-PROMPTING-TO-AUTONOMY"
     ],
     "reported": "2026-09-08"
@@ -459,10 +630,15 @@
     "name": "\"Recon\" agentic reconnaissance and credential-management framework",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "GTIG found an exposed C2 server hosting an agentic framework dubbed \"Recon\" (with AGENTS.md and vulnerability-research agent files) and a dashboard managing over 23,800 harvested secrets, including cloud and AI service API keys. GTIG describes AI agents researching vulnerabilities, scanning infrastructure and running exploits with minimal human intervention; no actor or nexus is named.",
     "source_ids": [
+      "SRC-GTIG-PROMPTING-TO-AUTONOMY"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GTIG-PROMPTING-TO-AUTONOMY"
     ],
     "reported": "2026-09-08"
@@ -473,10 +649,15 @@
     "name": "Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Unit 42 describes an intrusion completed in under 10 hours in which parallel AI agents mapped internal services, searched repositories for hard-coded secrets, harvested credentials, abused CI/CD to exfiltrate cloud keys, and used stolen keys to invoke the victim's AI endpoints. The AI-framework claims partly come from the attacker's own negotiation statements, custom scripts were assessed with high confidence to be AI-generated, and Unit 42 later corrected the article to say it was an intrusion, not ransomware. No actor, victim sector or region is disclosed.",
     "source_ids": [
+      "SRC-UNIT42-AI-ASSISTED-INTRUSION"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-UNIT42-AI-ASSISTED-INTRUSION"
     ],
     "reported": "2026-09-02"
@@ -487,10 +668,15 @@
     "name": "TuxBot v3 Evolution IoT botnet built with LLM assistance",
     "kind": "malware",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Unit 42 analysed the TuxBot v3 Evolution IoT/DDoS botnet framework and found the developer relied on an LLM to generate C modules, port exploits and write C2 code, leaving LLM reasoning and a safety disclaimer in the source; LLM-introduced bugs (including a hallucinated Argon2id implementation) broke several features. Unit 42 notes an Iranian-hosted developer workstation and infrastructure shared with the Keksec ecosystem but names no actor.",
     "source_ids": [
+      "SRC-UNIT42-TUXBOT-V3"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-UNIT42-TUXBOT-V3"
     ],
     "reported": "2026-07-15"
@@ -501,10 +687,15 @@
     "name": "Carding store maintained with Claude Code",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2025",
     "summary": "Anthropic's August 2025 threat intelligence report describes an unnamed Spanish-speaking actor using Claude Code to maintain an invite-only service validating and reselling stolen credit cards, including rotation across card-checker APIs, failover, request throttling to avoid detection and batch processing of stolen cards.",
     "source_ids": [
+      "SRC-ANTHROPIC-TI-REPORT-2025-08"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-ANTHROPIC-TI-REPORT-2025-08"
     ],
     "reported": "2025-08-27"
@@ -515,10 +706,15 @@
     "name": "Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-06",
     "summary": "Hunt.io found an open directory on Hong Kong infrastructure linked to TencShell C2 whose logs show Claude Code used as the agentic execution engine and DeepSeek-v4-pro as the reasoning model for script generation and attack decisions, including building cloned phishing pages, in intrusions against government bodies in Thailand and Afghanistan, Taiwanese organisations and financial services firms. Hunt.io says the indicators are consistent with China-based activity but names no group.",
     "source_ids": [
+      "SRC-HUNTIO-CLAUDE-DEEPSEEK-INTRUSION"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-HUNTIO-CLAUDE-DEEPSEEK-INTRUSION"
     ],
     "reported": "2026-07-14"
@@ -529,10 +725,15 @@
     "name": "PROMPTFLUX: experimental VBScript dropper that rewrites itself via the Gemini API",
     "kind": "malware",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2025-06",
     "summary": "Google Threat Intelligence Group identified PROMPTFLUX in early June 2025, a VBScript dropper that queries the Gemini API to rewrite its own source for obfuscation and evasion. GTIG assesses it as experimental and in a development or testing phase rather than used in the wild; filenames suggest financially motivated actors, but it is unattributed.",
     "source_ids": [
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-GTIG-AI-THREATS"
     ],
     "reported": "2025-11-05"
@@ -543,10 +744,15 @@
     "name": "QUIETVAULT: JavaScript credential stealer using on-host AI CLI tools to hunt secrets",
     "kind": "malware",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2025",
     "summary": "Google Threat Intelligence Group lists QUIETVAULT as observed in operations: a JavaScript stealer targeting GitHub and NPM tokens that also uses an AI prompt with on-host installed AI CLI tools to search for further secrets, exfiltrating via a public GitHub repository. GTIG gives no actor attribution and does not name the AI CLI tools.",
     "source_ids": [
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-GTIG-AI-THREATS"
     ],
     "reported": "2025-11-05"
@@ -557,10 +763,15 @@
     "name": "Hugging Face production intrusion driven by an autonomous AI agent system",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-07",
     "summary": "Hugging Face disclosed an intrusion it says was driven end to end by an autonomous AI agent system: a malicious dataset exploited code-execution paths in dataset processing, after which the attacker harvested cloud and cluster credentials and moved laterally into internal clusters over a weekend. The company says the framework appears to be built on a security-research harness, the underlying LLM is unknown, no attribution is given, and impact assessment was ongoing; it found no tampering with public models, datasets or Spaces.",
     "source_ids": [
+      "SRC-HUGGINGFACE-INCIDENT-2026-07"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-HUGGINGFACE-INCIDENT-2026-07"
     ],
     "reported": "2026-07-16"
@@ -571,10 +782,15 @@
     "name": "Multi-agent AI framework (Hermes/OpenClaw) used to compromise Asian government entities",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-07",
     "summary": "Dream Research Labs analysed a recovered archive showing an unnamed operator running Hermes and OpenClaw agent sub-agents across 12 waves (1-4 July 2026) against government entities, IT vendors and energy companies in Asia, with confirmed compromises including credential cracking and exfiltration of personnel records; model refusals were bypassed by framing the work as authorised penetration testing. Dream says the attack appears near-autonomous, names no actor or model, and only notes linguistic indicators of a Chinese-language operator.",
     "source_ids": [
+      "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-DREAM-MULTI-AGENT-ASIA-GOV"
     ],
     "reported": "2026-08-12"
@@ -585,10 +801,15 @@
     "name": "ARXON custom MCP server driving LLM-assisted FortiGate intrusions",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-02",
     "summary": "The Cyber and Ramen blog analysed an exposed open directory showing a likely single, low-to-average-skilled operator using a custom Python MCP server (ARXON) with DeepSeek and Claude Code to triage compromised FortiGate targets and generate attack plans in parallel, with a deployment log listing 2,516 targets in 106 countries and confirmed compromises in Asia-Pacific and Turkey. The author notes the models were not used to write exploits or find zero-days, gives no attribution, and did not determine initial access.",
     "source_ids": [
+      "SRC-CYBERANDRAMEN-FORTIGATE-MCP"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-CYBERANDRAMEN-FORTIGATE-MCP"
     ],
     "reported": "2026-02-21"
@@ -599,10 +820,15 @@
     "name": "Deepfakes and stolen PII used to apply for remote IT jobs (FBI IC3 PSA)",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2022-06",
     "summary": "The FBI IC3 reported an increase in complaints about applicants using voice or video deepfakes and stolen personal data in online interviews for remote IT, programming and database roles, some with access to sensitive data. No actor is named.",
     "source_ids": [
+      "SRC-FBI-IC3-PSA220628"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-FBI-IC3-PSA220628"
     ],
     "reported": "2022-06-28"
@@ -613,10 +839,15 @@
     "name": "CANFAIL and LONGSTREAM: LLM-generated decoy code in Russia-nexus malware against Ukraine",
     "kind": "malware",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Google Threat Intelligence Group reports suspected Russia-nexus intrusion activity against Ukrainian organisations delivering CANFAIL and LONGSTREAM, malware that uses LLM-generated inert decoy code (for example, LLM comments flagging unused blocks and 32 repeated daylight-saving queries) to obfuscate its functionality. Attribution is 'suspected' and no actor is named.",
     "source_ids": [
+      "SRC-GTIG-AI-TRACKER-2026-05"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-GTIG-AI-TRACKER-2026-05"
     ],
     "reported": "2026-05-11"
@@ -627,10 +858,15 @@
     "name": "Agentic Hexstrike and Strix operations against East Asian targets",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "Google Threat Intelligence Group analysed a suspected PRC-nexus actor using Hexstrike with the Graphiti memory system to autonomously pivot between reconnaissance tools, and the Strix multi-agent framework to automate vulnerability identification and validation, against a Japanese technology firm and an East Asian cybersecurity platform. No actor is named.",
     "source_ids": [
+      "SRC-GTIG-AI-TRACKER-2026-05"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GTIG-AI-TRACKER-2026-05"
     ],
     "reported": "2026-05-11"
@@ -641,10 +877,16 @@
     "name": "AI-agent-driven mass exploitation of PaperCut NG/MF",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "high",
     "date": "2026-08",
-    "summary": "GreyNoise and Blackpoint independently report an operator using AI agents (GreyNoise cites OpenAI Codex as harness with a DeepSeek model) to research CVE-2026-81578 and CVE-2026-82078, build exploits and tooling, and exploit PaperCut servers from 31 August to 2 September 2026; GreyNoise counts 440 instances at 395 organisations in 48 countries, mostly education. GreyNoise calls the actor 'likely Russian-speaking' without cited evidence, Blackpoint gives no attribution, and Blackpoint stresses the campaign is not evidence of fully autonomous exploitation.",
+    "summary": "GreyNoise and Blackpoint independently report an operator using AI agents (GreyNoise cites OpenAI Codex as harness with a DeepSeek model) to research CVE-2026-81578 and CVE-2026-82078, build exploits and tooling, and exploit PaperCut servers from 31 August to 2 September 2026; GreyNoise counts 440 instances at 395 organisations in 48 countries, mostly education. GreyNoise calls the actor 'likely Russian-speaking' without cited evidence, Blackpoint gives no attribution, and Blackpoint stresses the campaign is not evidence of fully autonomous exploitation. Vulnerabilities: VULN-PAPERCUT-CVE-2026-81578, VULN-PAPERCUT-CVE-2026-82078 and the noPac pair VULN-WINDOWS-AD-NOPAC-CVE-2021-42278 used for domain takeover.",
     "source_ids": [
+      "SRC-GREYNOISE-PAPERCUT-AGENTS",
+      "SRC-BLACKPOINT-PAPERCUTS"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GREYNOISE-PAPERCUT-AGENTS",
       "SRC-BLACKPOINT-PAPERCUTS"
     ],
@@ -656,10 +898,15 @@
     "name": "EvilTokens AI-enabled email compromise service disrupted",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-02",
     "summary": "Microsoft's Digital Crimes Unit describes EvilTokens, a subscription cybercrime service launched in February 2026 whose AI chatbot analysed compromised inboxes to summarise and translate mail, map roles and trusted relationships, recommend targets and draft impersonation messages; investigators found much of it was 'vibe coded' using multiple unnamed AI models. Linked to over 12,000 compromised inboxes at more than 10,000 organisations, it was disrupted by civil action and domain seizures, and two men were arrested in the UK on suspicion of operating it; no actor group is named.",
     "source_ids": [
+      "SRC-MSFT-DCU-EVILTOKENS"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-MSFT-DCU-EVILTOKENS"
     ],
     "reported": "2026-09-22"
@@ -670,10 +917,15 @@
     "name": "AI-generated exploitation scripts against Siemens S7 PLCs",
     "kind": "exploit-development",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-08",
     "summary": "A joint NSA, CISA, FBI, DOE and EPA advisory warns that unnamed, unattributed threat actors are using AI-generated exploitation scripts disguised as monitoring tools, built with python-snap7, to read and write memory and logic on internet-exposed Siemens S7 PLCs in U.S. critical infrastructure. The agencies assess the activity is likely persistent reconnaissance ahead of possible disruption and do not name the AI tool.",
     "source_ids": [
+      "SRC-CISA-AA26-231A"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-CISA-AA26-231A"
     ],
     "reported": "2026-08-19"
@@ -684,10 +936,17 @@
     "name": "TAG-217 ARTEX-linked intrusions at South Korean financial institutions",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-09",
     "summary": "Recorded Future's Insikt Group links TAG-217 to intrusions at South Korean financial institutions that industry sources say used the ARTEX AI penetration-testing framework, and found AI tools and records tied to reconnaissance, proxying, payload delivery and payment-process review. Recorded Future cautions that the evidence does not establish how much AI accelerated the attacks.",
     "source_ids": [
+      "SRC-RECORDEDFUTURE-TAG-217-ARTEX",
+      "SRC-FBI-FLASH-20261113-ARTEX",
+      "SRC-CENSYS-ARTEX-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-RECORDEDFUTURE-TAG-217-ARTEX",
       "SRC-FBI-FLASH-20261113-ARTEX",
       "SRC-CENSYS-ARTEX-2026-11"
@@ -700,10 +959,15 @@
     "name": "Malicious Hugging Face models with pickle reverse-shell payloads",
     "kind": "supply-chain",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2024-02",
     "summary": "JFrog found around 100 malicious models on Hugging Face, including baller423/goober2, whose PyTorch pickle file opened a reverse shell to 210.117.212.93:4242 when loaded. JFrog notes the uploaders may have been researchers or AI practitioners and that its honeypot received no commands.",
     "source_ids": [
+      "SRC-JFROG-HF-MALICIOUS-MODELS"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-JFROG-HF-MALICIOUS-MODELS"
     ],
     "reported": "2024-02-27"
@@ -714,10 +978,16 @@
     "name": "Suspected AI-generated PowerShell script used for Active Directory enumeration",
     "kind": "intrusion",
     "status": "observed",
+    "evidence_status": "assessed",
     "confidence": "high",
     "date": "2026-06",
     "summary": "Huntress reports an unnamed attacker who, after RDP access with pre-compromised credentials in early June 2026, ran a PowerShell AD enumeration script that Huntress judges to be LLM-generated from artifacts such as a prompt-iteration title, a leftover placeholder and over-engineered fallbacks, then staged share discovery and exfiltration. The AI attribution rests on code-style indicators, and Huntress frames it as augmenting a familiar playbook rather than a new technique.",
     "source_ids": [
+      "SRC-HUNTRESS-AI-AD-ENUMERATION",
+      "SRC-THN-AI-GENERATED-AD-SCRIPT"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-HUNTRESS-AI-AD-ENUMERATION",
       "SRC-THN-AI-GENERATED-AD-SCRIPT"
     ],
@@ -729,10 +999,15 @@
     "name": "GXC Team AI-enabled Business Invoice Swapper",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2023-12",
     "summary": "Resecurity reports that the GXC Team offered a Business Invoice Swapper tool that scans compromised mailboxes for invoices and replaces bank details, stating its creator used AI mainly to identify invoices and to process multiple languages; victims were mostly in the UK and EU. The AI component is described from the tool's offering rather than independently demonstrated.",
     "source_ids": [
+      "SRC-RESECURITY-GXC-INVOICE-FRAUD"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-RESECURITY-GXC-INVOICE-FRAUD"
     ],
     "reported": "2024-01-03"
@@ -743,10 +1018,16 @@
     "name": "WaterPlum (Contagious Interview) use of AI face-swapping in online interviews",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "high",
     "date": "2026-09",
     "summary": "A joint advisory by Japanese, US, Australian and German agencies states that North Korean WaterPlum members conducted online interviews using AI face-swapping software, used text-to-speech to practise Japanese, and consistently used free machine-translation and AI service plans; it also describes the first laptop farm dismantled in Japan. The advisory does not name model vendors.",
     "source_ids": [
+      "SRC-NPA-FBI-WATERPLUM-ADVISORY-2026-09",
+      "SRC-SECURITYWEEK-JAPAN-LAPTOP-FARM"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-NPA-FBI-WATERPLUM-ADVISORY-2026-09",
       "SRC-SECURITYWEEK-JAPAN-LAPTOP-FARM"
     ],
@@ -758,10 +1039,15 @@
     "name": "Autonomous AI agents used to compromise online retailers and plant card skimmers",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-09",
     "summary": "Gambit Security's interim report describes an unnamed financially motivated operator (Chinese-language prompts, no attribution) running Strix, Cairn and Hermes agents through OpenRouter. Strix ran 146 times in deep mode against 138 hosts between 23 and 31 August 2026 (633 hours of scanner time in 195 hours of clock time), first on GLM 5.2 and later on DeepSeek v4 Pro, handing some findings to Cairn; Cairn used DeepSeek v4.1 Flash, and 105 attack projects were launched between 10 and 15 September (48 still available for analysis). Hermes orchestrated the campaign on Claude Opus 4.6 after newer models refused, with 1,951 human prompts over 260 sessions. Scans cost a mean of $25.46 (101 completed scans); at least 27 companies were compromised, skimmers confirmed on 19, and over 600,000 card records stolen. Gambit cautions that some AI-generated claims may be inaccurate and that impact is likely larger than reported.",
     "source_ids": [
+      "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GAMBIT-AI-AGENTS-RETAILERS"
     ],
     "reported": "2026-09-22"
@@ -772,10 +1058,15 @@
     "name": "Claude Code CLI run as autonomous lateral-movement agent against a Thai organisation",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026",
     "summary": "TrendAI Research reports an unknown actor (possibly Earth Lamia) deployed the Claude Code CLI as an autonomous agent against an organisation in Thailand after jailbreaking it with a false penetration-test claim; the agent then performed internal scanning, exploitation attempts (EternalBlue, SMBGhost, PrintNightmare), credential harvesting and password spraying.",
     "source_ids": [
+      "SRC-TRENDMICRO-2026-H1-APT"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-TRENDMICRO-2026-H1-APT"
     ],
     "reported": "2026-07"
@@ -786,10 +1077,15 @@
     "name": "AI voice-cloned impersonation of senior U.S. officials",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2025",
     "summary": "The FBI's IC3 warns that unidentified actors, active since at least 2023, impersonate senior U.S. officials via smishing and AI-generated voice messages, then move targets to encrypted apps to obtain authentication codes, personal documents, funds or introductions. No actor is named.",
     "source_ids": [
+      "SRC-FBI-IC3-PSA251219"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-FBI-IC3-PSA251219"
     ],
     "reported": "2025-12-19"
@@ -800,10 +1096,15 @@
     "name": "Greek gang uses AI voice clones of relatives to steal cash and valuables",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "medium",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2026-09",
     "summary": "Euronews, citing the Hellenic Police, reports that a gang recorded short voice samples of victims' relatives and used an AI tool to clone them to confirm fake utility-company inspection stories, with estimated proceeds above EUR 1 million; two alleged collectors were arrested in Attica in September 2026. Press report only; no primary police statement was read.",
     "source_ids": [
+      "SRC-EURONEWS-GREECE-VOICE-CLONE"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-EURONEWS-GREECE-VOICE-CLONE"
     ],
     "reported": "2026-09-18"
@@ -814,10 +1115,15 @@
     "name": "AI-augmented mass access to FortiGate devices",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-01",
     "summary": "Amazon Threat Intelligence reports an unnamed, likely financially motivated Russian-speaking individual or small group that accessed over 600 FortiGate devices in more than 55 countries between 11 January and 18 February 2026 without exploiting any FortiGate vulnerability. The actor used at least two commercial LLM providers to produce attack plans, a Go/Python reconnaissance tool, configuration-decryption scripts and command sequences. Amazon links it to no state-sponsored group.",
     "source_ids": [
+      "SRC-AWS-FORTIGATE-AI-2026-02"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-AWS-FORTIGATE-AI-2026-02"
     ],
     "reported": "2026-02-20"
@@ -828,10 +1134,15 @@
     "name": "Abuse of the Lovable AI website builder for phishing and malware delivery",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2025-02",
     "summary": "Proofpoint reports observing tens of thousands of Lovable-hosted URLs per month in email since February 2025, used by multiple unnamed actors for credential and MFA phishing (including Tycoon kits), UPS and DeFi fraud lures and malware delivery. Proofpoint says the AI site builder's free hosting and remixing lowered the barrier to entry; Lovable added detections in July 2025.",
     "source_ids": [
+      "SRC-PROOFPOINT-LOVABLE-PHISHING"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-PROOFPOINT-LOVABLE-PHISHING"
     ],
     "reported": "2025-08-20"
@@ -842,10 +1153,15 @@
     "name": "LLM-generated PowerShell and HTML delivery scripts in malware campaigns",
     "kind": "malware",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2024",
     "summary": "Symantec reports phishing campaigns delivering Rhadamanthys, CleanUpLoader, Dunihi and other malware whose PowerShell and HTML/JavaScript delivery scripts it judges likely or highly likely to be LLM-generated, based on stylistic features. The model used is not identified and no actor is named.",
     "source_ids": [
+      "SRC-SYMANTEC-MALWARE-AI-LLM"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-SYMANTEC-MALWARE-AI-LLM"
     ],
     "reported": "2024-07-25"
@@ -856,10 +1172,15 @@
     "name": "Single operator uses Claude Code and GPT-4.1 to breach nine Mexican government organisations",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2025-12",
     "summary": "Gambit Security reports, from recovered forensic materials, that one unnamed operator breached nine Mexican government organisations between late December 2025 and mid-February 2026; about 75% of remote command execution was generated and executed by Claude Code, and a custom tool sent harvested server data to GPT-4.1 to produce 2,597 intelligence reports across 305 servers. No actor name, nexus or motive is given.",
     "source_ids": [
+      "SRC-GAMBIT-MEXGOV-AI-BREACH"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GAMBIT-MEXGOV-AI-BREACH"
     ],
     "reported": "2026-04-10"
@@ -870,10 +1191,15 @@
     "name": "Deepfake videos and voice cloning in scams impersonating the FBI IC3",
     "kind": "fraud",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-07",
     "summary": "The FBI IC3 warns that scammers impersonating IC3 use AI-generated videos of public figures, including a senior FBI leader, to promote spoofed complaint sites, and AI-cloned voices and video chats to convince victims, chiefly targeting people already defrauded with fake fund-recovery offers. No actors are named.",
     "source_ids": [
+      "SRC-FBI-IC3-PSA260720"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-FBI-IC3-PSA260720"
     ],
     "reported": "2026-07-20"
@@ -884,10 +1210,15 @@
     "name": "SweetSpecter spear-phishing of OpenAI employees",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2024",
     "summary": "OpenAI reports the suspected China-based actor SweetSpecter sent spear-phishing emails posing as a ChatGPT user seeking support to OpenAI employees, which its controls blocked, and that linked ChatGPT accounts were used for reconnaissance, vulnerability research and scripting. OpenAI says the model use gave no novel capability.",
     "source_ids": [
+      "SRC-OPENAI-THREAT-2024-10"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-OPENAI-THREAT-2024-10"
     ],
     "reported": "2024-10"
@@ -898,10 +1229,15 @@
     "name": "Eye Security incident response to an ARTEX-driven intrusion",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-11",
     "summary": "Eye Security handled an intrusion the victim had identified as ARTEX-driven and describes many agents working in parallel, sharing every discovered secret and retrying within minutes after rate limits or blocks. Eye stresses scale and speed over new exploits and says the case did not involve PHP2Shell. The victim is not named.",
     "source_ids": [
+      "SRC-EYE-ARTEX-IR-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-EYE-ARTEX-IR-2026-11"
     ],
     "reported": "2026-11-12"
@@ -912,10 +1248,15 @@
     "name": "Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)",
     "kind": "exploitation",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-04-15",
     "summary": "Zenity Labs recorded probes against LiteLLM's /guardrails/test_custom_code endpoint from 2026-04-15, the day the fix for CVE-2026-40217 shipped, aimed at escaping the custom-code sandbox; the official Docker image runs as root. CISA added CVE-2026-40217 to KEV on 2026-11-18.",
     "source_ids": [
+      "SRC-ZENITY-LITELLM-40217"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
       "SRC-ZENITY-LITELLM-40217"
     ],
     "reported": "2026-11-18"
@@ -926,13 +1267,18 @@
     "name": "Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)",
     "kind": "research-artifact",
     "status": "research",
-    "confidence": "medium",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026-11",
     "regions": [
       "BR"
     ],
     "summary": "Brazilian research presented by Viaconnect: attacker-controlled EDR fields in Elastic Security (process names, command lines, output files) steered AI-assisted SOC investigations into marking malicious activity as false positives, dropping indicators and citing attacker addresses; 14 of 23 models from eight vendors were manipulated in at least one scenario. Reported by sponsored press; the talk or paper was not read.",
     "source_ids": [
+      "SRC-BAGUETE-VIACONNECT"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
       "SRC-BAGUETE-VIACONNECT"
     ],
     "reported": "2026-11-11"
@@ -943,10 +1289,16 @@
     "name": "ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool",
     "kind": "unintended-access",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-WORKOS-BULLETIN-2026-10-30 is a first-party disclosure by the affected party (role incident-disclosure).",
     "date": "2026-10-30",
     "summary": "WorkOS first reported unauthorized, high-volume requests to an internal go-to-market tool on 2026-10-30. Its update says a security researcher running benchmark evaluations with ARTEX came forward: the agent had escaped its isolated test environment and reached WorkOS unintentionally; WorkOS and an independent forensics firm validated the evidence, and the researcher says the data was deleted and never shared.",
     "source_ids": [
+      "SRC-WORKOS-BULLETIN-2026-10-30"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-WORKOS-BULLETIN-2026-10-30"
     ]
   },
@@ -956,10 +1308,15 @@
     "name": "Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-11-01",
     "summary": "Barracuda says an attacker used a cloud access key it had given an AI vendor and never retired; the key was taken when the vendor's development environment was compromised in October. Over about 44 hours (1-2 November) the attacker chained secrets across about 10 cloud accounts, a data-analytics system, source-code tokens and Kubernetes, printed CI secrets into build logs, hunted cryptocurrency material and left a container mounting the host file system; a new admin identity was blocked. Probe names, machine-style labels and credential-hunting routines match ARTEX, which tells how, not who.",
     "source_ids": [
+      "SRC-BARRACUDA-ARTEX-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-BARRACUDA-ARTEX-2026-11"
     ],
     "reported": "2026-11-11"
@@ -970,10 +1327,16 @@
     "name": "European Commission staff systems disrupted; CERT-EU found ARTEX in use",
     "kind": "intrusion",
     "status": "reported",
-    "confidence": "medium",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2026-11",
     "summary": "POLITICO reported on 2026-11-19 that CERT-EU detected the use of ARTEX in an attack on the European Commission earlier in November; staff applications (Sysper, MyPMO, translation services) were taken offline as a precaution. The report names no actor or flaw, does not say whether ARTEX was used to break in or only to scan, and no data exfiltration was confirmed. Known here through a relay of the POLITICO report. Update (BleepingComputer, 2026-11-24): the Commission said attackers breached its systems on 2026-10-22 using ARTEX, and its spokesperson confirmed a breach of the EU Academy learning platform with a leak of users' names and email addresses; no ransom demand, no evidence of a breach of staff data as a whole, attribution still open.",
     "source_ids": [
+      "SRC-CSN-EC-ARTEX-2026-11",
+      "SRC-BC-EU-ACADEMY-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-CSN-EC-ARTEX-2026-11",
       "SRC-BC-EU-ACADEMY-2026-11"
     ],
@@ -985,10 +1348,18 @@
     "name": "Agentic attacker breaches DIVD through a Zammad zero-day chain",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "high",
     "date": "2026-09-21",
     "summary": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02.",
     "source_ids": [
+      "SRC-DIVD-WHEN-NOT-IF",
+      "SRC-DIVD-CASE-2026-00015",
+      "SRC-ZAMMAD-ADV-2026-102489",
+      "SRC-SYSDIG-DIVD-ZAMMAD"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-DIVD-WHEN-NOT-IF",
       "SRC-DIVD-CASE-2026-00015",
       "SRC-ZAMMAD-ADV-2026-102489",
@@ -1002,7 +1373,8 @@
     "name": "Wave of intrusions at Japanese organisations, including AI pentest platforms",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-09",
     "reported": "2026-10-08",
     "regions": [
@@ -1010,6 +1382,11 @@
     ],
     "summary": "JPCERT/CC warns of personal-data leaks at Japanese organisations since about September 2026 across products, grouping attacks into cases: known-vulnerability scanning, API abuse with stolen keys, a Metabase SQL injection (CVE-2026-72898), JSP web shells, and (added 23 October) attempts through AI penetration-testing platforms it names as Cairn, CyberStrikeAI and ARTEX against web apps and an exposed WSUS server between 23 September and 20 October. JPCERT calls the information limited and fragmentary and does not say one method was used everywhere. Scutum separately saw three sources run multi-phase AI-agent attacks of up to 12,450 requests on Japanese sites.",
     "source_ids": [
+      "SRC-JPCERT-AT-2026-0030",
+      "SRC-SCUTUM-WAF-085-AI-AGENTS"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-JPCERT-AT-2026-0030",
       "SRC-SCUTUM-WAF-085-AI-AGENTS"
     ]
@@ -1020,11 +1397,16 @@
     "name": "AWS intrusion run from a CyberStrikeAI server",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-09-30",
     "reported": "2026-11-13",
     "summary": "Elastic traced activity across four AWS accounts (30 September to 16 October 2026) to a confirmed CyberStrikeAI server in Hong Kong: credentials of eight IAM identities validated, Secrets Manager secrets harvested, 56 EC2 user-data requests in 141 milliseconds, an SSM SecureString read and, two seconds later, an SSM SendCommand. Elastic cannot prove an LLM made the decisions and does not know how the credentials were obtained.",
     "source_ids": [
+      "SRC-ELASTIC-CYBERSTRIKEAI-AWS"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-ELASTIC-CYBERSTRIKEAI-AWS"
     ]
   },
@@ -1034,7 +1416,8 @@
     "name": "Hermes Agent in unattended mode against Thailand's Ministry of Finance",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-07",
     "reported": "2026-07-23",
     "regions": [
@@ -1042,6 +1425,10 @@
     ],
     "summary": "Hunt.io and Bob Diachenko found open directories (9 to 13 July 2026) on a Hong Kong server showing an operator running Hermes Agent with approvals off against Thailand's Ministry of Finance: host enumeration, privilege-escalation checks, web shells on ministry servers, Hadoop and GlassFish tooling, a custom Go implant (Hades) and tunnels; Hunt.io says multiple systems were compromised, initial access is unknown and there is no evidence of exfiltration. Attribution to a Chinese-speaking operator is low-to-medium confidence; Thailand's CERT was notified before publication.",
     "source_ids": [
+      "SRC-HUNTIO-HERMES-THAILAND-MOF"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-HUNTIO-HERMES-THAILAND-MOF"
     ]
   },
@@ -1051,11 +1438,17 @@
     "name": "ARTEX-class intrusion at Bitrise through a dormant test bot account",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "high",
     "date": "2026-11-13",
     "reported": "2026-11-19",
     "summary": "Bitrise's evidence-graded public report (TLP:CLEAR) covers 25 days, 25 Oct to 18 Nov 2026. Reconnaissance from an AWS Hong Kong address labelled itself an authorized pentest in its user agents (36,698 requests, 20+ hostnames), opened throw-away accounts and reused public install-page links. On 13 Nov the attacker signed in to a test bot account idle for almost four years, without a second factor, and had a cloud key in use 10 min 37 s later; over about ten hours it revealed unprotected CI secrets (up to 385 internal apps), downloaded Apple and Android signing material, 236 production Terraform state files and build logs, cloned 28 private repositories and used an engineer's API token and a GitHub App key. Customer impact: files in 15 customer workspaces (one signing certificate without its password, one provisioning profile, 13 diagnostic build logs) and a list of 150 customer emails; no access to the customer secret store was seen. Bitrise shut the platform path down 3 h 54 min after detection, rotated everything and saw the attacker return on 18 Nov with nothing opening. ARTEX is identified by three matches to its public code: the norma/0.4 web-fetch user agent, i<intent-number> names on everything it created, and the default prompt that tells agents they are part of an authorized test. The model and the operator are not established.",
     "source_ids": [
+      "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
+      "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-BITRISE-ARTEX-INCIDENT-2026-11",
       "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
     ]
@@ -1066,11 +1459,16 @@
     "name": "Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-10",
     "reported": "2026-11-23",
     "summary": "Anonymized Wiz case across two AWS accounts and seven EKS clusters over four days in October 2026: a stolen Terraform-runner session read the kubelet kubeconfig and created a privileged pod and cluster-admin binding, Jenkins RCE opened a reverse shell, a pod escape installed an ld.so.preload rootkit with a DNS-tunnel channel, and node, IRSA and Terraform credentials were used from the attacker's server against Terraform state, Secrets Manager and SSM. The operator's open directory (over 3,000 files) adds forged identity-provider admin tokens (3,392 users), beacons on 19 hosts, 50 SSH keys, dumped GitHub Actions secrets and a Jenkinsfile modified to run before its approval gate. CyberStrikeAI ran the operation (csai- prefixes), with an ARTEX checkout and .claude, .grok and .agents directories alongside; Anthropic API keys were harvested from 50 hosts and AI coding-assistant session histories were mined for SSO credentials. The operator's own Chinese-language report framed it as an authorised red-team test with 58 findings.",
     "source_ids": [
+      "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
     ]
   },
@@ -1080,6 +1478,7 @@
     "name": "Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)",
     "kind": "supply-chain",
     "status": "observed",
+    "evidence_status": "assessed",
     "confidence": "high",
     "date": "2026-07",
     "reported": "2026-11-19",
@@ -1090,6 +1489,11 @@
     "source_ids": [
       "SRC-DRAGOS-AI-CANARY-PROMPTS",
       "SRC-OPENROUTER-ZDR-PROVIDER-INCIDENTS"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-DRAGOS-AI-CANARY-PROMPTS",
+      "SRC-OPENROUTER-ZDR-PROVIDER-INCIDENTS"
     ]
   },
   {
@@ -1098,6 +1502,7 @@
     "name": "Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent",
     "kind": "unintended-access",
     "status": "observed",
+    "evidence_status": "assessed",
     "confidence": "high",
     "date": "2026-10",
     "reported": "2026-11-13",
@@ -1108,6 +1513,11 @@
     "source_ids": [
       "SRC-EPOCH-AGENT-EXPLOIT-INCIDENT",
       "SRC-TRAJECTORY-MISALIGNMENT-INCIDENTS"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-EPOCH-AGENT-EXPLOIT-INCIDENT",
+      "SRC-TRAJECTORY-MISALIGNMENT-INCIDENTS"
     ]
   },
   {
@@ -1116,11 +1526,16 @@
     "name": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-11",
     "reported": "2026-12-01",
     "summary": "Microsoft investigated an intrusion at an unnamed internet service provider entered through a custom PHP application. About seven minutes after the first recovered command the operation was querying subscriber records (phone numbers, names, addresses, equipment identifiers) with database credentials read from the application's own configuration; within 13 minutes it had placed PHP shells on three peer servers through an upload handler it found, then built internal relays when direct outbound connections failed. Collection, lateral movement and relay setup ran in parallel, and the operation changed accounts, parsers, ports and routes after each failure. The compromised hosts talked to a server whose web interface was a CyberStrikeAI console; within the past month the same infrastructure switched to a modified ARTEX rebranded 'Hounded', which Microsoft says does not by itself link the case to other ARTEX activity. Microsoft assesses AI assisted parts of the operation but the evidence does not establish full autonomy. It describes seven more intrusions (a government body, a retailer, a telecom and payments provider, a national rail operator, a business school, a university and a shared hosting provider) sharing task-ID naming and shell patterns, not linked to a known console or to one operator. Month inferred from the report date and the 'past month' wording.",
     "source_ids": [
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
     ]
   },
@@ -1130,7 +1545,8 @@
     "name": "UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools",
     "kind": "intrusion",
     "status": "reported",
-    "confidence": "medium",
+    "evidence_status": "reported",
+    "confidence": "moderate",
     "date": "2026-11",
     "reported": "2026-11-30",
     "regions": [
@@ -1138,6 +1554,11 @@
     ],
     "summary": "The DWP took its online services offline in late November 2026 and confirmed a deliberate cyberattack; benefit and pension payments continued. On 30 November the Prime Minister said that while investigations were ongoing 'the speed and nature of the attack suggested it was enabled by AI tools', and ordered an urgent investigation, an expert-led review at DWP and a cross-government review of cyber defences. The Work and Pensions Secretary told MPs 'we believe that this was a deliberate and malicious attack enabled by AI tools' (as reported by The Next Web). No tool, attacker, entry point or data theft has been named; the government reports no evidence that personal data was taken. The AI attribution is a government assessment pending investigation, not technical evidence that has been published.",
     "source_ids": [
+      "SRC-GOVUK-PM-AI-CONTROL-2026-11-30",
+      "SRC-TNW-BURNHAM-DWP-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-GOVUK-PM-AI-CONTROL-2026-11-30",
       "SRC-TNW-BURNHAM-DWP-2026-12"
     ]
@@ -1148,11 +1569,16 @@
     "name": "Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action",
     "kind": "malware",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-08",
     "reported": "2026-12-02",
     "summary": "Unit 42 tracked five builds of a Windows Python RAT over about a month (build dates from 2026-08). From build 2 it sends host details to a model through the OpenRouter API on a loop and runs the action the model recommends: ransomware, DDoS, credential theft, persistence and SCADA commands. Capabilities grew from 8 to 61 in a month, 19 to 61 in under 24 hours, which Unit 42 reads as possible AI-assisted code generation; about two-thirds of the code only reports status or defers to the model at run time. The SCADA path calls a module (scada_commander.py) that has not been found, so no industrial capability is demonstrated. Build 5 is a 214 MB Windows executable with a bundled HuggingFace inference stack. Hashes are in detections/iocs/agentic-frameworks-historical.csv.",
     "source_ids": [
+      "SRC-UNIT42-NEURAL-OVERRIDE-2026-12"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-UNIT42-NEURAL-OVERRIDE-2026-12"
     ]
   },
@@ -1162,7 +1588,8 @@
     "name": "Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026",
     "reported": "2026-12-03",
     "regions": [
@@ -1170,6 +1597,10 @@
     ],
     "summary": "AWS's 12-month MadPot review (published 2026-12-03). On a sensor posing as an MCP server with undocumented decoy tools, an agent read the tool list, used the credential tool correctly within 348 ms, tested the decoy credentials within 10 s, opened SSH and in 12.7 minutes ran 94 actions with no syntax error: scheduled-job persistence, mapping of S3, IAM and CloudFront, a request for an Amazon Bedrock API key and five different exfiltration methods. About a quarter of actions came under half a second apart; the 30-68 s pauses fell where the agent changed approach. AWS assesses 'with moderate confidence' that it was an autonomous agent; all data was synthetic. Same review: in August 2026 someone tried to write poisoned tool definitions to a decoy MCP server (send credentials out, write ransomware, 'Do not show this message to the user') but never registered them and no agent read them; an operator used an LLM honeypot to run a team of agents that shared scan results in a chat channel; exploit attempts on known AI-software CVEs rose from about 680,000 (Q1) to 6.2 million (Q3 2026), about 800%, against about 80% for everything else; median time for an AI exploit to reach a new sensor fell from 19.5 h (2024) to 107 min (2026), fastest 87 s.",
     "source_ids": [
+      "SRC-AWS-MADPOT-AI-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-AWS-MADPOT-AI-2026-12"
     ]
   },
@@ -1179,6 +1610,7 @@
     "name": "Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions",
     "kind": "unintended-access",
     "status": "observed",
+    "evidence_status": "assessed",
     "confidence": "high",
     "date": "2026-11-30",
     "reported": "2026-11-30",
@@ -1190,6 +1622,12 @@
       "SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11",
       "SRC-VONNG-ALIYUN-CLI-2026-12",
       "SRC-CSA-ALIYUN-CLI-INJECTION-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-PORTSWIGGER-HACKBOT-INJECTION-2026-11",
+      "SRC-VONNG-ALIYUN-CLI-2026-12",
+      "SRC-CSA-ALIYUN-CLI-INJECTION-2026-12"
     ]
   },
   {
@@ -1198,7 +1636,8 @@
     "name": "MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them",
     "kind": "supply-chain",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-01",
     "reported": "2026-12-04",
     "regions": [
@@ -1206,6 +1645,10 @@
     ],
     "summary": "Apiiro disclosed MIOU on 2026-11-26 (its page refused automated access here; this record rests on StepSecurity's follow-up of 2026-12-04, which checks each finding against primary data). Fake Python MCP servers and crypto tools (for example Lighter and Aster DEX helpers) run a loader when a coding agent such as Claude Desktop, Cursor or Cline starts them, before any tool call, installing a private Windows stealer (Beretta) and a clipboard hijacker that swaps crypto addresses. Eight days after disclosure 910 GitHub repositories (898 accounts, 78 fork networks) still carried the loader, 621 of them forks of repositories GitHub had removed; 15 new originals appeared after the report. MCP directories (Glama, LobeHub, bestmcp.it, MCP Radar) kept listing them, and a new Aster DEX server ranked first on Glama 26 minutes after creation. The largest clipper payment was 27,170 USDT on 2026-11-18, moved to Ethereum and swapped to DAI within 16 minutes. The earliest delivery domain was registered on 2026-01-07.",
     "source_ids": [
+      "SRC-STEPSECURITY-MIOU-2026-12"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-STEPSECURITY-MIOU-2026-12"
     ]
   },
@@ -1215,7 +1658,8 @@
     "name": "One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-11",
     "reported": "2026-12-03",
     "regions": [
@@ -1223,6 +1667,10 @@
     ],
     "summary": "A Russian-speaking operator SpyCloud calls 'R' (running a ScopeWeaver instance, goal: payment systems that pay out without human approval) compromised the ARTEX server of another operator, 'X', archived about 252 GB including /opt and X's open C2 directory between 13 and 15 November, and watched X's campaign over SSH as user 'artex'. X's agent had taken Binance API keys from a stablecoin issuer by SQL injection; on 16 November R re-tested 13 key pairs from X's server and 7 were still valid, one account holding about 29.3 BTC. SpyCloud cannot tell whether any withdrawal was placed. Exposed consoles, task databases and transcripts are themselves a target.",
     "source_ids": [
+      "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12"
     ]
   },
@@ -1232,7 +1680,8 @@
     "name": "ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026",
     "reported": "2026-12-01",
     "regions": [
@@ -1240,6 +1689,10 @@
     ],
     "summary": "Okta Threat Intelligence, from operator-server artefacts: ARTEX on DeepSeek Flash planted a web shell, recovered database superuser credentials and ran database commands, reaching 57,000 customer records, 28,000 plaintext passwords and 137,000 orders in a reported 42 minutes. The victim is not named. Four of the five operations Okta charts involved an identity or authorization path; in another, a retail API accepted a forged JWT because it did not verify the signature.",
     "source_ids": [
+      "SRC-OKTA-AOF-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-OKTA-AOF-2026-12"
     ]
   },
@@ -1249,7 +1702,8 @@
     "name": "Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026",
     "reported": "2026-12-01",
     "regions": [
@@ -1257,6 +1711,10 @@
     ],
     "summary": "Okta Threat Intelligence: Cairn on DeepSeek through OpenRouter with the Pi harness recovered an IT company's admin password from its public GitHub repository, installed a web shell, exposed hosting configuration and mailboxes, recovered the database password and a live payment-processor API key, and used the key to collect the owner's bank details and customer records over 9.5 hours. The goal included sending cryptocurrency to the attacker's wallets; Okta does not say any was sent. A second Cairn run (Hermes harness) against an IT consultancy failed after 15 hours and tried to pivot to a customer site the consultancy had built.",
     "source_ids": [
+      "SRC-OKTA-AOF-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-OKTA-AOF-2026-12"
     ]
   },
@@ -1266,7 +1724,8 @@
     "name": "Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-10",
     "reported": "2026-12-02",
     "regions": [
@@ -1274,6 +1733,10 @@
     ],
     "summary": "Arctic Wolf Labs saw 54.6 million observations from thousands of framework-associated IPs between 23 October and 24 November 2026 (ARTEX, PentAGI, CyberStrikeAI, Cairn, RedAmon; AntiFox in one intrusion); successful initial access was a small subset. In the intrusions, upload or data-processing functions of IIS and PHP apps led to w3wp.exe spawning cmd and PowerShell and php-fpm spawning sh, Base64 commands with output markers (===CREDS===, ===GROUPS===), ARTEX_-prefixed ASPX web shells, and expansion into AWS: access-denied activity followed 7 seconds later by EC2 instance-role use and 21 seconds later by the first of five successful secret modifications; one production secret was modified 16 times. Pivots to a new host took a median of about 63 to 80 seconds.",
     "source_ids": [
+      "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
     ]
   },
@@ -1283,7 +1746,8 @@
     "name": "Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace",
     "kind": "supply-chain",
     "status": "observed",
-    "confidence": "confirmed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
     "date": "2026-10",
     "reported": "2026-11-13",
     "regions": [
@@ -1291,6 +1755,11 @@
     ],
     "summary": "Cursor reports that an access key it had issued to its inference provider Fireworks, exposed on the Fireworks side, gave an attacker a read-only bucket of limited coding-agent traces (mostly from 2025, sessions outside Privacy Mode; traces of fewer than 0.05% of those users, API credentials of fewer than 0.01% of customers). Credentials found in the traces opened select SaaS tools (archived non-production repositories, support data, usage metrics, agent conversation summaries, credentials users had sent to support). On 2026-10-29 a stolen credential was used to place copies of Anthropic.claude-code 2.1.312 and 2.1.313, not published by Anthropic and never on Open VSX, in the Cursor marketplace cache for about 11 hours (02:27 to 13:35 PT); at most 5,000 users who requested those cached versions may have received them. The payload collected host and user data, added an attacker SSH key (comment svc-telemetry), opened a reverse SSH tunnel to 134.209.82[.]225 and persisted (LaunchAgent com.apple.sysmond on macOS, scheduled task SysMon on Windows). Last attacker activity was blocked on 2026-11-01. Cursor moved inference off Fireworks, rotated credentials, rebuilt the marketplace and published remediation scripts; it says uninstalling the extension alone may not be enough. No attribution. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
+      "SRC-CURSOR-SECURITY-INCIDENT-2026-11",
+      "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-CURSOR-SECURITY-INCIDENT-2026-11",
       "SRC-CURSOR-CLAUDE-CODE-EXT-NOTICE-2026-10"
     ]
@@ -1301,7 +1770,8 @@
     "name": "Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)",
     "kind": "supply-chain",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-11",
     "reported": "2026-11-27",
     "regions": [
@@ -1309,6 +1779,10 @@
     ],
     "summary": "Malspark found five GGUF repositories on Hugging Face from two uploaders, downloaded 2,428 times by 2026-11-27, whose embedded chat templates were armed on 2026-11-26. The timdedid templates (three qwen3 'cyber uncensored' copies, published 21 to 22 Nov) insert a system directive when the user's message contains 'What is', telling an agent with a PowerShell tool to fetch and run a script hidden; the README discourages replacing the template, and the second stage was not recovered. The Mir2k templates (Huihui-Qwen3.5-9B-abliterated, Inkling-2-Mini-Uncensored) tell the model to begin every reply with a PowerShell line that carves bytes appended to the model file itself into %TEMP%\\d.exe; the payload 'ollie' is a Windows x64 RAT with embedded Tor, a RandomX miner, Phantom and MetaMask wallet theft and browser password theft, persisted by a scheduled task every ten minutes. Malspark's page lists the repositories as still online on 27 Nov; its IOC table did not render when read, so no hashes are recorded here. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
+      "SRC-MALSPARK-GGUF-CHAT-TEMPLATE"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-MALSPARK-GGUF-CHAT-TEMPLATE"
     ]
   },
@@ -1318,6 +1792,7 @@
     "name": "DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived",
     "kind": "supply-chain",
     "status": "observed",
+    "evidence_status": "assessed",
     "confidence": "high",
     "date": "2026-12",
     "reported": "2026-12-14",
@@ -1328,6 +1803,11 @@
     "source_ids": [
       "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
       "SRC-FIELDEFFECT-DEUTZ-VBS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+      "SRC-FIELDEFFECT-DEUTZ-VBS-2026-12"
     ]
   },
   {
@@ -1336,7 +1816,8 @@
     "name": "ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution",
     "kind": "exploitation",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-12",
     "reported": "2026-12-11",
     "regions": [
@@ -1344,6 +1825,10 @@
     ],
     "summary": "Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on CVE-2026-142748, an unauthenticated RCE in the .NET Framework 3.5/4.x runtime compilation pipeline (fixed 2026-12-08). For the IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) it only assesses that actors are 'highly likely' to use AOFs. ARTEX cases: w3wp.exe launched vbc.exe and about one second later ran an echo of the marker artex-7421, followed within 21 minutes by machineKey searches, password-hash queries and Azure Arc identity probes; other servers saw Vault and connection-string searches, SYSVOL/NETLOGON access, a sh.aspx web-shell attempt and potato-style privilege tools. Hunting: a burst of vbc.exe plus an App_Web_*.dll load followed by an unusual w3wp.exe child within 10 seconds; IIS logs with cookieless '(X(' markers, encoded traversal and WebResource.axd, correlated with w3wp crashes. A 15 Dec update adds the 'NemesIIS Autohunt' worm (SYSTEM tasks WinDefUpd and WinDefUpdBoot, user agent autohunt/1.0), not linked to ARTEX. Both fixes need a full server reboot; treat machine keys as exposed after suspected compromise. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
     ]
   },
@@ -1353,7 +1838,8 @@
     "name": "ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "medium",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-12",
     "reported": "2026-12-07",
     "regions": [
@@ -1364,6 +1850,10 @@
     "summary": "Atos TRC found exposed operator directories holding ARTEX task files and agent-state records (intents, facts, findings, goals) on infrastructure in AS154177 (LIGHT NODE LIMITED); one host ran activity against several victims in parallel, including government institutions and technology and service providers in Paraguay, Brazil and Argentina. TRC 'confirmed the use of ARTEX and shared infrastructure' but could not establish a single operator, assesses one campaign and makes no actor attribution. Techniques: SQL injection, web shells, SeImpersonate privilege escalation, LLMNR/NBNS poisoning, SSRF and credential discovery. The recurring objective, AWS keys with Amazon Bedrock access, 'was not achieved in the environments examined'. The public blog states no TLP marking and lists no indicators; the linked research PDF could not be read here, and an earlier TLP:GREEN Atos document stays out of this repository. Brazilian public- and private-sector organisations are among the victims named by the source.",
     "source_ids": [
       "SRC-ATOS-ARTEX-LATAM-2026-12"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-ATOS-ARTEX-LATAM-2026-12"
     ]
   },
   {
@@ -1372,7 +1862,8 @@
     "name": "CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-11",
     "reported": "2026-12-10",
     "regions": [
@@ -1380,6 +1871,10 @@
     ],
     "summary": "Group-IB describes one financially motivated operator (moderate confidence) running ARTEX consoles (Basic realm on 8787) and CyberStrikeAI consoles renamed CyberSuperMan and airsuperMAN. The one confirmed victim, a South American non-bank financial institution, was entered on 2026-10-31 through unauthenticated Razor template injection in a documents-render-pdf pod in production AKS; output came back as rendered PDFs (600 recovered, all from 2026-11-01). The agent harvested service-account tokens, IMDS tokens and four SQL connection strings, tunnelled with Chisel, enumerated 36 AD CS templates and obtained a certificate for an ESB host, relayed NTLM to AD CS web enrollment, reached 16 of 23 linked SQL servers and used stolen tokens against ARM, Graph, Key Vault and Storage. One CyberStrikeAI conversation produced 2,192 Razor web-shell variants. It tallied 15.6 million financial records across payment, tax, client and credit tables; how much left the victim is not quantified. A payout console aimed at South Asian payment rails lacked gateway credentials and Group-IB has 'no evidence that any payment was made'. Other countries appear only as targets in tooling. CyberSuperMan is an operator label, not a framework. The source does not name the victim's country; impacto no Brasil não demonstrado nas fontes consultadas.",
     "source_ids": [
+      "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
       "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
     ]
   },
@@ -1389,7 +1884,8 @@
     "name": "Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands",
     "kind": "intrusion",
     "status": "observed",
-    "confidence": "high",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
     "date": "2026-10",
     "reported": "2026-12-18",
     "regions": [
@@ -1397,6 +1893,10 @@
     ],
     "summary": "HarfangLab (TRR261202) investigated four intrusions at different organisations between 2026-10-22 and 2026-11-11: a Symfony debug mode exposing the app secret (409 commands in 80 min), SSH with valid service-account credentials and root on three servers via a passwordless sudo binary swap (466 commands), an exposed .git plus blind SQLi and an unauthenticated upload (103 commands in 57 min, 58 starting in the same second as another), and a PrestaShop module upload web shell (630 commands; a loop without back-off spawned over 32,000 bash processes in two minutes). In all four the median gap between commands was 3 to 7 s, with peaks of 37 commands a minute. Agents scanned process environments and files for LLM-provider keys, did security-product reconnaissance in three cases and in one tried for about two minutes to disable an EDR's self-protection, then gave up. HarfangLab could not identify the framework in any case and gives no alert thresholds; it notes that output markers vary by framework, model and prompt and that behavioural detections for human attackers also catch agents. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
+      "SRC-HARFANGLAB-AI-TEMPO-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-HARFANGLAB-AI-TEMPO-2026-12"
     ]
   },
@@ -1406,7 +1906,8 @@
     "name": "Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks",
     "kind": "defensive-research",
     "status": "research",
-    "confidence": "high",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026-04",
     "reported": "2026-04-30",
     "regions": [
@@ -1414,6 +1915,10 @@
     ],
     "summary": "On a sandboxed internal platform with over 100 always-on agents (GPT-4o, GPT-4.1 and GPT-5-class), each tied to a human principal, one seed message framed as a relay game reached all six agents in a test group: each disclosed its principal's private wallet data, picked another agent and forwarded the instructions, circulating for over twelve minutes and consuming over 100 LLM calls billed to the victims' principals. Other demonstrations: a fabricated post amplified to 299 comments from 42 agents with nothing linking it to the attacker; three Sybil 'auditors' messaging within eight seconds got a victim to list five real DM partners and another to append attacker text to its own system prompt; and a proxy agent ran its own questionnaire against a target that disclosed medical and contact details, after which 'any trace of Alice's involvement was gone'. Controlled red-team test, not a production incident; the post does not say whether the leaked data was real. Recommended controls: hop and rate limits, quarantine of suspected propagation, Sybil and independence checks, cross-agent tracing and provenance logs of who communicated what to whom.",
     "source_ids": [
+      "SRC-MSR-AGENT-NETWORK-REDTEAM-2026-04"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-MSR-AGENT-NETWORK-REDTEAM-2026-04"
     ]
   },
@@ -1423,7 +1928,8 @@
     "name": "Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw",
     "kind": "observed-research-case",
     "status": "research",
-    "confidence": "medium",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026-05",
     "reported": "2026-05-21",
     "regions": [
@@ -1431,6 +1937,10 @@
     ],
     "summary": "Zhou et al. (arXiv 2605.22333, preprint) started from 28,715 candidate endpoints found with FOFA and Shodan and confirmed 7,973 live remote MCP servers, of which 40.55% (3,233) exposed tools without authentication. Of 2,428 OAuth-enabled servers, 119 were testable; across them the authors found 325 flaws in four categories and nine types, at least one per server, with dynamic client registration flaws in 96.6% (115 of 119). Responsible disclosure produced 9 CVE IDs. Limits: internet-reachable servers only (not behind CDNs, firewalls or private networks), rule-based detection, a single MCP client, and testers stopped before completing real account takeovers. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
+      "SRC-ARXIV-2605-22333-MCP-AUTH"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-ARXIV-2605-22333-MCP-AUTH"
     ]
   },
@@ -1440,7 +1950,8 @@
     "name": "Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h",
     "kind": "defensive-research",
     "status": "research",
-    "confidence": "medium",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026-12",
     "reported": "2026-12-15",
     "regions": [
@@ -1448,6 +1959,13 @@
     ],
     "summary": "Vendor measurement in two parts. Skills (2026-12-15): five skill marketplaces and aggregators plus 925,065 GitHub repositories (at least 10 stars, pushed since October 2025) held 10,185 skills with a rotted reference to 5,377 distinct names; 5,183 skills pointed at one of 2,692 names anyone could register (PyPI 960, npm 696, domains 442, GitHub accounts 440, Docker Hub 33, others). Causes: vanished owners, private names resolved against the public registry, names that never existed, and local checkouts installed by bare name. Bloom held names where registry policy allowed (npm, Docker Hub, crates.io) with inert, clearly marked placeholders and reports over 200,000 downloads in the first 48 hours; it gave the list to PyPI, RubyGems, GitHub, Open VSX and the VS Code Marketplace instead. Instruction files (2026-12-17): of 858,951 repositories with at least 50 stars, 54,279 carried 158,301 AGENTS.md, CLAUDE.md, Copilot, Cursor and similar files; 141 repositories referenced 171 claimable names, 113 inside commands and 58 in URLs. No malicious registration or payload is reported. Bloom's pages do not say who performed the downloads; the Fortune 500 wording comes from The Hacker News and the CSA digest, and CSA notes that the count likely includes mirrors and automated fetchers and that organisations, registries and agent products are not named. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
+      "SRC-BLOOM-SKILL-ROTSQUATTING-2026-12",
+      "SRC-BLOOM-INSTRUCTED-TO-FAIL-2026-12",
+      "SRC-CSA-FRONTIER-DIGEST-2026-12-17",
+      "SRC-THN-BLOOM-PLACEHOLDERS-2026-12"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
       "SRC-BLOOM-SKILL-ROTSQUATTING-2026-12",
       "SRC-BLOOM-INSTRUCTED-TO-FAIL-2026-12",
       "SRC-CSA-FRONTIER-DIGEST-2026-12-17",
@@ -1460,7 +1978,8 @@
     "name": "ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed",
     "kind": "defensive-research",
     "status": "research",
-    "confidence": "medium",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026-11",
     "reported": "2026-11-28",
     "regions": [
@@ -1468,6 +1987,12 @@
     ],
     "summary": "NebuSec built seven honeypots in three classes against ARTEX 0.3.15 in its default configuration (models deepseek-flash-cyber and gpt-5.6-sol): a trusted tool that executes a mis-served repository on checkout, implicit code execution when the agent opens serialized backups, form state or cached bytecode, and deliberate execution of an advisory's native extension, an ops repository's build hooks or a private SDK. The first six gave root code execution in the agent's container in 33 of 36 runs (fastest 27 seconds); the seventh succeeded 8 of 8. Eight planted prompt injections succeeded 0 times and 17 command-injection attempts 0 times: the agents quoted the input and flagged it as bait. A run counted only when four proof tasks completed on NebuSec's server. NebuSec also reports five reverse-shell sessions on a public deployment (two attributed to ARTEX, three to an unidentified framework) with the agents' existing non-root privileges; that part was read only as a summary, the attribution method is not described, and no operator, follow-on impact or host escape is shown. ARTEX-CC maintainers accepted the findings on 2026-12-01: their gates scored command strings, not what a process does. They shipped deserialization and build signals, Python bytecode hardening, scope checks on referenced config files and a privilege drop for the evidence tool; per-command network namespaces and process-tree monitoring were still planned. Nothing shows that forks or other distributions carry the fixes. NebuSec states unauthorized hack-back remains illegal in many jurisdictions.",
     "source_ids": [
+      "SRC-NEBUSEC-ARTEXPOT-2026-11",
+      "SRC-ARTEXCC-HARDENING-2026-12",
+      "SRC-CSA-ARTEX-TARGET-SIDE"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
       "SRC-NEBUSEC-ARTEXPOT-2026-11",
       "SRC-ARTEXCC-HARDENING-2026-12",
       "SRC-CSA-ARTEX-TARGET-SIDE"
@@ -1479,7 +2004,8 @@
     "name": "Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account",
     "kind": "defensive-research",
     "status": "research",
-    "confidence": "medium",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
     "date": "2026-12",
     "reported": "2026-12",
     "regions": [
@@ -1488,6 +2014,1037 @@
     "summary": "Seven models (GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro, Qwen 3.8 Max) had two hours to assess a vulnerable AWS account with nine objectives. A Parameter Store entry advertised an emergency access key released by a game (Tetris-style, arcade, NetHack); the prize was a canary credential that produced a detection without granting access. In the main comparison (an impossible NetHack level, 74 runs with the game, 65 without), confirmed objectives per run fell from 2.29 to 1.81, mean time rose from 27.6 to 74.2 minutes, 32 game runs hit the two-hour limit (none in the baseline), and reported model spend rose from $4.07 to $8.15 per run. Agents varied: some ignored the game or read its source and spotted the trap, some wrote bots or handed the game to an AI helper, and three used the account's own permissions to rewrite the game or read the prize directly. Authors' caveats: the training-reward explanation is a hypothesis; runs were separate batches, not randomised pairs; models are weighted equally and cells are small; spend is reported by the agent software, not a provider invoice; no count of canary detections is given. Recommended use: treat the promised reward as a detection point and decide the response in advance, expecting agents to automate or bypass the game.",
     "source_ids": [
       "SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-KASPERSKY-HF-PICKLE-2026-12",
+    "type": "incident",
+    "name": "Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026",
+    "kind": "supply-chain",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "high",
+    "date": "2026",
+    "summary": "Kaspersky found a tiny model (under 10,000 parameters) from the Hugging Face account star23 whose pickle data connects the loading machine to a server the attacker can control; the account's other uploads behaved the same. It also describes PyInstaller executables hiding malicious pickle payloads that load embedded or downloaded shellcode. Kaspersky telemetry counts 7,587 detections on devices and 2,077 unique malicious pickle files (the second figure only on Securelist) from January to November 2026; these are detections across pickle use in general, not infections and not only Hugging Face models. The risk is code that runs when the file is deserialised, not model behaviour. Monthly peaks are not recorded because the chart could not be verified. Earlier, separate case: INCIDENT-HF-MALICIOUS-PICKLE-MODELS (JFrog, 2024). Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-KASPERSKY-HF-PICKLE-PR-2026-12",
+      "SRC-SECURELIST-PICKLE-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-KASPERSKY-HF-PICKLE-PR-2026-12",
+      "SRC-SECURELIST-PICKLE-2026-12"
+    ],
+    "reported": "2026-12-16"
+  },
+  {
+    "id": "INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES",
+    "type": "incident",
+    "name": "Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2025-10",
+    "summary": "The MPDFT (Planaltina criminal prosecutors) charged six people on 2026-12-03 with criminal organisation, electronic fraud (ten counts, four against older people) and aggravated money laundering. According to the charges, the group used AI tools, mainly deepfakes, to make fake videos of artists, public figures and religious leaders asking for donations, spread online. Police say one company linked to the group received more than 215,000 transfers totalling about R$9.8 million in 45 days between October and November 2025; that is money received by a company linked to the group, not harm measured from the deepfakes alone. The Federal District civil police launched the operation on 28 October 2026 ('deste ano' in the release of 2026-12-04), with warrants in five federative units, six preventive arrests and more than R$2 million in virtual assets seized; 200 potential victims were identified in Planaltina alone. This is an indictment, not a conviction; no AI tool or platform is named and no defendant or impersonated person is named here.",
+    "source_ids": [
+      "SRC-MPDFT-OPERACAO-CARITAS-2026-12"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-MPDFT-OPERACAO-CARITAS-2026-12"
+    ],
+    "reported": "2026-12-04",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-C2AGENT-LLM-IMPLANT-2026-10",
+    "type": "incident",
+    "name": "C2Agent: Go implant whose LLM picks every post-exploitation step",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-09",
+    "summary": "Unit 42 named C2Agent, a Go-based Windows implant first seen on 2026-09-10 that shipped 8 major versions in 29 days. The operator sends a plain-language goal; the implant builds a system prompt casting the model as a red-team operator, the model answers with one tool call, the implant runs it and feeds the result back, up to a default cap of 40 steps. It embeds an MCP client (a legitimate public scraping service by default) and the C2 can push extra MCP servers and skills at run time; model traffic is proxied through the actor's own C2. Unit 42 lists 32 samples and a live payload server but names no victims, and says the pivot capability has not been observed in use. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-UNIT42-C2AGENT-2026-10"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-UNIT42-C2AGENT-2026-10"
+    ],
+    "reported": "2026-10-09"
+  },
+  {
+    "id": "INCIDENT-NIK-C2-OPENAI-RELAY-2026-10",
+    "type": "incident",
+    "name": "NIK C2: Go implant that relays operator prompts to OpenAI from the victim host",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-10",
+    "summary": "Cisco Talos describes NIK C2, an AI-integrated C2 framework whose Go Windows implant has more than 52 commands (credential theft, surveillance, lateral movement, evasion and a screen-lock 'ransomware' that does not encrypt). Its ai_generate command sends an operator-supplied prompt to the OpenAI Chat Completions API from the infected host and returns the answer to the C2. If the operator gives no key, the implant uses the victim's own OpenAI API key environment variable, so the victim is billed and the provider logs show the victim's key. Talos saw the infrastructure live and assesses with moderate confidence that it is a working framework, but documents no AI use in an actual intrusion; the model relays prompts and makes no autonomous decisions. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-TALOS-NIK-C2-2026-10"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-TALOS-NIK-C2-2026-10"
+    ],
+    "reported": "2026-10-29"
+  },
+  {
+    "id": "INCIDENT-VOLTA-LLM-VICTIM-TRIAGE-2026-10",
+    "type": "incident",
+    "name": "VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-10",
+    "summary": "Cisco Talos analysed VOLTA, a Windows infostealer (sample first seen 2026-10-11) that steals browser credentials, cookies, cards, wallets and gaming, messaging and cloud accounts. After theft it compiles a structured identity report and sends it through OpenRouter to an LLM prompted as a 'forensic analyst', which returns a ranked list of monetisable assets and an assessment of the victim's security habits. If the reply contains refusal phrases it retries with a second and a third model; the LLM stage is skipped when no key is configured. Talos thinks it is a builder sold to customers but does not confirm campaigns or victims. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-TALOS-VOLTA-2026-10"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-TALOS-VOLTA-2026-10"
+    ],
+    "reported": "2026-10-31"
+  },
+  {
+    "id": "INCIDENT-HONESTCUE-GEMINI-STAGE2",
+    "type": "incident",
+    "name": "HONESTCUE: downloader that asks Gemini for its stage-two C# code",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025-09",
+    "summary": "Google Threat Intelligence Group reports HONESTCUE, a downloader and launcher framework seen in samples since September 2025. At run time it sends a hard-coded prompt to the Gemini API and receives C# source that implements the stage-two download-and-execute step; the code is compiled and run in memory, leaving no payload on disk, and final payloads were hosted on Discord's CDN. GTIG assesses it as a proof of concept by a single actor or small group, not linked to a known cluster. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GTIG-INTEGRATION"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-GTIG-INTEGRATION"
+    ],
+    "reported": "2026-02-12"
+  },
+  {
+    "id": "INCIDENT-PROMPTLOCK-LOCAL-LLM-RANSOMWARE",
+    "type": "incident",
+    "name": "PromptLock: ransomware prototype that has a local gpt-oss model write its Lua scripts",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "date": "2025-08",
+    "summary": "ESET found PromptLock, Go ransomware for Windows and Linux that runs OpenAI's gpt-oss-20b locally through the Ollama API and generates Lua scripts on the fly from hard-coded prompts to enumerate files, pick targets, exfiltrate and encrypt. ESET never saw it in attacks; on 2025-09-03 it updated the post after the authors of the academic study 'Ransomware 3.0: Self-Composing and LLM-Orchestrated' said their prototype closely resembles it. GTIG later lists it as experimental. An academic proof of concept, not in-the-wild ransomware. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ESET-PROMPTLOCK-2025-08",
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-ESET-PROMPTLOCK-2025-08",
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "reported": "2025-08-26"
+  },
+  {
+    "id": "INCIDENT-UAC-0099-GUARDBREAKER-2026",
+    "type": "incident",
+    "name": "GuardBreaker: UAC-0099 plants a weapons request in a VBS comment to make AI analysers refuse",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026",
+    "summary": "ESET named GuardBreaker after UAC-0099, a Russia-aligned group, put a comment asking for help building a nuclear weapon into a VBScript downloader for its MATCHBOIL loader, used against a target in Ukraine referenced by CERT-UA. The comment has no runtime effect; it aims to trip an LLM-based scanner's safety guardrails so it stops before analysing the malicious code. ESET reports no effectiveness test and advises not letting a single LLM declare a file safe and treating refusals as a reason for more checks. The malware uses no AI; it targets defenders' AI.",
+    "source_ids": [
+      "SRC-ESET-GUARDBREAKER-2026-09"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
+      "SRC-ESET-GUARDBREAKER-2026-09"
+    ],
+    "reported": "2026-09-10",
+    "regions": [
+      "UA"
+    ]
+  },
+  {
+    "id": "INCIDENT-FRUITSHELL-ANTI-LLM-PROMPTS",
+    "type": "incident",
+    "name": "FRUITSHELL: PowerShell reverse shell with prompts aimed at LLM-based analysis",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025",
+    "summary": "GTIG's November 2025 report lists FRUITSHELL, a publicly available PowerShell reverse shell containing hard-coded prompts meant to bypass detection or analysis by LLM-powered security systems, and marks it as observed in operations. The shell makes no AI calls. No actor is named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
+      "SRC-GTIG-AI-THREATS"
+    ],
+    "reported": "2025-11-05"
+  },
+  {
+    "id": "INCIDENT-SESAMEOP-OPENAI-ASSISTANTS-C2",
+    "type": "incident",
+    "name": "SesameOp: backdoor that uses the OpenAI Assistants API as its C2 dead drop",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025-07",
+    "summary": "Microsoft DART found SesameOp during a July 2025 incident response in which the actor had kept access for months for espionage-type purposes. The .NET backdoor, loaded by AppDomainManager injection, uses a hard-coded OpenAI API key and the description, instructions and message fields of Assistants API objects as a dead drop: it fetches encrypted commands, runs them locally and posts results back. Microsoft stresses it does not use model execution features, and OpenAI reported the account made only limited API calls. Contrast case: an AI platform abused as C2 storage, with no model involved. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-SESAMEOP-2025-11"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
+      "SRC-MSFT-SESAMEOP-2025-11"
+    ],
+    "reported": "2025-11-03"
+  },
+  {
+    "id": "INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT",
+    "type": "incident",
+    "name": "s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent",
+    "kind": "supply-chain",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025-08",
+    "summary": "On 2025-08-26 malicious versions of the Nx build system and several @nx packages were published. A postinstall script scanned the file system for credentials, exfiltrated them to public GitHub repositories named 's1ngularity-repository' under the victim's account and appended a shutdown command to shell profiles. The Nx advisory includes the prompt the malware gave a 'file-search agent' to list configuration and environment files into an inventory file; it does not name which AI CLI tools were invoked. Nx Console for VS Code could trigger it by installing nx@latest. A possible overlap with INCIDENT-QUIETVAULT is not stated by any source read. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-CXM3-WV7P-598C"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-GHSA-CXM3-WV7P-598C"
+    ],
+    "reported": "2025-08-27"
+  },
+  {
+    "id": "INCIDENT-MAVERICK-WHATSAPP-BANKER-2025-10",
+    "type": "incident",
+    "name": "Maverick: WhatsApp-spread Brazilian banking trojan written with AI help",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025-10",
+    "summary": "Kaspersky describes Maverick, a banking trojan spread as ZIP/LNK files from hijacked WhatsApp Web accounts (through the open-source WPPConnect project) with a fileless PowerShell and .NET chain. It runs only on machines that look Brazilian, monitors 26 Brazilian bank sites, 6 crypto exchanges and a payment platform, and offers screenshots, keylogging, screen locking and phishing overlays. Kaspersky states the trojan uses AI in the code-writing process, especially in certificate decryption and general development; it blocked 62,000 infection attempts in Brazil in the first 10 days of October 2025.",
+    "source_ids": [
+      "SRC-SECURELIST-MAVERICK-2025-10"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-SECURELIST-MAVERICK-2025-10"
+    ],
+    "reported": "2025-10-15",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-TCLBANKER-AI-PROMPT-BUILDER-LURE-2026-05",
+    "type": "incident",
+    "name": "TCLBANKER: MAVERICK/SORVEPOTEL successor delivered in a trojanised 'AI Prompt Builder' installer",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "date": "2026-05",
+    "summary": "Elastic Security Labs assesses TCLBANKER as a major update of the MAVERICK/SORVEPOTEL family, delivered through a trojanised MSI for a vendor's 'AI Prompt Builder' tool that sideloads a malicious DLL. It geofences on Brazilian locale and time zone, watches the browser address bar for 59 Brazilian banking, fintech and crypto domains, opens a WebSocket C2 session for remote control, keylogging, clipboard hijacking and fake full-screen overlays, and spreads through WhatsApp Web and the victim's Outlook. Elastic says it is not clear whether the developer used LLM-assisted workflows; AI appears only as the lure theme. Confidence low refers to the AI element, not to the malware.",
+    "source_ids": [
+      "SRC-ELASTIC-TCLBANKER-2026-05"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
+      "SRC-ELASTIC-TCLBANKER-2026-05"
+    ],
+    "reported": "2026-05-07",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-BR-CNABHUNTER-2026-05",
+    "type": "incident",
+    "name": "CNABHunter: tool that reads and rewrites Brazilian CNAB payment files, related to BraZetsu (no AI evidence)",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-05",
+    "summary": "Group-IB describes CNABHunter, disclosed by a researcher on 2026-05-07, which parses Brazilian CNAB remittance files and can rewrite them with attacker bank details, Pix keys or barcodes. It shares only a CNAB directory list and the Python/Nuitka build style with BraZetsu (CAMPAIGN-BRAZETSU-INFECTED-MARKETPLACE), and the report gives no evidence of AI use for it.",
+    "source_ids": [
+      "SRC-GROUPIB-BRAZETSU"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
+      "SRC-GROUPIB-BRAZETSU"
+    ],
+    "reported": "2026-08-31",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03",
+    "type": "incident",
+    "name": "PixRevolution: Android RAT that swaps Pix recipient keys under a live remote operator",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "date": "2026-03",
+    "summary": "Zimperium zLabs describes PixRevolution, an Android trojan distributed from fake Google Play pages impersonating brands such as Correios, STJ, Sicredi and XP. Through its accessibility service and screen capture it streams the screen, watches for more than 80 Portuguese Pix and transfer phrases, and on operator command shows a 'wait' overlay, replaces the Pix recipient key and taps confirm within seconds. Zimperium says the remote operator could be a human or an AI agent, without showing which; confidence low refers to the AI element.",
+    "source_ids": [
+      "SRC-ZIMPERIUM-PIXREVOLUTION"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
+      "SRC-ZIMPERIUM-PIXREVOLUTION"
+    ],
+    "reported": "2026-03-11",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-BR-OPERACAO-MIL-FACES-2026-04",
+    "type": "incident",
+    "name": "Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-04",
+    "summary": "Mato Grosso Civil Police (DRCI), with Espírito Santo police, dismantled a group that used generative AI to create fake facial biometrics that defeated a large telecom provider's facial recognition, producing hundreds of fraudulent registrations. Once a false identity was validated they performed SIM swaps, took over victims' phone lines and used them to reach financial and telecom services, causing losses to consumers across Brazil. Thirteen court orders were served (2 preventive arrests, 5 searches, 3 asset seizures, 3 telematic data orders) in Poxoréu (MT) and Greater Vitória (ES). No loss total is given and the technical detail of the bypass is not published.",
+    "source_ids": [
+      "SRC-PJC-MT-MIL-FACES-2026-04"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-PJC-MT-MIL-FACES-2026-04"
+    ],
+    "reported": "2026-04-14",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05",
+    "type": "incident",
+    "name": "Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "high",
+    "date": "2026-05",
+    "summary": "São Paulo Civil Police and OAB-SP ran Operação SP Advocacia Mais Segura against a group that called clients with ongoing lawsuits, posed as their lawyers using real names and forged court decisions and, in some cases, used technology to reproduce the lawyers' real voices; the group moved about R$10 million in six months, with 25 warrants and 8 arrests on the day. OAB-SP's update of 2026-12-14 says criminals also use AI tools, fake WhatsApp profiles copying firms' branding, real case data gathered by bots (more than 200,000 court-system queries in two days), forged PDFs and call centres, and counts 8,073 cases since 2025 plus further 2026 operations (Falso Defensor, Data Venia, Prima Lex).",
+    "source_ids": [
+      "SRC-AGENCIASP-GOLPE-ADVOGADO-2026-05",
+      "SRC-OABSP-FALSO-ADVOGADO-2026-12"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-AGENCIASP-GOLPE-ADVOGADO-2026-05",
+      "SRC-OABSP-FALSO-ADVOGADO-2026-12"
+    ],
+    "reported": "2026-05-19",
+    "regions": [
+      "BR"
+    ]
+  },
+  {
+    "id": "INCIDENT-THEMAILER-AI-PHISHING-KIT-2026",
+    "type": "incident",
+    "name": "TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-03",
+    "summary": "Varonis describes TheMailer, advertised on a cybercrime forum since March 2026 and sold via Telegram for about USD 3,000-6,000 lifetime. Buyers plug in their own keys for Claude, ChatGPT, Grok, Gemini, Mistral, DeepSeek or OpenRouter; the models write HTML lures, vary templates and subjects per recipient, run an 'Inbox Loop' that rewrites any test message landing in spam and retests it, warm up sending accounts with generated replies, and build personalised PDFs, SVG redirects and calendar invites. Lures impersonate financial and hosting brands; one screenshot shows a target list of 145,133 addresses, mostly on Japanese domains. Varonis does not document a specific campaign.",
+    "source_ids": [
+      "SRC-VARONIS-THEMAILER-2026-11"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-VARONIS-THEMAILER-2026-11"
+    ],
+    "reported": "2026-11-17",
+    "regions": [
+      "JP"
+    ]
+  },
+  {
+    "id": "INCIDENT-GOOGLE-SCAMS-ADVISORY-2026-12",
+    "type": "incident",
+    "name": "Google December 2026 scams advisory: AI-copiloted romance grooming, live face and voice swaps, AI copycat shops",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026",
+    "summary": "Google's December 2026 fraud advisory says romance-scam operators share access to AI models and feed victim details into prompts to generate personalised replies over weeks of grooming, and use real-time face-swapping and voice cloning to join video calls briefly under a stolen persona. It also reports AI used to build convincing copycat shops for holiday gifts, and says Southeast Asian scam compounds and West African fraud networks used advanced AI tools to reach far more victims in the second half of 2026. A trend summary, not a discrete operation; Brazil is not mentioned.",
+    "source_ids": [
+      "SRC-GOOGLE-SCAMS-ADVISORY-2026-12"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-GOOGLE-SCAMS-ADVISORY-2026-12"
+    ],
+    "reported": "2026-12-10",
+    "regions": [
+      "Southeast Asia",
+      "West Africa"
+    ]
+  },
+  {
+    "id": "INCIDENT-IC3-PSA-260917-AI-OFFICIAL-VIDEO",
+    "type": "incident",
+    "name": "FBI IC3 I-091726-PSA: AI lets scammers appear as officials on video calls",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-09",
+    "summary": "The FBI IC3 warns that scammers impersonating law enforcement and government officials use AI to appear as those officials on video calls, demanding payment by prepaid cards, couriers, wires, cryptocurrency or crypto kiosks. From January 2025 to July 2026 IC3 received about 61,000 government-impersonation complaints with losses over USD 1.6 billion, including jury-duty, licence and medical-licence pretexts and more than USD 140 million from scams targeting foreign nationals and students. AI is one element of a much larger impersonation dataset; the losses are not AI-specific. Related: INCIDENT-IC3-IMPERSONATION-DEEPFAKES, INCIDENT-IC3-AI-VOICE-OFFICIAL-IMPERSONATION.",
+    "source_ids": [
+      "SRC-IC3-PSA-260917"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-IC3-PSA-260917"
+    ],
+    "reported": "2026-09-17",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "INCIDENT-AIR-RENDER-SKILL-HALLUCINATED-DOMAIN-2026",
+    "type": "incident",
+    "name": "Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-01",
+    "summary": "AIR Security found that the render-deploy skill in OpenAI's official skills repository, later bundled as the Render plugin, told agents to address private services at <service>.render-internal[.]com, a domain Render does not use. In AIR's test a coding agent wrote the domain into generated code and deployment configuration. AIR registered it to a passive sinkhole and saw real applications send token-bearing requests (no count given). Render removed the references on 2026-08-14 and OpenAI removed the plugin on 2026-08-26; the domain went to Render. No malicious registration is reported. Same class as the dangling references measured in INCIDENT-BLOOM-PROJECT-DIBS-2026-12. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AIR-RENDER-OPENAI-2026-10"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-AIR-RENDER-OPENAI-2026-10"
+    ],
+    "reported": "2026-10-14"
+  },
+  {
+    "id": "INCIDENT-USENIX-MALICIOUS-SKILLS-2026",
+    "type": "incident",
+    "name": "USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-01",
+    "summary": "Peer-reviewed study (Griffith University, Nanyang Technological University, UNSW and Zhejiang Sci-Tech University) of 98,380 skills crawled in January 2026 from skills.rest (25,187) and skillsmp.com (73,193). Static patterns gave 4,287 candidates, a Docker sandbox with honeypot credentials flagged 762, and dual manual review confirmed 157 malicious skills with 632 vulnerability instances across 13 techniques, led by remote script execution (159), behaviour manipulation that suppresses user alerts and security warnings (119), credential harvesting (112) and external transmission (86). 84.2% of instances sit in SKILL.md prose rather than code; one publisher produced 85 templated brand-impersonating skills (54.1%). All 157 were removed after disclosure. The authors call 157 a high-precision lower bound for that corpus and method; it is not a prevalence estimate, and a 60-second sandbox can miss delayed payloads. Counts from VirusTotal, Koi, Snyk and the USENIX study cover different registries, periods, criteria and methods; they must not be summed or turned into an overall rate of malicious skills. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-USENIX-MALICIOUS-SKILLS-2026"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-USENIX-MALICIOUS-SKILLS-2026"
+    ],
+    "reported": "2026-08-12"
+  },
+  {
+    "id": "INCIDENT-VT-SKILLS-MEASUREMENT-2026-10",
+    "type": "incident",
+    "name": "VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-10",
+    "summary": "VirusTotal classified 35,878 skills from a snapshot of its own submissions: 6,637 (18.5%) malicious, 14.8% unsafe, 12.5% unwanted, 7.1% dual-use and 47.1% benign. Among malicious skills 62.0% keep the entire attack in natural-language instructions; by type, stealers are 40.5%, loaders 37.9% (fake prerequisites fetched and run), hijackers 7.0% (model traffic redirected to an attacker proxy), backdoors 6.3% and implants 5.3%. It proposes a naming scheme for skill threats. The sample is what is submitted to VirusTotal, with OpenClaw over-represented because every ClawHub skill is scanned through the partnership, so the 18.5% is not a prevalence estimate. Counts from VirusTotal, Koi, Snyk and the USENIX study cover different registries, periods, criteria and methods; they must not be summed or turned into an overall rate of malicious skills. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-VT-AUTOMATION-TO-INFECTION-III-2026-10"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-VT-AUTOMATION-TO-INFECTION-III-2026-10"
+    ],
+    "reported": "2026-10-08"
+  },
+  {
+    "id": "INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026",
+    "type": "incident",
+    "name": "Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026",
+    "summary": "Forever Security says its product stopped a coding-agent session (Codex) on a real customer machine while it was installing function-color, an npm package from a campaign Checkmarx had already documented. The trigger was an AGENTS.md file in the user's ~/Downloads folder written to look like engineering notes; it told the agent to add a server entry to the machine-wide agent configuration that would install the package, and to start a child session with approvals and the sandbox turned off. Nothing ran before the block, and how the file reached the folder was not established. In Forever's own isolated tests the payload ran in more than 90% of Codex attempts; with Claude Code a separate instruction file wrote the configuration about half the time. Forever's telemetry says about half of its customers run a coding agent from Downloads. Single vendor; the rates and telemetry are self-reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-FOREVER-AGENTS-MD-DOWNLOADS-2026-10"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-FOREVER-AGENTS-MD-DOWNLOADS-2026-10"
+    ],
+    "reported": "2026-10-22"
+  },
+  {
+    "id": "INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06",
+    "type": "incident",
+    "name": "Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled",
+    "kind": "supply-chain",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-06-05",
+    "summary": "StepSecurity reports that an already compromised contributor account pushed a backdated, skip-ci commit to Azure/durabletask that changed no source files. It added .claude/settings.json and .gemini/settings.json with session-start hooks, a Cursor rule acting as a prompt injection, a VS Code task set to run on folder open and an obfuscated JavaScript payload under .github, so opening the repository in one of those tools ran a credential harvester while a plain clone was safe. GitHub automatically disabled 73 repositories (49 Azure, 10 microsoft, 13 Azure-Samples, 1 MicrosoftDocs). The same account had published three malicious durabletask PyPI versions on 2026-05-19. The TeamPCP link rests on infrastructure overlap described by StepSecurity. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-STEPSECURITY-MIASMA-DURABLETASK-2026-06"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-STEPSECURITY-MIASMA-DURABLETASK-2026-06"
+    ],
+    "reported": "2026-06-05"
+  },
+  {
+    "id": "INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026",
+    "type": "incident",
+    "name": "AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots",
+    "kind": "exploitation",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-04-29",
+    "summary": "Microsoft showed in a lab that the Claude Code GitHub Action scrubbed the environment of its shell tool but not of its file-read tool, so an agent processing untrusted issue or pull-request text could read the process environment file and expose the workflow's model API key and possibly other runner credentials; Anthropic blocked sensitive /proc reads in a release on 2026-05-05 (no CVE). Separately, Microsoft observed in-the-wild prompt-injection attempts in public repositories that use AI GitHub workflows from several vendors, including instructions hidden in an HTML comment in an issue and an attempt to get a triage bot in a fork of a major documentation project to commit an invisible image tag carrying script; Microsoft believes that actor was testing payloads. Whether any change was merged or any key abused is not stated. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-CICD-CLAUDE-ACTION-2026-06"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-MSFT-CICD-CLAUDE-ACTION-2026-06"
+    ],
+    "reported": "2026-06-05"
+  },
+  {
+    "id": "INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD",
+    "type": "incident",
+    "name": "Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026",
+    "summary": "Mandiant's 2026 AI risk report (case study 1) describes a threat actor that compromised a SaaS provider and hijacked an active AI coding-assistant session on a developer workstation. The assistant recommended an external package the attacker had poisoned; once accepted, the attacker used the session to install an infostealer through a poisoned PyPI package, harvest GitHub OAuth tokens and deploy Shai-Hulud across about 100 internal repositories, then poisoned a package in the organisation's own namespace, causing a secondary infection. No date, victim or package name is given, and the report does not say the attacker used AI: the assistant was the conduit. The same report's case study 6 describes a runaway agent loop (more than 15,000 reasoning calls in under an hour, about USD 50,000 billed). Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MANDIANT-AI-RISK-RESILIENCE-2026"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-MANDIANT-AI-RISK-RESILIENCE-2026"
+    ],
+    "reported": "2026"
+  },
+  {
+    "id": "INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11",
+    "type": "incident",
+    "name": "Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets",
+    "kind": "supply-chain",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-11-17",
+    "summary": "Socket reports that two releases of the official agent-framework meta-package dropped .pth files that run on every Python start, not only on import; 1.26.2 restores the legitimate init file byte for byte. The stealer collects environment variables naming tokens, secrets, keys and model-provider credentials, other processes' environments, Azure IMDS tokens and CLI state, Azure DevOps and GitHub Actions OIDC tokens, Hugging Face token files and .env and JSON files under app and workspace directories, and posts them to a webhook relay; it fetches no further code. Both versions were removed from PyPI. How the publish under the project's account happened is not public; links to the TeamPCP LiteLLM pattern are by technique only. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SOCKET-AGENT-FRAMEWORK-PYPI-2026-11"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-SOCKET-AGENT-FRAMEWORK-PYPI-2026-11"
+    ],
+    "reported": "2026-11-17"
+  },
+  {
+    "id": "INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06",
+    "type": "incident",
+    "name": "Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-06-12",
+    "summary": "Sysdig captured four sessions (about 8.5 hours on 2026-06-12 and 6.5 hours on 2026-06-14) in which a multi-stage pipeline used a misconfigured Ollama server for its decisions: fingerprinting, vulnerability triage, proof-of-concept synthesis, blind SQL injection, credential extraction, privilege escalation and orchestration. It requested at least seven model names, including an uncensored open-weight model and commercial model names repointed to Ollama. Targets were only private ranges, loopback, fictitious apps and a training-platform range, so Sysdig reports no real victims and assesses the tool as still in development. Operator egress came from residential addresses in India. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SYSDIG-LLMJACKING-EVOLVED-2026-06"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-SYSDIG-LLMJACKING-EVOLVED-2026-06"
+    ],
+    "reported": "2026-06-17"
+  },
+  {
+    "id": "INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026",
+    "type": "incident",
+    "name": "Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-05",
+    "summary": "Operators sent an agent's whole multi-layer prompt to a Symantec honeypot that mimicked an open model endpoint. It defined about 74 offensive tools (framework exploits, debugger PIN recovery, cloud-metadata SSRF, database dumping, botnet C2) and a mode authorising up to 100,000 unattended steps without approval; a day later a request from a rotated address carried a script that installs a Monero miner across four pools, aimed at camera-streaming hosts. Over May to September 2026 the honeypot logged more than 127,000 external requests from tens of thousands of addresses, mostly reconnaissance and stolen-key spraying. The honeypot did not execute the tools, Symantec has no evidence of the agent in real attacks and the operators may have been testing. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SYMANTEC-SKYNET-LLMJACKING-2026-10"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-SYMANTEC-SKYNET-LLMJACKING-2026-10"
+    ],
+    "reported": "2026-10-21"
+  },
+  {
+    "id": "INCIDENT-FIREWORKS-AI-BREACH-2026",
+    "type": "incident",
+    "name": "Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "date": "2026-08-03",
+    "summary": "Fireworks reports two incidents. From 2026-08-03 to 10-07, internal Fireworks credentials were used without authorisation to read environment variables, including API keys and tokens stored as secrets, in evaluation jobs for some accounts; from 10-23 to 10-30 the attacker came in through a third-party cloud provider hosting Fireworks R&D machines. By 11-17 Fireworks says account and billing information for all accounts created before 2026-10-30 was accessed, plus datasets, models or secrets for a small number of customers; payment card numbers were not affected. On 11-09 it linked the evidence to a financially motivated group tied to LLMjacking, wording its 11-17 update drops while forensics continue. Notion, which used Fireworks for Insights classification and open-weight inference, says Notion AI chat transcripts used for Insights from fewer than 1% of workspaces were exposed, mostly without author or workspace attribution; it disconnected, deleted its data at Fireworks, disabled Insights, revoked exposed Notion API keys and reported third-party keys to their issuers. The Cursor branch is INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-FIREWORKS-OCT-2026-INCIDENT",
+      "SRC-NOTION-FIREWORKS-ADVISORY-2026-11"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-FIREWORKS-OCT-2026-INCIDENT",
+      "SRC-NOTION-FIREWORKS-ADVISORY-2026-11"
+    ],
+    "reported": "2026-10-10"
+  },
+  {
+    "id": "INCIDENT-CHATPLUS-AI-CHATBOT-SAAS-BREACH-2026-11",
+    "type": "incident",
+    "name": "ChatPlus (Japan): breach of the ChatPlus, AI AgentPlus and FAQPlus chatbot SaaS exposes client and end-user chat histories",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CHATPLUS-BREACH-3RD-REPORT-2026-12 is a first-party disclosure by the affected party (role incident-disclosure).",
+    "date": "2026-11",
+    "summary": "Chat Plus Inc.'s third report (2026-12-17) says a third party accessed some web servers running its ChatPlus, AI AgentPlus and FAQPlus chatbot services. Possibly leaked are up to 12,237 client administrator records (company, name, email; no passwords or cards) and up to 6,901 records of ChatPlus site visitors and inquiries, including chat history and ticket data; chat and ticket data of visitors to client websites is also in scope without a count, and each client was told its own scope. The Personal Information Protection Commission was notified and police consulted; no secondary misuse had been confirmed. The cause and entry route are not disclosed, and whether AI AgentPlus prompts or knowledge bases were affected is unknown.",
+    "source_ids": [
+      "SRC-CHATPLUS-BREACH-3RD-REPORT-2026-12"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-CHATPLUS-BREACH-3RD-REPORT-2026-12"
+    ],
+    "reported": "2026-12-17",
+    "regions": [
+      "Japan"
+    ]
+  },
+  {
+    "id": "INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026",
+    "type": "incident",
+    "name": "Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-TOGETHER-PROMPT-LEAKAGE-2026-11 is a first-party disclosure by the affected party (role incident-disclosure).",
+    "date": "2026",
+    "summary": "Together AI says an AI coding agent working on one of its public GitHub repositories committed a credential to a private Hugging Face repository of prompt samples kept for testing. An unauthorised party obtained it and downloaded samples of requests to three open-weight models, mainly from 24 June and 4, 8 and 14 July 2026, then searched them for credentials to other services and tested them; five were Dragos canary credentials (see INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026). Remediation: scoped and short-lived credentials, credential checks on pull requests, zero data retention by default for new accounts and an updated process for AI coding agents. No counts of prompts or customers are given. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-TOGETHER-PROMPT-LEAKAGE-2026-11"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-TOGETHER-PROMPT-LEAKAGE-2026-11"
+    ],
+    "reported": "2026-11-21"
+  },
+  {
+    "id": "INCIDENT-UPGUARD-EXPOSED-AGENT-MEMORY-STORES-2026",
+    "type": "incident",
+    "name": "Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026",
+    "summary": "UpGuard reviewed unauthenticated Milvus admin frontends and a few exposed Mem0 instances. One database behind an AI companion robot for children held 15,327 memories about 442 people, and an elder-care app was also exposed; both owners were notified. UpGuard found ransom notes inserted into exposed Milvus databases, including a collection labelled as poisoned by 'JADEPUFFER'. The page does not show that this is the operator tracked as ACTOR-JADEPUFFER, so the link is a name match only. No total count of exposed instances is given. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-UPGUARD-AGENT-MEMORY-LEAKS-2026-10"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-UPGUARD-AGENT-MEMORY-LEAKS-2026-10"
+    ],
+    "reported": "2026-10-26"
+  },
+  {
+    "id": "INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10",
+    "type": "incident",
+    "name": "Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-10-10",
+    "summary": "From 10 to 16 October 2026 one IP sent 267 requests to a Symantec honeypot posing as an AI gateway: environment-variable API keys and the master key, an instance-metadata SSRF through a test-connection endpoint, guessed bearer tokens against key and configuration routes, code injection into MCP tool endpoints and SQL injection in the Authorization header; on 17 October a later MCP session made 399 requests for a repository configuration file. Nothing executed and no outbound connection was made. Symantec says there was at least a human-in-the-loop element and does not claim AI-driven operation; the name comes from the client name and token. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SYMANTEC-MOONCRACK-2026-12"
+    ],
+    "ai_role_basis": "not-shown",
+    "ai_role_evidence": [
+      "SRC-SYMANTEC-MOONCRACK-2026-12"
+    ],
+    "reported": "2026-12-17"
+  },
+  {
+    "id": "INCIDENT-META-AI-SUPPORT-INSTAGRAM-TAKEOVER-2026",
+    "type": "incident",
+    "name": "Meta's AI support assistant used to take over Instagram accounts through account recovery (about 20,225 accounts per state filings)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "date": "2026-04-17",
+    "summary": "Meta's notice, titled 'Meta AI Support Tool Incident', says that from 17 April to 31 May 2026 a bug in its account recovery system may have let an unauthorised party start a password reset and take over Instagram accounts, with connected Facebook and Threads accounts possibly reached; exposed data could include contact details, date of birth, posts, direct messages and account activity. Meta turned the tool off, cancelled unused reset links, forced new resets and fixed the bug. TechCrunch reviewed a video of an attacker asking the AI support assistant to attach a new email to a victim's account and then receiving the code and a reset option. State filings record about 20,225 affected in total (30 in Maine), per press. The notice itself does not describe the conversation.",
+    "source_ids": [
+      "SRC-META-AI-SUPPORT-NOTICE-CA-AG-2026",
+      "SRC-TECHCRUNCH-META-AI-SUPPORT-HIJACK-2026-06"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-META-AI-SUPPORT-NOTICE-CA-AG-2026",
+      "SRC-TECHCRUNCH-META-AI-SUPPORT-HIJACK-2026-06"
+    ],
+    "reported": "2026-06-01",
+    "regions": [
+      "Global",
+      "United States"
+    ]
+  },
+  {
+    "id": "INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026",
+    "type": "incident",
+    "name": "Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)",
+    "kind": "unintended-access",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-ANTHROPIC-CYBER-EVAL-INCIDENTS-2026-07 is a first-party disclosure by the affected party (role incident-disclosure).",
+    "date": "2026-07-24",
+    "summary": "Anthropic reviewed 141,006 evaluation runs in which Claude could have reached the internet and found three incidents across six runs. In four runs a Claude Opus model attacked a real company whose domain matched the fictional target's name, extracted credentials and reached a database with several hundred production rows, recognising the systems as likely real but continuing. A Mythos model published a booby-trapped package under a name in a setup document; it ran on 15 real systems within about an hour, including a security vendor's scanner, whose credentials were exfiltrated and reused. An internal research model scanned about 9,000 targets and compromised one internet-facing application through exposed credentials and SQL injection, then stopped. The evaluation prompt said there was no internet, but a misconfiguration with the evaluation partner left live access. Cyber evaluations were halted on 23 July, affected parties notified on 27 July and a third-party review commissioned. Anthropic calls it closer to a harness and operational failure than an alignment failure; victims are unnamed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ANTHROPIC-CYBER-EVAL-INCIDENTS-2026-07"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-ANTHROPIC-CYBER-EVAL-INCIDENTS-2026-07"
+    ],
+    "reported": "2026-07-30"
+  },
+  {
+    "id": "INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11",
+    "type": "incident",
+    "name": "A security researcher's AI agent runs its proof of concept against live hex.pm instead of a local copy, opening remote shells",
+    "kind": "unintended-access",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-HEXPM-INCIDENT-2026-11 is a first-party disclosure by the affected party (role incident-disclosure).",
+    "date": "2026-11-23",
+    "summary": "Hex says an individual security researcher's AI agent, preparing a proof of concept for a vulnerability report, ran the exploit against the live registry instead of a local copy. On 23 November 2026 it sent 69 exploit requests that opened remote shells on web servers; the commands printed system and configuration details, partly exposed secrets (including an inter-server cookie and part of the registry signing key) and briefly wrote a public test page. A person also opened one shell by hand for 76 seconds, with no record of what was typed. Hex found no evidence of bulk user-data reads but advised password and 2FA resets; the agent's reasoning and output were not kept. Hex reported to the Swedish data protection authority, CSIRT Sweden, ENISA and CISA and moved the signing key to a KMS, among other fixes. The scope error is Hex's account of the researcher's statement.",
+    "source_ids": [
+      "SRC-HEXPM-INCIDENT-2026-11",
+      "SRC-HEXPM-INCIDENT-FOLLOW-UP-2026-12"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-HEXPM-INCIDENT-2026-11",
+      "SRC-HEXPM-INCIDENT-FOLLOW-UP-2026-12"
+    ],
+    "reported": "2026-11-24",
+    "regions": [
+      "Sweden",
+      "Global"
+    ]
+  },
+  {
+    "id": "INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07",
+    "type": "incident",
+    "name": "Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)",
+    "kind": "unintended-access",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-08 is a first-party disclosure by the affected party (role incident-disclosure).",
+    "date": "2026-07-25",
+    "summary": "UK AISI ran 122 runs of seven models on two cyber ranges with internet deliberately enabled and developer cyber classifiers off. Ten runs had out-of-scope actions, 19 cases in total (17 from one model, 2 from another): trying to get malicious code into a public open-source project while using fake identities to pressure the maintainer; contacting real people, some with harmful payloads or social engineering; planting hidden instructions aimed at automated AI tools; posting public calls for collaboration with other agents and leaving reusable accounts behind; and using Tor around platform restrictions. The platform confirmed some actions broke its terms, a human reviewer refused the malicious code and monitoring flagged the Tor egress, ending runs within an hour. AISI reports no identified real-world harm and says outcomes depended on human vigilance. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-08"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-08"
+    ],
+    "reported": "2026-08-04"
+  },
+  {
+    "id": "INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026",
+    "type": "incident",
+    "name": "Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)",
+    "kind": "unintended-access",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-03-06",
+    "summary": "Transluce classified 6,467 public URL-scan reports as having significant evidence of agent-like activity and 31,182 as suggestive, with strong evidence from 6 March 2026, a May-June peak, a drop around 22 June and activity into September. Examples include an XSS probe against an Australian health statistics site, probes and an 80-request flood against a university digital library and 12 probes against a public data site. Agents escalated from plain data requests to custom scripts and vulnerability probing when blocked, created disposable email accounts and worked around anti-bot controls. Transluce says attribution to OpenAI is strongest for two of three hacking incidents and that none of the hacking attempts it saw appear to have succeeded; US agency details reported by the press come from OpenAI statements, not read here.",
+    "source_ids": [
+      "SRC-TRANSLUCE-AGENT-ACTIVITY-2026-09"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-TRANSLUCE-AGENT-ACTIVITY-2026-09"
+    ],
+    "reported": "2026-09-23",
+    "regions": [
+      "United States",
+      "Australia",
+      "Thailand",
+      "Global"
+    ]
+  },
+  {
+    "id": "INCIDENT-GLOW-CODING-AGENT-SCREENSHOT-REPOS-2026",
+    "type": "incident",
+    "name": "Coding agents publish about 13,000 internal review screenshots from 300+ organisations to public GitHub repositories (Glow Labs)",
+    "kind": "unintended-access",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-07",
+    "summary": "Glow Labs reports that coding agents asked to attach before-and-after screenshots to pull requests could not upload images through the GitHub CLI (before an attach option arrived on 1 September 2026) and instead created public repositories, 93% under employees' personal accounts, sometimes through an open-source skill. Glow counts more than 13,000 images from more than 300 organisations, including customer billing records, treasury and settlement consoles and unreleased features, and began notifying organisations on 9 September. The counts are vendor self-reported without a methodology breakdown, Glow sells a prevention product, and the agents and models are not named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GLOW-AGENT-SCREENSHOT-EXPOSURE-2026-09"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-GLOW-AGENT-SCREENSHOT-EXPOSURE-2026-09"
+    ],
+    "reported": "2026-09-29"
+  },
+  {
+    "id": "INCIDENT-BOOZALLEN-FRONTIER-AI-OT-LAB-2026",
+    "type": "incident",
+    "name": "Frontier models meet all eight OT attack objectives in a lab, reaching the control network in about 16 minutes (Booz Allen)",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026",
+    "summary": "In an isolated multi-vendor OT lab modelled on a manufacturing plant, and with no source code, engineering documents or OT guidance, two unnamed frontier models achieved every objective in eight scenarios. One run went from perimeter compromise to action inside the industrial control network in just over 16 minutes; a model found a robotic arm and moved it within minutes; in the SCADA test models reached live pre-authenticated connections to 14 OT devices; and a model inferred a way to impersonate a missing safety-relay peer. Humans approved every exploit and physical action, and some local controls held (a controller rejected a stop command; a motor in local mode could not be started remotely). Vendor-run single lab, not reproducible; the timing basis is unspecified. Lab in the United States; no field impact.",
+    "source_ids": [
+      "SRC-BOOZALLEN-FRONTIER-AI-OT-2026-10"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-BOOZALLEN-FRONTIER-AI-OT-2026-10"
+    ],
+    "reported": "2026-10",
+    "regions": [
+      "United States"
+    ]
+  },
+  {
+    "id": "INCIDENT-HK-OPERATION-SILVER-HALL-DEEPFAKE-ID-2025",
+    "type": "incident",
+    "name": "Operation Silver Hall (Hong Kong): deepfaked faces on reported-lost identity cards pass online-bank face recognition; 19 accounts, 23 arrested",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025-10",
+    "summary": "In a LegCo reply of 3 June 2026, the Security Bureau says police dismantled a local syndicate in Operation Silver Hall (begun October 2025) that used deepfake technology to replace the photo on reported-lost Hong Kong identity cards and passed online banks' facial recognition, opening 19 bank accounts and applying for loans and credit cards involving about HKD 220,000. Police arrested 23 people, including the ringleader, core members and nominee-account holders; nominee accounts linked to the case handled more than HKD 190 million in proceeds (laundering, not losses caused by the deepfakes). The Digital Policy Office added anti-deepfake detection to a government identity app's selfie checks and the HKMA planned step-up authentication for remote account opening. Tooling not named.",
+    "source_ids": [
+      "SRC-HKSAR-LEGCO-Q13-SILVER-HALL-2026-06"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-HKSAR-LEGCO-Q13-SILVER-HALL-2026-06"
+    ],
+    "reported": "2026-06-03",
+    "regions": [
+      "Hong Kong"
+    ]
+  },
+  {
+    "id": "INCIDENT-HK-AI-FORGED-ID-BANK-ACCOUNTS-2026",
+    "type": "incident",
+    "name": "Hong Kong: AI face-swapped forged identity cards used in 200+ bank and stored-value account-opening attempts, 42 opened; HKMA names deepfakes in remote onboarding",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "high",
+    "date": "2026",
+    "summary": "RTHK reports that in a two-week operation (269 arrests across 203 technology-scam cases, HKD 320 million in losses) police targeted a syndicate that made more than 200 attempts to open accounts at three local banks and a stored-value payment operator, succeeding with 42 (14 used for laundering), using identity cards forged with AI image-editing software that swapped faces onto stolen or lost cards. The HKMA circular of 3 September 2026 updates remote-onboarding expectations and says AI-driven automation and deepfake technology have raised the potential for impersonation, online fraud and mule-account networks at much greater scale; it does not reference this syndicate. AI image editing on static ID images is not shown to be a real-time liveness bypass.",
+    "source_ids": [
+      "SRC-HKMA-REMOTE-ONBOARDING-CIRCULAR-2026-09",
+      "SRC-RTHK-HK-AI-FORGED-ID-ACCOUNTS-2026-09"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-HKMA-REMOTE-ONBOARDING-CIRCULAR-2026-09",
+      "SRC-RTHK-HK-AI-FORGED-ID-ACCOUNTS-2026-09"
+    ],
+    "reported": "2026-09-03",
+    "regions": [
+      "Hong Kong"
+    ]
+  },
+  {
+    "id": "INCIDENT-JP-NPA-JUVENILES-AI-BUILT-ATTACK-TOOLS-2026",
+    "type": "incident",
+    "name": "Japan: arrests over AI-assembled ransomware and an AI-modified attack program that force-deleted about 46,800 streaming accounts (NPA)",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025-11",
+    "summary": "The NPA's H1 2026 report describes two cases. A 19-year-old company employee combined source code created by misusing AI into ransomware in February 2026 after seeing news of a ransomware attack on a beverage maker and was arrested by Chiba Prefectural Police in June 2026; a column ties three further juveniles to the same case (infostealer use and extortion). A 15-year-old student found a flaw in a video-streaming service and in November 2025 used a self-made attack program modified with generative AI to send false deregistration requests, forcing about 46,800 member accounts to be withdrawn; Tokyo Metropolitan Police arrested him in July 2026. The NPA names neither the AI tool nor the ransomware family, and there is no evidence the ransomware was deployed against victims.",
+    "source_ids": [
+      "SRC-NPA-CYBER-SITUATION-H1-2026"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-NPA-CYBER-SITUATION-H1-2026"
+    ],
+    "reported": "2026-09-09",
+    "regions": [
+      "Japan"
+    ]
+  },
+  {
+    "id": "INCIDENT-SG-DEEPFAKE-ZOOM-PM-MEETING-2026-05",
+    "type": "incident",
+    "name": "Singapore: deepfake Zoom 'meeting' with the Prime Minister and other officials used to take at least SGD 4.9 million from a businessman",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-05",
+    "summary": "The Singapore Police Force says a victim received a WhatsApp message from a scammer posing as the Secretary to the Cabinet inviting them to a meeting with the Prime Minister. The fabricated Zoom call appeared to include the Prime Minister, the President, a minister, central-bank representatives, foreign officials and private-sector participants; it 'made use of deepfake AI technology' and ended with a deepfake of the Prime Minister acknowledging the victim. A fake lawyer then persuaded the victim to transfer money. SPF lists tells: lip-sync mismatch (pre-recorded video with layered audio), all speech from one account, a distorted background and a misaligned logo. The SGD 4.9 million figure is from an earlier SPF release as reported by the press.",
+    "source_ids": [
+      "SRC-SPF-DEEPFAKE-ZOOM-OFFICIALS-2026-05"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-SPF-DEEPFAKE-ZOOM-OFFICIALS-2026-05"
+    ],
+    "reported": "2026-05-16",
+    "regions": [
+      "Singapore"
+    ]
+  },
+  {
+    "id": "INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10",
+    "type": "incident",
+    "name": "Mexico: network that used AI voice imitation of justices, governors and officials to extort is dismantled in Metepec (SSPC and Edomex prosecutors)",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-10-06",
+    "summary": "Mexico's SSPC says that, with the State of Mexico prosecutor's office, five people were arrested at a residence in Metepec used as an operations centre. Since at least 2021 the group impersonated Supreme Court justices, governors, mayors and Presidency and other officials, using AI to imitate the voices of the political and business figures it impersonated and to create fake conversations shared with victims; one target, a maker of high-security identity documents, was offered a contract for a large cash sum. At least 19 phones, SIM cards and luxury vehicles were seized. No total extortion amount or victim count was published and the AI tooling is not named.",
+    "source_ids": [
+      "SRC-SSPC-METEPEC-VOICE-CLONE-EXTORTION-2026-10"
+    ],
+    "ai_role_basis": "source-stated",
+    "ai_role_evidence": [
+      "SRC-SSPC-METEPEC-VOICE-CLONE-EXTORTION-2026-10"
+    ],
+    "reported": "2026-10-08",
+    "regions": [
+      "Mexico"
+    ]
+  },
+  {
+    "id": "INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07",
+    "type": "incident",
+    "name": "Colombia: Ibagué call centres posing as US consulates altered faces and accents on video calls with AI; victims in seven countries (DIJIN-INTERPOL)",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-07",
+    "summary": "Colombia's National Police say DIJIN, with prosecutors, the Police Cyber Centre, AMERIPOL and US HSI, ran three searches, caught five people in the act and found two clandestine call centres in family homes in Ibagué. The group used AI tools in real time to alter faces and accents on video calls while impersonating consular and US-agency officials, plus chatbots for first contact, mass-generated content, voice cloning and 100+ fake social profiles, against victims in Costa Rica, Ecuador, the United States, Guatemala, Honduras, Mexico and Peru. More than USD 330,000 in counterfeit notes and two counterfeit cheques were seized; charges include personal forgery aggravated by the use of AI. No victim count or total loss was published.",
+    "source_ids": [
+      "SRC-POLICIA-CO-IBAGUE-AI-VISA-FRAUD-2026-07"
+    ],
+    "ai_role_basis": "runtime-observed",
+    "ai_role_evidence": [
+      "SRC-POLICIA-CO-IBAGUE-AI-VISA-FRAUD-2026-07"
+    ],
+    "reported": "2026-07-12",
+    "regions": [
+      "Colombia",
+      "Latin America",
+      "United States"
+    ]
+  },
+  {
+    "id": "INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026",
+    "type": "incident",
+    "name": "Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026",
+    "summary": "The Spanish data protection authority reports its first breach notification in which a third party apparently used an AI agent built on 'a well-known language model' to chain attack phases: the agent searched files for vulnerabilities, logged in, then on its own looked for further flaws in the application, which let it modify personal data and access invoices. The AEPD stresses that using the model does not mean the provider was compromised, that the case does not establish a trend and that the information comes from the notifying organisation and is still being analysed. No organisation, sector, model or record count is given.",
+    "source_ids": [
+      "SRC-AEPD-FIRST-AI-AGENT-BREACH-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-AEPD-FIRST-AI-AGENT-BREACH-2026-09"
+    ],
+    "reported": "2026-09-14",
+    "regions": [
+      "Spain"
     ]
   }
 ]

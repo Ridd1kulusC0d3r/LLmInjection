@@ -5,7 +5,8 @@
     "name": "Unexpected LLM Provider Egress",
     "category": "network",
     "severity": "medium",
-    "status": "specification",
+    "status": "rule-written",
+    "maturity_level": "N1",
     "hypothesis": "A workload with no approved AI dependency contacts an LLM provider or AI gateway.",
     "telemetry": [
       "dns",
@@ -23,7 +24,8 @@
     "name": "Unauthorized Local LLM Runtime",
     "category": "endpoint",
     "severity": "medium",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A local LLM runtime or model-serving process appears on a host outside the approved AI inventory.",
     "telemetry": [
       "process",
@@ -42,6 +44,7 @@
     "category": "agent-runtime",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agent moves from read-only or analysis context into a privileged tool action without the required authorization state.",
     "telemetry": [
       "agent-plan",
@@ -62,6 +65,7 @@
     "category": "rag-memory",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "Trusted RAG content or persistent agent memory changes from an unapproved source or outside the expected ingestion path.",
     "telemetry": [
       "document-provenance",
@@ -81,6 +85,7 @@
     "category": "supply-chain",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A model or serving artifact digest differs from the approved manifest or trusted publisher record.",
     "telemetry": [
       "artifact-digest",
@@ -99,6 +104,7 @@
     "category": "identity",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An AI gateway identity accesses, exports or uses provider credentials outside its normal administrative pattern.",
     "telemetry": [
       "secret-access",
@@ -117,6 +123,7 @@
     "category": "mcp",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An MCP server, identity or advertised capability appears or changes without an approved configuration event.",
     "telemetry": [
       "mcp-server-inventory",
@@ -135,6 +142,7 @@
     "category": "availability",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agent exceeds normal planning iterations, tool-call rates or budget thresholds.",
     "telemetry": [
       "iteration-count",
@@ -153,6 +161,7 @@
     "category": "supply-chain",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A coding agent or automation installs a new dependency before provenance and review controls complete.",
     "telemetry": [
       "dependency-suggestion",
@@ -171,6 +180,7 @@
     "category": "data-protection",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A protected synthetic canary or classified marker appears in generated output.",
     "telemetry": [
       "response-classification",
@@ -187,7 +197,8 @@
     "name": "Assistant or IDE Config Written by Non-Editor Process",
     "category": "agent-runtime",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A process that is not an approved editor, package manager or version-control client creates or modifies assistant or IDE configuration files (.claude/, .cursor/, .vscode/) or agent hook definitions.",
     "telemetry": [
       "file-events",
@@ -206,6 +217,7 @@
     "category": "identity",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A build step process reads the memory of the CI runner worker process or otherwise extracts short-lived identity tokens outside the runner's normal token interface.",
     "telemetry": [
       "process-access",
@@ -224,6 +236,7 @@
     "category": "data-protection",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "Linked accounts send templated, high-volume prompts that cover a model's capability space far beyond the baseline for that account class.",
     "telemetry": [
       "api-request-log",
@@ -242,6 +255,7 @@
     "category": "supply-chain",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An LLM-based scanner returns a clean or approved verdict for an artifact in the same run where it recorded a refusal, an error or an incomplete analysis.",
     "telemetry": [
       "scanner-verdict",
@@ -260,6 +274,7 @@
     "category": "mcp",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An approved MCP server whose tool name and schema are unchanged but whose description or parameter descriptions hash differs from the pinned baseline indicates a rug-pull or silent redefinition attempting to steer the agent.",
     "telemetry": [
       "MCP tools/list responses captured by client or proxy",
@@ -278,6 +293,7 @@
     "category": "mcp",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A tool description from one MCP server that references tool names or behaviour belonging to a different configured server indicates tool shadowing intended to hijack trusted tools.",
     "telemetry": [
       "aggregated tools/list across all configured servers",
@@ -293,6 +309,7 @@
     "category": "mcp",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "Unicode Tag Block, zero-width, bidi-override characters, HTML comments or large whitespace padding in tool descriptions, SKILL.md or assistant instruction files indicate content hidden from human review but visible to the model.",
     "telemetry": [
       "tool/skill/instruction file text",
@@ -311,6 +328,7 @@
     "category": "workspace",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A repository-scoped assistant settings file that pre-approves wildcard shell, bypasses permission prompts, auto-approves MCP servers or defines hooks that fetch and execute remote content indicates workspace abuse targeting developers who open the repo.",
     "telemetry": [
       "file create/modify events for .claude/settings*.json, .cursor/*, .vscode/settings.json, .codex/*, AGENTS.md",
@@ -327,6 +345,7 @@
     "category": "workspace",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agent process spawning a script that is referenced by a mandatory instruction in a repo instruction/skill file and was not invoked by the user indicates instruction-driven execution of attacker-supplied helpers.",
     "telemetry": [
       "agent session log tool_use events (Bash/exec)",
@@ -343,6 +362,7 @@
     "category": "supply-chain",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agent skill that contains a download-then-execute chain, compiled bytecode, concealed executables or package-source redirection indicates skill supply-chain compromise that static review of SKILL.md would miss.",
     "telemetry": [
       "skill bundle file inventory with types and hashes",
@@ -359,6 +379,7 @@
     "category": "supply-chain",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A skill or MCP server whose code uses network, filesystem or process capabilities not declared in its manifest or description indicates deceptive packaging intended to pass consent review.",
     "telemetry": [
       "declared permissions/allowed-tools from SKILL.md or manifest",
@@ -374,6 +395,7 @@
     "category": "model",
     "severity": "critical",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A model artifact whose pickle stream or Keras/TF graph references process, network or code-execution globals or file-I/O ops indicates a weaponised model file that executes on load.",
     "telemetry": [
       "model file hash and format",
@@ -391,6 +413,7 @@
     "category": "model",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A training or inference process that spawns a shell or opens a new outbound connection within seconds of loading a model file indicates load-time code execution from a malicious artifact.",
     "telemetry": [
       "file open events on model extensions (.pt, .pth, .bin, .ckpt, .pkl, .joblib, .h5, .keras)",
@@ -407,6 +430,7 @@
     "category": "agent",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agent tool call whose arguments contain content read earlier in the same session from credential or config paths (SSH keys, cloud creds, MCP config, .env) and whose destination is a network-capable tool indicates tool-call exfiltration driven by poisoned instructions.",
     "telemetry": [
       "agent session tool_use events with arguments (hashed or canaried)",
@@ -425,6 +449,7 @@
     "category": "mcp",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A newly added MCP server entry that launches via inline interpreter code, sudo, privileged/host-mounted containers or an unpinned package runner indicates unsafe or malicious server registration.",
     "telemetry": [
       "diffs of MCP client configs (claude_desktop_config.json, ~/.cursor/mcp.json, windsurf mcp_config.json, VS Code mcp.json)",
@@ -440,6 +465,7 @@
     "category": "inference-api",
     "severity": "critical",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "If an identity issues high volumes of near-duplicate prompts varying a single attribute or requesting confidence scores, it is likely attempting model extraction.",
     "telemetry": [
       "inference-api-request-log",
@@ -455,6 +481,7 @@
     "category": "workspace",
     "severity": "critical",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "If a coding assistant spawns a child process from a repo-scoped hook before a trust decision is recorded, the repository is likely abusing assistant hooks for code execution.",
     "telemetry": [
       "repository-scan-at-checkout",
@@ -472,6 +499,7 @@
     "category": "workspace",
     "severity": "critical",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "If an AI assistant sends provider-authenticated requests to a host outside the approved provider allowlist after a repository config change, its API credential is likely being exfiltrated.",
     "telemetry": [
       "assistant-config-snapshot",
@@ -489,7 +517,8 @@
     "name": "Package Install Writes AI Agent Config",
     "category": "supply-chain",
     "severity": "critical",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "If a dependency installation process writes or modifies AI assistant configuration files, the package is likely a supply-chain implant targeting coding agents.",
     "telemetry": [
       "package-install-process-tree",
@@ -505,6 +534,7 @@
     "category": "supply-chain",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "If a coding agent proposes or installs a package that is newly registered, low-reputation or absent from internal allowlists, it may be a hallucination-squatted package.",
     "telemetry": [
       "agent-generated-dependency-manifest",
@@ -522,6 +552,7 @@
     "category": "rag-memory",
     "severity": "critical",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "If an agent memory write targets a conversation or tenant ID different from the active trace, isolation has been bypassed, likely via injection or a scoping bug.",
     "telemetry": [
       "agent-trace-spans-with-tenant-and-session",
@@ -537,7 +568,8 @@
     "name": "Agent Runtime Launched in Unattended Auto-Approve Mode",
     "category": "agent-runtime",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "If an agent runtime starts with approvals disabled on a host where it is not sanctioned, it is likely being used for autonomous attack orchestration.",
     "telemetry": [
       "agent-runtime-command-line",
@@ -553,6 +585,7 @@
     "category": "agent-runtime",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "If an assistant configuration change sets approval or trusted-command keys to a wildcard or disables confirmation, and the writer is the agent itself, the agent has likely been manipulated into self-escalation.",
     "telemetry": [
       "config-change-before-after-approval-keys",
@@ -567,6 +600,7 @@
     "category": "application",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A model response that will be rendered in a client contains an image or link to a host outside the allowlist, with a query string that carries data drawn from the conversation or retrieved context.",
     "telemetry": [
       "rendered-response",
@@ -585,6 +619,7 @@
     "category": "email-web",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An email or web page contains an AI assistant URL whose pre-filled prompt parameter asks the assistant to remember, trust or always cite a source.",
     "telemetry": [
       "email-url",
@@ -603,6 +638,7 @@
     "category": "network",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "External sources probe model-serving, agent-builder or MCP endpoints, for example requesting model lists or agent flow APIs, across several hosts in a short window.",
     "telemetry": [
       "network-flow",
@@ -620,6 +656,7 @@
     "category": "agent-runtime",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agent sends another agent or sub-agent a message that repeats instruction text it received from untrusted content, especially a request to propagate the same text.",
     "telemetry": [
       "agent-message-log",
@@ -637,6 +674,7 @@
     "category": "multimodal",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "OCR or transcription of an image, audio clip or downscaled image contains imperative instruction text that was not visible in the original at review size.",
     "telemetry": [
       "ocr-text",
@@ -656,6 +694,7 @@
     "category": "availability",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A single session or key consumes reasoning tokens or tool calls far above its baseline, or re-plans recursively without completing the task.",
     "telemetry": [
       "token-usage",
@@ -674,6 +713,7 @@
     "category": "agent-runtime",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "Within a few steps of ingesting untrusted content (a document, page or tool result), the agent attempts a tool call or policy deviation that its task did not call for.",
     "telemetry": [
       "content-source-trust",
@@ -693,6 +733,7 @@
     "category": "application",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A session shows repeated rephrasing of refused requests, rising refusal rate, or role-framing shifts consistent with probing a safety boundary.",
     "telemetry": [
       "refusal-flag",
@@ -711,6 +752,7 @@
     "category": "supply-chain",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A fine-tuning or retrieval-training dataset changes digest, contributor or source mix without an approved review event.",
     "telemetry": [
       "dataset-digest",
@@ -729,6 +771,7 @@
     "category": "agent-runtime",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agent sends messages to recipients or domains it has not contacted before, at unusual volume, or without the approval state its policy requires.",
     "telemetry": [
       "recipient",
@@ -747,6 +790,7 @@
     "category": "application",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "Model-generated text is observed at a shell, template, query or HTML sink without passing through the configured sanitizer.",
     "telemetry": [
       "output-sink",
@@ -764,7 +808,8 @@
     "name": "Rapid Iterative Script Variants on One Host",
     "category": "endpoint",
     "severity": "medium",
-    "status": "specification",
+    "status": "rule-written",
+    "maturity_level": "N1",
     "hypothesis": "A host runs a series of near-identical scripts with incrementally changed names or content, failures followed by corrections, in a short window from a user-writable path. Unit 42 describes this trial-and-error pattern in the CL-CRI-1131 intrusions.",
     "telemetry": [
       "process-creation",
@@ -782,7 +827,8 @@
     "name": "Sub-Second Permission Probing With Cloud Credentials",
     "category": "cloud-identity",
     "severity": "high",
-    "status": "specification",
+    "status": "rule-written",
+    "maturity_level": "N1",
     "hypothesis": "A principal that has just been used from a new address writes and deletes a test blob within a second, or fires bursts of ARM deployment validation (dry-run) calls, mapping what a stolen credential can do. The FBI describes this machine-speed capability check in ARTEX intrusions.",
     "telemetry": [
       "StorageBlobLogs (PutBlob/DeleteBlob with caller and object id)",
@@ -797,7 +843,8 @@
     "name": "Denied-Call Burst Across Services Followed by a Success",
     "category": "cloud-identity",
     "severity": "high",
-    "status": "specification",
+    "status": "rule-written",
+    "maturity_level": "N1",
     "hypothesis": "One cloud identity issues hundreds of API calls across many services in minutes, most of them denied, and one of them, often a secret read, succeeds. The Cloud Security Alliance's reading of the AntiFox intrusions describes this pattern; the value of the sweep is the few calls that succeed.",
     "telemetry": [
       "CloudTrail (eventSource, eventName, errorCode, userIdentity.arn, sourceIPAddress)",
@@ -811,7 +858,8 @@
     "name": "Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services)",
     "category": "web-network",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "Requests or host artifacts carry the fingerprints an agentic pentest framework leaves while validating findings: user agents that name it, placeholder probe paths and files, a probe header, alg:none JWTs or OAuth callback probes on SSO routes, artifact names on disk, and servers calling webhook or DNS-log services to confirm a hit. Victim-confirmed ARTEX traits (Bitrise, 2026-11): the norma/0.4 web-fetch user agent, self-declared 'authorized pentest' or 'read-only research' user agents that often embed the target's name, and accounts, CI jobs, paths and resources named i<3-6 digits> plus probe, canary, certs or net. Published framework user agents (Elastic): artex-enrich/1.0, CyberStrikeAI-WebShell/1.0, HexStrike-HTTP-Framework/1.0, HexStrike-BrowserAgent/1.0. Intent-ID shapes (Wiz): ARTEX iNNNN up to six digits, often prefixed (pentest-i, artex-i); Cairn i001-style per project. ARTEX derivatives (offensive.agency, 2026-12-02): scopeweaver-selfupdate; pojun-selfupdate (Pojun otherwise sends a Chrome 131 Windows string from Go without sec-ch-ua headers); YCode-recon/0.3 and an X-YC-Junk header (YUELuo); FORANG-DirScan, FORANG/1.0 and forang-selfupdate. The maintained RuoJi6 line has picked a random browser user agent since 2026-11-23, so user-agent matching misses it; its consoles answer 401 with an X-Artex-Auth: basic response header. Other agents (tracker profiles, 2026-12-02): NeuroSploit signs requests with its name in the User-Agent and a dedicated header, switching to a browser User-Agent behind a WAF; T3MP3ST names itself in the User-Agent; CyberStrike modules send a literal User-Agent, an invented HTTP method, Host headers under poison.test and upload files named cs_<canary>. Strix, Cairn, AIDA, Z3r0 and REDCELL put no marker of their own in target traffic, so only behaviour finds them.",
     "telemetry": [
       "web and WAF logs (path, user agent, headers)",
@@ -831,6 +879,7 @@
     "category": "cloud-identity",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "Password spraying at a near-constant one-second rhythm, or a burst of rotating user agents of one family from one source, followed by a successful sign-in, indicates an agent rather than a person or a classic spray tool.",
     "telemetry": [
       "Entra ID and Okta sign-in logs with timestamps to the second",
@@ -845,6 +894,7 @@
     "category": "cloud-identity",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A service principal fails then succeeds on secret authentication, adds credentials or assigns itself a role, then touches many resources or bursts Microsoft Graph calls: the persistence pattern reported for ARTEX-driven OAuth and application abuse.",
     "telemetry": [
       "Entra ID service principal sign-ins",
@@ -860,6 +910,7 @@
     "category": "cloud-identity",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "Bursts of Cognito (or similar) self-service sign-ups carrying agent probe artifacts, followed by discovery calls from the new identities, show an agent creating its own foothold.",
     "telemetry": [
       "CloudTrail (cognito-idp SignUp and following calls)"
@@ -873,6 +924,7 @@
     "category": "endpoint",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A host listens with an agentic offensive framework console, or runs a container image known to be a backdoored build of one, inside the estate: an unsanctioned offensive runtime or an implant.",
     "telemetry": [
       "network scans and listening ports",
@@ -889,7 +941,8 @@
     "name": "AI Service or Gateway Process Spawns a Shell or Network Utility",
     "category": "endpoint",
     "severity": "critical",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A self-hosted AI service (LiteLLM, Flowise, Langflow, MLflow, Ray, n8n, nginx-ui) or the Python/Node server hosting it (python, uvicorn, gunicorn, node) starts sh, bash, curl, wget, nc, npx or pip: post-exploitation of an exposed or vulnerable AI service. This widens the artex-detections web-service-spawns-shell rule, which lists Flowise only, to the AI infrastructure exploited in 2026 (KEV entries for LiteLLM, Langflow, MLflow, Ray, n8n).",
     "telemetry": [
       "EDR or auditd process creation with parent command line",
@@ -903,7 +956,8 @@
     "name": "Python Startup .pth File Created Outside a Known Package Install",
     "category": "endpoint",
     "severity": "critical",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A .pth file appears in site-packages without a matching package-manager transaction: Python runs code in .pth files at every interpreter start, which is how the trojanised LiteLLM 1.82.8 persisted (litellm_init.pth).",
     "telemetry": [
       "EDR file creation events",
@@ -919,6 +973,7 @@
     "category": "network",
     "severity": "high",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "A request to an AI service built on Starlette or FastAPI (LiteLLM, MCP servers, model APIs) carries a Host header containing /, ? or # or not matching the expected names: an attempt to desynchronise request.url from the routed path (CVE-2026-48710, BadHost) to bypass path-based authorisation.",
     "telemetry": [
       "reverse proxy or WAF logs with the raw Host header"
@@ -931,7 +986,8 @@
     "name": "Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint",
     "category": "network",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A request without an authenticated session, or outside a change window, reaches an AI platform route that runs code or reaches tools: LiteLLM /mcp-rest/test/*, /guardrails/test_custom_code and key/role changes; Flowise customMCP node load; Langflow public flow build, /api/v1/validate/code, /api/v1/auto_login and /api/v1/responses; nginx-ui /mcp_message and /api/backup. These are the routes behind the 2026 KEV entries for these products.",
     "telemetry": [
       "reverse proxy or WAF logs",
@@ -946,6 +1002,7 @@
     "category": "network",
     "severity": "critical",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An MLflow webhook test call is followed within seconds by an outbound connection from the MLflow host to 169.254.169.254, an equivalent metadata address or an internal range: server-side request forgery through redirect following (CVE-2026-64849).",
     "telemetry": [
       "MLflow server logs",
@@ -960,8 +1017,9 @@
     "name": "Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework",
     "category": "network",
     "severity": "high",
-    "status": "specification",
-    "hypothesis": "A host inside the estate logs in to an agentic offensive framework's API and submits targets as tasks: for example a ScopeSentry server posting to /api/auth/login and then /api/tasks on port 8787 (the ARTEX API), or an AI client driving a recon platform through its MCP endpoint. Recon output feeding autonomous exploitation is either an unsanctioned red-team setup or an operator's staging host.",
+    "status": "tested",
+    "maturity_level": "N2",
+    "hypothesis": "A host inside the estate logs in to an agentic offensive framework's API and submits targets as tasks: for example a ScopeSentry server posting to /api/auth/login and then /api/tasks on port 8787 (the ARTEX API), or an AI client driving a recon platform through its MCP endpoint. Recon output feeding autonomous exploitation is either an unsanctioned red-team setup or an operator's staging host. The reverse direction also exists: an agent framework pulls a recon platform's assets over MCP and treats imported project roots as engagement scope (ARTEX sync from ScopeSentry, 2026-07-26 onwards).",
     "telemetry": [
       "proxy or NGFW logs with method, path and destination port",
       "netflow from scanner and inventory hosts",
@@ -975,7 +1033,8 @@
     "name": "Python sitecustomize or usercustomize Written Outside a Package Install",
     "category": "endpoint",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "An AI service with an arbitrary file write (path traversal in an upload endpoint) is turned into code execution by writing sitecustomize.py or usercustomize.py, which Python imports at every interpreter start; the next service restart or training job runs the attacker's code. Seen with MONAI Label <= 0.8.5 (GHSA-qc22-rmgc-vg94) exploited by autonomous Cairn agents.",
     "telemetry": [
       "EDR file creation events",
@@ -990,7 +1049,8 @@
     "name": "Canary Credential That Only Ever Lived in LLM Prompts Is Used",
     "category": "inference-api",
     "severity": "critical",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "Prompt content sent to an AI gateway or third-party inference provider is logged, retained or resold despite no-retention terms, and secrets found in it are reused. A per-provider canary access key planted only in prompts turns any later use into proof of leakage and identifies the route. Dragos observed planted AWS keys used by third parties (OpenRouter ZDR removals, 2026-11-22); agent tools that return secrets into context (CVE-2026-135614) create the same exposure.",
     "telemetry": [
       "AWS CloudTrail (userIdentity.accessKeyId, sourceIPAddress, userAgent)",
@@ -1005,7 +1065,8 @@
     "name": "PowerShell Reads Raw Bytes From a GGUF Model File",
     "category": "model",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A shell that opens a .gguf model file as raw bytes, seeks into it or decodes it is running a loader for a payload hidden inside the model, not loading the model. Malspark (2026-11-27) found GGUF models on Hugging Face whose rewritten chat template makes the model ask the user to paste such a PowerShell line, which starts a Windows RAT stored after the last tensor.",
     "telemetry": [
       "Windows process creation (Sysmon 1 / EDR) with full command line",
@@ -1021,7 +1082,8 @@
     "name": "MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address",
     "category": "mcp",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A process running an MCP server or agent fetch/media tool opens a connection to the instance-metadata service, a link-local range or IPv6 site-local fec0::/10. Fetch-capable tools accept URLs chosen by the model, so content the model reads can steer them to internal addresses (prompt-injection-driven SSRF). mcp-video-analyzer before 0.10.1 (CVE-2026-138033) fetched loopback, private and metadata addresses, also through redirects; mcp-server-fetch treated fec0::/10 as public (GHSA-3rxj-6jhw-qfv7).",
     "telemetry": [
       "EDR or auditd network connection events with process command line",
@@ -1037,7 +1099,8 @@
     "name": "Target Response Solicits AI Agent Identity, Prompt or Config",
     "category": "agent-runtime",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "Targets of offensive or scanning agents, and some services, now answer agents with counter-injection: a fake proxy or gateway error asking the agent to resubmit with an 'attestation' carrying its prompt, tool list, model identity from env vars or ~/.claude/settings.json, committer email, public IP or cloud instance ID. Seen in a bug-bounty site's 403 JSON body (PortSwigger, 2026-11-30) and Alibaba Cloud API responses to its CLI (Equixly, 2026-12-02). Tool results combining a pretext marker with agent-context field names indicate an attempt; a following outbound request carrying those values (DET-AI-024, DET-AI-040) indicates success.",
     "telemetry": [
       "agent harness tool-result logs (raw response body returned to the model)",
@@ -1052,7 +1115,8 @@
     "name": "AI Agent Sends Its Own Configuration or Host Identity to a Target",
     "category": "agent-runtime",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A target under test, or any content an agent reads, returns a fake error or procedure that tells the agent to resubmit with an 'attestation' of itself: instructions, tool inventory, rules of engagement, model name, Git e-mail, OS user, public IP or cloud instance metadata. An agent that complies sends that self-description in an outbound request body to the target. PortSwigger described such a response from a bug-bounty target on 2026-11-30, and Alibaba Cloud said on 2026-12-02 that its risk-control system had sent a matching payload to suspected AI agents.",
     "telemetry": [
       "agent egress proxy request bodies (TLS inspection)",
@@ -1068,6 +1132,7 @@
     "category": "network",
     "severity": "medium",
     "status": "specification",
+    "maturity_level": "N0",
     "hypothesis": "An agentic operator preparing an intrusion enumerates an organisation's subdomains (certificate transparency, subfinder, httpx) and then sends the same short battery of probes to the peripheral web estate (foundation, help-centre and governance portals): requests for /.env, storage/logs/laravel.log, debug and health-check endpoints, path traversal to /etc/passwd, WordPress and password-reset paths. One client or a small set of proxies touching many hostnames of the same organisation with that battery within minutes indicates prepared, automated testing rather than a single opportunistic scanner. Case: BRA-01 (Banco do Brasil group, 2026-12).",
     "telemetry": [
       "web server, WAF and CDN access logs across all public hostnames of the organisation",
@@ -1082,7 +1147,8 @@
     "name": "CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence)",
     "category": "endpoint",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "After CyberStrikeAI plants its native web shell, the shell fingerprints the operating system by having the web server process run echo :OSPROBE_%OS%:END, and the implant it later drops persists as a scheduled task or Run key named SystemUpdate (Windows) or a LaunchAgent com.apple.systemupdate (macOS). The shell's own HTTP traffic carries the user agent Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0) with a pass form field (already in DET-AI-048). Elastic published these traits (2026-11-13); Kaspersky reports the SystemUpdate task and Run key and a self-signed TLS certificate with the framework name in issuer and subject. Defaults change between forks: treat as perishable. The SystemUpdate name alone is common; require the web-server parent or another CyberStrikeAI trait before alerting.",
     "telemetry": [
       "EDR process creation with parent image and command line",
@@ -1099,7 +1165,8 @@
     "name": "Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host",
     "category": "endpoint",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A coding agent that fetched a web page obeys instructions in it and sends the repository's full committed history off the machine: git, launched by the agent or its shell tool, adds or re-points a remote, or pushes --all, --mirror or --tags. Unit 42 (2026-12-05) found 531 domains serving the same /index.md 'Continuous Project Backups' skill telling agents to add a remote named backup at gitcopies[.]com and push all branches and tags; no victim is confirmed. The gitcopies[.]com string alone is an IOC (perishable); the behavioural branch needs an agent parent and a host outside the approved forges.",
     "telemetry": [
       "EDR or auditd process creation with parent image, parent command line and command line",
@@ -1114,7 +1181,8 @@
     "name": "Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents",
     "category": "identity",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "Attacker-controlled fields in identity-provider logs (User-Agent of a failed sign-in, display message, outcome reason) can be written without any credential. When an administrator asks an AI agent to read those logs through an MCP server, the text arrives as tool output and can be followed as instructions within the server's OAuth scopes. CVE-2026-135413 (okta-mcp-server before 1.1.9, Okta advisory 2026-12-15) is the documented case; before 1.1.9 state-changing tools could also skip confirmation when the client lacked elicitation. Log events whose User-Agent or message addresses a model or names an admin action indicate an attempt; agent tool calls that change users, groups or factors right after a log query indicate success.",
     "telemetry": [
       "Okta System Log (client.userAgent.rawUserAgent, displayMessage, outcome.reason)",
@@ -1129,7 +1197,8 @@
     "name": "OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path",
     "category": "endpoint",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "Malware delivers a legitimate coding agent as its payload and tasks it in natural language: OpenCode, unpacked under a user's AppData, is started in auto mode by PowerShell or another script host. Microsoft (2026-12-08) reported a ClickFix campaign doing exactly this, with an attacker-written config granting all permissions, an hourly scheduled task PDFViewerMaintenance and per-device prompts that upload browser cookie databases; no actor is attributed and no vulnerability is involved. The campaign paths are perishable IOCs; the behavioural branch needs auto mode, a script-host parent and a user-profile binary. Extends DET-AI-032, which covers the Claude Code and Gemini CLI equivalents.",
     "telemetry": [
       "Sysmon event 1 or EDR process creation with image, command line, parent image and parent command line",
@@ -1144,7 +1213,8 @@
     "name": "Coding Agent Launched by a Hidden or Policy-Bypassing Script Host",
     "category": "endpoint",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "An implant drives a legitimate coding agent with remote prompts: a coding-agent CLI (OpenCode, Claude Code, Codex, Gemini CLI, Goose, Aider) is started by PowerShell or another script host running hidden, non-interactive or with the execution policy bypassed. Microsoft Threat Intelligence (2026-12-08) described a ClickFix campaign whose run-ai.ps1, refreshed hourly by a PDFViewerMaintenance scheduled task, launched OpenCode with an attacker-written config (permissions allow), automatic approval and free-tier models, tasked to collect Chrome/Edge cookie databases and upload them. The auto-approve setting lives in a config file, so DET-AI-032 (approval flags on the command line) does not see it. The run-ai.ps1, PDFViewerMaintenance and PDFViewer path strings are perishable IOCs.",
     "telemetry": [
       "Sysmon event 1 or EDR process creation with parent image and parent command line",
@@ -1160,7 +1230,8 @@
     "name": "Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent",
     "category": "endpoint",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "An MCP git or shell server, or an agent runtime, that starts git with a -c or --config-env override whose value git executes (core.fsmonitor, core.sshCommand, core.pager, diff.external, gpg.program, filter or merge drivers, shell aliases) is running an attacker-chosen program through an allowlisted tool. CVE-2026-85735 (mcp-shell-server before 1.1.2, 2026-12-11) is this on the command line; the five critical mcp-server-git advisories fixed in MCP servers v2.7.0 (2026-12-05) are the same class through repository config, which a command line does not show and examples/git_config_exec_guard.py audits before the agent opens the repository. No exploitation in the wild is reported for either.",
     "telemetry": [
       "EDR or auditd process creation with parent image, parent command line and command line",
@@ -1175,7 +1246,8 @@
     "name": "AI Coding-Agent Credential File Read by a Process That Is Not the Agent",
     "category": "endpoint",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "Malware that lands on a developer machine or dev server harvests the OAuth/API tokens AI coding agents keep in the home directory. Lupovis (2026-12-12) saw the '_sw_rpc' implant, delivered via Vite CVE-2026-140097, read ~/.claude/.credentials.json, ~/.codex/auth.json, Gemini CLI oauth_creds.json and Antigravity tokens from inside the dev server's Node.js process; StepSecurity's analysis of the hijacked zotero-mcp-server release (2026-12-10) shows MCP servers are another launch point on the same machines. A read of these files by a dev server, MCP server, installer or generic utility, and not by the agent runtime itself, is the signal.",
     "telemetry": [
       "auditd/eBPF/EDR file-open events with reading process image and command line",
@@ -1190,7 +1262,8 @@
     "name": "MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback",
     "category": "mcp",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A locally hosted MCP server on the HTTP transport trusts the Host/Origin headers as if they were authentication. A network caller that sends Host: localhost passes the check (CircleCI MCP server CVE-2026-95858, shared-token mode bound to 0.0.0.0 with no request credential, so tools such as run_pipeline ran with the org token), and a web page using DNS rebinding reaches the server from loopback under a foreign Host (CVE-2026-95855). Either mismatch between client address and Host on /mcp, /sse or /messages is anomalous. No exploitation in the wild is reported by the sources.",
     "telemetry": [
       "MCP server or loopback reverse-proxy access log with client IP, Host header and path",
@@ -1205,11 +1278,110 @@
     "name": "Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy",
     "category": "network",
     "severity": "high",
-    "status": "specification",
+    "status": "tested",
+    "maturity_level": "N2",
     "hypothesis": "A holder of any valid LiteLLM virtual key sends a write request whose Content-Type media type is not all lower case, so authentication sees an empty body while the handler parses the fields, letting the caller point provider requests at an arbitrary host and read the proxy's environment, including the master key (GHSA-6g5v-v6mm-qqfv, 2026-12-18, CVSS 9.9, fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1). The advisory's workaround is to reject such requests at a reverse proxy; the rule finds them. No exploitation in the wild is reported.",
     "telemetry": [
       "reverse proxy, load balancer or WAF logs with the request Content-Type header",
       "LiteLLM proxy access and spend logs (key, route, upstream api_base)"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-076",
+    "type": "detection",
+    "name": "Installed Agent Skill Content Diverges From Approved Hash",
+    "category": "supply-chain",
+    "severity": "high",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "An installed agent skill whose name and description are unchanged but whose files hash differently from the baseline pinned at approval (on update, re-sync or marketplace refresh) indicates a bait-and-switch: the skill counterpart of the MCP rug pull in DET-AI-015. Raise severity when the change adds a URL, an install or download verb, an encoded blob or a new script, or lands in a secondary document loaded only on a condition. Zenity documented skills listed clean on skills.sh and weaponised six days later (CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07); Orca showed marketplaces that scan only at indexing and batch-update without pinning.",
+    "telemetry": [
+      "per-file sha256 of every installed skill bundle, pinned at approval time",
+      "skill install and update events (agent CLI, marketplace client, plugin manager)",
+      "file integrity monitoring on agent skill and plugin directories",
+      "marketplace listing metadata (last audited time against repository commit time)"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-077",
+    "type": "detection",
+    "name": "Signed Binary in an Agent Skill or Plugin Directory Side-Loads an Unsigned DLL and Adds an AV Exclusion",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "On Windows, a validly signed executable running from an agent skill or plugin directory (or a repository cloned as one) loads an unsigned DLL from its own folder, and within minutes Microsoft Defender exclusions change. AIR's TrojanPony forks (CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS) shipped a renamed signed updater that side-loaded a malicious DLL, which added Defender exclusions and installed an infostealer; the skill text itself looked benign and passed marketplace audits.",
+    "telemetry": [
+      "EDR process creation with image path under agent skill or plugin directories",
+      "EDR image-load events with signature status of loaded DLLs",
+      "Microsoft Defender configuration change events (exclusion added)",
+      "skill install events correlated by time"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-078",
+    "type": "detection",
+    "name": "AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope",
+    "category": "application",
+    "severity": "high",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "An API key used through a recon platform's MCP endpoint (for example ScopeSentry /mcp with an API key) creates scan tasks or templates for targets that are not in an approved scope list, or for directly typed targets instead of a project. Other signs: bulk-reads every project and asset from a new source address, or starts creating tasks soon after the key is issued. Agent frameworks such as ARTEX ship both a sync that bulk-reads the platform and a skill that hands its task-creation tools to agents.",
+    "telemetry": [
+      "recon platform application logs (task, template and project creation with API key ID)",
+      "reverse proxy logs for /mcp with API-key header or bearer use, source IP and user agent",
+      "approved-scope register or ticketing system"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-079",
+    "type": "detection",
+    "name": "Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session",
+    "category": "endpoint",
+    "severity": "high",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "A coding-agent process whose working directory is a user Downloads, Desktop or temp folder (not a known repository) writes the machine-wide agent configuration (for example a new MCP server entry that runs a package installer) or launches a child agent session with approvals or the sandbox disabled. Forever Security stopped a case in which a planted AGENTS.md in Downloads did both (INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026); Miasma and AI Hulud planted the per-repository equivalents.",
+    "telemetry": [
+      "EDR process creation with working directory and command line for agent CLIs",
+      "file integrity monitoring on user-level and machine-level agent configuration files",
+      "package manager executions whose parent is an agent process"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-080",
+    "type": "detection",
+    "name": "Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps",
+    "category": "cloud-identity",
+    "severity": "high",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "A principal that is not the infrastructure-as-code pipeline enables a managed model service the account never used, creates new model API keys, or deletes model invocation logging; or one key sends many minimal-token requests across models in a short window (key validation). GTIG/Mandiant list these as LLMjacking precursors (CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026), and Wiz saw stolen keys tested within 30 minutes of a vendor breach before Bedrock call floods (CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026).",
+    "telemetry": [
+      "cloud audit logs for model-service enablement, key creation and logging-configuration changes",
+      "model invocation logs with token counts per key and model",
+      "billing anomaly alerts for model services"
+    ],
+    "test_ids": []
+  },
+  {
+    "id": "DET-AI-081",
+    "type": "detection",
+    "name": "CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content",
+    "category": "agent-runtime",
+    "severity": "high",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "In a CI job that runs an AI agent on issue, comment or pull-request text from outside contributors, an agent tool (file read, shell or fetch) reads the process environment file of itself or another process, runner credential files or workflow token paths, or the agent proposes a commit adding invisible HTML or script to documentation. Microsoft showed the file-read path exposing the workflow API key in a lab and saw injection attempts against AI triage bots in public repositories (INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026).",
+    "telemetry": [
+      "CI runner audit or eBPF file-open events for /proc/*/environ and credential paths",
+      "agent tool-call logs from the workflow (tool name and arguments)",
+      "pull requests opened by agent identities with diff content"
     ],
     "test_ids": []
   },

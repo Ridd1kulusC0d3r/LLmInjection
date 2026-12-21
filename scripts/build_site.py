@@ -125,6 +125,30 @@ def build(out: Path) -> None:
     publish_radar(out, json.loads(radar_state.read_text(encoding="utf-8")) if radar_state.exists() else empty_state())
     from build_static_pages import build as build_static  # noqa: PLC0415
     build_static(out)
+    from build_tool_dossiers import build as build_dossiers  # noqa: PLC0415
+    build_dossiers(out)
+    from build_explorer_data import write as write_explorer  # noqa: PLC0415
+    write_explorer(out, json.loads((dist / "intelligence-diff.json").read_text(encoding="utf-8")), index)
+    # graph.json is the heaviest file the Explorer loads; the site copy drops the indentation (same data).
+    g = out / "graph.json"
+    graph = json.loads(g.read_text(encoding="utf-8"))
+    g.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "graph-site.json").write_text(json.dumps(site_graph(graph), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def site_graph(graph: dict) -> dict:
+    """The copy the Explorer boots from: node.data drops id, type and name when they repeat the node's own id, type
+    and label (the browser puts them back, see unpackGraph in site/app.js). graph.json stays complete for downloads."""
+    nodes = []
+    for n in graph["nodes"]:
+        d = dict(n.get("data") or {})
+        for k, v in (("id", n["id"]), ("type", n["type"]), ("name", n["label"])):
+            if k not in d:
+                d[k] = None  # absent in the source record: keep it absent-like after unpacking
+            elif d[k] == v:
+                d.pop(k)
+        nodes.append({**n, "data": d})
+    return {**graph, "nodes": nodes, "packed": True}
 
 
 def main() -> int:

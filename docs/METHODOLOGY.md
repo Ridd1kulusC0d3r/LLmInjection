@@ -19,7 +19,7 @@ The same evidence rules apply to both. A report that an actor used a chatbot is 
 
 A claim moves into the structured intelligence layer only when its source and evidentiary status are explicit.
 
-Source grades:
+Source grades (legacy `grade`; the Admiralty `reliability` A-F and `credibility` 1-6 supersede it, see [SOURCE-GRADING.md](SOURCE-GRADING.md)):
 
 | Grade | Meaning |
 |---|---|
@@ -35,15 +35,27 @@ Source grade and analytic confidence are separate. A primary source can still co
 
 A date carries the precision its source gives: `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. A report that says "July 2026" is recorded as `2026-07`, never padded to a day. A campaign's or incident's `reported` date equals the earliest publication date among its sources.
 
-### Analytic confidence
+### Evidence status and analytic confidence
 
-| Value | Meaning |
+Actors, campaigns, incidents and relationships separate the kind of evidence from the confidence of the judgment
+(rules in [TRADECRAFT.md](TRADECRAFT.md)):
+
+| `evidence_status` | Meaning |
 |---|---|
-| confirmed | Primary/authoritative evidence directly supports the structured claim |
-| high | Strong named assessment or multiple credible sources |
-| medium | Plausible and partially supported, with material gaps |
-| low | Weak, indirect or conflicting support |
-| unverified | Retained as a research lead, not promoted as fact |
+| observed | A cited source reports the activity first-hand |
+| demonstrated | Shown in research, a lab or a proof of concept, not against real targets |
+| reported | Only relaying sources back the record |
+| claimed | Rests on a claim by the actor, a seller or a party without forensics |
+| assessed | An analytic judgment or one of the repository's own mappings |
+| disputed | Another source contradicts or denies the record |
+
+| `confidence` (ICD 203) | Meaning |
+|---|---|
+| high | Strong basis: sources from at least two publishers, or a stated `confidence_basis` (for example the affected party's own disclosure) |
+| moderate | Credible but single-publisher, or with material gaps |
+| low | Weak, indirect, hedged or conflicting support |
+
+The legacy scale (confirmed, high, medium, low, unverified) remains only on vulnerabilities and the threat landscape.
 
 ### Indicators of compromise
 

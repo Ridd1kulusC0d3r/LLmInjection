@@ -34,6 +34,12 @@ GROUPS = [
 load = load_data
 
 
+def count(key: str) -> int:
+    """Headline counts come from data/stats.json (scripts/build_stats.py), the single source every product reads."""
+    counts = load("stats").get("counts", {})
+    return counts[key] if key in counts else len(load(key))
+
+
 def cell(value, limit: int = 0) -> str:
     if isinstance(value, list):
         value = ", ".join(str(v) for v in value)
@@ -53,7 +59,7 @@ def table(headers: list[str], rows: list[list[str]], align_center: bool = False)
 def stats() -> str:
     out = []
     for group in GROUPS:
-        out.append(table([label for label, _ in group], [[f"**{len(load(key))}**" for _, key in group]], True))
+        out.append(table([label for label, _ in group], [[f"**{count(key)}**" for _, key in group]], True))
     return "\n\n".join(out)
 
 
@@ -77,7 +83,7 @@ def stats_lang(lang: str):
     labels = STAT_LABELS[lang]
 
     def render() -> str:
-        return "\n\n".join(table([labels[key] for _, key in group], [[f"**{len(load(key))}**" for _, key in group]], True) for group in GROUPS)
+        return "\n\n".join(table([labels[key] for _, key in group], [[f"**{count(key)}**" for _, key in group]], True) for group in GROUPS)
 
     return render
 
@@ -164,8 +170,17 @@ def models() -> str:
 def source_grades() -> str:
     grades = {"A": "Primary or authoritative", "B": "Strong secondary", "C": "Reputable press", "D": "Community", "E": "Unsupported"}
     sources = load("sources")
-    return table(["Grade", "Class", "Sources"],
-                 [[f"**{g}**", label, str(sum(1 for s in sources if s["grade"] == g))] for g, label in grades.items()], False)
+    legacy = table(["Grade", "Class", "Sources"],
+                   [[f"**{g}**", label, str(sum(1 for s in sources if s["grade"] == g))] for g, label in grades.items()], False)
+    stats = load("stats")["sources"]
+    rel = {"A": "System of record or first-party disclosure", "B": "Established primary research or government", "C": "Secondary or commercial-interest",
+           "D": "Self-published, community or aggregator", "E": "Unreliable", "F": "Cannot be judged"}
+    cred = {"1": "Confirmed by another publisher wherever cited", "2": "Probably true (first-hand)", "3": "Possibly true (relayed)", "4": "Doubtful",
+            "5": "Improbable", "6": "Cannot be judged"}
+    admiralty = table(["Reliability", "Class", "Sources"], [[f"**{k}**", v, str(stats["reliability"].get(k, 0))] for k, v in rel.items()], False)
+    admiralty += "\n\n" + table(["Credibility", "Meaning", "Sources"], [[f"**{k}**", v, str(stats["credibility"].get(k, 0))] for k, v in cred.items()], False)
+    return ("Legacy single-letter grade (kept for compatibility):\n\n" + legacy + "\n\nAdmiralty ratings derived by rule "
+            "([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):\n\n" + admiralty)
 
 
 EVIDENCE_CLASSES = {

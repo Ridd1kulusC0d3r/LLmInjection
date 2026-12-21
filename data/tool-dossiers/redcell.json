@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "slug": "redcell",
+    "name": "REDCELL",
+    "tool_id": null,
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "REDCELL é um framework de pentest com LangGraph e LiteLLM que roda ferramentas num contêiner Kali, captura reverse shells e faz pivoting por túnel SOCKS reverso (chisel), além de túneis ngrok. É dos mais próximos de pós-exploração e C2 nesta lista. O escopo é aplicado no código, mas escopo vazio significa sem restrição, e a documentação traz credenciais padrão. Não há evidência de uso malicioso.",
+  "bluf_en": "REDCELL is a LangGraph and LiteLLM pentest framework that runs tools in a Kali container, catches reverse shells and pivots through a chisel reverse SOCKS tunnel, plus ngrok tunnels. It is among the closest to post-exploitation and C2 in this set. Scope is enforced in code, but an empty scope means no restriction, and the docs ship default credentials. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/martian56/redcell",
+        "kind": "repo"
+      },
+      {
+        "url": "ghcr.io/martian56/redcell-kali",
+        "kind": "image"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python",
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-12-20",
+    "maintainer": "martian56 (handle)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-02",
+        "event": "Perfil do rastreador lido; RQ-OA-20261202-16.",
+        "source_ids": [
+          "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "SRC-SGITF-AI-AGENTS"
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "event": "Último commit visto (clone raso).",
+        "source_ids": [
+          "SRC-GH-REDCELL"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "ghcr.io/martian56/redcell-kali",
+        "note": "imagem de execução puxada no primeiro run"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "console React",
+      "FastAPI",
+      "worker arq",
+      "motor LangGraph e LiteLLM",
+      "PostgreSQL",
+      "Redis",
+      "SeaweedFS",
+      "contêiner Kali local ou remoto por SSH"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "Anthropic",
+      "Google",
+      "GLM",
+      "DeepSeek",
+      "Kimi",
+      "Ollama",
+      "qualquer via LiteLLM"
+    ],
+    "agent_design": "orquestrador planeja e delega objetivos a executores (plan/act)",
+    "tool_surface": [
+      "nmap",
+      "nuclei",
+      "descoberta de diretórios e vhosts",
+      "Metasploit",
+      "Chromium dirigido",
+      "listener de reverse shell",
+      "chisel SOCKS",
+      "ngrok",
+      "revisão de código"
+    ],
+    "default_ports": [
+      "80 e 443 (produção)",
+      "5183 (web dev)",
+      "8080 (API dev)"
+    ],
+    "auth_model": "Login com conta admin semeada; documentação traz credenciais padrão (não reproduzidas) que devem ser trocadas.",
+    "deployment": [
+      "Docker Compose",
+      "Kali remoto por SSH com rede do host"
+    ],
+    "notes": "Worker usa o socket Docker para iniciar contêineres de ferramentas."
+  },
+  "artefacts": [
+    {
+      "kind": "string",
+      "value": "REDCELL (corpo da página)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "favicon",
+      "value": "md5 82d9011327979643168e73a45a394420",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "ghcr.io/martian56/redcell-kali",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-REDCELL"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "REDCELL_SECRET_KEY, REDCELL_ADMIN_USERNAME, REDCELL_ADMIN_PASSWORD",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-REDCELL"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "chisel em modo reverso e ngrok iniciados pelo worker",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-REDCELL"
+      ]
+    }
+  ],
+  "exposure_notes": "Favicon e texto 'REDCELL' confirmam; o marcador apple-mobile-web-app-title sozinho é genérico. Produção publica só 80/443. Contagens não medem uso.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Consoles expostos mostram implantação, não autoria nem intenção."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Exploração com Metasploit, captura de shells, pivoting por chisel e túneis ngrok, guiados por LLM.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-REDCELL",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Consoles em VPS; túneis ngrok e listeners sob demanda deslocam a infraestrutura visível ao alvo.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados; não há contexto de campanha.",
+    "technological": "LangGraph, LiteLLM, Kali, Metasploit, chisel, ngrok."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Exploração com Metasploit e nuclei (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDCELL"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Reverse shell capturada e terminal interativo (capacidade documentada).",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDCELL"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Pivoting por túnel SOCKS reverso e túneis ngrok (capacidade documentada).",
+      "attack": [
+        "T1572",
+        "T1090"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDCELL",
+        "SRC-SGITF-AI-AGENTS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa REDCELL para reconhecimento e exploração web automatizados até pós-exploração e pivoting.",
+        "preconditions": "Acesso a um modelo com chamada de ferramentas e a um alvo alcançável pela internet.",
+        "impact": "Do acesso inicial ao movimento interno com pouca operação humana.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto à internet permite que terceiros vejam alvos, achados e chaves de provedor LLM.",
+        "stride": "I",
+        "mitigation": "Ligar só em loopback ou VPN; autenticação forte; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      },
+      {
+        "risk": "Credenciais padrão não trocadas dão controle do console e dos shells capturados.",
+        "stride": "S",
+        "mitigation": "Definir senha e chave antes do primeiro start; nunca expor o console."
+      },
+      {
+        "risk": "Socket Docker no worker equivale a root no host.",
+        "stride": "E",
+        "mitigation": "Isolar o host de execução e restringir o socket."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há um console de REDCELL no nosso espaço de endereços ou na nuvem da empresa, fora de um red team sancionado.",
+      "data_sources": [
+        "varredura de ativos externos e internos",
+        "respostas HTTP (título, favicon)",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o favicon conhecido e o texto 'REDCELL' nos próprios ativos; cruzar com a lista de engajamentos aprovados; qualquer instância sem dono é incidente.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Um host interno abre túnel SOCKS reverso ou ngrok logo após conexão de saída nova, padrão de pivoting automatizado.",
+      "data_sources": [
+        "EDR",
+        "netflow",
+        "DNS"
+      ],
+      "logic": "Correlacionar shell reverso ou processo novo com chisel/ngrok e resolução de domínios de túnel na mesma janela.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Desenvolvedores usam ngrok legitimamente."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "REDCELL não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; só perfil do rastreador e repositório.",
+      "source_ids": [
+        "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Marca no tráfego.",
+      "pir": "O navegador ou as ferramentas usam User-Agent próprio?"
+    },
+    {
+      "gap": "Instâncias com credenciais padrão.",
+      "pir": "Quantos consoles expostos mantêm a conta inicial? (não testar; só via relato)"
+    }
+  ],
+  "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-GH-REDCELL",
+    "SRC-SGITF-AI-AGENTS"
+  ]
+}

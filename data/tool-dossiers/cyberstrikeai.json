@@ -1,0 +1,1086 @@
+{
+ "meta": {
+  "slug": "cyberstrikeai",
+  "name": "CyberStrikeAI",
+  "tool_id": "TOOL-CYBERSTRIKEAI",
+  "hub_id": "HUB-CYBERSTRIKEAI",
+  "diamond_id": "DM-TOOL-CYBERSTRIKEAI",
+  "as_of": "2026-12-21",
+  "tier": "A",
+  "classification": "plataforma C2 com IA",
+  "dual_use": true,
+  "malicious_use_evidence": "confirmada",
+  "tlp": "CLEAR",
+  "analyst_note": "Não confundir com CyberStrike (CyberStrikeus/cyberstrike), projeto TypeScript distinto (ver dossiê cyberstrike). O rótulo 'CyberStrike' no ioc_match da Arctic Wolf em HUB-CYBERSTRIKEAI refere-se a CyberStrikeAI (conferido no original). Repositório oficial fora do ar desde 2026-11; arquitetura lida no código v1.8.1 em cache do proxy Go, sem executar nada."
+ },
+ "bluf_pt": "CyberStrikeAI é uma plataforma em Go que junta orquestração por LLM, cerca de 100 receitas de ferramentas, gerenciador de web shells e um C2 embutido num único console web (porta 8080, TLS autoassinado). É o framework agêntico com mais casos de intrusão documentados por fornecedores e governos, inclusive na América Latina (educação, Kaspersky; financeira não bancária na América do Sul, Group-IB). A ThreatBook, que comprou o projeto em setembro de 2026, retirou o código aberto em 26/11/2026, mas forks e builds renomeados (DesRedTeam, CyberSuperMan) seguem ativos. Julgamento: o uso malicioso continuará via forks (muito provável); a defesa deve caçar cadência, web shell e beacon do C2, não o nome da ferramenta.",
+ "bluf_en": "CyberStrikeAI is a Go platform that bundles LLM orchestration, about 100 tool recipes, a web-shell manager and a built-in C2 behind one web console (port 8080, self-signed TLS). It is the agentic framework with the most vendor- and government-documented intrusions, including in Latin America (education, Kaspersky; a South American non-bank lender, Group-IB). ThreatBook, which acquired it in September 2026, pulled the open-source code on 2026-11-26, but forks and renamed builds (DesRedTeam, CyberSuperMan) remain in use. Judgment: malicious use will very likely continue through forks; defenders should hunt tempo, web-shell and C2-beacon traits, not the tool name.",
+ "identity": {
+  "aliases": [
+   "CyberStrike-AI",
+   "cyberstrike-ai (nome do módulo Go)",
+   "CSAI (prefixo csai- visto pela Wiz)"
+  ],
+  "forks_variants": [
+   {
+    "name": "DesRedTeam (rebrand Windows do código de julho de 2026, com ponte para C2 externo e web shells Godzilla)",
+    "relation": "rebrand",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKEAI"
+    ]
+   },
+   {
+    "name": "Linha mantida v1.8.2 e linha 'community' iniciada em 2026-11-26 (forks listados pelo rastreador)",
+    "relation": "fork",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKEAI"
+    ]
+   },
+   {
+    "name": "CyberSuperMan / airsuperMAN (consoles renomeados por um operador; rótulo de operador, não framework)",
+    "relation": "rebrand",
+    "source_ids": [
+     "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+    ]
+   },
+   {
+    "name": "CyberStrikeAI Pro / Enterprise Edition (oferta fechada da ThreatBook via RedAgents)",
+    "relation": "derivado provável",
+    "source_ids": [
+     "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+     "SRC-THN-THREATBOOK-CYBERSTRIKEAI-2026-11"
+    ]
+   },
+   {
+    "name": "CyberStrike (CyberStrikeus/cyberstrike), fork do OpenCode em TypeScript",
+    "relation": "homônimo distinto",
+    "source_ids": [
+     "SRC-CYBERSTRIKE-REPO",
+     "SRC-OA-AGENT-CYBERSTRIKE"
+    ]
+   }
+  ],
+  "upstream": [
+   {
+    "url": "https://github.com/AIPentest/CyberStrikeAI",
+    "kind": "repo"
+   },
+   {
+    "url": "https://github.com/Ed1s0nZ/CyberStrikeAI",
+    "kind": "repo"
+   },
+   {
+    "url": "https://proxy.golang.org/github.com/!a!i!pentest/!cyber!strike!a!i/@v/list",
+    "kind": "package"
+   }
+  ],
+  "license": "Apache-2.0",
+  "language": [
+   "Go",
+   "JavaScript",
+   "Python (ferramentas auxiliares)"
+  ],
+  "first_seen": "2025-11",
+  "last_activity": "2026-11-19 (tag v1.8.1; forks ativos depois)",
+  "maintainer": "Ed1s0nZ, depois AIPentest; adquirido pela ThreatBook (fim de 09/2026)",
+  "status": "fechado"
+ },
+ "osint": {
+  "repo_metrics": {
+   "stars": 9037,
+   "forks": 2183,
+   "as_of": "2026-12-21",
+   "note": "visibility, not prevalence. Snapshot do deps.dev, possivelmente anterior à remoção; a THN cita mais de 7.400 estrelas e 1.300 forks no momento da retirada."
+  },
+  "timeline": [
+   {
+    "date": "2025-11-01",
+    "event": "Primeira versão pública segundo o rastreador (mês apenas).",
+    "source_ids": [
+     "SRC-OA-AGENT-CYBERSTRIKEAI"
+    ]
+   },
+   {
+    "date": "2026-01-20",
+    "event": "Início da janela em que a Team Cymru contou 21 IPs com CyberStrikeAI voltados a dispositivos Fortinet (até 26/02).",
+    "source_ids": [
+     "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03",
+     "SRC-AWS-FORTIGATE-AI-2026-02"
+    ]
+   },
+   {
+    "date": "2026-03-13",
+    "event": "Versão mais antiga ainda em cache no proxy Go (v1.3.25).",
+    "source_ids": [
+     "SRC-CYBERSTRIKEAI-SRC-V181"
+    ]
+   },
+   {
+    "date": "2026-07-10",
+    "event": "v1.7.0; base do rebrand DesRedTeam (código de julho).",
+    "source_ids": [
+     "SRC-CYBERSTRIKEAI-SRC-V181",
+     "SRC-OA-AGENT-CYBERSTRIKEAI"
+    ]
+   },
+   {
+    "date": "2026-09-30",
+    "event": "Início da intrusão em quatro contas AWS a partir de servidor CyberStrikeAI em Hong Kong (até 16/10).",
+    "source_ids": [
+     "SRC-ELASTIC-CYBERSTRIKEAI-AWS"
+    ]
+   },
+   {
+    "date": "2026-10-20",
+    "event": "JPCERT/CC registra tentativas com CyberStrikeAI, Cairn e ARTEX contra organizações japonesas (23/09 a 20/10).",
+    "source_ids": [
+     "SRC-JPCERT-AT-2026-0030"
+    ]
+   },
+   {
+    "date": "2026-11-02",
+    "event": "Kaspersky publica intrusões em educação na África e América Latina.",
+    "source_ids": [
+     "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11"
+    ]
+   },
+   {
+    "date": "2026-11-04",
+    "event": "CERT-In inclui CyberStrikeAI no ferramental da CRAFTY FALCON contra BFSI indiano.",
+    "source_ids": [
+     "SRC-CERTIN-CIAD-2026-0058"
+    ]
+   },
+   {
+    "date": "2026-11-13",
+    "event": "Elastic publica o caso AWS e os traços do web shell (OSPROBE, SystemUpdate); tag v1.8.0.",
+    "source_ids": [
+     "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+     "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+     "SRC-CYBERSTRIKEAI-SRC-V181"
+    ]
+   },
+   {
+    "date": "2026-11-19",
+    "event": "Última tag observada (v1.8.1).",
+    "source_ids": [
+     "SRC-CYBERSTRIKEAI-SRC-V181"
+    ]
+   },
+   {
+    "date": "2026-11-21",
+    "event": "CCCS atribui cerca de 28% da infraestrutura ofensiva com IA observada ao CyberStrikeAI.",
+    "source_ids": [
+     "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
+    ]
+   },
+   {
+    "date": "2026-11-25",
+    "event": "Microsoft relata oferta comercial CyberStrikeAI Enterprise pela ThreatBook.",
+    "source_ids": [
+     "SRC-MSFT-ARTEX-DEFENDERS-2026-11"
+    ]
+   },
+   {
+    "date": "2026-11-26",
+    "event": "ThreatBook encerra a versão open-source e remove o projeto do GitHub, alertando para forks.",
+    "source_ids": [
+     "SRC-THN-THREATBOOK-CYBERSTRIKEAI-2026-11"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "event": "Microsoft liga intrusão em provedor de internet a um console CyberStrikeAI, depois trocado por ARTEX 'Hounded'.",
+    "source_ids": [
+     "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "event": "Group-IB descreve o operador CyberSuperMan contra financeira não bancária na América do Sul.",
+    "source_ids": [
+     "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+    ]
+   },
+   {
+    "date": "2026-12-15",
+    "event": "Symantec: operador ligado ao CyberStrikeAI rodou cerca de 480 comandos em ~9 min numa organização em Taiwan.",
+    "source_ids": [
+     "SRC-SYMANTEC-MACHINE-SPEED-2026-12"
+    ]
+   }
+  ],
+  "ecosystem": [
+   {
+    "kind": "plugin",
+    "name": "Extensão Burp Suite e extensão de navegador (Chrome/Edge)",
+    "note": "enviam tráfego capturado ao console"
+   },
+   {
+    "kind": "mcp",
+    "name": "Servidor MCP HTTP (porta 8081, desligado por padrão) e federação de MCP externos",
+    "note": "stdio, SSE e HTTP; cabeçalho X-MCP-Token"
+   },
+   {
+    "kind": "skill",
+    "name": "Agent Skills, papéis (roles) e base de conhecimento RAG",
+    "note": "carregadas sob demanda; arquivos locais preservados em upgrade"
+   },
+   {
+    "kind": "package",
+    "name": "Módulo Go cyberstrike-ai (versões v1.3.25 a v1.8.1 em cache no proxy.golang.org)",
+    "note": "o código sobrevive no cache e em forks após a remoção"
+   },
+   {
+    "kind": "plugin",
+    "name": "Bots de chat: WeChat, WeCom, DingTalk, Lark, Telegram, Slack, Discord, QQ",
+    "note": "operação remota do agente por mensageria"
+   }
+  ],
+  "community_signals": [
+   {
+    "signal": "Contagem diária de consoles expostos, dominada por Hong Kong e China continental",
+    "where": "offensive.agency",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-OFFENSIVE-AGENCY-TRACKER",
+     "SRC-OA-AGENT-CYBERSTRIKEAI"
+    ]
+   },
+   {
+    "signal": "Co-hospedagem com HexStrike e ARTEX nos mesmos IPs",
+    "where": "offensive.agency (docs/EXPOSURE-OFFENSIVE-AGENCY.md)",
+    "weight": "fraco",
+    "source_ids": [
+     "SRC-OFFENSIVE-AGENCY-TRACKER"
+    ]
+   },
+   {
+    "signal": "Remoção pelo dono comercial após abuso; forks continuam",
+    "where": "The Hacker News",
+    "weight": "moderado",
+    "source_ids": [
+     "SRC-THN-THREATBOOK-CYBERSTRIKEAI-2026-11"
+    ]
+   }
+  ]
+ },
+ "architecture": {
+  "components": [
+   "servidor Go (Gin) com console web, API REST e WebSocket",
+   "orquestrador de agentes (single, Deep, Plan-Execute, Supervisor; runtime Pi 1.5.2 em Node no ramo não lançado, antes Eino)",
+   "gateway de ferramentas: ~100 receitas YAML (nmap, sqlmap, nuclei, metasploit, mimikatz, impacket...) e shell livre",
+   "gerenciador de web shells com terminal virtual",
+   "C2 embutido: listeners HTTP/TCP/WebSocket, beacons cifrados, gerador de payload com modelos de ocultação de processo",
+   "SQLite (data/*.db), RAG, workflows em grafo, gestão de ativos e vulnerabilidades",
+   "guarda de chamadas por regex (bloqueio de domínios de governo ativo por padrão, editável) e aprovação humana opcional"
+  ],
+  "models_providers": [
+   "canais compatíveis com OpenAI (OpenAI, DeepSeek, Qwen e outros)",
+   "DashScope/Alibaba como provedor padrão de embedding",
+   "modelo de visão separado para capturas e captchas"
+  ],
+  "agent_design": "planner/worker e supervisor multiagente; o modelo no servidor escolhe a ferramenta e um implante ou web shell simples executa",
+  "tool_surface": [
+   "exec e manipulação de arquivos",
+   "scanners de rede, web e nuvem",
+   "exploração e pós-exploração",
+   "buscadores de espaço de rede (FOFA, ZoomEye, Quake, Shodan)",
+   "web shell",
+   "C2 (sessões, tarefas, upload/download)",
+   "MCP externo"
+  ],
+  "default_ports": [
+   "8080/tcp (console, HTTPS autoassinado; 0.0.0.0 no config.example)",
+   "8081/tcp (MCP HTTP, desligado e em 127.0.0.1 por padrão)",
+   "listeners de C2 definidos pelo operador"
+  ],
+  "auth_model": "Senha única de admin gerada e impressa no primeiro início (banner ADMIN SETUP REQUIRED), sessões de 12 h e RBAC; MCP com Bearer do usuário ou cabeçalho global X-MCP-Token. Não há credencial padrão fixa na v1.8.1.",
+  "deployment": [
+   "binário Go via run.sh (instala venv Python)",
+   "auto-update a partir de repositório configurável (oficial, fork ou espelho)",
+   "Windows (DesRedTeam)",
+   "VPS em nuvem (HK, CN, US predominam na exposição)"
+  ],
+  "notes": "Inconsistência documental: o modelo de segurança diz que o C2 vem desligado, mas o config.example traz c2.enabled: true e a ausência da seção o habilita. O auto-update aponta para qualquer repositório configurado, o que vira vetor de cadeia de suprimentos depois da remoção do upstream."
+ },
+ "artefacts": [
+  {
+   "kind": "cert",
+   "value": "certificado autoassinado com CN=CyberStrikeAI (console); CN=DesRedTeam no rebrand",
+   "where": "rede",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "kind": "port",
+   "value": "8080/tcp com console CyberStrikeAI",
+   "where": "rede",
+   "use": "exposição",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "http-title",
+   "value": "CyberStrikeAI; DesRedTeam",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "marcadores de página 'CyberStrikeAI Logo' e brand-wordmark__ai (sobrevivem à troca de título)",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "kind": "favicon",
+   "value": "hashes MD5 de favicon listados na linha do rastreador",
+   "where": "web",
+   "use": "exposição",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0) em POST de formulário ao web shell",
+   "where": "web",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "CyberStrikeAI/1.7.4 (chamadas a buscador de espaço de rede) e CyberStrikeAI/1.0 (linha mantida, desde 2026-12-09)",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "kind": "user-agent",
+   "value": "AK47-HTTP-Probe/1.0",
+   "where": "web",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "servidor web executando echo :OSPROBE_%OS%:END (sondagem de SO do web shell)",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+   ]
+  },
+  {
+   "kind": "process",
+   "value": "persistência SystemUpdate (tarefa agendada ou chave Run) e LaunchAgent com.apple.systemupdate",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+    "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+   ]
+  },
+  {
+   "kind": "header",
+   "value": "X-Implant-Token / X-Session-Token em beacon de saída; caminhos /check_in, /tasks, /result, /upload, /ws",
+   "where": "rede",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKEAI",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "beacon de C2 a cada 5 s sem jitter por padrão, com UA de navegador truncado",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKEAI",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "log-line",
+   "value": "banner ADMIN SETUP REQUIRED no primeiro início",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "kind": "header",
+   "value": "X-MCP-Token (nome padrão do cabeçalho do MCP HTTP)",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "prefixos csai- em nomes criados pela operação",
+   "where": "nuvem",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "callbacks *.dnslog[.]cn para confirmar injeção cega/SSRF/XXE (serviço público compartilhado)",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "%TEMP%\\cs_exec_bats\\cs_<n>.bat e desredteam.exe (DesRedTeam)",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "infraestrutura das intrusões Elastic e Microsoft (IPs, domínio, hash de web shell PHP) em detections/iocs/agentic-frameworks-historical.csv",
+   "where": "rede",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+   ]
+  }
+ ],
+ "exposure_notes": "As impressões digitais combinam título, marcadores de página que resistem a renomeação, quatro hashes de favicon e o título DesRedTeam; por isso a série inclui rebrands. A porta 8080 domina porque é o padrão; 443/80/18080 indicam proxy reverso ou troca de porta. Exposição mede consoles alcançáveis, não operadores nem intrusões: há instâncias de teste legítimo, honeypots e co-hospedagem com outras ferramentas. Hospedagem concentrada em HK/CN reflete onde o projeto é popular, não atribuição. Os números do rastreador e o percentual do CCCS usam métodos diferentes e não se somam.",
+ "threat_profile": {
+  "observed_users": [
+   {
+    "ref": "CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11"
+    ]
+   },
+   {
+    "ref": "INCIDENT-CYBERSTRIKEAI-AWS-2026-10",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-ELASTIC-CYBERSTRIKEAI-AWS"
+    ]
+   },
+   {
+    "ref": "INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
+    ]
+   },
+   {
+    "ref": "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12",
+    "relation": "linked",
+    "source_ids": [
+     "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ]
+   },
+   {
+    "ref": "INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+    ]
+   },
+   {
+    "ref": "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-CERTIN-CIAD-2026-0058"
+    ]
+   },
+   {
+    "ref": "INCIDENT-JAPAN-BREACH-WAVE-2026",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-JPCERT-AT-2026-0030"
+    ]
+   },
+   {
+    "ref": "INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS",
+    "relation": "linked",
+    "source_ids": [
+     "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03",
+     "SRC-AWS-FORTIGATE-AI-2026-02"
+    ]
+   },
+   {
+    "ref": "INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+    ]
+   },
+   {
+    "ref": "Operador em organização de Taiwan (Symantec)",
+    "relation": "assessed",
+    "source_ids": [
+     "SRC-SYMANTEC-MACHINE-SPEED-2026-12"
+    ]
+   }
+  ],
+  "motivations": [
+   "financeira (dados de massa, fraude de pagamento, credenciais de nuvem para revenda)",
+   "acesso inicial",
+   "possível coleta (não demonstrada)"
+  ],
+  "sectors": [
+   "educação",
+   "telecom e provedores de internet",
+   "nuvem",
+   "financeiro e fintech",
+   "governo",
+   "varejo"
+  ],
+  "geography": "América Latina (educação, países não nomeados; financeira não bancária na América do Sul), África, Japão, Taiwan, Índia e vítimas globais em nuvem. Impacto no Brasil não demonstrado nas fontes consultadas.",
+  "evidence_class": "incidente confirmado",
+  "summary": "Vários operadores sem relação entre si, em geral sinofalantes segundo comentários e relatórios, nenhum atribuído a Estado. Usam a ferramenta para pós-exploração rápida: credenciais, DCSync, web shells em servidores vizinhos e coleta em massa."
+ },
+ "diamond": {
+  "adversary": {
+   "text": "Sem operador nomeado na maioria dos casos. Kaspersky vê operador sinofalante sem grupo conhecido; Group-IB descreve um operador financeiro (confiança moderada) com consoles renomeados CyberSuperMan; CERT-In liga à CRAFTY FALCON; Microsoft vê o mesmo operador trocar de ferramenta mantendo a infraestrutura.",
+   "refs": [
+    "CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM",
+    "INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11",
+    "CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA",
+    "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-CERTIN-CIAD-2026-0058",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+     "admiralty": "A2"
+    }
+   ]
+  },
+  "capability": {
+   "text": "Modelo escolhe ferramentas e um implante/web shell executa: DCSync até admin de domínio (Kaspersky), 56 chamadas AWS em 141 ms (Elastic), shells PHP em três servidores em 13 min (Microsoft), 2.192 variantes de web shell Razor numa só conversa (Group-IB), ~480 comandos em ~9 min (Symantec). C2 com beacons e geração de payload no próprio console.",
+   "refs": [
+    "TOOL-CYBERSTRIKEAI",
+    "LLMI-T015",
+    "LLMI-T028"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-SYMANTEC-MACHINE-SPEED-2026-12",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-CYBERSTRIKEAI-SRC-V181",
+     "admiralty": "A1"
+    }
+   ]
+  },
+  "infrastructure": {
+   "text": "Consoles na 8080 com certificado autoassinado compartilhado (Elastic: três IPs na mesma faixa em HK); console reaproveitado para ARTEX Hounded com domínio associado (Microsoft); VPS em HK/CN/US; acesso a modelos por canais compatíveis com OpenAI. Pivôs: certificado, marcadores de página, beacon sem jitter.",
+   "refs": [
+    "detections/iocs/agentic-frameworks-historical.csv"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+     "admiralty": "A1"
+    },
+    {
+     "source_id": "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-OFFENSIVE-AGENCY-TRACKER",
+     "admiralty": "B3"
+    },
+    {
+     "source_id": "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+     "admiralty": "A2"
+    }
+   ]
+  },
+  "victim": {
+   "text": "Educação (África, América Latina), quatro contas AWS, Kubernetes/EKS, provedor de internet com dados de assinantes, financeira não bancária sul-americana (15,6 milhões de registros contabilizados), BFSI indiano, organizações japonesas e de Taiwan.",
+   "refs": [
+    "CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM",
+    "INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+     "admiralty": "A2"
+    },
+    {
+     "source_id": "SRC-JPCERT-AT-2026-0030",
+     "admiralty": "A3"
+    }
+   ]
+  },
+  "socio_political": "Predomina motivo financeiro e coleta de dados de massa; nenhuma fonte atribui uso a Estado. A venda de edição comercial pela ThreatBook e a remoção do código mudam o acesso legítimo, não o dos operadores que já têm forks.",
+  "technological": "Cérebro no servidor e executor burro: o host da vítima não guarda artefato de IA. A detecção vem de cadência, web shell (UA e OSPROBE), persistência SystemUpdate e beacon do C2."
+ },
+ "ttps": [
+  {
+   "phase": "recon",
+   "text": "Varredura e fingerprint com nmap, nuclei, ffuf e buscadores de espaço de rede.",
+   "attack": [
+    "T1595.002",
+    "T1596"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "phase": "initial-access",
+   "text": "Exploração de aplicação web própria, SQL Server comprometido, injeção de template Razor em pod AKS, dispositivos Fortinet.",
+   "attack": [
+    "T1190"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+    "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03"
+   ]
+  },
+  {
+   "phase": "execution",
+   "text": "Comandos escolhidos pelo modelo executados por web shell ou implante; sondagem OSPROBE.",
+   "attack": [
+    "T1059.003",
+    "T1059.004",
+    "T1505.003"
+   ],
+   "atlas": [
+    "AML.T0040"
+   ],
+   "observed": true,
+   "source_ids": [
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+    "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+    "SRC-ELASTIC-AGENTIC-FRAMEWORKS"
+   ]
+  },
+  {
+   "phase": "persistence",
+   "text": "Tarefa agendada ou chave Run SystemUpdate; LaunchAgent no macOS.",
+   "attack": [
+    "T1053.005",
+    "T1547.001",
+    "T1543.001"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "phase": "credential-access",
+   "text": "Credenciais da configuração do app, dump de credenciais, DCSync, tokens IMDS e de service account, AD CS.",
+   "attack": [
+    "T1552.001",
+    "T1003.006",
+    "T1552.005",
+    "T1649"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+   ]
+  },
+  {
+   "phase": "discovery",
+   "text": "Sondagem de permissões AWS sub-segundo e reconhecimento de domínio.",
+   "attack": [
+    "T1580",
+    "T1087.002"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11"
+   ]
+  },
+  {
+   "phase": "lateral-movement",
+   "text": "Shells PHP em servidores vizinhos, relays internos, túnel Chisel, SSM SendCommand.",
+   "attack": [
+    "T1505.003",
+    "T1090",
+    "T1572",
+    "T1021"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+    "SRC-ELASTIC-CYBERSTRIKEAI-AWS"
+   ]
+  },
+  {
+   "phase": "collection",
+   "text": "Registros de assinantes, alunos e financeiros consultados em massa.",
+   "attack": [
+    "T1005",
+    "T1213"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11"
+   ]
+  },
+  {
+   "phase": "c2",
+   "text": "Beacon HTTP/TCP/WebSocket do C2 embutido com token de implante.",
+   "attack": [
+    "T1071.001"
+   ],
+   "atlas": [],
+   "observed": false,
+   "source_ids": [
+    "SRC-CYBERSTRIKEAI-SRC-V181",
+    "SRC-OA-AGENT-CYBERSTRIKEAI"
+   ]
+  },
+  {
+   "phase": "exfiltration",
+   "text": "Exportação de dados após admin de domínio; saída codificada em PDFs renderizados (Group-IB).",
+   "attack": [
+    "T1041"
+   ],
+   "atlas": [],
+   "observed": true,
+   "source_ids": [
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+   ]
+  }
+ ],
+ "threat_model": {
+  "as_attacker_capability": [
+   {
+    "scenario": "Aplicação web exposta explorada e convertida em web shell, com coleta em massa do banco em minutos",
+    "preconditions": "app com upload ou injeção explorável; credenciais de banco em arquivo de configuração",
+    "impact": "vazamento de dados de clientes em menos de 15 min",
+    "likelihood": "provável",
+    "confidence": "média",
+    "mitigations": [
+     "WAF e correção de upload",
+     "segredos fora da configuração do app",
+     "alerta de consulta em massa logo após primeiro acesso"
+    ]
+   },
+   {
+    "scenario": "Credencial de nuvem roubada usada em rajada de enumeração e execução via SSM",
+    "preconditions": "chave IAM ou token IMDS válido",
+    "impact": "segredos e execução em instâncias",
+    "likelihood": "provável",
+    "confidence": "média",
+    "mitigations": [
+     "IMDSv2 e menor privilégio",
+     "DET-AI-046/047",
+     "restrição de SSM SendCommand"
+    ]
+   },
+   {
+    "scenario": "Pós-exploração de AD até DCSync",
+    "preconditions": "servidor Windows comprometido no domínio",
+    "impact": "controle do domínio",
+    "likelihood": "chance equilibrada",
+    "confidence": "média",
+    "mitigations": [
+     "tiering de administração",
+     "detecção de DCSync",
+     "LAPS"
+    ]
+   }
+  ],
+  "if_deployed_internally": [
+   {
+    "risk": "Console com C2 e web shell exposto à internet vira ponto de tomada se a senha de admin vazar",
+    "stride": "E",
+    "mitigation": "acesso só por VPN, TLS próprio, c2.enabled: false se não usado"
+   },
+   {
+    "risk": "Auto-update apontado para fork não confiável após a remoção do upstream",
+    "stride": "T",
+    "mitigation": "fixar commit revisado e desligar update automático"
+   },
+   {
+    "risk": "Banco SQLite guarda credenciais de alvos, sessões e saídas",
+    "stride": "I",
+    "mitigation": "cifrar backups e limpar dados ao fim do projeto"
+   },
+   {
+    "risk": "Guarda de domínios de governo e aprovação humana são editáveis e não bloqueiam comandos ofuscados",
+    "stride": "R",
+    "mitigation": "auditoria ligada e revisão de regras"
+   }
+  ],
+  "abuse_of_the_agent": [
+   {
+    "risk": "Conteúdo do alvo com instruções que levam o agente a usar ferramentas fora do escopo (prompt injection)",
+    "mitigation": "papéis com ferramentas mínimas e HITL para ações destrutivas"
+   },
+   {
+    "risk": "MCP externo ou receita YAML adulterada executa comando malicioso no host do operador",
+    "mitigation": "só MCP confiável, permissões de arquivo e revisão"
+   },
+   {
+    "risk": "Roubo de chaves de modelo e de bots de chat guardadas na configuração",
+    "mitigation": "variáveis de ambiente e rotação"
+   }
+  ]
+ },
+ "hunting": [
+  {
+   "hypothesis": "Um web shell CyberStrikeAI está ativo num servidor web",
+   "data_sources": [
+    "EDR processos",
+    "logs de servidor web"
+   ],
+   "logic": "Processo filho de servidor web com eco do marcador OSPROBE, ou POST de formulário com UA CyberStrikeAI-WebShell; depois tarefa ou chave Run SystemUpdate criada pelo mesmo processo.",
+   "existing_detections": [
+    "DET-AI-066",
+    "DET-AI-048",
+    "DET-AI-053"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "SystemUpdate isolado é comum; exigir pai servidor web."
+  },
+  {
+   "hypothesis": "Um host interno fala com o C2 embutido",
+   "data_sources": [
+    "proxy",
+    "NDR",
+    "DNS"
+   ],
+   "logic": "Requisições a /check_in ou com cabeçalho X-Implant-Token em intervalo fixo de 5 s sem jitter.",
+   "existing_detections": [
+    "DET-AI-048"
+   ],
+   "new_rule_needed": true,
+   "fp_notes": "Forks podem mudar caminhos e intervalo."
+  },
+  {
+   "hypothesis": "Credencial de nuvem roubada operada por agente",
+   "data_sources": [
+    "CloudTrail"
+   ],
+   "logic": "Dezenas de chamadas da mesma identidade em menos de 1 s, negações seguidas de sucesso e SSM SendCommand segundos depois de ler segredo.",
+   "existing_detections": [
+    "DET-AI-046",
+    "DET-AI-047"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Ferramentas de inventário legítimas; filtrar por origem nova."
+  },
+  {
+   "hypothesis": "Console CyberStrikeAI ou DesRedTeam rodando dentro da rede",
+   "data_sources": [
+    "varredura interna",
+    "inventário TLS"
+   ],
+   "logic": "Certificado autoassinado com CN do framework, título ou marcadores de página na 8080.",
+   "existing_detections": [
+    "DET-AI-052"
+   ],
+   "new_rule_needed": false,
+   "fp_notes": "Pentest autorizado; confirmar com dono."
+  },
+  {
+   "hypothesis": "Coleta em massa logo após primeiro comando em app web",
+   "data_sources": [
+    "auditoria de banco",
+    "EDR"
+   ],
+   "logic": "Consulta ampla a tabela de clientes minutos depois do primeiro processo anômalo do app, com credencial lida da configuração.",
+   "existing_detections": [],
+   "new_rule_needed": true,
+   "fp_notes": "Relatórios agendados; usar linha de base por conta."
+  }
+ ],
+ "judgments": [
+  {
+   "statement": "O uso malicioso do CyberStrikeAI continuará em 2027 por forks e builds renomeados, apesar da retirada do código pela ThreatBook.",
+   "probability": "muito provável",
+   "confidence": "alta",
+   "basis": "forks ativos e casos depois da remoção",
+   "source_ids": [
+    "SRC-THN-THREATBOOK-CYBERSTRIKEAI-2026-11",
+    "SRC-OA-AGENT-CYBERSTRIKEAI",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+   ]
+  },
+  {
+   "statement": "Operadores trocarão de framework mantendo a infraestrutura; pivô por certificado e IP rende mais que o nome da ferramenta.",
+   "probability": "provável",
+   "confidence": "média",
+   "basis": "caso Hounded e co-hospedagem",
+   "source_ids": [
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+    "SRC-OFFENSIVE-AGENCY-TRACKER"
+   ]
+  },
+  {
+   "statement": "Haverá novo caso público com CyberStrikeAI ou derivado contra vítima na América Latina até o fim do 1º trimestre de 2027.",
+   "probability": "provável",
+   "confidence": "baixa",
+   "basis": "dois casos regionais em 2026",
+   "source_ids": [
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+    "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+   ]
+  },
+  {
+   "statement": "A maioria dos consoles expostos não está ligada a uma intrusão publicada.",
+   "probability": "provável",
+   "confidence": "baixa",
+   "basis": "exposição mede alcance, não uso",
+   "source_ids": [
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-CCCS-AI-ENABLED-TOOLS-2026-11"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "gap": "Kaspersky e Group-IB não nomeiam países das vítimas latino-americanas.",
+   "pir": "Há vítima brasileira confirmada de CyberStrikeAI ou derivado?"
+  },
+  {
+   "gap": "Elastic e Microsoft não provam que um LLM tomou cada decisão.",
+   "pir": "Há transcrição de console ligando decisões do modelo a ações na vítima?"
+  },
+  {
+   "gap": "Versões anteriores a v1.3.25 não estão em cache; a primeira versão vem só do rastreador.",
+   "pir": "Quando o projeto foi publicado e quais defaults tinha no início de 2026?"
+  },
+  {
+   "gap": "Original da Symantec lido parcialmente; relatório da Sophos (co-hospedagem com Cairn) não lido.",
+   "pir": "O que a Sophos atribui ao CyberStrikeAI no ataque a aplicação web?"
+  },
+  {
+   "gap": "Declaração da ThreatBook lida só via THN.",
+   "pir": "Qual o texto original e o escopo da remoção?"
+  },
+  {
+   "gap": "Defaults das linhas mantidas (UA, intervalo do beacon) mudam sem aviso.",
+   "pir": "Quais traços do v1.8.1 sobrevivem nos forks ativos?"
+  }
+ ],
+ "source_ids": [
+  "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
+  "SRC-AWS-FORTIGATE-AI-2026-02",
+  "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
+  "SRC-CERTIN-CIAD-2026-0058",
+  "SRC-CYBERSTRIKE-REPO",
+  "SRC-CYBERSTRIKEAI-SRC-V181",
+  "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
+  "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
+  "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
+  "SRC-GROUPIB-CYBERSUPERMAN-2026-12",
+  "SRC-JPCERT-AT-2026-0030",
+  "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11",
+  "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
+  "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+  "SRC-OA-AGENT-CYBERSTRIKE",
+  "SRC-OA-AGENT-CYBERSTRIKEAI",
+  "SRC-OFFENSIVE-AGENCY-TRACKER",
+  "SRC-SYMANTEC-MACHINE-SPEED-2026-12",
+  "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03",
+  "SRC-THN-THREATBOOK-CYBERSTRIKEAI-2026-11",
+  "SRC-WIZ-AGENTIC-ATTACKS-2026-11"
+ ]
+}
