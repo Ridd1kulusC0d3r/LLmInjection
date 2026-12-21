@@ -271,7 +271,7 @@
       "promoted_to": null
     },
     {
-      "id": "CAND-PROV-20261211-01",
+      "id": "CAND-014",
       "name": "Trigger-Gated Obfuscated Multimodal Injection",
       "status": "candidate",
       "summary": "An injection encoded in an adversarial image that a defender holding the image struggles to reverse, and that activates only on an attacker-chosen trigger phrase.",
@@ -290,7 +290,7 @@
       "promoted_to": null
     },
     {
-      "id": "CAND-PROV-20261212-01",
+      "id": "CAND-015",
       "name": "Legitimate Coding Agent Delivered as a Malware Payload",
       "status": "candidate",
       "summary": "Malware installs an off-the-shelf coding agent with all permissions and auto-approval, then tasks it in natural language from attacker infrastructure; the agent does the collection and exfiltration, so the only artefacts are a signed tool, a config file and a prompt.",
@@ -309,6 +309,49 @@
         "SRC-MSFT-CLICKFIX-OPENCODE-2026-12"
       ],
       "notes": "One campaign (Microsoft, 2026-12-08), no attribution. Differs from T013 (malware calling a model API to generate commands) in that the whole agent runtime is the payload. Propose as a technique only if a second, independent campaign appears.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-016",
+      "name": "Tool-Call Prefill Coercion",
+      "status": "fold-proposed",
+      "summary": "The model's chat template writes the opening of the assistant turn as a tool call, so the model only completes the arguments: forced decoding, not an instruction the model chooses to follow.",
+      "aliases": [],
+      "overlaps": [
+        "CAND-005",
+        "LLMI-T008"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposed in intake/editions/2026-12-17.md from JFrog 'Agent Takeout' (2026-12-15, grade A; queued as RQ-DIG-20261217-01, not yet a source). Treat as a sub-technique of CAND-005 if CAND-005 is promoted. JFrog is the second independent grade-A source for CAND-005 after Malspark.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-017",
+      "name": "Dangling-Reference Squatting in Agent Skills",
+      "status": "candidate",
+      "summary": "An agent skill tells the agent to install a package, clone a repo or fetch a domain whose name was deleted, renamed or never existed, so anyone can register it and the agent installs the new owner's code; on failure agents retry close variants or take the first registry hit.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T012",
+        "LLMI-T011"
+      ],
+      "evidence_sources": [],
+      "notes": "Bloom Security 2026-12-15 (grade A, vendor with a commercial interest; queued as RQ-DIG-20261218-02). Differs from slopsquatting because the name was once real or written by a human. Promote as its own technique only if a malicious claim is observed.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-018",
+      "name": "Telemetry-Field Injection Against Log-Reading Agents",
+      "status": "fold-proposed",
+      "summary": "Instructions planted in fields an attacker writes without authentication (User-Agent, referer, failed-login reason, ticket subject) reach an agent asked to read logs or alerts as tool output.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T002"
+      ],
+      "evidence_sources": [
+        "SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12"
+      ],
+      "notes": "Sub-case of LLMI-T002 (CVE-2026-135413). Better recorded as a dedicated test case than as a technique.",
       "promoted_to": null
     }
   ]

@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
-| Detections | 2 rule file(s), 1 specification(s) |
+| Detections | 4 rule file(s), 1 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
@@ -83,6 +83,20 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `network scans and listening ports`, `HTTP responses (console pages, auth realm)`, `container image inventory`, `EDR process and file events`, `console fingerprints that survive renames: page markers from tool templates, shared TLS certificates, private build strings, the 'ARTEX' 401 realm on port 8787 (Spectrum, RST Cloud, Check Point)`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-068 · Coding Agent Launched by a Hidden or Policy-Bypassing Script Host
+
+- **Severity:** high
+- **Hypothesis:** An implant drives a legitimate coding agent with remote prompts: a coding-agent CLI (OpenCode, Claude Code, Codex, Gemini CLI, Goose, Aider) is started by PowerShell or another script host running hidden, non-interactive or with the execution policy bypassed. Microsoft Threat Intelligence (2026-12-08) described a ClickFix campaign whose run-ai.ps1, refreshed hourly by a PDFViewerMaintenance scheduled task, launched OpenCode with an attacker-written config (permissions allow), automatic approval and free-tier models, tasked to collect Chrome/Edge cookie databases and upload them. The auto-approve setting lives in a config file, so DET-AI-032 (approval flags on the command line) does not see it. The run-ai.ps1, PDFViewerMaintenance and PDFViewer path strings are perishable IOCs.
+- **Telemetry:** `Sysmon event 1 or EDR process creation with parent image and parent command line`, `Scheduled task creation events (Security 4698 or TaskScheduler/Operational)`, `File access telemetry for browser cookie databases after the agent starts`, `Egress proxy or DNS logs for uploads from the agent process`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-068-coding-agent-launched-by-hidden-script-host.yml). Experimental and not run against real telemetry.
+
+### DET-AI-069 · OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path
+
+- **Severity:** high
+- **Hypothesis:** Malware delivers a legitimate coding agent as its payload and tasks it in natural language: OpenCode, unpacked under a user's AppData, is started in auto mode by PowerShell or another script host. Microsoft (2026-12-08) reported a ClickFix campaign doing exactly this, with an attacker-written config granting all permissions, an hourly scheduled task PDFViewerMaintenance and per-device prompts that upload browser cookie databases; no actor is attributed and no vulnerability is involved. The campaign paths are perishable IOCs; the behavioural branch needs auto mode, a script-host parent and a user-profile binary. Extends DET-AI-032, which covers the Claude Code and Gemini CLI equivalents.
+- **Telemetry:** `Sysmon event 1 or EDR process creation with image, command line, parent image and parent command line`, `scheduled task creation (Security 4698 or Task Scheduler operational log)`, `egress proxy or DNS logs for the agent's model provider and upload destination`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-069-opencode-auto-mode-launched-by-script-runner.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **AI Asset and Service Inventory** (`CTRL-AI-INVENTORY`): Maintain inventory of models, runtimes, agents, gateways, MCP servers and external providers.
@@ -99,7 +113,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ## 6. Limits of this page
 
 - All the evidence comes from one publisher (Google Threat Intelligence Group). Treat it as one voice until a second source confirms it.
-- 1 of 3 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 1 of 5 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

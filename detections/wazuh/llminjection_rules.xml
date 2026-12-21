@@ -71,4 +71,28 @@
     <mitre><id>T1059.001</id><id>T1053.005</id></mitre>
     <group>det-ai-068,sigma_experimental,</group>
   </rule>
+  <rule id="100810" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)^(?=[\s\S]*?(?:\\{1,2}opencode\.exe$))(?=[\s\S]*?(?:\\{1,2}PDFViewer\\{1,2}opencode\\{1,2}))</field>
+    <description>LLMInjection DET-AI-069: OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path</description>
+    <mitre><id>T1059.001</id><id>T1539</id></mitre>
+    <group>det-ai-069,sigma_experimental,</group>
+  </rule>
+  <rule id="100811" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\{1,2}opencode\.exe$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)(?:run\-ai\.ps1|PDFViewerMaintenance)</field>
+    <description>LLMInjection DET-AI-069: OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path</description>
+    <mitre><id>T1059.001</id><id>T1539</id></mitre>
+    <group>det-ai-069,sigma_experimental,</group>
+  </rule>
+  <rule id="100812" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)^(?=[\s\S]*?(?:\\{1,2}opencode\.exe$))(?=[\s\S]*?(?:\\{1,2}AppData\\{1,2}))</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\ \-\-auto</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(?:\\{1,2}powershell\.exe$|\\{1,2}pwsh\.exe$|\\{1,2}wscript\.exe$|\\{1,2}cscript\.exe$)</field>
+    <description>LLMInjection DET-AI-069: OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path</description>
+    <mitre><id>T1059.001</id><id>T1539</id></mitre>
+    <group>det-ai-069,sigma_experimental,</group>
+  </rule>
 </group>

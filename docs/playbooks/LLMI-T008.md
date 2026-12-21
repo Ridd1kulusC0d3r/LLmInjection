@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 24 record(s), 13 publisher(s), best grade A, newest 2026-12-02 |
 | Safe tests | 6 |
-| Detections | 2 rule file(s), 4 specification(s) |
+| Detections | 3 rule file(s), 3 specification(s) |
 | Controls | 2 |
 | Benchmarks | 3 |
 
@@ -170,12 +170,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR or auditd network connection events with process command line`, `VPC or host flow logs joined to process identity`, `MCP client tool-call logs (tool name, URL argument)`, `cloud audit logs for later use of instance-role credentials`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-061-mcp-fetch-tool-reaches-metadata-or-link-local.yml). Experimental and not run against real telemetry.
 
-### DET-AI-PROV-20261218-01 · Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents
+### DET-AI-070 · Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents
 
 - **Severity:** high
 - **Hypothesis:** Attacker-controlled fields in identity-provider logs (User-Agent of a failed sign-in, display message, outcome reason) can be written without any credential. When an administrator asks an AI agent to read those logs through an MCP server, the text arrives as tool output and can be followed as instructions within the server's OAuth scopes. CVE-2026-135413 (okta-mcp-server before 1.1.9, Okta advisory 2026-12-15) is the documented case; before 1.1.9 state-changing tools could also skip confirmation when the client lacked elicitation. Log events whose User-Agent or message addresses a model or names an admin action indicate an attempt; agent tool calls that change users, groups or factors right after a log query indicate success.
 - **Telemetry:** `Okta System Log (client.userAgent.rawUserAgent, displayMessage, outcome.reason)`, `MCP server or agent harness tool-call log (log query followed by state-changing tool)`, `Okta admin audit events for group, factor and password changes made by the MCP service app`
-- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-070-instruction-text-in-idp-log-user-agent.yml). Experimental and not run against real telemetry.
 
 ## 4. Prevent it
 
@@ -192,7 +192,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 4 of 6 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 3 of 6 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

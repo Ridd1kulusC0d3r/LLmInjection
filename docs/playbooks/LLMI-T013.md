@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 11 record(s), 6 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 1 rule file(s), 0 specification(s) |
+| Detections | 3 rule file(s), 0 specification(s) |
 | Controls | 0 |
 | Benchmarks | 0 |
 
@@ -70,6 +70,20 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Hypothesis:** A workload with no approved AI dependency contacts an LLM provider or AI gateway.
 - **Telemetry:** `dns`, `proxy`, `network-flow`, `workload-identity`
 - **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-001-unexpected-llm-egress.kql), [splunk](../../detections/splunk/det-ai-001-unexpected-llm-egress.spl). Experimental and not run against real telemetry.
+
+### DET-AI-068 · Coding Agent Launched by a Hidden or Policy-Bypassing Script Host
+
+- **Severity:** high
+- **Hypothesis:** An implant drives a legitimate coding agent with remote prompts: a coding-agent CLI (OpenCode, Claude Code, Codex, Gemini CLI, Goose, Aider) is started by PowerShell or another script host running hidden, non-interactive or with the execution policy bypassed. Microsoft Threat Intelligence (2026-12-08) described a ClickFix campaign whose run-ai.ps1, refreshed hourly by a PDFViewerMaintenance scheduled task, launched OpenCode with an attacker-written config (permissions allow), automatic approval and free-tier models, tasked to collect Chrome/Edge cookie databases and upload them. The auto-approve setting lives in a config file, so DET-AI-032 (approval flags on the command line) does not see it. The run-ai.ps1, PDFViewerMaintenance and PDFViewer path strings are perishable IOCs.
+- **Telemetry:** `Sysmon event 1 or EDR process creation with parent image and parent command line`, `Scheduled task creation events (Security 4698 or TaskScheduler/Operational)`, `File access telemetry for browser cookie databases after the agent starts`, `Egress proxy or DNS logs for uploads from the agent process`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-068-coding-agent-launched-by-hidden-script-host.yml). Experimental and not run against real telemetry.
+
+### DET-AI-069 · OpenCode Coding Agent Launched in Auto Mode by a Script Runner From a User Profile Path
+
+- **Severity:** high
+- **Hypothesis:** Malware delivers a legitimate coding agent as its payload and tasks it in natural language: OpenCode, unpacked under a user's AppData, is started in auto mode by PowerShell or another script host. Microsoft (2026-12-08) reported a ClickFix campaign doing exactly this, with an attacker-written config granting all permissions, an hourly scheduled task PDFViewerMaintenance and per-device prompts that upload browser cookie databases; no actor is attributed and no vulnerability is involved. The campaign paths are perishable IOCs; the behavioural branch needs auto mode, a script-host parent and a user-profile binary. Extends DET-AI-032, which covers the Claude Code and Gemini CLI equivalents.
+- **Telemetry:** `Sysmon event 1 or EDR process creation with image, command line, parent image and parent command line`, `scheduled task creation (Security 4698 or Task Scheduler operational log)`, `egress proxy or DNS logs for the agent's model provider and upload destination`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-069-opencode-auto-mode-launched-by-script-runner.yml). Experimental and not run against real telemetry.
 
 ## 4. Prevent it
 
