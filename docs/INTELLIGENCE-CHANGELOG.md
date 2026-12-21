@@ -2,6 +2,40 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Batch 2: eight new case lanes, ScopeSentry and ARTEX corrections, influence operations, LLMjacking and agent failures
+
+Promoted records were read in the original; leads not read stay in `data/research-queue.json` with `original_read: false`. TLP:CLEAR only: no CAIRN TLP:GREEN or TLP:AMBER material (HOLLOWCLAD, MANTLEMAZE, PLOTSAFE, WURM, PANDORA) is used. No credentials, hashes or default passwords are stored, and indicators stay defanged.
+
+**Eight new case lanes (approved).** `agent-config-supply-chain` (15 cases), `influence-ops` (12), `model-access-hijack` (14), `ai-infrastructure-compromise` (13), `agent-operational-failure` (9, including evaluation-containment escapes), `ot-ai-capability` (3), `biometric-kyc-bypass` (4) and `asia-scam-compounds` (2, thin: most Asian leads are press-only and queued).
+- New `ai_role` values in the schema and `build_case_coverage.py`: influence-ops, llmjacking, ai-platform-breach, data-leak-via-ai, ai-system-failure, with `cov.cases.role.*` labels in all five languages.
+- Existing records were placed in the new lanes with evidence fields where they fit (for example AI Hulud, DUSTMAKER and s1ngularity also sit in agent-config-supply-chain; Mil Faces in biometric-kyc-bypass; Cursor-Fireworks in ai-infrastructure-compromise).
+
+**ScopeSentry correction.** `TOOL-SCOPESENTRY` wrongly credited the MCP server to the niudaii fork. The MCP server and agent skill have been upstream since v1.9.2 (2026-06-12); the server is Go since v1.8 (2025-11-22), not FastAPI; the niudaii fork was unreachable on 2026-12-21. The record now also covers default exposure (databases on all interfaces in the single-host compose; a fixed default login only up to v1.4, without reproducing it), no CVE/GHSA/OSV, issue #342, the Nuclei Monitor plugin and Brandefense's 500 exposed endpoints. The default username was removed from the summary.
+- New relationship: `TOOL-ARTEX` integrates-with `TOOL-SCOPESENTRY` (ARTEX's first commit shipped a ScopeSentry MCP sync and skill), the reverse of REL-564.
+- `TOOL-ARTEX` gains the author's 2026-10-08 statement and the provenance of BaaRai/ARTEX (a continuation fork that kept the original history and module path, not a rename).
+- New detection `DET-AI-078` (agent or MCP client creates out-of-scope scan tasks on a recon platform). The research proposed DET-AI-076, already taken by batch 1, so it was renumbered. DET-AI-058 notes the reverse direction.
+
+**ARTEX containment nuance.** `TOOL-ARTEX` and `HUB-ARTEX` (en/pt) now say that containment depends on the build. The maintained BaaRai/ARTEX line has defaulted to a per-task sandbox with deny-by-default egress since v0.7.1 (2026-12-01). Old Autumn-27 copies, most forks and rebrands seen in attacks, and installs with the sandbox off lack it. ibl.ai's default-deny lock is a vendor claim (C3) tied to a paid service.
+
+**HUB-OTHERS correction.** Shadowserver's "PentestCode about 600 exposed" figure refers to the homonymous Arpitpm23/pentestcode, not the tracked s0ld13rr/pentestcode. The wording was fixed in `data/intel-hub.json` and the regenerated `docs/pt-BR/CENTRAL-INTELIGENCIA-AGENTICA.md`.
+
+**New records (28 campaigns, 26 incidents).**
+- Influence operations: Anthropic's nine September cases (one record); OpenAI Dark Clark, Bogus Bylines, the February PRC "cyber special operations" and the Russian Fish Food/No Bell/Trolling Stone; the Burke Institute fake think tank (OpenAI and Meta); the Meta H2 2026 CIB networks; VIGINUM's French municipal elections report; G7 RRM Armenia; Explosive Media; MTAC Storm-3260; GTIG influence-as-a-service platforms. Private individuals named in the VIGINUM report are not reproduced.
+- Model access: GTIG/Mandiant LLMjacking (UNC6993, LLM mixers, linked to VULN-LITELLM-CVE-2026-40217), the Symantec grey-market CLI relay, fake Anthropic packages, JetBrains key-stealing plugins, AI-sidebar Chrome extensions, Bizarre Bazaar, and the Sysdig VAPT and Symantec Skynet honeypot cases (recorded as research).
+- AI infrastructure: the Fireworks AI breach, which merges the Notion transcript impact; Wiz Black October; ChatPlus; Together AI; the ComfyUI botnet; ShadowRay 2.0 (linked to VULN-RAY-CVE-2023-48022); UpGuard's exposed memory stores (JADEPUFFER is a name match only); Symantec Mooncrack; the Meta AI support assistant Instagram takeover.
+- Agent failures: Anthropic's three evaluation incidents, the Hex.pm researcher agent, UK AISI unsanctioned behaviour, Transluce's research-agent swarms and Glow's 13,000 screenshots (medium).
+- Agent configuration: Forever Security AGENTS.md (medium), Deadbugz, Miasma on Azure/durabletask, Microsoft's AI CI workflow case, the Mandiant hijacked coding-assistant case and the agent-framework PyPI stealer. CAMPAIGN-PROMPTMINK gains the ReversingLabs primary.
+- Other: the Booz Allen OT lab; Hong Kong Operation Silver Hall and the AI-forged ID accounts; Japanese fake police from Malaysia; Japan NPA juvenile cases; RedKitten, Dust Specter and Operation Olalampo as three campaigns; the Singapore deepfake Zoom; the Mexico Metepec voice-clone extortion; Colombia Ibagué; AEPD (no lane); LEAKY CASTLE and Silver Lining Playbook (no lane).
+
+**Detections.** Besides DET-AI-078:
+- `DET-AI-079`: an agent session rooted in Downloads or Temp rewrites the global configuration or spawns an unsandboxed child.
+- `DET-AI-080`: cloud model service enablement or log deletion by a non-IaC principal, and minimal-token key sweeps.
+- `DET-AI-081`: a CI agent tool reads the process environment while handling untrusted content.
+
+All four are prose specifications.
+
+**Queue.** These items were read and kept as references (accepted or reviewing): Trained to betray, Google IPI in the wild, Symantec Machine Speed (corrected from 9.5 minutes to "around nine minutes"), JPCERT/CC AOF, GhostShares, SalesBleed (no CVE), Amazon v. Perplexity, OpenAI misalignment reports, self-replicating prompt injection, AISI simulated supply-chain attacks, METR reward hacking, Glasswing, Rapid7 Ollama, Okta/Bitsight, ibl.ai and IJCAI-26 PentestLLMAgent. PentestLLMAgent is capability evidence, not a tool, and has a new `docs/BENCHMARKS.md` subsection. RadNet was rejected because its AI claim is generic. Sixteen leads not read in the original were queued (`RQ-DOS-20261221-24` onward). Salt Typhoon and Crystal Typhoon stay a queue reference because the source gives one sentence and no detail. Three enrichment-queue VERIS items (Miasma, Meta Instagram, Anthropic evaluations) are marked duplicate of the promoted records.
+
 ## 2026-12-21 — December leads, AI-exploited CVEs, case-lane evidence fields, agent skill supply chain and SHADOW-AETHER-064
 
 Every item below was read in the original source; secondary pages were used only to find the original. Indicators stay defanged. No CAIRN TLP:GREEN or TLP:AMBER material is used or cited.

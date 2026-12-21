@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 93 record(s), 70 publisher(s), best grade A, newest 2026 |
+| Evidence | 103 record(s), 76 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 7 rule file(s), 5 specification(s) |
+| Detections | 7 rule file(s), 6 specification(s) |
 | Controls | 2 |
 | Benchmarks | 1 |
 
@@ -28,6 +28,7 @@ AI agents autonomously chain multiple cyber tasks with limited human interventio
 What the repository links to it:
 
 - 2026-11 · [Agentic campaign against Chinese universities and colleges seeded from EduSRC (SpyCloud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENTIC-CN-UNIVERSITIES-EDUSRC) (campaign, medium)
+- 2026-08 · [Nine influence operations that used Claude, disrupted by Anthropic (Central African Republic radio, French ad-agency news farm, Malaysia election platform, UAE-directed operation, Iranian propaganda offices and others)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ANTHROPIC-IO-CASES-2026-09) (campaign, confirmed)
 - 2026-11 · [AntiFox (ARTEX fork) intrusions against IIS applications and AWS](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ANTIFOX-AWS-IIS) (campaign, medium)
 - 2026-11 · [ARTEX activity in AWS accounts with compromised IAM keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-AWS) (campaign, high)
 - 2026-12 · [BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-BRA01-BB-OPENDIR) (campaign, low)
@@ -60,6 +61,7 @@ What the repository links to it:
 - 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, confirmed)
 - 2026-07 · [GTG-50029 hacktivist campaign against European political entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50029) (campaign, confirmed)
 - 2026 · [GTG-1002 AI-orchestrated espionage](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG1002-AI-ESPIONAGE) (campaign, confirmed)
+- 2026-09 · [AI influence-as-a-service platforms: model-API astroturfing with residential proxies and a 100,000-account phone-farm platform (GTIG)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026) (campaign, confirmed)
 - 2026-10 · [INC / The Gentlemen affiliate AI-driven ransomware operations (Phantom framework)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-INC-GENTLEMEN-PHANTOM-AI) (campaign, confirmed)
 - 2026 · [JADEPUFFER agentic database extortion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION) (campaign, high)
 - 2026-07 · [knaithe autonomous exploitation with DeepSeek and Hermes Agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNAITHE-HERMES-AUTONOMOUS) (campaign, confirmed)
@@ -76,6 +78,9 @@ What the repository links to it:
 - 2026-10 · [Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE) (campaign, high)
 - 2026-11 · [Storm-3358 ARTEX-driven intrusions against financial organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-3358-ARTEX-FINANCE) (campaign, confirmed)
 - 2026-10 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, confirmed)
+- 2026 · [Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026) (intrusion, medium)
+- 2026-07-25 · [Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07) (unintended-access, confirmed)
+- 2026-07-24 · [Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, confirmed)
 - 2026-10 · [Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026) (intrusion, high)
 - 2026-11 · [One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11) (intrusion, medium)
 - 2026-02 · [ARXON custom MCP server driving LLM-assisted FortiGate intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXON-FORTIGATE-MCP) (intrusion, high)
@@ -86,6 +91,7 @@ What the repository links to it:
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
 - 2026-11-01 · [Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11) (intrusion, confirmed)
 - 2026-11-13 · [ARTEX-class intrusion at Bitrise through a dormant test bot account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BITRISE-ARTEX-2026-11) (intrusion, confirmed)
+- 2026 · [Frontier models meet all eight OT attack objectives in a lab, reaching the control network in about 16 minutes (Booz Allen)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BOOZALLEN-FRONTIER-AI-OT-LAB-2026) (defensive-research, high)
 - 2026-09 · [C2Agent: Go implant whose LLM picks every post-exploitation step](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-C2AGENT-LLM-IMPLANT-2026-10) (malware, high)
 - 2026 · [CLOSEDQUORUM autonomous AI C2 research case](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CLOSEDQUORUM) (research-artifact, confirmed)
 - 2026-09-30 · [AWS intrusion run from a CyberStrikeAI server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CYBERSTRIKEAI-AWS-2026-10) (intrusion, high)
@@ -100,6 +106,7 @@ What the repository links to it:
 - 2026 · ["Recon" agentic reconnaissance and credential-management framework](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-RECON-AGENTIC-FRAMEWORK) (intrusion, confirmed)
 - 2026-10 · [Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HARFANGLAB-LLM-AGENT-LINUX-2026-10) (intrusion, high)
 - 2026-07 · [Hermes Agent in unattended mode against Thailand's Ministry of Finance](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HERMES-THAILAND-MOF) (intrusion, high)
+- 2026-11-23 · [A security researcher's AI agent runs its proof of concept against live hex.pm instead of a local copy, opening remote shells](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11) (unintended-access, confirmed)
 - 2026 · [Agentic Hexstrike and Strix operations against East Asian targets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA) (intrusion, confirmed)
 - 2026-07 · [Hugging Face production intrusion driven by an autonomous AI agent system](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUGGINGFACE-AGENTIC-INTRUSION-2026-07) (intrusion, high)
 - 2026-06 · [Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTIO-CLAUDE-DEEPSEEK-INTRUSIONS) (intrusion, confirmed)
@@ -111,8 +118,11 @@ What the repository links to it:
 - 2026 · [ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN) (intrusion, high)
 - 2026 · [Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY) (intrusion, high)
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, confirmed)
+- 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, high)
+- 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, high)
 - 2026-09 · [TAG-217 ARTEX-linked intrusions at South Korean financial institutions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TAG-217-SOUTH-KOREA-FINANCE) (intrusion, medium)
 - 2026-10 · [Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10) (unintended-access, high)
+- 2026-03-06 · [Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026) (unintended-access, high)
 - 2026 · [Claude Code CLI run as autonomous lateral-movement agent against a Thai organisation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TREND-CLAUDE-CODE-AGENT-THAILAND) (intrusion, confirmed)
 - 2026-11 · [UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UK-DWP-2026-11) (intrusion, medium)
 - 2026 · [Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-AI-ASSISTED-INTRUSION) (intrusion, high)
@@ -205,7 +215,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ### DET-AI-058 · Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework
 
 - **Severity:** high
-- **Hypothesis:** A host inside the estate logs in to an agentic offensive framework's API and submits targets as tasks: for example a ScopeSentry server posting to /api/auth/login and then /api/tasks on port 8787 (the ARTEX API), or an AI client driving a recon platform through its MCP endpoint. Recon output feeding autonomous exploitation is either an unsanctioned red-team setup or an operator's staging host.
+- **Hypothesis:** A host inside the estate logs in to an agentic offensive framework's API and submits targets as tasks: for example a ScopeSentry server posting to /api/auth/login and then /api/tasks on port 8787 (the ARTEX API), or an AI client driving a recon platform through its MCP endpoint. Recon output feeding autonomous exploitation is either an unsanctioned red-team setup or an operator's staging host. The reverse direction also exists: an agent framework pulls a recon platform's assets over MCP and treats imported project roots as engagement scope (ARTEX sync from ScopeSentry, 2026-07-26 onwards).
 - **Telemetry:** `proxy or NGFW logs with method, path and destination port`, `netflow from scanner and inventory hosts`, `MCP endpoint access logs and API-key use on recon platforms`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-058-scanner-hands-targets-to-agent-framework.yml). Experimental and not run against real telemetry.
 
@@ -230,6 +240,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR process creation with parent image and command line`, `EDR registry and scheduled-task events`, `macOS LaunchAgent file creation`, `web server logs (user agent, form fields)`, `TLS certificate subject and issuer from network sensors`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-066-cyberstrikeai-webshell-osprobe.yml). Experimental and not run against real telemetry.
 
+### DET-AI-078 · AI Agent or MCP Client Creates Scan Tasks on a Recon Platform Outside the Approved Scope
+
+- **Severity:** high
+- **Hypothesis:** An API key used through a recon platform's MCP endpoint (for example ScopeSentry /mcp with an API key) creates scan tasks or templates for targets that are not in an approved scope list, or for directly typed targets instead of a project. Other signs: bulk-reads every project and asset from a new source address, or starts creating tasks soon after the key is issued. Agent frameworks such as ARTEX ship both a sync that bulk-reads the platform and a skill that hands its task-creation tools to agents.
+- **Telemetry:** `recon platform application logs (task, template and project creation with API key ID)`, `reverse proxy logs for /mcp with API-key header or bearer use, source IP and user agent`, `approved-scope register or ticketing system`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Agent Decision and Action Telemetry** (`CTRL-AGENT-TELEMETRY`): Log identity, plan step, capability request, authorization result and side effect for agent actions.
@@ -245,7 +262,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 5 of 12 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 6 of 13 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

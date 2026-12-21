@@ -14,8 +14,8 @@
         "TOOL-ANTIFOX"
       ],
       "summary": {
-        "en": "Open-source multi-agent pentest and C2 platform driven by a planner model that splits a plain-language goal into intents for worker agents. The original repository was closed on 2026-10-08; forks, rebrands and a commercial edition persist. ARTEX and forks were over 60% of known AI pentest orchestrators seen by Cloudflare and about 70% of exposed frameworks in Shadowserver's daily scans.",
-        "pt": "Plataforma open-source multiagente de pentest e C2: um modelo planejador quebra um objetivo em linguagem natural em intents para agentes executores. O repositório original fechou em 08/10/2026; forks, rebrands e uma edição comercial continuam. ARTEX e forks eram mais de 60% dos orquestradores de pentest por IA vistos pela Cloudflare e cerca de 70% dos frameworks expostos nas varreduras diárias da Shadowserver."
+        "en": "Open-source multi-agent pentest and C2 platform driven by a planner model that splits a plain-language goal into intents for worker agents. The original repository was closed on 2026-10-08; forks, rebrands and a commercial edition persist. ARTEX and forks were over 60% of known AI pentest orchestrators seen by Cloudflare and about 70% of exposed frameworks in Shadowserver's daily scans. Containment depends on the build: the maintained BaaRai/ARTEX line has defaulted to a per-task sandbox with deny-by-default egress since v0.7.1 (2026-12-01); old copies and most forks used in attacks lack it or turn it off.",
+        "pt": "Plataforma open-source multiagente de pentest e C2: um modelo planejador quebra um objetivo em linguagem natural em intents para agentes executores. O repositório original fechou em 08/10/2026; forks, rebrands e uma edição comercial continuam. ARTEX e forks eram mais de 60% dos orquestradores de pentest por IA vistos pela Cloudflare e cerca de 70% dos frameworks expostos nas varreduras diárias da Shadowserver. A contenção depende do build: a linha mantida BaaRai/ARTEX tem sandbox por tarefa e egress deny-by-default por padrão desde a v0.7.1 (01/12/2026); cópias antigas e a maioria dos forks usados em ataques não têm ou desligam isso."
       },
       "ioc_source_ids": [
         "SRC-FBI-FLASH-20261113-ARTEX",
@@ -976,8 +976,8 @@
         "TOOL-STRIX"
       ],
       "summary": {
-        "en": "The category grows faster than the named projects: Cloudflare saw 50+ framework families probing its customers in three days, Shadowserver scans for 15 families (PentestCode about 600 exposed on 23 Nov), and two of the operator servers SpyCloud examined ran frameworks it could not tie to ARTEX, including the Brazilian e-CNPJ and Pix operation.",
-        "pt": "A categoria cresce mais rápido que os nomes: a Cloudflare viu mais de 50 famílias sondando clientes em três dias, a Shadowserver varre 15 famílias (PentestCode com cerca de 600 expostos em 23/11), e dois dos servidores que a SpyCloud examinou rodavam frameworks que ela não ligou ao ARTEX, entre eles a operação brasileira de e-CNPJ e Pix."
+        "en": "The category grows faster than the named projects: Cloudflare saw 50+ framework families probing its customers in three days, Shadowserver scans for 15 families (its 'PentestCode' count, about 600 exposed on 23 Nov, is for the homonymous Arpitpm23/pentestcode, not the s0ld13rr/pentestcode tracked here), and two of the operator servers SpyCloud examined ran frameworks it could not tie to ARTEX, including the Brazilian e-CNPJ and Pix operation.",
+        "pt": "A categoria cresce mais rápido que os nomes: a Cloudflare viu mais de 50 famílias sondando clientes em três dias, a Shadowserver varre 15 famílias (a contagem 'PentestCode', cerca de 600 expostos em 23/11, é do homônimo Arpitpm23/pentestcode, não do s0ld13rr/pentestcode acompanhado aqui), e dois dos servidores que a SpyCloud examinou rodavam frameworks que ela não ligou ao ARTEX, entre eles a operação brasileira de e-CNPJ e Pix."
       },
       "ioc_source_ids": [],
       "artefacts": [

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 24 record(s), 28 publisher(s), best grade A, newest 2026 |
+| Evidence | 34 record(s), 39 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 4 rule file(s), 7 specification(s) |
 | Controls | 1 |
@@ -30,21 +30,31 @@ What the repository links to it:
 - 2026-12 · [AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12) (campaign, high)
 - 2026-11 · [TrojanPony: look-alike coding-agent skill forks that side-load MopsStealer on Windows](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS) (campaign, high)
 - 2026-02 · [ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS) (campaign, confirmed)
+- 2026-04 · [ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026) (campaign, high)
+- 2026-08-10 · [Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08) (campaign, high)
+- 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
 - 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, confirmed)
+- 2026-06 · [Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JETBRAINS-AI-PLUGINS-KEY-THEFT-2025-2026) (campaign, confirmed)
 - 2026 · [TeamPCP LiteLLM supply-chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEAMPCP-LITELLM) (campaign, confirmed)
+- 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, high)
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, confirmed)
+- 2026-11-17 · [Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11) (supply-chain, confirmed)
 - 2026-01 · [Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AIR-RENDER-SKILL-HALLUCINATED-DOMAIN-2026) (defensive-research, high)
+- 2026-07-24 · [Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, confirmed)
 - 2025-07-13 · [Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0047) (atlas-incident, high)
 - 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, high)
 - 2026-12 · [Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BLOOM-PROJECT-DIBS-2026-12) (defensive-research, medium)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, confirmed)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, confirmed)
+- 2026-08-03 · [Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FIREWORKS-AI-BREACH-2026) (intrusion, confirmed)
 - 2026-11 · [Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11) (supply-chain, high)
 - 2024-02 · [Malicious Hugging Face models with pickle reverse-shell payloads](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-MALICIOUS-PICKLE-MODELS) (supply-chain, confirmed)
 - 2026-07 · [Hugging Face production intrusion driven by an autonomous AI agent system](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUGGINGFACE-AGENTIC-INTRUSION-2026-07) (intrusion, high)
 - 2026-07 · [Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026) (supply-chain, high)
 - 2026 · [Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-KASPERSKY-HF-PICKLE-2026-12) (supply-chain, high)
+- 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, high)
 - 2026 · [STARDUST CHOLLIMA Mastra AI package compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MASTRA-STARDUST) (supply-chain, confirmed)
+- 2026-06-05 · [Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06) (supply-chain, high)
 - 2026-01 · [MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026) (supply-chain, high)
 - 2025-08 · [s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT) (supply-chain, confirmed)
 - 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, confirmed)

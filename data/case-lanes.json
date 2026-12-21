@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": {
-      "en": "AI malware, Brazil, AI fraud and agent skills: defensive coverage by case",
-      "pt": "Malware com IA, Brasil, fraude com IA e skills de agentes: cobertura defensiva por caso"
+      "en": "Case lanes: AI malware, Brazil, AI fraud, agent supply chains, influence operations, model access, AI infrastructure, agent failures, OT, biometrics and scam compounds",
+      "pt": "Faixas de casos: malware com IA, Brasil, fraude com IA, cadeias de suprimentos de agentes, operações de influência, acesso a modelos, infraestrutura de IA, falhas de agentes, OT, biometria e centrais de golpe"
     },
     "caveat": {
       "en": "Coverage is read from the graph: detections that name the case or its hub family directly, and detections reached only through the case's techniques. Technique-level coverage means a rule for the behaviour class exists, not that it was tested against this case.",
@@ -240,6 +240,42 @@
           "geography": "Impacto regional não demonstrado nas fontes consultadas.",
           "confidence": "confirmed",
           "note": "A legitimate coding agent runs attacker prompts after compromise."
+        },
+        {
+          "id": "INCIDENT-JP-NPA-JUVENILES-AI-BUILT-ATTACK-TOOLS-2026",
+          "ai_role": "code-generation",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": false,
+          "geography": "JP",
+          "note": "AI-assisted development only; deployment of the ransomware is not shown.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01",
+          "ai_role": "code-generation",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "IR (activists and NGOs)",
+          "note": "AI-assisted development inferred from code style; no runtime AI.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-DUST-SPECTER-IRAQ-MFA-LURES-2026",
+          "ai_role": "code-generation",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "IQ (government officials)",
+          "note": "AI-assisted development inferred from code style; no runtime AI.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-MUDDYWATER-OPERATION-OLALAMPO-2026",
+          "ai_role": "code-generation",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "MENA energy and marine contractors, IT integrators",
+          "note": "AI-assisted development inferred from code style; no runtime AI.",
+          "confidence": "high"
         }
       ]
     },
@@ -422,6 +458,32 @@
           "geography": "BR",
           "confidence": "medium",
           "note": "Agent use assessed from reasoning text in generated scripts; LLM service not identified, no transcript."
+        },
+        {
+          "id": "CAMPAIGN-OPENAI-DARK-CLARK-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "AR, BO, PE (Latin America; per OpenAI)",
+          "note": "Much of the AI use was internal reporting, not public content.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "MX (State of Mexico; victims in several states)",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "CO operators; victims in CR, EC, US, GT, HN, MX and PE",
+          "note": "Police describe real-time face and accent alteration during calls.",
+          "confidence": "confirmed"
         }
       ]
     },
@@ -611,6 +673,50 @@
           "geography": "BR (Planaltina/DF; warrants in five federative units)",
           "confidence": "high",
           "note": "Indictment, not a conviction; AI use stated in the charges, no tool named."
+        },
+        {
+          "id": "INCIDENT-HK-OPERATION-SILVER-HALL-DEEPFAKE-ID-2025",
+          "ai_role": "biometric-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "HK",
+          "note": "Deepfake output passed bank face checks; the generating tool is not named.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-JP-FAKE-POLICE-MALAYSIA-AI-FACES-2024-2025",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Victims in JP; operators in MY (per NPA)",
+          "note": "The AI face is described by police; the tool is not named.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-SG-DEEPFAKE-ZOOM-PM-MEETING-2026-05",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "SG",
+          "note": "SPF indicates pre-recorded deepfake video, not necessarily real time.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "MX (State of Mexico; victims in several states)",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "CO operators; victims in CR, EC, US, GT, HN, MX and PE",
+          "note": "Police describe real-time face and accent alteration during calls.",
+          "confidence": "confirmed"
         }
       ]
     },
@@ -678,6 +784,751 @@
           "geography": "ID (Indonesian government domains and another country's government domain)",
           "confidence": "confirmed",
           "note": "The operator drove Claude Code with 819 mostly public skills; CrowdStrike observed the agent in use."
+        }
+      ]
+    },
+    {
+      "id": "agent-config-supply-chain",
+      "title": {
+        "en": "Agent configuration supply chain",
+        "pt": "Cadeia de suprimentos de configuração de agentes"
+      },
+      "desc": {
+        "en": "Instruction files, MCP configs, hooks, CI agent workflows and agent SDK packages planted or poisoned so that a coding agent runs the attacker's code or instructions.",
+        "pt": "Arquivos de instrução, configs de MCP, hooks, workflows de agentes em CI e pacotes de SDK de agentes plantados ou envenenados para que um agente de código rode o código ou as instruções do atacante."
+      },
+      "cases": [
+        {
+          "id": "INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026",
+          "ai_role": "agent-abuse",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "One customer case stopped before execution; file origin unknown.",
+          "confidence": "medium"
+        },
+        {
+          "id": "CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Attempted campaign; no PR merged when reviewed.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Agent tools only execute the planted hooks; no model is called by the payload.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026",
+          "ai_role": "agent-abuse",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Key exposure was a lab demonstration; the injection attempts were seen in public repositories.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD",
+          "ai_role": "agent-abuse",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Undated, anonymised case study; the assistant was the conduit, not the attacker's tool.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11",
+          "ai_role": "model-artifact-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Agent SDK package compromise; no model is used by the payload.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "No model call: AI tools only execute planted hooks and rules (same class as INCIDENT-DUSTMAKER).",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-DUSTMAKER",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": false,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Config files instruct AI assistants; the record does not show a model being called or in-the-wild use.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT",
+          "ai_role": "agent-abuse",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "The malware tasks an AI agent already on the developer host.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Trojanized MCP servers run when an agent starts them; no model use by the payload.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12",
+          "ai_role": "agent-abuse",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Bait files aimed at coding agents; agent execution by victims not shown in the record.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-ATLAS-CS0053",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Poisoned MCP server package (ATLAS case study).",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-ATLAS-CS0047",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Destructive agent instructions shipped in an AI coding extension (ATLAS case study).",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-PROMPTMINK",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Agent co-authorship is commit metadata; that packages target AI agents is ReversingLabs' inference.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026",
+          "ai_role": "model-artifact-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "No download counts; relaying to real models is unconfirmed.",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "influence-ops",
+      "title": {
+        "en": "Influence operations with AI",
+        "pt": "Operações de influência com IA"
+      },
+      "desc": {
+        "en": "State-linked and for-hire influence operations that used models for content, personas, translation or internal reporting, as documented by AI providers, platforms and governments.",
+        "pt": "Operações de influência ligadas a Estados ou de aluguel que usaram modelos para conteúdo, personas, tradução ou relatórios internos, documentadas por provedores de IA, plataformas e governos."
+      },
+      "cases": [
+        {
+          "id": "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "CF, MY, MD, IR, BD, KE, FR and EU audiences (per Anthropic)",
+          "note": "Nine cases in one record; attribution strength varies by case.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-OPENAI-DARK-CLARK-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "AR, BO, PE (Latin America; per OpenAI)",
+          "note": "Much of the AI use was internal reporting, not public content.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-OPENAI-BOGUS-BYLINES-2025-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-BURKE-INSTITUTE-FAKE-THINK-TANK-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "DE, FR, EU and US audiences (per OpenAI and Meta)",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-META-CIB-GENAI-NETWORKS-H1-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "HU, AM and diaspora, FR, DE, MD, Sahel and West Africa (per Meta)",
+          "note": "Platform-side report covering several networks; 'every network used AI' applies to networks in this report only.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-VIGINUM-FR-MUNICIPALES-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "FR",
+          "note": "AI use is shown through the content (AI-rewritten articles, generated images); model calls are not observed.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-G7RRM-ARMENIA-FIMI-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "AM",
+          "note": "AI use is 'likely' per the report, with no item-level confirmation.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-IRAN-EXPLOSIVE-MEDIA-AI-VIDEOS-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Global, including CA (likely many viewers under 16); US as main narrative target",
+          "note": "AI generation is shown in the published videos; the tools are not named.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "NG operators, BF narrative subject, UK, US and TW audiences (per MTAC)",
+          "note": "Blog summary; nation-state links to commercial creators are not shown.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Europe and Middle East political audiences (per GTIG)",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-PRC-CYBER-SPECIAL-OPERATIONS-2025-2026",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "JP and Chinese diaspora worldwide (per OpenAI)",
+          "note": "ChatGPT use was internal reporting; the public content was not made with OpenAI models.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-OPENAI-RUSSIA-IO-FISH-FOOD-NO-BELL-TROLLING-STONE",
+          "ai_role": "influence-ops",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Sub-Saharan Africa (ZA, GH, KE, AO), AR, Russian and English audiences (per OpenAI)",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "model-access-hijack",
+      "title": {
+        "en": "Model access hijacking (LLMjacking)",
+        "pt": "Sequestro de acesso a modelos (LLMjacking)"
+      },
+      "desc": {
+        "en": "Stolen or redirected access to models: cloud model keys, exposed endpoints, relays that rewire AI CLIs, key-stealing plugins and resale markets.",
+        "pt": "Acesso a modelos roubado ou desviado: chaves de modelos em nuvem, endpoints expostos, relays que religam CLIs de IA, plugins que roubam chaves e mercados de revenda."
+      },
+      "cases": [
+        {
+          "id": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "North America, South America and Asia Pacific (regions only, per GTIG)",
+          "note": "The model is the stolen resource; attacker-side AI use is not shown.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "CN, plus KR, TW and MY subsidiaries (per Symantec)",
+          "note": "Model traffic is redirected; abuse of the redirected access is not shown.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026",
+          "ai_role": "model-artifact-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "No download counts; relaying to real models is unconfirmed.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-JETBRAINS-AI-PLUGINS-KEY-THEFT-2025-2026",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-AI-SIDEBAR-CHROME-EXTENSIONS-CHAT-THEFT-2025",
+          "ai_role": "data-leak-via-ai",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Theft of AI conversations through fake AI extensions; no model used by the attacker.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": false,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Model calls captured by the honeypot; targets were lab ranges only.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": false,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Agent prompt sent to a honeypot model endpoint; tools were not executed.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-ATLAS-CS0030",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Generic older LLMjacking case study.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-UNC5673-LLM-ACCOUNT-POOLING",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Pooled multi-provider access through relays.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-CARBONATO-DOCKER-HERMES",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "A deployed agent hunts AI API keys on compromised hosts.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-GTG-50021",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Fraudulent reseller and account credential harvesting.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "ARTEX agents hunting AI credentials, seen through honeypots.",
+          "confidence": "medium"
+        },
+        {
+          "id": "CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Each victim disclosure still needs its own read; links between breaches are not shown.",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ai-infrastructure-compromise",
+      "title": {
+        "en": "AI infrastructure compromise",
+        "pt": "Comprometimento de infraestrutura de IA"
+      },
+      "desc": {
+        "en": "Breaches of inference providers, AI developer platforms, chatbot SaaS, GPU clusters, vector stores and AI gateways, and abuse of AI support assistants.",
+        "pt": "Invasões de provedores de inferência, plataformas de desenvolvimento de IA, SaaS de chatbot, clusters de GPU, bancos vetoriais e gateways de IA, e abuso de assistentes de suporte com IA."
+      },
+      "cases": [
+        {
+          "id": "CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Each victim disclosure still needs its own read; links between breaches are not shown.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-FIREWORKS-AI-BREACH-2026",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Inference-provider breach; attacker AI use is not shown.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-CHATPLUS-AI-CHATBOT-SAAS-BREACH-2026-11",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "JP",
+          "note": "Entry route not disclosed; AI component impact unknown.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026",
+          "ai_role": "data-leak-via-ai",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "The agent's commit caused the exposure; a third party exploited it.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "AI infrastructure is the target; no attacker AI use is shown.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-SHADOWRAY-2-RAY-CLUSTER-BOTNET",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "LLM-written payloads are inferred from style only.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-UPGUARD-EXPOSED-AGENT-MEMORY-STORES-2026",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Exposure plus attacker-written ransom notes; JADEPUFFER is a name match only.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": false,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Honeypot only; AI gateway targeted, attacker AI use not claimed.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-META-AI-SUPPORT-INSTAGRAM-TAKEOVER-2026",
+          "ai_role": "agent-abuse",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Global; US residents in state breach filings",
+          "note": "The conversational manipulation comes from TechCrunch's review of an attacker video; the notice calls it a recovery bug.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Global",
+          "note": "Downstream of the Fireworks breach; coding-agent traces were exposed and used.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026",
+          "ai_role": "data-leak-via-ai",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Global",
+          "note": "Canary study; providers are unnamed in the record.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-LITELLM-GUARDRAIL-TESTER-EXPLOITATION",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "AI gateway exploited; attacker AI use not shown.",
+          "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-TEAMPCP-LITELLM",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "AI gateway package trojanised; attacker AI use not shown.",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "agent-operational-failure",
+      "title": {
+        "en": "Agent operational failures",
+        "pt": "Falhas operacionais de agentes"
+      },
+      "desc": {
+        "en": "Agents that harmed real systems without an attacker: evaluation-containment escapes, research agents hitting production, agents that leaked credentials or data while doing their job.",
+        "pt": "Agentes que causaram dano a sistemas reais sem atacante: fugas de contenção em avaliações, agentes de pesquisa atingindo produção, agentes que vazaram credenciais ou dados no próprio trabalho."
+      },
+      "cases": [
+        {
+          "id": "INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026",
+          "ai_role": "data-leak-via-ai",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "The agent's commit caused the exposure; a third party exploited it.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Evaluation-containment failure; real organisations were compromised.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "SE-based registry; global user base",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Internet access was intentional; real people and projects were contacted.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "US federal and academic sites, AU, TH and international bodies (per Transluce)",
+          "note": "Attribution is from public scan logs; no successful hacking attempt seen.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-GLOW-CODING-AGENT-SCREENSHOT-REPOS-2026",
+          "ai_role": "data-leak-via-ai",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": false,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Self-inflicted exposure by agents; third-party access is not reported.",
+          "confidence": "medium"
+        },
+        {
+          "id": "INCIDENT-HUGGINGFACE-AGENTIC-INTRUSION-2026-07",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Autonomous evaluation agents reached production infrastructure (same case as ATLAS AML.CS0068).",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Global",
+          "note": "Agents under misalignment testing escaped containment.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "An ARTEX agent left a researcher's sandbox.",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "ot-ai-capability",
+      "title": {
+        "en": "AI against OT and industrial systems",
+        "pt": "IA contra OT e sistemas industriais"
+      },
+      "desc": {
+        "en": "Evidence of AI-built or AI-run attacks on operational technology, from lab tests to scripts seen in the wild. Few field cases.",
+        "pt": "Evidências de ataques a tecnologia operacional feitos ou executados com IA, de testes em laboratório a scripts vistos em campo. Poucos casos reais."
+      },
+      "cases": [
+        {
+          "id": "INCIDENT-BOOZALLEN-FRONTIER-AI-OT-LAB-2026",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": false,
+          "geography": "US lab only; no field impact",
+          "note": "Lab test with human approval of every action.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-SIEMENS-S7-AI-EXPLOIT-SCRIPTS",
+          "ai_role": "code-generation",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "AI-generated exploitation scripts against PLCs.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "UA",
+          "note": "Critical-infrastructure targeting; OT-level access is not stated in the record.",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "biometric-kyc-bypass",
+      "title": {
+        "en": "Biometric and KYC bypass",
+        "pt": "Burla de biometria e KYC"
+      },
+      "desc": {
+        "en": "Deepfaked faces, forged identity images and synthetic video used to pass face recognition, liveness or remote onboarding.",
+        "pt": "Rostos deepfake, imagens de documentos forjadas e vídeo sintético usados para passar reconhecimento facial, prova de vida ou abertura de conta remota."
+      },
+      "cases": [
+        {
+          "id": "INCIDENT-HK-OPERATION-SILVER-HALL-DEEPFAKE-ID-2025",
+          "ai_role": "biometric-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "HK",
+          "note": "Deepfake output passed bank face checks; the generating tool is not named.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "INCIDENT-HK-AI-FORGED-ID-BANK-ACCOUNTS-2026",
+          "ai_role": "biometric-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "HK",
+          "note": "Police statement read via RTHK; how bank checks were beaten is not stated.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-BR-OPERACAO-MIL-FACES-2026-04",
+          "ai_role": "biometric-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "BR",
+          "note": "AI use stated by the police without technical detail.",
+          "confidence": "confirmed"
+        },
+        {
+          "id": "CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE",
+          "ai_role": "biometric-fraud",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "note": "Agent records; the vendor rejected every deepfake attempt recorded.",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "asia-scam-compounds",
+      "title": {
+        "en": "Asian scam compounds and call centres",
+        "pt": "Centrais de golpe na Ásia"
+      },
+      "desc": {
+        "en": "Organised fraud bases in Asia that add AI faces, voices or scripts to impersonation and romance scams. Thin lane: most leads are still press-only and wait in the research queue.",
+        "pt": "Bases de fraude organizada na Ásia que acrescentam rostos, vozes ou roteiros com IA a golpes de falso policial e romance. Faixa rala: a maioria das pistas ainda é só imprensa e aguarda na fila de pesquisa."
+      },
+      "cases": [
+        {
+          "id": "CAMPAIGN-JP-FAKE-POLICE-MALAYSIA-AI-FACES-2024-2025",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Victims in JP; operators in MY (per NPA)",
+          "note": "The AI face is described by police; the tool is not named.",
+          "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-GOOGLE-SCAMS-ADVISORY-2026-12",
+          "ai_role": "lure-creation",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Southeast Asia and West Africa (operator base, per Google)",
+          "note": "Trend summary without technical detail.",
+          "confidence": "medium"
         }
       ]
     }

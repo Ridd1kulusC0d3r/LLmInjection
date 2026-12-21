@@ -14,7 +14,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 43 |
+| 1 | ARTEX | 45 |
 | 2 | CAIRN | 8 |
 | 3 | CyberStrikeAI | 9 |
 

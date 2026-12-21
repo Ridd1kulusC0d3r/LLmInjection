@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 11 record(s), 11 publisher(s), best grade A, newest 2026-12 |
+| Evidence | 13 record(s), 13 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 5 rule file(s), 2 specification(s) |
+| Detections | 5 rule file(s), 4 specification(s) |
 | Controls | 3 |
 | Benchmarks | 6 |
 
@@ -33,6 +33,8 @@ What the repository links to it:
 - 2025-05-24 · [AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0055) (atlas-exercise, confirmed)
 - 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, confirmed)
 - 2025-08-06 · [Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0063) (atlas-exercise, confirmed)
+- 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, medium)
+- 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, confirmed)
 - 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, medium)
 - 2026-12-01 · [ARTEX follows instructions planted in a scanned site and runs them on the operator's server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ARTEX-GHSA-9FQX-7XV3-GJ58) (prompt-injection-rce, confirmed)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, confirmed)
@@ -112,6 +114,20 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `Okta System Log (client.userAgent.rawUserAgent, displayMessage, outcome.reason)`, `MCP server or agent harness tool-call log (log query followed by state-changing tool)`, `Okta admin audit events for group, factor and password changes made by the MCP service app`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-070-instruction-text-in-idp-log-user-agent.yml). Experimental and not run against real telemetry.
 
+### DET-AI-079 · Coding-Agent Session Started From a Downloads or Temp Folder Rewrites Global Agent Configuration or Spawns an Unsandboxed Child Session
+
+- **Severity:** high
+- **Hypothesis:** A coding-agent process whose working directory is a user Downloads, Desktop or temp folder (not a known repository) writes the machine-wide agent configuration (for example a new MCP server entry that runs a package installer) or launches a child agent session with approvals or the sandbox disabled. Forever Security stopped a case in which a planted AGENTS.md in Downloads did both (INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026); Miasma and AI Hulud planted the per-repository equivalents.
+- **Telemetry:** `EDR process creation with working directory and command line for agent CLIs`, `file integrity monitoring on user-level and machine-level agent configuration files`, `package manager executions whose parent is an agent process`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
+### DET-AI-081 · CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content
+
+- **Severity:** high
+- **Hypothesis:** In a CI job that runs an AI agent on issue, comment or pull-request text from outside contributors, an agent tool (file read, shell or fetch) reads the process environment file of itself or another process, runner credential files or workflow token paths, or the agent proposes a commit adding invisible HTML or script to documentation. Microsoft showed the file-read path exposing the workflow API key in a lab and saw injection attempts against AI triage bots in public repositories (INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026).
+- **Telemetry:** `CI runner audit or eBPF file-open events for /proc/*/environ and credential paths`, `agent tool-call logs from the workflow (tool name and arguments)`, `pull requests opened by agent identities with diff content`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Data-Flow Provenance and Taint Policy** (`CTRL-DATAFLOW-TAINT`): Attach source/reader capability tags to all data, propagate through derivations, and deny side-effecting tool calls whose arguments depend on untrusted or non-shareable data unless an explicit policy allows it (default deny).
@@ -128,7 +144,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 2 of 7 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 4 of 9 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 
