@@ -62,7 +62,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **26 of 72** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **28 of 74** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **98** | **60** | **28** | **311** |
+| **75** | **115** | **98** | **60** | **28** | **314** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **72** | **32** | **21** | **12** | **731** | **128** |
+| **40** | **74** | **32** | **21** | **12** | **735** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1237,6 +1237,8 @@ telemetry + detection
 | `DET-AI-068` | **Coding Agent Launched by a Hidden or Policy-Bypassing Script Host** | endpoint | high | specification |
 | `DET-AI-072` | **Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent** | endpoint | high | specification |
 | `DET-AI-073` | **AI Coding-Agent Credential File Read by a Process That Is Not the Agent** | endpoint | high | specification |
+| `DET-AI-074` | **MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback** | mcp | high | specification |
+| `DET-AI-075` | **Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy** | network | high | specification |
 
 <!-- gen:detections:end -->
 
@@ -1337,7 +1339,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 250 |
+| **A** | Primary or authoritative | 253 |
 | **B** | Strong secondary | 33 |
 | **C** | Reputable press | 21 |
 | **D** | Community | 7 |

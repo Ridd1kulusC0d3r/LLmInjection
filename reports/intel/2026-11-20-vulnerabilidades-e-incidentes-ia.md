@@ -1055,25 +1055,25 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json` | 46 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 22 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 24 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 72 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 74 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 24 | 17 | 16 |
+| Processos (EDR, Sysmon, auditd) | 25 | 18 | 17 |
 | Arquivos | 19 | 11 | 10 |
-| Rede, DNS e proxy | 26 | 14 | 13 |
-| Web, WAF e CDN | 10 | 5 | 5 |
+| Rede, DNS e proxy | 28 | 16 | 15 |
+| Web, WAF e CDN | 12 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 10 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 18 | 7 | 4 |
-| Gateway e logs de LLM | 8 | 4 | 4 |
-| Agentes e MCP (tool calls) | 35 | 16 | 16 |
-| Código, CI e registros de pacote | 15 | 6 | 6 |
+| Gateway e logs de LLM | 9 | 5 | 5 |
+| Agentes e MCP (tool calls) | 36 | 17 | 17 |
+| Código, CI e registros de pacote | 16 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->
 

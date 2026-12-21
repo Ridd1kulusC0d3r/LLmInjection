@@ -9907,6 +9907,54 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "type": "indicator",
+      "id": "indicator--4b39c4f3-fa29-51aa-ae69-d9c42f6cb328",
+      "name": "DET-AI-074 MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback\nid: 098ed551-dad4-4cf8-9590-7d5efe35d674\nstatus: experimental\ndescription: >\n  Detects requests to a local Model Context Protocol HTTP endpoint (/mcp, /sse, /messages) whose Host header and\n  client address disagree. Branch one: a non-loopback client sends Host localhost or 127.0.0.1, which is how a\n  network caller passes a Host/Origin check that was meant to stop browser DNS rebinding (CircleCI MCP server\n  CVE-2026-95858, GHSA-xv5j-cwgj-22r4: in shared-token mode the server listened on 0.0.0.0, took no credential and\n  ran tools such as run_pipeline with the org token). Branch two: a loopback client sends a Host that is neither\n  loopback nor allowlisted, the signature of DNS rebinding from a web page (CVE-2026-95855, GHSA-jwj7-74jh-p5c4).\n  Needs an access log of the MCP server or a local reverse proxy in front of it that records client IP and Host.\n  Ports and paths differ per server; adjust the selection.\nreferences:\n  - https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4\n  - https://pluto.security/blog/vicious-circle-owning-circlecis-mcp-server-with-a-filename-and-a-dns-record/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-10\ntags:\n  - attack.initial-access\n  - attack.t1190\n  - attack.execution\n  - llminjection.det-ai-074\n  - llminjection.llmi-t024\n  - llminjection.llmi-t008\nlogsource:\n  category: webserver\n  definition: 'Access log of the MCP server (HTTP or streamable-HTTP transport) or of a loopback reverse proxy in front of it, with c-ip, cs-host and cs-uri-stem.'\ndetection:\n  selection_mcp_path:\n    cs-uri-stem|startswith:\n      - '/mcp'\n      - '/sse'\n      - '/messages'\n  selection_loopback_host:\n    cs-host|re: '^(localhost|127\\.0\\.0\\.1|\\[::1\\])(:\\d+)?$'\n  selection_loopback_client:\n    - c-ip|cidr: '127.0.0.0/8'\n    - c-ip: '::1'\n  filter_allowed_hosts:\n    # Names you deliberately serve the MCP endpoint under (reverse proxy, devcontainer, internal DNS).\n    cs-host|re: '^(mcp\\.internal\\.example|host\\.docker\\.internal)(:\\d+)?$'\n  condition: selection_mcp_path and ((selection_loopback_host and not selection_loopback_client) or (selection_loopback_client and not selection_loopback_host and not filter_allowed_hosts))\nfalsepositives:\n  - A reverse proxy that rewrites Host to localhost and logs the original client; log the proxy's view instead, or add its address to the loopback list.\n  - Container port publishing, where the client appears as a bridge address (172.17.0.1); decide whether that bridge is trusted.\n  - Tools and tests that call the endpoint by an internal name; add it to filter_allowed_hosts.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-06T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-074"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "type": "indicator",
+      "id": "indicator--fed8e4c7-a13b-5160-ae28-c0218070f528",
+      "name": "DET-AI-075 Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy\nid: 9a37f0e8-4b3f-46c2-a7fa-4ceedb15dcb6\nstatus: experimental\ndescription: >\n  Detects requests to a LiteLLM proxy whose Content-Type media type (the part before any ';' parameter) contains an\n  upper-case letter. LiteLLM advisory GHSA-6g5v-v6mm-qqfv (2026-12-18, CVSS 9.9, no CVE) says that before 1.108.33,\n  1.112.9, 1.113.7 and 1.114.1 a mixed-case form Content-Type made authentication read an empty body while the route\n  handler parsed it as JSON, so any valid virtual key could send provider requests to an arbitrary address and read\n  the proxy's environment, including the master key. The advisory's own workaround is to reject such requests at a\n  reverse proxy; this rule finds them. Media types are case-insensitive in HTTP, so rare legitimate clients may hit.\n  The advisories do not report exploitation in the wild.\nreferences:\n  - https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-19\ntags:\n  - attack.initial-access\n  - attack.t1190\n  - attack.credential-access\n  - attack.t1552.001\n  - llminjection.det-ai-075\n  - llminjection.llmi-t016\n  - llminjection.llmi-t024\nlogsource:\n  category: webserver\n  definition: 'Reverse proxy, load balancer or WAF logs in front of the LiteLLM proxy, with the request Content-Type header logged as cs-content-type. Scope to the LiteLLM virtual host.'\ndetection:\n  selection_method:\n    cs-method:\n      - 'POST'\n      - 'PUT'\n      - 'PATCH'\n  selection_mixed_case:\n    # case-sensitive regex: an upper-case letter before the first ';'\n    cs-content-type|re: '^[^;]*[A-Z]'\n  condition: selection_method and selection_mixed_case\nfalsepositives:\n  - Old or hand-written HTTP clients that send 'Application/json' or 'multipart/Form-Data'; allowlist by source and key after review.\n  - Scanners and fuzzers run by your own team.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-06T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-075"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "created_by_ref": "identity--c64ef4d8-6a50-510c-8640-162a83124a7d",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "type": "report",
       "id": "report--b6c8dd11-164d-59ef-ad0e-2251f6c69895",
       "name": "LLMI-RI-2026-11-20 v3.0: ameaças a sistemas de IA",
@@ -10367,7 +10415,9 @@
         "indicator--07d90154-f803-5c1b-a18f-cbad4b307152",
         "indicator--1c3716c8-3b0d-5c32-b978-8de3cd70388b",
         "indicator--9fe7dc6b-550a-5988-af6f-adaf9703c1e1",
-        "indicator--3b8ae5c7-05d8-5804-bb8e-eeff68ad55c7"
+        "indicator--3b8ae5c7-05d8-5804-bb8e-eeff68ad55c7",
+        "indicator--4b39c4f3-fa29-51aa-ae69-d9c42f6cb328",
+        "indicator--fed8e4c7-a13b-5160-ae28-c0218070f528"
       ]
     }
   ]

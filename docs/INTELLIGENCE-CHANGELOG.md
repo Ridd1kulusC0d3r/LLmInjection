@@ -79,14 +79,14 @@ The scheduled runs could not push, so their bundles and patch series were applie
 - `CAND-014` (Dolos, trigger-gated multimodal injection), `CAND-015` (coding agent as malware payload; alias LLMI-T037 of 12/11), `CAND-016` (tool-call prefill coercion, fold into CAND-005), `CAND-017` (skill rotsquatting) and `CAND-018` (telemetry-field injection, fold into T002).
 - The 12/17 bundle was not delivered: its JSON was rebuilt from the edition with the five items no other run queued, and its proposed Sigma rule does not exist in the repository.
 
-## 2026-12-19 — Daily digest: LiteLLM advisories, skill rotsquatting, DET-AI-PROV-20261219-01
+## 2026-12-19 — Daily digest: LiteLLM advisories, skill rotsquatting, DET-AI-075
 
 ### Added
 
 - `intake/digests/2026-12-19.json`: 14 items (10 of the day and recovered, 4 retrospective) imported as `candidate` under `FEED-LLMI-DAILY-DIGEST`. Seven were read in the original (grade A); the rest are secondary (B to D) and carry `original_read: false`.
-- `DET-AI-PROV-20261219-01` (specification, Sigma `experimental`): a write request to a LiteLLM proxy whose Content-Type media type is not all lower case, the trigger of GHSA-6g5v-v6mm-qqfv (2026-12-18, CVSS 9.9, no CVE). Fixtures in `tests/sigma/`. Detects T016 and T024 (`REL-PROV-20261219-01`, `-02`, medium). Source `SRC-LITELLM-GHSA-6G5V-2026-12` (A). No exploitation reported, so the rule is a precaution for unpatched gateways.
+- `DET-AI-075` (specification, Sigma `experimental`): a write request to a LiteLLM proxy whose Content-Type media type is not all lower case, the trigger of GHSA-6g5v-v6mm-qqfv (2026-12-18, CVSS 9.9, no CVE). Fixtures in `tests/sigma/`. Detects T016 and T024 (`REL-735`, `-02`, medium). Source `SRC-LITELLM-GHSA-6G5V-2026-12` (A). No exploitation reported, so the rule is a precaution for unpatched gateways.
 - `examples/skill_reference_audit.py` (stdlib) with `tests/test_skill_reference_audit.py`: lists the packages, images and URLs a SKILL.md tells the agent to fetch and flags those outside an allowlist, after Bloom Security's skill rotsquatting study (2026-12-15). Heuristic, not tested in production.
-- `CAND-PROV-20261219-01` (Agent Skill Dangling-Reference Squatting) in `data/technique-candidates.json`, single source.
+- `CAND-024` (Agent Skill Dangling-Reference Squatting) in `data/technique-candidates.json`, single source.
 
 ### Confidence notes
 

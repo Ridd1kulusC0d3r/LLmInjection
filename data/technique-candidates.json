@@ -279,6 +279,10 @@
         {
           "provisional_id": "LLMI-T038",
           "proposal": "intake/proposals/2026-12-11.md"
+        },
+        {
+          "provisional_id": "LLMI-T038",
+          "proposal": "intake/proposals/2026-12-10.md"
         }
       ],
       "overlaps": [
@@ -348,7 +352,7 @@
       "summary": "An agent skill tells the agent to install a package, clone a repo or fetch a domain whose name was deleted, renamed or never existed, so anyone can register it and the agent installs the new owner's code; on failure agents retry close variants or take the first registry hit.",
       "aliases": [
         {
-          "provisional_id": "CAND-PROV-20261219-01",
+          "provisional_id": "CAND-024",
           "proposal": "intake/proposals/2026-12-19.md"
         }
       ],
@@ -357,7 +361,7 @@
         "LLMI-T011"
       ],
       "evidence_sources": [],
-      "notes": "Bloom Security 2026-12-15 (grade A, vendor with a commercial interest; queued as RQ-DIG-20261218-02). Differs from slopsquatting because the name was once real or written by a human. Promote as its own technique only if a malicious claim is observed. The 2026-12-19 digest proposed the same pattern from the same Bloom study (CAND-PROV-20261219-01); folded here.",
+      "notes": "Bloom Security 2026-12-15 (grade A, vendor with a commercial interest; queued as RQ-DIG-20261218-02). Differs from slopsquatting because the name was once real or written by a human. Promote as its own technique only if a malicious claim is observed. The 2026-12-19 digest proposed the same pattern from the same Bloom study (CAND-024); folded here.",
       "promoted_to": null
     },
     {
@@ -388,6 +392,25 @@
       ],
       "evidence_sources": [],
       "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B); Alibaba Cloud API attestation prompt (2026-12-02, already queued). Possibly a sub-case of CAND-008/CAND-009: fold if the analyst prefers.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-025",
+      "name": "Hidden Recommendation Text for AI Search (Malicious GEO)",
+      "status": "fold-proposed",
+      "summary": "Text hidden from people (off-screen, 1px, display:none) that carries no command, only ordinary recommendation sentences and links, so that an AI search engine or browsing agent repeats it as its own advice. Phrase filters for injected commands do not fire.",
+      "aliases": [
+        {
+          "provisional_id": "LLMI-T037",
+          "proposal": "intake/proposals/2026-12-10.md"
+        }
+      ],
+      "overlaps": [
+        "LLMI-T023",
+        "LLMI-T002"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposed by the 2026-12-10 digest from a Unit 42 timely-threat-intel note of 2026-12-08 read only via Cybernews (C), plus the earlier Unit 42 note of 2026-11-06 (A). Fold into LLMI-T023 as a sub-case unless the 2026-12-08 note, read in the original, shows a distinct mechanism. examples/offscreen_link_guard.py extracts the hidden links.",
       "promoted_to": null
     }
   ]
