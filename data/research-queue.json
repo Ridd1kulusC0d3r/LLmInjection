@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-21T00:49:26Z",
+    "last_run": "2026-12-21T00:58:33Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -13153,6 +13153,619 @@
       "review": {
         "decision": null,
         "notes": "From digest LLMI-20261217. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Microsoft: agentic offensive framework, possibly an ARTEX derivative, used in the DEUTZ SerDia updater supply-chain attack (1,000+ devices, hundreds of companies)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "LLMI-T011"
+      ],
+      "summary": "Compromised update channel delivered a credential-stealing VBS collector; seven revisions of the collector in under two hours with numbered task names (zz9911probe, zz9911v10.vbs). Attribution to an AOF is higher confidence than to an ARTEX derivative; upload to the collector configured but not confirmed in Microsoft's evidence.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.2); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Field Effect: credential-stealing VBS malware referencing DEUTZ uploads collected data to deutz-diagnose[.]de in several customer environments",
+      "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T011"
+      ],
+      "summary": "Field Effect reports observing the upload in the endpoints it investigated; that does not show exfiltration from every impacted device. Second source for the SerDia case.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.2); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "HarfangLab: four Linux intrusions (22 Oct to 11 Nov) assessed with high confidence as LLM-agent driven, framework not identified; median 3 to 7 s between commands, a loop spawned 32,000+ bash processes in two minutes",
+      "url": "https://harfanglab.io/insidethelab/same-techniques-new-tempo-lessons-from-ai-driven-intrusions/",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T013"
+      ],
+      "summary": "Application exploitation, secret abuse, permissive sudo, systemd and authorized_keys persistence; security-product discovery in three of four intrusions and an attempt to disable an EDR through its CLI. Cadence evidence relevant to HUNT-009 and examples/cadence_hunt.py.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.4); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "JPCERT/CC: AOF operators rotate servers, VPNs and proxies after IP blocks; agentic servers live two to three days; opencode2api used as a model gateway, LLMjacking suspected",
+      "url": "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T016"
+      ],
+      "summary": "Interactsh and wildcard DNS (sslip.io) seen on AOF infrastructure; API Key Monitor on a few servers, role unconfirmed. Lowers the lasting value of IP lists.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.5); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Symantec 'Mooncrack': 267 requests against a LiteLLM gateway and MCP honeypot seeking cloud metadata secrets and MCP tool code injection; no payload executed",
+      "url": "https://www.security.com/blog-post/mooncrack-ai-gateway-credential-theft",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T016",
+        "LLMI-T008"
+      ],
+      "summary": "Activity 10 to 16 October against a sensor, then repository enumeration and an MCP session named mooncrack. Attempts only; not a compromise of a real install and not tied to ARTEX.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.6); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Symantec 'Machine Speed': a CyberStrikeAI-linked operator ran about 480 commands in 9.5 minutes (median one second between commands)",
+      "url": "https://www.security.com/threat-intelligence/ai-assisted-attacks-machine-speed",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T013"
+      ],
+      "summary": "Victim-tailored scripts and quick recovery when controls blocked components. Keep separate from the HarfangLab cases.",
+      "identifiers": [
+        "CyberStrikeAI"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.4); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-research",
+      "title": "HackerSec internal benchmark of its commercial agent YAGA 3 against ARTEX (98.73% vs 35.67% coverage)",
+      "url": "https://hackersec.com/blog/benchmark-yaga-vs-artex-en",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Vendor-run lab benchmark of its own product; no independent validation and no malicious use. Notes that ARTEX circulates in diverging forks.",
+      "identifiers": [
+        "ARTEX"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.7); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-advisory",
+      "title": "CISA adds a Sigma rule to its agentic offensive frameworks alert (Detection_Rules repository)",
+      "url": "https://github.com/cisagov/Detection_Rules",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Rule to be checked for logsource, fields and exceptions before conversion. Compare against DET-AI-048/049 and the cadence hunt.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.1); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "CrowdStrike: VAPOR PANDA used ARTEX against about 290 organisations in almost 60 countries; 357,953 model calls in 9,068 agent sessions; one job exceeded three million password attempts",
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "An 11-minute burst locked 129 of 135 accounts in one organisation; first high or critical findings 11 minutes to 2.5 hours, code execution in about 6 to 16 hours. A human operator set objectives. Update for CAMPAIGN-VAPOR-PANDA-ARTEX.",
+      "identifiers": [
+        "VAPOR PANDA"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.1); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Microsoft: ARTEX in exploitation of ASP.NET CVE-2026-142748; IIS CVE-2026-105519 also exploited, without ARTEX attribution",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "published": "2026-12-11",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "LLMI-T024"
+      ],
+      "summary": "Hunting: w3wp.exe spawning vbc.exe and loading App_Web_*.dll, rapid host probes from the IIS worker, a case marker artex-7421, cookieless (X( paths and WebResource.axd in IIS logs, then machineKey and credential searches. Both fixes need a full server reboot.",
+      "identifiers": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.2); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Group-IB 'CyberSuperMan': operator using ARTEX and CyberStrikeAI against a South American non-bank lender; template injection in Kubernetes, AD CS abuse, Azure tenant access",
+      "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "LLMI-T013"
+      ],
+      "summary": "One CyberStrikeAI conversation generated 2,192 Razor webshell templates; 600 PDFs carried encoded command output; 15.6 million financial records accessible, not shown exfiltrated; a payments console without gateway credentials and no payment made. CyberSuperMan is an operator label, not a framework.",
+      "identifiers": [
+        "CyberStrikeAI"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.3); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-threat-report",
+      "title": "Expel: 70+ detections and 16 hunts for agentic offensive framework behaviour",
+      "url": "https://expel.com/blog/agentic-offensive-frameworks-coverage-update/",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Vendor coverage statement; the rule count does not show effectiveness. Hunt hypotheses: one source with many credentials in minutes, fast multi-service scans, chained secret reads with role switches, external use of cloud keys, Kubernetes identity activity.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.4); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Atos TRC public blog: ARTEX operational exposure in a multi-target campaign across Brazil, Paraguay and Argentina (AS154177), no actor attribution",
+      "url": "https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "brazil-latam"
+      ],
+      "summary": "Public URL cited by the dossier. An earlier Atos document on this cluster was TLP:GREEN and kept out (RQ-DOS-20261207-03); confirm this blog is the public TLP:CLEAR version and use only what it says. Per the dossier, the Bedrock-key objective failed in the environments analysed and a single operator was not proven.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.1); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "The report covers ARTEX activity against public and private organisations in Brazil, Paraguay and Argentina."
+    },
+    {
+      "id": "RQ-DOS-20261220-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Huntress: ARTEX activity assessed in at least four incidents since 15 November; 270+ commands in under an hour, zz strings, artx files and intent IDs such as i34211",
+      "url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "published": "2026-12-01",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Case-specific leads, not universal signatures. Relevant to DET-AI-048 and the cadence hunt.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.4); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Sophos CTU: agentic AI framework likely drove a web application attack; origin server ran CyberStrikeAI and Cairn",
+      "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack",
+      "published": "2026-12-01",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "AI role inferred from pace, artefacts and exposed infrastructure; co-hosting is not attribution.",
+      "identifiers": [
+        "CyberStrikeAI",
+        "Cairn"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.4); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "TrendAI 'Mapping the Dark Forest': code comparison of nine agentic offensive frameworks and harnesses (ARTEX, Cairn, CyberStrikeAI, HexStrike AI, PentAGI, PentestGPT, Strix, Shannon, reverse-skill)",
+      "url": "https://www.trendaisecurity.com/en/resources-insights/research/mapping-the-dark-forest-a-cross-framework-analysis-of-agentic-offensive-frameworks",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "A selection, not a census; stars and forks measure interest, not deployment. PDF: cdn.sanity.io (S59). Candidates for tools.json once read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.3); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "Bellekens, 'Cyber Security in the Age of Attack Agents': timeline and dataset of 51 public AOF events, 2024 to 2026 (arXiv 2612.11607)",
+      "url": "https://arxiv.org/abs/2612.11607",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Separates exposure, intrusion, operator records, honeypot traffic, advisories and risk analysis; exposed-console counts differ up to eightfold between sources. Preprint; a model for evidence-type fields.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.6); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-18",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "Roh et al., 'A Gingerbread House for LLM Agents': source-planned honeypots route confirmed exploitation to an isolated shadow copy (arXiv 2611.07611)",
+      "url": "https://arxiv.org/abs/2611.07611",
+      "published": null,
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "In the lab scenarios, real-target compromises by ARTEX fell to zero; deflection in a benchmark, not proven prevention.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.5); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-19",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "Cordeiro, Mongardini and Vasilomanolakis, 'Rouxii': deception-aware AI pentesters identify honeypots 97% of the time versus 19% (arXiv 2609.26555)",
+      "url": "https://arxiv.org/abs/2609.26555",
+      "published": null,
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Simulated networks and decoy services; signals that static honeypot fingerprints can be learned.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.5); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-20",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Trellix: ARTEX and the rise of agentic AI exploitation frameworks; renamed or modified deployments CORVID, ScopeWeaver and TEST",
+      "url": "https://www.trellix.com/blogs/research/artex-and-the-rise-of-agentic-ai-exploitation-frameworks/",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "Third source for the ARTEX variant family alongside GTIG (ScopeWeaver, ARTEX PRO) and SpyCloud (AntiFox, Autonomous Pentest Agent). A family of derivatives does not show shared current code, operator or campaign.",
+      "identifiers": [
+        "CORVID",
+        "ScopeWeaver",
+        "AntiFox"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.1); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-21",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-exposure-tracker",
+      "title": "Offensive Agency 'Agents': dynamic tracker of offensive-agent console fingerprints (Viper, DeepAudit, VulnClaw, RedAmon, Xalgorix, BugTraceAI, ARTEX-CC, OpenHack, NyxStrike)",
+      "url": "https://www.offensive.agency/agents",
+      "published": null,
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Host-fingerprint counts depend on collection window and method; they do not measure offensive activity, victims or authorship. Some names may be scanners or local agents. Triage lead only.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.2); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-22",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-threat-report",
+      "title": "Hunt.io: hunting AI offensive frameworks; host observations of emerging tools with dual-use caveats",
+      "url": "https://hunt.io/blog/hunting-ai-offensive-frameworks",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Infrastructure discovery lead. Do not turn console fingerprints or name similarity into actor attribution; keep first and last seen and CDN/proxy context for any IP.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.2); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-23",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Mandiant special report 'AI risk and resilience in 2026': hijacked coding-assistant session installed a poisoned PyPI package, GitHub OAuth tokens stolen, Shai-Hulud spread across about 100 internal repositories",
+      "url": "https://cloud.google.com/security/resources/ai-risk-and-resilience-2026",
+      "published": null,
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T001",
+        "supply-chain"
+      ],
+      "summary": "Entry through a compromised SaaS vendor and an already-authenticated assistant session. Dossier ranks it 'very high'. Candidate for a coding-agent session-hijack technique note and install-guard controls.",
+      "identifiers": [
+        "Shai-Hulud"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-24",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Google/Mandiant: the rise of LLMjacking; compromised cloud and model credentials used to consume and resell model access through illicit gateways",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models",
+      "published": null,
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T016",
+        "LLMjacking"
+      ],
+      "summary": "Reported costs above USD 100k per day in some incidents and cumulative estimates up to USD 1M; source estimates, not a general rate. Includes gateway permission escalation and persistence through service identities.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-25",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "VirusTotal 'From Automation to Infection (Part III)': 6,637 of 35,878 agent skills classified malicious; 62% carried the attack logic in natural-language instructions",
+      "url": "https://blog.virustotal.com/2026/10/from-automation-to-infection-part-iii.html",
+      "published": "2026-10-08",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T008",
+        "skills"
+      ],
+      "summary": "Sample is VirusTotal's observed ecosystem with OpenClaw over-represented through a marketplace scanning partnership; not a prevalence estimate. Relevant to CAND-017 (skill rotsquatting) and skill-review controls.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261220-26",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-vendor-disclosure",
+      "title": "Anthropic 'Project Glasswing: an initial update': over 10,000 high or critical vulnerabilities reported with Mythos Preview and partners; 1,094 of 1,752 open-source findings confirmed high or critical",
+      "url": "https://www.anthropic.com/news/glasswing-initial-update",
+      "published": null,
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "vulnerability-discovery"
+      ],
+      "summary": "Self-reported by the vendor and its partner programme, technical details withheld until fixes. Capability and dual-use indicator; no evidence of malicious access to the model.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
       },
       "original_read": false
     }
