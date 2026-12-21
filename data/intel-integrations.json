@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "as_of": "2026-12-21",
+    "site": "https://ridd1kulusc0d3r.github.io/LLmInjection/",
+    "rule_en": "Pivot links open a third-party lookup page for an indicator; the indicator itself is never fetched. Values are refanged only inside the link. link_status: verified-in-docs = format read on the service's own documentation on as_of; known-pattern = widely used format that could not be re-read on as_of (the site blocked automated reading). Some services need an account to show results.",
+    "rule_pt": "Links de pivô abrem uma página de consulta de terceiros para o indicador; o indicador em si nunca é acessado. O valor só perde o defang dentro do link. link_status: verified-in-docs = formato lido na documentação do serviço em as_of; known-pattern = formato de uso comum que não pôde ser relido em as_of (o site bloqueou leitura automatizada). Alguns serviços pedem conta para mostrar resultados."
+  },
+  "tools": [
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "category": "multi-scanner",
+      "url": "https://www.virustotal.com/",
+      "access": "freemium",
+      "auth": "optional account; API key for automation",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "sha256": "https://www.virustotal.com/gui/file/{v}",
+        "md5": "https://www.virustotal.com/gui/file/{v}",
+        "sha1": "https://www.virustotal.com/gui/file/{v}",
+        "ipv4": "https://www.virustotal.com/gui/ip-address/{v}",
+        "domain": "https://www.virustotal.com/gui/domain/{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "File reputation, relations and passive DNS for hashes, IPs and domains.",
+      "use_pt": "Reputação de arquivos, relações e DNS passivo de hashes, IPs e domínios."
+    },
+    {
+      "id": "malwarebazaar",
+      "name": "MalwareBazaar (abuse.ch)",
+      "category": "malware-repository",
+      "url": "https://bazaar.abuse.ch/",
+      "access": "free",
+      "auth": "none to browse; free key for the API",
+      "mode": [
+        "pivot",
+        "feed"
+      ],
+      "pivots": {
+        "sha256": "https://bazaar.abuse.ch/sample/{v}/"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Malware samples and tags by SHA-256.",
+      "use_pt": "Amostras de malware e tags por SHA-256."
+    },
+    {
+      "id": "threatfox",
+      "name": "ThreatFox (abuse.ch)",
+      "category": "ioc-database",
+      "url": "https://threatfox.abuse.ch/",
+      "access": "free",
+      "auth": "none to browse",
+      "mode": [
+        "pivot",
+        "feed"
+      ],
+      "pivots": {
+        "sha256": "https://threatfox.abuse.ch/browse.php?search=ioc%3A{v}",
+        "ipv4": "https://threatfox.abuse.ch/browse.php?search=ioc%3A{v}",
+        "domain": "https://threatfox.abuse.ch/browse.php?search=ioc%3A{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Community IOCs linked to malware families.",
+      "use_pt": "IOCs da comunidade ligados a famílias de malware."
+    },
+    {
+      "id": "urlhaus",
+      "name": "URLhaus (abuse.ch)",
+      "category": "ioc-database",
+      "url": "https://urlhaus.abuse.ch/",
+      "access": "free",
+      "auth": "none to browse",
+      "mode": [
+        "pivot",
+        "feed"
+      ],
+      "pivots": {
+        "ipv4": "https://urlhaus.abuse.ch/browse.php?search={v}",
+        "domain": "https://urlhaus.abuse.ch/browse.php?search={v}",
+        "sha256": "https://urlhaus.abuse.ch/browse.php?search={v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Malware distribution URLs and payloads.",
+      "use_pt": "URLs de distribuição de malware e payloads."
+    },
+    {
+      "id": "hybrid-analysis",
+      "name": "Hybrid Analysis",
+      "category": "sandbox",
+      "url": "https://www.hybrid-analysis.com/",
+      "access": "freemium",
+      "auth": "account to see most reports",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "sha256": "https://www.hybrid-analysis.com/search?query={v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Public sandbox reports by hash.",
+      "use_pt": "Relatórios públicos de sandbox por hash."
+    },
+    {
+      "id": "triage",
+      "name": "Recorded Future Triage",
+      "category": "sandbox",
+      "url": "https://tria.ge/",
+      "access": "freemium",
+      "auth": "account",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "sha256": "https://tria.ge/s?q={v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Sandbox runs and malware configuration extraction.",
+      "use_pt": "Execuções em sandbox e extração de configuração de malware."
+    },
+    {
+      "id": "otx",
+      "name": "LevelBlue Open Threat Exchange (OTX)",
+      "category": "ioc-database",
+      "url": "https://otx.alienvault.com/",
+      "access": "free",
+      "auth": "account for the API",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "sha256": "https://otx.alienvault.com/indicator/file/{v}",
+        "ipv4": "https://otx.alienvault.com/indicator/ip/{v}",
+        "domain": "https://otx.alienvault.com/indicator/domain/{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Community pulses that mention the indicator.",
+      "use_pt": "Pulses da comunidade que citam o indicador."
+    },
+    {
+      "id": "pulsedive",
+      "name": "Pulsedive",
+      "category": "ioc-database",
+      "url": "https://pulsedive.com/",
+      "access": "freemium",
+      "auth": "account for details",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://pulsedive.com/indicator/{v}",
+        "domain": "https://pulsedive.com/indicator/{v}"
+      },
+      "link_status": "verified-in-docs",
+      "use_en": "Risk score and feed membership of IPs and domains.",
+      "use_pt": "Score de risco e feeds que listam IPs e domínios."
+    },
+    {
+      "id": "shodan",
+      "name": "Shodan",
+      "category": "internet-scanner",
+      "url": "https://www.shodan.io/",
+      "access": "freemium",
+      "auth": "account; paid for filters",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://www.shodan.io/host/{v}",
+        "domain": "https://www.shodan.io/search?query=hostname%3A{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Open ports, banners and certificates of a host.",
+      "use_pt": "Portas abertas, banners e certificados de um host."
+    },
+    {
+      "id": "censys",
+      "name": "Censys",
+      "category": "internet-scanner",
+      "url": "https://platform.censys.io/",
+      "access": "freemium",
+      "auth": "account",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://platform.censys.io/hosts/{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Services, software and certificates seen on a host.",
+      "use_pt": "Serviços, software e certificados vistos num host."
+    },
+    {
+      "id": "fofa",
+      "name": "FOFA",
+      "category": "internet-scanner",
+      "url": "https://en.fofa.info/",
+      "access": "freemium",
+      "auth": "account for full results",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": {
+          "url": "https://en.fofa.info/result?qbase64={q64}",
+          "query": "ip=\"{v}\""
+        },
+        "domain": {
+          "url": "https://en.fofa.info/result?qbase64={q64}",
+          "query": "domain=\"{v}\""
+        }
+      },
+      "link_status": "known-pattern",
+      "use_en": "Asset search; good for finding panels with the same fingerprint (title, favicon, certificate).",
+      "use_pt": "Busca de ativos; útil para achar painéis com a mesma impressão digital (título, favicon, certificado)."
+    },
+    {
+      "id": "zoomeye",
+      "name": "ZoomEye",
+      "category": "internet-scanner",
+      "url": "https://www.zoomeye.ai/",
+      "access": "freemium",
+      "auth": "account; API key",
+      "mode": [
+        "manual"
+      ],
+      "pivots": {},
+      "link_status": "verified-in-docs",
+      "query_syntax": "ip=\"x\" · domain=\"x\" · filehash",
+      "use_en": "Asset search with the same fingerprint approach as FOFA. Deep links not documented; use the syntax.",
+      "use_pt": "Busca de ativos no estilo do FOFA. Sem link direto documentado; use a sintaxe."
+    },
+    {
+      "id": "onyphe",
+      "name": "ONYPHE",
+      "category": "internet-scanner",
+      "url": "https://www.onyphe.io/",
+      "access": "freemium",
+      "auth": "account",
+      "mode": [
+        "manual"
+      ],
+      "pivots": {},
+      "link_status": "verified-in-docs",
+      "query_syntax": "category:datascan ip:x · tag:opendir",
+      "use_en": "Data source of the exposure tab (offensive.agency).",
+      "use_pt": "Fonte dos dados da aba de exposição (offensive.agency)."
+    },
+    {
+      "id": "greynoise",
+      "name": "GreyNoise",
+      "category": "ip-reputation",
+      "url": "https://viz.greynoise.io/",
+      "access": "freemium",
+      "auth": "account for full context",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://viz.greynoise.io/ip/{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Tells mass scanners and benign crawlers from targeted traffic.",
+      "use_pt": "Separa scanners em massa e crawlers benignos de tráfego direcionado."
+    },
+    {
+      "id": "abuseipdb",
+      "name": "AbuseIPDB",
+      "category": "ip-reputation",
+      "url": "https://www.abuseipdb.com/",
+      "access": "freemium",
+      "auth": "none to view",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://www.abuseipdb.com/check/{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Abuse reports for an IP.",
+      "use_pt": "Denúncias de abuso de um IP."
+    },
+    {
+      "id": "urlscan",
+      "name": "urlscan.io",
+      "category": "web-scanner",
+      "url": "https://urlscan.io/",
+      "access": "freemium",
+      "auth": "none for public search",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://urlscan.io/search/#ip:{v}",
+        "domain": "https://urlscan.io/search/#domain:{v}",
+        "sha256": "https://urlscan.io/search/#hash:{v}"
+      },
+      "link_status": "verified-in-docs",
+      "query_syntax": "ip:x · domain:x (includes subdomains) · hash:<sha256 of a response>",
+      "use_en": "Page scans; hash: matches a downloaded resource, not an executable sample.",
+      "use_pt": "Varreduras de páginas; hash: casa com recurso baixado, não com amostra executável."
+    },
+    {
+      "id": "dnsdumpster",
+      "name": "DNSDumpster",
+      "category": "dns",
+      "url": "https://dnsdumpster.com/",
+      "access": "free",
+      "auth": "none",
+      "mode": [
+        "manual"
+      ],
+      "pivots": {},
+      "link_status": "verified-in-docs",
+      "use_en": "Subdomains and DNS map of a domain. Form only, no deep link: paste the refanged domain.",
+      "use_pt": "Subdomínios e mapa DNS de um domínio. Só formulário, sem link direto: cole o domínio sem o [.]."
+    },
+    {
+      "id": "crtsh",
+      "name": "crt.sh",
+      "category": "certificates",
+      "url": "https://crt.sh/",
+      "access": "free",
+      "auth": "none",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "domain": "https://crt.sh/?q={v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Certificate transparency: subdomains and issuance history.",
+      "use_pt": "Transparência de certificados: subdomínios e histórico de emissão."
+    },
+    {
+      "id": "securitytrails",
+      "name": "SecurityTrails",
+      "category": "dns",
+      "url": "https://securitytrails.com/",
+      "access": "freemium",
+      "auth": "account",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "domain": "https://securitytrails.com/domain/{v}/dns"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Historical DNS records.",
+      "use_pt": "Histórico de registros DNS."
+    },
+    {
+      "id": "ipinfo",
+      "name": "IPinfo",
+      "category": "ip-context",
+      "url": "https://ipinfo.io/",
+      "access": "freemium",
+      "auth": "none to view",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://ipinfo.io/{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "ASN, hosting provider and geolocation.",
+      "use_pt": "ASN, provedor de hospedagem e geolocalização."
+    },
+    {
+      "id": "bgp-he",
+      "name": "Hurricane Electric BGP Toolkit",
+      "category": "ip-context",
+      "url": "https://bgp.he.net/",
+      "access": "free",
+      "auth": "none",
+      "mode": [
+        "pivot"
+      ],
+      "pivots": {
+        "ipv4": "https://bgp.he.net/ip/{v}"
+      },
+      "link_status": "known-pattern",
+      "use_en": "Prefix and ASN of an IP.",
+      "use_pt": "Prefixo e ASN de um IP."
+    }
+  ],
+  "platforms": [
+    {
+      "id": "misp",
+      "name": "MISP",
+      "how_en": "Sync Actions > List Feeds > Add Feed: source format 'MISP Feed', input source 'Network', URL {site}misp-feed/ . Enable it and fetch. Two events: framework IOCs (to_ids off once expired) and AI vulnerabilities.",
+      "how_pt": "Sync Actions > List Feeds > Add Feed: formato 'MISP Feed', origem 'Network', URL {site}misp-feed/ . Ative e busque. Dois eventos: IOCs dos frameworks (to_ids desligado quando expiram) e vulnerabilidades de IA.",
+      "artifacts": [
+        "misp-feed/manifest.json",
+        "misp-feed/hashes.csv"
+      ]
+    },
+    {
+      "id": "opencti",
+      "name": "OpenCTI",
+      "how_en": "Import the STIX 2.1 bundle (Data > Import) or point the MISP-feed connector at {site}misp-feed/.",
+      "how_pt": "Importe o bundle STIX 2.1 (Data > Import) ou aponte o conector de MISP feed para {site}misp-feed/.",
+      "artifacts": [
+        "llminjection-stix.json"
+      ]
+    },
+    {
+      "id": "thehive",
+      "name": "TheHive / Cortex",
+      "how_en": "Use MISP as the bridge: TheHive pulls events from a MISP instance that has this feed enabled.",
+      "how_pt": "Use o MISP como ponte: o TheHive puxa eventos de uma instância MISP com este feed ativo.",
+      "artifacts": [
+        "misp-feed/manifest.json"
+      ]
+    },
+    {
+      "id": "siem",
+      "name": "SIEM / EDR (Sigma, Wazuh)",
+      "how_en": "Sigma rules in detections/sigma and a Wazuh ruleset in detections/wazuh; IOC CSV for watchlists.",
+      "how_pt": "Regras Sigma em detections/sigma e ruleset Wazuh em detections/wazuh; CSV de IOCs para watchlists.",
+      "artifacts": [
+        "detections/iocs/agentic-frameworks-historical.csv"
+      ]
+    },
+    {
+      "id": "navigator",
+      "name": "ATT&CK / ATLAS Navigator",
+      "how_en": "Open the layer file in the Navigator to see technique coverage.",
+      "how_pt": "Abra o arquivo de camada no Navigator para ver a cobertura por técnica.",
+      "artifacts": [
+        "navigator/atlas-coverage.layer.json"
+      ]
+    },
+    {
+      "id": "api",
+      "name": "JSON API / scripts",
+      "how_en": "Static JSON under api/v1/ (index.json lists every endpoint); no key, CORS from GitHub Pages.",
+      "how_pt": "JSON estático em api/v1/ (index.json lista os endpoints); sem chave, servido pelo GitHub Pages.",
+      "artifacts": [
+        "api/v1/index.json"
+      ]
+    }
+  ]
+}
