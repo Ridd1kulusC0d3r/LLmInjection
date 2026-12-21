@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Actor -> incident links that the data already implies (stdlib only).
 
-An incident gets `INCIDENT-x attributed-to ACTOR-y` only when both hold:
+An actor gets `ACTOR-y conducts INCIDENT-x` only when both hold (the same relationship as actor to campaign;
+the STIX export turns it into `attributed-to`):
 
   1. Named: the incident's name or summary names the actor by its name or an alias (whole word, at least four
      characters, case-sensitive), and
@@ -31,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, load_data  # noqa: E402
 
-REL_TYPE = "attributed-to"
+REL_TYPE = "conducts"
 FIRST_ID = 1100
 GENERIC = {"MITRE", "ATLAS", "Agent", "Agents", "Framework", "Campaign", "Operation", "Malware", "Incident", "Report"}
 
@@ -47,7 +48,7 @@ def find(actors: list[dict], incidents: list[dict], campaigns: list[dict], rels:
     camp = {c["id"]: c for c in campaigns}
     conducts: dict[str, set[str]] = {}
     for r in rels:
-        if r["relationship"] == "conducts" and r["target"] in camp:
+        if r["relationship"] == REL_TYPE and r["target"] in camp:
             conducts.setdefault(r["source"], set()).add(r["target"])
     out = []
     for a in actors:
@@ -65,7 +66,7 @@ def find(actors: list[dict], incidents: list[dict], campaigns: list[dict], rels:
             if not shared and not words:
                 continue
             ev = sorted(set(i.get("source_ids", [])) | (shared or own))
-            out.append({"source": i["id"], "target": a["id"], "evidence_sources": ev,
+            out.append({"source": a["id"], "target": i["id"], "evidence_sources": ev,
                         "why": f"names {a['name']}; covered by " + (f"shared source {sorted(shared)}" if shared else f"actor record naming {words}")})
     return out
 

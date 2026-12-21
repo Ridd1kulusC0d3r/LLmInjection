@@ -282,8 +282,7 @@ def pir_matches(d: Data, pir: dict, recs: list[dict]) -> list[dict]:
             continue
         if pir["id"] == "PIR-02" and not r.get("kev_added"):
             continue  # the PIR asks what is being exploited: KEV entries only
-        if pir["id"] == "PIR-04" and not d.related(r["id"], "conducts", reverse=True) \
-                and not d.related(r["id"], "attributed-to"):
+        if pir["id"] == "PIR-04" and not d.related(r["id"], "conducts", reverse=True):
             continue
         if pir["id"] == "PIR-06" or pir["id"] == "PIR-02" or not techs or set(d.techniques_of(r["id"])) & techs:
             out.append(r)

@@ -18,7 +18,7 @@ def actor(**kw):
 class Rule(unittest.TestCase):
     def test_name_plus_shared_source_links(self):
         inc = {"id": "INCIDENT-1", "name": "Case", "summary": "Zephyr Panda did it.", "source_ids": ["SRC-A"]}
-        self.assertEqual([f["target"] for f in L.find([actor()], [inc], [], [], SRC)], ["ACTOR-X"])
+        self.assertEqual([f["source"] for f in L.find([actor()], [inc], [], [], SRC)], ["ACTOR-X"])
 
     def test_name_alone_is_not_enough(self):
         inc = {"id": "INCIDENT-1", "name": "Case", "summary": "a name match only with Zephyr Panda", "source_ids": ["SRC-B"]}
@@ -33,7 +33,8 @@ class Rule(unittest.TestCase):
         rels = load_data("relationships")
         found = L.find(load_data("actors"), load_data("incidents"), load_data("campaigns"), rels, load_data("sources"))
         self.assertEqual(L.missing(found, rels), [])
-        self.assertTrue(all(int(r["id"][4:]) >= 1100 for r in rels if r["relationship"] == L.REL_TYPE))
+        self.assertTrue(all(int(r["id"][4:]) >= 1100 for r in rels
+                            if r["relationship"] == L.REL_TYPE and r["target"].startswith("INCIDENT-")))
 
 
 if __name__ == "__main__":
