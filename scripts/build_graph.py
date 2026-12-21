@@ -56,6 +56,9 @@ def graph():
         "target": rel["target"],
         "relationship": rel["relationship"],
         "confidence": rel["confidence"],
+        # what the cited sources show about this link (observed, demonstrated, reported, assessed, claimed, disputed);
+        # the Explorer graph draws it as the line style. Auto sourced-by edges below have none.
+        **({"evidence_status": rel["evidence_status"]} if rel.get("evidence_status") else {}),
         "evidence_sources": rel.get("evidence_sources", []),
     } for rel in relationships]
 

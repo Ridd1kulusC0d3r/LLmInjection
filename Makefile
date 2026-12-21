@@ -1,4 +1,4 @@
-.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx report-numbers
+.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -64,6 +64,11 @@ wazuh:
 maturity:
 	python3 scripts/detection_maturity.py
 
+# rule-derived synthetic replay of every tested Sigma rule: evidence only, never lifts maturity (lab-results/replay/)
+replay:
+	python3 scripts/synthetic_replay.py
+	python3 scripts/detection_maturity.py
+
 stix:
 	python3 scripts/ioc_lifecycle.py
 	python3 scripts/export_stix.py
@@ -81,10 +86,12 @@ check: lint test validate audit sigma
 	python3 scripts/cti_model.py --check
 	python3 scripts/build_report_numbers.py --check
 	python3 scripts/detection_maturity.py --check
+	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
 	python3 scripts/export_stix.py --check
 	python3 scripts/build_wazuh.py --check
 	python3 scripts/assign_ids.py --check
+	python3 scripts/reserve_ids.py --check
 	python3 scripts/build_news.py --check
 	python3 scripts/build_case_coverage.py --check
 	python3 scripts/build_exposure_brief.py --check
@@ -105,6 +112,11 @@ check: lint test validate audit sigma
 	python3 scripts/build_victimology.py --check
 	python3 scripts/build_attribution_history.py --check
 	python3 scripts/build_feedback_form.py --check
+	python3 scripts/build_cadence.py --check
+
+# activity cadence per actor and tool from incident, campaign and source dates: data/cadence.json and docs/CADENCE-HUNT.md
+cadence:
+	python3 scripts/build_cadence.py
 
 navigator:
 	python3 scripts/build_navigator.py

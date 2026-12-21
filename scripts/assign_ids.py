@@ -10,7 +10,8 @@ DET-AI-061; LLMI-T029 and T030 got four meanings each). The rule now:
 * technique ideas go to ``data/technique-candidates.json`` as ``CAND-NNN``; an ``LLMI-Tnnn`` number exists only
   once a candidate is promoted into ``data/techniques.json``;
 * just before merge, ``--apply`` swaps every provisional id for the next free number across the repository and
-  renames files that carry it.
+  renames files that carry it; numbers reserved by another branch in ``data/id-reservations.json``
+  (``scripts/reserve_ids.py``) are skipped.
 
     python scripts/assign_ids.py --check            # collisions, stray numbers, provisional ids (CI)
     python scripts/assign_ids.py --check --strict   # also fail while provisional ids remain
@@ -28,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "scripts"))
 
 # kind -> (data file, collection key, number width)
 KINDS = {
@@ -70,7 +72,11 @@ def numbers(kind: str) -> list[int]:
 
 
 def next_id(kind: str, taken: set[int] | None = None) -> str:
-    used = set(numbers(kind)) | (taken or set())
+    """One above every number in use, taken in this run, or reserved in data/id-reservations.json (reserve_ids.py)."""
+    from reserve_ids import RESERVATIONS, load_reservations, reserved_numbers
+
+    reserved = reserved_numbers(kind + SEP[kind], load_reservations(DATA / RESERVATIONS.name))
+    used = set(numbers(kind)) | (taken or set()) | reserved
     n = max(used, default=0) + 1
     return f"{kind}{SEP[kind]}{n:0{KINDS[kind][2]}d}"
 

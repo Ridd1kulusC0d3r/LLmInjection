@@ -140,10 +140,14 @@
 
       <section id="graph" class="view" role="tabpanel" aria-labelledby="tab-graph" tabindex="0">
         <div class="gmeta">
-          <div><h2 data-i18n="graph.title">Intelligence graph</h2><p class="sub" style="margin:0" data-i18n="graph.sub">One column per object type.</p></div>
+          <div><div class="eyebrow" data-i18n="gr.eyebrow">Link analysis</div><h2 data-i18n="graph.title">Intelligence graph</h2><p class="sub" style="margin:0" data-i18n="graph.sub">Start from one entity and follow the defender path.</p></div>
           <span id="graphCount" class="mono" style="font-size:12px;color:var(--ink-3)"></span>
         </div>
-        <div id="graphLegend" class="legend"></div>
+        <div class="gbar gq">
+          <div id="grModes" class="gseg" role="group" data-i18n-attr="aria-label:gr.mode.label" aria-label="View"><button type="button" data-gmode="ego" aria-pressed="true" data-i18n="gr.mode.ego">Pivot on an entity</button><button type="button" data-gmode="overview" aria-pressed="false" data-i18n="gr.mode.overview">Overview</button></div>
+          <label class="gsearch"><span data-i18n="gr.search.label">Entity</span><input id="grSearch" type="search" list="grList" autocomplete="off" data-i18n-attr="placeholder:gr.search.ph" placeholder="Search actor, campaign, technique…"></label>
+          <div id="grDepth" class="gseg" role="group" data-i18n-attr="aria-label:gr.depth.label" aria-label="Reach"><button type="button" data-gdepth="1" aria-pressed="false" data-i18n="gr.depth.1">1 hop</button><button type="button" data-gdepth="2" aria-pressed="false" data-i18n="gr.depth.2">2 hops</button><button type="button" data-gdepth="chain" aria-pressed="true" data-i18n="gr.depth.chain">Defender chain</button></div>
+        </div>
         <div id="graphFocus" class="chips" hidden></div>
         <div id="graphPick" class="chips gpick" aria-live="polite" hidden></div>
         <div class="gbar">
@@ -155,8 +159,14 @@
             <button type="button" data-zoom="all" data-i18n="graph.all">Whole graph</button>
           </div>
         </div>
-        <p class="note" style="margin:0 0 10px"><span data-i18n="graph.hint">Drag to pan, scroll with Ctrl or use the buttons to zoom.</span> <span data-i18n="graph.kbd">Keyboard: arrow keys move between nodes, Space selects, Enter opens a record.</span></p>
-        <div class="gwrap"><svg id="graphSvg" role="group" data-i18n-attr="aria-label:graph.aria" aria-label="LLMInjection intelligence graph"></svg><aside id="graphSel" class="gsel" aria-live="polite" hidden></aside></div>
+        <div id="graphLegend" class="glegend"></div>
+        <p class="note ghint"><span data-i18n="graph.hint">Drag to pan, scroll with Ctrl or use the buttons to zoom.</span> <span data-i18n="graph.kbd">Keyboard: arrow keys move between nodes, Space selects, Enter opens a record.</span></p>
+        <div class="glayout">
+          <div class="gwrap"><svg id="graphSvg" role="group" data-i18n-attr="aria-label:graph.aria" aria-label="LLMInjection intelligence graph"></svg></div>
+          <aside id="graphSide" class="gside" data-i18n-attr="aria-label:gr.side.aria" aria-label="What this view shows"><div id="graphSel" class="gsel" aria-live="polite" hidden></div><div id="graphInsight"></div></aside>
+          <div id="graphList" class="glist"></div>
+        </div>
+        <datalist id="grList"></datalist>
         <section id="reportsPanel" class="rpanel" aria-live="polite" hidden></section>
       </section>
 

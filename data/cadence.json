@@ -1,0 +1,2783 @@
+{
+  "generated_by": "scripts/build_cadence.py",
+  "as_of": "2026-12-17",
+  "method": {
+    "episode_days": 14,
+    "burst_min_observations": 3,
+    "recent_days": 60,
+    "quiet_factor": 3,
+    "quiet_min_days": 180,
+    "note": "Reporting cadence from public sources, not telemetry; a gap can mean no reporting."
+  },
+  "summary": {
+    "entities": 121,
+    "active": 10,
+    "due": 11,
+    "insufficient": 86,
+    "overdue": 11,
+    "quiet": 3,
+    "recent_bursts": 11
+  },
+  "entities": [
+    {
+      "entity": "ACTOR-APT27",
+      "name": "APT27",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-05-11"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-05-11",
+      "days_since_last": 220,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-APT28",
+      "name": "APT28",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 0,
+      "episodes": [
+        "2025-06-03",
+        "2025-11-05"
+      ],
+      "intervals_days": [
+        155
+      ],
+      "median_gap_days": 155.0,
+      "first_seen": "2025-06-03",
+      "last_seen": "2025-11-05",
+      "days_since_last": 407,
+      "expected_next": {
+        "from": "2026-01-22",
+        "to": "2026-06-25",
+        "basis": "single-interval"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 175
+    },
+    {
+      "entity": "ACTOR-APT31",
+      "name": "APT31",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-02-12"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-02-12",
+      "last_seen": "2026-02-12",
+      "days_since_last": 308,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-APT41",
+      "name": "APT41",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-08-15",
+        "2025-11-05"
+      ],
+      "intervals_days": [
+        82
+      ],
+      "median_gap_days": 82.0,
+      "first_seen": "2025-08-15",
+      "last_seen": "2025-11-05",
+      "days_since_last": 407,
+      "expected_next": {
+        "from": "2025-12-16",
+        "to": "2026-03-08",
+        "basis": "single-interval"
+      },
+      "status": "quiet",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 284
+    },
+    {
+      "entity": "ACTOR-APT42",
+      "name": "APT42",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2025-01-29"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-01-29",
+      "last_seen": "2025-01-29",
+      "days_since_last": 687,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-APT45",
+      "name": "APT45",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-05-11"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-05-11",
+      "days_since_last": 220,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-ARMORED-LIKHO",
+      "name": "Armored Likho",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-07-03"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-03",
+      "last_seen": "2026-07-15",
+      "days_since_last": 155,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-07-03",
+          "end": "2026-07-15",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-AURORA-RANSOMWARE",
+      "name": "Aurora",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-04-15",
+        "2026-05-15",
+        "2026-08-27"
+      ],
+      "intervals_days": [
+        30,
+        104
+      ],
+      "median_gap_days": 67.0,
+      "first_seen": "2026-04-15",
+      "last_seen": "2026-08-27",
+      "days_since_last": 112,
+      "expected_next": {
+        "from": "2026-10-14",
+        "to": "2026-11-21",
+        "basis": "interquartile"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 26
+    },
+    {
+      "entity": "ACTOR-BANDCAMPRO",
+      "name": "bandcampro",
+      "kind": "actor",
+      "observations": 5,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-03-15",
+        "2026-04-15",
+        "2026-07-14"
+      ],
+      "intervals_days": [
+        31,
+        90
+      ],
+      "median_gap_days": 60.5,
+      "first_seen": "2026-03-15",
+      "last_seen": "2026-07-14",
+      "days_since_last": 156,
+      "expected_next": {
+        "from": "2026-08-29",
+        "to": "2026-09-27",
+        "basis": "interquartile"
+      },
+      "status": "overdue",
+      "bursts": [
+        {
+          "start": "2026-07-14",
+          "end": "2026-07-14",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false,
+      "days_past_window": 81
+    },
+    {
+      "entity": "ACTOR-BREEZE-COMET",
+      "name": "BREEZE COMET",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-09-01"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-01",
+      "last_seen": "2026-09-01",
+      "days_since_last": 107,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-09-01",
+          "end": "2026-09-01",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-BUGSTER",
+      "name": "BUGSTER",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-10-21"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-10-21",
+      "last_seen": "2026-10-21",
+      "days_since_last": 57,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-CL-CRI-1131",
+      "name": "CL-CRI-1131",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-09-03"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-03",
+      "last_seen": "2026-09-03",
+      "days_since_last": 105,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-CL-CRI-1163",
+      "name": "CL-CRI-1163",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-02-15",
+        "2026-09-03"
+      ],
+      "intervals_days": [
+        200
+      ],
+      "median_gap_days": 200.0,
+      "first_seen": "2026-02-15",
+      "last_seen": "2026-09-03",
+      "days_since_last": 105,
+      "expected_next": {
+        "from": "2026-12-12",
+        "to": "2027-06-30",
+        "basis": "single-interval"
+      },
+      "status": "due",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-CORAL-SLEET",
+      "name": "Coral Sleet",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-04-15",
+        "2026-10-29"
+      ],
+      "intervals_days": [
+        197
+      ],
+      "median_gap_days": 197.0,
+      "first_seen": "2026-04-15",
+      "last_seen": "2026-10-29",
+      "days_since_last": 49,
+      "expected_next": {
+        "from": "2027-02-04",
+        "to": "2027-08-21",
+        "basis": "single-interval"
+      },
+      "status": "active",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-CYBERXERO",
+      "name": "CyberXero",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-07-15",
+        "2026-10-06"
+      ],
+      "intervals_days": [
+        83
+      ],
+      "median_gap_days": 83.0,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-10-15",
+      "days_since_last": 63,
+      "expected_next": {
+        "from": "2026-11-26",
+        "to": "2027-02-16",
+        "basis": "single-interval"
+      },
+      "status": "due",
+      "bursts": [
+        {
+          "start": "2026-10-06",
+          "end": "2026-10-15",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-DRAGONFORCE",
+      "name": "DragonForce",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-07-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-07-15",
+      "days_since_last": 155,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-EARTH-KRAHANG",
+      "name": "Earth Krahang",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-07-29"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-29",
+      "last_seen": "2026-07-29",
+      "days_since_last": 141,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-EARTH-NAGA",
+      "name": "Earth Naga",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-07-29"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-29",
+      "last_seen": "2026-07-29",
+      "days_since_last": 141,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-EXILWARE",
+      "name": "Exilware",
+      "kind": "actor",
+      "observations": 5,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-02-15",
+        "2026-08-31",
+        "2026-10-06"
+      ],
+      "intervals_days": [
+        197,
+        36
+      ],
+      "median_gap_days": 116.5,
+      "first_seen": "2026-02-15",
+      "last_seen": "2026-10-15",
+      "days_since_last": 63,
+      "expected_next": {
+        "from": "2026-12-30",
+        "to": "2027-03-21",
+        "basis": "interquartile"
+      },
+      "status": "active",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-FAMOUS-CHOLLIMA",
+      "name": "Famous Chollima",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-04-29"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-04-29",
+      "last_seen": "2026-04-30",
+      "days_since_last": 231,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-04-29",
+          "end": "2026-04-30",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-FUNKSEC",
+      "name": "FunkSec",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2024-10-15",
+        "2024-12-15",
+        "2025-01-10"
+      ],
+      "intervals_days": [
+        61,
+        26
+      ],
+      "median_gap_days": 43.5,
+      "first_seen": "2024-10-15",
+      "last_seen": "2025-01-10",
+      "days_since_last": 706,
+      "expected_next": {
+        "from": "2025-02-14",
+        "to": "2025-03-03",
+        "basis": "interquartile"
+      },
+      "status": "quiet",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 654
+    },
+    {
+      "entity": "ACTOR-GREYVIBE",
+      "name": "GREYVIBE",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-08-15",
+        "2026-04-15",
+        "2026-05-28"
+      ],
+      "intervals_days": [
+        243,
+        43
+      ],
+      "median_gap_days": 143.0,
+      "first_seen": "2025-08-15",
+      "last_seen": "2026-05-28",
+      "days_since_last": 203,
+      "expected_next": {
+        "from": "2026-08-29",
+        "to": "2026-12-07",
+        "basis": "interquartile"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 10
+    },
+    {
+      "entity": "ACTOR-GTG-10007",
+      "name": "GTG-10007",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-1002",
+      "name": "GTG-1002",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 1,
+      "episodes": [
+        "2025-09-15",
+        "2025-11-13"
+      ],
+      "intervals_days": [
+        59
+      ],
+      "median_gap_days": 59.0,
+      "first_seen": "2025-09-15",
+      "last_seen": "2025-11-13",
+      "days_since_last": 399,
+      "expected_next": {
+        "from": "2025-12-13",
+        "to": "2026-02-09",
+        "basis": "single-interval"
+      },
+      "status": "quiet",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 311
+    },
+    {
+      "entity": "ACTOR-GTG-14021",
+      "name": "GTG-14021",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-14022",
+      "name": "GTG-14022",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-15001",
+      "name": "GTG-15001",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 4,
+      "episodes": [
+        "2026-04-15",
+        "2026-09-15"
+      ],
+      "intervals_days": [
+        153
+      ],
+      "median_gap_days": 153.0,
+      "first_seen": "2026-04-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": {
+        "from": "2026-11-30",
+        "to": "2027-05-03",
+        "basis": "single-interval"
+      },
+      "status": "due",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-GTG-17002",
+      "name": "GTG-17002",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-20006",
+      "name": "GTG-20006",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-2002",
+      "name": "GTG-2002",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 1,
+      "episodes": [
+        "2025-08-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-08-15",
+      "last_seen": "2025-08-27",
+      "days_since_last": 477,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2025-08-15",
+          "end": "2025-08-27",
+          "observations": 4
+        }
+      ],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-23003",
+      "name": "GTG-23003",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15",
+        "2026-12-15"
+      ],
+      "intervals_days": [
+        91
+      ],
+      "median_gap_days": 91.0,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-12-15",
+      "days_since_last": 2,
+      "expected_next": {
+        "from": "2027-01-30",
+        "to": "2027-04-30",
+        "basis": "single-interval"
+      },
+      "status": "active",
+      "bursts": [
+        {
+          "start": "2026-12-15",
+          "end": "2026-12-15",
+          "observations": 3
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-GTG-27005",
+      "name": "GTG-27005",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-30004",
+      "name": "GTG-30004",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-30005",
+      "name": "GTG-30005",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-30006",
+      "name": "GTG-30006",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-34007",
+      "name": "GTG-34007",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-50014",
+      "name": "GTG-50014",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 4,
+      "episodes": [
+        "2026-02-15",
+        "2026-05-15",
+        "2026-09-15"
+      ],
+      "intervals_days": [
+        89,
+        123
+      ],
+      "median_gap_days": 106.0,
+      "first_seen": "2026-02-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": {
+        "from": "2026-12-22",
+        "to": "2027-01-07",
+        "basis": "interquartile"
+      },
+      "status": "active",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-GTG-50020",
+      "name": "GTG-50020",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 4,
+      "episodes": [
+        "2026-05-15",
+        "2026-06-15",
+        "2026-09-15"
+      ],
+      "intervals_days": [
+        31,
+        92
+      ],
+      "median_gap_days": 61.5,
+      "first_seen": "2026-05-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": {
+        "from": "2026-10-31",
+        "to": "2026-12-01",
+        "basis": "interquartile"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 16
+    },
+    {
+      "entity": "ACTOR-GTG-50021",
+      "name": "GTG-50021",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-50027",
+      "name": "GTG-50027",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-50029",
+      "name": "GTG-50029",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 4,
+      "episodes": [
+        "2026-02-15",
+        "2026-07-15",
+        "2026-09-15"
+      ],
+      "intervals_days": [
+        150,
+        62
+      ],
+      "median_gap_days": 106.0,
+      "first_seen": "2026-02-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": {
+        "from": "2026-12-08",
+        "to": "2027-01-21",
+        "basis": "interquartile"
+      },
+      "status": "due",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-GTG-5004",
+      "name": "GTG-5004",
+      "kind": "actor",
+      "observations": 5,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-01-15",
+        "2025-08-15"
+      ],
+      "intervals_days": [
+        212
+      ],
+      "median_gap_days": 212.0,
+      "first_seen": "2025-01-15",
+      "last_seen": "2025-08-27",
+      "days_since_last": 477,
+      "expected_next": {
+        "from": "2025-12-11",
+        "to": "2026-07-11",
+        "basis": "single-interval"
+      },
+      "status": "overdue",
+      "bursts": [
+        {
+          "start": "2025-08-15",
+          "end": "2025-08-27",
+          "observations": 4
+        }
+      ],
+      "recent_burst": false,
+      "days_past_window": 159
+    },
+    {
+      "entity": "ACTOR-GTG-87001",
+      "name": "GTG-87001",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-JADE-SLEET",
+      "name": "Jade Sleet",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-06-15",
+        "2026-10-29"
+      ],
+      "intervals_days": [
+        136
+      ],
+      "median_gap_days": 136.0,
+      "first_seen": "2026-06-15",
+      "last_seen": "2026-10-29",
+      "days_since_last": 49,
+      "expected_next": {
+        "from": "2027-01-05",
+        "to": "2027-05-21",
+        "basis": "single-interval"
+      },
+      "status": "active",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-JADEPUFFER",
+      "name": "JADEPUFFER",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-07-01"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-01",
+      "last_seen": "2026-07-01",
+      "days_since_last": 169,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-JASPER-SLEET",
+      "name": "Jasper Sleet",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-10-29"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-10-29",
+      "days_since_last": 49,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-KIMSUKY",
+      "name": "Kimsuky",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-08-10"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-08-10",
+      "days_since_last": 129,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-KNAITHE",
+      "name": "knaithe",
+      "kind": "actor",
+      "observations": 5,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-05-07",
+        "2026-07-15",
+        "2026-07-30"
+      ],
+      "intervals_days": [
+        61,
+        15
+      ],
+      "median_gap_days": 38.0,
+      "first_seen": "2026-05-07",
+      "last_seen": "2026-07-30",
+      "days_since_last": 140,
+      "expected_next": {
+        "from": "2026-08-25",
+        "to": "2026-09-18",
+        "basis": "interquartile"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 90
+    },
+    {
+      "entity": "ACTOR-LAUNDRY-BEAR",
+      "name": "LAUNDRY BEAR",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-07-15",
+        "2026-03-15",
+        "2026-07-23"
+      ],
+      "intervals_days": [
+        243,
+        130
+      ],
+      "median_gap_days": 186.5,
+      "first_seen": "2025-07-15",
+      "last_seen": "2026-07-23",
+      "days_since_last": 147,
+      "expected_next": {
+        "from": "2026-12-28",
+        "to": "2027-02-23",
+        "basis": "interquartile"
+      },
+      "status": "active",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-O-UNC-103",
+      "name": "O-UNC-103",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-12-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-17",
+      "days_since_last": 0,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-12-15",
+          "end": "2026-12-17",
+          "observations": 3
+        }
+      ],
+      "recent_burst": true
+    },
+    {
+      "entity": "ACTOR-ONYX-SLEET",
+      "name": "Onyx Sleet",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-08-15",
+        "2026-09-15",
+        "2026-10-29"
+      ],
+      "intervals_days": [
+        31,
+        44
+      ],
+      "median_gap_days": 37.5,
+      "first_seen": "2026-08-15",
+      "last_seen": "2026-10-29",
+      "days_since_last": 49,
+      "expected_next": {
+        "from": "2026-12-02",
+        "to": "2026-12-09",
+        "basis": "interquartile"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 8
+    },
+    {
+      "entity": "ACTOR-PEARL-SLEET",
+      "name": "Pearl Sleet",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-10-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-10-29",
+      "days_since_last": 49,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-10-15",
+          "end": "2026-10-29",
+          "observations": 4
+        }
+      ],
+      "recent_burst": true
+    },
+    {
+      "entity": "ACTOR-RAVINE-CASTLE",
+      "name": "RAVINE CASTLE",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-09-08"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-09-08",
+      "days_since_last": 100,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-REVENGEHOTELS",
+      "name": "RevengeHotels",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2025-09-16"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-09-16",
+      "last_seen": "2025-09-16",
+      "days_since_last": 457,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-SANDWORM-RELIC",
+      "name": "SANDWORM RELIC",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-09-08"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-09-08",
+      "days_since_last": 100,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-SAPPHIRE-SLEET",
+      "name": "Sapphire Sleet",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-08-15",
+        "2026-10-29"
+      ],
+      "intervals_days": [
+        75
+      ],
+      "median_gap_days": 75.0,
+      "first_seen": "2026-08-15",
+      "last_seen": "2026-10-29",
+      "days_since_last": 49,
+      "expected_next": {
+        "from": "2026-12-06",
+        "to": "2027-02-18",
+        "basis": "single-interval"
+      },
+      "status": "due",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-SILKPARASITE",
+      "name": "SilkParasite",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-10-15",
+        "2026-08-15"
+      ],
+      "intervals_days": [
+        304
+      ],
+      "median_gap_days": 304.0,
+      "first_seen": "2025-10-15",
+      "last_seen": "2026-08-19",
+      "days_since_last": 120,
+      "expected_next": {
+        "from": "2027-01-18",
+        "to": "2027-11-18",
+        "basis": "single-interval"
+      },
+      "status": "active",
+      "bursts": [
+        {
+          "start": "2026-08-15",
+          "end": "2026-08-19",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-STAC6994",
+      "name": "STAC6994",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 3,
+      "episodes": [
+        "2026-05-15",
+        "2026-07-15"
+      ],
+      "intervals_days": [
+        61
+      ],
+      "median_gap_days": 61.0,
+      "first_seen": "2026-05-15",
+      "last_seen": "2026-07-15",
+      "days_since_last": 155,
+      "expected_next": {
+        "from": "2026-08-14",
+        "to": "2026-10-15",
+        "basis": "single-interval"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 63
+    },
+    {
+      "entity": "ACTOR-STORM-0940",
+      "name": "Storm-0940",
+      "kind": "actor",
+      "observations": 6,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15",
+        "2026-10-15",
+        "2026-11-05"
+      ],
+      "intervals_days": [
+        30,
+        15
+      ],
+      "median_gap_days": 22.5,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-11-13",
+      "days_since_last": 34,
+      "expected_next": {
+        "from": "2026-12-02",
+        "to": "2026-12-09",
+        "basis": "interquartile"
+      },
+      "status": "overdue",
+      "bursts": [
+        {
+          "start": "2026-10-15",
+          "end": "2026-10-21",
+          "observations": 3
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 8
+    },
+    {
+      "entity": "ACTOR-STORM-2945",
+      "name": "Storm-2945",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-02-15",
+        "2026-07-31",
+        "2026-09-15"
+      ],
+      "intervals_days": [
+        166,
+        46
+      ],
+      "median_gap_days": 106.0,
+      "first_seen": "2026-02-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": {
+        "from": "2026-11-30",
+        "to": "2027-01-29",
+        "basis": "interquartile"
+      },
+      "status": "due",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-STORM-3358",
+      "name": "Storm-3358",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-10-15",
+        "2026-11-06"
+      ],
+      "intervals_days": [
+        22
+      ],
+      "median_gap_days": 22.0,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-11-15",
+      "days_since_last": 32,
+      "expected_next": {
+        "from": "2026-11-26",
+        "to": "2026-12-18",
+        "basis": "single-interval"
+      },
+      "status": "due",
+      "bursts": [
+        {
+          "start": "2026-11-06",
+          "end": "2026-11-15",
+          "observations": 3
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-TEAMPCP",
+      "name": "TeamPCP",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-03-24"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-03-24",
+      "last_seen": "2026-03-24",
+      "days_since_last": 268,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-03-24",
+          "end": "2026-03-24",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-TEMP-HEX",
+      "name": "Temp.HEX",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-02-12"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-02-12",
+      "last_seen": "2026-02-12",
+      "days_since_last": 308,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-TEMP-ZAGROS",
+      "name": "TEMP.Zagros",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2025-11-05"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-11-05",
+      "last_seen": "2025-11-05",
+      "days_since_last": 407,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-THE-GENTLEMEN",
+      "name": "The Gentlemen",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-07-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-07-15",
+      "days_since_last": 155,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC1069",
+      "name": "UNC1069",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2025-11-05"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-11-05",
+      "last_seen": "2025-11-05",
+      "days_since_last": 407,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC2814",
+      "name": "UNC2814",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-05-11"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-05-11",
+      "days_since_last": 220,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC2970",
+      "name": "UNC2970",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-02-12"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-02-12",
+      "last_seen": "2026-02-12",
+      "days_since_last": 308,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC4899",
+      "name": "UNC4899",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2025-11-05"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-11-05",
+      "last_seen": "2025-11-05",
+      "days_since_last": 407,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC5356",
+      "name": "UNC5356",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-11-15",
+        "2026-02-12"
+      ],
+      "intervals_days": [
+        89
+      ],
+      "median_gap_days": 89.0,
+      "first_seen": "2025-11-15",
+      "last_seen": "2026-02-12",
+      "days_since_last": 308,
+      "expected_next": {
+        "from": "2026-03-28",
+        "to": "2026-06-26",
+        "basis": "single-interval"
+      },
+      "status": "overdue",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 174
+    },
+    {
+      "entity": "ACTOR-UNC5673",
+      "name": "UNC5673",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-05-11"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-05-11",
+      "days_since_last": 220,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC5792",
+      "name": "UNC5792",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-09-08"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-09-08",
+      "days_since_last": 100,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC6201",
+      "name": "UNC6201",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-05-11"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-05-11",
+      "days_since_last": 220,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC6418",
+      "name": "UNC6418",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-02-12"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-02-12",
+      "last_seen": "2026-02-12",
+      "days_since_last": 308,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC6508",
+      "name": "UNC6508",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-09-08"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-09-08",
+      "days_since_last": 100,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-UNC795",
+      "name": "UNC795",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-02-12"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-02-12",
+      "last_seen": "2026-02-12",
+      "days_since_last": 308,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-VAPOR-PANDA",
+      "name": "VAPOR PANDA",
+      "kind": "actor",
+      "observations": 4,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-10-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-10-29",
+      "days_since_last": 49,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-10-15",
+          "end": "2026-10-29",
+          "observations": 4
+        }
+      ],
+      "recent_burst": true
+    },
+    {
+      "entity": "TOOL-AGENTICPENTEST",
+      "name": "AgenticPentest",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-11-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-11-15",
+      "days_since_last": 32,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-AIDA",
+      "name": "AIDA (AI-Driven Security Assessment)",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-01-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-01-15",
+      "last_seen": "2026-01-15",
+      "days_since_last": 336,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-AIRECON",
+      "name": "AIRecon",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-AISCAN-N",
+      "name": "AiScan-N",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-ANTIFOX",
+      "name": "AntiFox",
+      "kind": "tool",
+      "observations": 8,
+      "approximate_observations": 4,
+      "episodes": [
+        "2026-10-15",
+        "2026-11-10",
+        "2026-12-02"
+      ],
+      "intervals_days": [
+        26,
+        17
+      ],
+      "median_gap_days": 21.5,
+      "first_seen": "2026-10-15",
+      "last_seen": "2026-12-02",
+      "days_since_last": 15,
+      "expected_next": {
+        "from": "2026-12-21",
+        "to": "2026-12-26",
+        "basis": "interquartile"
+      },
+      "status": "active",
+      "bursts": [
+        {
+          "start": "2026-11-10",
+          "end": "2026-11-15",
+          "observations": 4
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 0
+    },
+    {
+      "entity": "TOOL-ARTEX",
+      "name": "ARTEX",
+      "kind": "tool",
+      "observations": 116,
+      "approximate_observations": 54,
+      "episodes": [
+        "2026-07-15",
+        "2026-08-15",
+        "2026-09-15",
+        "2026-10-08"
+      ],
+      "intervals_days": [
+        31,
+        31,
+        23
+      ],
+      "median_gap_days": 31.0,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-12-17",
+      "days_since_last": 0,
+      "expected_next": {
+        "from": "2027-01-13",
+        "to": "2027-01-17",
+        "basis": "interquartile"
+      },
+      "status": "active",
+      "bursts": [
+        {
+          "start": "2026-08-15",
+          "end": "2026-08-15",
+          "observations": 3
+        },
+        {
+          "start": "2026-09-15",
+          "end": "2026-09-15",
+          "observations": 4
+        },
+        {
+          "start": "2026-10-08",
+          "end": "2026-12-17",
+          "observations": 108
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 0
+    },
+    {
+      "entity": "TOOL-ARTEX-ARSENAL-KIT",
+      "name": "ARTEX Arsenal Kit",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-12-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "days_since_last": 2,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-ARTEX-CC",
+      "name": "ARTEX-CC",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-11-21"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-11-21",
+      "last_seen": "2026-11-21",
+      "days_since_last": 26,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-AUTOCVE",
+      "name": "AutoCVE",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-BUG-BOUNTY-PLATFORM",
+      "name": "Bug Bounty Platform",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-BUGTRACEAI",
+      "name": "BugTraceAI",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-CAIRN",
+      "name": "CAIRN",
+      "kind": "tool",
+      "observations": 25,
+      "approximate_observations": 10,
+      "episodes": [
+        "2026-09-15",
+        "2026-10-08",
+        "2026-11-04"
+      ],
+      "intervals_days": [
+        16,
+        16
+      ],
+      "median_gap_days": 16.0,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-12-01",
+      "days_since_last": 16,
+      "expected_next": {
+        "from": "2026-12-17",
+        "to": "2026-12-17",
+        "basis": "interquartile"
+      },
+      "status": "due",
+      "bursts": [
+        {
+          "start": "2026-09-15",
+          "end": "2026-09-22",
+          "observations": 6
+        },
+        {
+          "start": "2026-10-08",
+          "end": "2026-10-19",
+          "observations": 11
+        },
+        {
+          "start": "2026-11-04",
+          "end": "2026-12-01",
+          "observations": 8
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 0
+    },
+    {
+      "entity": "TOOL-CHUFENG-AGENT-CORE",
+      "name": "Chufeng Agent Core",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-CYBERSTRIKE",
+      "name": "CyberStrike",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-02-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-02-15",
+      "last_seen": "2026-02-15",
+      "days_since_last": 305,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-CYBERSTRIKEAI",
+      "name": "CyberStrikeAI",
+      "kind": "tool",
+      "observations": 26,
+      "approximate_observations": 8,
+      "episodes": [
+        "2026-01-15",
+        "2026-02-20",
+        "2026-09-15",
+        "2026-09-30",
+        "2026-11-02"
+      ],
+      "intervals_days": [
+        36,
+        207,
+        15,
+        18
+      ],
+      "median_gap_days": 27.0,
+      "first_seen": "2026-01-15",
+      "last_seen": "2026-12-10",
+      "days_since_last": 7,
+      "expected_next": {
+        "from": "2026-12-27",
+        "to": "2027-02-27",
+        "basis": "interquartile"
+      },
+      "status": "active",
+      "bursts": [
+        {
+          "start": "2026-09-30",
+          "end": "2026-10-15",
+          "observations": 6
+        },
+        {
+          "start": "2026-11-02",
+          "end": "2026-12-10",
+          "observations": 16
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 0
+    },
+    {
+      "entity": "TOOL-DECEPTICON",
+      "name": "Decepticon",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-DEEPAUDIT",
+      "name": "DeepAudit",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-HEIMDALL",
+      "name": "Heimdall",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-HERMES-AGENT",
+      "name": "Hermes Agent",
+      "kind": "tool",
+      "observations": 12,
+      "approximate_observations": 4,
+      "episodes": [
+        "2024-10-15",
+        "2026-07-15",
+        "2026-09-15",
+        "2026-10-21"
+      ],
+      "intervals_days": [
+        638,
+        54,
+        29
+      ],
+      "median_gap_days": 54.0,
+      "first_seen": "2024-10-15",
+      "last_seen": "2026-10-21",
+      "days_since_last": 57,
+      "expected_next": {
+        "from": "2026-12-02",
+        "to": "2027-10-02",
+        "basis": "interquartile"
+      },
+      "status": "due",
+      "bursts": [
+        {
+          "start": "2026-07-15",
+          "end": "2026-07-23",
+          "observations": 3
+        },
+        {
+          "start": "2026-09-15",
+          "end": "2026-09-22",
+          "observations": 6
+        }
+      ],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "TOOL-HEXSTRIKE-AI",
+      "name": "HexStrike AI",
+      "kind": "tool",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-05-11"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-05-11",
+      "days_since_last": 220,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-JIUTOUNIAO",
+      "name": "Jiutouniao",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-11-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-11-15",
+      "days_since_last": 32,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-LUAN1AOAGENT",
+      "name": "LuaN1aoAgent",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2025-12-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-12-15",
+      "last_seen": "2025-12-15",
+      "days_since_last": 367,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-MUTEKI",
+      "name": "Muteki",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-06-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-06-15",
+      "last_seen": "2026-06-15",
+      "days_since_last": 185,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-NEUROSPLOIT",
+      "name": "NeuroSploit",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2025-08-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-08-15",
+      "last_seen": "2025-08-15",
+      "days_since_last": 489,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-NYXSTRIKE",
+      "name": "NyxStrike",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2025-07-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-07-15",
+      "last_seen": "2025-07-15",
+      "days_since_last": 520,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-OCELLUS",
+      "name": "Ocellus",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-OPEN-KRITT",
+      "name": "open-kritt",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-07-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-07-15",
+      "days_since_last": 155,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-OPENHACK",
+      "name": "OpenHack",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-PENTAGI",
+      "name": "PentAGI",
+      "kind": "tool",
+      "observations": 14,
+      "approximate_observations": 6,
+      "episodes": [
+        "2026-07-15",
+        "2026-08-15",
+        "2026-10-06",
+        "2026-10-30"
+      ],
+      "intervals_days": [
+        31,
+        52,
+        15
+      ],
+      "median_gap_days": 31.0,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-11-16",
+      "days_since_last": 31,
+      "expected_next": {
+        "from": "2026-12-09",
+        "to": "2026-12-28",
+        "basis": "interquartile"
+      },
+      "status": "due",
+      "bursts": [
+        {
+          "start": "2026-10-06",
+          "end": "2026-10-15",
+          "observations": 5
+        },
+        {
+          "start": "2026-10-30",
+          "end": "2026-11-16",
+          "observations": 7
+        }
+      ],
+      "recent_burst": true,
+      "days_past_window": 0
+    },
+    {
+      "entity": "TOOL-PENTESTCODE",
+      "name": "PentestCode",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-07-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-07-15",
+      "days_since_last": 155,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-PENTESTSWARM",
+      "name": "Pentest-Swarm-AI",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-REDAMON",
+      "name": "RedAmon",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2025-12-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-12-15",
+      "last_seen": "2025-12-15",
+      "days_since_last": 367,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-REDCELL",
+      "name": "REDCELL",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-SAPPER-V2",
+      "name": "sapper-v2",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-SCOPESENTRY",
+      "name": "ScopeSentry",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2024-06-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2024-06-15",
+      "last_seen": "2024-06-15",
+      "days_since_last": 915,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-STRIKEAGENT-ATKBRAIN",
+      "name": "StrikeAgent AtkBrain-Flash",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-STRIX",
+      "name": "Strix",
+      "kind": "tool",
+      "observations": 5,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-05-11",
+        "2026-09-15"
+      ],
+      "intervals_days": [
+        127
+      ],
+      "median_gap_days": 127.0,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-09-22",
+      "days_since_last": 86,
+      "expected_next": {
+        "from": "2026-11-25",
+        "to": "2027-03-31",
+        "basis": "single-interval"
+      },
+      "status": "due",
+      "bursts": [
+        {
+          "start": "2026-09-15",
+          "end": "2026-09-22",
+          "observations": 3
+        }
+      ],
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "TOOL-T3MP3ST",
+      "name": "T3MP3ST",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-VIPER",
+      "name": "Viper",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2020-05-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2020-05-15",
+      "last_seen": "2020-05-15",
+      "days_since_last": 2407,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-VULNCLAW",
+      "name": "VulnClaw",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-04-19"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-04-19",
+      "last_seen": "2026-04-19",
+      "days_since_last": 242,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-VULNERATOR-AI",
+      "name": "Vulnerator AI",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-WORMXGPT",
+      "name": "WormXGPT",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-01-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-01-15",
+      "last_seen": "2026-01-15",
+      "days_since_last": 336,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-XALGORIX",
+      "name": "Xalgorix",
+      "kind": "tool",
+      "observations": 1,
+      "approximate_observations": 0,
+      "episodes": [
+        "2026-03-13"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-03-13",
+      "last_seen": "2026-03-13",
+      "days_since_last": 279,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "TOOL-Z3R0",
+      "name": "Z3r0",
+      "kind": "tool",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    }
+  ]
+}
