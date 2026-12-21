@@ -1,4 +1,4 @@
-.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay stix docx report-numbers
+.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -96,6 +96,11 @@ check: lint test validate audit sigma
 	python3 scripts/data_quality.py --check
 	python3 scripts/build_product_lines.py --check
 	python3 scripts/build_explorer_data.py --check
+	python3 scripts/build_cadence.py --check
+
+# activity cadence per actor and tool from incident, campaign and source dates: data/cadence.json and docs/CADENCE-HUNT.md
+cadence:
+	python3 scripts/build_cadence.py
 
 navigator:
 	python3 scripts/build_navigator.py
