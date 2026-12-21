@@ -59,7 +59,7 @@ class DictionaryTests(unittest.TestCase):
         used = set(re.findall(r'data-i18n="([\w.-]+)"', html))
         for attr in re.findall(r'data-i18n-attr="([^"]+)"', html):
             used |= {pair.split(":")[1].strip() for pair in attr.split(";") if ":" in pair}
-        for name in ("coverage.js", "explore.js", "spaces.js", "reportview.js", "entity.js"):
+        for name in ("coverage.js", "explore.js", "spaces.js", "reportview.js", "entity.js", "exposure.js"):
             if (SITE / name).exists():
                 js += (SITE / name).read_text(encoding="utf-8")
         used |= set(re.findall(r'\bt\("([\w.-]+)"', js))
@@ -77,6 +77,7 @@ class DictionaryTests(unittest.TestCase):
             "trend.": ["rising", "stable", "falling"],
             "confnote.": ["confirmed", "high", "medium", "low", "unverified"],
             "stat.": ["actors", "campaigns", "incidents", "vulnerabilities", "techniques", "sources"],
+            "exp.ev.": sorted({t["malicious_use_evidence"] for t in json.loads((ROOT / "data" / "tools.json").read_text(encoding="utf-8")) if t.get("malicious_use_evidence")}),
         }.items():
             for v in values:
                 self.assertIn(prefix + v, en)
