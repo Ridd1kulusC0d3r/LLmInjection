@@ -58,10 +58,7 @@ def assemble() -> tuple[str, str]:
         body = body.replace(head.group(0), "**" + " · ".join(spans) + "**")
     body = re.sub(r'<div class="injected" markdown="1">\n', '::: {custom-style="Block Text"}\n', body)
     body = body.replace("\n</div>\n", "\n:::\n")
-    if hot:
-        body = body.replace("\n## 1.", "\n" + hot + "\n## 1.", 1)
-    marker = "\n## Apêndice C"
-    body = body.replace(marker, app + marker, 1) if marker in body else body + app
+    body = brp.place_generated(fm, body, hot, app)
     return fm.get("title", "Relatório"), body
 
 
@@ -88,15 +85,17 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
     title, body = assemble()
+    code = re.search(r"\*\*(LLMI-[^*]+?) · TLP:CLEAR", body)
+    code = code.group(1) if code else "LLMI-RI-2026-11-20"
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         body = rasterize(body, tmp)
         md = tmp / "report.md"
-        md.write_text(f"---\ntitle: \"{title}\"\nsubtitle: \"LLMI-RI-2026-11-20 · v3.1 · TLP:CLEAR\"\nlang: pt-BR\n---\n\n" + body, encoding="utf-8")
+        md.write_text(f"---\ntitle: \"{title}\"\nsubtitle: \"{code} · TLP:CLEAR\"\nlang: pt-BR\n---\n\n" + body, encoding="utf-8")
         args.out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["pandoc", str(md), "-f", "markdown+pipe_tables+fenced_divs-raw_html+raw_attribute", "-o", str(args.out),
                         "--toc", "--toc-depth=2", "--resource-path", str(tmp)], check=True, cwd=tmp,
-                       env={**os.environ, "SOURCE_DATE_EPOCH": "1796601600"})  # 2026-12-07: same input, same bytes
+                       env={**os.environ, "SOURCE_DATE_EPOCH": "1797811200"})  # 2026-12-21: same input, same bytes
     print(f"wrote {args.out.relative_to(ROOT)} ({args.out.stat().st_size // 1024} KiB)")
     return 0
 
