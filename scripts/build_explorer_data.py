@@ -150,6 +150,8 @@ def analysis() -> dict:
             v = d.get(k) or {}
             vx[k] = {"text": v.get("text", ""), "refs": [{"id": r, "name": label.get(r, r)} for r in v.get("refs", [])],
                      "evidence": [{"admiralty": IX.admiralty(e), "claim": e.get("claim", ""), **src(e["source"])} for e in v.get("evidence", [])]}
+            if k == "victim" and v.get("regions"):
+                vx[k]["regions"] = v["regions"]  # codes (scripts/regions.py); the site localises them
         diamonds.append({"id": d["id"], "kind": d["kind"], "subject": d["subject"], "title": d["title"], "bluf": d.get("bluf", ""),
                          "rank": d.get("rank"), "hub": d.get("hub"), **vx, "socio_political": d.get("socio_political", ""),
                          "technological": d.get("technological", ""), "judgments": d.get("judgments", []), "hunts": d.get("hunts", []),

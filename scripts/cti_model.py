@@ -25,6 +25,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import regions  # noqa: E402
 from common import ROOT, load_data  # noqa: E402
 
 REPORT = ROOT / "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md"
@@ -337,7 +338,7 @@ def vertex_label(IX: Intel, d: dict, key: str) -> str:
     if key == "infrastructure":
         piv = v.get("pivots") or []
         return first_clause(piv[0], 110) if piv else first_clause(v["text"])
-    return ", ".join(v.get("sectors", [])) + " · " + ", ".join(v.get("regions", [])[:3])
+    return ", ".join(v.get("sectors", [])) + " · " + ", ".join(regions.label_pt(r) for r in v.get("regions", [])[:3])
 
 
 def best_admiralty(IX: Intel, v: dict) -> str:

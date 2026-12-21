@@ -2,6 +2,10 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Diamond victim regions stored as codes
+
+No fact changed. The six Diamond victim vertices (`data/diamond-model.json`, `victim.regions`) stored Portuguese names; `scripts/regions.py --migrate` rewrote them to the shared vocabulary (ISO 3166-1 alpha-2 or one of the 13 region codes): Sudeste Asiático → SOUTHEAST-ASIA, Leste Asiático → EAST-ASIA, América Latina → LATAM, Europa → EUROPE, África → AFRICA, global → GLOBAL ("global (14+ países)" in DM-CAMP-VAPOR-PANDA → GLOBAL; the count stays in the vertex text), Estados Unidos → US, Coreia do Sul → KR, Índia → IN, Japão → JP, Austrália → AU. `regions.py --check` now covers the Diamond model; the report blocks and SVGs print Portuguese names with `regions.label_pt()`, and the site shows the victim regions localised (`region.*` strings, country names from the browser).
+
 ## 2026-12-21 — N0 detections no longer carry a severity
 
 An N0 detection is an untested hypothesis (no rule file), so a severity rated something that does not exist yet. `severity` was removed from the 52 N0 records in `data/detections.json`; the 29 at N1 or N2 keep theirs. The validator rejects a severity on N0 and requires one from N1 on (`schemas/detection.schema.json` says the same). Playbooks, the README table, the maturity matrix and the site's detection table show none for N0; a playbook's next step now picks the specification with the most linked safe tests instead of the highest severity. Wazuh, Sigma and the other rule exports were not affected: only N1+ detections have rules.
