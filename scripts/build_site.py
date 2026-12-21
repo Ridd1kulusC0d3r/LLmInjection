@@ -127,6 +127,11 @@ def build(out: Path) -> None:
     build_static(out)
     from build_tool_dossiers import build as build_dossiers  # noqa: PLC0415
     build_dossiers(out)
+    from build_explorer_data import write as write_explorer  # noqa: PLC0415
+    write_explorer(out, json.loads((dist / "intelligence-diff.json").read_text(encoding="utf-8")), index)
+    # graph.json is the heaviest file the Explorer loads; the site copy drops the indentation (same data).
+    g = out / "graph.json"
+    g.write_text(json.dumps(json.loads(g.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def main() -> int:

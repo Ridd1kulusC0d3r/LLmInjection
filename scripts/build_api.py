@@ -32,6 +32,9 @@ FILES = [
     "ot-datasets.json",
     "tools.json",
     "hunts.json",
+    "pirs.json",
+    "ach.json",
+    "diamond-model.json",
     "intel-hub.json",
     "news.json",
     "technique-candidates.json",
@@ -59,8 +62,8 @@ def main() -> int:
             count = len(obj)
         elif filename == "threat-landscape-2026.json":
             count = len(obj.get("key_metrics", []))
-        elif isinstance(obj, dict) and any(isinstance(obj.get(k), list) for k in ("items", "hunts", "families")):
-            count = len(next(obj[k] for k in ("items", "hunts", "families") if isinstance(obj.get(k), list)))
+        elif isinstance(obj, dict) and any(isinstance(obj.get(k), list) for k in ("items", "hunts", "families", "pirs", "analyses", "diamonds")):
+            count = len(next(obj[k] for k in ("items", "hunts", "families", "pirs", "analyses", "diamonds") if isinstance(obj.get(k), list)))
         else:
             count = 1
 
