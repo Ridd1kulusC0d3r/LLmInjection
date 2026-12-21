@@ -2,6 +2,25 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — AI CVE backfill: seven advisories already read promoted to vulnerabilities
+
+The vulnerability list had stopped at 2026-12-02, although several advisories read since then already backed detections and news. Promoted (original or recorded source read):
+
+- `VULN-CIRCLECI-MCP-CVE-2026-95858` (GHSA-xv5j-cwgj-22r4, critical): Host header trusted as authentication. DET-AI-074.
+- `VULN-LITELLM-GHSA-6G5V-V6MM-QQFV` (CVSS 9.9, no CVE): mixed-case Content-Type bypasses body checks. DET-AI-075.
+- `VULN-OKTA-MCP-CVE-2026-135413`: System Log fields reach the model as instructions. DET-AI-070.
+- `VULN-MCP-VIDEO-ANALYZER-CVE-2026-138033` (from VulDB, grade B, confidence high): SSRF via prompt injection. DET-AI-061.
+- `VULN-MCP-SHELL-SERVER-CVE-2026-85735` (GHSA-56qh-7rgp-wfgr): unfiltered `git -c` keys run programs. New source `SRC-GHSA-MCP-SHELL-SERVER-56QH-2026` (A). DET-AI-072.
+- `VULN-VITE-CVE-2026-140097` (`exploited-by-ai-agent` relation: general web flaw used to steal AI-agent credentials). DET-AI-073.
+- `VULN-ASPNET-CVE-2026-142748` (NemesIIS, `exploited-by-ai-agent`): Microsoft directly observed ARTEX use.
+
+Left out on purpose:
+
+- CircleCI sibling CVEs (CVE-2026-95854..95857): the CVE-to-advisory mapping was not checked.
+- IIS CVE-2026-105519: Microsoft only assesses agentic-framework use as "highly likely".
+- Apereo CAS: the queue gives CVE-2026-52910, but the campaign record (CrowdStrike) says no CVE was assigned. The conflict must be resolved before promotion.
+- LiteLLM's four sibling advisories and the remaining modelcontextprotocol/servers v2.6.0/v2.7.0 advisories: each page must be read first.
+
 ## 2026-12-21 — Lures against offensive agents (dossier sections 25 and 26), read in the original
 
 - **Tracebit "Agents Play Games" (A):**
