@@ -27,8 +27,8 @@ Model code, weights or serving artifacts are replaced or modified without author
 
 What the repository links to it:
 
-- 2025-02-25 · [Malicious Models on Hugging Face (AML.CS0031)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0031) (atlas-incident, high)
-- 2026-11 · [Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11) (supply-chain, high)
+- 2025-02-25 · [Malicious Models on Hugging Face (AML.CS0031)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0031) (atlas-incident, moderate)
+- 2026-11 · [Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11) (supply-chain, moderate)
 - 2026 · [Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-KASPERSKY-HF-PICKLE-2026-12) (supply-chain, high)
 
 ## 2. Test it safely

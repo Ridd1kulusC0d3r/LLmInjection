@@ -14,6 +14,10 @@ It refuses or repairs, and reports each time:
   * unknown technique IDs, invalid confidence values, http URLs and source IDs that resolve nowhere drop the link;
   * dates are normalised to YYYY, YYYY-MM or YYYY-MM-DD.
 
+Promotion files may use the legacy confidence scale (confirmed/high/medium/low/unverified) or the ICD 203 scale
+(high/moderate/low); before saving, scripts/tradecraft.py splits new records into evidence_status and confidence and
+fills the AI-role, attribution and Admiralty fields by the same rules as the rest of the data.
+
 Research-queue items whose candidate was promoted are marked `accepted`; candidates listed in `not_promoted` are
 marked `reviewing` with the reason, so the queue says what was read and why it stayed out.
 
@@ -32,9 +36,10 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import tradecraft  # noqa: E402
 from common import DATA, load_data, write_json  # noqa: E402
 
-CONFIDENCE = {"confirmed", "high", "medium", "low", "unverified"}
+CONFIDENCE = {"confirmed", "high", "medium", "moderate", "low", "unverified"}
 GRADES = {"A", "B", "C", "D", "E"}
 AI_ROLES = {"autonomous-operator", "runtime-enabler", "offensive-enabler", "local-analysis", "tooling-development",
             "ai-supply-chain-targeting", "coding-agent-targeting", "ai-infrastructure-targeting", "supply-chain"}
@@ -216,7 +221,18 @@ class Merger:
                     reviewing += 1
         return accepted, reviewing
 
+    def normalise(self) -> None:
+        """Legacy confidence on new records becomes evidence_status + ICD confidence; derived fields are filled."""
+        for rec in [*self.d["actors"], *self.d["campaigns"], *self.d["incidents"], *self.d["relationships"]]:
+            if rec.get("confidence") == "moderate" and "evidence_status" not in rec:
+                rec["confidence"] = "medium"  # read as legacy so the split applies its single-publisher rule
+        lanes = load_data("case-lanes")
+        out = tradecraft.apply({**{n: self.d[n] for n in ("sources", "actors", "campaigns", "incidents", "relationships")}, "case-lanes": lanes})
+        for n in ("sources", "actors", "campaigns", "incidents", "relationships"):
+            self.d[n] = out[n]
+
     def save(self) -> None:
+        self.normalise()
         for n in ("sources", "actors", "campaigns", "incidents", "relationships"):
             write_json(DATA / f"{n}.json", self.d[n])
         write_json(DATA / "research-queue.json", self.queue)

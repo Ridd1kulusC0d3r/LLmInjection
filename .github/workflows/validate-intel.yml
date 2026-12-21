@@ -65,6 +65,8 @@ jobs:
 
       - name: CTI model, detection-as-code and STIX/MISP exports in sync
         run: |
+          python scripts/tradecraft.py --check
+          python scripts/build_stats.py --check
           python scripts/cti_model.py --check
           python scripts/sigma_eval.py
           python scripts/detection_maturity.py --check

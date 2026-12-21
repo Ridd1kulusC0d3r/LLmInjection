@@ -12,6 +12,8 @@ DATA = ROOT / "data"
 DIST = ROOT / "dist"
 API = DIST / "api" / "v1"
 
+KEYS = ("items", "hunts", "families", "countries", "pirs", "analyses", "diamonds")
+
 FILES = [
     "actors.json",
     "campaigns.json",
@@ -41,6 +43,8 @@ FILES = [
     "research-queue.json",
     "dataset-manifest.json",
     "contributors.json",
+    "stats.json",
+    "actors-by-country.json",
 ]
 
 
@@ -62,8 +66,8 @@ def main() -> int:
             count = len(obj)
         elif filename == "threat-landscape-2026.json":
             count = len(obj.get("key_metrics", []))
-        elif isinstance(obj, dict) and any(isinstance(obj.get(k), list) for k in ("items", "hunts", "families", "pirs", "analyses", "diamonds")):
-            count = len(next(obj[k] for k in ("items", "hunts", "families", "pirs", "analyses", "diamonds") if isinstance(obj.get(k), list)))
+        elif isinstance(obj, dict) and any(isinstance(obj.get(k), list) for k in KEYS):
+            count = len(next(obj[k] for k in KEYS if isinstance(obj.get(k), list)))
         else:
             count = 1
 
