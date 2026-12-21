@@ -13299,7 +13299,7 @@
     },
     {
       "id": "RQ-DOS-20261220-07",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "dossier-research",
@@ -13316,8 +13316,8 @@
         "ARTEX"
       ],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 20.7); original not read in this repository yet. Read the primary before promoting."
+        "decision": "reviewing",
+        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible."
       },
       "original_read": false
     },
@@ -18239,6 +18239,53 @@
         "notes": "From digest LLMI-20261219. Read the primary source before promoting."
       },
       "original_read": false
+    },
+    {
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-21T12:00:00Z",
+      "identifiers": [],
+      "id": "RQ-DOS-20261221-01",
+      "status": "accepted",
+      "source_grade": "C",
+      "kind": "community-indicators",
+      "title": "AOF User-Agent Tracker: searchable list of user-agent strings from agentic offensive frameworks (ARTEX and over 20 others), updated 2026-12-20",
+      "url": "https://aof.s4.nz/",
+      "published": "2026-12-20",
+      "relevance_score": 70,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015",
+        "DET-AI-048"
+      ],
+      "summary": "Community tracker of user agents seen from agentic offensive frameworks and AI pentest agents; each row is typed hard-coded, dynamic or unknown and links to a vendor report or source file. No hit counts. The page itself says most tools build the UA at run time, so it is a hunting aid, not a blocklist.",
+      "review": {
+        "decision": "accepted",
+        "notes": "accepted: read in the original on 2026-12-21; registered as SRC-AOF-UA-TRACKER-2026-12 (C). Use it to review the user-agent selector of DET-AI-048 row by row against the cited vendor sources, not as an indicator feed."
+      },
+      "original_read": true
+    },
+    {
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-21T12:00:00Z",
+      "identifiers": [],
+      "id": "RQ-DOS-20261221-02",
+      "status": "reviewing",
+      "source_grade": "D",
+      "kind": "opinion-post",
+      "title": "LinkedIn post: reward-gaming honeypots, systems with a deliberately flawed incentive to expose relentless optimisers such as automated agents",
+      "url": "https://www.linkedin.com/posts/ojaneri_cybersecurity-detectionengineering-threatdetection-share-7539445379591749633-w6Dx/",
+      "published": "2026-12-18",
+      "relevance_score": 45,
+      "matched_terms": [
+        "deception",
+        "LLMI-T015"
+      ],
+      "summary": "Concept post: leave a predictable scoring metric, a sloppy priority queue or a synthetic feedback loop exposed, and treat probing of that scoring function (boundary tests, odd input-to-outcome ratios, fast iteration on one endpoint) as a signal of an automated optimiser. It claims almost no false positives but gives no data, names no agent or framework and links no code.",
+      "review": {
+        "decision": "reviewing",
+        "notes": "Read in the original on 2026-12-21 (post date relative, about 2026-12-18). Idea only; it fits the deception and counter-agent material already recorded (CAND-009). Promote only with a measured deployment or a published tool with results."
+      },
+      "original_read": true
     }
   ]
 }

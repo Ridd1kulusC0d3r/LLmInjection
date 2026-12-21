@@ -122,7 +122,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **99** | **60** | **28** | **318** |
+| **75** | **115** | **99** | **60** | **28** | **319** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -194,6 +194,8 @@ Each section opens in place: click the arrow. Tables inside are generated from t
 <details open>
 <summary markdown="span"><strong>Latest update, 2026-12-21: agentic offensive frameworks in the wild, daily digests</strong> &nbsp;·&nbsp; <sub>ARTEX cases, new detections, Wazuh backend</sub></summary>
 
+- **News page.** [docs/NEWS.md](docs/NEWS.md) and a **News** tab in the Explorer list short items on what the repository recorded. Each item cites registered sources, links the records it touched and keeps dated updates as correlated sources are found (`scripts/build_news.py`, data in `data/news.json`).
+- **Instruction and skill rotsquatting.** Bloom Security found claimable names that agent skills and AGENTS.md-style files tell agents to install or fetch: 2,692 cited by skills, and 171 in 141 popular repositories. Its inert placeholders drew over 200,000 downloads in 48 hours. No malicious registration is reported. Recorded as a research case with evidence for candidate CAND-017 and hunt HUNT-011.
 - **ARTEX and its competitors in real intrusions.**
   - The DEUTZ SerDia updater was abused to push a credential stealer, assessed as an agentic framework that is possibly ARTEX-derived.
   - ARTEX exploited ASP.NET CVE-2026-142748.
@@ -206,6 +208,8 @@ Each section opens in place: click the arrow. Tables inside are generated from t
   - coding agents launched by hidden script hosts (DET-AI-068/069);
   - instruction text planted in identity-provider log fields, now including zero-width splits (DET-AI-070);
   - git run with an execution-capable config override by an agent (DET-AI-072);
+  - an MCP HTTP endpoint reached with a loopback Host from a remote client, or a foreign Host from loopback (CircleCI MCP server, DET-AI-074);
+  - a mixed-case Content-Type on writes to a LiteLLM proxy (GHSA-6g5v, DET-AI-075);
   - agent credential files read by other processes (DET-AI-073).
   
   Each rule has replay fixtures, and the rules convert to Wazuh ([guide](docs/pt-BR/WAZUH.md)).
@@ -607,8 +611,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Russian-speaking malware tooling development (OpenAI)** | 2025 | 2025-10-07 |  | confirmed | OpenAI banned accounts of a Russian-language operator, assessed as linked to Russian-speaking criminal groups, who used ChatGPT to iterate… |
 | **Korean-language operators malware and C2 development (OpenAI)** | 2025 | 2025-10-07 |  | confirmed | OpenAI banned a cluster of Korean-language accounts that used ChatGPT for malware, C2, credential-theft and Korean-language crypto-themed… |
 | **Phish and Scripts: Chinese-language phishing and tooling (OpenAI)** | 2025 | 2025-10-07 |  | confirmed | OpenAI banned Chinese-language accounts, overlapping public reporting on UNK_DROPPITCH (Proofpoint) and UTA0388 (Volexity), that used… |
-| **CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare** | 2026-05 | 2026-10-21 |  | confirmed | CrowdStrike reports an unnamed Spanish/English-speaking operator (its 'Threat Actor 1') running a dual-agent autonomous pentesting harness… |
-| **CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses** | 2026-05 | 2026-10-21 |  | confirmed | CrowdStrike reports an unnamed Chinese-speaking operator ('Threat Actor 2') reaching Claude models through a China-based AI proxy and… |
+| **CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare** | 2026-05 | 2026-10-21 | AR | confirmed | CrowdStrike reports an unnamed Spanish/English-speaking operator (its 'Threat Actor 1') running a dual-agent autonomous pentesting harness… |
+| **CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses** | 2026-05 | 2026-10-21 | BR, US | confirmed | CrowdStrike reports an unnamed Chinese-speaking operator ('Threat Actor 2') reaching Claude models through a China-based AI proxy and… |
 | **CrowdStrike Threat Actor 3: Indonesian-speaking operator using public Claude Code skills** | 2026-05 | 2026-10-21 |  | confirmed | CrowdStrike reports an unnamed Indonesian-speaking operator ('Threat Actor 3') instructing Claude Code to compromise targets using 819… |
 | **CrowdStrike Threat Actor 4: Russian-speaking group's /pentest-setup Claude Code workflow** | 2026-05 | 2026-10-21 |  | confirmed | CrowdStrike reports an unnamed group of Russian-speaking individuals ('Threat Actor 4') using a '/pentest-setup' slash command that… |
 | **LAUNDRY BEAR Zimbra phishing with AI-assisted Flowerbed development** | 2025-07 | 2026-07-23 |  | medium | The AA26-204A advisory describes LAUNDRY BEAR exploiting a Zimbra zero-day (CVE-2025-66376) via phishing, including from compromised… |
@@ -1342,7 +1346,7 @@ Every intelligence item should answer:
 |---|---|---|
 | **A** | Primary or authoritative | 255 |
 | **B** | Strong secondary | 33 |
-| **C** | Reputable press | 23 |
+| **C** | Reputable press | 24 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 

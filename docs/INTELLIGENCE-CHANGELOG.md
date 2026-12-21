@@ -2,6 +2,28 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Digests 12-10 and 12-19 integrated; rotsquatting (dossier section 23); news format; regional check (section 24)
+
+- **Digest 2026-12-10:** queue items, `examples/offscreen_link_guard.py` and the CircleCI MCP detection. The run had numbered the rule `DET-AI-068` and its relationships `REL-696`/`REL-697`, which main already used. They are now `DET-AI-074` and `REL-733`/`REL-734`. The proposal labels `LLMI-T037`/`LLMI-T038` are registered as aliases: on the new fold-proposed `CAND-025` (hidden recommendation text for AI search) and on `CAND-014`.
+- **Digest 2026-12-19:**
+  - Queue items.
+  - LiteLLM detection, now `DET-AI-075` with `REL-735`/`REL-736`.
+  - `examples/skill_reference_audit.py`.
+  - The rotsquatting candidate, folded into `CAND-017` as alias `CAND-024`.
+  - Its tooling commit was already in main and was not reapplied.
+- **Rotsquatting, read in the original:**
+  - Sources: Bloom Security's skills post (2026-12-15) and instruction-files post (2026-12-17), both A; CSA Frontier Ready Digest 2026-12-17 and The Hacker News, both C.
+  - `INCIDENT-BLOOM-PROJECT-DIBS-2026-12` (defensive research), with `REL-737`/`REL-738` to T011/T012.
+  - `CAND-017` gets its evidence and stays a candidate: one vendor, no malicious claim, and CSA notes that the counts likely include mirrors.
+  - The Fortune 500 wording is THN's; Bloom's page does not say who downloaded the placeholders.
+  - `HUNT-011` (proposed): agent- or IDE-initiated installs of names outside the lockfile, and first public resolution of names cited by instruction files.
+- **News:** `data/news.json`, `scripts/build_news.py` (validation, `docs/NEWS.md`, Explorer feed, `--suggest`, `--add-update`), a **News** tab in five languages, `make check` runs `build_news.py --check`, and `tests/test_news.py`. Seven items to start.
+- **Regional (dossier section 24):** the CrowdStrike, SpyCloud, Kaspersky and Atos cases were already recorded from their originals. `CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE` now carries region AR, and `CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS` carries BR and US (targets, not operator origin). No source shows a Brazilian ARTEX fork.
+- **Queued, not promoted:**
+  - The AOF user-agent tracker (C, registered as a source to review DET-AI-048 against its cited vendors).
+  - A LinkedIn post on reward-gaming honeypots (D, idea with no data).
+  - The BoletimSec repeat of the YAGA vs ARTEX benchmark, which names no builder or method; it remains a vendor claim.
+
 ## 2026-12-21 — Under-monitored agent risks (dossier section 22), read in the original
 
 - **Sources (A unless noted):**
