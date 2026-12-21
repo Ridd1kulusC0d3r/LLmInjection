@@ -122,11 +122,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **77** | **153** | **153** | **215** | **28** | **713** |
+| **77** | **153** | **155** | **215** | **28** | **717** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **81** | **32** | **21** | **12** | **932** | **128** |
+| **40** | **81** | **32** | **21** | **12** | **934** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -859,6 +859,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Allstate 8-K: insurer 'now believes' suspicious activity from 18 November 2026 was 'artificial intelligence-driven cyberattacks', with no evidence shown** | intrusion | observed | low |
 | **AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)** | defensive-research | research | moderate |
 | **Malicious MCP server packages: 134 malicious and 130 benign Python packages characterised; three scanners trade recall for specificity (research)** | defensive-research | research | moderate |
+| **Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000** | fraud | observed | moderate |
+| **Fake fixes on GitHub issues of OpenAI Codex, Anthropic Claude Code and other projects push a PowerShell in-memory loader (personalisation suggests AI-written replies, unconfirmed)** | malware | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1603,9 +1605,9 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 563 |
+| **A** | Primary or authoritative | 565 |
 | **B** | Strong secondary | 110 |
-| **C** | Reputable press | 33 |
+| **C** | Reputable press | 35 |
 | **D** | Community | 7 |
 | **E** | Unsupported | 0 |
 
@@ -1614,8 +1616,8 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Reliability | Class | Sources |
 |---|---|---|
 | **A** | System of record or first-party disclosure | 298 |
-| **B** | Established primary research or government | 292 |
-| **C** | Secondary or commercial-interest | 83 |
+| **B** | Established primary research or government | 293 |
+| **C** | Secondary or commercial-interest | 86 |
 | **D** | Self-published, community or aggregator | 40 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
@@ -1623,8 +1625,8 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 70 |
-| **2** | Probably true (first-hand) | 542 |
-| **3** | Possibly true (relayed) | 95 |
+| **2** | Probably true (first-hand) | 543 |
+| **3** | Possibly true (relayed) | 98 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 5 |
