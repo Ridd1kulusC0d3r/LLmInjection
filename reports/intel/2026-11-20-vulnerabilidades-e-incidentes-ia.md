@@ -382,9 +382,9 @@ As três ferramentas somam 53 arestas no grafo do repositório; a quarta, AntiFo
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 39 |
+| 1 | ARTEX | 43 |
 | 2 | CAIRN | 8 |
-| 3 | CyberStrikeAI | 8 |
+| 3 | CyberStrikeAI | 9 |
 
 ### ARTEX e forks
 

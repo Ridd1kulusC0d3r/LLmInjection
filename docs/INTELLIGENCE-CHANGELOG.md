@@ -2,6 +2,24 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Promoted from originals: SerDia, ASP.NET/IIS, Atos LATAM, Group-IB, HarfangLab, CISA Sigma
+
+Seven queue items from the 2026-12-20 dossier were read in the original and promoted (`RQ-DOS-20261220-01, -02, -03, -08, -10, -11, -13` are now `accepted`, with `original_read: true`).
+
+- **Incidents:**
+  - INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12. Microsoft shows the upload as configured and Field Effect as observed; both are recorded.
+  - INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12. ARTEX is observed for CVE-2026-142748 only; for CVE-2026-105519 there is only an assessment.
+  - INCIDENT-ATOS-ARTEX-LATAM-2026-12: Brazil, Paraguay and Argentina; no attribution; the Bedrock-key objective was not achieved.
+  - INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11: a South American lender; the country is not named, so no Brazil claim.
+  - INCIDENT-HARFANGLAB-LLM-AGENT-LINUX-2026-10.
+- **Sources:** seven, all graded A.
+- **Relationships:** REL-714 to REL-723. The SerDia link to TOOL-ARTEX is `low` because Microsoft has lower confidence in the framework.
+- **Not converted:** the CISA Sigma rule. It uses the custom logsource `product: cisa` and is mostly IOC keyword lists. No linked CISA alert was found.
+- **Kept out:**
+  - File hashes that came only from the extracted tail of a page, not from the verbatim text.
+  - Group-IB's IOC list, which was truncated.
+  - Atos's research PDF, which could not be read.
+
 ## 2026-12-21 — ARTEX dossier update of 2026-12-20: queued, not promoted
 
 The analyst's ARTEX dossier gained sections 18 to 21 (S55 to S91). The new references not already in `data/` went to the research queue as `RQ-DOS-20261220-01` to `-26`, each with `original_read: false`. Nothing was promoted, because the originals were not read here.

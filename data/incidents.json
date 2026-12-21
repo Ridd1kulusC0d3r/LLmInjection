@@ -1310,5 +1310,93 @@
     "source_ids": [
       "SRC-MALSPARK-GGUF-CHAT-TEMPLATE"
     ]
+  },
+  {
+    "id": "INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+    "type": "incident",
+    "name": "DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived",
+    "kind": "supply-chain",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-12",
+    "reported": "2026-12-14",
+    "regions": [
+      "Global"
+    ],
+    "summary": "From 2026-12-02 19:00 UTC the official DEUTZ SerDia updater (Sontheim DeutzUpdateTool.exe) fetched content from the breached domain deutz-diagnose[.]de and installed beacons, with wide distribution from 2026-12-03 01:00 UTC to 'over a thousand devices across hundreds of enterprises'; deutz[.]com showed no sign of compromise. The collector script was revised and re-delivered seven times in under two hours (zz9911_beacon.vbs, zz9911v8 to v14.vbs), staged in C:\\ProgramData\\zz9911probe\\ and persisted through the all-users Startup folder and GPO Startup scripts, collecting browser and Credential Manager secrets, DPAPI keys, SSH, AWS, git and Wi-Fi credentials. Microsoft assesses use of an AOF, 'potentially ARTEX-derived', with lower confidence in the specific framework; it reads '9911' as an ARTEX intent ID and notes that naming patterns alone do not prove agentic direction and that framework use does not link the operation to an actor. Microsoft shows the HTTPS upload to /zz9911b/c.php as configured, not confirmed, and warns against treating domain contact as proof of data loss; Field Effect (4 Dec) lists the upload as observed in the client environments it investigated. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12",
+      "SRC-FIELDEFFECT-DEUTZ-VBS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12",
+    "type": "incident",
+    "name": "ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution",
+    "kind": "exploitation",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-12",
+    "reported": "2026-12-11",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on CVE-2026-142748, an unauthenticated RCE in the .NET Framework 3.5/4.x runtime compilation pipeline (fixed 2026-12-08). For the IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) it only assesses that actors are 'highly likely' to use AOFs. ARTEX cases: w3wp.exe launched vbc.exe and about one second later ran an echo of the marker artex-7421, followed within 21 minutes by machineKey searches, password-hash queries and Azure Arc identity probes; other servers saw Vault and connection-string searches, SYSVOL/NETLOGON access, a sh.aspx web-shell attempt and potato-style privilege tools. Hunting: a burst of vbc.exe plus an App_Web_*.dll load followed by an unusual w3wp.exe child within 10 seconds; IIS logs with cookieless '(X(' markers, encoded traversal and WebResource.axd, correlated with w3wp crashes. A 15 Dec update adds the 'NemesIIS Autohunt' worm (SYSTEM tasks WinDefUpd and WinDefUpdBoot, user agent autohunt/1.0), not linked to ARTEX. Both fixes need a full server reboot; treat machine keys as exposed after suspected compromise. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-ATOS-ARTEX-LATAM-2026-12",
+    "type": "incident",
+    "name": "ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "medium",
+    "date": "2026-12",
+    "reported": "2026-12-07",
+    "regions": [
+      "BR",
+      "Paraguay",
+      "Argentina"
+    ],
+    "summary": "Atos TRC found exposed operator directories holding ARTEX task files and agent-state records (intents, facts, findings, goals) on infrastructure in AS154177 (LIGHT NODE LIMITED); one host ran activity against several victims in parallel, including government institutions and technology and service providers in Paraguay, Brazil and Argentina. TRC 'confirmed the use of ARTEX and shared infrastructure' but could not establish a single operator, assesses one campaign and makes no actor attribution. Techniques: SQL injection, web shells, SeImpersonate privilege escalation, LLMNR/NBNS poisoning, SSRF and credential discovery. The recurring objective, AWS keys with Amazon Bedrock access, 'was not achieved in the environments examined'. The public blog states no TLP marking and lists no indicators; the linked research PDF could not be read here, and an earlier TLP:GREEN Atos document stays out of this repository. Brazilian public- and private-sector organisations are among the victims named by the source.",
+    "source_ids": [
+      "SRC-ATOS-ARTEX-LATAM-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11",
+    "type": "incident",
+    "name": "CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-11",
+    "reported": "2026-12-10",
+    "regions": [
+      "South America"
+    ],
+    "summary": "Group-IB describes one financially motivated operator (moderate confidence) running ARTEX consoles (Basic realm on 8787) and CyberStrikeAI consoles renamed CyberSuperMan and airsuperMAN. The one confirmed victim, a South American non-bank financial institution, was entered on 2026-10-31 through unauthenticated Razor template injection in a documents-render-pdf pod in production AKS; output came back as rendered PDFs (600 recovered, all from 2026-11-01). The agent harvested service-account tokens, IMDS tokens and four SQL connection strings, tunnelled with Chisel, enumerated 36 AD CS templates and obtained a certificate for an ESB host, relayed NTLM to AD CS web enrollment, reached 16 of 23 linked SQL servers and used stolen tokens against ARM, Graph, Key Vault and Storage. One CyberStrikeAI conversation produced 2,192 Razor web-shell variants. It tallied 15.6 million financial records across payment, tax, client and credit tables; how much left the victim is not quantified. A payout console aimed at South Asian payment rails lacked gateway credentials and Group-IB has 'no evidence that any payment was made'. Other countries appear only as targets in tooling. CyberSuperMan is an operator label, not a framework. The source does not name the victim's country; impacto no Brasil não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GROUPIB-CYBERSUPERMAN-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-HARFANGLAB-LLM-AGENT-LINUX-2026-10",
+    "type": "incident",
+    "name": "Four Linux intrusions assessed with high confidence as LLM-agent driven, framework not identified, with a 3 to 7 second median between commands",
+    "kind": "intrusion",
+    "status": "observed",
+    "confidence": "high",
+    "date": "2026-10",
+    "reported": "2026-12-18",
+    "regions": [
+      "Global"
+    ],
+    "summary": "HarfangLab (TRR261202) investigated four intrusions at different organisations between 2026-10-22 and 2026-11-11: a Symfony debug mode exposing the app secret (409 commands in 80 min), SSH with valid service-account credentials and root on three servers via a passwordless sudo binary swap (466 commands), an exposed .git plus blind SQLi and an unauthenticated upload (103 commands in 57 min, 58 starting in the same second as another), and a PrestaShop module upload web shell (630 commands; a loop without back-off spawned over 32,000 bash processes in two minutes). In all four the median gap between commands was 3 to 7 s, with peaks of 37 commands a minute. Agents scanned process environments and files for LLM-provider keys, did security-product reconnaissance in three cases and in one tried for about two minutes to disable an EDR's self-protection, then gave up. HarfangLab could not identify the framework in any case and gives no alert thresholds; it notes that output markers vary by framework, model and prompt and that behavioural detections for human attackers also catch agents. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-HARFANGLAB-AI-TEMPO-2026-12"
+    ]
   }
 ]

@@ -8,15 +8,15 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 - **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (grau A-D do registro de fontes; E e F não usados). Número = credibilidade da informação: 1 confirmada por outra fonte independente, 2 observada diretamente pela fonte, 3 inferida pela fonte, 4 duvidosa, 6 não avaliável.
 - **ICD 203.** Julgamentos usam só os sete termos de probabilidade (quase sem chance 01-05%, muito improvável 05-20%, improvável 20-45%, chance equilibrada 45-55%, provável 55-80%, muito provável 80-95%, quase certo 95-99%) e uma confiança separada (baixa, moderada, alta) que mede a qualidade da base, não a probabilidade.
 - **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pelo grau da fonte. O validador falha se a conclusão escrita divergir da matriz.
-- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CAIRN, TOOL-CYBERSTRIKEAI); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de confiança + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE, CAMPAIGN-VAPOR-PANDA-ARTEX). O validador falha se os diamantes deixarem de bater com a fórmula.
+- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CYBERSTRIKEAI, TOOL-CAIRN); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de confiança + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE, CAMPAIGN-VAPOR-PANDA-ARTEX). O validador falha se os diamantes deixarem de bater com a fórmula.
 
 ## Diamantes: ferramentas
 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 39 |
+| 1 | ARTEX | 43 |
 | 2 | CAIRN | 8 |
-| 3 | CyberStrikeAI | 8 |
+| 3 | CyberStrikeAI | 9 |
 
 ### ARTEX e forks
 

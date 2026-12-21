@@ -8,8 +8,8 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
-| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 136 | 18 | 13 | 9 | 8 | 30 |
-| [CyberStrikeAI](#hub-cyberstrikeai) | 7 | 2 | 4 | 5 | 3 | 7 |
+| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 136 | 18 | 13 | 9 | 8 | 34 |
+| [CyberStrikeAI](#hub-cyberstrikeai) | 7 | 2 | 4 | 5 | 3 | 8 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 7 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
 | [PentestCode, HexStrike AI, Strix e frameworks sem nome](#hub-others) | 0 | 2 | 3 | 4 | 3 | 2 |
@@ -238,8 +238,12 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
+- `INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12` (2026-12, high): DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived
+- `INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12` (2026-12, high): ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution
+- `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (2026-12, medium): ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina
 - `INCIDENT-BITRISE-ARTEX-2026-11` (2026-11-13, confirmed): ARTEX-class intrusion at Bitrise through a dormant test bot account
 - `INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11` (2026-11-01, confirmed): Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX
+- `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (2026-11, high): CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection
 - `INCIDENT-EYE-ARTEX-IR` (2026-11, confirmed): Eye Security incident response to an ARTEX-driven intrusion
 - `INCIDENT-EC-ARTEX-2026-11` (2026-11, medium): European Commission staff systems disrupted; CERT-EU found ARTEX in use
 - `INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11` (2026-11, medium): One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)
@@ -330,6 +334,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 ### Campanhas e incidentes no grafo
 
 - `INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12` (2026-11, high): AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console
+- `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (2026-11, high): CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection
 - `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10` (2026-10, high): Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)
 - `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, confirmed): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
 - `INCIDENT-CYBERSTRIKEAI-AWS-2026-10` (2026-09-30, high): AWS intrusion run from a CyberStrikeAI server
