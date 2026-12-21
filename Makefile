@@ -1,4 +1,4 @@
-.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports
+.PHONY: cti-products tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -81,6 +81,11 @@ stix:
 report-exports:
 	python3 scripts/build_report_exports.py
 
+# executive brief for boards and C-level (12 A4 pages, pt-BR) from data/ and the main report, stamped with its source hash.
+# Needs Playwright/Chromium, pypdf and poppler-utils; `make check` runs the stdlib --check.
+executive-brief:
+	python3 scripts/build_executive_brief.py
+
 # only the editable DOCX of the 2026 report (needs pandoc and Playwright)
 docx:
 	python3 scripts/build_report_exports.py --docx
@@ -93,6 +98,7 @@ check: lint test validate audit sigma
 	python3 scripts/cti_model.py --check
 	python3 scripts/build_report_numbers.py --check
 	python3 scripts/build_report_exports.py --check
+	python3 scripts/build_executive_brief.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
