@@ -55,13 +55,14 @@ class SelectionReportTests(unittest.TestCase):
         self.assertIn('src="report.js"', html)
         en = json.loads((site / "i18n" / "en.json").read_text(encoding="utf-8"))
         used = set()
-        for name in ("report.js", "app.js"):
+        for name in ("report.js", "app.js", "graph.js"):
             used |= set(re.findall(r't\("(srp\.[\w.]+)"', (site / name).read_text(encoding="utf-8")))
         used |= set(re.findall(r'data-i18n="(srp\.[\w.]+)"', html))
         self.assertGreater(len(used), 30)
         self.assertEqual(sorted(k for k in used if k not in en), [])
 
     def test_graph_links_to_the_report_page(self):
-        app = (Path(__file__).resolve().parents[1] / "site" / "app.js").read_text(encoding="utf-8")
+        site = Path(__file__).resolve().parents[1] / "site"
+        app = "".join((site / n).read_text(encoding="utf-8") for n in ("app.js", "graph.js"))  # the graph page lives in graph.js
         self.assertIn("report.html#ids=", app)
         self.assertIn("data-pick", app)
