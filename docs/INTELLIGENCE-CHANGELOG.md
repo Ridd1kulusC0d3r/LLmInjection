@@ -2,6 +2,10 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-21 — Hunt packs link tools directly
+
+Hunt packs (`data/hunts.json`) reached tools only through their Diamond ids. Each pack now has `tools` (TOOL ids), derived only where unambiguous: a tool Diamond names its own tool; a campaign Diamond names none, because the hunt is about the campaign's behaviour. Result: HUNT-001 and HUNT-003 → ARTEX and CyberStrikeAI; HUNT-002, -006 and -008 → ARTEX; HUNT-005 → Cairn; the other six are empty. `cti_model.py --check` rejects an unknown tool and a tool Diamond whose tool is missing from `tools`. The exposure brief matches hunts to an agent by `tools` (falling back to the Diamond for a pack without the field; same result today) and the hunt table in the CTI model gains a tools column.
+
 ## 2026-12-21 — Diamond victim regions stored as codes
 
 No fact changed. The six Diamond victim vertices (`data/diamond-model.json`, `victim.regions`) stored Portuguese names; `scripts/regions.py --migrate` rewrote them to the shared vocabulary (ISO 3166-1 alpha-2 or one of the 13 region codes): Sudeste Asiático → SOUTHEAST-ASIA, Leste Asiático → EAST-ASIA, América Latina → LATAM, Europa → EUROPE, África → AFRICA, global → GLOBAL ("global (14+ países)" in DM-CAMP-VAPOR-PANDA → GLOBAL; the count stays in the vertex text), Estados Unidos → US, Coreia do Sul → KR, Índia → IN, Japão → JP, Austrália → AU. `regions.py --check` now covers the Diamond model; the report blocks and SVGs print Portuguese names with `regions.label_pt()`, and the site shows the victim regions localised (`region.*` strings, country names from the browser).

@@ -179,6 +179,21 @@ def ioc_lifecycle(row: dict, as_of: date) -> dict:
     return {"last_seen": seen, "expires": exp, "status": status}
 
 
+# ---------------------------------------------------------------- hunt packs to tools
+
+def derived_hunt_tools(diamonds: list[dict], h: dict) -> list[str]:
+    """Tools a hunt reaches through its Diamonds, only where that is unambiguous: a tool Diamond names one tool (its
+    subject). A campaign Diamond is about the campaign's behaviour, not one of its tools, so it adds none."""
+    by_id = {d["id"]: d for d in diamonds}
+    out = [by_id[x]["subject"] for x in h.get("diamonds", []) if by_id.get(x, {}).get("kind") == "tool"]
+    return list(dict.fromkeys(out))
+
+
+def hunt_tools(diamonds: list[dict], h: dict) -> list[str]:
+    """The hunt's direct `tools` link, falling back to the Diamond-derived tools for a pack written before it existed."""
+    return list(h["tools"]) if "tools" in h else derived_hunt_tools(diamonds, h)
+
+
 # ---------------------------------------------------------------- checks
 
 def check(IX: Intel) -> list[str]:
@@ -267,6 +282,12 @@ def check(IX: Intel) -> list[str]:
         for ref in h["diamonds"]:
             if ref not in dm_ids:
                 err.append(f"{h['id']}: unknown diamond {ref}")
+        if not isinstance(h.get("tools"), list):
+            err.append(f"{h['id']}: tools must be a list of TOOL ids (may be empty)")
+        else:
+            err += [f"{h['id']}: unknown tool {t}" for t in h["tools"] if t not in IX.tools]
+            err += [f"{h['id']}: tool Diamond names {t}, add it to tools" for t in derived_hunt_tools(IX.diamonds, h)
+                    if t not in h["tools"]]
         if h["pir"] not in pir_ids:
             err.append(f"{h['id']}: unknown PIR {h['pir']}")
 
@@ -549,10 +570,12 @@ def block_pirs(IX: Intel) -> str:
 
 
 def block_hunts(IX: Intel) -> str:
-    L = ["| Caçada | Hipótese | Logs | Regras de partida | Diamantes | Status |", "| --- | --- | --- | --- | --- | --- |"]
+    L = ["| Caçada | Hipótese | Logs | Regras de partida | Ferramentas | Diamantes | Status |",
+         "| --- | --- | --- | --- | --- | --- | --- |"]
     for h in IX.hunts:
+        tools = ", ".join(IX.tools[t]["name"] if t in IX.tools else t for t in hunt_tools(IX.diamonds, h)) or "—"
         L.append(f"| {h['id']} {cell(h['title'])} | {cell(h['hypothesis'])} | {cell('; '.join(h['log_sources']))} | "
-                 f"{', '.join(h['detections']) or 'nenhuma (lacuna)'} | {', '.join(h['diamonds'])} | {h['status']} |")
+                 f"{', '.join(h['detections']) or 'nenhuma (lacuna)'} | {cell(tools)} | {', '.join(h['diamonds']) or '—'} | {h['status']} |")
     L += ["", "Esboços de consulta (pseudocódigo, adaptar ao SIEM):", ""]
     for h in IX.hunts:
         L += [f"**{h['id']}.** Falsos positivos: {'; '.join(h['false_positives'])}. Triagem: {'; '.join(h['triage'])}.", "",

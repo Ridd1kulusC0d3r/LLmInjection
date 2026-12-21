@@ -10,7 +10,8 @@ intelligence product (BLUF, ranked tiers, trend, "what to do"). Everything is de
 - data/tool-dossiers/<slug>.json: ICD 203 judgments (ranked like the Reports page) and the detections each hunting
   hypothesis names;
 - data/relationships.json: campaigns and incidents that use the tool (uses-tool);
-- data/hunts.json and data/detections.json: hunt packages and rules, only IDs that exist;
+- data/hunts.json and data/detections.json: hunt packages (matched to the agent's tool by the hunt's `tools`, or by its
+  Diamond for a pack without that field) and rules, only IDs that exist;
 - data/sources.json: Admiralty grade of the tracker source.
 
 The output carries numbers and IDs only; the page composes the sentences from i18n templates. No IP address, domain or
@@ -116,7 +117,10 @@ def build() -> dict:
         dossier = json.loads(dpath.read_text(encoding="utf-8")) if dpath.exists() else {}
         dm = (dossier.get("meta") or {}).get("diamond_id")
         dets = sorted({d for h in dossier.get("hunting") or [] for d in h.get("existing_detections") or [] if d in det_names})
-        hs = [{"id": h["id"], "title": h["title"], "pir": h.get("pir"), "status": h.get("status")} for h in hunts if dm and dm in h.get("diamonds", [])]
+        tid = a.get("tool_id")
+        # direct link first (hunt `tools`); a pack without one still reaches the tool through its Diamond
+        hs = [{"id": h["id"], "title": h["title"], "pir": h.get("pir"), "status": h.get("status")} for h in hunts
+              if (tid in h["tools"] if "tools" in h else bool(dm and dm in h.get("diamonds", []))) and tid]
         for d in dets:
             if a["active"]:
                 det_cover[d]["agents"].add(slug)
