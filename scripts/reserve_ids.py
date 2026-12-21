@@ -58,6 +58,8 @@ RQ_FAMILY = re.compile(r"^RQ-[A-Z][A-Z0-9]*(-[A-Z][A-Z0-9]*)*$")
 TAIL = re.compile(r"^(?P<stem>.*?)(?P<num>\d+)$")
 DATE8 = re.compile(r"^\d{8}$")
 STATUSES = {"active", "closed"}
+# derived views that index records already defined elsewhere in data/ under the same id (not new records)
+DERIVED = {"victimology.json"}
 RECORD_ID = re.compile(r"\b(?:VULN|INCIDENT|CAMPAIGN|ACTOR|TOOL|SRC|DET-AI|REL|CAND|LLMI-T|HUNT)-?[A-Z0-9][A-Z0-9.-]*[A-Z0-9]\b")
 
 
@@ -71,7 +73,7 @@ def records(data_dir: Path) -> list[tuple[str, str]]:
     """(id, file) of every record in data/*.json: items of a top-level list, or of the lists in a top-level object."""
     out = []
     for path in sorted(data_dir.glob("*.json")):
-        if path.name == RESERVATIONS.name:
+        if path.name == RESERVATIONS.name or path.name in DERIVED:
             continue
         obj = load(path)
         lists = [obj] if isinstance(obj, list) else [v for v in obj.values() if isinstance(v, list)] if isinstance(obj, dict) else []

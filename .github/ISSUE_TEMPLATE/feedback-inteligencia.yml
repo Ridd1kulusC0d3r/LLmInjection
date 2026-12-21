@@ -1,0 +1,64 @@
+# Gerado por scripts/build_feedback_form.py a partir de data/pirs.json. Não edite à mão.
+name: Feedback de inteligência
+description: Diga se um relatório, dossiê ou página ajudou numa decisão e o que faltou. Alimenta a revisão das PIRs.
+title: "[feedback] "
+labels: [feedback, pir-review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ler. Este formulário é público (TLP:CLEAR): não inclua nome de pessoa, e-mail, credencial, dado de cliente nem indicador que não esteja desarmado. Não pedimos contato; se quiser resposta, acompanhe a própria issue.
+  - type: input
+    id: produto
+    attributes:
+      label: Produto ou página
+      description: Relatório, dossiê, página do Explorer ou registro (o link "Isto foi útil?" preenche este campo).
+      placeholder: "reports/intel/2026-11-20-vulnerabilidades-e-incidentes-ia.md ou #tab=entity&entity=ACTOR-..."
+    validations:
+      required: true
+  - type: dropdown
+    id: pir
+    attributes:
+      label: Qual PIR essa leitura ajudou a responder?
+      description: Requisitos prioritários de inteligência em data/pirs.json.
+      options:
+        - "PIR-01 — Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina?"
+        - "PIR-02 — Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?"
+        - "PIR-03 — Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?"
+        - "PIR-04 — Quem opera as campanhas com frameworks agênticos, e com que intenção?"
+        - "PIR-05 — Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?"
+        - "PIR-06 — Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)?"
+        - "Nenhuma PIR específica / não sei"
+    validations:
+      required: true
+  - type: dropdown
+    id: util
+    attributes:
+      label: Isto foi útil?
+      options:
+        - "Sim"
+        - "Em parte"
+        - "Não"
+    validations:
+      required: true
+  - type: textarea
+    id: decisao
+    attributes:
+      label: Que decisão isto informou?
+      description: Por exemplo, priorizar um patch, criar uma regra, abrir uma caçada, avisar um setor. Sem dados internos.
+    validations:
+      required: false
+  - type: textarea
+    id: faltou
+    attributes:
+      label: O que faltou?
+      description: Pergunta sem resposta, fonte que não foi lida, setor ou região ausente, formato que não serviu.
+    validations:
+      required: false
+  - type: checkboxes
+    id: tlp
+    attributes:
+      label: Publicação
+      options:
+        - label: Este texto pode ser público (TLP:CLEAR) e não traz nome de pessoa, credencial nem dado interno.
+          required: true

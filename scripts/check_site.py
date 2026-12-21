@@ -26,7 +26,7 @@ LOCALES = ("en", "pt", "es", "zh", "ru")
 ATTR = re.compile(r'\s(?:href|src)="([^"]*)"')
 JS_TARGETS = (
     re.compile(r'fetch\(\s*["\'`]([^"\'`$]+)["\'`]'),        # fetch("news.json")
-    re.compile(r'^\s*\w+:\["([^"$]+)",', re.M),               # LAZY entries: key:["file.json",fn]
+    re.compile(r'^\s*\w+:\["([^"$]+\.[a-z]+)",', re.M),       # LAZY entries: key:["file.json",fn] (a file name, not a VIEW_NEEDS key)
     re.compile(r'\shref="([^"$]+)"'),                          # static links in templates
 )
 SKIP = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#|\?|$)", re.I)

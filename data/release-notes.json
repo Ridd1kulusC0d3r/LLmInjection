@@ -27,6 +27,24 @@
    ]
   },
   {
+   "id": "RN-2026-12-21-10",
+   "date": "2026-12-21",
+   "kinds": ["logic", "structure"],
+   "title": {
+    "pt": "Indicadores e alertas, premissas-chave, lacunas de coleta, vitimologia, histórico de atribuição e feedback de leitores",
+    "en": "Indicators and warnings, key assumptions, collection gaps, victimology, attribution history and reader feedback"
+   },
+   "summary": {
+    "pt": "Os julgamentos-chave e as PIRs ganham sinais de alerta, premissas testáveis e um registro único de lacunas; a vitimologia e o histórico de atribuição saem dos dados sem dedução, e o leitor pode dizer se o produto serviu.",
+    "en": "Key judgments and PIRs gain warning signals, testable assumptions and one register of gaps; victimology and attribution history come from the data without inference, and readers can say whether a product helped."
+   },
+   "body": {
+    "pt": "## 1. Cinco registros analíticos ligados aos julgamentos-chave\n\n| Registro | Arquivo | O que guarda |\n|---|---|---|\n| Indicadores e alertas | `data/indicators-warnings.json` | sinais que aumentam ou diminuem cada KJ e cada PIR, onde observar e situação |\n| Premissas-chave | `data/key-assumptions.json` | premissas de cada KJ, base, solidez, efeito se falhar e teste que a derruba |\n| Lacunas de coleta | `data/collection-gaps.json` | o que não sabemos, PIR limitada, coleta que fecharia, prioridade e origem |\n| Vitimologia | `data/victimology.json` | registros por setor e região da vítima |\n| Histórico de atribuição | `data/attribution-history.json` | mudanças de atribuição por ator, com data, de, para, motivo e commit |\n\n## 2. Regras de avaliação\n\n- Um sinal só fica **observado** ou **parcial** quando um registro em `data/` já mostra o fato; esse registro vai em `evidence`. Sinal observado sem evidência, ou não observado com evidência, falha a validação.\n- Todo KJ e toda PIR precisam de ao menos um sinal que aumenta e um que diminui.\n- Confiança dos registros novos: alta, média ou baixa. Onde a base é fina (telemetria que o repositório não tem, publicador único), baixa, e a nota diz por quê.\n- **Nenhuma lacuna fica de fora**: o builder colhe as lacunas escritas nos diamantes, na ACH, nos dossiês e no modelo de cobertura, e o `--check` falha se uma não tiver entrada `CG-###`. Entradas com valores iniciais da regra de palavras-chave ficam com `review: pendente`.\n- **Vitimologia não deduz**: setor ou região ausente é \"não informado\"; registro com vários setores e várias regiões não é cruzado. Sem evidência regional, o texto é \"Impacto regional não demonstrado nas fontes consultadas.\"\n- O histórico de atribuição precisa terminar no valor atual de `data/actors.json`; mudar um ator sem rodar o builder falha a validação.\n\n## 3. Feedback de leitores\n\nFormulário de issue sem e-mail e sem rastreamento, com a lista de PIRs gerada de `data/pirs.json`, e link \"Isto foi útil?\" nos relatórios, nas páginas de registro e nos registros analíticos. O uso na revisão das PIRs está em `docs/pt-BR/FEEDBACK-DE-LEITORES.md`.",
+    "en": "## 1. Five analytic registers tied to the key judgments\n\nIndicators and warnings (`data/indicators-warnings.json`), key assumptions (`data/key-assumptions.json`), collection gaps (`data/collection-gaps.json`), victimology (`data/victimology.json`) and attribution history (`data/attribution-history.json`), each with a builder that has `--check`, a validator run by `scripts/validate_intel.py` and an Explorer page under Analysis (attribution history on actor pages).\n\n## 2. Assessment rules\n\n- A signal is **observed** or **partially** observed only when a record in `data/` already shows it, cited in `evidence`.\n- Every key judgment and PIR needs at least one signal that raises it and one that lowers it.\n- Confidence in the new registers is alta / média / baixa; thin support is baixa and the note says why.\n- **No gap is left out**: the builder harvests every gap written in diamonds, ACH, dossiers and the coverage model, and `--check` fails when one has no `CG-###` entry. Entries still holding the keyword-rule start values are `review: pendente`.\n- **Victimology does not infer**: a missing sector or region is \"não informado\" (not stated); records with several sectors and regions are not crossed.\n- The attribution history must end at the current value in `data/actors.json`.\n\n## 3. Reader feedback\n\nAn issue form with no e-mail and no tracking, its PIR list generated from `data/pirs.json`, and a \"Was this useful?\" link on reports, record pages and the analytic registers. How it feeds the PIR review: `docs/pt-BR/FEEDBACK-DE-LEITORES.md`."
+   },
+   "docs": ["docs/pt-BR/INDICADORES-PREMISSAS-LACUNAS.md", "docs/pt-BR/FEEDBACK-DE-LEITORES.md"]
+  },
+  {
    "id": "RN-2026-12-21-09",
    "date": "2026-12-21",
    "kinds": ["assessment", "logic"],
@@ -188,5 +206,5 @@
    },
    "docs": ["schemas/relationship.schema.json"]
   }
- ]
+]
 }
