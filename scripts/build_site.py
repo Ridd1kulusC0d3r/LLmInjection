@@ -75,7 +75,7 @@ def build(out: Path) -> None:
         ("dist/llminjection-stix.json", "llminjection-stix.json"), ("data/threat-landscape-2026.json", "landscape.json"),
         ("data/ecosystem.json", "ecosystem.json"), ("dist/coverage.json", "coverage.json"),
         ("dist/current-snapshot.json", "current-snapshot.json"), ("dist/intelligence-diff.json", "intelligence-diff.json"),
-        ("dist/intelligence-diff.md", "intelligence-diff.md"), ("data/exposure/offensive-agency.json", "exposure.json"),
+        ("dist/intelligence-diff.md", "intelligence-diff.md"), ("data/exposure/offensive-agency.json", "exposure.json"), ("data/related-projects.json", "related.json"),
     ]:
         shutil.copy(ROOT / src, out / name)
     # The masthead date shows when the datasets last changed, not only when the curated landscape was written.
@@ -87,6 +87,8 @@ def build(out: Path) -> None:
     run("scripts/build_intel_hub.py", "--json", str(out / "hub.json"))
     run("scripts/build_news.py", "--json", str(out / "news.json"))
     run("scripts/build_case_coverage.py", "--json", str(out / "case-coverage.json"))
+    run("scripts/build_integrations.py", "--json", str(out / "integrations.json"))
+    shutil.copytree(ROOT / "exports" / "misp-feed", out / "misp-feed")
     shutil.copytree(dist / "api", out / "api")
     shutil.copytree(ROOT / "reports", out / "reports")
     shutil.copytree(ROOT / "assets" / "reports", out / "assets" / "reports")

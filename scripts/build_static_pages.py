@@ -203,9 +203,32 @@ def cases(p: Pages) -> str:
     return "\n".join(out)
 
 
+def integrations(p: Pages) -> str:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_integrations import build as build_int  # noqa: PLC0415
+    d = build_int(with_links=True)
+    feed = d["meta"]["site"] + "misp-feed/"
+    out = ["<h1>Integrações: MISP, OpenCTI, SIEM e pivôs de IOC</h1>",
+           f"<p class='note'>Feed MISP (TLP:CLEAR): <code>{esc(feed)}</code>. No MISP: Sync Actions › List Feeds › Add Feed, "
+           "formato \"MISP Feed\", origem \"Network\".</p>", "<h2>Plataformas</h2>",
+           table(["Plataforma", "Como", "Arquivos"], [[esc(x["name"]), esc(x["how_pt"]), ", ".join(f"<code>{esc(a)}</code>" for a in x["artifacts"])]
+                                                      for x in d["platforms"]]),
+           "<h2>Pivô dos indicadores</h2>", f"<p class='note'>{esc(d['meta']['rule_pt'])}</p>",
+           table(["Indicador", "Tipo · família", "Contexto", "Fonte", "Consultar em"],
+                 [[f"<code>{esc(r['indicator'])}</code>", esc(f"{r['type']} · {r['family']}"), esc(r["context"]), p.src(r["source_id"]),
+                   " · ".join(f'<a href="{esc(x["url"])}" rel="noopener noreferrer nofollow">{esc(x["name"])}</a>' for x in r["links"]) or "–"]
+                  for r in d["iocs"]]),
+           "<h2>Catálogo de ferramentas</h2>",
+           table(["Ferramenta", "Categoria", "Indicadores", "Acesso", "Link", "Uso"],
+                 [[f'<a href="{esc(x["url"])}">{esc(x["name"])}</a>', esc(x["category"]), esc(", ".join(x["pivots"]) or x.get("query_syntax", "–")),
+                   esc(f"{x['access']} · {x['auth']}"), esc(x["link_status"]), esc(x["use_pt"])] for x in d["tools"]])]
+    return "\n".join(out)
+
+
 PAGES = [("hub.html", "Frameworks ofensivos: IOCs, TTPs e IOAs", hub, "Famílias de frameworks ofensivos agênticos com IOCs, IOAs, caminho de ataque e sinais."),
          ("exposure.html", "Exposição", exposure, "Instâncias expostas de agentes ofensivos por agente, país e provedor."),
          ("cases.html", "Malware com IA, Brasil e fraude", cases, "Cobertura defensiva por caso: malware que usa IA, operações contra o Brasil e fraude com IA."),
+         ("integrations.html", "Integrações e pivôs", integrations, "Feed MISP, STIX e links de consulta (VirusTotal, FOFA, Censys, urlscan...) para cada IOC."),
          ("vulnerabilities.html", "Vulnerabilidades", vulnerabilities, "CVEs e advisories ligados a IA, com fontes."),
          ("news.html", "Novidades", news, "Novidades correlacionadas com fontes."),
          ("sources.html", "Fontes", sources, "Registro de fontes com grau e link original.")]
@@ -219,6 +242,10 @@ def build(out: Path) -> list[str]:
         (d / name).write_text(page(title, fn(p), name, desc), encoding="utf-8")
     idx = "<h1>LLMInjection sem JavaScript</h1><ul>" + "".join(
         f'<li><a href="{n}">{esc(t)}</a> <span class="mut">— {esc(desc)}</span></li>' for n, t, _, desc in PAGES) + "</ul>"
+    rel = load("related-projects.json")["projects"]
+    idx += "<h2>Outros projetos</h2><ul>" + "".join(
+        f'<li><a href="{esc(r["site"] or r["repo"])}">{esc(r["name"])}</a> <span class="mut">— {esc(r["desc_pt"])}</span>'
+        + (f' (<a href="{esc(r["repo"])}">GitHub</a>)' if r["site"] and r["repo"] else "") + "</li>" for r in rel) + "</ul>"
     (d / "index.html").write_text(page("Índice estático", idx, "index.html", "Versões estáticas das abas do Explorer."), encoding="utf-8")
     urls = [SITE, SITE + "static/index.html", *(SITE + "static/" + n for n, *_ in PAGES)]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
