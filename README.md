@@ -122,7 +122,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **101** | **67** | **28** | **322** |
+| **75** | **115** | **101** | **78** | **28** | **323** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1042,6 +1042,17 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | mcp-shell-server allowlisted git runs arbitrary commands through… | `CVE-2026-85735`<br>`GHSA-56qh-7rgp-wfgr` | command-injection | unrated | 2026-07-18 |
 | Vite dev server vulnerability used to plant the '_sw_rpc' implant… | `CVE-2026-140097` | remote-code-execution | unrated | 2026-12-14 |
 | ASP.NET runtime compilation unauthenticated RCE (NemesIIS) exploited… | `CVE-2026-142748` | remote-code-execution | critical | 2026-12-08 |
+| CircleCI MCP server unauthenticated command injection in… | `CVE-2026-95856`<br>`GHSA-m9x7-h9px-p447` | command-injection | critical | 2026-07-22 |
+| CircleCI MCP server DNS rebinding lets a web page call tools with the… | `CVE-2026-95855`<br>`GHSA-jwj7-74jh-p5c4` | missing-authentication | high | 2026-07-22 |
+| CircleCI MCP server path traversal and arbitrary file write through… | `CVE-2026-95857`<br>`GHSA-4pxc-9x5p-39fc` | path-traversal | high | 2026-08-07 |
+| CircleCI MCP server destructive tools lack destructiveHint annotations | `CVE-2026-95854`<br>`GHSA-8xjg-jpfh-5257` | missing-authorization | moderate | 2026-07-20 |
+| mcp-server-git runs a repository's gpg.program through git_merge and… | `GHSA-3r4g-w7c3-fqrx` | command-execution | critical | 2026-12-05 |
+| mcp-server-git git_add runs submodule filter commands when the… | `GHSA-72h3-v69g-xwxj` | command-execution | critical | 2026-12-05 |
+| mcp-server-git: an unexpandable sparse index lets submodule filter… | `GHSA-crwj-9h86-9238` | command-execution | critical | 2026-12-05 |
+| mcp-server-git harden_repo ignores core.worktree, so… | `GHSA-pjvq-3c9r-6h2q` | command-execution | critical | 2026-12-05 |
+| mcp-server-git checks a bare repository but runs the filter of a… | `GHSA-xg98-h8vw-5545` | command-execution | critical | 2026-12-05 |
+| MCP reference servers v2.7.0: eleven high-severity confinement and… | `GHSA-22r3-h6hh-63g4`<br>`GHSA-33p6-82cm-6c2c`<br>`GHSA-6c7c-7g2v-v7qx`<br>`GHSA-c3ph-h254-3cg4`<br>`GHSA-f3r7-67gq-3pp6`<br>`GHSA-j4hr-p3xr-v32q`<br>`GHSA-jc92-w368-24f3`<br>`GHSA-m7x8-g56j-mf4q`<br>`GHSA-v8h9-x96f-6g9w`<br>`GHSA-vv37-2wgg-9rq6`<br>`GHSA-74fx-4rhc-wgcp` | path-traversal | high | 2026-12-05 |
+| MCP reference servers v2.7.0: sixteen moderate and low fixes (git… | `GHSA-74v6-p7q4-hj96`<br>`GHSA-q89q-hqvh-9586`<br>`GHSA-6g9w-qjjm-36hh`<br>`GHSA-9mfh-3wgg-p688`<br>`GHSA-p8rj-2xm4-cpcj`<br>`GHSA-v9mf-5f74-gfqh`<br>`GHSA-wvx6-97c6-mr3g`<br>`GHSA-xchx-7969-4mm4`<br>`GHSA-6ffx-f875-85xq`<br>`GHSA-3xw7-4r9f-3qf8`<br>`GHSA-8hv3-6wmw-hg7m`<br>`GHSA-ggc4-rvqq-2xjh`<br>`GHSA-m4f6-xq5r-g74q`<br>`GHSA-72p8-6x4x-6673`<br>`GHSA-8qfg-5898-h84g`<br>`GHSA-669j-gr7x-36h5` | path-traversal | moderate | 2026-12-05 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1354,7 +1365,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 258 |
+| **A** | Primary or authoritative | 259 |
 | **B** | Strong secondary | 33 |
 | **C** | Reputable press | 24 |
 | **D** | Community | 7 |

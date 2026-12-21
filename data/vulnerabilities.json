@@ -1573,16 +1573,17 @@
     ],
     "severity": "critical",
     "affected": [
-      "<0.19.2"
+      ">=0.16.1 <=0.19.1"
     ],
     "patched": [
       "0.19.2"
     ],
     "published": "2026-08-10",
     "confidence": "confirmed",
-    "summary": "In shared-token mode the server bound 0.0.0.0, required no caller credential and relied on a Host/Origin check that non-browser clients can satisfy, so a network-adjacent caller sending Host: localhost could run tools such as run_pipeline with the organisation token. It reopens for non-browser callers the exposure the 0.17.0 DNS-rebinding fix closed for browsers. CVE record published 2026-12-09. The same package's four sibling advisories (command injection in run_evaluation_tests, DNS rebinding, path traversal, missing destructiveHint) also received CVEs on 2026-12-09, but the CVE-to-advisory mapping was not checked, so they are not recorded individually here. No exploitation reported. Detection: DET-AI-074.",
+    "summary": "In shared-token mode the server bound 0.0.0.0, required no caller credential and relied on a Host/Origin check that non-browser clients can satisfy, so a network-adjacent caller sending Host: localhost could run tools such as run_pipeline with the organisation token. It reopens for non-browser callers the exposure the 0.17.0 DNS-rebinding fix closed for browsers. CVE record published 2026-12-09. Weaknesses CWE-287 and CWE-1327; reported by Remedio.io. The package's four earlier advisories are recorded as CVE-2026-95854 to 95857. No exploitation reported. Detection: DET-AI-074.",
     "source_ids": [
       "SRC-CIRCLECI-MCP-GHSA-XV5J-2026",
+      "SRC-CIRCLECI-MCP-ADVISORIES-2026",
       "SRC-PLUTO-CIRCLECI-MCP-2026-07"
     ],
     "ai_relation": "ai-software"
@@ -1740,5 +1741,321 @@
       "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
     ],
     "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-CIRCLECI-MCP-CVE-2026-95856",
+    "type": "vulnerability",
+    "name": "CircleCI MCP server unauthenticated command injection in run_evaluation_tests",
+    "kind": "command-injection",
+    "package": "@circleci/mcp-server-circleci",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-95856",
+      "GHSA-m9x7-h9px-p447"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<0.16.1"
+    ],
+    "patched": [
+      "0.16.1"
+    ],
+    "published": "2026-07-22",
+    "confidence": "confirmed",
+    "summary": "In shared-token remote mode the fileName parameter of run_evaluation_tests reached a shell command without authentication, giving code execution in the CircleCI runner (CWE-78). Reported by Pluto Security. The fix made shared-token deployments set REQUIRE_REQUEST_TOKEN=false explicitly or receive 401. CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory, as the NVD page could not be read. No exploitation reported.",
+    "source_ids": [
+      "SRC-CIRCLECI-MCP-ADVISORIES-2026",
+      "SRC-PLUTO-CIRCLECI-MCP-2026-07"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CIRCLECI-MCP-CVE-2026-95855",
+    "type": "vulnerability",
+    "name": "CircleCI MCP server DNS rebinding lets a web page call tools with the server-held token",
+    "kind": "missing-authentication",
+    "package": "@circleci/mcp-server-circleci",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-95855",
+      "GHSA-jwj7-74jh-p5c4"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.17.0"
+    ],
+    "patched": [
+      "0.17.0"
+    ],
+    "published": "2026-07-22",
+    "confidence": "confirmed",
+    "summary": "The local server did not validate Host or Origin, so a web page using DNS rebinding could invoke MCP tools with the personal API token the server holds (CWE-346, CWE-918). Reported by Pluto Security. CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory. No exploitation reported. Detection: DET-AI-074.",
+    "source_ids": [
+      "SRC-CIRCLECI-MCP-ADVISORIES-2026",
+      "SRC-PLUTO-CIRCLECI-MCP-2026-07"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CIRCLECI-MCP-CVE-2026-95857",
+    "type": "vulnerability",
+    "name": "CircleCI MCP server path traversal and arbitrary file write through outputDir",
+    "kind": "path-traversal",
+    "package": "@circleci/mcp-server-circleci",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-95857",
+      "GHSA-4pxc-9x5p-39fc"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.19.1"
+    ],
+    "patched": [
+      "0.19.1"
+    ],
+    "published": "2026-08-07",
+    "confidence": "confirmed",
+    "summary": "outputDir in get_build_failure_logs and download_usage_api_data allowed writes outside the intended directory, and csvFilePath in find_underused_resource_classes allowed reads outside it (CVSS 3.1 8.8, CWE-22). Paths chosen by the model can be steered by content it reads. CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory. No exploitation reported.",
+    "source_ids": [
+      "SRC-CIRCLECI-MCP-ADVISORIES-2026"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CIRCLECI-MCP-CVE-2026-95854",
+    "type": "vulnerability",
+    "name": "CircleCI MCP server destructive tools lack destructiveHint annotations",
+    "kind": "missing-authorization",
+    "package": "@circleci/mcp-server-circleci",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-95854",
+      "GHSA-8xjg-jpfh-5257"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<0.17.0"
+    ],
+    "patched": [
+      "0.18.0"
+    ],
+    "published": "2026-07-20",
+    "confidence": "confirmed",
+    "summary": "run_pipeline, rerun_workflow and run_rollback_pipeline were not annotated as destructive, so MCP clients that rely on the hint to ask for confirmation could run them without asking (CVSS 3.1 4.4, CWE-269, CWE-693). CVE record published 2026-12-09; the CVE-to-GHSA link is taken from the GitHub advisory. No exploitation reported.",
+    "source_ids": [
+      "SRC-CIRCLECI-MCP-ADVISORIES-2026"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-3R4G-W7C3-FQRX",
+    "type": "vulnerability",
+    "name": "mcp-server-git runs a repository's gpg.program through git_merge and git_branch",
+    "kind": "command-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-3r4g-w7c3-fqrx"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A gpg.program set in the repository's config ran when the agent called git_merge or git_branch. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "source_ids": [
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-72H3-V69G-XWXJ",
+    "type": "vulnerability",
+    "name": "mcp-server-git git_add runs submodule filter commands when the gitlink mode is not 160000",
+    "kind": "command-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-72h3-v69g-xwxj"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "An index entry for a submodule with an unexpected mode let git_add run filter commands defined by the repository. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "source_ids": [
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-CRWJ-9H86-9238",
+    "type": "vulnerability",
+    "name": "mcp-server-git: an unexpandable sparse index lets submodule filter drivers run",
+    "kind": "command-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-crwj-9h86-9238"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "A sparse index that cannot be expanded let filter drivers from a submodule run. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "source_ids": [
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-PJVQ-3C9R-6H2Q",
+    "type": "vulnerability",
+    "name": "mcp-server-git harden_repo ignores core.worktree, so repository-defined filters run",
+    "kind": "command-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-pjvq-3c9r-6h2q"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "The server's hardening step did not account for core.worktree, so filters defined by the repository still ran. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "source_ids": [
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-GIT-GHSA-XG98-H8VW-5545",
+    "type": "vulnerability",
+    "name": "mcp-server-git checks a bare repository but runs the filter of a hidden .git",
+    "kind": "command-execution",
+    "package": "mcp-server-git",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-xg98-h8vw-5545"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<2026.12.5"
+    ],
+    "patched": [
+      "2026.12.5"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "The --repository check examined a bare repository while git used a hidden .git directory whose filter then ran. Recorded from the v2.7.0 release notes; the advisory page itself was not read, so no CVSS or CWE is given. No CVE at publication. No exploitation reported. Detection: DET-AI-072 (same class through repository config).",
+    "source_ids": [
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVERS-V2-7-0-HIGH",
+    "type": "vulnerability",
+    "name": "MCP reference servers v2.7.0: eleven high-severity confinement and execution fixes (mcp-server-git, server-filesystem)",
+    "kind": "path-traversal",
+    "package": "mcp-server-git; @modelcontextprotocol/server-filesystem",
+    "ecosystem": "multi",
+    "identifiers": [
+      "GHSA-22r3-h6hh-63g4",
+      "GHSA-33p6-82cm-6c2c",
+      "GHSA-6c7c-7g2v-v7qx",
+      "GHSA-c3ph-h254-3cg4",
+      "GHSA-f3r7-67gq-3pp6",
+      "GHSA-j4hr-p3xr-v32q",
+      "GHSA-jc92-w368-24f3",
+      "GHSA-m7x8-g56j-mf4q",
+      "GHSA-v8h9-x96f-6g9w",
+      "GHSA-vv37-2wgg-9rq6",
+      "GHSA-74fx-4rhc-wgcp"
+    ],
+    "severity": "high",
+    "affected": [
+      "mcp-server-git <2026.12.5",
+      "@modelcontextprotocol/server-filesystem <2.4.2"
+    ],
+    "patched": [
+      "mcp-server-git 2026.12.5",
+      "@modelcontextprotocol/server-filesystem 2.4.2"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Ten mcp-server-git advisories: reads or writes outside --repository through symlinks, hard links, submodule index tricks or a fake .git; a retargeted repository root; a nested submodule transport helper run through git_add; config-based hooks (Git 2.54+) run on git_status; an include-file filter run by child processes. One server-filesystem advisory: --read-only-dir bypass on case-insensitive Linux mounts. Grouped from the v2.7.0 release notes and the advisory list; the individual advisory pages were not read. No CVEs at publication; no exploitation reported.",
+    "source_ids": [
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVERS-V2-7-0-MODERATE-LOW",
+    "type": "vulnerability",
+    "name": "MCP reference servers v2.7.0: sixteen moderate and low fixes (git, filesystem, fetch, memory, everything)",
+    "kind": "path-traversal",
+    "package": "mcp-server-git; @modelcontextprotocol/server-filesystem; mcp-server-fetch; @modelcontextprotocol/server-memory; @modelcontextprotocol/server-everything",
+    "ecosystem": "multi",
+    "identifiers": [
+      "GHSA-74v6-p7q4-hj96",
+      "GHSA-q89q-hqvh-9586",
+      "GHSA-6g9w-qjjm-36hh",
+      "GHSA-9mfh-3wgg-p688",
+      "GHSA-p8rj-2xm4-cpcj",
+      "GHSA-v9mf-5f74-gfqh",
+      "GHSA-wvx6-97c6-mr3g",
+      "GHSA-xchx-7969-4mm4",
+      "GHSA-6ffx-f875-85xq",
+      "GHSA-3xw7-4r9f-3qf8",
+      "GHSA-8hv3-6wmw-hg7m",
+      "GHSA-ggc4-rvqq-2xjh",
+      "GHSA-m4f6-xq5r-g74q",
+      "GHSA-72p8-6x4x-6673",
+      "GHSA-8qfg-5898-h84g",
+      "GHSA-669j-gr7x-36h5"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "mcp-server-git <2026.12.5",
+      "server-filesystem <2.4.2",
+      "mcp-server-fetch <2026.12.5",
+      "server-memory <2.2.3",
+      "server-everything <2.4.1"
+    ],
+    "patched": [
+      "mcp-server-git 2026.12.5",
+      "server-filesystem 2.4.2",
+      "mcp-server-fetch 2026.12.5",
+      "server-memory 2.2.3",
+      "server-everything 2.4.1"
+    ],
+    "published": "2026-12-05",
+    "confidence": "confirmed",
+    "summary": "Nine moderate and seven low advisories: partial file leaks and symlink races around --repository, --read-only-dir and the memory file; memory or time denial of service in fetch (HTML conversion, robots.txt parsing, a punycode charset) and in everything; robots.txt ignored when it starts with a BOM; git_merge deleting uncommitted files in a replaced submodule. Severity is the highest in the group (moderate). Three later low advisories (GHSA-hv7x-73r7-c6pf, GHSA-rppc-7pwm-qf4p, GHSA-3vc8-qc33-7g2j, 2026-12-11 and 2026-12-18) are not part of v2.7.0 and are not recorded. Grouped from the release notes and advisory list; individual pages not read. No CVEs; no exploitation reported.",
+    "source_ids": [
+      "SRC-MCP-SERVERS-RELEASE-V2-7-0-2026-12"
+    ],
+    "ai_relation": "ai-software"
   }
 ]

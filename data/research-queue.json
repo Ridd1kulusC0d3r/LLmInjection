@@ -12191,7 +12191,7 @@
       ],
       "review": {
         "decision": "accepted: read in the original (CrowdStrike, 2026-12-07); promoted as CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10",
-        "notes": "From digest LLMI-20261209. Read the primary source before promoting."
+        "notes": "From digest LLMI-20261209. Read the primary source before promoting. 2026-12-21: CVE-2026-52910 is not the CAS flaw. CrowdStrike says the CAS SpEL injection has no assigned CVE; per the post, CVE-2026-52910 is a Linux kernel privilege-escalation/container-escape attempt in case 1 (that attribution comes from a summary of the page tail; the NVD record could not be read). Not promoted as a vulnerability."
       }
     },
     {
@@ -12758,7 +12758,7 @@
     },
     {
       "id": "RQ-DIG-20261212-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12779,7 +12779,7 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
         "notes": "From digest LLMI-20261212. Read the primary source before promoting."
       },
       "original_read": true
@@ -12930,7 +12930,7 @@
     },
     {
       "id": "RQ-DIG-20261211-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12946,14 +12946,14 @@
       "summary": "[LLMI-20261211-04] seal: original; recovered. Release v2.7.0 of modelcontextprotocol/servers fixes 32 advisories (5 critical, 11 high, 9 medium, 7 low): mcp-server-git, mcp-server-fetch and mcp-server-time 2026.12.5, server-filesystem 2.4.2, server-memory 2.2.3, server-everything 2.4.1. The five critical mcp-server-git issues involve a repository's own configuration (gpg.program, submodule and filter drivers, including in a hidden .git directory) causing the server to run a program via tools such as git_merge, git_add and git_checkout, or escaping --repository confinement. Earlier versions remain affected; no exploitation reported.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
         "notes": "From digest LLMI-20261211. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261211-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -12980,7 +12980,7 @@
         "GHSA-8xjg-jpfh-5257"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: GHSA pages read 2026-12-21; CVE-2026-95854..95858 recorded (mapping from the GitHub advisories)",
         "notes": "From digest LLMI-20261211. Read the primary source before promoting."
       },
       "original_read": true
@@ -13961,7 +13961,7 @@
     },
     {
       "id": "RQ-DIG-20261213-10",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -13983,7 +13983,7 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
         "notes": "From digest LLMI-20261213. Read the primary source before promoting."
       },
       "original_read": true
@@ -14268,7 +14268,7 @@
     },
     {
       "id": "RQ-DIG-20261214-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -14290,7 +14290,7 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
         "notes": "From digest LLMI-20261214. Read the primary source before promoting."
       },
       "original_read": true
@@ -14634,7 +14634,7 @@
     },
     {
       "id": "RQ-DIG-20261215-11",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -14655,7 +14655,7 @@
         "GHSA-xg98-h8vw-5545"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: release notes read 2026-12-21; recorded as five VULN-MCP-SERVER-GIT-GHSA-* criticals plus VULN-MCP-SERVERS-V2-7-0-HIGH and -MODERATE-LOW",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": true
@@ -18351,7 +18351,8 @@
         "ARTEX"
       ],
       "summary": "Secondary coverage cited by dossier section 26 for the public deployment. Not read here.",
-      "original_read": false
+      "original_read": false,
+      "review": {}
     }
   ]
 }
