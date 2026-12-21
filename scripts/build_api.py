@@ -45,6 +45,7 @@ FILES = [
     "contributors.json",
     "stats.json",
     "actors-by-country.json",
+    "release-notes.json",
 ]
 
 
