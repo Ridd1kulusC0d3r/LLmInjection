@@ -19488,7 +19488,7 @@
     },
     {
       "id": "RQ-DIG-20261221-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -19508,14 +19508,14 @@
         "CWE-134"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "GHSA read in the original 2026-12-21. Promoted as VULN-LOGFIRE-CVE-2026-156489 (ai-software; demonstrates LLMI-T021, LLMI-T011); detection and guard kept."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261221-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -19534,15 +19534,15 @@
         "GTG-23003"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Report read in the original 2026-12-21. Promoted as ACTOR-GTG-23003 and CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT; defanged domains as printed; YARA rule and private names not stored."
       },
       "original_read": true,
       "brazil_latam_reason": "The report names Ecuador among low-income target countries and relays Meta's finding of recruitment attempts in Latin America; Brazil is not named."
     },
     {
       "id": "RQ-DIG-20261221-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -19559,14 +19559,14 @@
         "O-UNC-103"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Okta post read in the original 2026-12-21. Promoted as ACTOR-O-UNC-103 (CN, state-aligned, attribution low per 'likely') and CAMPAIGN-O-UNC-103-ARTEX-IDENTITY (uses TOOL-ARTEX); VAPOR PANDA overlap recorded only as Okta's statement, actors not merged."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261221-04",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-threat-report",
@@ -19581,14 +19581,14 @@
       "summary": "[LLMI-20261221-04] seal: secondary; new. As relayed by AI Weekly from BleepingComputer (original not read, fetch failed): accounts created on December 16 posted fake-fix replies on December 19 that reuse each report's error strings and versions and tell users to paste a PowerShell one-liner that assembles a domain from fragments, runs a loader in memory and launches a binary posing as Sysinternals WinObj. The final payload is unidentified, and at least one Claude Code issue reporter appears to have run it.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "reviewing",
+        "notes": "Original BleepingComputer article could not be fetched on 2026-12-21 (HTTP 403); only the AI Weekly relay was read. Not promoted; retry the original before promoting as a campaign with evidence_status reported."
       },
       "original_read": false
     },
     {
       "id": "RQ-DIG-20261221-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -19603,14 +19603,14 @@
       "summary": "[LLMI-20261221-05] seal: original; recovered. Allstate's 8-K Item 8.01 says suspicious activity beginning November 18, 2026 is now believed to have been AI-driven cyberattacks, that applications were taken offline, disrupting customer service, agent support and new business sales, and that the impact is not expected to be material. The filing names no actor, does not say how AI was used and does not say whether data was accessed.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "8-K read on EDGAR 2026-12-21. Promoted as INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11, evidence_status claimed, confidence low: first teaching case for 'claimed'."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261221-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -19626,14 +19626,14 @@
       "summary": "[LLMI-20261221-06] seal: original; recovered. Google Cloud's post, citing GTIG's AI Threat Tracker and Mandiant investigations, says ARTEX, CAIRN and CyberStrikeAI are used against many targets at once, that observed ARTEX intrusions reached deep access in 15 minutes to four hours, and that some retail LLMjacking incidents caused up to $1 million in unauthorized model charges. It lists five priorities: isolate control planes, retire static credentials, remove exposed secrets, guard high-impact APIs and automate volumetric containment.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Post read in the original 2026-12-21. Source SRC-GCLOUD-RETAIL-MACHINE-SPEED-2026-12 and three landscape metrics with caveats; no incident created (vendor blog without victims or method)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261221-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -19648,14 +19648,14 @@
       "summary": "[LLMI-20261221-07] seal: original; new. Hudson Rock says its new Cavalier feed tracks exposed consoles and C2 of agentic offensive frameworks, counting 2,990 active hosts across 56 countries and 69 families for the seven days ending December 20, 2026, and 2,286 on December 20 alone. It warns that defenders also run these frameworks for authorized testing, so a match is not proof of compromise.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Post read in the original 2026-12-21. Source SRC-HUDSONROCK-CAVALIER-AOF-FEED-2026-12 and landscape metric METRIC-HUDSONROCK-AOF-HOSTS-7D with the dual-use caveat; no incident created."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261221-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -19673,14 +19673,14 @@
         "arXiv:2612.26660"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Abstract read on arXiv 2026-12-21. Source and research incident INCIDENT-ARXIV-AGENTTRICKSTER-2026-12 (demonstrated; LLMI-T002, LLMI-T018). The technique idea stays a candidate."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261221-09",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -19696,15 +19696,15 @@
       "summary": "[LLMI-20261221-09] seal: original; new. Mais Goias, citing the Goias Civil Police, reports a preventive arrest on December 18 in Catalao of a woman suspected of an eight-month romance scam in which she showed AI-generated images of babies she claimed were hers and invented illnesses and deaths, leading the victim to make 206 Pix transfers. Police say a tool called 'IA Contra o Crime' supported the arrest; she is a suspect, not convicted.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "reviewing",
+        "notes": "Mais Goias page could not be fetched on 2026-12-21 (HTTP 403), so the original was not re-read for promotion. Hold; when promoted: incident, BR, grade C, evidence reported, and never store the suspect's or victim's names."
       },
       "original_read": true,
       "brazil_latam_reason": "Brazilian case: Goias Civil Police arrest in Catalao (GO), losses paid via Pix."
     },
     {
       "id": "RQ-DIG-20261221-10",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -19722,8 +19722,8 @@
         "arXiv:2612.16868"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261221. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Abstract read on arXiv 2026-12-21. Source and research incident INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12 (demonstrated; LLMI-T011, LLMI-T021)."
       },
       "original_read": true
     }

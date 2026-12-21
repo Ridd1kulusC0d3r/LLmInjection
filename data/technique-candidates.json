@@ -419,7 +419,7 @@
       "promoted_to": null
     },
     {
-      "id": "CAND-PROV-20261221-01",
+      "id": "CAND-026",
       "name": "Template or Format-String Injection Through Agent-Facing Metadata Into Client Telemetry",
       "status": "proposed",
       "summary": "A server-controlled field that the client treats as an identifier (an MCP tool name, a resource URI, a skill name) is interpolated into a logging, tracing or prompt template and evaluated there, so the attack lands in the client's observability or orchestration code rather than in the model.",
@@ -431,11 +431,11 @@
       "evidence_sources": [
         "SRC-LOGFIRE-GHSA-RGQF-2026-12"
       ],
-      "notes": "Proposed by the 2026-12-21 digest from Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVE-2026-156489), read in the original; the advisory says the Claude Agent SDK integration had the same pattern. One advisory so far: keep as a candidate or fold into LLMI-T021 unless a second, independent case appears. Guard: examples/mcp_tool_name_guard.py; detection DET-AI-PROV-20261221-01.",
+      "notes": "Proposed by the 2026-12-21 digest from Pydantic Logfire GHSA-rgqf-mf77-7rcf (CVE-2026-156489), read in the original; the advisory says the Claude Agent SDK integration had the same pattern. One advisory so far: keep as a candidate or fold into LLMI-T021 unless a second, independent case appears. Guard: examples/mcp_tool_name_guard.py; detection DET-AI-082.",
       "promoted_to": null
     },
     {
-      "id": "CAND-PROV-20261221-02",
+      "id": "CAND-027",
       "name": "Adversarial Issue Reports That Induce Coding Agents to Introduce Vulnerabilities",
       "status": "proposed",
       "summary": "An attacker files a plausible bug or feature issue, refined against the project's triage, static analysis and tests, so that a coding agent that turns issues into patches writes an exploitable flaw that review then accepts.",
@@ -445,8 +445,10 @@
         "LLMI-T002",
         "LLMI-T012"
       ],
-      "evidence_sources": [],
-      "notes": "Proposed by the 2026-12-21 digest from arXiv:2612.26660 (AgentTrickster, 16 Dec 2026, read in the abstract page): 110 of 186 real server-side JavaScript vulnerabilities induced. Research only, no observed use. Distinct from the same day's fake-fix GitHub comments, which target the human reader, not the agent.",
+      "evidence_sources": [
+        "SRC-ARXIV-2612-26660-AGENTTRICKSTER"
+      ],
+      "notes": "Proposed by the 2026-12-21 digest from arXiv:2612.26660 (AgentTrickster, 16 Dec 2026, read in the abstract page; abstract re-read 2026-12-21 for promotion as research incident INCIDENT-ARXIV-AGENTTRICKSTER-2026-12): 110 of 186 real server-side JavaScript vulnerabilities induced. Research only, no observed use. Distinct from the same day's fake-fix GitHub comments, which target the human reader, not the agent.",
       "promoted_to": null
     }
   ]

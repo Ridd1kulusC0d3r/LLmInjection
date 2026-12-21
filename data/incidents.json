@@ -3046,5 +3046,65 @@
     "regions": [
       "Spain"
     ]
+  },
+  {
+    "id": "INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11",
+    "type": "incident",
+    "name": "Allstate 8-K: insurer 'now believes' suspicious activity from 18 November 2026 was 'artificial intelligence-driven cyberattacks', with no evidence shown",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "claimed",
+    "confidence": "low",
+    "date": "2026-11-18",
+    "reported": "2026-12-15",
+    "regions": [
+      "United States"
+    ],
+    "summary": "Teaching case for evidence_status 'claimed'. In an 8-K Item 8.01 filed 15 December 2026, Allstate says that from 18 November 2026 it identified periods of suspicious activity that it 'now believes' were AI-driven cyberattacks; it took applications offline and suspended access to some systems, disrupting customer service, agent support and new business sales, and does not expect a material impact. The filing names no actor, gives no indicator or technique, does not say how AI was involved or how the company concluded it was, and does not say whether data was accessed; scope is not yet known and law enforcement was notified. The intrusion itself is first-party disclosed; only its AI-driven character is a claim, so the record stays low confidence until forensic detail is published.",
+    "source_ids": [
+      "SRC-ALLSTATE-8K-2026-12-15"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ALLSTATE-8K-2026-12-15"
+    ]
+  },
+  {
+    "id": "INCIDENT-ARXIV-AGENTTRICKSTER-2026-12",
+    "type": "incident",
+    "name": "AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-12",
+    "reported": "2026-12-16",
+    "summary": "Research demonstration (arXiv:2612.26660): starting from a vulnerability-introducing patch, the system refines an adversarial issue report against triage, static-analysis and test feedback until a coding agent that turns issues into patches writes the flaw. It induced exploitable patches for 110 of 186 server-side JavaScript vulnerabilities in five classes (59.1%) while evading the tested defences. An LLM code reviewer did better when shown only the patch than with the issue. Lab only; no use against real projects is reported. Backs candidate CAND-027.",
+    "source_ids": [
+      "SRC-ARXIV-2612-26660-AGENTTRICKSTER"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ARXIV-2612-26660-AGENTTRICKSTER"
+    ]
+  },
+  {
+    "id": "INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12",
+    "type": "incident",
+    "name": "Malicious MCP server packages: 134 malicious and 130 benign Python packages characterised; three scanners trade recall for specificity (research)",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-12",
+    "reported": "2026-12-10",
+    "summary": "Measurement study (arXiv:2612.16868) of 264 labelled Python MCP server packages (134 malicious, 130 benign) across 86 observable features: security-sensitive capabilities also appear in benign packages, so one API match does not show intent. Cisco MCP Scanner, MCP Shield and Snyk Agent Scan were tested in four configurations; one Cisco configuration reached 100% recall with 0% specificity and MCP Shield 3.05% recall. The authors advise treating scanner findings as leads for investigation, not proof.",
+    "source_ids": [
+      "SRC-ARXIV-2612-16868-MALICIOUS-MCP-PACKAGES"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ARXIV-2612-16868-MALICIOUS-MCP-PACKAGES"
+    ]
   }
 ]
