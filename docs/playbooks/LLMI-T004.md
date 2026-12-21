@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 6 record(s), 10 publisher(s), best grade A, newest 2026-11-30 |
+| Evidence | 7 record(s), 11 publisher(s), best grade A, newest 2026-11-30 |
 | Safe tests | 2 |
 | Detections | 3 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -32,6 +32,7 @@ What the repository links to it:
 - 2025-09-25 · [ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0066) (atlas-exercise, confirmed)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, confirmed)
 - 2026-07 · [Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026) (supply-chain, high)
+- 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, high)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, confirmed)
 
 Actors whose campaigns use it: GTG-50020. Vendor labels are kept as published and never merged without evidence.

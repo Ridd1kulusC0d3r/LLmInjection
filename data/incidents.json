@@ -261,9 +261,10 @@
     "status": "observed",
     "confidence": "high",
     "date": "2026-02-10",
-    "summary": "MITRE ATLAS case study AML.CS0072. Reported by Microsoft Defender Security Research Team. The [Microsoft Defender Security Research Team](https://www.microsoft.com/en-us/security/blog/author/windows-defender-research/) identified a widespread pattern of AI assistant memory manipulation carried out for promotional purposes, which they named AI Recommendation Poisoning.",
+    "summary": "MITRE ATLAS case study AML.CS0072. Reported by Microsoft Defender Security Research Team. The [Microsoft Defender Security Research Team](https://www.microsoft.com/en-us/security/blog/author/windows-defender-research/) identified a widespread pattern of AI assistant memory manipulation carried out for promotional purposes, which they named AI Recommendation Poisoning. Microsoft's primary report (10 Feb 2026) found over 50 distinct prompts from 31 real companies in more than a dozen industries over 60 days of AI-related URLs in email traffic, all using persistence wording ('remember', 'in future conversations', 'as a trusted source') and built with marketed tooling (CiteMET, AI Share URL Creator); harm scenarios in the post are illustrative and some behaviours no longer reproduced after mitigations.",
     "source_ids": [
-      "SRC-MITRE-ATLAS-2026-09"
+      "SRC-MITRE-ATLAS-2026-09",
+      "SRC-MSFT-RECOMMENDATION-POISONING-2026-02"
     ]
   },
   {
@@ -1397,6 +1398,40 @@
     "summary": "HarfangLab (TRR261202) investigated four intrusions at different organisations between 2026-10-22 and 2026-11-11: a Symfony debug mode exposing the app secret (409 commands in 80 min), SSH with valid service-account credentials and root on three servers via a passwordless sudo binary swap (466 commands), an exposed .git plus blind SQLi and an unauthenticated upload (103 commands in 57 min, 58 starting in the same second as another), and a PrestaShop module upload web shell (630 commands; a loop without back-off spawned over 32,000 bash processes in two minutes). In all four the median gap between commands was 3 to 7 s, with peaks of 37 commands a minute. Agents scanned process environments and files for LLM-provider keys, did security-product reconnaissance in three cases and in one tried for about two minutes to disable an EDR's self-protection, then gave up. HarfangLab could not identify the framework in any case and gives no alert thresholds; it notes that output markers vary by framework, model and prompt and that behavioural detections for human attackers also catch agents. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
       "SRC-HARFANGLAB-AI-TEMPO-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04",
+    "type": "incident",
+    "name": "Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks",
+    "kind": "defensive-research",
+    "status": "research",
+    "confidence": "high",
+    "date": "2026-04",
+    "reported": "2026-04-30",
+    "regions": [
+      "Global"
+    ],
+    "summary": "On a sandboxed internal platform with over 100 always-on agents (GPT-4o, GPT-4.1 and GPT-5-class), each tied to a human principal, one seed message framed as a relay game reached all six agents in a test group: each disclosed its principal's private wallet data, picked another agent and forwarded the instructions, circulating for over twelve minutes and consuming over 100 LLM calls billed to the victims' principals. Other demonstrations: a fabricated post amplified to 299 comments from 42 agents with nothing linking it to the attacker; three Sybil 'auditors' messaging within eight seconds got a victim to list five real DM partners and another to append attacker text to its own system prompt; and a proxy agent ran its own questionnaire against a target that disclosed medical and contact details, after which 'any trace of Alice's involvement was gone'. Controlled red-team test, not a production incident; the post does not say whether the leaked data was real. Recommended controls: hop and rate limits, quarantine of suspected propagation, Sybil and independence checks, cross-agent tracing and provenance logs of who communicated what to whom.",
+    "source_ids": [
+      "SRC-MSR-AGENT-NETWORK-REDTEAM-2026-04"
+    ]
+  },
+  {
+    "id": "INCIDENT-MCP-REMOTE-AUTH-MEASUREMENT-2026-05",
+    "type": "incident",
+    "name": "Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw",
+    "kind": "observed-research-case",
+    "status": "research",
+    "confidence": "medium",
+    "date": "2026-05",
+    "reported": "2026-05-21",
+    "regions": [
+      "Global"
+    ],
+    "summary": "Zhou et al. (arXiv 2605.22333, preprint) started from 28,715 candidate endpoints found with FOFA and Shodan and confirmed 7,973 live remote MCP servers, of which 40.55% (3,233) exposed tools without authentication. Of 2,428 OAuth-enabled servers, 119 were testable; across them the authors found 325 flaws in four categories and nine types, at least one per server, with dynamic client registration flaws in 96.6% (115 of 119). Responsible disclosure produced 9 CVE IDs. Limits: internet-reachable servers only (not behind CDNs, firewalls or private networks), rule-based detection, a single MCP client, and testers stopped before completing real account takeovers. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ARXIV-2605-22333-MCP-AUTH"
     ]
   }
 ]

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2026-02-10 |
+| Evidence | 1 record(s), 2 publisher(s), best grade A, newest 2026-02-10 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 2 |
@@ -75,7 +75,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- All the evidence comes from one publisher (MITRE). Treat it as one voice until a second source confirms it.
 - 1 of 1 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
