@@ -1,4 +1,4 @@
-.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx report-numbers
+.PHONY: tradecraft radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay stix docx report-numbers
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -55,6 +55,11 @@ wazuh:
 maturity:
 	python3 scripts/detection_maturity.py
 
+# rule-derived synthetic replay of every tested Sigma rule: evidence only, never lifts maturity (lab-results/replay/)
+replay:
+	python3 scripts/synthetic_replay.py
+	python3 scripts/detection_maturity.py
+
 stix:
 	python3 scripts/ioc_lifecycle.py
 	python3 scripts/export_stix.py
@@ -72,6 +77,7 @@ check: lint test validate audit sigma
 	python3 scripts/cti_model.py --check
 	python3 scripts/build_report_numbers.py --check
 	python3 scripts/detection_maturity.py --check
+	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
 	python3 scripts/export_stix.py --check
 	python3 scripts/build_wazuh.py --check

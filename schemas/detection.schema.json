@@ -78,6 +78,16 @@
       "type": "object",
       "description": "Replay against real telemetry (date, environment, result): lifts the detection to N3."
     },
+    "replay_validated": {
+      "type": "boolean",
+      "description": "Written by scripts/synthetic_replay.py: rule-derived synthetic replay passed (positives fire, boundary negatives and benign background stay quiet). Evidence only; never lifts maturity_level."
+    },
+    "replay_evidence": {
+      "type": "object",
+      "description": "Counts and path of the synthetic replay behind replay_validated (lab-results/replay/synthetic-rules.json).",
+      "required": ["kind", "path", "result"],
+      "properties": {"kind": {"const": "synthetic"}}
+    },
     "fp_rate": {
       "description": "Measured false positives per week in production: lifts the detection to N4."
     }

@@ -132,6 +132,12 @@ Synthetic replay of 2026-12-12 (`lab-results/replay/synthetic-2026-12-12.json`, 
 | DET-AI-066 | 2/3 | Renamed markers (not `:OSPROBE_`) | none | A known gap: the rule matches CyberStrikeAI's markers, not the technique. Pair it with HUNT-001 (shell bursts under web processes). |
 | DET-AI-067 | 5/5 | — | An agent pushing release tags to `origin`, or adding an `upstream` on GitHub when asked | Put your own forges in `filter_approved_hosts` before deploying, because it ships with placeholders. The replay showed the wildcard refspec push (`refs/heads/*`) was missed, so the rule now covers it. |
 
+### Rule-derived synthetic replay (every tested Sigma rule)
+
+`scripts/synthetic_replay.py` (`make replay`, checked by `make check`) covers all the rules with fixtures, not only the four in `replay_eval.py`. For each rule it reads the detection block and builds benign events from the rule's own strings: one positive per satisfiable combination of selections, and boundary negatives one selection away from a positive (a required selection made false, or a filter made true). It then replays the ordinary-activity part of the `replay_eval.py` corpus and every documented false positive in `tests/sigma/` of the same log source. Results go to `lab-results/replay/synthetic-rules.json`, and each detection gets `replay_validated` and `replay_evidence` in `data/detections.json`.
+
+`replay_validated` is true when every positive fires, no negative fires, every selection is reachable, and no benign background event of the rule's log source fires (informational building blocks may fire on background). It is false when the rule has no benign background to replay, which is a gap in the corpus rather than in the rule. **It never changes `maturity_level`**: events built from a rule's strings show that the logic is reachable and that filters work. They cannot show that the rule sees what an attacker does in your logs, which is what N3 requires. `make check` fails only when the logic fails (a generated positive does not fire, a negative fires, or a selection is unreachable) or when the file is stale. Background false positives are reported, with their source, so that the allowlist can be written.
+
 ## Detection content roadmap
 
 Future releases should add vendor-neutral analytic specifications first, followed by mappings for:
