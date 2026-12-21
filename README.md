@@ -122,7 +122,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **75** | **115** | **101** | **60** | **28** | **321** |
+| **75** | **115** | **101** | **67** | **28** | **322** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1035,6 +1035,13 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Docker MCP Gateway exposes mcp-add and mcp-config-set without an… | `CVE-2026-76099` | missing-authorization | critical | 2026-12-02 |
 | Docker MCP Gateway runs MCP server images without signature… | `CVE-2026-76094` | improper-signature-verification | high | 2026-12-02 |
 | mcp-server-git runs programs named by a repository's .git/config… | `GHSA-6663-fm5v-gqm5` | command-execution | high | 2026-11-27 |
+| CircleCI MCP server remote transport serves unauthenticated… | `CVE-2026-95858`<br>`GHSA-xv5j-cwgj-22r4` | missing-authentication | critical | 2026-08-10 |
+| LiteLLM proxy mixed-case Content-Type lets any virtual key bypass… | `GHSA-6g5v-v6mm-qqfv` | authentication-bypass | critical | 2026-12-18 |
+| Okta open-source MCP server passes System Log fields to the model as… | `CVE-2026-135413` | prompt-injection | unrated | 2026-12-15 |
+| mcp-video-analyzer SSRF via prompt injection: get_frames fetches… | `CVE-2026-138033` | ssrf | unrated | 2026-11-27 |
+| mcp-shell-server allowlisted git runs arbitrary commands through… | `CVE-2026-85735`<br>`GHSA-56qh-7rgp-wfgr` | command-injection | unrated | 2026-07-18 |
+| Vite dev server vulnerability used to plant the '_sw_rpc' implant… | `CVE-2026-140097` | remote-code-execution | unrated | 2026-12-14 |
+| ASP.NET runtime compilation unauthenticated RCE (NemesIIS) exploited… | `CVE-2026-142748` | remote-code-execution | critical | 2026-12-08 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1347,7 +1354,7 @@ Every intelligence item should answer:
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 257 |
+| **A** | Primary or authoritative | 258 |
 | **B** | Strong secondary | 33 |
 | **C** | Reputable press | 24 |
 | **D** | Community | 7 |

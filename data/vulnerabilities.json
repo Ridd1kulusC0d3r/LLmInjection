@@ -1559,5 +1559,186 @@
       "SRC-GHSA-MCP-SERVER-GIT-LFS"
     ],
     "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CIRCLECI-MCP-CVE-2026-95858",
+    "type": "vulnerability",
+    "name": "CircleCI MCP server remote transport serves unauthenticated non-browser clients in shared-token mode",
+    "kind": "missing-authentication",
+    "package": "@circleci/mcp-server-circleci",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-95858",
+      "GHSA-xv5j-cwgj-22r4"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<0.19.2"
+    ],
+    "patched": [
+      "0.19.2"
+    ],
+    "published": "2026-08-10",
+    "confidence": "confirmed",
+    "summary": "In shared-token mode the server bound 0.0.0.0, required no caller credential and relied on a Host/Origin check that non-browser clients can satisfy, so a network-adjacent caller sending Host: localhost could run tools such as run_pipeline with the organisation token. It reopens for non-browser callers the exposure the 0.17.0 DNS-rebinding fix closed for browsers. CVE record published 2026-12-09. The same package's four sibling advisories (command injection in run_evaluation_tests, DNS rebinding, path traversal, missing destructiveHint) also received CVEs on 2026-12-09, but the CVE-to-advisory mapping was not checked, so they are not recorded individually here. No exploitation reported. Detection: DET-AI-074.",
+    "source_ids": [
+      "SRC-CIRCLECI-MCP-GHSA-XV5J-2026",
+      "SRC-PLUTO-CIRCLECI-MCP-2026-07"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LITELLM-GHSA-6G5V-V6MM-QQFV",
+    "type": "vulnerability",
+    "name": "LiteLLM proxy mixed-case Content-Type lets any virtual key bypass request body checks and read the master key",
+    "kind": "authentication-bypass",
+    "package": "litellm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-6g5v-v6mm-qqfv"
+    ],
+    "severity": "critical",
+    "affected": [
+      "releases before the fixed versions in each supported line (see advisory)"
+    ],
+    "patched": [
+      "1.108.33",
+      "1.112.9",
+      "1.113.7",
+      "1.114.1"
+    ],
+    "published": "2026-12-18",
+    "confidence": "confirmed",
+    "summary": "A form request whose Content-Type media type is not all lower case made the authentication step see an empty body while the handler still parsed the fields, so any holder of a valid virtual key could send provider requests to a host of their choice and read the proxy's environment, including the master key (CVSS 9.9, CWE-436, no CVE at publication). The advisory's workaround is to reject such requests at a reverse proxy. Four sibling advisories published the same day (logged-field injection to proxy_admin, budget exhaustion, SSRF through MCP OAuth discovery) are not recorded individually here. No exploitation reported. Detection: DET-AI-075.",
+    "source_ids": [
+      "SRC-LITELLM-GHSA-6G5V-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OKTA-MCP-CVE-2026-135413",
+    "type": "vulnerability",
+    "name": "Okta open-source MCP server passes System Log fields to the model as instructions (indirect prompt injection)",
+    "kind": "prompt-injection",
+    "package": "okta-mcp-server",
+    "ecosystem": "GitHub",
+    "identifiers": [
+      "CVE-2026-135413"
+    ],
+    "severity": "unrated",
+    "affected": [
+      "<1.1.9"
+    ],
+    "patched": [
+      "1.1.9"
+    ],
+    "published": "2026-12-15",
+    "confidence": "confirmed",
+    "summary": "Fields an attacker can write without credentials, such as the User-Agent of a failed sign-in, reached the model unbounded when an administrator asked an agent to read the Okta System Log, so planted text could be followed as instructions within the server's OAuth scopes. Before 1.1.9, state-changing tools could also skip confirmation on clients without elicitation support. Severity is left unrated because the advisory as recorded here gives no score. No exploitation reported. Detection: DET-AI-070.",
+    "source_ids": [
+      "SRC-OKTA-MCP-LOG-FIELD-INJECTION-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-VIDEO-ANALYZER-CVE-2026-138033",
+    "type": "vulnerability",
+    "name": "mcp-video-analyzer SSRF via prompt injection: get_frames fetches loopback, private and metadata addresses",
+    "kind": "ssrf",
+    "package": "mcp-video-analyzer",
+    "ecosystem": "GitHub",
+    "identifiers": [
+      "CVE-2026-138033"
+    ],
+    "severity": "unrated",
+    "affected": [
+      ">=0.2.0 <0.10.1"
+    ],
+    "patched": [
+      "0.10.1"
+    ],
+    "published": "2026-11-27",
+    "confidence": "high",
+    "summary": "VulDB, citing CNA VulnCheck, reports that prompt injection in content the model reads can make the server's fetch tools request loopback, private and cloud-metadata addresses, including through redirects. Recorded from the VulDB entry (grade B); the project's own advisory was not read, so confidence is high rather than confirmed. No exploitation reported. Detection: DET-AI-061.",
+    "source_ids": [
+      "SRC-VULDB-MCP-VIDEO-ANALYZER-CVE-2026-138033"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SHELL-SERVER-CVE-2026-85735",
+    "type": "vulnerability",
+    "name": "mcp-shell-server allowlisted git runs arbitrary commands through unfiltered git -c config keys",
+    "kind": "command-injection",
+    "package": "mcp-shell-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-85735",
+      "GHSA-56qh-7rgp-wfgr"
+    ],
+    "severity": "unrated",
+    "affected": [
+      "<=1.1.1"
+    ],
+    "patched": [
+      "1.1.2"
+    ],
+    "published": "2026-07-18",
+    "confidence": "confirmed",
+    "summary": "The git policy blocked only some execution-capable -c keys; others such as core.fsmonitor and diff.external still launch programs, so when git is allowlisted anyone who can influence shell_execute arguments, including through prompt injection in content the model reads, runs commands as the server process. GHSA published 2026-07-18; CVE record published 2026-12-11. No exploitation reported. Detection: DET-AI-072.",
+    "source_ids": [
+      "SRC-GHSA-MCP-SHELL-SERVER-56QH-2026"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-VITE-CVE-2026-140097",
+    "type": "vulnerability",
+    "name": "Vite dev server vulnerability used to plant the '_sw_rpc' implant that steals AI coding-agent credentials",
+    "kind": "remote-code-execution",
+    "package": "vite",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-140097"
+    ],
+    "severity": "unrated",
+    "affected": [
+      "see vendor advisory"
+    ],
+    "patched": [
+      "see vendor advisory"
+    ],
+    "published": "2026-12-14",
+    "confidence": "confirmed",
+    "summary": "Lupovis saw three versions of an in-memory implant on 2026-12-12, delivered through CVE-2026-140097 in network-exposed Vite dev servers; it patches Node's http(s) Server.prototype.emit to run code POSTed to /_sw_rpc and, from v2, dumps ~/.claude/.credentials.json, ~/.codex/auth.json, Gemini CLI and Antigravity tokens plus cloud keys, persisting through SSH keys and sudoers. The flaw is in a general web tool, not AI software; it is recorded because the payload targets AI agents' credentials. Affected and fixed versions were not read in the Vite advisory. Published date is the Lupovis report. Detection: DET-AI-073.",
+    "source_ids": [
+      "SRC-LUPOVIS-VITE-SW-RPC-2026-12"
+    ],
+    "ai_relation": "exploited-by-ai-agent"
+  },
+  {
+    "id": "VULN-ASPNET-CVE-2026-142748",
+    "type": "vulnerability",
+    "name": "ASP.NET runtime compilation unauthenticated RCE (NemesIIS) exploited with the ARTEX agentic framework",
+    "kind": "remote-code-execution",
+    "package": ".NET Framework 3.5/4.x (ASP.NET on IIS)",
+    "ecosystem": "Microsoft",
+    "identifiers": [
+      "CVE-2026-142748"
+    ],
+    "severity": "critical",
+    "affected": [
+      "see vendor advisory"
+    ],
+    "patched": [
+      "update of 2026-12-08 (full reboot required)"
+    ],
+    "published": "2026-12-08",
+    "confidence": "confirmed",
+    "summary": "Unauthenticated remote code execution in the .NET Framework runtime compilation pipeline. Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on it (w3wp.exe launching vbc.exe, an artex-7421 marker, then machineKey and credential searches). The related IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) is not recorded here because Microsoft only assesses agentic-framework use as 'highly likely' for it. Treat machine keys as exposed after suspected compromise. Incident: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
+    "source_ids": [
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+    ],
+    "ai_relation": "exploited-by-ai-agent"
   }
 ]
