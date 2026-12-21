@@ -1,4 +1,4 @@
-.PHONY: wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
+.PHONY: radar radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity stix docx
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -78,6 +78,15 @@ print:
 	node scripts/render_print_report.js dist/print-storm0940 reports/pdf/LLMI-PA-STORM-0940.pdf --dossier reports/dossiers/ator-storm-0940.md
 	python3 scripts/build_print_report.py --out dist/print-tcem --dossier reports/dossiers/tcem-artex.md
 	node scripts/render_print_report.js dist/print-tcem reports/pdf/LLMI-TM-ARTEX.pdf --dossier reports/dossiers/tcem-artex.md
+
+# source radar: blogs, news, arXiv, OpenAlex, NVD, HN and new GitHub repos into data/radar.json (review only)
+radar:
+	python3 scripts/source_radar.py
+
+# the same pipeline on canned responses, no network: writes dist/radar-demo.json and dist/radar-demo.md
+radar-demo:
+	python3 scripts/source_radar.py --config tests/fixtures/radar/config.json --fixture tests/fixtures/radar/responses.json \
+		--state dist/radar-demo.json --report dist/radar-demo.md --publish dist/radar-demo-site --now 2026-12-20T12:00:00Z
 
 exposure:
 	python3 scripts/offensive_agency_sync.py
