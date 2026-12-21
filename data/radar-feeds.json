@@ -876,6 +876,167 @@
         "result": "empty"
       },
       "notes": "Feed válido, mas vazio para leitura anônima."
+    },
+    {
+      "id": "RADAR-CERT-BR",
+      "name": "CERT.br: notícias",
+      "publisher": "CERT.br / NIC.br",
+      "kind": "rss",
+      "url": "https://www.cert.br/rss/certbr-rss.xml",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-21",
+        "result": "ok"
+      },
+      "keywords": [
+        "inteligência artificial",
+        "IA generativa",
+        "IA",
+        "deepfake",
+        "deep fake",
+        "chatbot",
+        "ChatGPT",
+        "LLM",
+        "modelo de linguagem",
+        "agente de IA",
+        "agentes de IA",
+        "engenharia social",
+        "golpe com IA",
+        "voz clonada",
+        "clonagem de voz"
+      ],
+      "notes": "Coleta BR/LATAM. Feed lido em 2026-12-21: 14 itens, o mais recente de 2026-11-05 (inclui o fascículo da Cartilha sobre IA). Poucos itens por mês; o filtro de palavras-chave em português segura o que não é de IA."
+    },
+    {
+      "id": "RADAR-BCB-NOTICIAS",
+      "name": "Banco Central do Brasil: notícias",
+      "publisher": "Banco Central do Brasil",
+      "kind": "rss",
+      "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-21",
+        "result": "ok"
+      },
+      "keywords": [
+        "inteligência artificial",
+        "IA generativa",
+        "IA",
+        "deepfake",
+        "deep fake",
+        "chatbot",
+        "ChatGPT",
+        "LLM",
+        "modelo de linguagem",
+        "agente de IA",
+        "agentes de IA",
+        "engenharia social",
+        "golpe com IA",
+        "voz clonada",
+        "clonagem de voz"
+      ],
+      "notes": "Coleta BR/LATAM. Atom lido em 2026-12-21 (10 itens, o mais recente do mesmo dia). Assunto geral do BC; só passa o que fala de IA, deepfake ou golpe com IA (Pix, fraude bancária)."
+    },
+    {
+      "id": "RADAR-BCB-NOTAS",
+      "name": "Banco Central do Brasil: notas à imprensa",
+      "publisher": "Banco Central do Brasil",
+      "kind": "rss",
+      "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/notasImprensa",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-21",
+        "result": "ok"
+      },
+      "keywords": [
+        "inteligência artificial",
+        "IA generativa",
+        "IA",
+        "deepfake",
+        "deep fake",
+        "chatbot",
+        "ChatGPT",
+        "LLM",
+        "modelo de linguagem",
+        "agente de IA",
+        "agentes de IA",
+        "engenharia social",
+        "golpe com IA",
+        "voz clonada",
+        "clonagem de voz"
+      ],
+      "notes": "Coleta BR/LATAM. Atom lido em 2026-12-21; traz as regras de prevenção a fraudes. Mesmo filtro em português das notícias do BC."
+    },
+    {
+      "id": "RADAR-ECUCERT",
+      "name": "EcuCERT: notícias e alertas",
+      "publisher": "EcuCERT (ARCOTEL, Equador)",
+      "kind": "rss",
+      "url": "https://www.ecucert.gob.ec/feed/",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-21",
+        "result": "ok"
+      },
+      "keywords": [
+        "inteligencia artificial",
+        "IA generativa",
+        "IA",
+        "deepfake",
+        "chatbot",
+        "ChatGPT",
+        "LLM",
+        "modelo de lenguaje",
+        "agente de IA",
+        "agentes de IA",
+        "suplantación"
+      ],
+      "notes": "Coleta BR/LATAM. RSS lido em 2026-12-21; o item mais recente é de 2026-05-21, então o feed é pouco ativo. Palavras-chave em espanhol. No teste, os dois itens que passaram eram páginas de seção (Avisos de Seguridad, Alertas), não alertas individuais; revisar a utilidade depois de um mês de coleta."
+    },
+    {
+      "id": "RADAR-RNP",
+      "name": "RNP: notícias",
+      "publisher": "Rede Nacional de Ensino e Pesquisa (RNP)",
+      "kind": "rss",
+      "url": "https://www.rnp.br/feed",
+      "source_grade": "B",
+      "category": "news",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-21",
+        "result": "ok"
+      },
+      "keywords": [
+        "deepfake",
+        "IA generativa",
+        "golpe com IA",
+        "agente de IA",
+        "agentes de IA",
+        "segurança de IA",
+        "ataque com IA",
+        "ataques com IA",
+        "voz clonada",
+        "engenharia social"
+      ],
+      "notes": "Coleta BR/LATAM. RSS lido em 2026-12-21 (item mais recente de 2026-12-17). Notícias gerais da RNP, que opera o CAIS. No teste, o filtro amplo deixava passar editais e supercomputadores; por isso a lista de termos aqui só tem abuso e segurança de IA, sem \"IA\" sozinho."
     }
   ]
 }
