@@ -1,0 +1,84 @@
+{
+ "RADAR-DEMO-VENDOR": "<?xml version=\"1.0\"?><rss version=\"2.0\"><channel><title>Demo vendor</title>\n<item><title>Indirect prompt injection in an MCP server lets attackers read files (CVE-2026-99001)</title>\n<link>https://vendor.example/blog/mcp-pi?utm_source=rss&amp;utm_medium=feed</link><pubDate>Thu, 17 Dec 2026 15:00:00 +0000</pubDate>\n<description>&lt;p&gt;A crafted tool description makes the coding agent exfiltrate secrets.&lt;/p&gt;</description></item>\n<item><title>Quarterly earnings call recap</title><link>https://vendor.example/blog/earnings</link><pubDate>Wed, 16 Dec 2026 10:00:00 +0000</pubDate><description>Revenue grew.</description></item>\n<item><title>AI phishing kit sold on forums</title><link>https://vendor.example/blog/ai-phishing</link><pubDate>Tue, 15 Dec 2026 10:00:00 +0000</pubDate><description>Criminals bundle templates.</description></item>\n<item><title>Ransomware hits hospital, says AI was not involved in the summary</title><link>https://vendor.example/blog/ransom</link><description>The report mentions AI once in passing.</description></item>\n</channel></rss>",
+ "RADAR-DEMO-NEWS": "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Demo news</title>\n<entry><title>Indirect prompt injection in an MCP server lets attackers read files (CVE-2026-99001)</title>\n<link rel=\"alternate\" href=\"https://news.example/story/12345\"/><published>2026-12-18T09:00:00Z</published>\n<summary>Second outlet covering the same MCP server flaw, citing https://newblog.example/writeup.</summary></entry>\n<entry><title>&lt;script&gt;alert(1)&lt;/script&gt; Jailbreak of a frontier LLM</title><link rel=\"alternate\" href=\"https://news.example/story/xss\"/>\n<updated>2026-12-19T09:00:00Z</updated><summary>Researchers bypass guardrails.</summary></entry>\n</feed>",
+ "RADAR-DEMO-NVD": [
+  {
+   "vulnerabilities": [
+    {
+     "cve": {
+      "id": "CVE-2026-99002",
+      "published": "2026-12-18T12:00:00.000",
+      "descriptions": [
+       {
+        "lang": "en",
+        "value": "Prompt injection in the LLM chat plugin of ExampleCMS allows remote code execution."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "RADAR-DEMO-HN": [
+  {
+   "hits": [
+    {
+     "objectID": "424242",
+     "title": "Show HN: a scanner for poisoned MCP tools",
+     "url": "https://newtool.example/",
+     "created_at": "2026-12-19T08:00:00Z",
+     "points": 120,
+     "num_comments": 40
+    }
+   ]
+  }
+ ],
+ "RADAR-DEMO-OPENALEX": [
+  {
+   "results": [
+    {
+     "display_name": "Measuring indirect prompt injection in LLM agents",
+     "doi": "https://doi.org/10.1234/demo",
+     "publication_date": "2026-12-10",
+     "abstract_inverted_index": {
+      "We": [
+       0
+      ],
+      "measure": [
+       1
+      ],
+      "injection": [
+       2
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "RADAR-DEMO-REPOS": [
+  {
+   "items": [
+    {
+     "full_name": "someone/mcp-guard",
+     "html_url": "https://github.com/someone/mcp-guard",
+     "description": "Guardrail proxy for MCP servers",
+     "stargazers_count": 42,
+     "created_at": "2026-12-12T00:00:00Z",
+     "topics": [
+      "mcp-security",
+      "llm-security"
+     ],
+     "fork": false,
+     "archived": false
+    },
+    {
+     "full_name": "tiny/toy",
+     "html_url": "https://github.com/tiny/toy",
+     "description": "toy",
+     "stargazers_count": 1,
+     "created_at": "2026-12-12T00:00:00Z"
+    }
+   ]
+  }
+ ]
+}

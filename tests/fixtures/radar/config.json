@@ -1,0 +1,128 @@
+{
+ "schema_version": "1.0",
+ "policy": "demo",
+ "window_days": 45,
+ "max_items": 100,
+ "relevance": {
+  "strong_terms": [
+   "prompt injection",
+   "jailbreak",
+   "llm",
+   "mcp server",
+   "mcp",
+   "guardrail",
+   "coding agent"
+  ],
+  "weak_terms": [
+   "AI"
+  ]
+ },
+ "taxonomy": {
+  "prompt-injection": [
+   "prompt injection"
+  ],
+  "agents-mcp": [
+   "mcp",
+   "agent"
+  ],
+  "jailbreak": [
+   "jailbreak"
+  ],
+  "ai-vulnerability": [
+   "remote code execution"
+  ],
+  "threat-actor-misuse": [
+   "phishing",
+   "criminals"
+  ]
+ },
+ "discovery": {
+  "skip_hosts": [
+   "doi.org",
+   "news.ycombinator.com"
+  ],
+  "path_hosts": [
+   "github.com"
+  ],
+  "min_mentions": 1
+ },
+ "feeds": [
+  {
+   "id": "RADAR-DEMO-VENDOR",
+   "name": "Demo vendor",
+   "kind": "rss",
+   "url": "https://vendor.example/feed",
+   "source_grade": "A",
+   "enabled": true,
+   "relevance_mode": "keywords",
+   "max_items": 10
+  },
+  {
+   "id": "RADAR-DEMO-NEWS",
+   "name": "Demo news",
+   "kind": "rss",
+   "url": "https://news.example/atom",
+   "source_grade": "C",
+   "enabled": true,
+   "relevance_mode": "keywords",
+   "max_items": 10
+  },
+  {
+   "id": "RADAR-DEMO-NVD",
+   "name": "Demo NVD",
+   "kind": "nvd",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+   "source_grade": "A",
+   "enabled": true,
+   "relevance_mode": "keywords",
+   "queries": [
+    "prompt injection"
+   ]
+  },
+  {
+   "id": "RADAR-DEMO-HN",
+   "name": "Demo HN",
+   "kind": "hn",
+   "url": "https://hn.algolia.com/api/v1/search_by_date",
+   "source_grade": "D",
+   "enabled": true,
+   "relevance_mode": "keywords",
+   "queries": [
+    "mcp"
+   ]
+  },
+  {
+   "id": "RADAR-DEMO-OPENALEX",
+   "name": "Demo OpenAlex",
+   "kind": "openalex",
+   "url": "https://api.openalex.org/works",
+   "source_grade": "B",
+   "enabled": true,
+   "relevance_mode": "all",
+   "queries": [
+    "x"
+   ]
+  },
+  {
+   "id": "RADAR-DEMO-REPOS",
+   "name": "Demo repos",
+   "kind": "github-search-repos",
+   "url": "https://api.github.com/search/repositories",
+   "source_grade": "D",
+   "enabled": true,
+   "relevance_mode": "all",
+   "min_stars": 5,
+   "queries": [
+    "topic:mcp-security"
+   ]
+  },
+  {
+   "id": "RADAR-DEMO-OFF",
+   "name": "Disabled",
+   "kind": "rss",
+   "url": "https://off.example/feed",
+   "source_grade": "B",
+   "enabled": false
+  }
+ ]
+}
