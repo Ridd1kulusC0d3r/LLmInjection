@@ -190,13 +190,28 @@ def cases(p: Pages) -> str:
     from build_case_coverage import build as build_cases  # noqa: PLC0415
     data = build_cases()
     st = {"direct": "detecção direta", "technique": "só pela técnica", "gap": "lacuna"}
+    i18n = json.loads((ROOT / "site/i18n/pt.json").read_text(encoding="utf-8"))
+
+    def evline(x: dict) -> str:  # papel da IA · IA em execução · visto em campanha · confiança (geografia e nota abaixo)
+        e = x.get("evidence") or {}
+        if not e:
+            return ""
+        parts = [i18n.get(f"cov.cases.role.{e['ai_role']}", e["ai_role"]),
+                 i18n[f"cov.cases.runtime.{'yes' if e['runtime_ai_confirmed'] else 'no'}"],
+                 i18n[f"cov.cases.observed.{'yes' if e['observed_in_campaign'] else 'no'}"],
+                 i18n["cov.cases.conf"].replace("{c}", e["confidence"])]
+        extra = " · ".join(v for v in (e.get("geography"), e.get("note")) if v)
+        return (f"<br><span class='mut'>{esc(' · '.join(parts))}</span>" + (f"<br><small class='mut'>{esc(extra)}</small>" if extra else ""))
+
     out = [f"<h1>{esc(data['meta']['title']['pt'])}</h1>", f"<p class='note'>{esc(data['meta']['caveat']['pt'])}</p>"]
+    if data["meta"].get("evidence"):
+        out.append(f"<p class='note'>{esc(data['meta']['evidence']['pt'])}</p>")
     for lane in data["lanes"]:
         c = lane["counts"]
         out += [f'<h2 id="{esc(lane["id"])}">{esc(lane["title"]["pt"])}</h2>', f"<p>{esc(lane['desc']['pt'])}</p>",
                 f"<p class='mut'>{c['direct']} com detecção direta · {c['technique']} só pela técnica · {c['gap']} lacuna</p>",
                 table(["Caso", "Data", "Região", "Técnicas", "Detecção direta", "Pela técnica", "Situação"],
-                      [[f"{esc(x['name'])}<br><code>{esc(x['id'])}</code>", esc(x["date"] or "–"), esc(", ".join(x["regions"]) or "–"),
+                      [[f"{esc(x['name'])}<br><code>{esc(x['id'])}</code>{evline(x)}", esc(x["date"] or "–"), esc(", ".join(x["regions"]) or "–"),
                         esc(", ".join(t["id"] for t in x["techniques"]) or "–"),
                         esc(", ".join(d["id"] + (" (regra)" if d["rule"] else "") for d in x["direct"]) or "–"),
                         esc(f"{x['via_technique']} ({x['via_technique_rules']} com regra)"), esc(st[x["status"]])] for x in lane["cases"]])]

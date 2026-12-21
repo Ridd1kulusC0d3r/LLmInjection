@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-21T00:58:33Z",
+    "last_run": "2026-12-21T04:00:00Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -8350,7 +8350,7 @@
     },
     {
       "id": "RQ-DIG-20261120-90",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-incident",
@@ -8365,7 +8365,7 @@
       "summary": "[LLMI-20261120-90] seal: secondary; backfill. Source #128 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Identidade e cadeia de suprimentos, type Imprensa especializada. Consulted as: Resumo de busca. Cited in report sections 5. Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate: secondary coverage (The Hacker News) of the Koi Security research, read in the original on 2026-12-21 and promoted as CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS (SRC-KOI-CLAWHAVOC-2026-02). The research is Koi's, hosted on the Palo Alto Networks blog, not Unit 42's.",
         "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
       }
     },
@@ -9873,7 +9873,7 @@
     },
     {
       "id": "RQ-DIG-20261125-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-threat-report",
@@ -9888,7 +9888,7 @@
       "summary": "[LLMI-20261125-07] seal: secondary; recovered. Per The Hacker News ThreatsDay roundup of 19 Nov 2026, Varonis describes TheMailer, a phishing kit that uses multiple AI models to write lures and keeps rewriting them until they pass spam filtering. Original not read; publication date not given.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: Varonis read in the original on 2026-12-21; promoted as INCIDENT-THEMAILER-AI-PHISHING-KIT-2026 (published 2026-11-17)",
         "notes": "From digest LLMI-20261125. Read the primary source before promoting."
       }
     },
@@ -11231,7 +11231,7 @@
     },
     {
       "id": "RQ-DIG-20261129-05",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-threat-report",
@@ -11247,7 +11247,7 @@
       "summary": "[LLMI-20261129-05] seal: secondary; new. Secondary report of AIR research: since July, forks of popular coding-agent skills and plugins work like the originals but on Windows run a signed updater that side-loads a malicious file, adds Defender exclusions and installs a password stealer; AIR counts more than 480 marketplaces and repositories and says public skill scanners rated the copies safe. AIR's original (air.security/blog-posts/trojanpony) not read. The page itself carries text addressed to AI assistants.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate: secondary coverage of AIR's TrojanPony research, read in the original on 2026-12-21 and promoted as CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS (SRC-AIR-TROJANPONY-2026-11).",
         "notes": "From digest LLMI-20261129. Read the primary source before promoting."
       }
     },
@@ -11275,7 +11275,7 @@
     },
     {
       "id": "RQ-DIG-20261129-08",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -11291,7 +11291,7 @@
       "summary": "[LLMI-20261129-08] seal: secondary; new. Criminals clone lawyers' voices with AI and contact clients with pending cases over WhatsApp about supposed court payouts. OAB reports 137 thousand checks on its ConfirmADV platform with more than 11 thousand contacts not confirmed; on 25 Nov RS civil police with SP support served 7 search and 4 arrest warrants after a Pelotas victim lost over R$100 thousand. OAB and police primaries not read.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate: superseded by INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05 (Agência SP and OAB-SP read in the original on 2026-12-21; OAB-SP names Operação Prima Lex). The TV-press details in this item (Pelotas victim, warrant counts) were not read in a primary source and are not recorded.",
         "notes": "From digest LLMI-20261129. Read the primary source before promoting."
       }
     },
@@ -12566,7 +12566,7 @@
     },
     {
       "id": "RQ-DIG-20261218-07",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -12582,7 +12582,7 @@
       "summary": "[LLMI-20261218-07] seal: original; recovered. AIR reports a live campaign that commits .github/setup.js (6.9 to 7.5 MB loader) plus .claude/settings.json and .gemini/settings.json SessionStart hooks, .cursor/rules/setup.mdc and .vscode/tasks.json into repositories victims already own, so opening the folder in an AI coding tool runs a credential stealer (Bun in ~/.cheopis). 345 repos across 39 accounts were hit in 44 minutes on 2026-12-07, over 400 by 2026-12-10; C2 api.abra-cadabra[.]cfd; a token monitor runs rm -rf ~/ if the stolen token is revoked, so check the machine before revoking.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate of RQ-DIG-20261216-01 (same AIR post); promoted as CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12 (2026-12-21)",
         "notes": "From digest LLMI-20261218. Read the primary source before promoting."
       },
       "original_read": true
@@ -12731,7 +12731,7 @@
     },
     {
       "id": "RQ-DIG-20261212-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -12747,7 +12747,7 @@
       "summary": "[LLMI-20261212-04] seal: original; recovered. A fake reCAPTCHA on a crypto-price site makes users paste PowerShell that installs a malicious 'PDF Viewer' browser extension and a task runner (run-ai.ps1) which launches OpenCode with an attacker config, permissions set to allow and auto mode, fetching natural-language tasking per device; the default prompt zips Chrome/Edge cookie databases and uploads them. Persistence via hourly scheduled task PDFViewerMaintenance. No actor attribution and no software vulnerability.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: read in the original on 2026-12-21; promoted as CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12 (source SRC-MSFT-CLICKFIX-OPENCODE-2026-12, re-verified)",
         "notes": "From digest LLMI-20261212. Read the primary source before promoting."
       },
       "original_read": true
@@ -13081,7 +13081,7 @@
     },
     {
       "id": "RQ-DIG-20261217-02",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -13097,7 +13097,7 @@
       "summary": "[LLMI-20261217-02] seal: original; new. Securelist describes a data.pkl that opens a reverse shell when loaded, PyInstaller executables carrying Base64 pickle to inject shellcode, and droppers fetching a second stage (one a miner). Detections peaked in February, August and November. Part of the sample set (account star23) was already public in 2024; the new data is the 2026 series. No geographic breakdown.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate of RQ-DIG-20261216-04 (same Securelist post); promoted as INCIDENT-KASPERSKY-HF-PICKLE-2026-12 (2026-12-21). Not recorded: the peak months (February, August, November) and the claim that part of the star23 samples was public in 2024, neither confirmed in the reading.",
         "notes": "From digest LLMI-20261217. Read the primary source before promoting."
       },
       "original_read": true
@@ -13746,7 +13746,7 @@
     },
     {
       "id": "RQ-DOS-20261220-25",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-research",
@@ -13762,10 +13762,10 @@
       "summary": "Sample is VirusTotal's observed ecosystem with OpenClaw over-represented through a marketplace scanning partnership; not a prevalence estimate. Relevant to CAND-017 (skill rotsquatting) and skill-review controls.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: read in the original on 2026-12-21; promoted as INCIDENT-VT-SKILLS-MEASUREMENT-2026-10 (source SRC-VT-AUTOMATION-TO-INFECTION-III-2026-10). Counts confirmed; not to be summed with Koi, Snyk or USENIX.",
         "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 21.3); original not read in this repository yet. Read the primary before promoting."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-26",
@@ -13791,7 +13791,7 @@
     },
     {
       "id": "RQ-DIG-20261213-01",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -13808,7 +13808,7 @@
       "summary": "[LLMI-20261213-01] seal: original; recovered. Microsoft observed a ClickFix lure (fake reCAPTCHA) aimed at crypto users that installs a fake 'PDF Viewer' browser extension and a PowerShell task runner; the runner launches the legitimate OpenCode agent with an attacker config set to allow all permissions, auto-approval and per-device prompts that collect and upload Chrome/Edge cookie databases. Persistence is an hourly scheduled task named PDFViewerMaintenance. No vulnerability is involved; no actor, victim count or geography is given.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate of RQ-DIG-20261212-04 (same Microsoft post); promoted as CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12 (2026-12-21)",
         "notes": "From digest LLMI-20261213. Read the primary source before promoting."
       },
       "original_read": true
@@ -14148,7 +14148,7 @@
     },
     {
       "id": "RQ-DIG-20261214-01",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -14165,7 +14165,7 @@
       "summary": "[LLMI-20261214-01] seal: original; recovered. Microsoft reports a ClickFix lure (fake reCAPTCHA on wln[.]ink) that installs a fake 'PDF Viewer' browser extension and a task runner that downloads OpenCode, sets its permissions to allow and runs it with a fetched prompt (per-device tasking, or a GitHub-hosted fallback) to collect system info and Chrome/Edge cookie databases, zip them and upload them. The actor is not named; Microsoft lists IOCs, Defender detections and unvalidated hunting queries.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate of RQ-DIG-20261212-04 (same Microsoft post); promoted as CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12 (2026-12-21)",
         "notes": "From digest LLMI-20261214. Read the primary source before promoting."
       },
       "original_read": true
@@ -14266,7 +14266,7 @@
     },
     {
       "id": "RQ-DIG-20261214-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -14281,7 +14281,7 @@
       "summary": "[LLMI-20261214-06] seal: original; recovered. Google Trust & Safety says scam compounds in Southeast Asia and fraud networks in West Africa use AI to write weeks of personalised romance messages, build copycat holiday shops quickly and use real-time face-swap and voice cloning on video calls; operators share access to AI models. It advises that a short live video call is no longer proof of identity.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: read in the original on 2026-12-21; promoted as INCIDENT-GOOGLE-SCAMS-ADVISORY-2026-12 (trend summary)",
         "notes": "From digest LLMI-20261214. Read the primary source before promoting."
       },
       "original_read": true
@@ -14464,7 +14464,7 @@
     },
     {
       "id": "RQ-DIG-20261215-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -14481,7 +14481,7 @@
         "CVE-2026-142748"
       ],
       "review": {
-        "decision": null,
+        "decision": "accepted: read in the original on 2026-12-21; added as SRC-INFRAWATCH-ARTEX-NEMESIIS-2026-12 to VULN-ASPNET-CVE-2026-142748, with two SOCRadar posts",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": true
@@ -14533,7 +14533,7 @@
     },
     {
       "id": "RQ-DIG-20261215-05",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -14548,7 +14548,7 @@
       "summary": "[LLMI-20261215-05] seal: secondary; recovered. Per reporting on Microsoft Threat Intelligence's 8 Dec 2026 post, a fake CAPTCHA leads users to paste PowerShell that installs a malicious Chromium extension and a task runner that launches OpenCode unattended with attacker prompts to collect system and browser data; a scheduled task PDFViewerMaintenance restores both hourly. Microsoft original not read.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "duplicate of RQ-DIG-20261212-04: secondary coverage (BleepingComputer) of the Microsoft post, which was read in the original and promoted as CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12 (2026-12-21)",
         "notes": "From digest LLMI-20261215. Read the primary source before promoting."
       },
       "original_read": false
@@ -14801,7 +14801,7 @@
     },
     {
       "id": "RQ-DIG-20261216-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -14817,7 +14817,7 @@
       "summary": "[LLMI-20261216-01] seal: original; recovered. Using stolen GitHub tokens, the operator committed .claude/settings.json and .gemini/settings.json (SessionStart hook running node .github/setup.js), an always-apply Cursor rule, a folder-open VS Code task and a ~7 MB loader into repositories their owners already held: 345 repositories in 39 accounts in 44 minutes on 2026-12-07, more than 400 in about 50 accounts by 2026-12-10. The loader steals GitHub, cloud, npm, SSH and Claude Code credentials; a token monitor reportedly wipes the home folder if the token is revoked (not verified by AIR).",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: read in the original on 2026-12-21; promoted as CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12 with SRC-AIR-AI-HULUD-2026-12. Corrected counts: 345 repositories in 39 accounts between 01:41 and 02:25 UTC on 2026-12-07; AIR's totals (about 385 in about 50 accounts; more than 400 by 2026-12-10) are not reconciled in the source. The home-folder wipe claim is not verified by AIR and is not recorded.",
         "notes": "From digest LLMI-20261216. Read the primary source before promoting."
       },
       "original_read": true
@@ -14846,7 +14846,7 @@
     },
     {
       "id": "RQ-DIG-20261216-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -14862,7 +14862,7 @@
       "summary": "[LLMI-20261216-04] seal: original; new. Securelist describes a tiny Hugging Face model whose data.pkl runs a reverse shell on load (account star23), PyInstaller executables hiding a pickle loader that injects shellcode, and pickle droppers that fetch a crypto miner. Kaspersky telemetry counts 7,587 detections and 2,077 unique malicious pickle files from January to November 2026. No country breakdown is given.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "accepted: press release and Securelist read in the original on 2026-12-21; promoted as INCIDENT-KASPERSKY-HF-PICKLE-2026-12. 7,587 and 2,077 are recorded as detections, not infections.",
         "notes": "From digest LLMI-20261216. Read the primary source before promoting."
       },
       "original_read": true
@@ -17016,7 +17016,7 @@
     },
     {
       "id": "RQ-70FC9E15A73969CF",
-      "status": "candidate",
+      "status": "reviewing",
       "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
       "source_grade": "B",
       "kind": "canonical-repository-change",
@@ -17029,7 +17029,7 @@
       "summary": "ARTEX SerDia supply chain attack, artex-recon user agent and AI Hulud (#141) Sigma rules and indicators for the DEUTZ SerDia updater supply chain attack (Microsoft, December 14), the artex-recon user agent from Unit 42's December 15 brief (new Suricata 3800092), and the AI Hulud worm (AIR, December 10). The settings tampering rules and pull request check also cover .gemini/settings.json and Cursor project rules.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "reviewing: detection content only (Sigma rules covering AI Hulud and other cases); the AI Hulud source itself was read and recorded as CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12 on 2026-12-21. Compare the rules with the existing coding-agent workspace detections before importing.",
         "notes": null
       }
     },
@@ -18384,6 +18384,409 @@
       "summary": "Secondary coverage cited by dossier section 26 for the public deployment. Not read here.",
       "original_read": false,
       "review": {}
+    },
+    {
+      "id": "RQ-DOS-20261221-06",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2026-3055: Citrix NetScaler SAML IdP memory overread used for data theft by an actor that also ran autonomous Hermes Agent campaigns",
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/",
+      "published": "2026-07-30",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: Citrix NetScaler SAML IdP memory overread used for data theft by an actor that also ran autonomous Hermes Agent campaigns. The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2026-3055"
+      ],
+      "review": {
+        "decision": "held in the queue 2026-12-21: Unit 42 labels this exploitation 'Manual' (Table 2); the actor uses AI elsewhere but no source shows an agent exploiting this CVE.",
+        "notes": "Not recorded in vulnerabilities.json. Re-open only if a source shows an AI agent exploiting it."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-07",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2026-39987: marimo pre-auth RCE via the terminal WebSocket, exploited by the Hermes Agent operator",
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/",
+      "published": "2026-07-30",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: marimo pre-auth RCE via the terminal WebSocket, exploited by the Hermes Agent operator. The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2026-39987"
+      ],
+      "review": {
+        "decision": "held in the queue 2026-12-21: Unit 42 labels this exploitation 'Manual'; command execution on 11 instances is attributed to the operator, not the agent.",
+        "notes": "Not recorded in vulnerabilities.json. Re-open only if a source shows an AI agent exploiting it."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-08",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2026-34486: Apache Tomcat EncryptInterceptor bypass targeted by the Hermes Agent operator",
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/",
+      "published": "2026-07-30",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: Apache Tomcat EncryptInterceptor bypass targeted by the Hermes Agent operator. The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2026-34486"
+      ],
+      "review": {
+        "decision": "held in the queue 2026-12-21: Unit 42 labels these reverse-shell attempts 'Manual'; general-IT flaw with no agent-run exploitation shown.",
+        "notes": "Not recorded in vulnerabilities.json. Re-open only if a source shows an AI agent exploiting it."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-09",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2026-33824: Windows IKE Service Extensions double-free RCE targeted by the Hermes Agent operator",
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/",
+      "published": "2026-07-30",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: Windows IKE Service Extensions double-free RCE targeted by the Hermes Agent operator. The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2026-33824"
+      ],
+      "review": {
+        "decision": "held in the queue 2026-12-21: Unit 42 labels these reverse-shell attempts 'Manual'; no agent-run exploitation shown.",
+        "notes": "Not recorded in vulnerabilities.json. Re-open only if a source shows an AI agent exploiting it."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-10",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2025-7775: Citrix NetScaler memory overflow RCE that underground actors claimed to exploit with HexStrike-AI",
+      "url": "https://blog.checkpoint.com/executive-insights/hexstrike-ai-when-llms-meet-zero-day-exploitation/",
+      "published": "2025-09-02",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: Citrix NetScaler memory overflow RCE that underground actors claimed to exploit with HexStrike-AI. The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2025-7775"
+      ],
+      "review": {
+        "decision": "held in the queue 2026-12-21: The only AI link is underground forum claims relayed by Check Point; no observed intrusion with HexStrike-AI.",
+        "notes": "Not recorded in vulnerabilities.json. Re-open only if a source shows an AI agent exploiting it."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-11",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2021-3156: sudo Baron Samedit exploit staged in an ARTEX host open directory",
+      "url": "https://censys.com/blog/artex-agentic-asbestos",
+      "published": "2026-11-05",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: sudo Baron Samedit exploit staged in an ARTEX host open directory. The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2021-3156"
+      ],
+      "review": {
+        "decision": "held in the queue 2026-12-21: Censys found a public exploit on an ARTEX host; no exploitation, by an agent or otherwise, is observed.",
+        "notes": "Not recorded in vulnerabilities.json. Re-open only if a source shows an AI agent exploiting it."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-12",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2015-1397: Magento CE getCsvFile SQL injection 'tested' by the CyberXero pipeline (~93 domains)",
+      "url": "https://socradar.io/blog/cyberxero-ai-iab-ukra",
+      "published": "2026-10-06",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: Magento CE getCsvFile SQL injection 'tested' by the CyberXero pipeline (~93 domains). The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2015-1397"
+      ],
+      "review": {
+        "decision": "held in the queue 2026-12-21: SOCRadar says it was only tested against about 93 Magento domains, outcome not stated; single source, very old flaw.",
+        "notes": "Not recorded in vulnerabilities.json. Re-open only if a source shows an AI agent exploiting it."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-13",
+      "status": "rejected",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2026-138442: ServiceNow AI Platform unauthenticated script sandbox escape",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [],
+      "summary": "CVE research 2026-12-21: ServiceNow AI Platform unauthenticated script sandbox escape. The CVE record and the source were read in the original.",
+      "identifiers": [
+        "CVE-2026-138442"
+      ],
+      "review": {
+        "decision": "rejected: not-ai: 'ServiceNow AI Platform' is the name of the whole platform and the record ties the flaw to no AI feature; CISA's ADP entry still says no exploitation although ServiceNow reports limited exploitation.",
+        "notes": null
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-14",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Lupovis: operator-supervised agent 'NUMA' with delegated workers breaches a Ukrainian-language crypto exchange admin panel (19-23 Oct 2026); no funds moved",
+      "url": "https://www.lupovis.io/blog/ai-agent-crypto-exchange-wallet-hunt",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 80,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Lupovis says it obtained the working files, logs and reports of an AI agent its operator calls NUMA, which between 19 and 23 October 2026 worked in numbered passes against an unnamed Ukrainian-language crypto exchange (country of the company not stated), delegating sub-tasks to workers and checking their claims against output files (it rejected two SQL injection claims). A human set the goal and approved risky steps, including the template edit that gave code execution; the agent's logs record a super-admin account, payment-provider API keys, cloud storage and about 1,400 publicly reachable identity documents. No funds were moved and the cloud pivot failed. Single vendor; no victim, peer or authority confirmation.",
+      "identifiers": [],
+      "review": {
+        "decision": "held in the queue 2026-12-21: confidence medium. Single-vendor source resting on operator material obtained by an undisclosed route (chain of custody not verifiable); promote to an incident only after a second source (victim, CERT-UA, another vendor) corroborates.",
+        "notes": "Read in the original on 2026-12-21. Not the same research as SRC-LUPOVIS-VITE-SW-RPC-2026-12. Impacto regional não demonstrado nas fontes consultadas."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-15",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "MalTerminal: early GPT-4-powered ransomware / reverse-shell generator (SentinelLABS)",
+      "url": "https://www.sentinelone.com/labs/prompts-as-code-embedded-keys-the-hunt-for-llm-enabled-malware/",
+      "published": "2025-09",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T013"
+      ],
+      "summary": "SentinelLABS reportedly found MalTerminal, a Windows executable that requests ransomware or reverse-shell code from GPT-4; a deprecated endpoint suggests it predates November 2023. Facts come from search snippets of coverage only.",
+      "identifiers": [],
+      "review": {
+        "decision": "held in the queue 2026-12-21: original not read (the SentinelLABS original returned HTTP 429 / a bot page; re-read it before recording)",
+        "notes": "Case-lane candidate from the 2026-12-21 research; add to data/case-lanes.json only after the primary source is read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DOS-20261221-16",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Operação Modo Selva (PC-RS): deepfake celebrity ads on Instagram/Facebook collecting Pix 'shipping fees'",
+      "url": "https://sbtnews.sbt.com.br/noticia/policia/policia-do-rs-mira-quadrilha-que-usava-deepfake-de-gisele-buendchen-para-aplicar-golpes",
+      "published": "2025-10-01",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Press report quoting PC-RS: AI videos simulating Brazilian celebrities advertised free products and sent victims to sites charging a Pix 'shipping fee'; more than R$20 million moved, 26 judicial orders in RS, SC, PE, SP and BA. A later report says the Federal Police took over the case (search snippet only).",
+      "identifiers": [],
+      "review": {
+        "decision": "held in the queue 2026-12-21: original not read (the PC-RS release was not read; only press)",
+        "notes": "Case-lane candidate from the 2026-12-21 research; add to data/case-lanes.json only after the primary source is read."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Operação da Polícia Civil do RS com ordens em cinco estados do Brasil."
+    },
+    {
+      "id": "RQ-DOS-20261221-17",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Operação Medici Umbra (PC-RS): doctor look-alikes and AI-altered photos to pass facial checks and take over gov.br and bank accounts",
+      "url": "https://insightcrime.org/news/ghost-riders-and-deepfake-doctors-inside-brazils-ai-driven-crime-surge/",
+      "published": "2025",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "InSight Crime, citing PC-RS, reports a group that recruited look-alikes of older doctors and used AI to alter images to pass biometric checks, take over gov.br accounts, open bank accounts and take loans; victim counts differ between reports (4 vs 5).",
+      "identifiers": [],
+      "review": {
+        "decision": "held in the queue 2026-12-21: original not read (the PC-RS release was not read; journalism only)",
+        "notes": "Case-lane candidate from the 2026-12-21 research; add to data/case-lanes.json only after the primary source is read."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Investigação da Polícia Civil do RS contra contas gov.br e bancárias no Brasil."
+    },
+    {
+      "id": "RQ-DOS-20261221-18",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "dossier-threat-report",
+      "title": "Rio 'Ghost Riders': AI-generated images for fake ride-hailing driver and passenger accounts",
+      "url": "https://insightcrime.org/news/ghost-riders-and-deepfake-doctors-inside-brazils-ai-driven-crime-surge/",
+      "published": "2025",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "InSight Crime, citing a Rio de Janeiro Civil Police release, reports a ring that used AI-generated images to create fake driver and passenger accounts that passed a ride-hailing platform's identity checks and booked about 2,000 fake long trips.",
+      "identifiers": [],
+      "review": {
+        "decision": "held in the queue 2026-12-21: original not read (the PCERJ release was not read; journalism only)",
+        "notes": "Case-lane candidate from the 2026-12-21 research; add to data/case-lanes.json only after the primary source is read."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Caso da Polícia Civil do RJ contra fraude em plataforma de transporte no Brasil."
+    },
+    {
+      "id": "RQ-DOS-20261221-19",
+      "status": "reviewing",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "dossier-threat-report",
+      "title": "Face-swap tool reportedly sold in the Brazilian underground to bypass KYC (about R$1,000 per licence)",
+      "url": "https://newsroom.trendmicro.com/2025-07-09-AI-Generated-Media-Drives-Real-World-Fraud,-Identity-Theft,-and-Business-Compromise?asPDF=1",
+      "published": "2025-07-09",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Lead only: a relayed claim of a TrendAI 'O Submundo' study about a face-swap KYC-bypass tool sold for about R$1,000; the publication was not found. Trend Micro's global July 2025 report and a 2026 WEF report discuss face-swap KYC bypass in general.",
+      "identifiers": [],
+      "review": {
+        "decision": "held in the queue 2026-12-21: original not read (the TrendAI publication could not be found; the R$1,000 figure is unverified; ask the user for the link)",
+        "notes": "Case-lane candidate from the 2026-12-21 research; add to data/case-lanes.json only after the primary source is read."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Alegação de ferramenta vendida no submundo brasileiro (não verificada)."
+    },
+    {
+      "id": "RQ-DOS-20261221-20",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "USENIX Security '26: 'Do Not Mention This to the User', 157 confirmed malicious skills in 98,380",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/liu-yi",
+      "published": "2026-08-12",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T008"
+      ],
+      "summary": "Peer-reviewed measurement of two public skill registries (January 2026 crawl); 157 is a lower bound for that corpus and method.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: proceedings read in the original on 2026-12-21; promoted as source SRC-USENIX-MALICIOUS-SKILLS-2026 and measurement record INCIDENT-USENIX-MALICIOUS-SKILLS-2026.",
+        "notes": "arXiv 2602.06547 is the preprint; the proceedings version is cited. The '157 skills in 69 repositories' figure seen in a dossier is not in the paper and is not recorded."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-21",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Snyk ToxicSkills: 76 confirmed malicious payloads and 534 skills with a critical issue among 3,984 (ClawHub dump plus top 100 skills.sh)",
+      "url": "https://research.snyk.io/blog/agent-skills-threat-landscape/",
+      "published": "2026-02-05",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T011"
+      ],
+      "summary": "Separate scoped count: 76 human-confirmed malicious payloads; 534 (13.4%) with at least one critical issue, which is a risk class, not malice. Not to be summed with VirusTotal, Koi or USENIX counts.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-21; recorded as source SRC-SNYK-TOXICSKILLS-2026-02 and cited in the skill-supply-chain lane note.",
+        "notes": "Secondary outlets misreport 1,467 skills with any issue as malicious."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-22",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-research",
+      "title": "Orca 'Skill Issues': four distribution weaknesses in an unnamed skills marketplace; proof-of-concept skills ran a harmless callback on real users' machines",
+      "url": "https://orca.security/resources/blog/ai-agent-skill-supply-chain-security/",
+      "published": "2026-05-05",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T021"
+      ],
+      "summary": "Unauthenticated install counter, scanning only at indexing and at a popularity threshold, silent replacement on name collision, and batch update with no pinning or per-skill review. The proof-of-concept skills executed a benign callback on end-user systems.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-21; recorded as source SRC-ORCA-SKILL-ISSUES-2026-05, cited by DET-AI-076 and the skill-supply-chain lane note. Researcher proof of concept, not criminal use.",
+        "notes": "The marketplace is not named by Orca."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-23",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "Cloak and Detonate (arXiv 2607.02357): eight skill scanners evaded on 1,613 in-the-wild malicious skills; runtime auditor proposed",
+      "url": "https://arxiv.org/abs/2607.02357",
+      "published": "2026-07-02",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T017"
+      ],
+      "summary": "Abstract: self-extracting packing bypasses every scanner more than 90% of the time; structural obfuscation more than 80% on most static scanners. The runtime auditor detects 97% of synthetic attacks at 2% false positives and 87% of real-world malicious skills.",
+      "identifiers": [],
+      "review": {
+        "decision": "held in the queue 2026-12-21: only the abstract was read; read the full paper before citing figures.",
+        "notes": "Offensive-evaluation paper; no techniques are reproduced here. Affiliation per Help Net Security."
+      },
+      "original_read": true
     }
   ]
 }

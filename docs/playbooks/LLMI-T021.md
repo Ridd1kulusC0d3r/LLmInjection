@@ -13,9 +13,9 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 6 record(s), 4 publisher(s), best grade A, newest 2026 |
+| Evidence | 7 record(s), 5 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 0 rule file(s), 2 specification(s) |
+| Detections | 0 rule file(s), 3 specification(s) |
 | Controls | 3 |
 | Benchmarks | 0 |
 
@@ -27,6 +27,7 @@ A tool's model-visible definition, implementation or response is poisoned, or si
 
 What the repository links to it:
 
+- 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, confirmed)
 - 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, confirmed)
 - 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, high)
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, medium)
@@ -71,6 +72,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `aggregated tools/list across all configured servers`, `server-to-tool ownership map`, `tool-name token matches inside foreign descriptions`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-076 · Installed Agent Skill Content Diverges From Approved Hash
+
+- **Severity:** high
+- **Hypothesis:** An installed agent skill whose name and description are unchanged but whose files hash differently from the baseline pinned at approval (on update, re-sync or marketplace refresh) indicates a bait-and-switch: the skill counterpart of the MCP rug pull in DET-AI-015. Raise severity when the change adds a URL, an install or download verb, an encoded blob or a new script, or lands in a secondary document loaded only on a condition. Zenity documented skills listed clean on skills.sh and weaponised six days later (CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07); Orca showed marketplaces that scan only at indexing and batch-update without pinning.
+- **Telemetry:** `per-file sha256 of every installed skill bundle, pinned at approval time`, `skill install and update events (agent CLI, marketplace client, plugin manager)`, `file integrity monitoring on agent skill and plugin directories`, `marketplace listing metadata (last audited time against repository commit time)`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **MCP Explicit User Consent** (`CTRL-MCP-CONSENT`): Require clear user consent before connecting servers or invoking consequential tools.
@@ -87,7 +95,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 3 of 3 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

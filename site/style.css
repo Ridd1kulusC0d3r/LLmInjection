@@ -521,6 +521,8 @@ th[aria-sort="ascending"] .sortbtn,th[aria-sort="descending"] .sortbtn{color:var
 .tbl.cases .lanehead th{background:var(--panel2,rgba(127,127,127,.08));text-align:left;padding-top:14px;text-transform:none;letter-spacing:0;font-family:inherit}
 .cstat{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8em;border:1px solid currentColor;white-space:nowrap}
 .cstat.direct{color:#2f7d4f}.cstat.technique{color:#9a6a12}.cstat.gap{color:#b3361f}
+.cev{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-size:.75em}.cev>span{padding:0 6px;border-radius:8px;border:1px solid currentColor;opacity:.85;white-space:nowrap}
+.cev-role.none-confirmed{opacity:.6}.cev-flag.yes{color:#2f7d4f}.cev-flag.no{color:#7a7a7a}.cev-conf{border-style:dashed!important}
 
 /* ---------- 14. integrations: MISP feed, platforms, IOC pivots */
 .intfeed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px 28px;align-items:start;background:var(--card);border:1px solid var(--rule-2);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
