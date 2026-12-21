@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 
-NEXUS_TYPES = {"state-sponsored", "state-aligned", "criminal", "hacktivist", "unattributed", "other"}
+NEXUS_TYPES = {"state-sponsored", "state-aligned", "state-benefiting", "criminal", "hacktivist", "unattributed", "other"}
 ATTR_CONF = {"low", "moderate", "high"}
 NO_REGIONAL = "Impacto regional não demonstrado nas fontes consultadas."
 CAVEAT_PT = ("A atribuição de origem é a avaliação dos fornecedores citados, não nossa. Este mapa não é um ranking de ameaça "
@@ -148,13 +148,14 @@ def analysis() -> dict:
         vx = {}
         for k in ("adversary", "capability", "infrastructure", "victim"):
             v = d.get(k) or {}
-            vx[k] = {"text": v.get("text", ""), "refs": [{"id": r, "name": label.get(r, r)} for r in v.get("refs", [])],
+            vx[k] = {"text": v.get("text", ""), "text_en": v.get("text_en", ""), "refs": [{"id": r, "name": label.get(r, r)} for r in v.get("refs", [])],
                      "evidence": [{"admiralty": IX.admiralty(e), "claim": e.get("claim", ""), **src(e["source"])} for e in v.get("evidence", [])]}
             if k == "victim" and v.get("regions"):
                 vx[k]["regions"] = v["regions"]  # codes (scripts/regions.py); the site localises them
         diamonds.append({"id": d["id"], "kind": d["kind"], "subject": d["subject"], "title": d["title"], "bluf": d.get("bluf", ""),
                          "rank": d.get("rank"), "hub": d.get("hub"), **vx, "socio_political": d.get("socio_political", ""),
-                         "technological": d.get("technological", ""), "judgments": d.get("judgments", []), "hunts": d.get("hunts", []),
+                         "technological": d.get("technological", ""),
+                         **{k + "_en": d.get(k + "_en", "") for k in ("title", "short", "bluf", "socio_political", "technological")}, "judgments": d.get("judgments", []), "hunts": d.get("hunts", []),
                          "detections": d.get("detections", []), "gaps": d.get("gaps", []), "svg": f"assets/reports/diamond-{d['id'].lower()}.svg",
                          "dossier": next((x["meta"]["slug"] for x in ds if x["meta"].get("diamond_id") == d["id"]), None)})
     tool_dm = [{"slug": x["meta"]["slug"], "name": x["meta"]["name"], "tier": x["meta"]["tier"], "diamond_id": x["meta"].get("diamond_id"),

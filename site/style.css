@@ -483,6 +483,10 @@ th[aria-sort="ascending"] .sortbtn,th[aria-sort="descending"] .sortbtn{color:var
 .mstack{flex:1;width:100%;display:flex;flex-direction:column-reverse;border-bottom:1px solid var(--ink)}
 .mstack i{display:block;width:100%;border-radius:3px 3px 0 0}
 .mcol b{font:600 12px var(--mono)}.mcol span{font:12px var(--mono);color:var(--ink-3)}
+/* the current, unfinished month (Trends, QA C-02): hatched and labelled, never compared */
+.mcol.partial .mstack i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.mcol.partial span{font-style:italic}
+.mcol.partial em{font:12px var(--mono);color:var(--ink-3);font-style:normal}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--mono);color:var(--ink-2);margin-top:8px}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .tchip{font:600 12px var(--mono);letter-spacing:.04em;text-decoration:none;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--pill);padding:1px 8px;white-space:nowrap}

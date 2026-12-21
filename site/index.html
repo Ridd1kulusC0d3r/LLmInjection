@@ -85,7 +85,7 @@
         <p class="sub"><span data-i18n="dash.sub">Computed from the graph and datasets on every build. Click anything with an underline to open its record.</span> <span data-i18n="dash.filter.hint">Click a bar or a segment to filter the Explorer by it.</span></p>
         <div class="dash three">
           <div class="dp"><h3 data-i18n="dash.coverage">Defensive coverage</h3><div id="dashCoverage"></div></div>
-          <div class="dp"><h3 data-i18n="dash.gaps">Priority gaps</h3><p class="note" data-i18n="dash.gaps.note">Techniques with linked evidence but no test or detection.</p><div id="dashGaps"></div></div>
+          <div class="dp"><h3 data-i18n="dash.gaps">Priority gaps</h3><p class="note" data-i18n="dash.gaps.note">Techniques used or demonstrated by a campaign or incident whose best detection is below N2 (the graph's coverage rule).</p><div id="dashGaps"></div></div>
           <div class="dp"><h3 data-i18n="dash.conf">Confidence across records</h3><div id="dashConf"></div></div>
         </div>
         <div class="dash two">
@@ -124,8 +124,10 @@
         <div class="eyebrow" data-i18n="land.eyebrow">Key metrics</div>
         <h2 data-i18n="land.title">What the numbers say</h2>
         <p class="sub" data-i18n="land.sub">Each figure keeps its original population and time window. Do not compare across rows.</p>
-        <div id="confLegend" class="legend"></div>
+        <div id="confLegend" class="legend" hidden></div>
+        <p class="note" data-i18n="land.cite.note">“Verified citation” means the cited page states the figure as written here. It does not mean the phenomenon is confirmed. Survey figures measure opinion, not attacks.</p>
         <div class="table-wrap" tabindex="0"><table id="metricTable" class="tbl"></table></div>
+        <div id="metricContext" style="margin-top:32px"></div>
         <div class="cols" style="margin-top:44px">
           <div><h2 data-i18n="land.sectors">Sector signals</h2><p class="sub" data-i18n="land.sectors.sub">Single-source figures from the cited reports.</p><div id="sectors"></div></div>
           <div><h2 data-i18n="land.leads">Open leads</h2><p class="sub" data-i18n="land.leads.sub">Claims held back until a primary source is attached.</p><div id="leads"></div></div>

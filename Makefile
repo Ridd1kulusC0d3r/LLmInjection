@@ -80,6 +80,8 @@ check: lint test validate audit sigma
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
+	python3 scripts/landscape.py --check
+	python3 scripts/build_trends.py --check
 	python3 scripts/export_stix.py --check
 	python3 scripts/build_wazuh.py --check
 	python3 scripts/assign_ids.py --check

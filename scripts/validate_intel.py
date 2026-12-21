@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import landscape as landscape_rules  # noqa: E402
 from maturity import derive_all as derive_maturity  # noqa: E402
 from tradecraft import (  # noqa: E402
     AI_ROLE_BASIS,
@@ -163,7 +164,7 @@ def check_tradecraft(datasets: dict, case_lanes: dict | None = None) -> list[str
             errors.append(f"{prefix}: nexus_country must be an ISO 3166-1 alpha-2 code or null")
         if kind not in NEXUS_TYPES:
             errors.append(f"{prefix}: nexus_type must be one of {', '.join(NEXUS_TYPES)}")
-        if kind in ("state-sponsored", "state-aligned") and country is None:
+        if kind in ("state-sponsored", "state-aligned", "state-benefiting") and country is None:
             errors.append(f"{prefix}: a {kind} actor needs a nexus_country")
         if kind == "unattributed" and country is not None:
             errors.append(f"{prefix}: an unattributed actor cannot have a nexus_country")
@@ -493,6 +494,8 @@ def validate():
             if not contributor.get("github") or not contributor.get("roles"):
                 errors.append(f"contributors[{i}]: github and roles are required")
 
+    if isinstance(landscape, dict):  # metric kind, AI scope, citation status and the computed as_of (QA C-01, C-09)
+        errors += landscape_rules.check(landscape, datasets.get("sources", []))
     if not isinstance(landscape, dict):
         errors.append("threat-landscape-2026: root must be a JSON object")
     else:

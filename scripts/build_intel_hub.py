@@ -128,7 +128,25 @@ def payload() -> dict:
         iocs = [{k: r[k] for k in ("indicator", "type", "context", "activity_window", "reported_by", "source_id")} for r in rows
                 if r["source_id"] in keep and (r["source_id"] not in match or match[r["source_id"]].search(r["context"]))]
         fams.append({**fam, "iocs": iocs, "records": linked_records(set(fam.get("tool_ids", [])))})
-    return {"meta": hub["meta"], "phases": PHASES, "families": fams}
+    return {"meta": {**hub["meta"], "curated_as_of": hub["meta"].get("as_of", ""), "as_of": computed_as_of(hub["meta"], fams)},
+            "phases": PHASES, "families": fams}
+
+
+def computed_as_of(meta: dict, fams: list[dict]) -> str:
+    """The hub's cut is the latest dated thing it shows, never past the repository cut in data/stats.json.
+
+    Before 2026-12-21 the date was hand-set and fell behind the IOC rows and records it already carried (QA C-10)."""
+    stats = ROOT / "data" / "stats.json"
+    cap = json.loads(stats.read_text(encoding="utf-8")).get("as_of", "") if stats.exists() else ""
+    dates = [str(meta.get("as_of", ""))]
+    last = {r["indicator"]: r.get("last_seen", "") for r in ioc_rows()}
+    for fam in fams:
+        dates += [last.get(i["indicator"], "") for i in fam["iocs"]]
+        dates += [r["date"] for r in fam["records"]]
+    dates = [d[:10] for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d)[:10])]
+    if cap:
+        dates = [d for d in dates if d <= cap[:10]]
+    return max(dates) if dates else str(meta.get("as_of", ""))
 
 
 def cell(s: str) -> str:

@@ -55,38 +55,31 @@ function md(text,base){
 
 /* ---------- reports: the landing and the report view live in reportview.js, loaded when the page opens */
 
-/* ---------- trends: what the evidence base shows month by month (reporting volume, not ground truth) */
-function evidenceMonths(){
-  const ev=state.graph.nodes.filter(n=>EVID.includes(n.type)).map(n=>({n,m:monthOf(n)})).filter(x=>x.m);
-  const last=ev.map(x=>x.m).sort().pop();if(!last)return{ev,months:[],last};
-  const [y,mo]=last.split("-").map(Number),months=[];
-  for(let k=11;k>=0;k--){const d=new Date(Date.UTC(y,mo-1-k,1));months.push(d.toISOString().slice(0,7))}
-  return{ev,months,last};
-}
-function windowCounts(items,keyFn,months){
-  const recent=new Set(months.slice(-3)),prior=new Set(months.slice(-6,-3)),c={};
-  items.forEach(x=>keyFn(x).forEach(k=>{c[k]=c[k]||{r:0,p:0};if(recent.has(x.m))c[k].r++;else if(prior.has(x.m))c[k].p++}));
-  return Object.entries(c).filter(([,v])=>v.r||v.p).sort((a,b)=>(b[1].r-b[1].p)-(a[1].r-a[1].p)||b[1].r-a[1].r);
+/* ---------- trends: what the evidence base shows month by month (reporting volume, not ground truth).
+   QA C-02: computed by scripts/build_trends.py (trends.json). Months are counted by event date, ingestion into this
+   repository is a separate series, and the current month is partial: hatched, labelled and kept out of the comparison,
+   which sets the last three complete months against the three before. */
+function trendChart(T,series,title){
+  const cols=["var(--seq-4)","var(--seq-2)","var(--seq-1)"],rows=T[series],m=T.meta;
+  const mx=Math.max(1,...T.event.concat(T.ingestion).map(p=>EVID.reduce((a,ty)=>a+(p[ty]||0),0)));
+  return`<div class="dp"><h3>${esc(title)}</h3><div class="mchart" role="img" aria-label="${esc(t("tr.chart.aria"))}">${rows.map(p=>{const tot=EVID.reduce((a,ty)=>a+(p[ty]||0),0);
+    return`<div class="mcol${p.partial?" partial":""}"${p.partial?` title="${esc(t("tr.partial",{d:m.days_covered,n:m.days_in_month}))}"`:""}><div class="mstack">${EVID.map((ty,i)=>p[ty]?`<i style="height:${(100*p[ty]/mx).toFixed(1)}%;background-color:${cols[i]}" title="${esc(typeLabel(ty))}: ${p[ty]}"></i>`:"").join("")}</div><b>${tot||""}</b><span>${esc(p.month.slice(2))}</span>${p.partial?`<em>${esc(t("tr.partial.short"))}</em>`:""}</div>`}).join("")}</div>
+    <div class="leg">${EVID.map((ty,i)=>`<span><i class="sw" style="background:${cols[i]}"></i>${esc(typeLabel(ty))}</span>`).join("")}</div></div>`;
 }
 function renderTrends(){
   const box=$("#trendsBody");if(!box)return;
-  const{ev,months}=evidenceMonths();
-  if(!months.length){box.innerHTML=`<p class="empty">${esc(t("common.nothing"))}</p>`;return}
-  const per=months.map(m=>({m,c:EVID.map(ty=>ev.filter(x=>x.m===m&&x.n.type===ty).length)})),mx=Math.max(1,...per.map(p=>p.c.reduce((a,b)=>a+b,0)));
-  const cols=["var(--seq-4)","var(--seq-2)","var(--seq-1)"];
-  const chart=`<div class="mchart" role="img" aria-label="${esc(t("tr.chart.aria"))}">${per.map(p=>`<div class="mcol"><div class="mstack">${p.c.map((v,i)=>v?`<i style="height:${(100*v/mx).toFixed(1)}%;background:${cols[i]}" title="${esc(typeLabel(EVID[i]))}: ${v}"></i>`:"").join("")}</div><b>${p.c.reduce((a,b)=>a+b,0)||""}</b><span>${esc(p.m.slice(2))}</span></div>`).join("")}</div><div class="leg">${EVID.map((ty,i)=>`<span><i class="sw" style="background:${cols[i]}"></i>${esc(typeLabel(ty))}</span>`).join("")}</div>`;
-  const techOf=x=>edgesOf(x.n.id).filter(e=>["uses","demonstrates"].includes(e.relationship)).map(e=>other(e,x.n.id)).filter(id=>id.startsWith("LLMI-T"));
-  const actorsOf=x=>edgesOf(x.n.id,"conducts").map(e=>nodeById(other(e,x.n.id))).filter(Boolean);
-  const roleOf=x=>[...new Set(actorsOf(x).flatMap(a=>a.data.ai_role||[]))];
-  const nexusOf=x=>[...new Set(actorsOf(x).map(a=>String(a.data.nexus||"").split(" (")[0].trim()).filter(Boolean))];
-  const row=(k,v,label)=>{const d=v.r-v.p;return`<tr><td>${label}</td><td class="num">${v.p}</td><td class="num"><b>${v.r}</b></td><td class="num"><span class="trend${d>0?" rising":""}">${d>0?"+":""}${d}</span></td></tr>`};
-  const table=(title,sub,rows,label)=>`<div class="dp"><h3>${esc(title)}</h3><p class="note">${esc(sub)}</p><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th></th><th class="num">${esc(t("tr.prior"))}</th><th class="num">${esc(t("tr.recent"))}</th><th class="num">Δ</th></tr></thead><tbody>${rows.slice(0,10).map(([k,v])=>row(k,v,label(k))).join("")||`<tr><td colspan="4">${esc(t("common.nothing"))}</td></tr>`}</tbody></table></div></div>`;
-  const win=t("tr.window",{a:months[6],b:months[8],c:months[9],d:months[11]});
+  const T=SP.trends;if(!T||!T.event?.length){box.innerHTML=`<p class="empty">${esc(t("an.none"))}</p>`;return}
+  const m=T.meta;
+  const row=v=>{const d=v.recent-v.prior;return`<tr><td>${v.label}</td><td class="num">${v.prior}</td><td class="num"><b>${v.recent}</b></td><td class="num"><span class="trend${d>0?" rising":""}">${d>0?"+":""}${d}</span></td><td class="num">${v.current}</td></tr>`};
+  const table=(title,sub,rows,label)=>`<div class="dp"><h3>${esc(title)}</h3><p class="note">${esc(sub)}</p><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th></th><th class="num">${esc(t("tr.prior"))}</th><th class="num">${esc(t("tr.recent"))}</th><th class="num">Δ</th><th class="num">${esc(t("tr.current",{m:m.current_month}))}</th></tr></thead><tbody>${rows.slice(0,10).map(v=>row({...v,label:label(v.key)})).join("")||`<tr><td colspan="5">${esc(t("common.nothing"))}</td></tr>`}</tbody></table></div></div>`;
+  const win=t("tr.window",{a:m.prior[0],b:m.prior[2],c:m.recent[0],d:m.recent[2]});
   const weekly=(SP.reports?.reports||[]).filter(r=>r.kind==="trends");
-  box.innerHTML=`<div class="dp"><h3>${esc(t("tr.volume"))}</h3>${chart}<p class="note" style="margin-top:10px">${esc(t("tr.bias"))}</p></div>
+  box.innerHTML=`${m.partial?`<p class="note warn">${esc(t("tr.partial.note",{m:m.current_month,d:m.days_covered,n:m.days_in_month}))}</p>`:""}
+    ${trendChart(T,"event",t("tr.volume.event"))}${trendChart(T,"ingestion",t("tr.volume.ingest"))}
+    <p class="note" style="margin-top:10px">${esc(t("tr.bias"))} ${esc(t("tr.series.note",{u:nf(m.undated_event)}))}</p>
     <p class="note" style="margin:18px 0 10px">${esc(win)}</p>
-    <div class="dash two">${table(t("tr.tech"),t("tr.tech.sub"),windowCounts(ev,techOf,months),k=>`${chipLink(k)} ${esc(nodeById(k)?.label||k)}`)}${table(t("tr.role"),t("tr.role.sub"),windowCounts(ev,roleOf,months),k=>esc(tOr("role."+k,k.replace(/-/g," "))))}</div>
-    <div class="dash two">${table(t("tr.nexus"),t("tr.nexus.sub"),windowCounts(ev,nexusOf,months),k=>esc(k))}<div class="dp"><h3>${esc(t("tr.weekly"))}</h3>${weekly.length?`<ul class="plain">${weekly.map(r=>`<li><a href="#tab=reports&report=${encodeURIComponent(r.path)}">${esc(r.title)}</a> <span class="id">${esc(r.date)}</span></li>`).join("")}</ul>`:`<p class="note">${esc(t("tr.weekly.none"))}</p>`}<p class="note" style="margin-top:10px"><a href="#tab=reports&report=${encodeURIComponent("reports/templates/tendencias-semana.md")}">${esc(t("tr.weekly.template"))}</a></p></div></div>`;
+    <div class="dash two">${table(t("tr.tech"),t("tr.tech.sub"),T.techniques,k=>`${chipLink(k)} ${esc(nodeById(k)?.label||k)}`)}${table(t("tr.role"),t("tr.role.sub"),T.roles,k=>esc(tOr("role."+k,k.replace(/-/g," "))))}</div>
+    <div class="dash two">${table(t("tr.nexus"),t("tr.nexus.sub"),T.nexus,k=>esc(k))}<div class="dp"><h3>${esc(t("tr.weekly"))}</h3>${weekly.length?`<ul class="plain">${weekly.map(r=>`<li><a href="#tab=reports&report=${encodeURIComponent(r.path)}">${esc(r.title)}</a> <span class="id">${esc(r.date)}</span></li>`).join("")}</ul>`:`<p class="note">${esc(t("tr.weekly.none"))}</p>`}<p class="note" style="margin-top:10px"><a href="#tab=reports&report=${encodeURIComponent("reports/templates/tendencias-semana.md")}">${esc(t("tr.weekly.template"))}</a></p></div></div>`;
 }
 
 /* ---------- TTPs: the technique catalogue with its external IDs and who is seen using it */

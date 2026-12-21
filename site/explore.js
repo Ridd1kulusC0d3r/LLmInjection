@@ -136,7 +136,7 @@ function renderRadar(){
 }
 
 /* ---------- PIRs, ACH, Diamond Model */
-function anHead(meta){return`<p class="note">${esc(meta?.method_pt||"")}</p>${ptOnly()}`}
+function anHead(meta){return`<p class="note">${esc(meta?.method_pt||"")}</p>${meta?._en?`<p class="note lang-note">${esc(t("dm.lang"))}</p>`:ptOnly()}`}
 function renderPirs(){
   const box=$("#pirBody"),A=EX.analysis;if(!box)return;if(!A){box.innerHTML=`<p class="empty">${esc(t("an.none"))}</p>`;return}
   const want=new URLSearchParams(location.hash.slice(1)).get("pir");
@@ -169,8 +169,23 @@ function renderAch(){
     ${(a.gaps||[]).length?`<p class="note"><b>${esc(t("dos.gaps"))}:</b> ${a.gaps.map(esc).join(" · ")}</p>`:""}</article>`}).join("");
   if(want)requestAnimationFrame(()=>document.getElementById(want)?.scrollIntoView({block:"start"}));
 }
+// QA F-04: the English UI reads the Diamond *_en fields; the Portuguese stays the record. Judgments, evidence claims,
+// diagrams and the per-tool table have no translation, and the es/ru/zh UIs show the Portuguese record: both marked lang="pt".
+function dmLocal(A){
+  if(!A||exLang()!=="en")return A;
+  const M=A.meta.diamonds,tx=(o,k)=>o[k+"_en"]||o[k];
+  return{...A,meta:{...A.meta,diamonds:{...M,method_pt:tx(M,"method"),caveat_pt:tx(M,"caveat"),_en:!!M.method_en}},
+    diamonds:A.diamonds.map(d=>({...d,...Object.fromEntries(["title","short","bluf","socio_political","technological"].map(k=>[k,tx(d,k)])),
+      ...Object.fromEntries(["adversary","capability","infrastructure","victim"].map(k=>[k,{...d[k],text:tx(d[k],"text")}]))}))};
+}
+function dmMarkLang(box){
+  const L=exLang();if(L==="pt")return;
+  const sel=L==="en"?".dmx>ul,.dmx details ul,.tbl tbody":".dmx h3,.dmx .bluf,.dv>p:first-of-type,.dmx>.note,.dmx>ul,.dmx details ul,.tbl tbody,.note.warn";
+  box.querySelectorAll(sel).forEach(e=>e.lang="pt");
+  if(L!=="en")box.querySelector(".note")?.setAttribute("lang","pt");
+}
 function renderDiamonds(){
-  const box=$("#dmBody"),A=EX.analysis;if(!box)return;if(!A){box.innerHTML=`<p class="empty">${esc(t("an.none"))}</p>`;return}
+  const box=$("#dmBody"),A=dmLocal(EX.analysis);if(!box)return;if(!A){box.innerHTML=`<p class="empty">${esc(t("an.none"))}</p>`;return}
   const want=new URLSearchParams(location.hash.slice(1)).get("dm");
   const regName=r=>/^[A-Z]{2}$/.test(r)?ccName(r):tOr("region."+r,r);
   const vert=(d,k)=>{const v=d[k];return`<div class="dv"><h4>${esc(t("dm."+k))}</h4><p>${esc(v.text||"–")}</p>${(v.regions||[]).length?`<p class="id">${esc(v.regions.map(regName).join(" · "))}</p>`:""}${v.refs.length?`<p class="chips">${v.refs.map(r=>nodeChip(r.id,r.name)).join("")}</p>`:""}${v.evidence.length?`<details><summary class="id">${esc(t("dm.evidence",{n:v.evidence.length}))}</summary><ul class="plain">${v.evidence.map(e=>`<li><b class="adm">${esc(e.admiralty)}</b> ${e.url?`<a class="out" href="${esc(e.url)}" rel="noopener">${esc(e.publisher||e.id)}</a>`:esc(e.id)} · ${esc(e.claim)}</li>`).join("")}</ul></details>`:""}</div>`};
@@ -181,6 +196,7 @@ function renderDiamonds(){
     ${(d.judgments||[]).length?`<ul>${d.judgments.map(j=>`<li>${esc(j.text)} <span class="id">${esc(j.likelihood)} · ${esc(t("dos.th.conf"))} ${esc(j.confidence)}</span></li>`).join("")}</ul>`:""}
     <p class="links">${d.dossier?`<a href="${esc(dosHref(d.dossier))}" data-nav>${esc(t("dm.dossier"))}</a>`:""}${nodeById(d.subject)?`<a href="#" data-id="${esc(d.subject)}">${esc(t("dos.where.graph"))}</a>`:""}</p></article>`).join("")+
     `<h3 class="sect">${esc(t("dm.tools",{n:nf(A.tool_diamonds.length)}))}</h3><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>${esc(t("pir.th.tool"))}</th>${["adversary","capability","infrastructure","victim"].map(k=>`<th>${esc(t("dm."+k))}</th>`).join("")}</tr></thead><tbody>${A.tool_diamonds.map(x=>`<tr><td><a href="${esc(dosHref(x.slug))}" data-nav><b>${esc(x.name)}</b></a><br><span class="id">${esc(t("dos.tier.n",{t:x.tier}))}</span></td>${["adversary","capability","infrastructure","victim"].map(k=>`<td>${esc((x[k]||"–").slice(0,160))}${(x[k]||"").length>160?"…":""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  dmMarkLang(box);
   if(want)requestAnimationFrame(()=>document.getElementById(want)?.scrollIntoView({block:"start"}));
 }
 
