@@ -160,7 +160,7 @@ def vulnerabilities(p: Pages) -> str:
              esc(x.get("ai_relation", "")), p.srcs(x.get("source_ids", []))] for x in v]
     return "\n".join([f"<h1>Vulnerabilidades ligadas a IA ({len(v)})</h1>",
                       "<p class='mut'>Relação: <code>ai-software</code> = falha em software de IA; <code>exploited-by-ai-agent</code> = explorada por agente; "
-                      "<code>ai-discovered</code> = encontrada por IA.</p>",
+                      "<code>ai-discovered</code> = encontrada por IA; <code>targets-ai-agents</code> = falha geral explorada por humanos cujo payload mira agentes de IA ou suas credenciais.</p>",
                       table(["Publicado", "Vulnerabilidade", "IDs", "Pacote", "Severidade", "Relação", "Fontes"], rows)])
 
 

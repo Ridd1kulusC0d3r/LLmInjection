@@ -237,7 +237,8 @@ KIND_PT = {"intrusion": "intrusão", "fraud": "fraude", "malware": "malware", "s
 SKIP_KINDS = {"atlas-exercise", "research-artifact", "research-framework", "defensive-research", "observed-research-case"}
 LEAK = re.compile(r"(?i)exfiltrat|stole|stolen|theft|leak|exposed|dump|records|personal data|credentials? (?:taken|stolen)|card")
 AGENT_TOOLS = {"TOOL-ARTEX", "TOOL-ANTIFOX", "TOOL-PENTAGI", "TOOL-CAIRN", "TOOL-CYBERSTRIKEAI", "TOOL-HEXSTRIKE-AI", "TOOL-STRIX", "TOOL-SCOPESENTRY"}
-REL_PT = {"ai-software": "software de IA", "ai-discovered": "encontrada por IA", "exploited-by-ai-agent": "usada por agente de IA"}
+REL_PT = {"ai-software": "software de IA", "ai-discovered": "encontrada por IA", "exploited-by-ai-agent": "usada por agente de IA",
+          "targets-ai-agents": "falha geral cujo payload mira agentes de IA"}
 
 
 def _data(name: str) -> list[dict]:

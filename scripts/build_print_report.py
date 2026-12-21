@@ -540,7 +540,7 @@ def build(out: Path, toc_pages: dict[str, int] | None = None) -> None:
     B.append(doc.opener("sappA", "A", "Apêndice A: linha do tempo de incidentes e vazamentos de 2026", f"Todos os incidentes e campanhas de 2026 nos datasets ({len(evs)} registros), sem exercícios e artefatos de pesquisa."))
     B.append(doc.render(ev_table(evs)))
     B.append(doc.opener("s14", "B", "Apêndice B: CVEs documentadas", "Todas as vulnerabilidades com CVE nos datasets, conferidas em NVD, GHSA ou aviso do fornecedor.", None))
-    rel_pt = {"ai-software": "software de IA", "ai-discovered": "encontrada por IA", "exploited-by-ai-agent": "usada por agente"}
+    rel_pt = {"ai-software": "software de IA", "ai-discovered": "encontrada por IA", "exploited-by-ai-agent": "usada por agente", "targets-ai-agents": "payload mira agentes de IA"}
     cves = sorted((v for v in vul if any(i.startswith("CVE-") for i in v["identifiers"])), key=lambda v: (v.get("kev_added", ""), v["published"]), reverse=True)
     B.append(doc.render("| CVE | Produto | Falha | Sev. | Corrigida em | KEV | Relação com IA |\n| --- | --- | --- | --- | --- | --- | --- |\n" + "\n".join(
         f"| {', '.join(i for i in v['identifiers'] if i.startswith('CVE-'))} | {brp._cell(v['package']) if hasattr(brp, '_cell') else v['package']} | {v['name'].replace('|', '/')} | {v.get('severity', '')} | {(', '.join(v.get('patched') or []) or '—').replace('|', '/')} | {v.get('kev_added', '')} | {rel_pt.get(v.get('ai_relation', 'ai-software'))} |" for v in cves)))
