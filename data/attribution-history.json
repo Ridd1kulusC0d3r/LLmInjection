@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "tlp": "CLEAR",
     "generated_by": "scripts/build_attribution_history.py",
     "tracked_fields": [
@@ -14,13 +14,75 @@
     "method_pt": "Mudanças de atribuição por ator, lidas do histórico git de data/actors.json (cada commit comparado com o anterior nos campos de atribuição; from nulo quando o registro ou o campo nasce) e dos parágrafos de docs/INTELLIGENCE-CHANGELOG.md que citam o ator com um termo de atribuição. Nada é inferido.",
     "method_en": "Attribution changes per actor from the git history of data/actors.json (each commit compared with the previous one on the attribution fields; from is null when the record or the field is born) and from changelog paragraphs that name the actor with an attribution term. Nothing is inferred.",
     "counts": {
-      "changes": 308,
-      "actors": 77,
-      "value_changes": 4,
+      "changes": 368,
+      "actors": 91,
+      "value_changes": 7,
       "changelog_entries": 7
     }
   },
   "changes": [
+    {
+      "actor": "ACTOR-APT15",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT15",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "CN",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT15",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "China",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT15",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-sponsored",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT15",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "VIXEN PANDA"
+      ],
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
     {
       "actor": "ACTOR-APT27",
       "date": "2026-11-09",
@@ -143,6 +205,25 @@
       "section": "Phase 3 data: IOC lifecycle, one STIX bundle, tool registry, regions, actor-incident links, BR/LATAM feeds, predictions, quality and product lines",
       "commit": "562ab6051bb2",
       "origin": "changelog"
+    },
+    {
+      "actor": "ACTOR-APT28",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": [
+        "FROZENLAKE"
+      ],
+      "to": [
+        "FROZENLAKE",
+        "Forest Blizzard",
+        "STRONTIUM",
+        "Fancy Bear"
+      ],
+      "reason": "WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
     },
     {
       "actor": "ACTOR-APT31",
@@ -336,6 +417,68 @@
       "basis": "No country nexus stated by Google Threat Intelligence Group.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT5",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT5",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "CN",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT5",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "China",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT5",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-sponsored",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-APT5",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "KEYHOLE PANDA"
+      ],
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     },
     {
@@ -560,6 +703,72 @@
       "origin": "git"
     },
     {
+      "actor": "ACTOR-CHARCOAL-TYPHOON",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "moderate",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CHARCOAL-TYPHOON",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "CN",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CHARCOAL-TYPHOON",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "China (report: Chinese state-affiliated)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CHARCOAL-TYPHOON",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-aligned",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CHARCOAL-TYPHOON",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "CHROMIUM",
+        "Aquatic Panda",
+        "ControlX",
+        "RedHotel",
+        "BRONZE UNIVERSITY"
+      ],
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
       "actor": "ACTOR-CL-CRI-1131",
       "date": "2026-11-10",
       "field": "nexus",
@@ -691,6 +900,71 @@
       "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CRIMSON-SANDSTORM",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "moderate",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CRIMSON-SANDSTORM",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "IR",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CRIMSON-SANDSTORM",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Iran (report: assessed to be connected to the IRGC)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CRIMSON-SANDSTORM",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-sponsored",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CRIMSON-SANDSTORM",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "CURIUM",
+        "Tortoiseshell",
+        "Imperial Kitten",
+        "Yellow Liderc"
+      ],
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     },
     {
@@ -1140,6 +1414,102 @@
       "origin": "git"
     },
     {
+      "actor": "ACTOR-GTG-14010",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "moderate",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-14010",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "CN",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-14010",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "China (report: PRC government-aligned; low-confidence assessment of a contractor for PRC state security)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-14010",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-aligned",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-14020",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "moderate",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-14020",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "CN",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-14020",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "China (report: China-based, PRC government-aligned intelligence operation)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-14020",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-aligned",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
       "actor": "ACTOR-GTG-14021",
       "date": "2026-11-10",
       "field": "nexus",
@@ -1469,10 +1839,10 @@
       "field": "nexus_type",
       "from": "state-aligned",
       "to": "state-benefiting",
-      "reason": "alteração ainda sem commit",
+      "reason": "Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English",
       "basis": "Vendor attribution (Anthropic, with sections contributed by Meta and OpenAI): Anthropic assesses with high confidence that a Moscow front company ran the operation; the link to the Russian state is its recruitment for the war, not a stated state sponsor. Single publisher, so moderate.",
       "source": "data/actors.json",
-      "commit": null,
+      "commit": "a612a31df3ec",
       "origin": "git"
     },
     {
@@ -1706,6 +2076,54 @@
       "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-34001",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "moderate",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-34001",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "IR",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-34001",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Iran (report: state-aligned actors within or on behalf of named state propaganda institutions)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-GTG-34001",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-aligned",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     },
     {
@@ -2181,6 +2599,42 @@
       "origin": "git"
     },
     {
+      "actor": "ACTOR-JIEYOU",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by Google Threat Intelligence Group; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-JIEYOU",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Unattributed Chinese-language phishing-as-a-service platform",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by Google Threat Intelligence Group; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-JIEYOU",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "criminal",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by Google Threat Intelligence Group; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
       "actor": "ACTOR-KIMSUKY",
       "date": "2026-09-30",
       "field": "nexus",
@@ -2226,6 +2680,22 @@
       "basis": "Vendor attribution (Genians Security Center): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-KIMSUKY",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": [],
+      "to": [
+        "Emerald Sleet",
+        "THALLIUM",
+        "Velvet Chollima"
+      ],
+      "reason": "WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     },
     {
@@ -2421,10 +2891,10 @@
       "field": "nexus_type",
       "from": "state-aligned",
       "to": "state-benefiting",
-      "reason": "alteração ainda sem commit",
+      "reason": "Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English",
       "basis": "Vendor attribution (Okta Threat Intelligence): 'likely' (55-80%) aligned with PRC interests, from targeting pattern and interest in applications used by Chinese users; clustered on Okta's own visibility, not tied to a named entity.",
       "source": "data/actors.json",
-      "commit": null,
+      "commit": "a612a31df3ec",
       "origin": "git"
     },
     {
@@ -2663,6 +3133,70 @@
       "origin": "git"
     },
     {
+      "actor": "ACTOR-SALMON-TYPHOON",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "moderate",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-SALMON-TYPHOON",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "CN",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-SALMON-TYPHOON",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "China (report: Chinese state-affiliated)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-SALMON-TYPHOON",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-aligned",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-SALMON-TYPHOON",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "SODIUM",
+        "APT4",
+        "Maverick Panda"
+      ],
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
       "actor": "ACTOR-SANDWORM-RELIC",
       "date": "2026-11-10",
       "field": "nexus",
@@ -2772,6 +3306,42 @@
       "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-SCOPECREEP",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by OpenAI; the report describes a Russian-speaking actor.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-SCOPECREEP",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Unattributed (report: Russian-speaking actor)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by OpenAI; the report describes a Russian-speaking actor.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-SCOPECREEP",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "unattributed",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by OpenAI; the report describes a Russian-speaking actor.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     },
     {
@@ -2904,6 +3474,90 @@
       "basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-2035",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-2035",
+      "date": "2026-12-22",
+      "field": "nexus_country",
+      "from": null,
+      "to": "IR",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-2035",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Iran (report: likely Iran-linked)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-2035",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "state-aligned",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-2139",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No single country nexus stated by Microsoft Digital Crimes Unit; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-2139",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Unattributed, financially motivated network (report: members located in several countries)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No single country nexus stated by Microsoft Digital Crimes Unit; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-2139",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "criminal",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No single country nexus stated by Microsoft Digital Crimes Unit; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     },
     {
@@ -3259,6 +3913,23 @@
       "basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-UNC1069",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": [
+        "MASAN"
+      ],
+      "to": [
+        "MASAN",
+        "MIDNIGHT NEPTUNE"
+      ],
+      "reason": "WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     },
     {
@@ -3720,6 +4391,56 @@
       "origin": "git"
     },
     {
+      "actor": "ACTOR-UTA0388",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by OpenAI; activity overlaps public reporting by Volexity and Proofpoint.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-UTA0388",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Unattributed (OpenAI notes hallmarks consistent with PRC intelligence requirements)",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by OpenAI; activity overlaps public reporting by Volexity and Proofpoint.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-UTA0388",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "unattributed",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by OpenAI; activity overlaps public reporting by Volexity and Proofpoint.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-UTA0388",
+      "date": "2026-12-22",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "UNK_DROPPITCH"
+      ],
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
       "actor": "ACTOR-VAPOR-PANDA",
       "date": "2026-11-10",
       "field": "nexus",
@@ -3765,6 +4486,42 @@
       "basis": "Vendor attribution (CrowdStrike Counter Adversary Operations): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-XANTHOROX",
+      "date": "2026-12-22",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by Google Threat Intelligence Group; TrendAI; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-XANTHOROX",
+      "date": "2026-12-22",
+      "field": "nexus",
+      "from": null,
+      "to": "Unattributed underground 'malicious AI' service",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by Google Threat Intelligence Group; TrendAI; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-XANTHOROX",
+      "date": "2026-12-22",
+      "field": "nexus_type",
+      "from": null,
+      "to": "criminal",
+      "reason": "registro criado: WIP panorama ingest",
+      "basis": "No country nexus stated by Google Threat Intelligence Group; TrendAI; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "29e6bd77c888",
       "origin": "git"
     }
   ]

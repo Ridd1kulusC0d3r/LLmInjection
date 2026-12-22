@@ -8,7 +8,8 @@
     "evidence_status": "observed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-ANTHROPIC-GTG1002"
+      "SRC-ANTHROPIC-GTG1002",
+      "SRC-MITRE-ATTACK-C0062"
     ]
   },
   {
@@ -394,7 +395,8 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-OWASP-AGENTIC-2026"
+      "SRC-OWASP-AGENTIC-2026",
+      "SRC-ARXIV-2609-13889"
     ]
   },
   {
@@ -406,7 +408,8 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-CYCLONEDX-MLBOM"
+      "SRC-CYCLONEDX-MLBOM",
+      "SRC-UNIT42-MODEL-NAMESPACE-REUSE-2025-09"
     ]
   },
   {
@@ -430,7 +433,8 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-CYCLONEDX-MLBOM"
+      "SRC-CYCLONEDX-MLBOM",
+      "SRC-USENIX-PACKAGE-HALLUCINATIONS-2025"
     ]
   },
   {
@@ -562,7 +566,8 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-CSA-AICM-11"
+      "SRC-CSA-AICM-11",
+      "SRC-LITELLM-ATTACK-CHAIN-2026-10"
     ]
   },
   {
@@ -1862,7 +1867,8 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-OWASP-AGENTIC-2026"
+      "SRC-OWASP-AGENTIC-2026",
+      "SRC-ARXIV-2609-28585"
     ]
   },
   {
@@ -1898,7 +1904,9 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-MITRE-ATLAS-2026-09"
+      "SRC-MITRE-ATLAS-2026-09",
+      "SRC-CENSYS-MCP-SERVERS-2026-05",
+      "SRC-TRENDAI-EXPOSED-MCP-UPDATE"
     ]
   },
   {
@@ -1982,7 +1990,9 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-CAMEL"
+      "SRC-CAMEL",
+      "SRC-ARXIV-2503-18813-CAMEL",
+      "SRC-ARXIV-2506-08837"
     ]
   },
   {
@@ -1994,7 +2004,9 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-CAMEL"
+      "SRC-CAMEL",
+      "SRC-ARXIV-2503-18813-CAMEL",
+      "SRC-ARXIV-2506-08837"
     ]
   },
   {
@@ -2042,7 +2054,10 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "evidence_sources": [
-      "SRC-AGENTDOJO"
+      "SRC-AGENTDOJO",
+      "SRC-ARXIV-2610-26595",
+      "SRC-AISI-BPJ-2026-02",
+      "SRC-ARXIV-2510-09023"
     ]
   },
   {
@@ -11477,6 +11492,1834 @@
     "confidence": "low",
     "evidence_sources": [
       "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1119",
+    "type": "relationship",
+    "source": "VULN-M365-COPILOT-CVE-2026-24299",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-24299",
+      "SRC-EMBRACETHERED-COPIRATE-365-2026-05"
+    ]
+  },
+  {
+    "id": "REL-1120",
+    "type": "relationship",
+    "source": "VULN-M365-COPILOT-CVE-2026-24299",
+    "relationship": "demonstrates",
+    "target": "LLMI-T020",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-24299",
+      "SRC-EMBRACETHERED-COPIRATE-365-2026-05"
+    ]
+  },
+  {
+    "id": "REL-1121",
+    "type": "relationship",
+    "source": "VULN-M365-COPILOT-CVE-2026-24299",
+    "relationship": "demonstrates",
+    "target": "LLMI-T009",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-24299",
+      "SRC-EMBRACETHERED-COPIRATE-365-2026-05"
+    ]
+  },
+  {
+    "id": "REL-1122",
+    "type": "relationship",
+    "source": "VULN-COPILOT-STUDIO-CVE-2026-21520",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-21520",
+      "SRC-CAPSULE-SHARELEAK-2026-04"
+    ]
+  },
+  {
+    "id": "REL-1123",
+    "type": "relationship",
+    "source": "VULN-COPILOT-STUDIO-CVE-2026-21520",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-21520",
+      "SRC-CAPSULE-SHARELEAK-2026-04"
+    ]
+  },
+  {
+    "id": "REL-1124",
+    "type": "relationship",
+    "source": "VULN-M365-COPILOT-CVE-2026-42824",
+    "relationship": "demonstrates",
+    "target": "LLMI-T023",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-42824",
+      "SRC-NVD-CVE-2026-42824"
+    ]
+  },
+  {
+    "id": "REL-1125",
+    "type": "relationship",
+    "source": "VULN-M365-COPILOT-CVE-2026-42824",
+    "relationship": "demonstrates",
+    "target": "LLMI-T020",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-42824",
+      "SRC-NVD-CVE-2026-42824"
+    ]
+  },
+  {
+    "id": "REL-1126",
+    "type": "relationship",
+    "source": "VULN-MICROSOFT-COPILOT-CVE-2026-24301",
+    "relationship": "demonstrates",
+    "target": "LLMI-T023",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-24301",
+      "SRC-NVD-CVE-2026-24301"
+    ]
+  },
+  {
+    "id": "REL-1127",
+    "type": "relationship",
+    "source": "VULN-MICROSOFT-COPILOT-CVE-2026-24301",
+    "relationship": "demonstrates",
+    "target": "LLMI-T009",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSRC-CVE-2026-24301",
+      "SRC-NVD-CVE-2026-24301"
+    ]
+  },
+  {
+    "id": "REL-1128",
+    "type": "relationship",
+    "source": "VULN-SERVICENOW-CVE-2025-12420",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-12420",
+      "SRC-APPOMNI-BODYSNATCHER-2026-01"
+    ]
+  },
+  {
+    "id": "REL-1129",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2025-49150",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-49150",
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ]
+  },
+  {
+    "id": "REL-1130",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2025-49150",
+    "relationship": "demonstrates",
+    "target": "LLMI-T004",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-49150",
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ]
+  },
+  {
+    "id": "REL-1131",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2025-54130",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-54130",
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ]
+  },
+  {
+    "id": "REL-1132",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2025-54130",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-54130",
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ]
+  },
+  {
+    "id": "REL-1133",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2026-26268",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-8PCM-8JPX-HV8R",
+      "SRC-NVD-CVE-2026-26268"
+    ]
+  },
+  {
+    "id": "REL-1134",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2026-26268",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-8PCM-8JPX-HV8R",
+      "SRC-NVD-CVE-2026-26268"
+    ]
+  },
+  {
+    "id": "REL-1135",
+    "type": "relationship",
+    "source": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12958",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-6V3R-4P5C-MRP5",
+      "SRC-NVD-CVE-2026-12958"
+    ]
+  },
+  {
+    "id": "REL-1136",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2026-48124",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-PC9J-3QC2-95WV",
+      "SRC-NVD-CVE-2026-48124"
+    ]
+  },
+  {
+    "id": "REL-1137",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2026-50548",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-3P48-7V9F-V5CW",
+      "SRC-NVD-CVE-2026-50548"
+    ]
+  },
+  {
+    "id": "REL-1138",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2026-50548",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-3P48-7V9F-V5CW",
+      "SRC-NVD-CVE-2026-50548"
+    ]
+  },
+  {
+    "id": "REL-1139",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2026-50549",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-3V8F-48VW-3MJX",
+      "SRC-NVD-CVE-2026-50549"
+    ]
+  },
+  {
+    "id": "REL-1140",
+    "type": "relationship",
+    "source": "VULN-CURSOR-CVE-2026-50549",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-3V8F-48VW-3MJX",
+      "SRC-NVD-CVE-2026-50549"
+    ]
+  },
+  {
+    "id": "REL-1141",
+    "type": "relationship",
+    "source": "VULN-GEMINI-CLI-CVE-2026-12537",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2026-12537",
+      "SRC-GHSA-WPQR-6V78-JR5G"
+    ]
+  },
+  {
+    "id": "REL-1142",
+    "type": "relationship",
+    "source": "VULN-CLAUDE-CODE-CVE-2026-54316",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-FG94-H982-F3MM",
+      "SRC-NVD-CVE-2026-54316"
+    ]
+  },
+  {
+    "id": "REL-1143",
+    "type": "relationship",
+    "source": "VULN-CLAUDE-CODE-CVE-2026-54316",
+    "relationship": "demonstrates",
+    "target": "LLMI-T004",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-FG94-H982-F3MM",
+      "SRC-NVD-CVE-2026-54316"
+    ]
+  },
+  {
+    "id": "REL-1144",
+    "type": "relationship",
+    "source": "VULN-MCP-SERVER-FILESYSTEM-CVE-2025-53109",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-53109",
+      "SRC-CYMULATE-ESCAPEROUTE-2025"
+    ]
+  },
+  {
+    "id": "REL-1145",
+    "type": "relationship",
+    "source": "VULN-MCP-SERVER-FILESYSTEM-CVE-2025-53110",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-53110",
+      "SRC-CYMULATE-ESCAPEROUTE-2025"
+    ]
+  },
+  {
+    "id": "REL-1146",
+    "type": "relationship",
+    "source": "VULN-AMAZON-Q-VSCODE-CVE-2025-8217",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-AWS-BULLETIN-AWS-2025-015",
+      "SRC-NVD-CVE-2025-8217"
+    ]
+  },
+  {
+    "id": "REL-1147",
+    "type": "relationship",
+    "source": "VULN-CODEX-CLI-CVE-2025-61260",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NVD-CVE-2025-61260",
+      "SRC-CHECKPOINT-CODEX-CLI-2025-12"
+    ]
+  },
+  {
+    "id": "REL-1148",
+    "type": "relationship",
+    "source": "VULN-CLINE-GHSA-9PPG-JX86-FQW7",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-9PPG-JX86-FQW7",
+      "SRC-ADNANTHEKHAN-CLINEJECTION-2026-02"
+    ]
+  },
+  {
+    "id": "REL-1149",
+    "type": "relationship",
+    "source": "INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01",
+    "relationship": "demonstrates",
+    "target": "LLMI-T023",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VARONIS-REPROMPT-2026-01"
+    ]
+  },
+  {
+    "id": "REL-1150",
+    "type": "relationship",
+    "source": "INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01",
+    "relationship": "demonstrates",
+    "target": "LLMI-T020",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VARONIS-REPROMPT-2026-01"
+    ]
+  },
+  {
+    "id": "REL-1151",
+    "type": "relationship",
+    "source": "INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NOMA-FORCEDLEAK-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1152",
+    "type": "relationship",
+    "source": "INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T020",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NOMA-FORCEDLEAK-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1153",
+    "type": "relationship",
+    "source": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-CAPSULE-PIPELEAK-2026-04"
+    ]
+  },
+  {
+    "id": "REL-1154",
+    "type": "relationship",
+    "source": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-CAPSULE-PIPELEAK-2026-04"
+    ]
+  },
+  {
+    "id": "REL-1155",
+    "type": "relationship",
+    "source": "INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-RADWARE-SHADOWLEAK-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1156",
+    "type": "relationship",
+    "source": "INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T004",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-RADWARE-SHADOWLEAK-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1157",
+    "type": "relationship",
+    "source": "INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-LEGIT-CAMOLEAK-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1158",
+    "type": "relationship",
+    "source": "INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T020",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-LEGIT-CAMOLEAK-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1159",
+    "type": "relationship",
+    "source": "INCIDENT-IDESASTER-AI-IDES-2025-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ]
+  },
+  {
+    "id": "REL-1160",
+    "type": "relationship",
+    "source": "INCIDENT-IDESASTER-AI-IDES-2025-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ]
+  },
+  {
+    "id": "REL-1161",
+    "type": "relationship",
+    "source": "INCIDENT-WIZ-GHOSTAPPROVAL-CODING-ASSISTANTS-2026-07",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-WIZ-GHOSTAPPROVAL-2026-07"
+    ]
+  },
+  {
+    "id": "REL-1162",
+    "type": "relationship",
+    "source": "INCIDENT-PILLAR-WEEK-OF-SANDBOX-ESCAPES-2026-07",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-PILLAR-WEEK-SANDBOX-ESCAPES-2026-07"
+    ]
+  },
+  {
+    "id": "REL-1163",
+    "type": "relationship",
+    "source": "INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NOVEE-BREAKING-AGENT-SANDBOXES-2026-09",
+      "SRC-NOVEE-GEMINI-CLI-PRETASK-RCE-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1164",
+    "type": "relationship",
+    "source": "INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-NOVEE-BREAKING-AGENT-SANDBOXES-2026-09",
+      "SRC-NOVEE-GEMINI-CLI-PRETASK-RCE-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1165",
+    "type": "relationship",
+    "source": "INCIDENT-ADVERSA-TRUSTFALL-2026-05",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ADVERSA-TRUSTFALL-2026-05"
+    ]
+  },
+  {
+    "id": "REL-1166",
+    "type": "relationship",
+    "source": "INCIDENT-ADVERSA-GUARDFALL-2026-06",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ADVERSA-GUARDFALL-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1167",
+    "type": "relationship",
+    "source": "INCIDENT-ADVERSA-GUARDFALL-2026-06",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ADVERSA-GUARDFALL-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1168",
+    "type": "relationship",
+    "source": "INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-TENET-AGENTJACKING-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1169",
+    "type": "relationship",
+    "source": "INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06",
+    "relationship": "demonstrates",
+    "target": "LLMI-T012",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-TENET-AGENTJACKING-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1170",
+    "type": "relationship",
+    "source": "INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-FOREVER-EMBRACE-2026-10"
+    ]
+  },
+  {
+    "id": "REL-1171",
+    "type": "relationship",
+    "source": "INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-TENABLE-GEMINI-TRIFECTA-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1172",
+    "type": "relationship",
+    "source": "INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T020",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-TENABLE-GEMINI-TRIFECTA-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1173",
+    "type": "relationship",
+    "source": "INCIDENT-TENABLE-HACKEDGPT-2025-11",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-TENABLE-HACKEDGPT-2025-11"
+    ]
+  },
+  {
+    "id": "REL-1174",
+    "type": "relationship",
+    "source": "INCIDENT-TENABLE-HACKEDGPT-2025-11",
+    "relationship": "demonstrates",
+    "target": "LLMI-T004",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-TENABLE-HACKEDGPT-2025-11"
+    ]
+  },
+  {
+    "id": "REL-1175",
+    "type": "relationship",
+    "source": "INCIDENT-PROMPTARMOR-SLACK-AI-2024-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-PROMPTARMOR-SLACK-AI-2024-08"
+    ]
+  },
+  {
+    "id": "REL-1176",
+    "type": "relationship",
+    "source": "INCIDENT-PROMPTARMOR-SLACK-AI-2024-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T004",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-PROMPTARMOR-SLACK-AI-2024-08"
+    ]
+  },
+  {
+    "id": "REL-1177",
+    "type": "relationship",
+    "source": "INCIDENT-PWN2OWN-BERLIN-2026-AI-CATEGORY",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-TRENDMICRO-PWN2OWN-BERLIN-GENAI-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1178",
+    "type": "relationship",
+    "source": "INCIDENT-CLINE-CLINEJECTION-NPM-2026-02",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ADNANTHEKHAN-CLINEJECTION-2026-02",
+      "SRC-GHSA-9PPG-JX86-FQW7"
+    ]
+  },
+  {
+    "id": "REL-1179",
+    "type": "relationship",
+    "source": "INCIDENT-CLINE-CLINEJECTION-NPM-2026-02",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ADNANTHEKHAN-CLINEJECTION-2026-02",
+      "SRC-GHSA-9PPG-JX86-FQW7"
+    ]
+  },
+  {
+    "id": "REL-1180",
+    "type": "relationship",
+    "source": "VULN-CLINE-GHSA-9PPG-JX86-FQW7",
+    "relationship": "observed-in",
+    "target": "INCIDENT-CLINE-CLINEJECTION-NPM-2026-02",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-GHSA-9PPG-JX86-FQW7",
+      "SRC-ADNANTHEKHAN-CLINEJECTION-2026-02"
+    ]
+  },
+  {
+    "id": "REL-1181",
+    "type": "relationship",
+    "source": "VULN-AMAZON-Q-VSCODE-CVE-2025-8217",
+    "relationship": "observed-in",
+    "target": "INCIDENT-ATLAS-CS0047",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-AWS-BULLETIN-AWS-2025-015",
+      "SRC-MITRE-ATLAS-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1182",
+    "type": "relationship",
+    "source": "VULN-LANGFLOW-CVE-2026-5027",
+    "relationship": "observed-in",
+    "target": "INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1183",
+    "type": "relationship",
+    "source": "VULN-LANGFLOW-CVE-2025-3248",
+    "relationship": "observed-in",
+    "target": "INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1184",
+    "type": "relationship",
+    "source": "VULN-LANGFLOW-CVE-2026-0769",
+    "relationship": "observed-in",
+    "target": "INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1185",
+    "type": "relationship",
+    "source": "VULN-LITELLM-CVE-2026-42271",
+    "relationship": "observed-in",
+    "target": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1186",
+    "type": "relationship",
+    "source": "VULN-STARLETTE-CVE-2026-48710",
+    "relationship": "observed-in",
+    "target": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1187",
+    "type": "relationship",
+    "source": "VULN-KESTRA-CVE-2026-49869",
+    "relationship": "observed-in",
+    "target": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1188",
+    "type": "relationship",
+    "source": "VULN-LITELLM-CVE-2026-59822",
+    "relationship": "observed-in",
+    "target": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-WIZ-AI-HONEYPOT-90D-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1189",
+    "type": "relationship",
+    "source": "VULN-LITELLM-CVE-2026-42271",
+    "relationship": "observed-in",
+    "target": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-WIZ-AI-HONEYPOT-90D-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1190",
+    "type": "relationship",
+    "source": "INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1191",
+    "type": "relationship",
+    "source": "INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1192",
+    "type": "relationship",
+    "source": "INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04",
+    "relationship": "demonstrates",
+    "target": "LLMI-T022",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1193",
+    "type": "relationship",
+    "source": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T016",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1194",
+    "type": "relationship",
+    "source": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1195",
+    "type": "relationship",
+    "source": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-WIZ-AI-HONEYPOT-90D-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1196",
+    "type": "relationship",
+    "source": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T016",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-WIZ-AI-HONEYPOT-90D-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1197",
+    "type": "relationship",
+    "source": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-WIZ-AI-HONEYPOT-90D-2026-08"
+    ]
+  },
+  {
+    "id": "REL-1198",
+    "type": "relationship",
+    "source": "VULN-OPENCLAW-CVE-2026-25253",
+    "relationship": "demonstrates",
+    "target": "LLMI-T023",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-CVEORG-CVE-2026-25253"
+    ]
+  },
+  {
+    "id": "REL-1199",
+    "type": "relationship",
+    "source": "VULN-KESTRA-CVE-2026-49869",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-CVEORG-CVE-2026-49869"
+    ]
+  },
+  {
+    "id": "REL-1200",
+    "type": "relationship",
+    "source": "VULN-OLLAMA-CVE-2026-7482",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-CVEORG-CVE-2026-7482"
+    ]
+  },
+  {
+    "id": "REL-1201",
+    "type": "relationship",
+    "source": "VULN-LANGFLOW-CVE-2026-105697",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1202",
+    "type": "relationship",
+    "source": "VULN-AGENT-ZERO-CVE-2026-30624",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1203",
+    "type": "relationship",
+    "source": "VULN-LANGBOT-CVE-2026-54449",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1204",
+    "type": "relationship",
+    "source": "VULN-FAY-CVE-2026-30618",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1205",
+    "type": "relationship",
+    "source": "VULN-JAAZ-CVE-2026-30616",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1206",
+    "type": "relationship",
+    "source": "VULN-LANGCHAIN-CHATCHAT-CVE-2026-30617",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1207",
+    "type": "relationship",
+    "source": "VULN-UPSONIC-CVE-2026-30625",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1208",
+    "type": "relationship",
+    "source": "VULN-FLOWISE-CVE-2026-40933",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1209",
+    "type": "relationship",
+    "source": "VULN-DOCSGPT-CVE-2026-26015",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1210",
+    "type": "relationship",
+    "source": "VULN-LIBRECHAT-CVE-2026-22252",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1211",
+    "type": "relationship",
+    "source": "VULN-WEKNORA-CVE-2026-22688",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1212",
+    "type": "relationship",
+    "source": "VULN-GPT-RESEARCHER-CVE-2025-65720",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OX-MCP-STDIO"
+    ]
+  },
+  {
+    "id": "REL-1213",
+    "type": "relationship",
+    "source": "VULN-LITELLM-MALWARE-1-107-0",
+    "relationship": "observed-in",
+    "target": "INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-LITELLM-INCIDENT-2026-10",
+      "SRC-LITELLM-ATTACK-CHAIN-2026-10",
+      "SRC-OSV-MAL-2026-2144"
+    ]
+  },
+  {
+    "id": "REL-1214",
+    "type": "relationship",
+    "source": "VULN-LITELLM-MALWARE-1-107-0",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-LITELLM-INCIDENT-2026-10",
+      "SRC-LITELLM-ATTACK-CHAIN-2026-10",
+      "SRC-OSV-MAL-2026-2144"
+    ]
+  },
+  {
+    "id": "REL-1215",
+    "type": "relationship",
+    "source": "INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-LITELLM-INCIDENT-2026-10",
+      "SRC-LITELLM-ATTACK-CHAIN-2026-10",
+      "SRC-OSV-MAL-2026-2144"
+    ]
+  },
+  {
+    "id": "REL-1216",
+    "type": "relationship",
+    "source": "INCIDENT-NULLIFAI-HF-PICKLE-MODELS-2025-02",
+    "relationship": "demonstrates",
+    "target": "LLMI-T010",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-RL-NULLIFAI-2025-02"
+    ]
+  },
+  {
+    "id": "REL-1217",
+    "type": "relationship",
+    "source": "INCIDENT-UNIT42-MODEL-NAMESPACE-REUSE-2025-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T010",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-UNIT42-MODEL-NAMESPACE-REUSE-2025-09"
+    ]
+  },
+  {
+    "id": "REL-1218",
+    "type": "relationship",
+    "source": "INCIDENT-ANTHROPIC-DISTILLATION-PRC-LABS-2026",
+    "relationship": "demonstrates",
+    "target": "LLMI-T019",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09",
+      "SRC-CISA-AA26-251A"
+    ]
+  },
+  {
+    "id": "REL-1219",
+    "type": "relationship",
+    "source": "INCIDENT-PROMPTSPY-ANDROID-GENAI-2026-02",
+    "relationship": "demonstrates",
+    "target": "LLMI-T013",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ESET-PROMPTSPY-2026-02"
+    ]
+  },
+  {
+    "id": "REL-1220",
+    "type": "relationship",
+    "source": "INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-UNIT42-WEB-IDPI-2026-03"
+    ]
+  },
+  {
+    "id": "REL-1221",
+    "type": "relationship",
+    "source": "CAMPAIGN-PURPLEDELTA-AI-PERSONAS",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-RF-PURPLEDELTA-2025-11"
+    ]
+  },
+  {
+    "id": "REL-1222",
+    "type": "relationship",
+    "source": "ACTOR-JASPER-SLEET",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-PURPLEDELTA-AI-PERSONAS",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-RF-PURPLEDELTA-2025-11"
+    ]
+  },
+  {
+    "id": "REL-1223",
+    "type": "relationship",
+    "source": "ACTOR-FAMOUS-CHOLLIMA",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-PURPLEDELTA-AI-PERSONAS",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-RF-PURPLEDELTA-2025-11"
+    ]
+  },
+  {
+    "id": "REL-1224",
+    "type": "relationship",
+    "source": "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+    "relationship": "uses",
+    "target": "LLMI-T028",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1225",
+    "type": "relationship",
+    "source": "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1226",
+    "type": "relationship",
+    "source": "ACTOR-APT5",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1227",
+    "type": "relationship",
+    "source": "ACTOR-APT15",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1228",
+    "type": "relationship",
+    "source": "CAMPAIGN-OPENAI-SCOPECREEP-2025",
+    "relationship": "uses",
+    "target": "LLMI-T028",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1229",
+    "type": "relationship",
+    "source": "ACTOR-SCOPECREEP",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-OPENAI-SCOPECREEP-2025",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1230",
+    "type": "relationship",
+    "source": "CAMPAIGN-OPENAI-STORM-2035-2025",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1231",
+    "type": "relationship",
+    "source": "ACTOR-STORM-2035",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-OPENAI-STORM-2035-2025",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1232",
+    "type": "relationship",
+    "source": "CAMPAIGN-GTG-14010",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1233",
+    "type": "relationship",
+    "source": "ACTOR-GTG-14010",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-GTG-14010",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1234",
+    "type": "relationship",
+    "source": "CAMPAIGN-GTG-14020",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1235",
+    "type": "relationship",
+    "source": "ACTOR-GTG-14020",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-GTG-14020",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1236",
+    "type": "relationship",
+    "source": "CAMPAIGN-GTG-34001",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1237",
+    "type": "relationship",
+    "source": "ACTOR-GTG-34001",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-GTG-34001",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "REL-1238",
+    "type": "relationship",
+    "source": "CAMPAIGN-JIEYOU-PHAAS-LLM-ASSISTANT",
+    "relationship": "uses",
+    "target": "LLMI-T028",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1239",
+    "type": "relationship",
+    "source": "ACTOR-JIEYOU",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-JIEYOU-PHAAS-LLM-ASSISTANT",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1240",
+    "type": "relationship",
+    "source": "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1241",
+    "type": "relationship",
+    "source": "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
+    "relationship": "uses",
+    "target": "LLMI-T028",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1242",
+    "type": "relationship",
+    "source": "ACTOR-CRIMSON-SANDSTORM",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1243",
+    "type": "relationship",
+    "source": "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
+    "relationship": "uses",
+    "target": "LLMI-T028",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1244",
+    "type": "relationship",
+    "source": "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1245",
+    "type": "relationship",
+    "source": "ACTOR-CHARCOAL-TYPHOON",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1246",
+    "type": "relationship",
+    "source": "CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023",
+    "relationship": "uses",
+    "target": "LLMI-T014",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1247",
+    "type": "relationship",
+    "source": "ACTOR-SALMON-TYPHOON",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "REL-1248",
+    "type": "relationship",
+    "source": "ACTOR-STORM-2139",
+    "relationship": "conducts",
+    "target": "INCIDENT-ATLAS-CS0057",
+    "evidence_status": "reported",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-MSFT-STORM-2139-2025-02"
+    ]
+  },
+  {
+    "id": "REL-1249",
+    "type": "relationship",
+    "source": "ACTOR-UTA0388",
+    "relationship": "conducts",
+    "target": "CAMPAIGN-OPENAI-PHISH-AND-SCRIPTS-2025",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-OPENAI-DISRUPTING-2025-10"
+    ]
+  },
+  {
+    "id": "REL-1250",
+    "type": "relationship",
+    "source": "LLMI-T002",
+    "relationship": "mitigated-by",
+    "target": "CTRL-MODEL-ROBUSTNESS-EVAL",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ARXIV-2603-15714",
+      "SRC-NIST-CAISI-AGENT-RED-TEAMING-2026-03",
+      "SRC-ARXIV-2510-09023",
+      "SRC-GRAYSWAN-PI-TRACKER"
+    ]
+  },
+  {
+    "id": "REL-1251",
+    "type": "relationship",
+    "source": "LLMI-T002",
+    "relationship": "mitigated-by",
+    "target": "CTRL-HUMAN-CHECKPOINT",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-META-AGENTS-RULE-OF-TWO-2025-10",
+      "SRC-WILLISON-LETHAL-TRIFECTA-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1252",
+    "type": "relationship",
+    "source": "LLMI-T002",
+    "relationship": "mitigated-by",
+    "target": "CTRL-EGRESS-POLICY",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-META-AGENTS-RULE-OF-TWO-2025-10",
+      "SRC-WILLISON-LETHAL-TRIFECTA-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1253",
+    "type": "relationship",
+    "source": "LLMI-T002",
+    "relationship": "mitigated-by",
+    "target": "CTRL-TOOL-ALLOWLIST",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-META-AGENTS-RULE-OF-TWO-2025-10",
+      "SRC-WILLISON-LETHAL-TRIFECTA-2025-06"
+    ]
+  },
+  {
+    "id": "REL-1254",
+    "type": "relationship",
+    "source": "LLMI-T002",
+    "relationship": "mitigated-by",
+    "target": "CTRL-IO-GUARDRAIL",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-OPENAI-ATLAS-PI-HARDENING-2025-12",
+      "SRC-ANTHROPIC-BROWSER-PI-MITIGATION-2025-11"
+    ]
+  },
+  {
+    "id": "REL-1255",
+    "type": "relationship",
+    "source": "LLMI-T003",
+    "relationship": "mitigated-by",
+    "target": "CTRL-AGENT-TELEMETRY",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-AISI-BPJ-2026-02"
+    ]
+  },
+  {
+    "id": "REL-1256",
+    "type": "relationship",
+    "source": "LLMI-T026",
+    "relationship": "mitigated-by",
+    "target": "CTRL-CONTEXTUAL-AUTHZ",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-UNIT42-AGENT-SESSION-SMUGGLING-2025-10"
+    ]
+  },
+  {
+    "id": "REL-1257",
+    "type": "relationship",
+    "source": "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
+    "relationship": "uses-tool",
+    "target": "TOOL-CAIRN",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1258",
+    "type": "relationship",
+    "source": "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1259",
+    "type": "relationship",
+    "source": "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
+    "relationship": "demonstrates",
+    "target": "LLMI-T016",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1260",
+    "type": "relationship",
+    "source": "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06",
+    "relationship": "demonstrates",
+    "target": "LLMI-T025",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ARXIV-2506-02456-VPI-BENCH"
+    ]
+  },
+  {
+    "id": "REL-1261",
+    "type": "relationship",
+    "source": "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ARXIV-2506-02456-VPI-BENCH"
+    ]
+  },
+  {
+    "id": "REL-1262",
+    "type": "relationship",
+    "source": "INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES",
+    "relationship": "demonstrates",
+    "target": "LLMI-T014",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SSPGO-OPERACAO-MAQUINA-DE-FRAUDES-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1263",
+    "type": "relationship",
+    "source": "VULN-ASPNET-CVE-2026-142748",
+    "relationship": "observed-in",
+    "target": "INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
+      "SRC-MSRC-CVE-2026-142748"
+    ]
+  },
+  {
+    "id": "REL-1264",
+    "type": "relationship",
+    "source": "VULN-ASPNET-CVE-2026-142748",
+    "relationship": "observed-in",
+    "target": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1265",
+    "type": "relationship",
+    "source": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+    "relationship": "uses-tool",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+      "SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1266",
+    "type": "relationship",
+    "source": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
     ]
   }
 ]

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 2 record(s), 2 publisher(s), best grade A, newest 2026 |
+| Evidence | 3 record(s), 5 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -27,6 +27,7 @@ Coordinated high-volume prompting to extract a proprietary model's behaviour or 
 
 What the repository links to it:
 
+- 2026 · [Industrial-scale distillation of US frontier models by PRC-based AI companies (Anthropic GTG-16001 to GTG-16012; NSA/CISA/FBI AA26-251A)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-DISTILLATION-PRC-LABS-2026) (model-extraction, high)
 - 2026-02-23 · [Model Distillation Campaigns Targeting Anthropic Claude (AML.CS0056)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0056) (atlas-incident, moderate)
 - 2026 · [Model distillation campaigns against Google models](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-DISTILLATION) (model-extraction, moderate)
 

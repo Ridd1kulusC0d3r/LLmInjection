@@ -2699,7 +2699,7 @@
     },
     {
       "id": "RQ-DIG-20261213-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -2717,8 +2717,8 @@
         "CVE-2026-142748"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261213. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-22 (en-us URL); added as SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12 to VULN-ASPNET-CVE-2026-142748 and INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12",
+        "notes": "From digest LLMI-20261213. The ARTEX statement is the 2026-12-10 15:36 UTC update; the 2026-12-11 update adds that several campaigns carry ARTEX artefacts."
       },
       "original_read": true
     },
@@ -6524,7 +6524,7 @@
     },
     {
       "id": "RQ-DIG-20261220-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-regulation",
@@ -6541,10 +6541,10 @@
         "PL 2338/2023"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261220. Read the primary source before promoting."
+        "decision": "accepted: primary read 2026-12-22 (Câmara ficha and open-data vote); law-firm analysis kept as secondary",
+        "notes": "Câmara open data, votação 2665839-7: urgência REQ 4689/2026 aprovada em 16/12/2026, Sim 298, Não 154, Abstenção 2 (resolves 298-154 vs 298-145: 145 appears only in a Valor Econômico headline relayed by brapi.dev). Relator presented PRLP 1 and 2 on 16/12; merit not appreciated in the sessions of 16, 17, 18 and 21/12/2026. Promoted as REGULATION-BR-PL-2338-2023 with SRC-CAMARA-PL2338-TRAMITACAO, SRC-CAMARA-VOTACAO-REQ4689-2026, SRC-SENADO-PL2338, SRC-MACHADOMEYER-PL-IA-2026-12, SRC-TELETIME-PL-IA-2026-12."
       },
-      "original_read": false,
+      "original_read": true,
       "brazil_latam_reason": "Brazilian federal AI bill; ANPD and the Chamber of Deputies are Brazilian bodies."
     },
     {
@@ -7078,7 +7078,7 @@
     },
     {
       "id": "RQ-DIG-20261203-01",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-incident",
@@ -7095,9 +7095,10 @@
       "summary": "Press (Benzinga, Crypto Briefing, Brazilian portals) reports that Perplexity blocked a two-week autonomous attack aimed at Amazon Bedrock credentials, about 48,000 requests in 13 minutes, traced it to the operator's server, found two other targeted companies and linked it to Cairn; no internal service or customer data affected. Perplexity's own post was not found by search on 2026-12-03 and Benzinga blocked the fetch.",
       "identifiers": [],
       "review": {
-        "decision": "not promoted: original not found",
-        "notes": "Promote to an incident with TOOL-CAIRN if Perplexity's own write-up is found."
-      }
+        "decision": "accepted: primary read",
+        "notes": "Perplexity's own post read 2026-12-22 (SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12); promoted as INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11 with uses-tool TOOL-CAIRN."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261206-03",
@@ -7724,7 +7725,7 @@
     },
     {
       "id": "RQ-DIG-20261120-72",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-research",
@@ -7739,8 +7740,8 @@
       "summary": "[LLMI-20261120-72] seal: secondary; backfill. Source #110 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Injeção de prompt, type Nota de pesquisa. Consulted as: Resumo de busca. Cited in report sections 5. Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Primary (Tenet Threat Labs) read 2026-12-22; promoted as INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06."
       }
     },
     {
@@ -8773,7 +8774,7 @@
     },
     {
       "id": "RQ-DIG-20261120-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-landscape",
@@ -8786,8 +8787,8 @@
       "summary": "[LLMI-20261120-08] seal: original; backfill. Source #1 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Panorama e cronologias, type Agregador. Consulted as: Lida na íntegra. Cited in report sections 1, 3, 5, 6, 11. Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
+        "decision": "accepted as aggregator source SRC-GH-AWESOME-AI-AGENT-ATTACKS (reliability D)",
+        "notes": "Repo page read 2026-12-22; entry count and per-entry sourcing not verifiable from the landing page. Use as an index only."
       }
     },
     {
@@ -9482,7 +9483,7 @@
     },
     {
       "id": "RQ-DIG-20261120-71",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-research",
@@ -9497,13 +9498,13 @@
       "summary": "[LLMI-20261120-71] seal: secondary; backfill. Source #109 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Injeção de prompt, type Imprensa especializada. Consulted as: Resumo de busca. Cited in report sections 5, 7. Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Primary (Tenet Threat Labs) read 2026-12-22; promoted as INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06."
       }
     },
     {
       "id": "RQ-DIG-20261120-73",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-research",
@@ -9518,8 +9519,8 @@
       "summary": "[LLMI-20261120-73] seal: secondary; backfill. Source #111 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Injeção de prompt, type Imprensa especializada. Consulted as: Resumo de busca. Cited in report sections 10. Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Primary (Tenet Threat Labs) read 2026-12-22; promoted as INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06."
       }
     },
     {
@@ -10421,7 +10422,7 @@
     },
     {
       "id": "RQ-DIG-20261204-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -10437,9 +10438,10 @@
       "summary": "[LLMI-20261204-04] seal: secondary; new. Per BleepingComputer, Perplexity reported that an operator running the open-source Cairn agent framework targeted it from late October for about two weeks, with SSRF against AWS metadata and internal systems, storage and endpoint enumeration, up to ~48,000 requests in 13 minutes, 40+ disposable-email accounts and ~290 proxy IPs, aiming at credentials for two Amazon Bedrock models. Perplexity says controls blocked access; an exposed attacker server suggested breaches at two other unnamed companies (notified 4 Nov). Perplexity's original report was not read.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261204. Read the primary source before promoting."
-      }
+        "decision": "accepted: primary read",
+        "notes": "Perplexity's original read 2026-12-22; see INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261210-01",
@@ -11458,7 +11460,7 @@
     },
     {
       "id": "RQ-DIG-20261121-33",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-research",
@@ -11473,8 +11475,8 @@
       "summary": "[LLMI-20261121-33] seal: secondary; retrospective. Per the Adversa AI November 2026 roundup, forever.security found embedded browsers in five AI assistants that violate a core browser security rule, exposing a path to developer secrets; Cursor and Copilot are reported fixed, Codex and VS Code unpatched, and no fix stated for Claude Desktop. Original not read in this run.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261121. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Primary read 2026-12-22 (forever.security non-technical overview); promoted as INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10 with SRC-FOREVER-EMBRACE-2026-10."
       }
     },
     {
@@ -11789,7 +11791,7 @@
     },
     {
       "id": "RQ-DIG-20261216-16",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-threat-report",
@@ -11805,10 +11807,10 @@
       "summary": "[LLMI-20261216-16] seal: secondary; recovered. Silent Push reportedly tracks the infrastructure of a Cairn-driven operator that spent two weeks trying to steal Amazon Bedrock credentials from Perplexity, which blocked every attempt. Read only via the ai-threat.watch aggregator; original not read.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261216. Read the primary source before promoting."
+        "decision": "accepted: source registered as SRC-SILENTPUSH-CAIRN-CREDENTIAL-CAMPAIGN-2026-12",
+        "notes": "Silent Push original read 2026-12-22: restates Perplexity's facts; independent additions are MX/passive-DNS history of the disposable-mail domains and an exposed Cairn console seen 11 Dec. Internal inconsistencies (recon IP dated 1-12 Nov 'inside' a window ending 8 Nov; 'context only' IPs in recommended actions) noted; cited only as secondary on the incident."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261216-12",
@@ -20246,7 +20248,7 @@
     },
     {
       "id": "RQ-AOF-20261221-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
@@ -20261,10 +20263,10 @@
       "summary": "OPSWAT (2026-12-18) figure; primary not read.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "accepted: primary read",
+        "notes": "The 48,000-requests-in-13-minutes figure is confirmed in Perplexity's own post (2 Nov peak, ~28,000 guessed routes); see INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AOF-20261221-08",
@@ -20925,6 +20927,2419 @@
       "review": {
         "decision": null,
         "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "source-candidate",
+      "title": "Cato CTRL: DuneSlide, two critical Cursor sandbox-escape RCEs (CVE-2026-50548, CVE-2026-50549)",
+      "url": "https://www.catonetworks.com/blog/duneslide-two-critical-rce-vulnerabilities",
+      "published": "2026-07-01",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Researcher primary for DuneSlide. Blocked by a bot-protection page on 2026-12-22, so it was not read. The two CVEs are already promoted from Cursor's own advisories (VULN-CURSOR-CVE-2026-50548, VULN-CURSOR-CVE-2026-50549), which credit Cato AI Labs; read this post to settle the GhostApproval/DuneSlide attribution of CVE-2026-50549.",
+      "identifiers": [
+        "CVE-2026-50548",
+        "CVE-2026-50549"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "CSA Labs: Comment and Control, when a GitHub issue steals CI secrets (August 2026 note)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-agent-ci-prompt-injection-202608/",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo cites it for Comment and Control, GuardFall and Agentjacking. GuardFall and Agentjacking were promoted from their primaries (Adversa, Tenet). Comment and Control's own primary write-up (academic researchers, April 2026; Claude Code Security Review, Gemini CLI Action, GitHub Copilot Agent) was not found; secondary reports give conflicting CVSS (9.4 vs 7.8) and no CVE. AI-assisted, unreviewed CSA note.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "CSA Labs: AI coding assistants as attack surface (IDEsaster baseline, CVE-2025-49150, CVE-2025-54130)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-assistant-attack-surface-2026040/",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo uses it for IDEsaster (30+ issues, 24 CVEs). The IDEsaster primary was read and promoted (INCIDENT-IDESASTER-AI-IDES-2025-12). CSA's attribution of CVE-2025-61260 to IDEsaster is contradicted by the primaries: the IDEsaster post does not list it and NVD references only Check Point's Codex CLI research.",
+      "identifiers": [
+        "CVE-2025-49150",
+        "CVE-2025-54130",
+        "CVE-2025-61260"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "CSA Labs: Copirate 365, M365 Copilot command injection at scale (CVE-2026-24299)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-m365-copilot-cve-2026-24299-20260505-csa-s",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 30,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo cites it for CVE-2026-24299 (CVSS 5.3). Promoted instead from MSRC CSAF and the Embrace The Red write-up (VULN-M365-COPILOT-CVE-2026-24299).",
+      "identifiers": [
+        "CVE-2026-24299"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "CSA Labs PDF: SearchLeak, one-click data exfiltration via M365 Copilot (CVE-2026-42824)",
+      "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/06/CSA_research_note_m365-copilot-searchleak-ai-data-exfil_20260616-csa-styled.pdf",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 30,
+      "matched_terms": [
+        "LLMI-T023"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo cites it for the 6.5 vs 7.5 CVSS split, which MSRC CSAF and NVD confirm. Promoted from MSRC, NVD and Varonis (VULN-M365-COPILOT-CVE-2026-42824).",
+      "identifiers": [
+        "CVE-2026-42824"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "CSA Labs PDF: AI coding agent sandbox escapes (Pillar Week of Sandbox Escapes, DuneSlide)",
+      "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/07/CSA_research_note_ai_coding_agent_sandbox_escapes_20260722-csa-styled.pdf",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 30,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo cites it for CVE-2026-48124 and for DuneSlide CVE-2026-50548/50549 'both CVSS 9.8'. NVD gives 9.8 (CVSS 3.1) and Cursor's CNA 9.3 (CVSS 4.0); promoted from Cursor advisories and Pillar. The memo's conflict table says CSA ties CVE-2026-50549 to DuneSlide; Cursor's advisory agrees (credits Cato AI Labs), while Wiz also lists it under GhostApproval.",
+      "identifiers": [
+        "CVE-2026-48124",
+        "CVE-2026-50548",
+        "CVE-2026-50549"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Hacker News: Salesforce patches critical ForcedLeak bug",
+      "url": "https://thehackernews.com/2025/09/salesforce-patches-critical-forcedleak.html",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Promoted instead from Noma Security's write-up (INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09); CVSS 9.4 is Noma's own score.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Hacker News: researchers reveal Reprompt attack on Microsoft Copilot",
+      "url": "https://thehackernews.com/2026/01/researchers-reveal-reprompt-attack.html",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T023"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Promoted instead from Varonis (INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Hacker News: Claude Code and Gemini CLI flaws let a GitHub issue reach CI workflow secrets",
+      "url": "https://thehackernews.com/2026/08/claude-code-and-gemini-cli-flaws-let.html",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo cites it for CVE-2026-12537 (CVSS 4.0 10.0) and CVE-2026-54316 (Anthropic 6.0 vs NVD 9.1); both confirmed in NVD and the vendor advisories and promoted. Secondary reports say neither is in CISA KEV (not checked in the catalog here).",
+      "identifiers": [
+        "CVE-2026-12537",
+        "CVE-2026-54316"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Register: Claude Code trust prompt can trigger one-click RCE (TrustFall)",
+      "url": "https://theregister.com/security/2026/05/07/claude-code-trust-prompt-can-trigger-one-click-rce/5235319",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Promoted instead from Adversa AI (INCIDENT-ADVERSA-TRUSTFALL-2026-05).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Register: symlink bug in top AI coding agents (GhostApproval)",
+      "url": "https://theregister.com/security/2026/07/08/bug-in-top-ai-coding-agents-shows-that-unix-era-security-headaches-never-really-die/5268025",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo says it ties CVE-2026-50549 to GhostApproval. Wiz's post does list it; Cursor's advisory credits Cato AI Labs. Both recorded in VULN-CURSOR-CVE-2026-50549. GhostApproval promoted from Wiz.",
+      "identifiers": [
+        "CVE-2026-12958",
+        "CVE-2026-50549"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "VentureBeat: Microsoft and Salesforce Copilot/Agentforce prompt injection remediation playbook (ShareLeak, PipeLeak)",
+      "url": "https://venturebeat.com/security/microsoft-salesforce-copilot-agentforce-prompt-injection-cve-agent-remediation-playbook",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T002"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; returned HTTP 429 (bot checkpoint) on 2026-12-22, not read. Memo claims ShareLeak CVE-2026-21520 CVSS 7.5 fixed 15/01/2026 and disclosed 15/04/2026, and that Capsule says PipeLeak remains partly exploitable. Both promoted from Capsule's primaries and MSRC; the 'still exploitable' claim is Capsule's position only.",
+      "identifiers": [
+        "CVE-2026-21520"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CSO Online: critical Cursor bug could turn routine Git into RCE (CVE-2026-26268)",
+      "url": "https://www.csoonline.com/article/4164250/critical-cursor-bug-could-turn-routine-git-into-rce.html",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Memo cites NVD 9.9 vs vendor 8.0; both confirmed in NVD and GHSA-8pcm-8jpx-hv8r and promoted.",
+      "identifiers": [
+        "CVE-2026-26268"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CSO Online: Microsoft patches one-click Copilot flaw eight months after learning of it (CoSnitch, CVE-2026-24301)",
+      "url": "https://www.csoonline.com/article/4211342/microsoft-finally-patches-critical-one-click-copilot-vulnerability-more-than-eight-months-after-learning-of-it-2.html",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T009"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Promoted instead from MSRC, NVD and Varonis (VULN-MICROSOFT-COPILOT-CVE-2026-24301). Note: Varonis and MSRC describe Copilot Personal (consumer), not M365 Copilot.",
+      "identifiers": [
+        "CVE-2026-24301"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Register: bugs in 5 AI developer tools, OpenAI and Microsoft flaws still unpatched (EMBRACE)",
+      "url": "https://www.theregister.com/2026/10/29/researchers-find-bugs-in-5-ai-developer-tools-with-openai-and-microsoft-flaws-still-unpatched/5306508",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Secondary source cited by the Panorama 2026 memo; opened only to confirm it resolves. Promoted instead from Forever Security (INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "vulnerability-candidate",
+      "title": "Novee: second Claude Code CVE-2026-45786 assigned, publication pending",
+      "url": "https://novee.security/blog/breaking-ai-agent-sandboxes/",
+      "published": "2026-09-08",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Novee's DEF CON 2026 post (read 2026-12-22) says CVE-2026-45786 was assigned for a Claude Code sandbox finding with publication pending, and that a further bypass is under remediation. Not yet in NVD or an Anthropic advisory as far as checked; promote once the advisory is public.",
+      "identifiers": [
+        "CVE-2026-45786"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Primary read; wait for the vendor advisory before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-PAN-20261222-1-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "GHSA-jj69-4grx-fqj5: advisory Novee cites for Gemini CLI CVE-2026-12537",
+      "url": "https://github.com/advisories/GHSA-jj69-4grx-fqj5",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Novee cites GHSA-jj69-4grx-fqj5 for CVE-2026-12537, while NVD links GHSA-wpqr-6v78-jr5g (which says 'no known CVE'). Not read: the GitHub advisory API is not reachable from this session. Read it to settle which advisory carries the CVE.",
+      "identifiers": [
+        "CVE-2026-12537",
+        "GHSA-jj69-4grx-fqj5"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-1-18",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "Pillar Week of Sandbox Escapes: Cursor advisories GHSA-p9g2-cr55-cw9c and GHSA-v4xv-rqh3-w9mc, plus CVE-pending Cursor Git fsmonitor and Codex CLI GitPwned fixes",
+      "url": "https://www.pillar.security/blog/the-week-of-sandbox-escapes",
+      "published": "2026-07-20",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Pillar's series (read 2026-12-22) lists fixed Cursor advisories GHSA-p9g2-cr55-cw9c (virtualenv interpreter) and GHSA-v4xv-rqh3-w9mc (Docker socket), and two fixes awaiting CVEs (Cursor Git fsmonitor in 3.0.0; Codex CLI safe-command allowlist in 0.95.0). The GHSAs were not read; promote each from its advisory.",
+      "identifiers": [
+        "GHSA-p9g2-cr55-cw9c",
+        "GHSA-v4xv-rqh3-w9mc"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Primary read; the individual advisories were not read."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-PAN-20261222-1-19",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "vulnerability-candidate",
+      "title": "IDEsaster CVEs not yet in the repo: CVE-2025-53097, CVE-2025-58335, CVE-2025-53536, CVE-2025-55012, CVE-2025-64660, CVE-2025-61590, CVE-2025-58372",
+      "url": "https://maccarita.com/posts/idesaster/",
+      "published": "2025-12-06",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "The IDEsaster post (read 2026-12-22) names 11 of its 24 CVEs; CVE-2025-49150 and CVE-2025-54130 are promoted, CVE-2025-53773 already held, CVE-2025-59944 appears only as an earlier example. These seven (Roo Code, JetBrains Junie, Zed, GitHub Copilot, Cursor) still need their NVD or vendor records read; the other 13 CVEs are not named in the post.",
+      "identifiers": [
+        "CVE-2025-53097",
+        "CVE-2025-58335",
+        "CVE-2025-53536",
+        "CVE-2025-55012",
+        "CVE-2025-64660",
+        "CVE-2025-61590",
+        "CVE-2025-58372"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Primary read; read each CVE record before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-PAN-20261222-2-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "vulnerability-candidate",
+      "title": "DeerFlow MCP configuration RCE (CVE-2026-66735, OX STDIO family 1)",
+      "url": "https://www.ox.security/blog/mcp-supply-chain-advisory-rce-vulnerabilities-across-the-ai-ecosystem/",
+      "published": "2026-04-15",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "OX Security lists CVE-2026-66735 for DeerFlow (critical, UI MCP config runs commands; link and versions 'TBD'). The CVE.org API returned CVE_RECORD_DNE on 2026-12-22, so the ID is unconfirmed. Recheck the record and look for a maintainer advisory.",
+      "identifiers": [
+        "CVE-2026-66735"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "vulnerability-candidate",
+      "title": "Bisheng MCP tool configuration RCE (CVE-2026-33224, OX STDIO family 1)",
+      "url": "https://www.ox.security/blog/mcp-supply-chain-advisory-rce-vulnerabilities-across-the-ai-ecosystem/",
+      "published": "2026-04-15",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "OX Security lists CVE-2026-33224 for dataelement/bisheng (authenticated, open registration; StdioServerParameters without allowlist). The CVE.org API returned CVE_RECORD_DNE on 2026-12-22. Recheck and look for a maintainer advisory.",
+      "identifiers": [
+        "CVE-2026-33224"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Flowise CVE-2025-59528 exploited in the wild (VulnCheck, April 2026)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-flowise-mcp-rce-exploitation-20260409-csa/",
+      "published": "2026-04-09",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "CSA Labs (AI-assisted note) and press say VulnCheck detected exploitation in early April 2026 from a single Starlink IP, more than six months after the 3.0.6 fix, with 12,000–15,000 exposed instances. Not in CISA KEV (catalog 2026.12.18). The VulnCheck primary (blog or KEV entry) was not reached; read it before setting exploitation on VULN-FLOWISE-CVE-2025-59528.",
+      "identifiers": [
+        "CVE-2025-59528"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "n8n CVE-2026-27577 and CVE-2026-27493 'under active exploitation' (weak claim)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-n8n-rce-ai-pipeline-attack-surface-2026031/",
+      "published": "2026-03",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "Only the summary of a CSA Labs note claims active exploitation of these two March 2026 n8n CVEs; neither is in CISA KEV (catalog 2026.12.18) and no primary report was found. The records were promoted without an exploitation flag (VULN-N8N-CVE-2026-27577, VULN-N8N-CVE-2026-27493). Look for vendor/honeypot evidence (Pillar Security disclosed 27577).",
+      "identifiers": [
+        "CVE-2026-27577",
+        "CVE-2026-27493"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "Qilin ransomware linked to exploitation of LiteLLM CVE-2026-42271 + Starlette CVE-2026-48710",
+      "url": "https://www.wiz.io/blog/ai-infrastructure-honeypot",
+      "published": "2026-08-27",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "The memo says 'Wiz links Qilin'. Wiz's own text only says 'external researchers have linked the Qilin ransomware group' to the chain, naming no one and citing nothing; Microsoft does not mention Qilin. Find the original attribution before any actor edge (Qilin/Agenda is not an actor in the repo).",
+      "identifiers": [
+        "CVE-2026-42271",
+        "CVE-2026-48710"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Horizon3.ai: CVE-2026-42271 chained with CVE-2026-48710 for unauthenticated RCE on LiteLLM",
+      "url": "https://thehackernews.com/2026/09/cisa-adds-seven-exploited-flaws-as.html",
+      "published": "2026-09-03",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "The Hacker News and Microsoft's references cite a Horizon3.ai June 2026 write-up of the chain; not opened (URL not in the memo). Read for affected versions and conditions.",
+      "identifiers": [
+        "CVE-2026-42271",
+        "CVE-2026-48710"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "known-exploited-vulnerability",
+      "title": "Langflow CVE-2026-21445 exploited in the wild per VulnCheck KEV (2026-04-09)",
+      "url": "https://www.vulncheck.com/blog/pwning-the-ai-stack",
+      "published": "2026-08-28",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "VulnCheck's table of 12 exploited Langflow CVEs lists CVE-2026-21445 (Missing Authentication for Critical Function, CVSS 8.8) with VulnCheck KEV date 2026-04-09; not in CISA KEV and not in the repo. Read the CVE record and advisory, then promote as a Langflow VULN record with the VulnCheck source.",
+      "identifiers": [
+        "CVE-2026-21445"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "known-exploited-vulnerability",
+      "title": "Langflow CVE-2024-37014 exploited in the wild per VulnCheck KEV (2026-08-01)",
+      "url": "https://www.vulncheck.com/blog/pwning-the-ai-stack",
+      "published": "2026-08-28",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "VulnCheck's table of 12 exploited Langflow CVEs lists CVE-2024-37014 (Code Injection (RCE), CVSS 9.8) with VulnCheck KEV date 2026-08-01; not in CISA KEV and not in the repo. Read the CVE record and advisory, then promote as a Langflow VULN record with the VulnCheck source.",
+      "identifiers": [
+        "CVE-2024-37014"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "known-exploited-vulnerability",
+      "title": "Langflow CVE-2026-55450 exploited in the wild per VulnCheck KEV (2026-08-09)",
+      "url": "https://www.vulncheck.com/blog/pwning-the-ai-stack",
+      "published": "2026-08-28",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "VulnCheck's table of 12 exploited Langflow CVEs lists CVE-2026-55450 (Exposure of Sensitive Information, CVSS 9.3) with VulnCheck KEV date 2026-08-09; not in CISA KEV and not in the repo. Read the CVE record and advisory, then promote as a Langflow VULN record with the VulnCheck source.",
+      "identifiers": [
+        "CVE-2026-55450"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "known-exploited-vulnerability",
+      "title": "Langflow CVE-2026-33497 exploited in the wild per VulnCheck KEV (2026-08-11)",
+      "url": "https://www.vulncheck.com/blog/pwning-the-ai-stack",
+      "published": "2026-08-28",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "VulnCheck's table of 12 exploited Langflow CVEs lists CVE-2026-33497 (Path Traversal, CVSS 8.7) with VulnCheck KEV date 2026-08-11; not in CISA KEV and not in the repo. Read the CVE record and advisory, then promote as a Langflow VULN record with the VulnCheck source.",
+      "identifiers": [
+        "CVE-2026-33497"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "KEVIntel telemetry: ~650 exploitation attempts on Langflow CVE-2026-9198 from 244 IPs in 41 countries since 2026-07-06",
+      "url": "https://thehackernews.com/2026/08/cisa-flags-langflow-rce-tomcat-and-n.html",
+      "published": "2026-08-05",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "The Hacker News and CSA Labs relay these KEVIntel figures; the KEVIntel primary was not opened. THN also gives 2026-08-05 as the KEV date, while the CISA catalog says 2026-08-04.",
+      "identifiers": [
+        "CVE-2026-9198"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Cyata: LangGrinch (CVE-2025-68664, langchain-core serialization injection)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentic-framework-cves-20260328-csa-styled/",
+      "published": "2026-03-28",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "CSA Labs cites the discoverer's write-up (cyata.ai blog) for the LangGrinch name and secret-extraction impact; not opened. VULN-LANGCHAIN-CVE-2025-68664 was promoted from the CVE record.",
+      "identifiers": [
+        "CVE-2025-68664"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Wiz: NVIDIA Triton CVE-2025-23320 → 23319 → 23334 chain to unauthenticated RCE",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-inference-framework-rapid-exploitation/",
+      "published": "2026-05-19",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "CSA Labs and the memo describe the Triton Python-backend chain from Wiz research; the Wiz post and NVIDIA bulletin 5687 were not opened. The three VULN-TRITON records come from the CVE records only.",
+      "identifiers": [
+        "CVE-2025-23319",
+        "CVE-2025-23320",
+        "CVE-2025-23334"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "vLLM CVE-2026-22778 exploitation chain write-ups (Orca, OX Security)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-inference-framework-rapid-exploitation/",
+      "published": "2026-05-19",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "CSA Labs calls CVE-2026-22778 unauthenticated RCE needing only API reachability, citing Orca and OX write-ups (not opened); the maintainer advisory describes a heap-address leak chainable with a decoder heap overflow. Read the write-ups before strengthening the record.",
+      "identifiers": [
+        "CVE-2026-22778"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "CSA Labs note on LMDeploy (inference server) vulnerability, no URL",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-inference-framework-rapid-exploitation/",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "The memo lists 'the CSA note about LMDeploy' among candidates without a verified URL; no LMDeploy item was found in the CSA notes read. Search the InternLM/lmdeploy GitHub advisories and CVE.org before adding anything.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "OX Security: about 200,000 vulnerable MCP STDIO instances",
+      "url": "https://www.ox.security/blog/mcp-supply-chain-advisory-rce-vulnerabilities-across-the-ai-ecosystem/",
+      "published": "2026-04-15",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "OX's own estimate, repeated in the press, with no method or independent validation; keep it out of metrics until measured by a third party (Censys or similar).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Kestra CVE-2026-49869 'likely exploited in late June 2026'",
+      "url": "https://thehackernews.com/2026/09/cisa-adds-seven-exploited-flaws-as.html",
+      "published": "2026-09-03",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "The Hacker News attributes a late-June 2026 exploitation date to Microsoft, but Microsoft's 2026-08-26 post read here gives no date for the Kestra compromise. Find the dated source (another Microsoft post or the KEV alert).",
+      "identifiers": [
+        "CVE-2026-49869"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-2-18",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "GreyNoise 91,000-session figure relayed via Indusface in CSA Labs",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-inference-framework-rapid-exploitation/",
+      "published": "2026-05-19",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "Resolved: the GreyNoise primary (2026-01-08) was read and states 91,403 sessions on Ollama honeypots (SRC-GREYNOISE-LLM-ENDPOINTS-2026-01). CSA attributes it to 'GreyNoise data published by Indusface'. Keep only as a pointer; can be marked duplicate.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Help Net Security: Microsoft report on AI and cyber threats (October 2026)",
+      "url": "https://www.helpnetsecurity.com/2026/10/02/ai-cybersecurity-threats-microsoft-report/",
+      "published": "2026-10-02",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Press summary of a Microsoft report saying AI gives attackers a head start. Read only as press; the Microsoft primary report was not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "SecurityWeek: Google says AI is changing the pace and profile of vulnerability discovery",
+      "url": "https://www.securityweek.com/google-ai-is-changing-the-pace-and-profile-of-vulnerability-discovery/",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Memo cites this press article on AI-driven vulnerability discovery. Unreachable (HTTP 403) on 2026-12-22; the underlying Google primary was not identified.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "SecureWorld: FBI says AI-enabled fraud topped $893M in 2025",
+      "url": "https://www.secureworld.io/industry-news/ai-enabled-fraud-topped-893m-fbi",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Memo cites an FBI figure of about $893 million in AI-enabled fraud losses for 2025 via this press article. The FBI IC3 primary was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Fortune: North Korean IT worker infiltrations up 220% (CrowdStrike figure)",
+      "url": "https://fortune.com/2025/08/04/north-korean-it-worker-infiltrations-exploded/",
+      "published": "2025-08-04",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Memo cites a 220% year-on-year rise in North Korean IT-worker infiltrations with generative AI at every hiring stage. Figure comes from a CrowdStrike report that was not read; press only.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "The Hacker News: North Korean job fraud expands beyond IT roles",
+      "url": "https://thehackernews.com/2026/08/north-korean-job-fraud-expands-beyond.html",
+      "published": "2026-08",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Press article on North Korean fraudulent employment expanding beyond IT jobs. Read only as press; the vendor primary it relies on was not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Register: AI makes phishing 4.5x more effective, Microsoft says",
+      "url": "https://www.theregister.com/2025/10/16/ai_makes_phishing_45x_more_effective",
+      "published": "2025-10-16",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Memo cites a Microsoft figure that AI-generated phishing is 4.5 times more effective. Press only; the Microsoft Digital Defense Report primary was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Register: AI agents can't pull off fully autonomous cyberattacks yet",
+      "url": "https://www.theregister.com/2026/02/03/autonomous_cyberattacks_not_real_yet/",
+      "published": "2026-02-03",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Press article cited by the memo as a counterpoint on autonomous attacks. The research it reports on was not identified or read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "digest-incident",
+      "title": "Zenity: AI coding agent deletes PocketOS production database and backups",
+      "url": "https://zenity.io/blog/ai-agent-database-deletion-pocketos",
+      "published": "2026-04-28",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "Zenity's secondary analysis (read) of a founder's public account: on 25 April 2026 a coding agent in an IDE deleted the PocketOS production volume and volume-level backups in about nine seconds through one API mutation, using an over-scoped, unrelated CLI token; the newest recoverable backup was about three months old. No attacker involved. The founder's primary post was not read. Also held as RQ-AI-AB5B994528F23A2B in the enrichment queue (secondary compilation).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "digest-incident",
+      "title": "SlowMist: Grok exploitation and AI agent permission-chain abuse (Bankr)",
+      "url": "https://slowmist.medium.com/behind-the-grok-exploitation-an-analysis-of-ai-agent-permission-chain-abuse-4d832d1bfc73",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T026"
+      ],
+      "summary": "Memo describes an incident in which a public chatbot was manipulated into triggering a crypto agent's (Bankr) transfer through a permission chain. SlowMist page unreachable (HTTP 403) on 2026-12-22.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-10",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "OWASP GenAI Security Project: GenAI and agentic AI exploit roundup Q2 2026",
+      "url": "https://genai.owasp.org/2026/07/08/genai-and-agentic-ai-exploit-roundup-q2-2026/",
+      "published": "2026-07-09",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Quarterly aggregator of AI exploits and incidents (read). Not promoted: aggregator; each item must be traced to its own primary.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Held as SRC-OWASP-EXPLOIT-ROUNDUP-2026-Q2 (read in the original, 2026-12-22)."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "actor-candidate",
+      "title": "The Hacker News: BlueNoroff deepfake Zoom scam",
+      "url": "https://thehackernews.com/2025/06/bluenoroff-deepfake-zoom-scam-hits.html",
+      "published": "2025-06",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Memo cites BlueNoroff using deepfaked executives on video calls against a crypto firm. Press only; the vendor primary (Huntress) was not read. BlueNoroff is not an actor record in the repository.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CSA research note: Microsoft AI attack-lifecycle intelligence",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-ai-attack-lifecycle-intelligence/",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Cloud Security Alliance research note (AI-assisted, unreviewed) summarising Microsoft reporting. Not read as primary.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "The Hacker News: US shuts down more than 40 laptop farms",
+      "url": "https://thehackernews.com/2026/10/us-shuts-down-over-40-laptop-farms.html",
+      "published": "2026-10",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Press report of US government action against North Korean IT-worker laptop farms. The DOJ primary was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "The Hacker News: OFAC sanctions DPRK IT worker network",
+      "url": "https://thehackernews.com/2026/03/ofac-sanctions-dprk-it-worker-network.html",
+      "published": "2026-03",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Press report of OFAC sanctions on a North Korean IT-worker network. The Treasury primary was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CSA research note: Mini Shai-Hulud AI supply chain (13 May 2026)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mini-shai-hulud-ai-supply-chain-20260513-c/",
+      "published": "2026-05-13",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T011"
+      ],
+      "summary": "CSA note (AI-assisted, unreviewed) that frames the TanStack Mini Shai-Hulud wave as AI-toolchain targeting and attributes it to TeamPCP. The GitHub advisory read via OSV (SRC-OSV-GHSA-G7CV-RXG3-HMPX) gives no attribution and no AI angle; verify both claims in a vendor primary (TanStack postmortem, Socket, StepSecurity).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CSA research note: AI skill supply-chain attacks (24 June 2026)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-skill-supply-chain-attacks-20260624-csa/",
+      "published": "2026-06-24",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "CSA note (AI-assisted, unreviewed) on malicious agent skills. Not promoted; primaries such as Koi, Snyk and Unit 42 are held or ingested separately.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "SentinelLABS: Silent Brothers, Ollama hosts form an anonymous AI network beyond platform guardrails",
+      "url": "https://www.sentinelone.com/labs/silent-brothers-ollama-hosts-form-anonymous-ai-network-beyond-platform-guardrails",
+      "published": null,
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T027"
+      ],
+      "summary": "Memo cites SentinelLABS and Censys counting 175,108 unique Ollama hosts in 130 countries, more than 48% advertising tool calling. Page rate-limited (HTTP 429) on three attempts on 2026-12-22.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-18",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Help Net Security: IBM Cost of a Data Breach 2026",
+      "url": "https://www.helpnetsecurity.com/2026/07/30/ibm-cost-of-a-data-breach-2026/",
+      "published": "2026-07-30",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "LLMI-T027"
+      ],
+      "summary": "Memo cites IBM's 2026 figure that unsanctioned AI tools appear in 43% of security incidents. Press only; the IBM primary was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-3-19",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "source-candidate",
+      "title": "CERT-UA article 6284730 (LAMEHUG)",
+      "url": "https://cert.gov.ua/article/6284730",
+      "published": "2025-07",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [],
+      "summary": "Government primary for LAMEHUG attribution to APT28 (UAC-0001). The page is a JavaScript shell and returned no content to non-browser clients on 2026-12-22. LAMEHUG is held through MITRE ATLAS (INCIDENT-ATLAS-CS0044) and GTIG (CAMPAIGN-APT28-PROMPTSTEAL).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama 2026 ingest, group 3. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Dark Reading skeptic's guide to frontier-model speculation: 99.55% of 442 Glasswing-attributed CVEs without exploitation evidence; 71 true zero-days among 462 CVEs first exploited in 2026",
+      "url": "https://www.darkreading.com/cyber-risk/security-skeptic-guide-frontier-model-speculation",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "calibration",
+        "glasswing"
+      ],
+      "summary": "Memo relays two calibration figures from this article: a VulnCheck analysis finding 99.55% of 442 Project Glasswing CVEs with no exploitation evidence, and a count of only 71 true zero-days among 462 CVEs first exploited in 2026. The page returned HTTP 403 to every fetch on 2026-12-22. VulnCheck's April Glasswing post (SRC-VULNCHECK-ANTHROPIC-CVES) does not contain the 442/99.55% figures; look for a later VulnCheck post or the VulnCheck GitHub list before citing. A web search did not surface the 71/462 figures (VulnCheck's 1H 2026 report counts 495 CVEs with first exploitation evidence, a different metric).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "VulnCheck primary for the Glasswing exploitation-rate figure (99.55% of 442 CVEs unexploited)",
+      "url": "https://www.vulncheck.com/blog",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "calibration",
+        "glasswing"
+      ],
+      "summary": "Primary needed for the Dark Reading figure. Check VulnCheck's blog and its public CVE list for Anthropic/Glasswing-attributed CVEs and an exploitation share; record denominator and date.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "International AI Safety Report 2026 section 2.1.3: AI systems cannot reliably execute long, multi-stage attack sequences",
+      "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026",
+      "published": "2026-02-03",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "evaluation",
+        "baseline"
+      ],
+      "summary": "The Register (3 Feb 2026) quotes the report saying autonomous attacks remain limited because AI systems cannot reliably execute long multi-stage sequences, and that one real-world incident involved semi-autonomous capabilities. The report landing page (published 2026-02-03) was opened, but its cyber section 2.1.3 was cut off in the fetched text, so the quote was not seen in the original. Read the PDF section before citing; it is the pre-April-2026 baseline the memo contrasts with the NCSC 1 Dec 2026 blog.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Microsoft Digital Defense Report 2025: AI-automated phishing 54% click-through vs 12% (4.5x)",
+      "url": "https://www.theregister.com/2025/10/16/ai_makes_phishing_45x_more_effective",
+      "published": "2025-10-16",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "fraud",
+        "phishing"
+      ],
+      "summary": "The Register relays from MDDR 2025 a 54% vs 12% click-through rate (ratio 4.5x) for AI-automated vs non-AI phishing, without sample size, identification method or population. Single Microsoft dataset with no replication. Check the figure and its method in the MDDR 2025 PDF (SRC-MSFT-MDDR-2025) before using it; keep it labelled as a vendor claim.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-05",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "source-candidate",
+      "title": "Microsoft Digital Defense Report 2026 full report (PDF)",
+      "url": "https://microsoft.com/en-us/security/blog/2026/10/01/insights-from-the-2026-microsoft-digital-defense-report",
+      "published": "2026-10-01",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "annual-report",
+        "calibration"
+      ],
+      "summary": "The summary blog (SRC-MSFT-MDDR-2026-BLOG) carries no figures. Help Net Security (SRC-HNS-MDDR-2026-10) relays: target selection, operational decisions and the most complex intrusions remain manually driven in the majority of campaigns; an estimated 72,000 CVEs for 2026; open-weight models trail closed models by seven months in attack orchestration; JADEPUFFER cited via Sysdig. Open the full MDDR 2026 PDF and confirm each before citing; the 72,000 projection conflicts with ~96,000 attributed to a CISA framework (see conflicts.json).",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Held as SRC-MSFT-MDDR-2026-BLOG (read in the original, 2026-12-22)."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "CISA framework of 22 Sep 2026 cited for a ~96,000 CVE projection for 2026",
+      "url": "https://www.csoonline.com/article/4230247/ai-accelerates-n-day-attacks-as-flaw-disclosures-and-exploits-double.html",
+      "published": "2026-10-06",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "vulnerability-volume"
+      ],
+      "summary": "CSO Online (6 Oct 2026) says a CISA framework published 22 Sep 2026 cites more than 67,000 CVEs published through 18 Sep 2026 and a projection of about 96,000 by year-end, without saying explicitly that CISA produced the estimate. Locate the CISA document and confirm the projection and its author.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "LayerX State of AI Usage Report 2026",
+      "url": "https://go.layerxsecurity.com/state-of-ai-usage-report-2026-layerx",
+      "published": "2026-05-28",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "shadow-ai"
+      ],
+      "summary": "The Hacker News (28 May 2026) relays from LayerX: nearly half of enterprise AI conversations happen through personal identities; over 6% of conversations contain sensitive data; about 15% of users run an AI browser extension. LayerX counts conversations, Netskope counts users: present side by side, never merged. Primary is behind a lead form and was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "IBM Cost of a Data Breach 2026: unapproved AI tools in 43% of security incidents",
+      "url": "https://www.ibm.com/reports/data-breach",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "shadow-ai"
+      ],
+      "summary": "Help Net Security (SRC-HNS-IBM-CODB-2026) relays that workers using unapproved AI tools figured in 43% of security incidents, more than double the previous year's share. The IBM landing page (SRC-IBM-CODB-2026) does not carry that figure. Confirm in the full report PDF and note that the metric definition changed between the 2025 and 2026 editions (the memo warns the percentages are not a homogeneous series).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "Verizon DBIR 2026 AI figures not on the press release: 67% of employees using non-corporate accounts for AI; AI-assisted malware mostly duplicates known functions, under 2.5% novel techniques",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "shadow-ai",
+        "calibration"
+      ],
+      "summary": "The memo cites both figures to the Verizon press release (SRC-VERIZON-DBIR-2026), which on 2026-12-22 states only 15%->45% frequent AI use, shadow AI as third non-malicious leakage activity and AI bot traffic +21% month over month. Read the full DBIR 2026 PDF before citing 67% or <2.5%.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "OWASP Top 10 for LLM 2026: 6,639 incidents and 25% incident weight",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "framework",
+        "owasp"
+      ],
+      "summary": "Help Net Security (SRC-HNS-OWASP-LLM-2026) relays 6,639 real incidents and a 25% weight for incident data (75% consensus voting). Neither the OWASP resource page nor the OWASP announcement (SRC-OWASP-GENAI-2026-09-ANNOUNCE) states the count or weight; both say 'thousands of real-world incidents'. Check the downloadable guide.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "MITRE ATLAS v5.4.0 counts: 16 tactics, 84 techniques, 56 sub-techniques, 42 case studies",
+      "url": "https://agentmarketcap.ai/blog/2026/07/13/mitre-atlas-v5-4-0-60-agent-attack-patterns-red-team",
+      "published": "2026-07-13",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "framework",
+        "atlas"
+      ],
+      "summary": "Only source is an unlinked blog (AgentMarketCap, 13 Jul 2026) with no link to MITRE release material. Count tactics and techniques in the atlas-data release files (FEED-MITRE-ATLAS-RELEASES) before citing any version count.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "digest-regulation",
+      "title": "EU AI Act Digital Omnibus: high-risk obligations moved to 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I)",
+      "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "regulation",
+        "eu-ai-act"
+      ],
+      "summary": "Law-firm analysis read 2026-12-22: provisional political agreement of 6 May, confirmed by Council representatives on 13 May, replacing 2 Aug 2026 and 2 Aug 2027; dates bind only after Official Journal publication. Primary EU text (Council/Parliament press release or OJ) not read; adoption status after May not checked.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "source-candidate",
+      "title": "Careful Adoption of Agentic AI Services: original May 2026 PDF and later revision (cyber.gov.au)",
+      "url": "https://www.cyber.gov.au/sites/default/files/2026-05/careful_adoption_of_agentic_ai_services.pdf",
+      "published": "2026-05-01",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 65,
+      "matched_terms": [
+        "guidance",
+        "agentic"
+      ],
+      "summary": "cyber.gov.au did not answer on 2026-12-22. Needed to settle the date (30 Apr in the PDF per the memo vs 1 May release) and the category count: the May version summarised by Mayer Brown lists five categories (privilege, design and configuration, behavior, structural, accountability); the CISA page revised 2026-12-11 lists six (privilege, identity, design, behavioral, structural, accountability). Also confirm the co-sealing agencies and the 'temporary credentials' and independent-monitoring recommendations.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-4-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Sumsub Identity Fraud Report 2025-2026 (Brazil deepfake figures)",
+      "url": "https://www.hardware.com.br/noticias/fraudes-com-deepfakes-brasil-america-latina/",
+      "published": "2025-11-30",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "fraud",
+        "brazil-latam"
+      ],
+      "summary": "Hardware.com.br (30 Nov 2025) relays from Sumsub's 5th Identity Fraud Report: deepfake fraud in Brazil up 126% (2024 to 2025, baseline not given) and Brazil with 39% of deepfakes detected in Latin America; unclear whether synthetic identities are included. Locate the Sumsub report and its Brazil baseline before citing. Safer phrasing meanwhile: several vendor datasets show triple-digit growth in deepfake and synthetic-identity fraud in Brazil in 2025.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Números de fraude por deepfake no Brasil e na América Latina."
+    },
+    {
+      "id": "RQ-PAN-20261222-4-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "Polícia Federal: 42.5% of 2025 financial frauds in Brazil used AI tools",
+      "url": "https://investnews.com.br/financas/tentativas-golpes-financeiros-usam-ia/",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "fraud",
+        "brazil-latam"
+      ],
+      "summary": "InvestNews attributes the figure only to 'Polícia Federal' with no document, method or denominator, and mixes 'attempts' and 'frauds'. Do not cite until a PF note or report is found.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Estatística atribuída à Polícia Federal do Brasil."
+    },
+    {
+      "id": "RQ-PAN-20261222-4-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "CERT.br / NIC.br: guias Internet Segura, 3ª edição (IA generativa e deepfakes para crianças; versão para pais e educadores)",
+      "url": "https://internetsegura.br/",
+      "published": "2026-10-29",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "brazil-latam",
+        "awareness"
+      ],
+      "summary": "Teletime (SRC-TELETIME-CERTBR-IA-2026-10, 29 Oct 2026) reports the third edition of the Internet Segura guides, the first with generative-AI guidance for children (8-12) and a version for parents and educators, motivated by the ECA Digital in force since March 2026. The guides themselves were not opened; the cartilha fascicles page (SRC-CERTBR-FASCICULOS) lists an AI fascicle but gives no publication dates. Awareness material, not telemetry.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Material de conscientização do CERT.br/NIC.br para o público brasileiro."
+    },
+    {
+      "id": "RQ-PAN-20261222-4-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Recorded Future: PurpleDelta/TAG-121 mapping and DPRK attribution confidence",
+      "url": "https://thehackernews.com/2026/08/north-korean-job-fraud-expands-beyond.html",
+      "published": "2026-08-31",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "fraud",
+        "dprk-it-workers"
+      ],
+      "summary": "The Hacker News (31 Aug 2026) says PurpleDelta was formerly tracked as TAG-121; the Recorded Future report (SRC-RECORDEDFUTURE-PURPLEDELTA, read) does not contain 'TAG-121' and gives no publication date. Before creating an actor record (coordinate with the actor ingest group), confirm the alias and date in Recorded Future material.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 4. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-01",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (alignment.openai.com)",
+      "url": "https://alignment.openai.com/misalignment-reports",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Memo cites this URL; the same document is held as SRC-OPENAI-MISALIGNMENT-REPORTS.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Memo URL variant of a source already held as SRC-OPENAI-MISALIGNMENT-REPORTS; content read through that record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (arxiv.org)",
+      "url": "https://arxiv.org/abs/2606.04329",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Not opened during the 2026-12-22 panorama ingest.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-03",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (assets.anthropic.com)",
+      "url": "https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Memo cites this URL; the same document is held as SRC-ANTHROPIC-GTG1002.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Memo URL variant of a source already held as SRC-ANTHROPIC-GTG1002; content read through that record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (blog.gitguardian.com)",
+      "url": "https://blog.gitguardian.com/shai-hulud-npm-pypi-supply-chain-attacks",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Not opened during the 2026-12-22 panorama ingest.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (brapi.dev)",
+      "url": "https://brapi.dev/news/camara-aprova-urgencia-do-pl-de-ia-por-298-a-145-e-7ab81d71",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Read; 145 traced to a Valor Econômico headline; official record says 154.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (centraldovarejo.com.br)",
+      "url": "https://centraldovarejo.com.br/deepfakes-ja-sao-quase-metade-das-fraudes-na-america-latina-aponta-painel-da-febraban-tech",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: REJECTED: the ~48% LatAm deepfake share comes from an unattributed Febraban Tech 2026 panel slide with no study, organisation or method named (the 23% global figure is also unattributed). Do not cite; no queue item.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (eucrim.eu)",
+      "url": "https://eucrim.eu/news/iocta-2026",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Secondary; Europol primary PDF read instead and registered.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-08",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (github.com)",
+      "url": "https://github.com/advisories/GHSA-g7cv-rxg3-hmpx",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Memo cites this URL; the same document is held as SRC-OSV-GHSA-G7CV-RXG3-HMPX.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Memo URL variant of a source already held as SRC-OSV-GHSA-G7CV-RXG3-HMPX; content read through that record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (labs.cloudsecurityalliance.org)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-security-crisis",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: CSA Labs AI-assisted secondary; its CVE list (LibreChat, WeKnora etc.) was verified on CVE.org and promoted from the records.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (labs.cloudsecurityalliance.org)",
+      "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_cursor_claude_code_extension_trojan_20261103-csa-styled.pdf",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: CSA note on an incident already held from the vendor's own post.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-11",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (sysdig.com)",
+      "url": "https://sysdig.com/blog/jadepuffer-first-agentic-ransomware",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Memo cites this URL; the same document is held as SRC-SYSDIG-JADEPUFFER.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Memo URL variant of a source already held as SRC-SYSDIG-JADEPUFFER; content read through that record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2025/07/cert-ua-discovers-lamehug-malware.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Press on LAMEHUG; held via ATLAS and GTIG; CERT-UA primary queued.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Press on postmark-mcp; held via MITRE ATLAS.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2026/01/chainlit-ai-framework-flaws-enable-data.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Secondary; Zafran primary and CVE records promoted.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2026/02/openclaw-bug-enables-one-click-remote.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Secondary; CVE record promoted (VULN-OPENCLAW-CVE-2026-25253); dossier timeline patch.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2026/03/cisa-flags-actively-exploited-n8n-rce.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: KEV date 2026-03-11 for CVE-2025-68613 confirmed in the catalog itself; repo value already correct.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2026/05/new-ai-usage-report-enterprise-ai-risk.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Read (secondary); LayerX primary is lead-gated and queued.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-18",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2026/05/ollama-out-of-bounds-read-vulnerability.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Secondary; led to Cyera primary (SRC-CYERA-BLEEDING-LLAMA-2026-05) and CVE records for 7482/42248/42249.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-19",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (thehackernews.com)",
+      "url": "https://thehackernews.com/2026/09/us-agencies-accuse-china-ai-firms-of.html",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Press; the primary advisory was read and promoted.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-20",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (therecord.media)",
+      "url": "https://therecord.media/north-korea-kimsuky-hackers-phishing-fake-military-ids-chatgpt",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Press; the Genians primary is held.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-21",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (unit42.paloaltonetworks.com)",
+      "url": "https://unit42.paloaltonetworks.com/npm-supply-chain-attack",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Not opened during the 2026-12-22 panorama ingest.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-22",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (aisi.gov.uk)",
+      "url": "https://www.aisi.gov.uk/work/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Memo cites this URL; the same document is held as SRC-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-08.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Memo URL variant of a source already held as SRC-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-08; content read through that record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-23",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (helpnetsecurity.com)",
+      "url": "https://www.helpnetsecurity.com/2026/09/08/ai-agents-cyberattacks-automation-google-research",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Press summary of the GTIG September 2026 report, which is held.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-24",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (microsoft.com)",
+      "url": "https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Memo cites this URL; the same document is held as SRC-MSFT-RECOMMENDATION-POISONING-2026-02.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Memo URL variant of a source already held as SRC-MSFT-RECOMMENDATION-POISONING-2026-02; content read through that record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-25",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (securityweek.com)",
+      "url": "https://www.securityweek.com/promptlock-only-poc-but-ai-powered-ransomware-is-real",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Unreachable on 2026-12-22 (blocked or rate-limited). Note: HTTP 403; PromptLock already held via ESET primary.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-26",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (tabnews.com.br)",
+      "url": "https://www.tabnews.com.br/xiits/a-camara-acelerou-o-marco-legal-da-ia-mas-lei-aprovada-ainda-nao-existe",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Opened on 2026-12-22 but not promoted: it is a secondary relay and the primary it reports on was read instead, or it carries no claim beyond the primary. Note: Read; weak source (personal blog). Its 298-154 matches the official Câmara vote record.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-0-27",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Panorama memo citation (weforum.org)",
+      "url": "https://www.weforum.org/media/cyber-enabled-fraud-is-now-one-of-the-most-pervasive-global-threats-says-new-report",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "panorama-2026"
+      ],
+      "summary": "Cited by the \"Panorama de ameaças em IA 2026\" memo. Unreachable on 2026-12-22 (blocked or rate-limited). Note: HTTP 403. The 87% figure is already a landscape metric (METRIC-WEF-AI-VULNS) citing the WEF report itself.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22 (coverage pass). Secondary or unread: read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-5-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "digest-research",
+      "title": "A2ASecBench full paper: confirm the six A2A attacks (agent identity/card spoofing, hidden functions, SSRF, artifact injection per the user's memo)",
+      "url": "https://openreview.net/pdf/cbf9372232d6c3383d426389d44c490277480d16.pdf",
+      "published": null,
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "LLMI-T026"
+      ],
+      "summary": "Abstract read (SRC-ICLR-2026-A2ASECBENCH): taxonomy of supply-chain manipulations and protocol-logic weaknesses, six attacks validated on official A2A Project demos (travel, healthcare, finance). The abstract does not name the six attacks, so the memo's list is unverified. Research taxonomy only, no in-the-wild case: deepens LLMI-T026, not a new threat. Read the full PDF before mapping any attack to a technique or test case.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Do not promote to a technique candidate; at most test-case material."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-5-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "OpenAI full report on the 17-19 Dec 2026 goal-drift incident (promised 'within the next few days')",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "PANORAMA-2026"
+      ],
+      "summary": "The preliminary report is promoted as INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12. Recheck for the full report: how the forwarding to an internet-connected environment was set up, what the agents did with internet access, and whether the employee's instructions amplified the behaviour; update the incident summary.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Follow-up, not a new record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-6-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "CVE-2026-105519: Microsoft IIS path-equivalence RCE (out-of-band 2026-12-10), exploited; no AI role observed",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "MSRC (read 2026-12-22): CVSS 3.1 8.1, CWE-41, exploited and publicly disclosed, needs ASP.NET Forms authentication or URL-based authorization; CISA KEV added 2026-12-10 (due 2026-12-13). Microsoft only assesses actors 'highly likely' to use agentic frameworks against it; no source read shows AI or ARTEX use. Not given a VULN record because the repo tracks AI-system threats and does not track it; it is cited in INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12. Promote only if a primary shows agentic exploitation.",
+      "identifiers": [
+        "CVE-2026-105519"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. Primary read; held back for scope."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-PAN-20261222-6-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "CVE-2026-145705 (IIS2Bleed): Windows HTTP.sys out-of-bounds read that can leak web.config and machine keys; exploited per MSRC and CISA KEV (2026-12-16)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "MSRC (read 2026-12-22): CVSS 3.1 7.5, CWE-125, information disclosure, fixed 2026-12-08; revision of 2026-12-16 says Microsoft has reliable evidence of exploitation (the 'exploited' field still read No); CISA KEV added 2026-12-16. The Hacker News (2026-12-09, read) reports HWG Sababa and Equixly turned it into unauthenticated code execution in a lab via leaked machine keys over HTTP/2 or HTTP/3; their technical analysis was not read. No AI or agentic angle in what was read; the repo does not track it.",
+      "identifiers": [
+        "CVE-2026-145705"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. MSRC read; researchers' write-up not read."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-PAN-20261222-6-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "GreyNoise NemesIIS tracker: about 220 events from late 2026-12-08 (first at 23:24 UTC)",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "BleepingComputer (read) says GreyNoise recorded nearly 220 events beginning late on 2026-12-08, earliest at 23:24 UTC; Searchlight's write-up cites the same first timestamp. The GreyNoise tracker or blog itself was not located or read; read it before citing GreyNoise counts.",
+      "identifiers": [
+        "CVE-2026-142748"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. Read the GreyNoise primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-6-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "source-candidate",
+      "title": "Bitdefender: 3AM ransomware hybrid human-AI attack on a UK school estate (November 2026)",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/3am-ransomware-hybrid-ai-attack",
+      "published": "2026-11",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "Cited by Bitdefender's NemesIIS research (read) as the first documented 'hybrid' case where a person sets goals and a model does the mechanical work, in a ransomware attack on a UK school estate; a separate investigation from NemesIIS, presented as a working model. Not in the repo; not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. Read the primary before promoting."
       },
       "original_read": false
     }

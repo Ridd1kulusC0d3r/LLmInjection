@@ -16,7 +16,7 @@
     "evidence_status": "observed",
     "confidence": "moderate",
     "summary": "Anthropic assessed with high confidence that a Chinese state-sponsored group used Claude Code in a largely AI-orchestrated espionage campaign against roughly 30 targets, with AI executing 80–90% of tactical operations.",
-    "last_verified": "2026-09-30",
+    "last_verified": "2026-12-22",
     "sources": [
       {
         "title": "Disrupting the first reported AI-orchestrated cyber espionage campaign",
@@ -29,6 +29,24 @@
         "publisher": "Anthropic",
         "grade": "A",
         "url": "https://www.anthropic.com/research/attack-navigator"
+      },
+      {
+        "title": "Anthropic AI-orchestrated Campaign, Campaign C0062",
+        "publisher": "MITRE ATT&CK",
+        "grade": "A",
+        "url": "https://attack.mitre.org/campaigns/C0062/"
+      },
+      {
+        "title": "MITRE ATT&CK campaign C0062: Anthropic AI-orchestrated Campaign",
+        "publisher": "MITRE ATT&CK",
+        "grade": "A",
+        "url": "https://attack.mitre.org/campaigns/C0062/"
+      },
+      {
+        "title": "Anthropic claims of Claude AI automated cyberattacks met with doubt",
+        "publisher": "BleepingComputer",
+        "grade": "C",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-claims-of-claude-ai-automated-cyberattacks-met-with-doubt/"
       }
     ]
   },
@@ -37,7 +55,10 @@
     "type": "actor",
     "name": "APT28",
     "aliases": [
-      "FROZENLAKE"
+      "FROZENLAKE",
+      "Forest Blizzard",
+      "STRONTIUM",
+      "Fancy Bear"
     ],
     "nexus": "Russia",
     "nexus_country": "RU",
@@ -49,7 +70,7 @@
     ],
     "evidence_status": "observed",
     "confidence": "moderate",
-    "summary": "Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying Qwen2.5-Coder-32B-Instruct through Hugging Face to generate commands during live operations.",
+    "summary": "Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying an open-weight coding model through Hugging Face to generate commands during live operations. Microsoft (February 2024) tracks the overlapping Forest Blizzard (STRONTIUM), linked to GRU Unit 26165, and reports its LLM use to research satellite communication and radar technologies relevant to operations in Ukraine and for generic scripting support.",
     "last_verified": "2026-09-30",
     "sources": [
       {
@@ -57,6 +78,12 @@
         "publisher": "Google Threat Intelligence Group",
         "grade": "A",
         "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools"
+      },
+      {
+        "title": "Staying ahead of threat actors in the age of AI",
+        "publisher": "Microsoft Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/"
       }
     ]
   },
@@ -118,7 +145,11 @@
     "id": "ACTOR-KIMSUKY",
     "type": "actor",
     "name": "Kimsuky",
-    "aliases": [],
+    "aliases": [
+      "Emerald Sleet",
+      "THALLIUM",
+      "Velvet Chollima"
+    ],
     "nexus": "North Korea",
     "nexus_country": "KP",
     "nexus_type": "state-aligned",
@@ -130,7 +161,7 @@
     ],
     "evidence_status": "assessed",
     "confidence": "moderate",
-    "summary": "Genians reported local LLM environments including Ollama, GPT4All and Msty plus RAG-related artifacts on infrastructure linked to Kimsuky, assessing the group as accumulating and integrating AI capability.",
+    "summary": "Genians reported local LLM environments including Ollama, GPT4All and Msty plus RAG-related artifacts on infrastructure linked to Kimsuky, assessing the group as accumulating and integrating AI capability. Microsoft (February 2024) tracks the overlapping Emerald Sleet (THALLIUM; overlaps Kimsuky and Velvet Chollima) and reports its LLM use to research think tanks and experts on North Korea, generate spear-phishing content, understand public vulnerabilities and troubleshoot.",
     "last_verified": "2026-09-30",
     "sources": [
       {
@@ -138,6 +169,12 @@
         "publisher": "Genians Security Center",
         "grade": "A",
         "url": "https://www.genians.co.kr/blog/threat_intelligence/kimsuky_ai_llm"
+      },
+      {
+        "title": "Staying ahead of threat actors in the age of AI",
+        "publisher": "Microsoft Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/"
       }
     ]
   },
@@ -159,14 +196,26 @@
     ],
     "evidence_status": "assessed",
     "confidence": "moderate",
-    "summary": "2026 reporting summarized by CSA attributes PromptMink to Famous Chollima and describes npm packages deliberately optimized to influence AI coding-agent dependency selection.",
-    "last_verified": "2026-09-30",
+    "summary": "2026 reporting summarized by CSA attributes PromptMink to Famous Chollima and describes npm packages deliberately optimized to influence AI coding-agent dependency selection. CrowdStrike (first-party) reports the DPRK IT-worker operation infiltrated over 320 companies in the 12 months to mid-2025 (+220% year over year) using GenAI at every hiring and employment stage, reportedly with real-time deepfakes in interviews, and in its 2026 Global Threat Report says activity more than doubled with AI-generated personas.",
+    "last_verified": "2026-12-22",
     "sources": [
       {
         "title": "PromptMink: AI-Optimized DPRK Supply Chain Attack",
         "publisher": "Cloud Security Alliance",
         "grade": "B",
         "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-promptmink-dprk-ai-generated-supply-chain/"
+      },
+      {
+        "title": "CrowdStrike 2025 Threat Hunting Report: AI Becomes a Weapon and a Target",
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-2025-threat-hunting-report-ai-weapon-target/"
+      },
+      {
+        "title": "2026 CrowdStrike Global Threat Report press release",
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report"
       }
     ]
   },
@@ -1008,7 +1057,8 @@
     "type": "actor",
     "name": "UNC1069",
     "aliases": [
-      "MASAN"
+      "MASAN",
+      "MIDNIGHT NEPTUNE"
     ],
     "nexus": "North Korea",
     "nexus_country": "KP",
@@ -1021,7 +1071,7 @@
     ],
     "evidence_status": "observed",
     "confidence": "moderate",
-    "summary": "Google Threat Intelligence Group reports the North Korean cryptocurrency-theft actor UNC1069 (aka MASAN) used Gemini to research cryptocurrency concepts and wallet data locations, and attempted to use it to develop crypto-stealing code and craft fake software-update credential lures; GTIG disabled the account. GTIG also observed the group using deepfake image and video lures impersonating crypto-industry figures to distribute the BIGMACHO backdoor via a fake Zoom SDK link.",
+    "summary": "Google Threat Intelligence Group reports the North Korean cryptocurrency-theft actor UNC1069 (aka MASAN) used Gemini to research cryptocurrency concepts and wallet data locations, and attempted to use it to develop crypto-stealing code and craft fake software-update credential lures; GTIG disabled the account. GTIG also observed the group using deepfake image and video lures impersonating crypto-industry figures to distribute the BIGMACHO backdoor via a fake Zoom SDK link. GTIG's September 2026 report says the financially motivated North Korea-nexus clusters formerly tracked as UNC1069 are now designated MIDNIGHT NEPTUNE. In November 2026 GTIG reported a suspected MIDNIGHT NEPTUNE cluster using recruiter personas with AI-synthesised profile images and ClickFix lures against cryptocurrency organisations in North America and Europe, then modifying coding-agent settings files in internal repositories so that starting the agent downloaded the SOMBERMEME backdoor, and naming GitHub tokens after an AI assistant to blend in.",
     "last_verified": "2026-11-10",
     "sources": [
       {
@@ -1029,6 +1079,18 @@
         "publisher": "Google Threat Intelligence Group",
         "grade": "A",
         "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools"
+      },
+      {
+        "title": "GTIG AI Threat Tracker: From Prompting to Autonomy",
+        "publisher": "Google Threat Intelligence Group",
+        "grade": "A",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      },
+      {
+        "title": "GTIG: agentic threat activity crosses a significant threshold",
+        "publisher": "Google Threat Intelligence Group",
+        "grade": "A",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
       }
     ]
   },
@@ -2250,6 +2312,415 @@
         "publisher": "Okta Threat Intelligence",
         "grade": "A",
         "url": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-APT5",
+    "type": "actor",
+    "name": "APT5",
+    "aliases": [
+      "KEYHOLE PANDA"
+    ],
+    "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "tooling-development",
+      "offensive-enabler"
+    ],
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "summary": "OpenAI banned ChatGPT accounts that used infrastructure related to KEYHOLE PANDA (APT5), publicly attributed to the PRC, for scripting, reconnaissance research, system administration and research on US defence and satellite technologies; OpenAI saw no novel capability uplift.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Disrupting malicious uses of AI: June 2025",
+        "publisher": "OpenAI",
+        "grade": "A",
+        "url": "https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-APT15",
+    "type": "actor",
+    "name": "APT15",
+    "aliases": [
+      "VIXEN PANDA"
+    ],
+    "nexus": "China",
+    "nexus_country": "CN",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "tooling-development",
+      "offensive-enabler"
+    ],
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "summary": "OpenAI banned ChatGPT accounts that used infrastructure related to VIXEN PANDA (APT15), publicly attributed to the PRC, in the same network as KEYHOLE PANDA activity: script modification, brute-force and port-scanning tooling, Android social-media automation and research on US military networks.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Disrupting malicious uses of AI: June 2025",
+        "publisher": "OpenAI",
+        "grade": "A",
+        "url": "https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-SCOPECREEP",
+    "type": "actor",
+    "name": "ScopeCreep",
+    "aliases": [],
+    "nexus": "Unattributed (report: Russian-speaking actor)",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by OpenAI; the report describes a Russian-speaking actor.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "tooling-development"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "OpenAI's name for a Russian-speaking actor that built multi-stage Go-based Windows malware with ChatGPT, one throwaway account per code improvement, and spread it through a repository impersonating a gaming crosshair-overlay tool.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Disrupting malicious uses of AI: June 2025",
+        "publisher": "OpenAI",
+        "grade": "A",
+        "url": "https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-STORM-2035",
+    "type": "actor",
+    "name": "STORM-2035",
+    "aliases": [],
+    "nexus": "Iran (report: likely Iran-linked)",
+    "nexus_country": "IR",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (OpenAI): country nexus as stated in the report.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Likely Iran-linked influence operation tracked in the industry as STORM-2035; OpenAI banned recidivist accounts in 2025 that generated batches of English and Spanish political comments for inauthentic X accounts.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Disrupting malicious uses of AI: June 2025",
+        "publisher": "OpenAI",
+        "grade": "A",
+        "url": "https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-GTG-14010",
+    "type": "actor",
+    "name": "GTG-14010",
+    "aliases": [],
+    "nexus": "China (report: PRC government-aligned; low-confidence assessment of a contractor for PRC state security)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
+    "ai_role": [
+      "offensive-enabler",
+      "tooling-development"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "regions": [
+      "SY",
+      "CN"
+    ],
+    "summary": "Anthropic reports that GTG-14010, a PRC government-aligned operation it assesses with low confidence to be a state-security contractor, used Claude to profile and recruit Uyghurs in Syria, structure chatter from monitored messaging groups and plan harassment of diaspora journalists.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Detecting and countering misuse of AI: September 2026",
+        "publisher": "Anthropic Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-GTG-14020",
+    "type": "actor",
+    "name": "GTG-14020",
+    "aliases": [],
+    "nexus": "China (report: China-based, PRC government-aligned intelligence operation)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "regions": [
+      "CN",
+      "TW"
+    ],
+    "summary": "Anthropic reports that GTG-14020, a China-based PRC government-aligned intelligence operation, used Claude as a stand-in analyst team to build dossiers on religious leaders and diaspora figures across Asia aligned with religious-affairs and united-front priorities.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Detecting and countering misuse of AI: September 2026",
+        "publisher": "Anthropic Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-GTG-34001",
+    "type": "actor",
+    "name": "GTG-34001",
+    "aliases": [],
+    "nexus": "Iran (report: state-aligned actors within or on behalf of named state propaganda institutions)",
+    "nexus_country": "IR",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Anthropic Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "regions": [
+      "IR"
+    ],
+    "summary": "Anthropic reports that GTG-34001, three Iranian state-aligned accounts tied to named state propaganda institutions, used Claude to plan influence operations, persona systems and target databases for a 'cognitive warfare' programme.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Detecting and countering misuse of AI: September 2026",
+        "publisher": "Anthropic Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-CRIMSON-SANDSTORM",
+    "type": "actor",
+    "name": "Crimson Sandstorm",
+    "aliases": [
+      "CURIUM",
+      "Tortoiseshell",
+      "Imperial Kitten",
+      "Yellow Liderc"
+    ],
+    "nexus": "Iran (report: assessed to be connected to the IRGC)",
+    "nexus_country": "IR",
+    "nexus_type": "state-sponsored",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
+    "ai_role": [
+      "offensive-enabler",
+      "tooling-development"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Microsoft reports that Crimson Sandstorm, an Iranian actor it assesses as connected to the IRGC, used LLMs in 2023 for social engineering, troubleshooting, .NET development and detection-evasion research.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Staying ahead of threat actors in the age of AI",
+        "publisher": "Microsoft Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-CHARCOAL-TYPHOON",
+    "type": "actor",
+    "name": "Charcoal Typhoon",
+    "aliases": [
+      "CHROMIUM",
+      "Aquatic Panda",
+      "ControlX",
+      "RedHotel",
+      "BRONZE UNIVERSITY"
+    ],
+    "nexus": "China (report: Chinese state-affiliated)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
+    "ai_role": [
+      "tooling-development",
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Microsoft reports limited, exploratory LLM use by the Chinese state-affiliated Charcoal Typhoon for tooling development, scripting, understanding security tools and social-engineering content.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Staying ahead of threat actors in the age of AI",
+        "publisher": "Microsoft Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-SALMON-TYPHOON",
+    "type": "actor",
+    "name": "Salmon Typhoon",
+    "aliases": [
+      "SODIUM",
+      "APT4",
+      "Maverick Panda"
+    ],
+    "nexus": "China (report: Chinese state-affiliated)",
+    "nexus_country": "CN",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (Microsoft Threat Intelligence): country nexus as stated in the report.",
+    "attribution_confidence": "moderate",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Microsoft reports exploratory LLM use by the Chinese state-affiliated Salmon Typhoon throughout 2023 to source information on sensitive topics, high-profile individuals and geopolitics.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Staying ahead of threat actors in the age of AI",
+        "publisher": "Microsoft Threat Intelligence",
+        "grade": "A",
+        "url": "https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-STORM-2139",
+    "type": "actor",
+    "name": "Storm-2139",
+    "aliases": [],
+    "nexus": "Unattributed, financially motivated network (report: members located in several countries)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No single country nexus stated by Microsoft Digital Crimes Unit; criminal per the reporting.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "ai-infrastructure-targeting",
+      "tooling-development"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Microsoft's Digital Crimes Unit tracks Storm-2139 as a global network of creators, providers and users that used credentials scraped from public sources to access generative AI services including Azure OpenAI, altered their capabilities to bypass guardrails and resold access with instructions for producing harmful content, including non-consensual intimate imagery; Microsoft named four defendants in an amended civil complaint and seized a key website.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Disrupting a global cybercrime network abusing generative AI",
+        "publisher": "Microsoft Digital Crimes Unit",
+        "grade": "A",
+        "url": "https://blogs.microsoft.com/on-the-issues/2025/02/27/disrupting-cybercrime-abusing-gen-ai/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-UTA0388",
+    "type": "actor",
+    "name": "UTA0388",
+    "aliases": [
+      "UNK_DROPPITCH"
+    ],
+    "nexus": "Unattributed (OpenAI notes hallmarks consistent with PRC intelligence requirements)",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by OpenAI; activity overlaps public reporting by Volexity and Proofpoint.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "tooling-development",
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "OpenAI banned Chinese-language accounts whose activity overlaps public reporting on UTA0388 (Volexity) and UNK_DROPPITCH (Proofpoint); they used ChatGPT for multilingual phishing lures and basic C2 and Go tooling against Taiwan's semiconductor sector, US academia and think tanks.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Disrupting malicious uses of AI: October 2025",
+        "publisher": "OpenAI",
+        "grade": "A",
+        "url": "https://cdn.openai.com/threat-intelligence-reports/7d662b68-952f-4dfd-a2f2-fe55b041cc4a/disrupting-malicious-uses-of-ai-october-2025.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-JIEYOU",
+    "type": "actor",
+    "name": "Jieyou",
+    "aliases": [],
+    "nexus": "Unattributed Chinese-language phishing-as-a-service platform",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Google Threat Intelligence Group; criminal per the reporting.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "tooling-development"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "GTIG reports that the Chinese-language Jieyou phishing-as-a-service platform, first seen in March 2026, added an LLM chatbot in June 2026 so customers can configure phishing panels and edit templates in natural language.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "GTIG: agentic threat activity crosses a significant threshold",
+        "publisher": "Google Threat Intelligence Group",
+        "grade": "A",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-XANTHOROX",
+    "type": "actor",
+    "name": "Xanthorox",
+    "aliases": [],
+    "nexus": "Unattributed underground 'malicious AI' service",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Google Threat Intelligence Group; TrendAI; criminal per the reporting.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a custom model but runs on several third-party commercial AI products and open-source MCP servers; Google disabled the associated accounts and AI Studio projects. TrendAI likewise reports it opportunistically routes requests to major providers' models through obfuscated channels, and that its marketing overstates its capability.",
+    "last_verified": "2026-12-22",
+    "sources": [
+      {
+        "title": "Distillation, Experimentation, and Integration of AI for Adversarial Use",
+        "publisher": "Google Threat Intelligence Group",
+        "grade": "A",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use"
+      },
+      {
+        "title": "An update on the state of criminal AI: crime as a service, AI as a multiplier",
+        "publisher": "TrendAI (Trend Micro)",
+        "grade": "A",
+        "url": "https://www.trendaisecurity.com/es-mx/resources-insights/research/the-state-of-criminal-ai"
       }
     ]
   }

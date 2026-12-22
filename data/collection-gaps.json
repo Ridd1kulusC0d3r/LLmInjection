@@ -1142,8 +1142,8 @@
     {
       "id": "CG-048",
       "pir": "PIR-04",
-      "unknown": "Caso Perplexity/Bedrock só em imprensa; original não encontrado.",
-      "why": "Limita o dossiê Cairn e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A Perplexity ou a Silent Push publicaram relato primário ligando o ataque ao Cairn?",
+      "unknown": "Caso Perplexity/Bedrock lido no original (2026-12-02), mas a reconstrução das empresas A e B depende das notas comprimidas do próprio agente; Silent Push só repete os fatos centrais e acrescenta DNS/MX.",
+      "why": "Limita o dossiê Cairn e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Alguma das empresas A e B, ou terceiro independente, confirmou as intrusões e quem operava a campanha?",
       "collection_type": "fonte-primária",
       "collection_source": "Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json.",
       "feeds": [
@@ -1159,7 +1159,7 @@
         {
           "file": "data/tool-dossiers/cairn.json",
           "pointer": "gaps",
-          "text": "Caso Perplexity/Bedrock só em imprensa; original não encontrado."
+          "text": "Caso Perplexity/Bedrock lido no original (2026-12-02), mas a reconstrução das empresas A e B depende das notas comprimidas do próprio agente; Silent Push só repete os fatos centrais e acrescenta DNS/MX."
         }
       ]
     },
@@ -6275,6 +6275,174 @@
           "file": "data/tool-dossiers/ycode.json",
           "pointer": "gaps",
           "text": "A GitGuardian diz que o ycode traz só texto de skill de caça a vazamentos no GitHub."
+        }
+      ]
+    },
+    {
+      "id": "CG-266",
+      "pir": "PIR-02",
+      "unknown": "Nenhuma fonte mostra uso de IA pelo adversário; 'bot autônomo' e worm descritos pela Endor Labs são automação, não evidência de IA.",
+      "why": "Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-02.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-TEAMPCP-LITELLM.gaps",
+          "text": "Nenhuma fonte mostra uso de IA pelo adversário; 'bot autônomo' e worm descritos pela Endor Labs são automação, não evidência de IA."
+        }
+      ]
+    },
+    {
+      "id": "CG-267",
+      "pir": "PIR-02",
+      "unknown": "Infraestrutura: domínios e IPs não estão desarmados no repositório e não foram transcritos; sem ioc_sources.",
+      "why": "Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-02.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-TEAMPCP-LITELLM.gaps",
+          "text": "Infraestrutura: domínios e IPs não estão desarmados no repositório e não foram transcritos; sem ioc_sources."
+        }
+      ]
+    },
+    {
+      "id": "CG-268",
+      "pir": "PIR-02",
+      "unknown": "Sem contagem de vítimas do LiteLLM nem setores confirmados; a estimativa de ambientes SaaS é da Mandiant via SANS e cobre a campanha inteira.",
+      "why": "Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-02.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-TEAMPCP-LITELLM.gaps",
+          "text": "Sem contagem de vítimas do LiteLLM nem setores confirmados; a estimativa de ambientes SaaS é da Mandiant via SANS e cobre a campanha inteira."
+        }
+      ]
+    },
+    {
+      "id": "CG-269",
+      "pir": "PIR-03",
+      "unknown": "A alegação de 300 GB de credenciais e parceria com o LAPSUS$ vem da SANS como relato não identificado e não confirmado.",
+      "why": "Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-03.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-TEAMPCP-LITELLM.gaps",
+          "text": "A alegação de 300 GB de credenciais e parceria com o LAPSUS$ vem da SANS como relato não identificado e não confirmado."
+        }
+      ]
+    },
+    {
+      "id": "CG-270",
+      "pir": "PIR-03",
+      "unknown": "Divergências: Endor Labs dá a publicação da 1.82.7 às 10:39 UTC e a Wiz por volta de 08:30 UTC; a origem do token de PyPI é o Trivy no CI do projeto para SANS e Wiz (via aviso do PyPI), mas não confirmada para a Endor Labs.",
+      "why": "Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-03.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-TEAMPCP-LITELLM.gaps",
+          "text": "Divergências: Endor Labs dá a publicação da 1.82.7 às 10:39 UTC e a Wiz por volta de 08:30 UTC; a origem do token de PyPI é o Trivy no CI do projeto para SANS e Wiz (via aviso do PyPI), mas não confirmada para a Endor Labs."
+        }
+      ]
+    },
+    {
+      "id": "CG-271",
+      "pir": "PIR-02",
+      "unknown": "Sem nexo de país; atribuição do ator só por sobreposição técnica entre fornecedores de segurança.",
+      "why": "Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-02.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-TEAMPCP-LITELLM.gaps",
+          "text": "Sem nexo de país; atribuição do ator só por sobreposição técnica entre fornecedores de segurança."
+        }
+      ]
+    },
+    {
+      "id": "CG-273",
+      "pir": "PIR-02",
+      "unknown": "Fases da kill chain sem descrição nas fontes (TeamPCP (LiteLLM)): Reconhecimento, Evasão, Descoberta, Mov. lateral, Coleta, Impacto.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-02.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-CAMP-TEAMPCP-LITELLM",
+          "text": "Fases da kill chain sem descrição nas fontes (TeamPCP (LiteLLM)): Reconhecimento, Evasão, Descoberta, Mov. lateral, Coleta, Impacto."
         }
       ]
     }

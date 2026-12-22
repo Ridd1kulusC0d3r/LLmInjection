@@ -3,7 +3,7 @@
     "id": "FRAMEWORK-MITRE-ATLAS",
     "name": "MITRE ATLAS",
     "category": "adversary-knowledge-base",
-    "scope": "Adversary tactics and techniques against AI-enabled systems",
+    "scope": "Adversary tactics and techniques against AI-enabled systems; monthly release cadence since 2026, with 45+ techniques and sub-techniques, 20+ case studies and 10+ mitigations added in the CTID Secure AI phase and a first Rapid Response investigation (OpenClaw)",
     "url": "https://atlas.mitre.org/",
     "use": "AI-specific adversary behavior mapping"
   },
@@ -23,7 +23,7 @@
     "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
     "use": "Current application-layer risk mapping",
     "status": "current",
-    "release_date": "2026-08-04"
+    "release_date": "2026-08-03"
   },
   {
     "id": "FRAMEWORK-OWASP-LLM-2025",
@@ -70,7 +70,7 @@
     "id": "FRAMEWORK-GOOGLE-SAIF",
     "name": "Google Secure AI Framework",
     "category": "secure-ai-framework",
-    "scope": "AI lifecycle risks, components and controls",
+    "scope": "AI lifecycle risks, components and controls; SAIF 2.0 (Oct 2025) adds agent risks, an agent risk map and three agent principles (defined human controllers, tightly limited powers, observable actions and planning); risk-map data donated to CoSAI",
     "url": "https://saif.google/",
     "use": "Risk-to-control mapping across AI lifecycle"
   },
@@ -120,14 +120,14 @@
     "category": "agent-runtime-control-standard",
     "scope": "Portable runtime inspection, policy hooks and control for AI agents",
     "url": "https://genai.owasp.org/resource/agent-control-standard-acs/",
-    "use": "Runtime enforcement and agent observability",
+    "use": "Runtime enforcement and agent observability; donated to the OWASP GenAI Security Project (announced 2026-09-01, SRC-OWASP-GENAI-2026-09-ANNOUNCE)",
     "status": "current"
   },
   {
     "id": "FRAMEWORK-CSA-AICM-11",
     "name": "CSA AI Controls Matrix v1.1",
     "category": "ai-control-framework",
-    "scope": "Security, governance and model-security controls for AI systems",
+    "scope": "247 control objectives across 18 domains for AI security, governance and model security; mappings to ISO/IEC 42001, NIST AI RMF and AI 600-1 (only 18 controls, 7%, with no gap), EU AI Act, BSI AIC4 and AIUC-1",
     "url": "https://cloudsecurityalliance.org/blog/2026/07/14/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai",
     "use": "Control mapping and assurance",
     "status": "current"
@@ -174,5 +174,53 @@
     "scope": "Vulnerabilities with evidence of active exploitation, with dates added and remediation due dates",
     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
     "use": "Exploited-in-the-wild signal for vulnerability records; read from the JSON feed"
+  },
+  {
+    "id": "FRAMEWORK-CISCO-AI-SECURITY",
+    "name": "Cisco Integrated AI Security and Safety Framework",
+    "category": "adversary-knowledge-base",
+    "scope": "AI security and content-safety taxonomy: 19 objectives, 40 techniques and 112 sub-techniques, plus MCP (14 threat types), A2A (17, per the Cisco blog) and AI supply chain (22) taxonomies and 25 content-safety categories",
+    "url": "https://arxiv.org/abs/2512.12921",
+    "use": "Crosswalk target for ATLAS, OWASP LLM/Agentic and AICM mappings; MCP and supply-chain threat typing",
+    "status": "current",
+    "release_date": "2025-12-15"
+  },
+  {
+    "id": "STANDARD-ETSI-EN-304-223",
+    "name": "ETSI EN 304 223 Securing Artificial Intelligence: baseline cyber security requirements",
+    "category": "ai-security-standard",
+    "scope": "European Standard with 13 principles across five lifecycle phases (secure design, development, deployment, maintenance, end of life) for deep-neural-network AI including generative AI; reinforces ETSI TS 104 223",
+    "url": "https://www.etsi.org/newsroom/press-releases/2627-etsi-releases-world-leading-standard-for-securing-ai",
+    "use": "Baseline control requirements for EU-facing deployments",
+    "status": "current",
+    "release_date": "2026-01-14"
+  },
+  {
+    "id": "GUIDE-FIVE-EYES-AGENTIC-ADOPTION",
+    "name": "Careful Adoption of Agentic AI Services (joint guidance)",
+    "category": "government-guidance",
+    "scope": "Joint guidance by ASD's ACSC, CISA, NSA and international partners on agentic AI risks; the May 2026 version groups risks in five categories, the revision of 2026-12-11 lists six (privilege, identity, design, behavioral, structural, accountability)",
+    "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services",
+    "use": "Government-endorsed agentic risk categories and mitigations (layered defences, governance, continuous monitoring, human oversight)",
+    "status": "current",
+    "release_date": "2026-05-01"
+  },
+  {
+    "id": "OVERLAY-NIST-COSAIS",
+    "name": "NIST COSAiS / COSIS control overlays (SP 800-53) for AI systems",
+    "category": "control-overlay",
+    "scope": "Draft NISTIR 8605 (methodology and overview) and NISTIR 8605A (predictive systems) released 2026-12-11 for comment to 2027-02-12; generative and agentic overlays planned for 2027. Project renamed COSIS on 2026-10-20 after the 29 Sep 2026 executive order; cite earlier documents by original title",
+    "url": "https://csrc.nist.gov/Projects/cosais",
+    "use": "SP 800-53 control mapping for AI systems (drafts only; no overlay is final)",
+    "status": "draft"
+  },
+  {
+    "id": "REGULATION-BR-PL-2338-2023",
+    "name": "Brasil: PL 2.338/2023 (marco legal / Lei Geral de IA)",
+    "category": "regulation",
+    "scope": "Projeto aprovado pelo Senado e remetido à Câmara em 17/03/2025. Urgência (REQ 4689/2026) aprovada em 16/12/2026 por 298 a 154 (2 abstenções); substitutivo do relator dá à ANPD competência central e cria o CBIA; mérito não apreciado até 21/12/2026; se alterado, volta ao Senado",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+    "use": "Contexto regulatório brasileiro; descrever como pendente (substitutivo da Câmara de 16/12/2026)",
+    "status": "pending"
   }
 ]
