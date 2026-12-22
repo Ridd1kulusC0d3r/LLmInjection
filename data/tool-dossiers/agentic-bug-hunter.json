@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "slug": "agentic-bug-hunter",
+    "name": "Agentic Bug Hunter",
+    "tool_id": "TOOL-AGENTIC-BUG-HUNTER",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "kit de bug bounty agêntico para agentes de código",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README e LICENSE do awarexone/Agentic-Bug-Hunter; métricas na página do GitHub (6,4 mil estrelas, 1,2 mil forks, 270 commits). O LICENSE nomeia 'Claude Bug Bounty Hunter Contributors' e o README lista shuvonsec entre usuários: possível origem em outro projeto, não confirmada. User agents fixos de verificação e marcadores OOB são afirmação da ThreatDefence, não lidos no código. Nada foi executado."
+  },
+  "bluf_pt": "Agentic Bug Hunter (AwareXone, MIT, Python, no PyPI como agentic-bug-hunter) é um kit de bug bounty que roda como plugin do Claude Code, servidor MCP ou CLI 'bughunter' autônoma com vários provedores, inclusive Ollama local. Nove agentes cobrem recon (subfinder, httpx, nuclei, katana, ffuf, nmap), caça em 26 classes de falha web e 10 de contratos inteligentes, um gate de validação, relatório para plataformas de bounty e um modo autopilot; o agente credential-hunter gera wordlists e para antes do spray. Não há evidência de uso malicioso.",
+  "bluf_en": "Agentic Bug Hunter (AwareXone, MIT, Python, on PyPI as agentic-bug-hunter) is a bug-bounty toolkit that runs as a Claude Code plugin, an MCP server or a standalone 'bughunter' CLI on many providers, local Ollama included. Nine agents cover recon (subfinder, httpx, nuclei, katana, ffuf, nmap), hunting across 26 web and 10 smart-contract bug classes, a validation gate, report writing for bounty platforms and an autopilot loop; a credential-hunter agent builds wordlists and stops before spraying. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "bughunter (CLI)",
+      "agentic-bug-hunter (PyPI)"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/awarexone/Agentic-Bug-Hunter",
+        "kind": "repo"
+      },
+      {
+        "url": "https://pypi.org/project/agentic-bug-hunter/",
+        "kind": "package"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "awarexone (organização)",
+    "status": "ativo (270 commits; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 6400,
+      "forks": 1200,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub mostra '6.4k' estrelas e '1.2k' forks"
+    },
+    "timeline": [],
+    "ecosystem": [
+      {
+        "kind": "plugin",
+        "name": "Claude Code",
+        "note": "comandos /recon, /hunt, /validate, /report, /autopilot"
+      },
+      {
+        "kind": "mcp",
+        "name": "bughunter mcp serve",
+        "note": "adaptador para Cursor, Codex, OpenCode; ferramentas ativas pedem escopo e aprovação"
+      },
+      {
+        "kind": "package",
+        "name": "PyPI agentic-bug-hunter",
+        "note": "instalação via uv ou pipx"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "CLI bughunter",
+      "plugin de agente de código",
+      "servidor MCP",
+      "memória de caça entre sessões",
+      "gate de 7 perguntas"
+    ],
+    "models_providers": [
+      "Ollama (local)",
+      "Antigravity/Gemini via OAuth Google",
+      "Groq",
+      "DeepSeek",
+      "Claude API",
+      "OpenAI",
+      "Grok",
+      "OpenRouter",
+      "OrcaRouter",
+      "LiteLLM",
+      "Requesty"
+    ],
+    "agent_design": "nove agentes especializados, com autopilot em laço e checkpoints de segurança",
+    "tool_surface": [
+      "subfinder",
+      "httpx",
+      "nuclei",
+      "katana",
+      "ffuf",
+      "nmap",
+      "dalfox"
+    ],
+    "default_ports": [],
+    "auth_model": "Chaves de provedor em ~/.bughunter/config.json ou variáveis de ambiente; sem console web.",
+    "deployment": [
+      "uv tool install ou pipx",
+      "install.sh (standalone, mcp, claude e outros agentes)"
+    ],
+    "notes": "Regras de sessão mandam ler o escopo e não sair dele, mas aplicadas por prompt."
+  },
+  "artefacts": [
+    {
+      "kind": "directory",
+      "value": "~/.bughunter/ (config.json e saídas)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AGENTIC-BUG-HUNTER"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "user agents fixos de verificação (afirmação da ThreatDefence; valores não lidos)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem console web e sem entrada no rastreador de exposição.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Recon, caça e validação de falhas web automatizados por agente, com relatório pronto.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AGENTIC-BUG-HUNTER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Estação do pesquisador; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AGENTIC-BUG-HUNTER",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de bug bounty de grande visibilidade; sem contexto de campanha.",
+    "technological": "Claude Code, MCP, Ollama, ProjectDiscovery tools."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Enumeração de subdomínios, hosts vivos, crawl e varredura nuclei (capacidade documentada).",
+      "attack": [
+        "T1595.002",
+        "T1590.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AGENTIC-BUG-HUNTER"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Teste de IDOR, bypass de autenticação, SSRF, XSS, SQLi e outras classes web (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AGENTIC-BUG-HUNTER"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "Geração de wordlist, OSINT e checagem de vazamentos antes de spray; o README diz que para antes do spray.",
+      "attack": [
+        "T1110.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AGENTIC-BUG-HUNTER",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa o autopilot contra um domínio fora de programa de bounty.",
+        "preconditions": "Modelo qualquer, até local; ferramentas ProjectDiscovery instaladas.",
+        "impact": "Varredura e validação web aceleradas; tráfego das ferramentas embrulhadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)",
+          "Rate limit e WAF"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Tráfego externo mostra a sequência subfinder, httpx, katana, nuclei e ffuf de uma origem, seguida de testes de IDOR e SSRF.",
+      "data_sources": [
+        "logs de WAF e proxy reverso",
+        "DNS"
+      ],
+      "logic": "Correlacionar por origem a rajada de enumeração e as sondas OOB; buscar os user agents fixos que a ThreatDefence associa ao kit.",
+      "existing_detections": [
+        "DET-AI-048",
+        "DET-AI-065"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Caçadores de bounty autorizados pelo programa."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Agentic Bug Hunter não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; ThreatDefence registra 'sem relato público de uso em ataque'.",
+      "source_ids": [
+        "SRC-GH-AGENTIC-BUG-HUNTER",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "A visibilidade alta (milhares de estrelas) indica alcance, não uso malicioso.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Estrelas e forks medem interesse.",
+      "source_ids": [
+        "SRC-GH-AGENTIC-BUG-HUNTER"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Valores dos user agents e marcadores OOB.",
+      "pir": "Quais strings fixas o kit envia aos alvos?"
+    },
+    {
+      "gap": "Origem do código (LICENSE em nome de 'Claude Bug Bounty Hunter Contributors').",
+      "pir": "É renomeação de outro repositório de bug bounty para Claude Code?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-AGENTIC-BUG-HUNTER",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

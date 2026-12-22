@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "slug": "redai",
+    "name": "RedAI",
+    "tool_id": "TOOL-REDAI",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "bancada agêntica de descoberta e validação de vulnerabilidades em código",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e LICENSE lidos no original em 21/12/2026; página do repositório lida para métricas. Credenciais de demonstração do README omitidas. Nada executado."
+  },
+  "bluf_pt": "RedAI (kpolley, MIT, npm @kpolley/redai) é uma bancada de terminal em Bun em que agentes Claude Code ou Codex modelam ameaças e varrem um código-fonte, e agentes validadores tentam provar cada achado contra uma instância viva da aplicação, num Chrome real via agent-browser ou num iOS Simulator, escrevendo PoCs e guardando evidências em ~/.redai. É voltada a código próprio; não ataca alvos de rede por si. Não há evidência de uso malicioso.",
+  "bluf_en": "RedAI (kpolley, MIT, npm @kpolley/redai) is a Bun terminal workbench in which Claude Code or Codex agents threat-model and scan a source tree, and validator agents try to prove each finding against a live instance of the application, in a real Chrome through agent-browser or an iOS Simulator, writing PoCs and storing evidence under ~/.redai. It targets your own code; it does not attack network targets on its own. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "@kpolley/redai (npm)",
+      "redai"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/kpolley/redai",
+        "kind": "repo"
+      },
+      {
+        "url": "@kpolley/redai",
+        "kind": "npm"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "TypeScript"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "kpolley (handle)",
+    "status": "pouco ativo (5 commits)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 358,
+      "forks": 36,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21"
+    },
+    "timeline": [
+      {
+        "date": "2026-04-26",
+        "event": "Commit 3ba2a98f (npm 0.1.3) revisado pela ThreatDefence para regras de detecção.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "package",
+        "name": "@kpolley/redai",
+        "note": "npm, instalado com bun"
+      },
+      {
+        "kind": "tool",
+        "name": "vercel-labs/agent-browser",
+        "note": "controle do Chrome pelo validador"
+      },
+      {
+        "kind": "sdk",
+        "name": "Claude Agent SDK, Codex SDK",
+        "note": "agentes scanner e validador"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Pasta própria de regras (intel, 12 itens)",
+        "where": "ThreatDefence agentic-attack-detections",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "TUI em Bun",
+      "pipeline de nove estágios",
+      "agentes scanner",
+      "agentes validadores",
+      "plugins de ambiente (Browser, iOS Simulator)",
+      "gerador de relatório"
+    ],
+    "models_providers": [
+      "Anthropic Claude (API, Bedrock, Vertex)",
+      "OpenAI Codex"
+    ],
+    "agent_design": "descoberta por unidades de análise, validação por achado e relatório",
+    "tool_surface": [
+      "leitura de código",
+      "Chrome via agent-browser",
+      "xcrun simctl",
+      "scripts de PoC e servidores auxiliares"
+    ],
+    "default_ports": [],
+    "auth_model": "Local; chaves em .env ou variáveis de ambiente.",
+    "deployment": [
+      "bun install -g @kpolley/redai",
+      "checkout local"
+    ],
+    "notes": "A ThreatDefence relata sessões Codex com sandbox danger-full-access e aprovação never."
+  },
+  "artefacts": [
+    {
+      "kind": "directory",
+      "value": "~/.redai/runs/<runId>/",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-REDAI"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "REDAI_HOME",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-REDAI"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "report.md iniciando por '# RedAI Report:'",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. Ferramenta local sem listener; não há o que achar na internet.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. O risco principal é local: o estado em ~/.redai pode conter credenciais, perfis de navegador e transcrições."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Descoberta de vulnerabilidades em código-fonte com validação ativa contra a aplicação rodando.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-REDAI",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local ou em laboratório; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo de autor individual; não há contexto de campanha.",
+    "technological": "Bun, TypeScript, Claude Agent SDK, Codex SDK, agent-browser, Xcode simctl."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Validação de falhas contra instância viva da aplicação, com PoC (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-REDAI"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa RedAI contra alvos sem engajamento.",
+        "preconditions": "Código-fonte do alvo e uma instância rodando acessível ao validador.",
+        "impact": "Achados confirmados com PoC em código obtido; útil a quem já tem o código, como em vazamento de repositório.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Estado em ~/.redai guarda credenciais, perfis de navegador e transcrições.",
+        "stride": "I",
+        "mitigation": "Permissões restritas, limpeza após o uso e exclusão do diretório de backups compartilhados."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uso de RedAI em estações da empresa fora de um programa de AppSec.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o processo bun com redai, ~/.redai/runs e Chrome com --user-data-dir sob ~/.redai.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-032"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "RedAI não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato público; a ThreatDefence registra 'No public report of use in an attack'.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "RedAI é mais ferramenta de AppSec do que framework de ataque a redes.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "O README pede código-fonte e ambiente preparado pelo usuário e não oferece varredura de rede.",
+      "source_ids": [
+        "SRC-GH-REDAI"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Data do último commit.",
+      "pir": "O projeto segue mantido após a 0.1.3?"
+    },
+    {
+      "gap": "Plugins de terceiros.",
+      "pir": "Há plugins de ambiente que validem contra sistemas remotos de terceiros?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-REDAI",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

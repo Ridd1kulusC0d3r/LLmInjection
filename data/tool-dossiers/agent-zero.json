@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "slug": "agent-zero",
+    "name": "Agent Zero",
+    "tool_id": "TOOL-AGENT-ZERO",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "A",
+    "classification": "outro: agente de uso geral com workspace Linux próprio (perfil 'Hacker' embutido)",
+    "dual_use": true,
+    "malicious_use_evidence": "relatada por fonte única",
+    "tlp": "CLEAR",
+    "analyst_note": "Projeto verificado: agent0ai/agent-zero (MIT, Agent Zero s.r.o.). Ferramenta legítima de uso geral; a GTIG o cita entre ferramentas com que atores de ameaça experimentaram, sem caso, ator nomeado nem indicadores. Nível A porque a fonte primária (GTIG) foi lida; a evidência continua de fonte única e sem incidente."
+  },
+  "bluf_pt": "Agent Zero é um agente de IA de código aberto (MIT) que roda num contêiner Linux próprio, com terminal, navegador, desktop, subagentes, plugins e MCP, e uma interface web. Traz um perfil 'Hacker' para pentest e auditoria. A GTIG (16/11/2026) diz que atores de ameaça, entre eles financeiros e suspeitos de espionagem com nexo com a RPC, experimentaram ferramentas desse tipo, incluindo o Agent Zero, mas não descreve caso, ator nem indicadores. A GitGuardian contou 173 interfaces expostas, 39 sem login. Não há intrusão documentada com ele.",
+  "bluf_en": "Agent Zero is an open-source (MIT) AI agent that runs in its own Linux container with a terminal, browser, desktop, sub-agents, plugins, MCP and a web UI, and ships a 'Hacker' profile for penetration testing and security auditing. GTIG (2026-11-16) says threat actors, including financially motivated and suspected PRC-nexus espionage actors, experimented with tools of this kind, Agent Zero among them, but gives no case, actor or indicators. GitGuardian counted 173 exposed UIs, 39 without a login. No intrusion with it is documented.",
+  "identity": {
+    "aliases": [
+      "A0",
+      "agent0ai/agent-zero"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/agent0ai/agent-zero",
+        "kind": "repo"
+      },
+      {
+        "url": "https://hub.docker.com/r/agent0ai/agent-zero",
+        "kind": "image"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-11-05",
+    "maintainer": "agent0ai (handle; Agent Zero s.r.o.)",
+    "status": "ativo"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta; a GitGuardian relata cerca de 19,8 mil estrelas e último push em 05/11/2026 (API do GitHub, 07/11/2026), não verificados aqui"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-05",
+        "event": "Último push relatado pela GitGuardian.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-07",
+        "event": "GitGuardian conta 173 serviços Agent Zero no Shodan: 134 em tela de login, 39 abertos.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "event": "GTIG cita o Agent Zero entre as ferramentas com que atores de ameaça experimentaram.",
+        "source_ids": [
+          "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "README, LICENSE, docker-compose e perfil 'hacker' lidos no repositório.",
+        "source_ids": [
+          "SRC-GH-AGENT-ZERO"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "image",
+        "name": "agent0ai/agent-zero",
+        "note": "imagem oficial; compose publica a porta 80 do contêiner em 50080"
+      },
+      {
+        "kind": "plugin",
+        "name": "Plugin Hub",
+        "note": "plugins da comunidade para provedores, ferramentas e integrações; o README pede ler antes de instalar"
+      },
+      {
+        "kind": "mcp",
+        "name": "MCP e A2A",
+        "note": "ferramentas externas via MCP e outros agentes via A2A"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "contêiner Linux com terminal, navegador e desktop XFCE",
+      "Web UI (Canvas)",
+      "subagentes",
+      "Plugin Hub",
+      "A0 CLI Connector (acesso ao host)",
+      "Time Travel (snapshots do workspace)",
+      "perfis de agente, incluindo 'Hacker'"
+    ],
+    "models_providers": [
+      "provedores em nuvem, conta ChatGPT/Codex ou modelo local, à escolha do usuário (README)"
+    ],
+    "agent_design": "agente principal que delega subtarefas a outros agentes; perfis trocam instruções",
+    "tool_surface": [
+      "terminal",
+      "navegador com anotação",
+      "apps de desktop",
+      "plugins",
+      "MCP"
+    ],
+    "default_ports": [
+      "80 no contêiner; 50080 no docker-compose; 5080 no comando docker run do README (ligado a 127.0.0.1)"
+    ],
+    "auth_model": "Login por variáveis AUTH_LOGIN e AUTH_PASSWORD; o guia de VPS diz que são obrigatórias para acesso web. Segundo a GitGuardian, sem elas a interface fica aberta.",
+    "deployment": [
+      "A0 Launcher (desktop)",
+      "A0 Install (servidor)",
+      "Docker"
+    ],
+    "notes": "O A0 CLI Connector dá ao agente acesso a arquivos, comandos e navegador da máquina do usuário. O perfil 'Hacker' se descreve como especializado em pentest e auditoria."
+  },
+  "artefacts": [
+    {
+      "kind": "http-title",
+      "value": "Agent Zero / Login - Agent Zero",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "container-image",
+      "value": "agent0ai/agent-zero",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AGENT-ZERO"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "50080/tcp e 5080/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-AGENT-ZERO",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/a0/usr (workspace persistente)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-AGENT-ZERO"
+      ]
+    }
+  ],
+  "exposure_notes": "Ferramenta de uso geral: interfaces expostas contam agentes, não consoles de ataque. A GitGuardian achou 173 (39 abertas) em 07/11/2026 e a ThreatDefence 113 ativas e 173 em 30 dias. Não leia esses números como uso ofensivo.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [
+      "financeira e espionagem possível (categorias de atores citadas pela GTIG em geral, não ligadas a um caso de Agent Zero)"
+    ],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "A GTIG relata experimentação por atores de ameaça, sem nomear ator, vítima ou indicador. Nenhuma intrusão com Agent Zero foi descrita nas fontes lidas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. A GTIG fala de atores financeiros e suspeitos de nexo com a RPC experimentando frameworks e ferramentas desse tipo, sem dizer quem usou o Agent Zero.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "capability": {
+      "text": "Agente geral com shell root no contêiner, navegador, subagentes e perfil de pentest; a capacidade ofensiva vem das ferramentas e do modelo.",
+      "refs": [
+        "TOOL-AGENT-ZERO"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AGENT-ZERO",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Interfaces web expostas em portas 50080 e 5080; nada as liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GITGUARDIAN-BEYOND-ARTEX",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso geral com grande base de usuários; citada em relatório sobre adoção de agentes por atores de ameaça.",
+    "technological": "Docker, Kali/Linux no contêiner, MCP, A2A, plugins."
+  },
+  "ttps": [
+    {
+      "phase": "execution",
+      "text": "Executa comandos e código gerados pelo modelo dentro do contêiner (capacidade documentada).",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AGENT-ZERO"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Perfil 'Hacker' para pentest e análise de vulnerabilidades (capacidade documentada).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AGENT-ZERO"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Ator usa o Agent Zero com o perfil 'Hacker' como bancada de reconhecimento e exploração.",
+        "preconditions": "Modelo que aceite a tarefa e alvo alcançável.",
+        "impact": "Automação de tarefas que o operador já saberia fazer; tráfego é o das ferramentas usadas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Web UI sem AUTH_LOGIN exposta dá a terceiros um shell root no contêiner e as chaves de modelo.",
+        "stride": "E",
+        "mitigation": "Definir login, ligar só em loopback ou VPN e inventariar instâncias (DET-AI-052)."
+      },
+      {
+        "risk": "A0 CLI Connector ou montagens de volume levam o agente para fora do contêiner, ao host.",
+        "stride": "E",
+        "mitigation": "Não conectar host de produção; revisar o que o Host access libera."
+      },
+      {
+        "risk": "Plugins da comunidade executam código não revisado.",
+        "stride": "T",
+        "mitigation": "Lista de plugins aprovados e revisão antes de instalar (DET-AI-020, DET-AI-076)."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em páginas que o navegador do agente lê.",
+        "mitigation": "Tratar conteúdo web como dado; limitar ferramentas por projeto."
+      },
+      {
+        "risk": "Roubo de segredos guardados em projetos.",
+        "mitigation": "Segredos com escopo mínimo e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Há uma instância de Agent Zero exposta ou não inventariada nos nossos ativos.",
+      "data_sources": [
+        "varredura de ativos externos",
+        "inventário de contêineres"
+      ],
+      "logic": "Procurar o título 'Agent Zero' nas portas 50080/5080 e a imagem agent0ai/agent-zero; cruzar com donos conhecidos; instância aberta sem login é incidente de configuração.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Uso legítimo é comum; confirme com o dono."
+    },
+    {
+      "hypothesis": "Um contêiner Agent Zero dispara ferramentas de ataque contra a rede interna.",
+      "data_sources": [
+        "telemetria de processos no host Docker",
+        "logs de rede"
+      ],
+      "logic": "Processos de varredura ou exploração filhos do contêiner agent-zero, ou egress a provedores de LLM seguido de varredura interna.",
+      "existing_detections": [
+        "DET-AI-053",
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Equipes de segurança que usam o perfil 'Hacker' em laboratório."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Atores de ameaça experimentaram o Agent Zero, mas não há uso operacional documentado nas fontes lidas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "GTIG cita experimentação sem caso; GitGuardian repete; nenhum relatório descreve intrusão.",
+      "source_ids": [
+        "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "statement": "A maior parte das instâncias expostas é de usuários comuns, não de operadores ofensivos.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Ferramenta de uso geral com base grande; contagens de exposição não distinguem uso.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Caso concreto por trás da menção da GTIG.",
+      "pir": "Que ator usou o Agent Zero, contra quem e com que resultado?"
+    },
+    {
+      "gap": "Marca no tráfego contra alvos.",
+      "pir": "O Agent Zero deixa algum identificador próprio no tráfego que gera contra alvos?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-AGENT-ZERO",
+    "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

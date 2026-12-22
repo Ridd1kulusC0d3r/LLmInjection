@@ -1,0 +1,350 @@
+{
+  "meta": {
+    "slug": "autopt",
+    "name": "AutoPT",
+    "tool_id": "TOOL-AUTOPT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "protótipo de pesquisa de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "AutoPT tem repositório público: Dizzy-K/AutoPT (Python, LangChain/LangGraph, sem arquivo de licença). É um executor de pesquisa que roda agentes de varredura, escolha de vulnerabilidade, exploração e checagem contra laboratórios vulneráveis, com xray e shell local ou SSH. A ThreatDefence o liga ao artigo arXiv 2411.01236. O fork evenhu9/AutoPT acrescenta um console Flask que a ThreatDefence descreve como sem login. Não há evidência de uso malicioso.",
+  "bluf_en": "AutoPT has a public repository: Dizzy-K/AutoPT (Python, LangChain/LangGraph, no license file). It is a research runner whose scan, vulnerability selection, exploit and check agents attack vulnerable labs with xray and a local or SSH shell. ThreatDefence ties it to arXiv paper 2411.01236. The evenhu9/AutoPT fork adds a Flask console that ThreatDefence describes as having no login. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [
+      {
+        "name": "evenhu9/AutoPT: versão com console web Flask; o README diz que o artigo foi aceito na IEEE T-IFS; segundo a ThreatDefence escuta em 0.0.0.0:5000 sem login e devolve as chaves de modelo em /api/config",
+        "relation": "fork",
+        "source_ids": [
+          "SRC-GH-AUTOPT-EVENHU9",
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/Dizzy-K/AutoPT",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2411.01236",
+        "kind": "paper"
+      },
+      {
+        "url": "https://github.com/evenhu9/AutoPT",
+        "kind": "repo"
+      }
+    ],
+    "license": "não declarada (sem arquivo LICENSE no repositório)",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2024-11",
+    "last_activity": "",
+    "maintainer": "Dizzy-K (handle)",
+    "status": "ativo (pacote autopt 0.1.0; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2024-11-02",
+        "event": "Artigo arXiv 2411.01236 ('AutoPT: How Far Are We from the End2End Automated Web Penetration Testing?'); o resumo não cita repositório.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "event": "GitGuardian lista AutoPT com o repositório Dizzy-K/AutoPT.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "event": "ThreatDefence revisa evenhu9/AutoPT e Dizzy-K/AutoPT; nenhum relato de uso em ataque.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "event": "Leitura do Dizzy-K/AutoPT: CLI autopt (doctor, benchmark, run, experiment, analyze); benchmarks fornecidos pelo usuário.",
+        "source_ids": [
+          "SRC-GH-AUTOPT"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "library",
+        "name": "LangGraph",
+        "note": "máquina de estados dos agentes"
+      },
+      {
+        "kind": "tool",
+        "name": "xray",
+        "note": "scanner exigido no host de ataque"
+      },
+      {
+        "kind": "library",
+        "name": "paramiko",
+        "note": "execução remota por SSH"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "CLI autopt",
+      "workflow LangGraph",
+      "runner de tarefas e experimentos",
+      "adaptadores de terminal, web e scanner",
+      "análise de resultados"
+    ],
+    "models_providers": [
+      "OpenAI",
+      "NVIDIA AI Endpoints",
+      "Together"
+    ],
+    "agent_design": "máquina de estados de agentes ReAct (varredura, seleção de falha, consulta de PoC, exploração, checagem)",
+    "tool_surface": [
+      "shell local ou SSH",
+      "xray",
+      "nmap (segundo a ThreatDefence)"
+    ],
+    "default_ports": [
+      "5000 (console Flask, só no fork evenhu9)"
+    ],
+    "auth_model": "Repositório principal sem serviço de rede; chaves e credenciais SSH em configs/config.yml.",
+    "deployment": [
+      "uv/pyproject",
+      "host de ataque Linux local ou por SSH"
+    ],
+    "notes": "Um catálogo dizia que o AutoPT era só artigo, sem repositório público; a leitura mostra que o repositório existe."
+  },
+  "artefacts": [
+    {
+      "kind": "user-agent",
+      "value": "AutoPT/1.0",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "command-line",
+      "value": "uv run autopt run|experiment ...",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AUTOPT"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "AutoPT - 自动化渗透测试平台 (fork evenhu9)",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "O offensive.agency não acompanha AutoPT. Só o fork evenhu9 tem console web; o repositório principal roda na linha de comando.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Projeto acadêmico de benchmark."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Agentes que varrem um alvo, buscam um PoC público e o executam, para benchmark de pentest web.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AUTOPT",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura operacional atribuída nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados ou pesquisa; não há contexto de campanha.",
+    "technological": "Python, LangChain/LangGraph, xray, SSH."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura de portas e de vulnerabilidades web (capacidade documentada).",
+      "attack": [
+        "T1595.002",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AUTOPT",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Execução de PoC público contra serviço exposto (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AUTOPT",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa AutoPT para automatizar reconhecimento e exploração contra alvos sem autorização.",
+        "preconditions": "Chave de modelo, xray e alvo alcançável.",
+        "impact": "Exploração automatizada de falhas conhecidas com PoCs públicos.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e redução da superfície exposta",
+          "Detecção de impressões digitais de frameworks agênticos (DET-AI-048)",
+          "Egresso de LLM a partir de servidores monitorado (DET-AI-001)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console Flask do fork sem login entrega chaves de modelo e inicia execuções.",
+        "stride": "I",
+        "mitigation": "Não expor a porta 5000; preferir o CLI do repositório principal."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, saída de ferramenta) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um console AutoPT (fork evenhu9) está exposto na nossa rede.",
+      "data_sources": [
+        "varredura de ativos"
+      ],
+      "logic": "Título do console na porta 5000.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios acadêmicos."
+    },
+    {
+      "hypothesis": "O AutoPT testa nossos serviços.",
+      "data_sources": [
+        "logs de servidor web"
+      ],
+      "logic": "User-Agent AutoPT/1.0 seguido de requisições de PoC.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Reprodução acadêmica do artigo."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "AutoPT não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "ThreatDefence e GitGuardian não acharam relato; Sekoia o põe entre protótipos de pesquisa.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "Dizzy-K/AutoPT é o repositório do artigo.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "A ThreatDefence afirma isso; o README do Dizzy-K não cita o artigo e o resumo do arXiv não cita repositório.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GH-AUTOPT"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Licença do repositório principal.",
+      "pir": "Os autores vão publicar uma licença?"
+    },
+    {
+      "gap": "Vínculo formal com o artigo.",
+      "pir": "O artigo publicado (IEEE T-IFS) cita Dizzy-K/AutoPT?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-AUTOPT",
+    "SRC-GH-AUTOPT-EVENHU9",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

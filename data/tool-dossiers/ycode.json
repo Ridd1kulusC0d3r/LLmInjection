@@ -1,0 +1,391 @@
+{
+  "meta": {
+    "slug": "ycode",
+    "name": "ycode (月落 YUELuo)",
+    "tool_id": "TOOL-YCODE",
+    "hub_id": "HUB-ARTEX",
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico (derivado do ARTEX)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README chinês e página do GitHub do 2561769445/ycode-auto-pentest (3 commits, AGPL-3.0). Fork declarado do RuoJi6/ARTEX 0.3.23; o rastreador o conta dentro do ARTEX (cluster yueluo, 9 hosts) e o dossiê artex já o cita. Strings de sondas e user agent vêm da página ARTEX do rastreador. Nada foi executado."
+  },
+  "bluf_pt": "ycode, com a marca 月落 (YUELuo), é uma reelaboração do ARTEX 0.3.23 (AGPL-3.0, Go e Next.js) publicada como ycode-auto-pentest. Acrescenta 18 ferramentas em Go puro para fingerprint de WAF e mutação de payload, sondagem de SSRF, verificação de login e reuso de credenciais em SSH, SMB, Redis, MySQL e PostgreSQL, descoberta de host e usuário por NBNS, enumeração LDAP e AS-REP roasting, além de 17 skills de metodologia, exportação de relatório e autenticação em duas camadas. As sondas deixam strings fixas para as quais o rastreador tem regras. Não há evidência de uso malicioso.",
+  "bluf_en": "ycode, branded 月落 (YUELuo), is a rework of ARTEX 0.3.23 (AGPL-3.0, Go and Next.js) published as ycode-auto-pentest. It adds 18 pure-Go tools for WAF fingerprinting and payload mutation, SSRF probing, login and credential-reuse checks over SSH, SMB, Redis, MySQL and PostgreSQL, NBNS host and user discovery, LDAP enumeration and AS-REP roasting, plus 17 methodology skills, report export and two-layer authentication. Its probes leave fixed strings the tracker has rules for. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "月落",
+      "YUELuo",
+      "ycode-auto-pentest"
+    ],
+    "forks_variants": [
+      {
+        "name": "ARTEX 0.3.23 (RuoJi6/ARTEX): base declarada do YUELuo",
+        "relation": "upstream",
+        "source_ids": [
+          "SRC-GH-YCODE",
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/2561769445/ycode-auto-pentest",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/RuoJi6/ARTEX",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Go",
+      "TypeScript (Next.js)"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "2561769445 (handle); base atribuída ao ARTEX",
+    "status": "inicial (3 commits na main)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 41,
+      "forks": 32,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub lida em 21/12"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-24",
+        "event": "Rastreador publica regras para o user agent YCode-recon.",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "event": "Rastreador publica regras para as sondas de rede do YUELuo (SMB, NBNS, Kerberos, DNS, SSRF, WAF).",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "repo",
+        "name": "RuoJi6/ARTEX 0.3.23",
+        "note": "base declarada"
+      },
+      {
+        "kind": "image",
+        "name": "PostgreSQL 16 (contêiner ycode-pg)",
+        "note": "escuta só em 127.0.0.1"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "planner e workers do ARTEX",
+      "grafo global de ativos e grafo de exploração",
+      "18 ferramentas em Go",
+      "17 skills de metodologia",
+      "exportador de relatório",
+      "portão Basic externo"
+    ],
+    "models_providers": [
+      "qualquer modelo com protocolo OpenAI (README cita GLM, DeepSeek e gateway próprio)"
+    ],
+    "agent_design": "multiagente herdado do ARTEX com 'doutrinas' fixas no código",
+    "tool_surface": [
+      "waf_probe",
+      "ssrf_probe",
+      "http_login_check",
+      "tcp_probe",
+      "nbns_probe",
+      "dir_probe",
+      "subdomain_probe",
+      "ssh_check",
+      "smb_check",
+      "db_check",
+      "asrep_roast",
+      "ldap_enum"
+    ],
+    "default_ports": [
+      "8787 (console)"
+    ],
+    "auth_model": "Portão HTTP Basic externo com segredo aleatório gerado no install e limite por IP; login admin interno sem padrão de fábrica, usuário fixo YUELuo.",
+    "deployment": [
+      "setup.sh com binário único",
+      "/root/ycode com PostgreSQL em Docker"
+    ],
+    "notes": "Bloqueio de domínios de governo e educação por padrão (herdado do ARTEX); regras allow/deny por tarefa."
+  },
+  "artefacts": [
+    {
+      "kind": "user-agent",
+      "value": "YCode-recon/0.3",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "X-YC-Junk (cabeçalho de bypass de WAF)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "yc-waf-clean-probe em URI ou corpo; domínio de linha de base yc-ssrf-baseline[.]invalid",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "dns",
+      "value": "consultas wcprobe-<número>.<domínio> (subdomain_probe)",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "windows-event",
+      "value": "estação YCODE em eventos 4624, 4625 e 4776 (smb_check)",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "月落",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "kind": "path",
+      "value": "/root/ycode/ e contêiner ycode-pg",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-YCODE"
+      ]
+    }
+  ],
+  "exposure_notes": "O rastreador conta o YUELuo como cluster do ARTEX (9 hosts). A GitGuardian achou 13 serviços com o título '月落'; o título é palavra comum em chinês, então confirme com outros traços. O portão Basic esconde o console de quem não tem acesso.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Do perímetro ao domínio: bypass de WAF, reuso de credenciais, AS-REP roasting e enumeração LDAP por agentes.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-YCODE",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Poucos consoles expostos contados pelo rastreador; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OA-AGENT-ARTEX-2026-12",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Derivado chinês do ARTEX publicado para pesquisa; sem contexto de campanha.",
+    "technological": "Go, Next.js, PostgreSQL, ARTEX 0.3.23."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Fingerprint de WAF, varredura de portas, diretórios e subdomínios (capacidade documentada).",
+      "attack": [
+        "T1595.002",
+        "T1595.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-YCODE"
+      ]
+    },
+    {
+      "phase": "credential-access",
+      "text": "AS-REP roasting e verificação de credenciais em SSH, SMB, web e bancos (capacidade documentada).",
+      "attack": [
+        "T1558.004",
+        "T1110.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-YCODE"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "text": "Enumeração LDAP de usuários, grupos e máquinas e descoberta NBNS de nome e usuário logado (capacidade documentada).",
+      "attack": [
+        "T1087.002",
+        "T1018",
+        "T1135"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-YCODE"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Reuso de credenciais em SMB e SSH dentro da rede (capacidade documentada).",
+      "attack": [
+        "T1021.002",
+        "T1021.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-YCODE"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador com um ponto de apoio usa o YUELuo para chegar a contas de domínio por reuso de credenciais e AS-REP roasting.",
+        "preconditions": "Acesso à rede interna e modelo com chamada de ferramentas.",
+        "impact": "Comprometimento de contas de domínio; as sondas são barulhentas e têm strings fixas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Exigir pré-autenticação Kerberos em todas as contas",
+          "Monitorar evento 4768 sem pré-autenticação",
+          "DET-AI-048 para user agent e cabeçalho"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "A rede interna mostra as sondas do YUELuo.",
+      "data_sources": [
+        "eventos de segurança do Windows",
+        "DNS",
+        "IDS em 445, 137 e 88"
+      ],
+      "logic": "Estação YCODE em 4624, 4625 ou 4776; consultas DNS wcprobe-<número>; 4768 sem pré-autenticação de contas não-máquina em rajada.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Pentests internos com YUELuo."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "ycode/YUELuo não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; Sekoia e GitGuardian o listam sem uso em ataque.",
+      "source_ids": [
+        "SRC-GH-YCODE",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "statement": "ycode/YUELuo é derivado do ARTEX 0.3.23.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "O README declara a base e o build ainda gera o binário artex.",
+      "source_ids": [
+        "SRC-GH-YCODE",
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Código no repositório: só 3 commits, o README fala de pacotes zip de release.",
+      "pir": "Onde o binário YUELuo é distribuído e quem o baixa?"
+    },
+    {
+      "gap": "A GitGuardian diz que o ycode traz só texto de skill de caça a vazamentos no GitHub.",
+      "pir": "A skill de vazamentos é parte do YUELuo ou de outra variante?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-YCODE",
+    "SRC-OA-AGENT-ARTEX-2026-12",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

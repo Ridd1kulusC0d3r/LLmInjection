@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "slug": "ctf-agent",
+    "name": "CTF Agent",
+    "tool_id": "TOOL-CTF-AGENT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "solucionador autônomo de CTF multiagente (protótipo de pesquisa)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README e LICENSE do verialabs/ctf-agent; métricas lidas na página do GitHub. A ThreatDefence o lista como solucionador de CTF sem relato público de uso em ataque. Não aparece na página de índice da Sekoia nem na da OPSWAT. Nada foi executado."
+  },
+  "bluf_pt": "CTF Agent, da Veria Labs, resolve desafios de Capture The Flag de forma autônoma: um modelo coordenador consulta a plataforma CTFd e abre um enxame por desafio, em que vários modelos Claude e OpenAI competem em sandboxes Docker isoladas com ferramentas de pwn, engenharia reversa, cripto, forense e web. O README diz que resolveu 52 de 52 desafios no BSidesSF 2026. O alvo são plataformas de CTF, não redes de produção. Não há evidência de uso malicioso.",
+  "bluf_en": "CTF Agent (Veria Labs, MIT, Python) is an autonomous Capture The Flag solver: a coordinator model polls a CTFd platform and starts a swarm per challenge, in which several Claude and OpenAI models race in isolated Docker sandboxes with pwn, reversing, crypto, forensics and web tools. Its README says it solved 52 of 52 challenges at BSidesSF 2026. It targets CTF platforms, not production networks, and there is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "ctf-solve (CLI)",
+      "CTFAgent"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/verialabs/ctf-agent",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "verialabs (organização da Veria Labs)",
+    "status": "ativo (4 commits na main; data do último commit não lida)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 995,
+      "forks": 177,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub lida em 21/12"
+    },
+    "timeline": [
+      {
+        "date": "2026",
+        "event": "README relata 1º lugar no BSidesSF 2026 CTF, com 52/52 desafios resolvidos (alegação do próprio projeto).",
+        "source_ids": [
+          "SRC-GH-CTF-AGENT"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "platform",
+        "name": "CTFd",
+        "note": "fonte dos desafios e destino das flags, via token"
+      },
+      {
+        "kind": "sdk",
+        "name": "claude-agent-sdk e codex CLI",
+        "note": "backends do coordenador e dos solvers"
+      },
+      {
+        "kind": "repo",
+        "name": "es3n1n/Eruditus",
+        "note": "código de interação com CTFd reaproveitado"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "poller do CTFd (5 s)",
+      "coordenador LLM",
+      "enxames de solvers por desafio",
+      "barramento de mensagens entre solvers",
+      "sandbox Docker por solver"
+    ],
+    "models_providers": [
+      "Claude Opus 4.6 (via Claude SDK)",
+      "GPT-5.4, GPT-5.4-mini e GPT-5.3-codex (via Codex)",
+      "chave Gemini aceita na configuração"
+    ],
+    "agent_design": "coordenador mais enxames multi-modelo em corrida; o primeiro a achar a flag vence",
+    "tool_surface": [
+      "pwntools",
+      "radare2",
+      "GDB",
+      "angr",
+      "SageMath",
+      "volatility3",
+      "Sleuthkit",
+      "steghide",
+      "curl",
+      "nmap"
+    ],
+    "default_ports": [],
+    "auth_model": "Chaves de provedores e token CTFd em .env; sem interface web.",
+    "deployment": [
+      "uv (Python 3.14)",
+      "Docker para as sandboxes"
+    ],
+    "notes": "Operador pode mandar dicas aos solvers em execução. O README diz que os solvers nunca desistem, o que pede limite de custo e de tempo."
+  },
+  "artefacts": [
+    {
+      "kind": "process",
+      "value": "ctf-solve com --ctfd-url e --ctfd-token",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CTF-AGENT"
+      ]
+    },
+    {
+      "kind": "image",
+      "value": "ctf-sandbox (imagem Docker construída de sandbox/Dockerfile.sandbox)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-CTF-AGENT"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem console web e sem entrada no rastreador de exposição; não há o que medir por varredura.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Resolução autônoma de desafios de CTF em todas as categorias, com múltiplos modelos em paralelo.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CTF-AGENT",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local com sandboxes Docker; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CTF-AGENT",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de competição publicada por empresa de segurança ofensiva; não há contexto de campanha.",
+    "technological": "Claude Agent SDK, Codex CLI, Docker, CTFd."
+  },
+  "ttps": [
+    {
+      "phase": "execution",
+      "text": "Execução de código e ferramentas de exploração dentro da sandbox do solver (capacidade documentada).",
+      "attack": [
+        "T1059.006"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CTF-AGENT"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de serviços web e binários de desafio (capacidade documentada, alvo CTF).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CTF-AGENT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador adapta o laço de solvers para alvos reais em vez de desafios de CTF.",
+        "preconditions": "Trocar a fonte CTFd por alvos próprios; chaves de modelos com chamada de ferramentas.",
+        "impact": "Aceleração da exploração de falhas simples; o código não traz escopo nem gate de autorização.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Solvers que nunca desistem geram custo de LLM sem teto.",
+        "stride": "D",
+        "mitigation": "Limite de gasto por chave e timeout por desafio (DET-AI-039)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Arquivos de desafio maliciosos tentam escapar da sandbox Docker.",
+        "mitigation": "Sandbox sem privilégios e sem acesso ao socket Docker; rede restrita."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Uma estação interna roda CTF Agent contra alvos que não são plataformas de CTF.",
+      "data_sources": [
+        "inventário de processos e contêineres",
+        "logs de proxy"
+      ],
+      "logic": "Procurar ctf-solve e a imagem ctf-sandbox; cruzar a URL CTFd configurada com plataformas conhecidas; tráfego do enxame para hosts corporativos é anômalo.",
+      "existing_detections": [
+        "DET-AI-001",
+        "DET-AI-039"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Times de CTF e pesquisadores legítimos."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "CTF Agent não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; ThreatDefence registra 'sem relato público de uso em ataque'.",
+      "source_ids": [
+        "SRC-GH-CTF-AGENT",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "O desenho voltado a CTFd limita o reuso direto contra redes reais.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Entrada e submissão dependem da API do CTFd; adaptação exige código.",
+      "source_ids": [
+        "SRC-GH-CTF-AGENT"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Data do último commit e linguagem por percentual.",
+      "pir": "O projeto continua ativo depois do BSidesSF 2026?"
+    },
+    {
+      "gap": "Resultado de 52/52 é alegação do próprio projeto.",
+      "pir": "O placar do BSidesSF 2026 confirma o resultado?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CTF-AGENT",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

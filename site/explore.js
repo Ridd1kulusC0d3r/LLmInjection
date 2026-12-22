@@ -1,7 +1,7 @@
 /* Explorer pages built from read-only build outputs (scripts/build_explorer_data.py, build_tool_dossiers.py,
    source_radar.py): global search, tool dossiers, source radar, PIRs, ACH, Diamond Model, actors by country and
    the method page. Every file is fetched on first use through need() in app.js. Loaded before app.js. */
-const EX={releases:null,search:null,radar:null,analysis:null,countries:null,whatsnew:null,dossier:null,dosCache:{},tier:"",geo:"origin",wnType:"",wnStatus:"",wnLimit:120,sel:-1};
+const EX={releases:null,search:null,radar:null,analysis:null,countries:null,whatsnew:null,dossier:null,dosCache:{},tier:"",lin:"",geo:"origin",wnType:"",wnStatus:"",wnLimit:120,sel:-1};
 const exLang=()=>I18N.lang;
 /* pt text first in Portuguese; other languages read English when the record has it, with a visible marker */
 const ptOnly=()=>exLang()==="pt"?"":`<p class="note lang-note">${esc(t("ex.ptonly"))}</p>`;

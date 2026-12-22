@@ -183,7 +183,7 @@ def upstream_ref(u: dict) -> str:
     return f'{bp.esc(u["kind"])}: <code>{bp.esc(u["url"])}</code>'
 
 
-def render(d: dict, e: dict | None, p) -> str:
+def render(d: dict, e: dict | None, p, lin: dict | None = None, names: dict | None = None, slugs: dict | None = None) -> str:
     bp = _bp()
     esc, tbl = bp.esc, bp.table
     m, i, o, a = d["meta"], d["identity"], d["osint"], d["architecture"]
@@ -203,6 +203,17 @@ def render(d: dict, e: dict | None, p) -> str:
         ["Situação", esc(i["status"] or "–")], ["Licença", esc(i["license"] or "–")], ["Linguagem", esc(", ".join(i["language"]) or "–")],
         ["Primeiro sinal", esc(i["first_seen"] or "–")], ["Última atividade", esc(i["last_activity"] or "–")],
         ["Fontes do projeto", " ".join(upstream_ref(u) for u in i["upstream"]) or "–"]])]
+    if lin and (lin["parent"] or lin["children"]):
+        names, slugs = names or {}, slugs or {}
+        ref = lambda t: (f'<a href="dossier-{esc(slugs[t])}.html">{esc(names.get(t, t))}</a>' if t in slugs else esc(names.get(t, t)))  # noqa: E731
+        rows = []
+        if lin["parent"]:
+            rows.append(["Derivado de", ref(lin["parent"]) + (f" ({esc(lin['parent_status'])})" if lin["parent_status"] else "")])
+        if lin["root"] != d["meta"].get("tool_id"):
+            rows.append(["Família (raiz)", ref(lin["root"])])
+        if lin["children"]:
+            rows.append(["Derivados", ", ".join(ref(c) for c in lin["children"])])
+        out += ["<h3>Linhagem</h3>", tbl(["Campo", "Valor"], rows)]
     if i["forks_variants"]:
         out += ["<h3>Forks, rebrands e homônimos</h3>",
                 tbl(["Nome", "Relação", "Fontes"], [[esc(f["name"]), esc(f["relation"]), p.srcs(f.get("source_ids", []))] for f in i["forks_variants"]])]
@@ -309,30 +320,54 @@ def index_body(ds: list[dict], exp: dict) -> str:
             + bp.table(["Ferramenta", "Nível", "Classificação", "Uso malicioso", "IPs ativos", "BLUF"], rows))
 
 
+def lineage(ds: list[dict]) -> dict:
+    """Derivation lineage between tools, read only from `derived-from` relationships in data/relationships.json
+    (tool -> tool). For each tool id: parent (its direct upstream), root (the top of the chain), children (direct
+    derivatives), and the evidence status of the parent edge. A dossier slug is attached where the tool has one."""
+    rels = [r for r in _load(ROOT / "data" / "relationships.json")
+            if r.get("relationship") == "derived-from" and str(r.get("source", "")).startswith("TOOL-") and str(r.get("target", "")).startswith("TOOL-")]
+    parent = {r["source"]: r for r in rels}
+    slug = {x["meta"]["tool_id"]: x["meta"]["slug"] for x in ds if x["meta"].get("tool_id")}
+    out: dict = {}
+    for tid in {*parent, *(r["target"] for r in rels)}:
+        root, seen = tid, {tid}
+        while root in parent and parent[root]["target"] not in seen:
+            root = parent[root]["target"]
+            seen.add(root)
+        out[tid] = {"parent": parent[tid]["target"] if tid in parent else None, "parent_slug": slug.get(parent[tid]["target"]) if tid in parent else None,
+                    "parent_status": parent[tid].get("evidence_status") if tid in parent else None,
+                    "root": root, "root_slug": slug.get(root), "children": sorted(r["source"] for r in rels if r["target"] == tid)}
+    return out
+
+
 def _conf(raw: str) -> str:
     sys.path.insert(0, str(ROOT / "scripts"))
     from report_structure import confidence  # noqa: PLC0415
     return confidence(raw)
 
 
-def index_extra(d: dict, tool: dict) -> dict:
+def index_extra(d: dict, tool: dict, lin: dict | None = None) -> dict:
     """What the Offensive tools page shows on each card besides the meta fields: the tool's kind and exposure slug from
     data/tools.json, and the first key judgment (its confidence is the card's confidence)."""
     j = (d.get("judgments") or [{}])[0]
     return {"kind": tool.get("kind"), "evidence": tool.get("malicious_use_evidence"), "exposure_slug": tool.get("exposure_slug"), "kj_first": j.get("statement"),
-            "kj_prob": j.get("probability"), "confidence_raw": j.get("confidence"), "confidence": _conf(j.get("confidence") or "") or None, "judgments": len(d.get("judgments") or [])}
+            "kj_prob": j.get("probability"), "confidence_raw": j.get("confidence"), "confidence": _conf(j.get("confidence") or "") or None, "judgments": len(d.get("judgments") or []),
+            **({"derived_from": lin["parent"], "derived_from_slug": lin["parent_slug"], "derived_status": lin["parent_status"], "lineage_root": lin["root"],
+                "lineage_root_slug": lin["root_slug"], "derivatives": len(lin["children"])} if lin else {})}
 
 
 def build(out: Path) -> list[str]:
     bp = _bp()
     p, exp, ds = bp.Pages(), exposure(), dossiers()
+    lin = lineage(ds)
+    names_by_tool = {t["id"]: t.get("name", t["id"]) for t in _load(ROOT / "data" / "tools.json")}
     d = out / "static"
     d.mkdir(parents=True, exist_ok=True)
     names = []
     for x in ds:
         s = x["meta"]["slug"]
         name = f"dossier-{s}.html"
-        (d / name).write_text(bp.page(f"Dossiê: {x['meta']['name']}", render(x, exp.get(s), p), name, x["bluf_pt"][:200]), encoding="utf-8")
+        (d / name).write_text(bp.page(f"Dossiê: {x['meta']['name']}", render(x, exp.get(s), p, lin.get(x["meta"].get("tool_id")), names_by_tool, {y["meta"]["tool_id"]: y["meta"]["slug"] for y in ds}), name, x["bluf_pt"][:200]), encoding="utf-8")
         names.append(name)
     (d / "dossiers.html").write_text(bp.page("Dossiês por ferramenta", index_body(ds, exp), "dossiers.html",
                                              "Dossiês de inteligência por framework ofensivo agêntico."), encoding="utf-8")
@@ -345,7 +380,7 @@ def build(out: Path) -> list[str]:
     keep = ("slug", "name", "tier", "classification", "dual_use", "malicious_use_evidence", "tool_id", "hub_id", "diamond_id", "as_of")
     (out / "dossiers-index.json").write_text(json.dumps({"as_of": max((x["meta"]["as_of"] for x in ds), default=""), "index": [
         {**{k: x["meta"].get(k) for k in keep}, "bluf_pt": x["bluf_pt"], "bluf_en": x["bluf_en"], "active": exp.get(x["meta"]["slug"], {}).get("active"),
-         "page": f"static/dossier-{x['meta']['slug']}.html", **index_extra(x, tools.get(x["meta"]["tool_id"]) or {})} for x in ds],
+         "page": f"static/dossier-{x['meta']['slug']}.html", **index_extra(x, tools.get(x["meta"]["tool_id"]) or {}, lin.get(x["meta"]["tool_id"]))} for x in ds],
         "no_dossier": sorted(t["id"] for t in tools.values() if t["id"] not in {x["meta"]["tool_id"] for x in ds})},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "dossiers").mkdir(exist_ok=True)

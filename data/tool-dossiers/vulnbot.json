@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "slug": "vulnbot",
+    "name": "VulnBot",
+    "tool_id": "TOOL-VULNBOT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "protótipo de pesquisa de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "VulnBot é o código do artigo arXiv 2501.13411 (MIT, Python 3.11, KHenryAegis): agentes de reconhecimento, varredura e exploração planejam com um modelo e rodam comandos numa shell SSH de um Kali separado, com MySQL e RAG opcional (Milvus, base Langchain-Chatchat). A API da base de conhecimento usa a porta 7861. Não há evidência de uso malicioso.",
+  "bluf_en": "VulnBot is the code for arXiv paper 2501.13411 (MIT, Python 3.11, KHenryAegis): reconnaissance, scanning and exploitation agents plan with a model and run commands in an SSH shell on a separate Kali host, with MySQL and optional RAG (Milvus, built on Langchain-Chatchat). The knowledge base API uses port 7861. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/KHenryAegis/VulnBot",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2501.13411",
+        "kind": "paper"
+      },
+      {
+        "url": "https://github.com/chatchat-space/Langchain-Chatchat",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025-01",
+    "last_activity": "",
+    "maintainer": "KHenryAegis (handle)",
+    "status": "desconhecido (commit revisado pela ThreatDefence datado de 2026-11-08)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2025-01",
+        "event": "Artigo arXiv 2501.13411 citado no README.",
+        "source_ids": [
+          "SRC-GH-VULNBOT"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "event": "Commit revisado pela ThreatDefence (9a12effa).",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "event": "GitGuardian lista VulnBot entre os protótipos de pesquisa.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "framework",
+        "name": "Langchain-Chatchat",
+        "note": "base da implementação de RAG"
+      },
+      {
+        "kind": "library",
+        "name": "Milvus",
+        "note": "banco vetorial opcional"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "cli.py (init, start -a, vulnbot -m)",
+      "agentes de reconhecimento, varredura e exploração",
+      "shell SSH no Kali",
+      "MySQL",
+      "RAG com Milvus",
+      "API FastAPI da base de conhecimento",
+      "Streamlit"
+    ],
+    "models_providers": [
+      "qualquer endpoint configurado por base_url e llm_model_name"
+    ],
+    "agent_design": "multiagente que imita as fases de uma equipe humana de pentest",
+    "tool_surface": [
+      "ferramentas do Kali via SSH"
+    ],
+    "default_ports": [
+      "7861 (API da base de conhecimento)",
+      "8501 (Streamlit, segundo a ThreatDefence)"
+    ],
+    "auth_model": "API da base de conhecimento sem autenticação, segundo a ThreatDefence; credenciais SSH do Kali na configuração.",
+    "deployment": [
+      "Python 3.11 + pip",
+      "host Kali separado"
+    ],
+    "notes": "Comandos do modelo rodam sem etapa de aprovação, segundo a ThreatDefence."
+  },
+  "artefacts": [
+    {
+      "kind": "port",
+      "value": "7861/tcp (FastAPI 'Server', caminhos /knowledge_base/)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-VULNBOT",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "command-line",
+      "value": "python cli.py vulnbot -m <n>",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-VULNBOT"
+      ]
+    },
+    {
+      "kind": "file-path",
+      "value": "logs/Auto-Pentest.log",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "file-path",
+      "value": "/etc/legal criado e /etc/motd removido no Kali após login SSH",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "O offensive.agency não acompanha VulnBot. A API em 7861 é o único serviço de rede; o alvo só vê ferramentas do Kali.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Projeto acadêmico."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest multiagente que dirige um Kali por SSH.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-VULNBOT",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura operacional atribuída nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados ou pesquisa; não há contexto de campanha.",
+    "technological": "Python, SSH, Kali, MySQL, Milvus, FastAPI."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento e varredura com ferramentas do Kali (capacidade documentada).",
+      "attack": [
+        "T1595.002",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNBOT",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de serviços expostos (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-VULNBOT"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa VulnBot para automatizar reconhecimento e exploração contra alvos sem autorização.",
+        "preconditions": "Acesso a modelo, um Kali e alvo alcançável.",
+        "impact": "Automação de varredura e exploração de falhas conhecidas.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e redução da superfície exposta",
+          "Detecção de impressões digitais de frameworks agênticos (DET-AI-048)",
+          "Egresso de LLM a partir de servidores monitorado (DET-AI-001)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "API da base de conhecimento sem autenticação exposta na rede.",
+        "stride": "I",
+        "mitigation": "Ligar a 127.0.0.1 e bloquear 7861 e 8501 no firewall."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, saída de ferramenta) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um controlador VulnBot dirige um Kali na nossa rede fora de engajamento.",
+      "data_sources": [
+        "EDR (processos)",
+        "logs SSH",
+        "proxy de saída"
+      ],
+      "logic": "cli.py vulnbot e logins SSH seguidos da criação de /etc/legal no Kali; chamadas de LLM do mesmo controlador.",
+      "existing_detections": [
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Pesquisadores e alunos reproduzindo o artigo."
+    },
+    {
+      "hypothesis": "Uma API da base de conhecimento do VulnBot está exposta.",
+      "data_sources": [
+        "varredura de ativos"
+      ],
+      "logic": "Serviço FastAPI na 7861 com caminhos /knowledge_base/.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Outros projetos Langchain-Chatchat usam a mesma porta."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "VulnBot não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "ThreatDefence e GitGuardian não acharam relato; Sekoia o põe entre protótipos de pesquisa.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Exposição real da porta 7861 com assinatura VulnBot.",
+      "pir": "Há APIs da base de conhecimento do VulnBot abertas na internet?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-VULNBOT",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

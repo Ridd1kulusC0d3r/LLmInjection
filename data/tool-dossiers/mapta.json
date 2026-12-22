@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "slug": "mapta",
+    "name": "MAPTA",
+    "tool_id": "TOOL-MAPTA",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "C",
+    "classification": "protótipo de pesquisa de pentest web agêntico (release incompleta)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "O repositório não tem README; lidos main.py e LICENSE no original em 21/12/2026, a página do repositório (descrição e métricas) e o resumo do artigo arXiv:2508.20816. main.py importa o módulo function_tool, ausente do repositório (confirmado com 404), e redige o prompt de sistema. Nível C pela release incompleta. Nada executado."
+  },
+  "bluf_pt": "MAPTA é o código de um artigo acadêmico (arthurgervais/mapta, MIT): um agente coordenador sobre OpenAI gpt-5 delega a um agente de sandbox, que roda comandos e Python, e a um agente validador que exige prova de conceito; achados podem ir a um webhook do Slack. A release pública não roda como publicada: falta um módulo importado e o prompt de sistema foi redigido. O artigo relata 76,9% no benchmark XBOW. Não há evidência de uso malicioso.",
+  "bluf_en": "MAPTA is the code of an academic paper (arthurgervais/mapta, MIT): a coordinator agent on OpenAI gpt-5 delegates to a sandbox agent that runs commands and Python and to a validator agent that requires a proof of concept; findings can go to a Slack webhook. The public release does not run as published: an imported module is missing and the system prompt is redacted. The paper reports 76.9% on the XBOW benchmark. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "Multi-Agent Penetration Testing AI"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/arthurgervais/mapta",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2508.20816",
+        "kind": "paper"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2025-08-28",
+    "last_activity": "2025-08-28",
+    "maintainer": "arthurgervais (handle)",
+    "status": "parado (2 commits; release saneada e incompleta)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 143,
+      "forks": 31,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21"
+    },
+    "timeline": [
+      {
+        "date": "2025-08-28",
+        "event": "Artigo arXiv:2508.20816 publicado; commit 0c167b86 é o revisado pela ThreatDefence.",
+        "source_ids": [
+          "SRC-ARXIV-2508-20816-MAPTA",
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "event": "ThreatDefence aposenta as regras do MAPTA porque a release pública não roda como publicada.",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "sdk",
+        "name": "openai (AsyncOpenAI, Responses API)",
+        "note": "modelo gpt-5 fixo no código"
+      },
+      {
+        "kind": "sandbox",
+        "name": "SANDBOX_FACTORY",
+        "note": "sandbox fornecido pelo operador; os logs dos autores mostram E2B, segundo a ThreatDefence"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Regras aposentadas (release incompleta)",
+        "where": "ThreatDefence agentic-attack-detections, pasta retired",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "agente coordenador",
+      "agente de sandbox (sandbox_run_command, sandbox_run_python)",
+      "agente validador",
+      "alertas e resumo no Slack",
+      "UsageTracker de custo"
+    ],
+    "models_providers": [
+      "OpenAI gpt-5"
+    ],
+    "agent_design": "coordenador, executores em sandbox e validador com prova de conceito; varre em paralelo os alvos de targets.txt",
+    "tool_surface": [
+      "bash e Python no sandbox",
+      "nmap e ffuf (segundo o artigo)"
+    ],
+    "default_ports": [],
+    "auth_model": "Script local; chave OpenAI e webhook Slack por variável de ambiente.",
+    "deployment": [
+      "script Python único"
+    ],
+    "notes": "Sem README, sem requirements.txt e sem function_tool.py; quem o executa já editou o código."
+  },
+  "artefacts": [
+    {
+      "kind": "file",
+      "value": "targets.txt, scan_usage.log",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-MAPTA"
+      ]
+    },
+    {
+      "kind": "env-var",
+      "value": "SANDBOX_FACTORY, SLACK_WEBHOOK_URL",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-MAPTA"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. Script sem interface de rede nem porta; não há o que achar na internet.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. A release não funciona sem trabalho do operador, o que reduz o risco de uso direto."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Avaliação autônoma de aplicações web com validação de exploit, em lote sobre uma lista de alvos.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-MAPTA",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local ou em laboratório; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Pesquisa acadêmica com divulgação responsável declarada; não há contexto de campanha.",
+    "technological": "Python, OpenAI Responses API, sandbox externo, Slack."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura e fuzzing web no sandbox (capacidade descrita no artigo).",
+      "attack": [
+        "T1595.002"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-ARXIV-2508-20816-MAPTA"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de aplicação web com prova de conceito validada (capacidade descrita no artigo).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-ARXIV-2508-20816-MAPTA",
+        "SRC-GH-MAPTA"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa MAPTA contra alvos sem engajamento.",
+        "preconditions": "Reescrever o módulo ausente, fornecer um sandbox e um prompt de sistema, e ter chave OpenAI.",
+        "impact": "Varredura paralela de muitos alvos com validação de exploit; o artigo relata custo médio baixo por avaliação.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Uma cópia adaptada do MAPTA roda em host da empresa.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar main.py com targets.txt e scan_usage.log no mesmo diretório e chamadas à Responses API com metadados sandbox_agent ou validator_agent.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "MAPTA não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato público; a ThreatDefence não achou relato de vendor ou CERT em 26/11/2026.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "A release pública do MAPTA não roda sem modificação.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "main.py importa function_tool, ausente no repositório, e usa prompt de sistema redigido; a ThreatDefence chegou à mesma conclusão.",
+      "source_ids": [
+        "SRC-GH-MAPTA",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Fork newmapta (HUST-JYHLab) não lido.",
+      "pir": "O newmapta completa a release e é usado de forma independente?"
+    },
+    {
+      "gap": "Código de sandbox dos autores.",
+      "pir": "O sandbox E2B usado no artigo deixa artefatos de rede próprios?"
+    }
+  ],
+  "source_ids": [
+    "SRC-ARXIV-2508-20816-MAPTA",
+    "SRC-GH-MAPTA",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

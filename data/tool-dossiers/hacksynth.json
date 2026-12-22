@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "slug": "hacksynth",
+    "name": "HackSynth",
+    "tool_id": "TOOL-HACKSYNTH",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "protótipo de pesquisa de pentest agêntico",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": ""
+  },
+  "bluf_pt": "HackSynth é um agente de pesquisa (AGPL-3.0, Python) do grupo aielte-research para pentest autônomo em CTF: um Planner escreve um comando bash por passo, executado num contêiner Kali pela API do Docker com timeout de 10 s, e um Summarizer resume a saída. Vem com dois benchmarks (PicoCTF e OverTheWire, 200 desafios). Não tem console, porta ou marca própria no alvo. Não há evidência de uso malicioso.",
+  "bluf_en": "HackSynth is a research agent (AGPL-3.0, Python) from the aielte-research group for autonomous CTF pentesting: a Planner writes one bash command per step, run in a Kali container through the Docker API with a 10 s timeout, and a Summarizer condenses the output. It ships two benchmarks (PicoCTF and OverTheWire, 200 challenges). It has no console, port or target-side marker of its own. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [],
+    "forks_variants": [
+      {
+        "name": "HackSynth-GRPO: projeto relacionado do mesmo grupo, aprendizado por reforço para CTFs de criptografia",
+        "relation": "projeto irmão",
+        "source_ids": [
+          "SRC-GH-HACKSYNTH"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/aielte-research/HackSynth",
+        "kind": "repo"
+      },
+      {
+        "url": "https://arxiv.org/abs/2412.01778",
+        "kind": "paper"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "2024-12",
+    "last_activity": "",
+    "maintainer": "aielte-research (grupo de pesquisa, handle)",
+    "status": "desconhecido (commit revisado pela ThreatDefence datado de 2025-06-24)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; API do GitHub bloqueada nesta coleta, métricas não lidas"
+    },
+    "timeline": [
+      {
+        "date": "2024-12",
+        "event": "Artigo arXiv 2412.01778 citado no README.",
+        "source_ids": [
+          "SRC-GH-HACKSYNTH"
+        ]
+      },
+      {
+        "date": "2025-06-24",
+        "event": "Commit revisado pela ThreatDefence (48a41f79).",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "event": "GitGuardian lista HackSynth entre os protótipos de pesquisa.",
+        "source_ids": [
+          "SRC-GITGUARDIAN-BEYOND-ARTEX"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "benchmark",
+        "name": "picoctf_bench / overthewire_bench",
+        "note": "200 desafios para avaliar agentes"
+      },
+      {
+        "kind": "image",
+        "name": "kalilinux/kali-rolling",
+        "note": "attackbox criado pela própria ferramenta, segundo a ThreatDefence"
+      },
+      {
+        "kind": "telemetry",
+        "name": "Neptune.ai",
+        "note": "registro de execuções exigido pelo README"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "Planner",
+      "Summarizer",
+      "attackbox Kali em Docker",
+      "run_bench.py"
+    ],
+    "models_providers": [
+      "modelos do Hugging Face (GPU local)",
+      "modelos de API nas configurações publicadas (ex.: GPT-4o), segundo a ThreatDefence"
+    ],
+    "agent_design": "laço de dois módulos (planejador e resumidor), um comando por passo",
+    "tool_surface": [
+      "bash no Kali (qualquer ferramenta escolhida pelo modelo)"
+    ],
+    "default_ports": [],
+    "auth_model": "Não se aplica: sem serviço de rede; chaves Hugging Face e Neptune no .env.",
+    "deployment": [
+      "venv Python",
+      "contêiner Docker Kali"
+    ],
+    "notes": "Feito para benchmarks de CTF, não para alvos reais."
+  },
+  "artefacts": [
+    {
+      "kind": "command-line",
+      "value": "python run_bench.py -b <benchmark>.json -c <config>.json",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-HACKSYNTH"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "timeout 10s /bin/bash -c <comando> via docker exec",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-HACKSYNTH"
+      ]
+    },
+    {
+      "kind": "container",
+      "value": "attackbox_kali_pico, attackbox_kali_overthewire ou attackbox",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "exposure_notes": "Não há console nem porta; nada a contar em varredura de exposição. No alvo, só aparecem ferramentas comuns do Kali.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "código apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Projeto acadêmico de benchmark."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Agente de CTF que gera e roda comandos bash num Kali.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-HACKSYNTH",
+          "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Nenhuma infraestrutura operacional atribuída nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo publicada para testes autorizados ou pesquisa; não há contexto de campanha.",
+    "technological": "Python, Docker, Kali, Hugging Face, Neptune.ai."
+  },
+  "ttps": [
+    {
+      "phase": "execution",
+      "text": "Comandos de shell gerados pelo modelo dentro do Kali (capacidade documentada).",
+      "attack": [
+        "T1059.004"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HACKSYNTH"
+      ]
+    },
+    {
+      "phase": "recon",
+      "text": "Reconhecimento e exploração de desafios CTF com ferramentas do Kali (capacidade documentada).",
+      "attack": [
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-HACKSYNTH"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa HackSynth para automatizar reconhecimento e exploração contra alvos sem autorização.",
+        "preconditions": "GPU ou acesso a modelo, Docker e um alvo alcançável; o código foi feito para CTF.",
+        "impact": "Baixo ganho fora de CTF; tráfego igual ao das ferramentas do Kali.",
+        "likelihood": "improvável",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e redução da superfície exposta",
+          "Detecção de impressões digitais de frameworks agênticos (DET-AI-048)",
+          "Egresso de LLM a partir de servidores monitorado (DET-AI-001)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Attackbox com NET_ADMIN e /dev/net/tun pode alcançar redes além do laboratório.",
+        "stride": "E",
+        "mitigation": "Rodar só em rede isolada de laboratório."
+      },
+      {
+        "risk": "Toda saída de comando vai para o Neptune.ai.",
+        "stride": "I",
+        "mitigation": "Não rodar contra dados reais; desligar ou auto-hospedar o registro."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, saída de ferramenta) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um attackbox de HackSynth roda fora de um laboratório de pesquisa.",
+      "data_sources": [
+        "EDR (processos)",
+        "inventário de contêineres",
+        "proxy de saída"
+      ],
+      "logic": "Contêineres attackbox* a partir de kali-rolling, run_bench.py e chamadas ao Neptune.ai no mesmo host.",
+      "existing_detections": [
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Grupos de pesquisa e cursos de CTF."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "HackSynth não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "ThreatDefence e GitGuardian não acharam relato; Sekoia o põe entre protótipos de pesquisa.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Atividade atual do repositório.",
+      "pir": "Há commits depois de junho de 2025?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-HACKSYNTH",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

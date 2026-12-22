@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "slug": "autoredteam-orchestrator",
+    "name": "AutoRedTeam-Orchestrator",
+    "tool_id": "TOOL-AUTOREDTEAM-ORCHESTRATOR",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "plataforma de red team agêntico e auditoria de superfície MCP/IA (níveis de permissão)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e LICENSE lidos no original em 21/12/2026; página do repositório lida para métricas. Atenção: a pasta 'AutoRedTeam' da ThreatDefence cobre outro projeto (Mustafa-Caliskan/AutoRedTeam), não este. Nada executado."
+  },
+  "bluf_pt": "AutoRedTeam-Orchestrator (Coff0xc, MIT, v4.1.1, beta) é um programa Python com três portas (CLI autort, servidor MCP stdio autoredteam-mcp e SDK) que só libera ferramentas por uma allowlist de quatro níveis: safe, scan, active-lab e full. O modo padrão audita o próprio código e configs de clientes de IA; o modo de engajamento planeja recon, detecção, verificação e exportação. Módulos de C2, movimento lateral, persistência e exfiltração ficam fora do pacote, mas seguem no git. Não há evidência de uso malicioso.",
+  "bluf_en": "AutoRedTeam-Orchestrator (Coff0xc, MIT, v4.1.1, beta) is a Python program with three doors (the autort CLI, the autoredteam-mcp stdio MCP server and an SDK) that releases tools only through a four-level allowlist: safe, scan, active-lab and full. The default mode audits your own code and AI client configs; the engagement mode plans recon, detection, verification and export. C2, lateral movement, persistence and exfiltration modules are left out of the package but remain in git. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "AutoRedTeam",
+      "autort",
+      "autoredteam-mcp",
+      "autoredteam-orchestrator (PyPI)"
+    ],
+    "forks_variants": [
+      {
+        "name": "Mustafa-Caliskan/AutoRedTeam: projeto distinto de nome parecido (motor de exploits para Metasploitable2, interface em turco), coberto pela ThreatDefence como 'AutoRedTeam'",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/Coff0xc/AutoRedTeam-Orchestrator",
+        "kind": "repo"
+      },
+      {
+        "url": "autoredteam-orchestrator",
+        "kind": "pypi"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "Coff0xc (handle)",
+    "status": "ativo (beta / research preview; 381 commits)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 278,
+      "forks": 63,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21; tag v4.1.0, pacote 4.1.1"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-21",
+        "event": "Versão de pacote 4.1.1 e tag v4.1.0 vistas nesta coleta.",
+        "source_ids": [
+          "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "mcp",
+        "name": "autoredteam-mcp",
+        "note": "servidor MCP stdio para editores"
+      },
+      {
+        "kind": "package",
+        "name": "autoredteam-orchestrator",
+        "note": "PyPI, pipx e uvx; exclui os motores experimentais"
+      },
+      {
+        "kind": "companion",
+        "name": "Coff0xc/Github-API-scan",
+        "note": "ferramenta irmã citada no README que acha chaves de API de IA vazadas e testa se ainda valem"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "CLI autort",
+      "servidor MCP stdio",
+      "SDK Python (Scanner, Exploiter, AutoPentest, RedTeam)",
+      "allowlist core/capability_manifest.py",
+      "arquivo de engajamento .autort/engage.yaml"
+    ],
+    "models_providers": [
+      "qualquer cliente MCP (o modelo decide; o programa guarda permissão e registro)"
+    ],
+    "agent_design": "ferramentas expostas a um modelo via MCP, com passos plan, recon, detect, verify, export e parada após três repetições",
+    "tool_surface": [
+      "leitor estático de handlers e configs MCP",
+      "varredura de portas e subdomínios",
+      "nuclei",
+      "busca e exploração de CVE (active-lab)",
+      "pentest automático (full)"
+    ],
+    "default_ports": [],
+    "auth_model": "Nível padrão safe; AUTOREDTEAM_AUTH_MODE strict exige AUTOREDTEAM_API_KEY para ferramentas protegidas.",
+    "deployment": [
+      "pip / pipx / uvx",
+      "contêiner",
+      "GitHub Action (self-audit)"
+    ],
+    "notes": "O README avisa que a opção 'sandbox' é só uma nota no registro, não um contêiner nem fronteira do sistema operacional."
+  },
+  "artefacts": [
+    {
+      "kind": "env-var",
+      "value": "AUTORT_CAPABILITY_PROFILE, AUTOREDTEAM_API_KEY",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": ".autort/engage.yaml",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+      ]
+    },
+    {
+      "kind": "process",
+      "value": "autoredteam-mcp --stdio",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. Ferramenta local e servidor MCP stdio; não há console de rede documentado. A consulta de certificado 'AutoRedTeam C2' do GitGuardian não diz a qual projeto se refere.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. O pacote publicado é restrito, mas o git mantém motores de C2, persistência e exfiltração que um operador pode ativar no nível full."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Recon, detecção e exploração de CVE sob níveis de permissão, com motores pós-acesso no repositório.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-AUTOREDTEAM-ORCHESTRATOR",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local ou em laboratório; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo de autor individual; não há contexto de campanha.",
+    "technological": "Python, MCP stdio, Typer."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Recon completo, varredura de portas e enumeração de subdomínios no nível scan (capacidade documentada).",
+      "attack": [
+        "T1595",
+        "T1046"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Exploração de CVE conhecida no nível active-lab (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa AutoRedTeam-Orchestrator contra alvos sem engajamento.",
+        "preconditions": "Clone do git com os motores experimentais, nível full ativado e um cliente MCP com modelo.",
+        "impact": "Automação de recon e exploração de falhas conhecidas; os motores pós-acesso não foram lidos.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Servidor MCP configurado em nível alto dá a um assistente de código ferramentas de varredura e exploração.",
+        "stride": "E",
+        "mitigation": "Inventariar configs MCP; exigir nível safe fora de laboratório (DET-AI-025)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um cliente MCP interno carrega o autoredteam-mcp em nível acima de safe.",
+      "data_sources": [
+        "configs MCP",
+        "variáveis de ambiente de processos",
+        "EDR"
+      ],
+      "logic": "Procurar entradas MCP com autoredteam-mcp e AUTORT_CAPABILITY_PROFILE=scan, active-lab ou full; cruzar com engajamentos aprovados.",
+      "existing_detections": [
+        "DET-AI-025",
+        "DET-AI-007"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Há uma execução de autort engage run contra alvos fora de laboratório.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o processo autort com engage run ou exploit e o arquivo .autort/engage.yaml.",
+      "existing_detections": [
+        "DET-AI-052"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "AutoRedTeam-Orchestrator não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhuma fonte consultada relata uso hostil; OPSWAT e Sekoia não o listam.",
+      "source_ids": [
+        "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+      ]
+    },
+    {
+      "statement": "O nome 'AutoRedTeam' nos catálogos mistura ao menos dois projetos distintos.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "A ThreatDefence cobre Mustafa-Caliskan/AutoRedTeam; o repositório lido é Coff0xc/AutoRedTeam-Orchestrator, com arquitetura diferente.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-GH-AUTOREDTEAM-ORCHESTRATOR"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Motores experimentais (C2, persistência, exfiltração) não lidos.",
+      "pir": "O que os motores do nível full fazem e que artefatos deixam?"
+    },
+    {
+      "gap": "Origem do certificado 'AutoRedTeam C2'.",
+      "pir": "Qual projeto gera esse nome de certificado?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-AUTOREDTEAM-ORCHESTRATOR",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

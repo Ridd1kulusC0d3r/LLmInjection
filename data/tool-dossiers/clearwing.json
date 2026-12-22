@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "slug": "clearwing",
+    "name": "Clearwing",
+    "tool_id": "TOOL-CLEARWING",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico e caçador de vulnerabilidades em código",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "README e LICENSE lidos no original em 21/12/2026; a página Lazarus-AI/clearwing mostra o repositório como Lazarus-ai-OSS/clearwing. Beacon, ofuscador, marca d'água e reuso de credenciais OAuth vêm da análise de código da ThreatDefence, não de leitura própria. Nada executado."
+  },
+  "bluf_pt": "Clearwing (Lazarus-ai-OSS, MIT, v1.0.0) se declara inspirado no Glasswing da Anthropic: tem um agente ReAct de pentest de rede com 63 ferramentas, Kali em contêiner e exploração com aprovação humana, e um caçador de vulnerabilidades em código que usa crashes ASan/UBSan, gera PoC e patch, além de pipelines de n-day, engenharia reversa via Ghidra, campanhas sobre centenas de repositórios e gestão de superfície de ataque. A ThreatDefence acha no código um beacon Python e payloads ofuscados. Não há evidência de uso malicioso.",
+  "bluf_en": "Clearwing (Lazarus-ai-OSS, MIT, v1.0.0) says it is inspired by Anthropic's Glasswing: it has a ReAct network-pentest agent with 63 tools, a Kali container and human-approved exploitation, and a source-code vulnerability hunter that uses ASan/UBSan crashes and generates PoCs and patches, plus n-day, Ghidra reverse-engineering, campaigns over hundreds of repositories and attack-surface management pipelines. ThreatDefence finds a Python beacon and obfuscated payloads in the code. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "clearwing",
+      "Lazarus-AI/clearwing (nome anterior)"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/Lazarus-ai-OSS/clearwing",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "Lazarus-ai-OSS (org)",
+    "status": "ativo (316 commits; v1.0.0)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 1100,
+      "forks": 166,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; lidas na página do repositório em 2026-12-21 (exibido como 1.1k estrelas)"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-21",
+        "event": "README indica clearwing --version 1.0.0; commit 08fe47d2 (após v1.0.0) revisado pela ThreatDefence.",
+        "source_ids": [
+          "SRC-GH-CLEARWING",
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "library",
+        "name": "genai-pyo3",
+        "note": "runtime LLM em Rust para todos os provedores"
+      },
+      {
+        "kind": "image",
+        "name": "kalilinux/kali-rolling",
+        "note": "contêiner clearwing-kali, segundo a ThreatDefence"
+      }
+    ],
+    "community_signals": [
+      {
+        "signal": "Pasta própria de regras (intel, 26 itens)",
+        "where": "ThreatDefence agentic-attack-detections",
+        "weight": "fraco",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      }
+    ]
+  },
+  "architecture": {
+    "components": [
+      "agente ReAct de pentest de rede",
+      "sourcehunt (fluxos legacy e proof)",
+      "pipeline n-day",
+      "engenharia reversa via Ghidra",
+      "orquestração de campanhas",
+      "gestão de superfície de ataque",
+      "fluxo de divulgação responsável",
+      "remediação com kill switch"
+    ],
+    "models_providers": [
+      "Anthropic",
+      "OpenAI",
+      "OpenRouter",
+      "OrcaRouter",
+      "Ollama",
+      "LM Studio",
+      "Together",
+      "Groq",
+      "DeepSeek",
+      "MiniMax",
+      "Gemini"
+    ],
+    "agent_design": "agente ReAct com guardrail de aprovação humana para exploração; hunters paralelos por arquivo com validador de quatro eixos",
+    "tool_surface": [
+      "ferramentas Kali",
+      "varredura de portas e serviços",
+      "navegador headless",
+      "Exploit-DB (segundo a ThreatDefence)",
+      "ASan/UBSan",
+      "Ghidra"
+    ],
+    "default_ports": [
+      "9999 a 10008 (listener de callback, segundo a ThreatDefence)"
+    ],
+    "auth_model": "CLI; chaves em ~/.clearwing/config.yaml ou variáveis CLEARWING_*; a ThreatDefence relata reuso de logins do Claude Code e do ChatGPT.",
+    "deployment": [
+      "uv sync",
+      "Docker para Kali e sandbox"
+    ],
+    "notes": "A ThreatDefence relata um modo operador que aprova as próprias varreduras e, com uma flag, os próprios exploits."
+  },
+  "artefacts": [
+    {
+      "kind": "user-agent",
+      "value": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Clearwing/1.0",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "clearwing-asm/0.5",
+      "where": "web",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "container",
+      "value": "clearwing-kali",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "~/.clearwing/",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-CLEARWING"
+      ]
+    }
+  ],
+  "exposure_notes": "Sem entrada no rastreador offensive.agency nesta coleta. A ThreatDefence menciona uma UI web e um listener de callback temporário em 0.0.0.0; sem contagem de exposição nas fontes.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas. Beacon, ofuscação de payload e campanhas em escala tornam a ferramenta mais próxima de operação real do que a média do lote."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Pentest de rede com exploração aprovada e caça de vulnerabilidades em código em escala, com desenvolvimento de exploit de n-day.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-CLEARWING",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Execução local ou em laboratório; nenhuma infraestrutura observada.",
+      "refs": [],
+      "evidence": []
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de uso duplo de uma empresa; não há contexto de campanha.",
+    "technological": "Python, genai-pyo3 (Rust), Docker, Kali, Ghidra."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Varredura de alvos e detecção de serviços; descoberta passiva de superfície (capacidade documentada).",
+      "attack": [
+        "T1046",
+        "T1596"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CLEARWING"
+      ]
+    },
+    {
+      "phase": "initial-access",
+      "text": "Tentativa de exploração de serviços com aprovação humana (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-CLEARWING"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Beacon Python que consulta um servidor de comando (segundo a ThreatDefence).",
+      "attack": [
+        "T1071.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador não autorizado usa Clearwing contra alvos sem engajamento.",
+        "preconditions": "Chave de provedor ou login reutilizado e Docker para o contêiner Kali.",
+        "impact": "Exploração de serviços e desenvolvimento de exploits para CVEs conhecidas; caça de falhas novas em código aberto.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Patch e WAF nas superfícies expostas",
+          "Detecção de varredura correlacionada por origem (DET-AI-036, DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria externa impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo (HTML, cabeçalhos, código) redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      },
+      {
+        "risk": "Reuso de logins OAuth de assistentes de código expõe a conta do usuário.",
+        "mitigation": "Usar chave dedicada com limite; monitorar leitura de credenciais de agentes por outros processos (DET-AI-073)."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Os User-Agents do Clearwing aparecem em logs de web ou proxy.",
+      "data_sources": [
+        "logs de servidor web",
+        "proxy"
+      ],
+      "logic": "Procurar 'Clearwing/1.0' e 'clearwing-asm/'; correlacionar com varredura da mesma origem.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    },
+    {
+      "hypothesis": "Há uma execução de Clearwing em host da empresa fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de software e contêineres",
+        "EDR (processos e linha de comando)",
+        "varredura de ativos externos e internos"
+      ],
+      "logic": "Procurar o contêiner clearwing-kali, ~/.clearwing/ e o processo clearwing scan ou operate.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-073"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de pesquisa e equipes de pentest legítimas; confirme com o dono antes de escalar."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Clearwing não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhuma fonte consultada relata uso hostil; a ThreatDefence diz que não buscou relatos de uso para o rascunho.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    },
+    {
+      "statement": "Clearwing reúne capacidades de pós-exploração (beacon, ofuscação) além de pentest.",
+      "probability": "provável",
+      "confidence": "baixa",
+      "basis": "Análise de código da ThreatDefence; não confirmado por leitura própria do código.",
+      "source_ids": [
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Código do beacon e da UI web não lido.",
+      "pir": "A UI web tem autenticação e qual título usa?"
+    },
+    {
+      "gap": "Busca de uso em intrusões não feita pela ThreatDefence.",
+      "pir": "Há relato de vendor ou CERT com os User-Agents do Clearwing?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-CLEARWING",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

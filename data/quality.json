@@ -13,11 +13,11 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 664,
-    "single_source_share": 0.675,
-    "single_publisher_share": 0.69,
-    "top5_publisher_share": 0.239,
-    "orphan_share": 0.31,
+    "records": 693,
+    "single_source_share": 0.649,
+    "single_publisher_share": 0.664,
+    "top5_publisher_share": 0.224,
+    "orphan_share": 0.329,
     "missing_evidence": 1,
     "sources_median_verification_age_days": 0,
     "iocs_past_valid_until": 7
@@ -168,13 +168,13 @@
       "missing_evidence_records": []
     },
     "tools": {
-      "records": 64,
-      "single_source": 5,
-      "single_source_share": 0.078,
-      "single_publisher": 5,
-      "single_publisher_share": 0.078,
-      "orphans": 51,
-      "orphan_share": 0.797,
+      "records": 93,
+      "single_source": 7,
+      "single_source_share": 0.075,
+      "single_publisher": 7,
+      "single_publisher_share": 0.075,
+      "orphans": 73,
+      "orphan_share": 0.785,
       "missing_evidence": 1,
       "required_evidence_fields": [
         "malicious_use_evidence"
@@ -184,7 +184,9 @@
         "TOOL-JIUTOUNIAO",
         "TOOL-CAI",
         "TOOL-SHANNON",
-        "TOOL-RAPTOR"
+        "TOOL-RAPTOR",
+        "TOOL-HOUNDED",
+        "TOOL-AUTOREDTEAM-ORCHESTRATOR"
       ],
       "orphan_ids": [
         "TOOL-VIPER",
@@ -199,7 +201,6 @@
         "TOOL-AIDA",
         "TOOL-BUGTRACEAI",
         "TOOL-Z3R0",
-        "TOOL-ARTEX-CC",
         "TOOL-CHUFENG-AGENT-CORE",
         "TOOL-PENTESTSWARM",
         "TOOL-OPENHACK",
@@ -211,7 +212,8 @@
         "TOOL-LUAN1AOAGENT",
         "TOOL-MUTEKI",
         "TOOL-NEUROSPLOIT",
-        "TOOL-NYXSTRIKE"
+        "TOOL-SAPPER-V2",
+        "TOOL-T3MP3ST"
       ],
       "missing_evidence_records": [
         {
@@ -292,44 +294,44 @@
     }
   },
   "publisher_concentration": {
-    "citations": 1034,
-    "publishers": 335,
-    "hhi": 0.018,
+    "citations": 1127,
+    "publishers": 365,
+    "hhi": 0.0168,
     "top": [
       {
         "publisher": "Google Threat Intelligence Group",
-        "citations": 78,
-        "share": 0.075
+        "citations": 80,
+        "share": 0.071
+      },
+      {
+        "publisher": "offensive.agency / ONYPHE",
+        "citations": 51,
+        "share": 0.045
       },
       {
         "publisher": "GitHub Advisory Database",
         "citations": 47,
-        "share": 0.045
-      },
-      {
-        "publisher": "offensive.agency / ONYPHE",
-        "citations": 47,
-        "share": 0.045
+        "share": 0.042
       },
       {
         "publisher": "modelcontextprotocol/servers (GitHub Security Advisory)",
         "citations": 39,
-        "share": 0.038
+        "share": 0.035
       },
       {
         "publisher": "Anthropic Threat Intelligence",
         "citations": 36,
-        "share": 0.035
+        "share": 0.032
       }
     ]
   },
   "verification_age": {
     "sources": {
-      "records": 749,
+      "records": 784,
       "median_days": 0,
       "max_days": 82,
       "buckets": {
-        "0-90": 749,
+        "0-90": 784,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,

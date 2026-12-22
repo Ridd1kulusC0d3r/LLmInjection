@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "slug": "forang",
+    "name": "FORANG",
+    "tool_id": "TOOL-FORANG",
+    "hub_id": "HUB-ARTEX",
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "framework de pentest agêntico com C2 (derivado do ARTEX)",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README do F0ran9/forang (v0.5.65, 12/11) e página do GitHub (154 commits, AGPL-3.0). Derivado do ARTEX: o README diz ser baseado no Autumn-27/artex e o build ainda compila ./cmd/artex. O rastreador o conta dentro do ARTEX (cluster forang, 6 hosts) e o dossiê artex já o cita junto com o YUELuo. User agents e strings vêm da página ARTEX do rastreador. Nada foi executado."
+  },
+  "bluf_pt": "FORANG (F0ran9, AGPL-3.0, Go e Next.js) é um derivado do ARTEX que mantém os agentes planner, worker e supervisor, o console na 8787 e o proxy de gravação na 8788, e acrescenta o que o ARTEX não tem: gestor de web shell compatível com AntSword, Behinder e Godzilla, memory shells em Tomcat e Jetty, teamserver goc2 com console no estilo Cobalt Strike, payloads para nove plataformas com carregadores de evasão de antivírus e a ferramenta auto_escalate, que vai de uma falha de upload a shell e beacon. Os user agents são conhecidos. Não há evidência de uso malicioso.",
+  "bluf_en": "FORANG (F0ran9, AGPL-3.0, Go and Next.js) is an ARTEX derivative that keeps the planner, worker and supervisor agents, the console on 8787 and the recording proxy on 8788, and adds what ARTEX lacks: a web-shell manager compatible with AntSword, Behinder and Godzilla, Tomcat and Jetty memory shells, a goc2 teamserver with a Cobalt Strike-style console, payloads for nine platforms with AV-evasion loaders, and an auto_escalate tool that goes from an upload flaw to a shell and a beacon. Its user agents are known. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "forang (binário)",
+      "goc2 teamserver"
+    ],
+    "forks_variants": [
+      {
+        "name": "ARTEX (Autumn-27/artex): base declarada do FORANG",
+        "relation": "upstream",
+        "source_ids": [
+          "SRC-GH-FORANG",
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/F0ran9/forang",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/Autumn-27/artex",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/F0ran9/Norma",
+        "kind": "repo"
+      }
+    ],
+    "license": "AGPL-3.0",
+    "language": [
+      "Go",
+      "TypeScript (Next.js)"
+    ],
+    "first_seen": "",
+    "last_activity": "2026-11-12",
+    "maintainer": "F0ran9 (handle); base atribuída ao ARTEX",
+    "status": "ativo (v0.5.65 em 12/11; 154 commits)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 33,
+      "forks": 21,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub lida em 21/12; a GitGuardian registrou 8 estrelas"
+    },
+    "timeline": [
+      {
+        "date": "2026-11-12",
+        "event": "README registra a versão v0.5.65.",
+        "source_ids": [
+          "SRC-GH-FORANG"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "event": "Rastreador publica regras para os user agents FORANG.",
+        "source_ids": [
+          "SRC-OA-AGENT-ARTEX-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "repo",
+        "name": "Autumn-27/artex",
+        "note": "base do derivado (AGPL-3.0)"
+      },
+      {
+        "kind": "sdk",
+        "name": "norma (branch image-blocks do F0ran9)",
+        "note": "runtime de agente do ARTEX com blocos de imagem"
+      },
+      {
+        "kind": "service",
+        "name": "FOFA, Quake, Hunter",
+        "note": "mapeamento de ativos na importação"
+      },
+      {
+        "kind": "service",
+        "name": "DingTalk e Feishu",
+        "note": "aviso de novo beacon"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "planner, worker e supervisor",
+      "grafo de exploração",
+      "gestor de web shell",
+      "C2 goc2",
+      "proxy de gravação",
+      "auditoria de código estática",
+      "base de conhecimento e dicionários"
+    ],
+    "models_providers": [
+      "qualquer modelo com protocolo OpenAI ou Anthropic"
+    ],
+    "agent_design": "multiagente herdado do ARTEX com supervisor e juiz LLM de aprovação",
+    "tool_surface": [
+      "mais de 40 ferramentas de agente",
+      "web shells",
+      "memory shells",
+      "beacons goc2",
+      "SOCKS5 e port forwarding",
+      "repetidor HTTP"
+    ],
+    "default_ports": [
+      "8787 (console)",
+      "8788 (proxy de gravação)"
+    ],
+    "auth_model": "Primeiro acesso define a conta de admin (herdado do ARTEX); README cita 'entrada furtiva' contra mapeamento.",
+    "deployment": [
+      "Docker Compose",
+      "binário único com front-end embutido"
+    ],
+    "notes": "Juiz LLM de aprovação é fail-closed segundo o README; regras de bloqueio de comandos destrutivos."
+  },
+  "artefacts": [
+    {
+      "kind": "user-agent",
+      "value": "FORANG-DirScan, FORANG/1.0, forang-selfupdate",
+      "where": "rede",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "FORANG Strike",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-OA-AGENT-ARTEX-2026-12"
+      ]
+    },
+    {
+      "kind": "http-title",
+      "value": "FORANG",
+      "where": "web",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "kind": "port",
+      "value": "8787/tcp e 8788/tcp",
+      "where": "rede",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-GH-FORANG"
+      ]
+    }
+  ],
+  "exposure_notes": "O rastreador conta FORANG como cluster do ARTEX (6 hosts). A consulta da GitGuardian pelo título 'FORANG' achou zero serviços, e o README cita entrada furtiva contra mapeamento, então ausência no título não é ausência do framework.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "exposição apenas",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Do achado ao controle: upload, web shell, comando como root e beacon C2, com evasão de antivírus.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-FORANG",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Poucos consoles expostos contados pelo rastreador; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-OA-AGENT-ARTEX-2026-12",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Derivado chinês do ARTEX voltado a pentest, HW (护网) e SRC; sem contexto de campanha.",
+    "technological": "Go, Next.js, PostgreSQL, norma, goc2."
+  },
+  "ttps": [
+    {
+      "phase": "initial-access",
+      "text": "Exploração de upload irrestrito e execução de comando em aplicações web (capacidade documentada).",
+      "attack": [
+        "T1190"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-FORANG"
+      ]
+    },
+    {
+      "phase": "persistence",
+      "text": "Implantação de web shells e memory shells em Tomcat e Jetty (capacidade documentada).",
+      "attack": [
+        "T1505.003"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-FORANG"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Beacons goc2, SOCKS5 e port forwarding (capacidade documentada).",
+      "attack": [
+        "T1071.001",
+        "T1090"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-FORANG"
+      ]
+    },
+    {
+      "phase": "execution",
+      "text": "Shell reverso e execução de comandos no alvo (capacidade documentada).",
+      "attack": [
+        "T1059"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-FORANG"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa FORANG para ir de uma falha de upload a beacon persistente sem operador humano.",
+        "preconditions": "Alvo web vulnerável e modelo com chamada de ferramentas.",
+        "impact": "Comprometimento completo de servidor web com evasão de antivírus.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Bloquear upload executável",
+          "Monitorar filtros novos em Tomcat e Jetty",
+          "DET-AI-048 para os user agents"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Console exposto entrega web shells e beacons ativos a terceiros.",
+        "stride": "I",
+        "mitigation": "Ligar só em VPN; inventário de consoles (DET-AI-052)."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Requisições de entrada trazem os user agents FORANG.",
+      "data_sources": [
+        "logs de WAF e proxy reverso",
+        "IDS"
+      ],
+      "logic": "Procurar FORANG-DirScan, FORANG/1.0 e forang-selfupdate no User-Agent; depois buscar uploads seguidos de execução no mesmo host.",
+      "existing_detections": [
+        "DET-AI-048"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Equipes de pentest que usam FORANG."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "FORANG não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; Sekoia e GitGuardian o listam sem uso em ataque.",
+      "source_ids": [
+        "SRC-GH-FORANG",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+        "SRC-GITGUARDIAN-BEYOND-ARTEX"
+      ]
+    },
+    {
+      "statement": "FORANG é derivado do ARTEX.",
+      "probability": "quase certo",
+      "confidence": "alta",
+      "basis": "O README diz que é baseado no ARTEX e o build usa ./cmd/artex.",
+      "source_ids": [
+        "SRC-GH-FORANG"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Versão do ARTEX usada como base.",
+      "pir": "De qual versão do ARTEX o FORANG partiu?"
+    },
+    {
+      "gap": "Fingerprint do console sob a 'entrada furtiva'.",
+      "pir": "O que um console FORANG responde a um visitante sem a entrada?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-FORANG",
+    "SRC-OA-AGENT-ARTEX-2026-12",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+  ]
+}

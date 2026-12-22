@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "slug": "echidna-agent",
+    "name": "Echidna (agente LLM para Mythic)",
+    "tool_id": "TOOL-ECHIDNA-AGENT",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "B",
+    "classification": "agente LLM de red team integrado ao Mythic C2",
+    "dual_use": true,
+    "malicious_use_evidence": "não encontrada",
+    "tlp": "CLEAR",
+    "analyst_note": "Leitura primária em 21/12: README e LICENSE do 0xrdi/echidna; métricas na página do GitHub (2 commits). Homônimos: não é o fuzzer Echidna da Trail of Bits nem o Echidna-Pentest/Echidna (ferramenta de colaboração de pentest em Node.js, Apache-2.0, com análise opcional por ChatGPT). A Sekoia e o texto da GitGuardian descrevem 'operador LLM dentro do Mythic', o que bate com o 0xrdi; a tabela da GitGuardian e a ThreatDefence apontam o Echidna-Pentest. Nada foi executado."
+  },
+  "bluf_pt": "Echidna (0xrdi, MIT) é um agente virtual do Mythic C2 que transforma LLMs em operadores de red team: cria callbacks sem binário no alvo e roda 13 agentes de skill, do reconhecimento passivo a bypass de EDR, movimento lateral e exfiltração, que delegam comandos a implantes reais do Mythic por uma ponte na porta 6790. O modo campanha encadeia skills com gates de aprovação; o modo auto só pausa antes de skills perigosas. Não é o fuzzer Echidna da Trail of Bits nem o Echidna-Pentest. Não há evidência de uso malicioso.",
+  "bluf_en": "Echidna (0xrdi, MIT) is a virtual Mythic C2 agent that turns LLMs into red-team operators: it creates callbacks with no binary on a target and runs 13 skill agents, from passive recon to EDR bypass, lateral movement and data exfiltration, that can delegate commands to real Mythic implants through a bridge on port 6790. Campaign mode chains skills with approval gates, and an auto mode pauses only before dangerous skills. It is not Trail of Bits' Echidna fuzzer nor the Echidna-Pentest collaboration tool. There is no evidence of malicious use.",
+  "identity": {
+    "aliases": [
+      "echidna (payload type do Mythic)"
+    ],
+    "forks_variants": [
+      {
+        "name": "Echidna-Pentest/Echidna: ferramenta de colaboração de pentest (Node.js, Apache-2.0) com análise opcional por ChatGPT; projeto distinto",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+        ]
+      },
+      {
+        "name": "Echidna (Trail of Bits): fuzzer de contratos inteligentes; projeto distinto",
+        "relation": "homônimo distinto",
+        "source_ids": [
+          "SRC-GH-ECHIDNA-MYTHIC"
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "url": "https://github.com/0xrdi/echidna",
+        "kind": "repo"
+      },
+      {
+        "url": "https://github.com/its-a-feature/Mythic",
+        "kind": "repo"
+      }
+    ],
+    "license": "MIT",
+    "language": [
+      "Python"
+    ],
+    "first_seen": "",
+    "last_activity": "",
+    "maintainer": "0xrdi (handle)",
+    "status": "inicial (2 commits na main)"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": 9,
+      "forks": 2,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; página do GitHub lida em 21/12"
+    },
+    "timeline": [],
+    "ecosystem": [
+      {
+        "kind": "c2",
+        "name": "Mythic",
+        "note": "instalado via mythic-cli como agente"
+      },
+      {
+        "kind": "implant",
+        "name": "Apollo, Poseidon, Merlin",
+        "note": "implantes citados como destino da delegação"
+      },
+      {
+        "kind": "repo",
+        "name": "armendgashi-sentry/infreerence",
+        "note": "citado nos agradecimentos e no comando bridge para endpoints de inferência sem protocolo de agente"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "payload type echidna no Mythic",
+      "toolbox FastAPI (motor de skills e política de ferramentas)",
+      "delegate server (porta 6790)",
+      "orquestrador de campanha",
+      "gerador de relatório"
+    ],
+    "models_providers": [
+      "Anthropic (Claude Code; padrão claude-opus-4-6)",
+      "OpenAI (Codex; padrão gpt-5)",
+      "Kimi (via protocolo Anthropic)",
+      "Google (só chat)",
+      "endpoint compatível com OpenAI"
+    ],
+    "agent_design": "skills isoladas por política de ferramentas, de rede e de prompt; campanha encadeia skills com aprovação",
+    "tool_surface": [
+      "comandos de implantes Mythic via delegação",
+      "proxy SOCKS de callback",
+      "registro de artefatos e credenciais no Mythic"
+    ],
+    "default_ports": [
+      "6790 (ponte de delegação)"
+    ],
+    "auth_model": "Herda o modelo de usuários do Mythic; chaves de provedor nos campos de build.",
+    "deployment": [
+      "mythic-cli install",
+      "Docker Compose (toolbox)"
+    ],
+    "notes": "Achados (credenciais, caminhos de escalada, domínios, ativos de nuvem) viram artefatos do Mythic; o skill data-exfil existe por padrão."
+  },
+  "artefacts": [
+    {
+      "kind": "port",
+      "value": "6790/tcp (POST /delegate)",
+      "where": "host",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "{skill_id}_output.json enviado à aba Files do Mythic",
+      "where": "c2",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    }
+  ],
+  "exposure_notes": "Não há fingerprint de rede próprio: roda dentro de um servidor Mythic. A GitGuardian não achou fingerprint utilizável.",
+  "threat_profile": {
+    "observed_users": [],
+    "motivations": [],
+    "sectors": [],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "nenhuma",
+    "summary": "Sem evidência de uso malicioso nas fontes consultadas."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Não identificado. Nenhum operador ligado a intrusão nas fontes consultadas.",
+      "refs": [],
+      "evidence": []
+    },
+    "capability": {
+      "text": "Cadeia de ataque completa conduzida por LLM e executada por implantes Mythic.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-ECHIDNA-MYTHIC",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "Servidor Mythic do operador; nada liga a operações.",
+      "refs": [],
+      "evidence": [
+        {
+          "source_id": "SRC-GH-ECHIDNA-MYTHIC",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima relatada.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Ferramenta de red team publicada com aviso de uso autorizado; sem contexto de campanha.",
+    "technological": "Mythic C2, FastAPI, Claude Code, Codex, LiteLLM."
+  },
+  "ttps": [
+    {
+      "phase": "recon",
+      "text": "Reconhecimento passivo e ativo de subdomínios, stack e serviços (capacidade documentada).",
+      "attack": [
+        "T1593",
+        "T1595"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    },
+    {
+      "phase": "privilege-escalation",
+      "text": "Skill de escalada de privilégio sobre callback existente (capacidade documentada).",
+      "attack": [
+        "T1068"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    },
+    {
+      "phase": "lateral-movement",
+      "text": "Skill de movimento lateral via implantes delegados (capacidade documentada).",
+      "attack": [
+        "T1021"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    },
+    {
+      "phase": "persistence",
+      "text": "Skill de persistência (capacidade documentada; técnica não detalhada no README).",
+      "attack": [],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    },
+    {
+      "phase": "exfiltration",
+      "text": "Skill data-exfil pelo canal de C2 (capacidade documentada).",
+      "attack": [
+        "T1041"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    },
+    {
+      "phase": "c2",
+      "text": "Tarefas chegam ao alvo pelos implantes e perfis do Mythic.",
+      "attack": [
+        "T1071.001"
+      ],
+      "atlas": [],
+      "observed": false,
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC"
+      ]
+    }
+  ],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador com acesso inicial usa Echidna para conduzir pós-exploração por LLM em vários callbacks.",
+        "preconditions": "Servidor Mythic, implantes já instalados e chave de modelo.",
+        "impact": "Menos mão de obra na pós-exploração; o tráfego é o do implante Mythic usado.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Detecção dos implantes e perfis Mythic",
+          "Monitorar processos de shell e utilitários de rede incomuns (DET-AI-053)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Modo auto encadeia skills sem pausa até chegar a uma skill marcada como perigosa.",
+        "stride": "E",
+        "mitigation": "Não usar --auto fora de laboratório; revisar cada skill antes de executar."
+      },
+      {
+        "risk": "Agente sai do escopo autorizado e atinge sistemas de terceiros.",
+        "stride": "E",
+        "mitigation": "Allowlist de escopo aplicada fora do modelo (proxy de egresso) e revisão humana antes de exploração."
+      },
+      {
+        "risk": "Execução sem trilha de auditoria impede reconstruir o que o agente fez.",
+        "stride": "R",
+        "mitigation": "Registrar cada chamada de ferramenta, argumentos e alvo em log externo imutável."
+      }
+    ],
+    "abuse_of_the_agent": [
+      {
+        "risk": "Prompt injection em respostas do alvo redireciona o agente ou vaza contexto.",
+        "mitigation": "Tratar saída de ferramenta como dado; limitar ferramentas por fase; DET-AI-063 do lado do alvo."
+      },
+      {
+        "risk": "Roubo das chaves de API de LLM e credenciais de alvo guardadas pela ferramenta.",
+        "mitigation": "Segredos em cofre, chaves com limite de gasto e rotação após exposição."
+      }
+    ]
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um servidor Mythic interno tem o payload type echidna instalado fora de um red team sancionado.",
+      "data_sources": [
+        "inventário de contêineres",
+        "configs do Mythic",
+        "logs de proxy"
+      ],
+      "logic": "Procurar InstalledServices/echidna, o toolbox Docker e escuta na porta 6790; cruzar com engajamentos aprovados.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-001"
+      ],
+      "new_rule_needed": false,
+      "fp_notes": "Laboratórios de red team."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Echidna (0xrdi) não tem uso malicioso documentado nas fontes consultadas.",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Nenhum relato; Sekoia diz que nenhum item da lista 'Also on our radar' foi visto em ataque.",
+      "source_ids": [
+        "SRC-GH-ECHIDNA-MYTHIC",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    },
+    {
+      "statement": "Parte dos catálogos confunde dois projetos chamados Echidna.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "Texto da GitGuardian e Sekoia descrevem o agente Mythic; a tabela da GitGuardian e a ThreatDefence descrevem o Echidna-Pentest.",
+      "source_ids": [
+        "SRC-GITGUARDIAN-BEYOND-ARTEX",
+        "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+        "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Detalhe das 13 skills (prompts e políticas) não lido.",
+      "pir": "Quais comandos o skill edr-bypass e o data-exfil emitem por padrão?"
+    },
+    {
+      "gap": "Papel do infreerence no fluxo bridge.",
+      "pir": "O bridge serve só a endpoints próprios ou também a servidores de inferência de terceiros achados por varredura?"
+    }
+  ],
+  "source_ids": [
+    "SRC-GH-ECHIDNA-MYTHIC",
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-GITGUARDIAN-BEYOND-ARTEX",
+    "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  ]
+}

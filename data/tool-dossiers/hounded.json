@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "slug": "hounded",
+    "name": "Hounded (ARTEX rebrand)",
+    "tool_id": "TOOL-HOUNDED",
+    "hub_id": null,
+    "diamond_id": null,
+    "as_of": "2026-12-21",
+    "tier": "C",
+    "classification": "framework de pentest agêntico (rebrand modificado do ARTEX)",
+    "dual_use": true,
+    "malicious_use_evidence": "relatada por fonte única",
+    "tlp": "CLEAR",
+    "analyst_note": "Derivado do ARTEX (ver dossiê artex). Conhecido por uma frase da Microsoft: não há código, console descrito, versão base nem artefato próprio. A Microsoft avisa que a troca para Hounded, por si só, não liga a operação a outras atividades ARTEX, porque vários atores não relacionados usam ARTEX."
+  },
+  "bluf_pt": "Hounded é uma versão modificada do ARTEX, rebatizada, que segundo a Microsoft (01/12/2026) substituiu, no último mês, o console CyberStrikeAI na mesma infraestrutura de um operador ligado a uma intrusão num provedor de internet. A intrusão em si é atribuída ao console CyberStrikeAI, não ao Hounded. A Microsoft diz que a troca não liga a operação a outras atividades ARTEX. Não há código, versão base nem indicador próprio publicados.",
+  "bluf_en": "Hounded is a modified, rebranded version of ARTEX that, according to Microsoft (2026-12-01), replaced within the past month the CyberStrikeAI console on the same infrastructure of an operator tied to an internet service provider intrusion. The intrusion itself is tied to the CyberStrikeAI console, not to Hounded. Microsoft says the swap does not by itself link the operation to other ARTEX activity. No code, base version or indicator of its own has been published.",
+  "identity": {
+    "aliases": [
+      "Hounded"
+    ],
+    "forks_variants": [],
+    "upstream": [
+      {
+        "url": "https://github.com/Autumn-27",
+        "kind": "derivado de: ARTEX (TOOL-ARTEX)"
+      }
+    ],
+    "license": "",
+    "language": [],
+    "first_seen": "2026-11",
+    "last_activity": "",
+    "maintainer": "desconhecido",
+    "status": "desconhecido"
+  },
+  "osint": {
+    "repo_metrics": {
+      "stars": null,
+      "forks": null,
+      "as_of": "2026-12-21",
+      "note": "visibility, not prevalence; sem repositório público"
+    },
+    "timeline": [
+      {
+        "date": "2026-11",
+        "event": "Operador troca o console CyberStrikeAI por um ARTEX modificado com a marca 'Hounded' na mesma infraestrutura (Microsoft, 'no último mês').",
+        "source_ids": [
+          "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "event": "Microsoft publica a análise da intrusão no provedor e cita o Hounded.",
+        "source_ids": [
+          "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+        ]
+      }
+    ],
+    "ecosystem": [
+      {
+        "kind": "upstream",
+        "name": "ARTEX",
+        "note": "base declarada pela Microsoft; versão não informada"
+      }
+    ],
+    "community_signals": []
+  },
+  "architecture": {
+    "components": [
+      "console web do ARTEX com marca trocada (presumido do ARTEX; não descrito)"
+    ],
+    "models_providers": [],
+    "agent_design": "presumivelmente o do ARTEX (planejador e agentes trabalhadores); modificações não descritas",
+    "tool_surface": [],
+    "default_ports": [],
+    "auth_model": "desconhecido",
+    "deployment": [
+      "servidor do operador que antes hospedava um console CyberStrikeAI"
+    ],
+    "notes": "A Microsoft não publica título, favicon, porta ou diferença de código do Hounded."
+  },
+  "artefacts": [],
+  "exposure_notes": "Sem fingerprint próprio publicado. Fingerprints de ARTEX podem ou não casar, conforme o quanto o console foi modificado.",
+  "threat_profile": {
+    "observed_users": [
+      {
+        "ref": "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12",
+        "relation": "linked",
+        "source_ids": [
+          "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+        ]
+      }
+    ],
+    "motivations": [
+      "não determinada; na intrusão ligada à mesma infraestrutura, coleta de dados de assinantes"
+    ],
+    "sectors": [
+      "telecomunicações (provedor de internet, pela intrusão ligada ao mesmo operador)"
+    ],
+    "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+    "evidence_class": "relato de fornecedor",
+    "summary": "Fonte primária única (Microsoft). O Hounded foi implantado por um operador hostil em infraestrutura já ligada a intrusão, mas nenhuma ação contra vítima é atribuída ao Hounded."
+  },
+  "diamond": {
+    "adversary": {
+      "text": "Operador não nomeado que antes usava um console CyberStrikeAI ligado à intrusão no provedor.",
+      "refs": [
+        "INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "capability": {
+      "text": "ARTEX modificado; modificações não descritas.",
+      "refs": [
+        "TOOL-HOUNDED",
+        "TOOL-ARTEX"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+          "admiralty": "B3"
+        }
+      ]
+    },
+    "infrastructure": {
+      "text": "O mesmo servidor e domínio associado (internet-money[.]xyz) que hospedavam o console CyberStrikeAI.",
+      "refs": [
+        "TOOL-CYBERSTRIKEAI"
+      ],
+      "evidence": [
+        {
+          "source_id": "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+          "admiralty": "B2"
+        }
+      ]
+    },
+    "victim": {
+      "text": "Nenhuma vítima atribuída ao Hounded; a intrusão no provedor é anterior à troca.",
+      "refs": [],
+      "evidence": []
+    },
+    "socio_political": "Rebrand de ARTEX por operador; mostra rotação de frameworks na mesma infraestrutura.",
+    "technological": "ARTEX (derivado)."
+  },
+  "ttps": [],
+  "threat_model": {
+    "as_attacker_capability": [
+      {
+        "scenario": "Operador usa o Hounded como o ARTEX: reconhecimento e exploração automatizados a partir de um alvo.",
+        "preconditions": "Console ativo e acesso a modelo.",
+        "impact": "Igual ao do ARTEX.",
+        "likelihood": "chance equilibrada",
+        "confidence": "baixa",
+        "mitigations": [
+          "Mesmas defesas do ARTEX (ver dossiê artex)",
+          "Detecção de fingerprints de frameworks (DET-AI-048)"
+        ]
+      }
+    ],
+    "if_deployed_internally": [
+      {
+        "risk": "Não se aplica: build privado de operador.",
+        "stride": "I",
+        "mitigation": "—"
+      }
+    ],
+    "abuse_of_the_agent": []
+  },
+  "hunting": [
+    {
+      "hypothesis": "Um console ARTEX com marca 'Hounded' aparece em varredura ou na nossa rede.",
+      "data_sources": [
+        "varredura de ativos",
+        "respostas HTTP"
+      ],
+      "logic": "Procurar 'Hounded' no título ou corpo de consoles e aplicar os fingerprints de ARTEX; cruzar com a infraestrutura do caso CyberStrikeAI.",
+      "existing_detections": [
+        "DET-AI-052",
+        "DET-AI-048"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Desconhecido: não há fingerprint publicado."
+    }
+  ],
+  "judgments": [
+    {
+      "statement": "Hounded é um derivado do ARTEX operado por um ator hostil.",
+      "probability": "muito provável",
+      "confidence": "média",
+      "basis": "Afirmação direta da Microsoft sobre a mesma infraestrutura.",
+      "source_ids": [
+        "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+      ]
+    },
+    {
+      "statement": "O Hounded foi usado contra vítimas.",
+      "probability": "chance equilibrada",
+      "confidence": "baixa",
+      "basis": "Implantado em infraestrutura hostil, mas sem ação atribuída.",
+      "source_ids": [
+        "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap": "Fingerprint e diferença de código.",
+      "pir": "Que título, favicon ou mudança de código distingue o Hounded do ARTEX?"
+    },
+    {
+      "gap": "Uso posterior.",
+      "pir": "O Hounded aparece em intrusões depois de novembro de 2026?"
+    }
+  ],
+  "source_ids": [
+    "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+  ]
+}
