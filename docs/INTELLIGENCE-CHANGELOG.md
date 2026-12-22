@@ -22,6 +22,14 @@ This changelog records material changes to attribution, confidence, external map
 - Aliases from vendor primaries: APT28 (Forest Blizzard, STRONTIUM, Fancy Bear), UNC1069 (MIDNIGHT NEPTUNE); attribution history rebuilt.
 - Open for review: `MAL-2026-2144` is cited both for litellm 1.107.0 (OSV today) and the earlier 1.82.7/1.82.8 record.
 
+## 2026-12-22 — Daily digest 2026-12-22
+
+- **Research queue**: 7 candidates from `intake/digests/2026-12-22.json` (`FEED-LLMI-DAILY-DIGEST`), all read in the original: JFrog LeaderboardCoup (skills.sh), SafeDep fork-PR CI secret theft (Gemini CLI), AWS Serverless MCP Server `CVE-2026-155803`, OpenAI EIM1 preliminary incident report, arXiv:2612.26127, Anthropic pretraining-misalignment Appendix B, HiddenLayer ChatGPT Sites CT-log exposure. `CVE-2026-155815` skipped as unconfirmed (aggregator only).
+- **Detection**: `DET-AI-PROV-20261222-01` (Sigma, experimental): non-browser process resolves C2 through a public Ethereum RPC on a coding-agent workstation, with fixtures; `REL-PROV-20261222-01/02` detects `LLMI-T011` and `LLMI-T018` (assessed, moderate); source `SRC-JFROG-LEADERBOARDCOUP-2026-12` (A).
+- **Candidate**: `CAND-PROV-20261222-01` (agent skill registry ranking manipulation through inflated install telemetry), single source.
+- **Defense**: `examples/skill_autorun_guard.py` with `tests/test_skill_autorun_guard.py` (heuristic, not tested in production).
+- No actor, campaign, incident, vulnerability or technique promoted.
+
 ## 2026-12-21 — Agentic offensive frameworks, second pass: 29 dossiers and lineage filter
 
 - **29 new tool dossiers**, each from the project's repository or primary report read in the original. Malicious use: OpenClaw (A, confirmada: Dream, Acronis BOSSAI and CounterCraft `SRC-COUNTERCRAFT-OPENCLAW-2026-11` read), exploit_agent (C, confirmada, GTIG only, no public code), Agent Zero (A, fonte única: GTIG names it without case or IOC), Hounded (C, fonte única: Microsoft), CLPZ (B, fonte única). Not found: hackingBuddyGPT, Pensar Apex, HackSynth, VulnBot, pentest-ai (covers pentest-ai-agents), AutoPT, Pojun, Ares, CTF Agent, echidna (0xrdi Mythic agent), Incalmo, Sage (Mythic), virga, Agentic Bug Hunter, FORANG, ycode (月落), ARTEMIS, AutoRedTeam-Orchestrator, guardian-cli, MAPTA (C), CHYing-agent, Clearwing, Cochise, RedAI.

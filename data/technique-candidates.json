@@ -455,6 +455,23 @@
       ],
       "notes": "Proposed by the 2026-12-21 digest from arXiv:2612.26660 (AgentTrickster, 16 Dec 2026, read in the abstract page; abstract re-read 2026-12-21 for promotion as research incident INCIDENT-ARXIV-AGENTTRICKSTER-2026-12): 110 of 186 real server-side JavaScript vulnerabilities induced. Research only, no observed use. Distinct from the same day's fake-fix GitHub comments, which target the human reader, not the agent.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261222-01",
+      "name": "Agent Skill Registry Ranking Manipulation Through Inflated Install Telemetry",
+      "status": "proposed",
+      "summary": "An attacker inflates the anonymous install counts that a skill or MCP directory uses for its Hot or Trending views, and copies popular names, so that malicious skills appear beside genuine ones and are installed by developers and agents that trust the ranking.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T011",
+        "LLMI-T018",
+        "CAND-012"
+      ],
+      "evidence_sources": [
+        "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+      ],
+      "notes": "Proposed by the 2026-12-22 digest from JFrog's LeaderboardCoup post (21 Dec 2026, read in the original): about 101.4M inflated installs, roughly 29% of the skills.sh Hot view, rows with zero installs the previous day and a daily change equal to the total. Single source; consider folding into CAND-012 (agent-bait skill files served at scale) if no second registry case appears.",
+      "promoted_to": null
     }
   ]
 }
