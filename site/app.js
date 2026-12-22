@@ -85,6 +85,7 @@ const LAZY={
   js_tools:["tools-page.js",()=>{}],
   js_src:["sources-panel.js",()=>{}],
   srcpanel:["sources-panel.json",d=>{state.srcPanel=d}],
+  unv:["unverified-sources.json",d=>{state.unv=d}],
   dosidx:["dossiers-index.json",d=>{SP.dosIdx=d;SP.dos=new Set((d?.index||[]).map(x=>x.slug))}],
   news:["news.json",d=>{if(typeof NEWS!=="undefined")NEWS.data=d}],
   translations:["translations.json",d=>{state.translations=d}],
@@ -478,6 +479,7 @@ function renderSources(){
   const list=rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).map(n=>`<div class="it" data-id="${esc(n.id)}"><div class="grade" aria-label="${esc(grade(n.data.grade))}">${esc(n.data.grade)}</div><div><h3>${esc(n.label)}</h3><p>${esc(n.data.publisher||"")} · ${esc(n.data.role||"")}${n.data.published?" · "+esc(n.data.published):""}${n.data.reliability?` · Admiralty ${esc(n.data.reliability+(n.data.credibility||""))}`:""} · <a class="rlink-inline" href="${esc(n.data.url)}" target="_blank" rel="noopener">${esc(t("rl.open"))} ↗</a></p></div></div>`).join("");
   if(typeof renderSourcePanel==="function")renderSourcePanel();
   $("#sourceList").innerHTML=`<div class="facets">${facet("rel",t("mx.rel"),["A","B","C","D","E","F"])}${facet("grade",t("pg.grade"),["A","B","C","D","E"])}</div>`+(list?pager(rows.length,page,"sp")+`<div class="src">${list}</div>`+pager(rows.length,page,"sp"):`<p class="empty">${esc(t("common.nothing"))}</p>`);
+  if(typeof renderUnverified==="function")renderUnverified();
 }
 /* what's new: the records themselves, each with its own date and the changelog entry that mentions it */
 function renderWhatsNew(){
