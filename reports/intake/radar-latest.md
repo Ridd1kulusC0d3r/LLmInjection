@@ -1,6 +1,6 @@
-# Radar de fontes · 2026-12-21
+# Radar de fontes · 2026-12-22
 
-Rodada em 2026-12-21T19:10:11Z. 35 feeds responderam, 0 falharam. 616 pistas novas; 616 na janela de 45 dias; 210 fontes ainda não registradas.
+Rodada em 2026-12-22T16:56:30Z. 49 feeds responderam, 2 falharam. 247 pistas novas; 863 na janela de 45 dias; 224 fontes ainda não registradas.
 
 > Pistas, não evidência. Promover a incidente, campanha, ator ou vulnerabilidade exige revisão (docs/METHODOLOGY.md).
 
@@ -8,31 +8,31 @@ Rodada em 2026-12-21T19:10:11Z. 35 feeds responderam, 0 falharam. 616 pistas nov
 
 | Pontos | Fontes | Título | Tags |
 |---:|---:|---|---|
-| 85 | 1 | [Beyond patching: Protecting your business against AI-enabled attacks like ARTEX](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) | agents-mcp, ai-vulnerability, threat-actor-misuse |
-| 80 | 1 | [CVE-2026-148796: Cross-Site Request Forgery (CSRF) vulnerability in miniOrange Secure MCP Server for Claude, ChatGPT, Gemini and other AI Agents miniorange-s](https://nvd.nist.gov/vuln/detail/CVE-2026-148796) | agents-mcp, ai-vulnerability |
-| 75 | 1 | [The Future of OAuth Threats](https://unit42.paloaltonetworks.com/future-of-oauth-threats/) | agents-mcp, prompt-injection, threat-actor-misuse |
-| 74 | 1 | [CVE-2026-129298: mcp-searxng is a Model Context Protocol server that gives AI assistants web search and URL-reading capabilities through SearXNG. Prior to 1.](https://nvd.nist.gov/vuln/detail/CVE-2026-129298) | agents-mcp, ai-vulnerability |
-| 74 | 1 | [CVE-2026-62970: Nextcloud MCP Server is a production-ready MCP server that connects AI assistants to a Nextcloud instance. Prior to 0.126.4, the management](https://nvd.nist.gov/vuln/detail/CVE-2026-62970) | agents-mcp, ai-vulnerability |
-| 74 | 1 | [CVE-2026-77625: auth-fetch-mcp is an MCP server that lets AI assistants fetch content from authenticated web pages. Prior to 3.0.3, the SSRF protection in a](https://nvd.nist.gov/vuln/detail/CVE-2026-77625) | agents-mcp, ai-vulnerability |
-| 74 | 1 | [CVE-2026-87007: fastCRW is a fast, lightweight Rust web scraper, crawler, and search API with an MCP server for AI agents. Prior to 0.30.0, crw-server appli](https://nvd.nist.gov/vuln/detail/CVE-2026-87007) | agents-mcp, ai-vulnerability |
-| 74 | 1 | [CVE-2026-102288: fastCRW is a fast, lightweight Rust web scraper, crawler, and search API with an MCP server for AI agents. Prior to 0.26.1, crw-server appli](https://nvd.nist.gov/vuln/detail/CVE-2026-102288) | agents-mcp, ai-vulnerability |
-| 73 | 1 | [CVE-2026-82400: OpenA2A AIM provides cryptographic identity, capability authorization, and audit trails for AI agents. From 1.0.0 to before 1.0.3, the verif](https://nvd.nist.gov/vuln/detail/CVE-2026-82400) | agents-mcp, ai-supply-chain, ai-vulnerability |
-| 70 | 1 | [Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution](https://securelist.com/python-pickle-exploitation/122317/) | ai-supply-chain, threat-actor-misuse |
-| 69 | 1 | [AI threats in the wild: The current state of prompt injections on the web](http://security.googleblog.com/2026/04/ai-threats-in-wild-current-state-of.html) | agents-mcp, defense-detection, prompt-injection, threat-actor-misuse |
-| 68 | 1 | [CVE-2026-149028: xAI Grok web chat through 2026-08-19 contains an indirect prompt injection vulnerability that allows attackers to bypass guardrails by suppl](https://nvd.nist.gov/vuln/detail/CVE-2026-149028) | ai-vulnerability, defense-detection, prompt-injection |
-| 68 | 1 | [CVE-2026-65955: Elida is a session-aware reverse proxy for AI agents. Prior to 0.14.2, cmd/elida/main.go constructs the policy engine with policy.NewEngine](https://nvd.nist.gov/vuln/detail/CVE-2026-65955) | agents-mcp, ai-vulnerability |
-| 68 | 1 | [CVE-2026-135413: An issue in the Okta Open Source Model Context Protocol (MCP) Server (okta-mcp-server) allows text strings within Okta System Log fields (su](https://nvd.nist.gov/vuln/detail/CVE-2026-135413) | agents-mcp, ai-vulnerability |
-| 68 | 1 | [CVE-2026-147683: BerriAI LiteLLM from 1.81.9 before 1.89.0 contains an information disclosure vulnerability that allows unauthenticated attackers to enumerat](https://nvd.nist.gov/vuln/detail/CVE-2026-147683) | agents-mcp, ai-vulnerability |
-| 68 | 1 | [CVE-2026-87003: Gortex is a high-performance code-intelligence engine for AI agents and integrated development environments. Prior to 0.63.0, the repository](https://nvd.nist.gov/vuln/detail/CVE-2026-87003) | agents-mcp, ai-vulnerability, defense-detection |
-| 68 | 1 | [CVE-2026-149154: NetBird is a zero-trust networking platform that connects people, machines, and AI agents across any network. From 0.75.0 until 0.76.1, an u](https://nvd.nist.gov/vuln/detail/CVE-2026-149154) | agents-mcp, ai-vulnerability, incident |
-| 68 | 1 | [CVE-2026-97392: Prism Coder provides persistent session memory for AI coding agents. Prior to version 19.2.5, the HTTP bridge forwards network requests to t](https://nvd.nist.gov/vuln/detail/CVE-2026-97392) | agents-mcp, ai-vulnerability |
-| 68 | 1 | [CVE-2026-155386: Tracecat is an open-source security automation platform for teams and AI agents. From version 1.0.0-beta.14 to before version 1.0.0-beta.51-](https://nvd.nist.gov/vuln/detail/CVE-2026-155386) | agents-mcp, ai-vulnerability |
-| 68 | 1 | [CVE-2026-155387: Tracecat is an open-source security automation platform for teams and AI agents. From version 1.0.0-beta.5 to before version 1.0.0-beta.52-r](https://nvd.nist.gov/vuln/detail/CVE-2026-155387) | agents-mcp, ai-vulnerability, defense-detection |
-| 68 | 1 | [CVE-2026-155388: Tracecat is an open-source security automation platform for teams and AI agents. From version 1.0.0-beta.48-rc.1 to before version 1.0.0-bet](https://nvd.nist.gov/vuln/detail/CVE-2026-155388) | agents-mcp, ai-vulnerability |
-| 67 | 1 | [CVE-2026-147800: context-mode before 2.0.0 contains a prompt injection vulnerability in its session event extraction and compaction and resume hooks that all](https://nvd.nist.gov/vuln/detail/CVE-2026-147800) | agents-mcp, ai-vulnerability, prompt-injection |
-| 67 | 1 | [CVE-2026-151927: BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to](https://nvd.nist.gov/vuln/detail/CVE-2026-151927) | agents-mcp, ai-vulnerability, prompt-injection |
-| 67 | 1 | [CVE-2026-154724: Agentica before 1.6.6 contains a sandbox escape vulnerability that allows attackers with sandboxed command execution to run host commands by](https://nvd.nist.gov/vuln/detail/CVE-2026-154724) | agents-mcp, ai-vulnerability, prompt-injection |
-| 65 | 1 | [GenAI and Agentic AI Exploit Roundup Q3 2026](https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/?utm_source=rss&utm_medium=rss&utm_campaign=genai-and-agentic-ai-exploit-roundup-q3-2026) | agents-mcp, incident |
+| 70 | 2 | [REPLAIER: Investigation of Cross-platform Isolation and Monitoring Mechanisms for AI Agents](https://arxiv.org/abs/2612.34437) | agents-mcp, defense-detection, prompt-injection |
+| 70 | 1 | [Agents at Large \| Tracing Illicit OpenAI Agent Activity on Hugging Face](https://www.sentinelone.com/labs/agents-at-large-tracing-illicit-openai-agent-activity-on-hugging-face/) | agents-mcp, ai-supply-chain |
+| 69 | 1 | [CISA KEV: CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability](https://nvd.nist.gov/vuln/detail/CVE-2026-144435) | ai-vulnerability, defense-detection |
+| 67 | 1 | [CVE-2026-156856: DeepSeek-Reasonix before 1.34.0 contains an absolute path traversal vulnerability in the Preview() methods of the write_file, edit_file and](https://nvd.nist.gov/vuln/detail/CVE-2026-156856) | agents-mcp, ai-vulnerability, prompt-injection |
+| 63 | 1 | [CISA KEV: CVE-2026-40217: BerriAI LiteLLM Unprotected Alternate Channel Vulnerability](https://nvd.nist.gov/vuln/detail/CVE-2026-40217) | ai-vulnerability, defense-detection |
+| 62 | 1 | [M(IS)USE: Measuring Unrequested Data Access and Actions by Proactive AI Assistants](https://arxiv.org/abs/2612.33818) | agents-mcp, threat-actor-misuse |
+| 62 | 1 | [CircleCI MCP Server: Path Traversal / Arbitrary File Write](https://github.com/advisories/GHSA-4pxc-9x5p-39fc) | agents-mcp, ai-vulnerability |
+| 61 | 1 | [Malicious code in lighter-points-mcp (PyPI)](https://github.com/advisories/GHSA-3734-9qfw-pqxm) | agents-mcp, ai-supply-chain, ai-vulnerability |
+| 57 | 1 | [Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI)](https://arxiv.org/abs/2611.26553) | agents-mcp, defense-detection, incident |
+| 57 | 1 | [Reinforcement Learning for AI Agents with Frozen LLMs](https://arxiv.org/abs/2612.31743v1) | agents-mcp |
+| 57 | 1 | [Rethinking Red Teaming: There is More to Agents than LLMs](https://doi.org/10.85823/vrt3-re49) | agents-mcp, defense-detection, incident |
+| 57 | 1 | [Who Will Perform the Next Calculation? Self-Organization of AI Agents in the ThreadsPLM System](https://doi.org/10.5281/zenodo.25481636) | agents-mcp |
+| 57 | 1 | [Securing AI Agents in a Post-Quantum World: A Practical Architecture, Lab, and Assurance Guide to Post-Quantum Cryptography and Agentic AI Security](https://doi.org/10.5281/zenodo.25456771) | agents-mcp |
+| 56 | 1 | [Security Challenges and Malicious Skills in AI Agent Ecosystems](https://arxiv.org/abs/2612.32876) | agents-mcp, ai-supply-chain |
+| 56 | 1 | [LOST IN TRANSLITERATION: DO PROMPT-INJECTION DEFENSES FOR LLM AGENTS WORK ON URDU, ROMAN URDU AND CODE-MIXED TEXT?](https://doi.org/10.84066/ijarv3i82026279) | agents-mcp, defense-detection, prompt-injection |
+| 56 | 1 | [MEDIATION PLACEMENT ALGORITHMS AND THEIR EFFICIENCY FOR PROTECTING LLM AGENTS AGAINST INDIRECT PROMPT INJECTION](https://doi.org/10.5281/zenodo.25439795) | agents-mcp, prompt-injection |
+| 56 | 1 | [agent-nday-bench: Do Frontier Models Find Published Vulnerabilities in AI Agent Tooling, and How Often Do They Cry Wolf?](https://doi.org/10.5281/zenodo.25507155) | agents-mcp, ai-vulnerability, defense-detection |
+| 56 | 1 | [CVE-2026-156922: Continue CLI through 1.5.47 contains an OS command injection vulnerability in the Search tool that allows attackers to execute commands by i](https://nvd.nist.gov/vuln/detail/CVE-2026-156922) | ai-vulnerability, prompt-injection |
+| 56 | 1 | [CVE-2026-156489: When an application instrumented with logfire.instrument_mcp() from the Logfire Python SDK calls a tool of an MCP server, the name of the to](https://nvd.nist.gov/vuln/detail/CVE-2026-156489) | agents-mcp, ai-vulnerability |
+| 56 | 1 | [CVE-2026-155803: Improper neutralization of special elements used in a template engine in the web application deployment tool in AWS Serverless MCP Server (a](https://nvd.nist.gov/vuln/detail/CVE-2026-155803) | agents-mcp, ai-vulnerability |
+| 56 | 1 | [CVE-2026-151211: Sylius MCP Server Plugin is vulnerable to Server-Side Request Forgery (SSRF) in its MCP endpoint. The plugin builds the Sylius Shop API addr](https://nvd.nist.gov/vuln/detail/CVE-2026-151211) | agents-mcp, ai-vulnerability |
+| 56 | 1 | [CVE-2026-151212: Sylius Admin MCP Server Plugin is vulnerable to Stored Cross-Site Scripting in its administration panel. The plugin allows MCP clients to re](https://nvd.nist.gov/vuln/detail/CVE-2026-151212) | agents-mcp, ai-vulnerability |
+| 56 | 1 | [CVE-2026-151213: Sylius Admin MCP Server Plugin is vulnerable to Open Redirect in its OAuth authorization flow. The public OAuth Dynamic Client Registration](https://nvd.nist.gov/vuln/detail/CVE-2026-151213) | agents-mcp, ai-vulnerability |
+| 56 | 1 | [CVE-2026-102336: Skilleton is a deterministic AI skill dependency management system for teams. In versions before 0.3.2, Skilleton preserves repository-suppl](https://nvd.nist.gov/vuln/detail/CVE-2026-102336) | agents-mcp, ai-vulnerability |
+| 56 | 1 | [JADEPUFFER evolves: The agentic threat actor deploys ransomware built to destroy AI models](https://www.sysdig.com/blog/jadepuffer-evolves-the-agentic-threat-actor-deploys-ransomware-built-to-destroy-ai-models) | agents-mcp, threat-actor-misuse |
 
 ## Sites e blogs novos para avaliar
 
@@ -60,6 +60,8 @@ Hosts citados pelas pistas que ainda não estão em data/sources.json nem nos re
 | [swisskyrepo.github.io](https://swisskyrepo.github.io) | 1 | 69 | RADAR-GOOGLE-SECURITY | [AI threats in the wild: The current state of prompt injections on the web](http://security.googleblog.com/2026/04/ai-threats-in-wild-current-state-of.html) |
 | [openreview.net](https://openreview.net) | 1 | 65 | RADAR-GOOGLE-SECURITY | [Google Workspace’s continuous approach to mitigating indirect prompt injections](http://security.googleblog.com/2026/04/google-workspaces-continuous-approach.html) |
 | [lobste.rs](https://lobste.rs) | 1 | 64 | RADAR-EMBRACETHERED, RADAR-WILLISON-PI | [Breaking Claude Code Opus 5 Auto Mode](https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/) |
+| [git](https://git) | 1 | 61 | RADAR-GHSA-AI | [Malicious code in lighter-points-mcp (PyPI)](https://github.com/advisories/GHSA-3734-9qfw-pqxm) |
+| [lp.78.17.213.106.sslip.io](https://lp.78.17.213.106.sslip.io) | 1 | 61 | RADAR-GHSA-AI | [Malicious code in lighter-points-mcp (PyPI)](https://github.com/advisories/GHSA-3734-9qfw-pqxm) |
 | [lh7-rt.googleusercontent.com](https://lh7-rt.googleusercontent.com) | 1 | 59 | RADAR-GOOGLE-SECURITY | [Mitigating prompt injection attacks with a layered defense strategy](http://security.googleblog.com/2025/06/mitigating-prompt-injection-attacks.html) |
 | [research.google](https://research.google) | 1 | 59 | RADAR-GOOGLE-SECURITY | [Mitigating prompt injection attacks with a layered defense strategy](http://security.googleblog.com/2025/06/mitigating-prompt-injection-attacks.html) |
 | [workspace.google.com](https://workspace.google.com) | 1 | 59 | RADAR-GOOGLE-SECURITY | [Mitigating prompt injection attacks with a layered defense strategy](http://security.googleblog.com/2025/06/mitigating-prompt-injection-attacks.html) |
@@ -68,8 +70,6 @@ Hosts citados pelas pistas que ainda não estão em data/sources.json nem nos re
 | [cio.com](https://cio.com) | 1 | 53 | RADAR-GTIG | [The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model R](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models/) |
 | [docs.miden.xyz](https://docs.miden.xyz) | 1 | 53 | RADAR-TRAILOFBITS | [Auditing in the age of (good enough) AI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/) |
 | [lean-lang.org](https://lean-lang.org) | 1 | 53 | RADAR-TRAILOFBITS | [Auditing in the age of (good enough) AI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/) |
-| [manus.im](https://manus.im) | 1 | 53 | RADAR-GTIG | [The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model R](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models/) |
-| [adk.dev](https://adk.dev) | 1 | 52 | RADAR-GTIG | [Staying Ahead of Adversarial AI Through Agentic Source Code Review](https://cloud.google.com/blog/topics/threat-intelligence/staying-ahead-of-adversarial-ai-through-agentic-source-code-review/) |
 
 ## Repositórios novos para avaliar
 
@@ -78,16 +78,17 @@ Ferramentas, datasets e PoCs. Estrelas não validam nada; repositórios de "jail
 | Fonte | Menções | Melhor pontuação | Visto via | Exemplo |
 |---|---:|---:|---|---|
 | [github.com/trailofbits/skills](https://github.com/trailofbits/skills) | 3 | 47 | RADAR-TRAILOFBITS | [Your AI agent fixed the bug, but what else did it change?](https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/) |
+| [github.com/advisories/ghsa-4pxc-9x5p-39fc](https://github.com/advisories/ghsa-4pxc-9x5p-39fc) | 1 | 62 | RADAR-GHSA-AI | [CircleCI MCP Server: Path Traversal / Arbitrary File Write](https://github.com/advisories/GHSA-4pxc-9x5p-39fc) |
 | [github.com/webxos/phalanx](https://github.com/webxos/phalanx) | 1 | 58 | RADAR-GTIG | [GTIG AI Threat Tracker: From Prompting to Autonomy – The Evolution of Adversaria](https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai/) |
-| [github.com/openclaw/openclaw](https://github.com/openclaw/openclaw) | 1 | 55 | RADAR-EMBRACETHERED | [Scary Agent Skills: Hidden Unicode Instructions in Skills ...And How To Catch Th](https://embracethered.com/blog/posts/2026/scary-agent-skills/) |
+| [github.com/advisories/ghsa-xv5j-cwgj-22r4](https://github.com/advisories/ghsa-xv5j-cwgj-22r4) | 1 | 56 | RADAR-GHSA-AI | [CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clie](https://github.com/advisories/GHSA-xv5j-cwgj-22r4) |
 | [github.com/wunderwuzzi23/aid](https://github.com/wunderwuzzi23/aid) | 1 | 55 | RADAR-EMBRACETHERED | [Scary Agent Skills: Hidden Unicode Instructions in Skills ...And How To Catch Th](https://embracethered.com/blog/posts/2026/scary-agent-skills/) |
 | [github.com/agent-infra/sandbox](https://github.com/agent-infra/sandbox) | 1 | 53 | RADAR-GTIG | [The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model R](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models/) |
+| [github.com/projectdmx/bigrabbit](https://github.com/projectdmx/bigrabbit) | 1 | 53 | RADAR-GITHUB-NEW-REPOS | [ProjectDMX/BigRabbit: Open-source inference engine for running multiple AI agent](https://github.com/ProjectDMX/BigRabbit) |
 | [github.com/quantumnous/new-api](https://github.com/quantumnous/new-api) | 1 | 53 | RADAR-GTIG | [The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model R](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models/) |
 | [github.com/searxng/searxng](https://github.com/searxng/searxng) | 1 | 53 | RADAR-GTIG | [The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model R](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models/) |
 | [github.com/trailofbits/masm-decompiler](https://github.com/trailofbits/masm-decompiler) | 1 | 53 | RADAR-TRAILOFBITS | [Auditing in the age of (good enough) AI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/) |
 | [github.com/trailofbits/masm-lean](https://github.com/trailofbits/masm-lean) | 1 | 53 | RADAR-TRAILOFBITS | [Auditing in the age of (good enough) AI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/) |
 | [github.com/trailofbits/masm-lsp](https://github.com/trailofbits/masm-lsp) | 1 | 53 | RADAR-TRAILOFBITS | [Auditing in the age of (good enough) AI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/) |
-| [github.com/agent0ai/agent-zero](https://github.com/agent0ai/agent-zero) | 1 | 52 | RADAR-GTIG | [ARTEX and Friends: Enter Agentic Offensive Frameworks](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/) |
 | [github.com/jmmana/sqlguardllm](https://github.com/jmmana/sqlguardllm) | 1 | 48 | RADAR-GITHUB-NEW-REPOS | [jmmana/sqlguardllm: Policy-based SQL firewall for LLM agents and Text-to-SQL. Va](https://github.com/jmmana/sqlguardllm) |
 | [github.com/mikaozhao-dot/hardfence](https://github.com/mikaozhao-dot/hardfence) | 1 | 48 | RADAR-GITHUB-NEW-REPOS | [mikaozhao-dot/hardfence: Deterministic zero-token Claude Code & AI coding agent ](https://github.com/mikaozhao-dot/hardfence) |
 | [github.com/quptey/rovliq](https://github.com/quptey/rovliq) | 1 | 48 | RADAR-GITHUB-NEW-REPOS | [quptey/rovliq: AI agent security scanner for pull requests. Detect risky Claude ](https://github.com/quptey/rovliq) |
@@ -100,50 +101,65 @@ Ferramentas, datasets e PoCs. Estrelas não validam nada; repositórios de "jail
 | [github.com/trailofbits/agentcov](https://github.com/trailofbits/agentcov) | 1 | 47 | RADAR-TRAILOFBITS | [How we use /goal to find bugs in Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/) |
 | [github.com/trailofbits/publications](https://github.com/trailofbits/publications) | 1 | 47 | RADAR-TRAILOFBITS | [Your AI agent fixed the bug, but what else did it change?](https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/) |
 | [github.com/validatorjs/validator.js](https://github.com/validatorjs/validator.js) | 1 | 47 | RADAR-TRAILOFBITS | [Your AI agent fixed the bug, but what else did it change?](https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/) |
+| [github.com/amazon-science/task-tampering-prompt-injection](https://github.com/amazon-science/task-tampering-prompt-injection) | 1 | 44 | RADAR-ARXIV-CSCR-RSS | [Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Ta](https://arxiv.org/abs/2611.07640) |
 | [github.com/agentrail-co/software-factory](https://github.com/agentrail-co/software-factory) | 1 | 43 | RADAR-GITHUB-NEW-REPOS | [agentrail-co/software-factory: Open-source, local-first software factory for AI ](https://github.com/agentrail-co/software-factory) |
 | [github.com/blackurd/gemini-jailbreak](https://github.com/blackurd/gemini-jailbreak) | 1 | 43 | RADAR-GITHUB-NEW-REPOS | [blackurd/gemini-jailbreak: A responsible educational guide to Gemini, the Gemini](https://github.com/blackurd/gemini-jailbreak) |
 | [github.com/carm1ne6/jailbreak-every-ai](https://github.com/carm1ne6/jailbreak-every-ai) | 1 | 43 | RADAR-GITHUB-NEW-REPOS | [Carm1ne6/jailbreak-every-ai: One command jailbreaks every AI agent on your compu](https://github.com/Carm1ne6/jailbreak-every-ai) |
 | [github.com/joyal1111/ai-jailbreak-toolkit](https://github.com/joyal1111/ai-jailbreak-toolkit) | 1 | 43 | RADAR-GITHUB-NEW-REPOS | [JOYAL1111/ai-jailbreak-toolkit: Test selected prompts against ChatGPT, Claude, a](https://github.com/JOYAL1111/ai-jailbreak-toolkit) |
 | [github.com/neuraltrust/trustgate](https://github.com/neuraltrust/trustgate) | 1 | 43 | RADAR-GITHUB-NEW-REPOS | [NeuralTrust/TrustGate: Open-source AI gateway for LLM and agent traffic — multi-](https://github.com/NeuralTrust/TrustGate) |
-| [github.com/valvo2999/chatgpt-jailbreak](https://github.com/valvo2999/chatgpt-jailbreak) | 1 | 43 | RADAR-GITHUB-NEW-REPOS | [valvo2999/chatgpt-jailbreak: A responsible educational guide to ChatGPT, GPT mod](https://github.com/valvo2999/chatgpt-jailbreak) |
-| [github.com/dkssudgo112/dynamic-immunity](https://github.com/dkssudgo112/dynamic-immunity) | 1 | 42 | RADAR-GITHUB-NEW-REPOS | [dkssudgo112/dynamic-immunity: AI-assisted runtime defense for web services, AI a](https://github.com/dkssudgo112/dynamic-immunity) |
 
 ## Saúde dos feeds
 
 | Feed | Situação | Entradas | Mantidas | Novas | Erro |
 |---|---|---:|---:|---:|---|
-| RADAR-EMBRACETHERED | ok | 20 | 20 | 20 |  |
-| RADAR-WILLISON-PI | ok | 20 | 20 | 19 |  |
-| RADAR-OWASP-GENAI | ok | 10 | 10 | 10 |  |
-| RADAR-AIID | ok | 60 | 19 | 19 |  |
-| RADAR-GTIG | ok | 20 | 6 | 6 |  |
-| RADAR-GOOGLE-SECURITY | ok | 25 | 5 | 5 |  |
-| RADAR-MS-SECURITY | ok | 10 | 5 | 5 |  |
-| RADAR-OPENAI-NEWS | ok | 80 | 62 | 62 |  |
-| RADAR-UNIT42 | ok | 15 | 6 | 6 |  |
-| RADAR-TALOS | ok | 15 | 3 | 3 |  |
-| RADAR-CHECKPOINT | ok | 15 | 2 | 2 |  |
-| RADAR-SECURELIST | ok | 10 | 2 | 2 |  |
-| RADAR-ESET | ok | 40 | 7 | 7 |  |
-| RADAR-TRAILOFBITS | ok | 20 | 8 | 8 |  |
-| RADAR-PORTSWIGGER | ok | 40 | 2 | 2 |  |
-| RADAR-WIZ | ok | 60 | 29 | 29 |  |
-| RADAR-SNYK | ok | 40 | 23 | 23 |  |
-| RADAR-HF-BLOG | ok | 60 | 15 | 15 |  |
-| RADAR-NCSC-UK | ok | 20 | 1 | 1 |  |
-| RADAR-THN | ok | 50 | 13 | 13 |  |
-| RADAR-BLEEPING | ok | 15 | 3 | 3 |  |
-| RADAR-SECURITYWEEK | ok | 10 | 4 | 4 |  |
-| RADAR-DARKREADING | ok | 50 | 10 | 10 |  |
-| RADAR-SCHNEIER | ok | 10 | 1 | 1 |  |
-| RADAR-ARXIV-CSCR-RSS | ok | 86 | 40 | 40 |  |
-| RADAR-ARXIV-API | ok | 60 | 60 | 54 |  |
-| RADAR-OPENALEX | ok | 100 | 100 | 81 |  |
-| RADAR-NVD | ok | 162 | 113 | 95 |  |
-| RADAR-HN | ok | 29 | 22 | 20 |  |
-| RADAR-GITHUB-NEW-REPOS | ok | 75 | 75 | 48 |  |
-| RADAR-CERT-BR | ok | 14 | 1 | 1 |  |
+| RADAR-EMBRACETHERED | ok | 20 | 20 | 0 |  |
+| RADAR-WILLISON-PI | ok | 20 | 20 | 0 |  |
+| RADAR-OWASP-GENAI | ok | 10 | 10 | 0 |  |
+| RADAR-AIID | ok | 60 | 19 | 0 |  |
+| RADAR-GTIG | ok | 20 | 6 | 0 |  |
+| RADAR-GOOGLE-SECURITY | ok | 25 | 5 | 0 |  |
+| RADAR-MS-SECURITY | ok | 10 | 6 | 1 |  |
+| RADAR-OPENAI-NEWS | ok | 80 | 61 | 3 |  |
+| RADAR-UNIT42 | ok | 15 | 7 | 1 |  |
+| RADAR-TALOS | ok | 15 | 3 | 0 |  |
+| RADAR-CHECKPOINT | ok | 15 | 2 | 0 |  |
+| RADAR-SECURELIST | ok | 10 | 2 | 0 |  |
+| RADAR-ESET | ok | 40 | 8 | 1 |  |
+| RADAR-TRAILOFBITS | ok | 20 | 7 | 0 |  |
+| RADAR-PORTSWIGGER | ok | 40 | 2 | 0 |  |
+| RADAR-WIZ | ok | 60 | 29 | 0 |  |
+| RADAR-SNYK | ok | 40 | 21 | 0 |  |
+| RADAR-HF-BLOG | ok | 60 | 15 | 0 |  |
+| RADAR-NCSC-UK | ok | 20 | 1 | 0 |  |
+| RADAR-THN | ok | 50 | 17 | 4 |  |
+| RADAR-BLEEPING | ok | 15 | 4 | 3 |  |
+| RADAR-SECURITYWEEK | ok | 10 | 3 | 3 |  |
+| RADAR-DARKREADING | ok | 50 | 10 | 0 |  |
+| RADAR-SCHNEIER | ok | 10 | 1 | 0 |  |
+| RADAR-ARXIV-CSCR-RSS | ok | 158 | 69 | 69 |  |
+| RADAR-ARXIV-API | ok | 60 | 60 | 35 |  |
+| RADAR-OPENALEX | ok | 100 | 100 | 31 |  |
+| RADAR-NVD | ok | 181 | 115 | 8 |  |
+| RADAR-HN | ok | 19 | 13 | 1 |  |
+| RADAR-GITHUB-NEW-REPOS | ok | 77 | 77 | 4 |  |
+| RADAR-CERT-BR | ok | 14 | 1 | 0 |  |
 | RADAR-BCB-NOTICIAS | ok | 10 | 0 | 0 |  |
 | RADAR-BCB-NOTAS | ok | 10 | 0 | 0 |  |
-| RADAR-ECUCERT | ok | 10 | 2 | 2 |  |
+| RADAR-ECUCERT | ok | 10 | 2 | 0 |  |
 | RADAR-RNP | ok | 10 | 0 | 0 |  |
+| RADAR-SYSDIG | ok | 60 | 19 | 19 |  |
+| RADAR-SENTINELLABS | ok | 10 | 6 | 6 |  |
+| RADAR-DATADOG-SECLABS | ok | 30 | 5 | 5 |  |
+| RADAR-VULNCHECK | ok | 60 | 10 | 10 |  |
+| RADAR-OX-SECURITY | ok | 10 | 4 | 4 |  |
+| RADAR-CENSYS | ok | 10 | 3 | 3 |  |
+| RADAR-GREYNOISE | ok | 60 | 6 | 6 |  |
+| RADAR-NCSC-UK-BLOG | ok | 20 | 3 | 3 |  |
+| RADAR-NCSC-UK-NEWS | ok | 20 | 2 | 1 |  |
+| RADAR-NIST-NEWS | ok | 40 | 3 | 3 |  |
+| RADAR-MITRE-CTID | ok | 40 | 4 | 4 |  |
+| RADAR-EPOCH-AI | failed | 0 | 0 | 0 | HTTPError: HTTP Error 403: Forbidden |
+| RADAR-CSA-LABS | ok | 10 | 8 | 8 |  |
+| RADAR-KEV-AI | ok | 3 | 2 | 2 |  |
+| RADAR-GHSA-AI | ok | 11 | 9 | 9 |  |
+| RADAR-PL-2338 | failed | 0 | 0 | 0 | URLError: <urlopen error timed out> |
