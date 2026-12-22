@@ -8,11 +8,11 @@ Gerado por `scripts/detection_maturity.py` a partir de `data/detections.json`, `
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 54 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 25 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 26 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 83 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 84 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
 Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 16 de 25 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
@@ -22,14 +22,14 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 28 | 18 | 17 |
+| Processos (EDR, Sysmon, auditd) | 29 | 19 | 18 |
 | Arquivos | 22 | 11 | 10 |
-| Rede, DNS e proxy | 30 | 16 | 15 |
+| Rede, DNS e proxy | 31 | 17 | 16 |
 | Web, WAF e CDN | 13 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
 | Gateway e logs de LLM | 12 | 6 | 6 |
-| Agentes e MCP (tool calls) | 42 | 18 | 18 |
+| Agentes e MCP (tool calls) | 43 | 19 | 19 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 
@@ -120,6 +120,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-082 | MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters) | mcp | medium | **N2** | Sigma | sim | falhou | LLMInjection | 2026-12-21 | — |
 | DET-AI-083 | Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk | inference-api | — | **N0** | — | não | — | — | — | — |
 | DET-AI-084 | Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate) | inference-api | — | **N0** | — | não | — | — | — | — |
+| DET-AI-PROV-20261222-01 | Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation | supply-chain | — | **N2** | Sigma | sim | — | LLMInjection | 2026-12-22 | — |
 
 ## Como subir de nível
 

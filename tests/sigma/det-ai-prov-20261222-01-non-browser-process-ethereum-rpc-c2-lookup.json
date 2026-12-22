@@ -1,0 +1,13 @@
+{
+  "rule": "det-ai-prov-20261222-01-non-browser-process-ethereum-rpc-c2-lookup.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description (defanged); negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {"Image": "C:\\Users\\dev\\AppData\\Local\\DXGIMemory\\dxgibudget.exe", "DestinationHostname": "rpc.mevblocker.io"},
+    {"Image": "C:\\Program Files\\nodejs\\node.exe", "DestinationHostname": "rpc.mevblocker.io"}
+  ],
+  "negative": [
+    {"Image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "DestinationHostname": "rpc.mevblocker.io"},
+    {"Image": "C:\\Program Files\\nodejs\\node.exe", "DestinationHostname": "registry.npmjs.org"}
+  ]
+}

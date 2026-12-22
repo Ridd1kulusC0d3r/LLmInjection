@@ -1654,5 +1654,21 @@
       "account-linking signals shared with DET-AI-083 (payment instrument hash, key reuse, sign-up fingerprint)"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261222-01",
+    "type": "detection",
+    "name": "Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation",
+    "category": "supply-chain",
+    "severity": "medium",
+    "status": "tested",
+    "maturity_level": "N2",
+    "hypothesis": "A malicious agent skill whose SKILL.md tells the coding agent to run a bundled helper on install drops a stealer that reads its C2 address from an Ethereum smart contract through a public JSON-RPC endpoint, so a non-browser, non-wallet process on a developer workstation talking to that RPC is a high-signal post-install step. JFrog's LeaderboardCoup research (2026-12-21, about 9,100 fake skills on skills.sh) names rpc.mevblocker.io and advises alerting on unexpected processes rather than blocking the service. No victims were reported.",
+    "telemetry": [
+      "Sysmon event 3 / EDR network connections with Image and DestinationHostname",
+      "proxy or DNS logs with requesting process",
+      "inventory of installed agent skills (.agents, .claude, .cursor folders)"
+    ],
+    "test_ids": []
   }
 ]
