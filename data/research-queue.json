@@ -24349,6 +24349,72 @@
         "notes": "From digest LLMI-20261222. Read the primary source before promoting."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Microsoft 'Beyond ARTEX': ISP intrusion associated with an actor-controlled CyberStrikeAI console reached subscriber records in about 7 minutes and web shells on three peer servers in 13; the operator later swapped the console for 'Hounded', a rebranded ARTEX",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T17:07:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261222-09] seal: original; update. Microsoft details an ISP intrusion in which victim Linux hosts talked to infrastructure hosting a threat actor-controlled CyberStrikeAI console: about 7 minutes after the earliest recovered command the operation read config files, took database credentials and queried subscriber records, and within 13 minutes uploaded PHP web shells to three peer servers. Microsoft calls the activity associated with that infrastructure, says AI may have accelerated parts of it without establishing autonomy, and notes the operator later replaced the console with Hounded, a modified ARTEX, on the same infrastructure. Builds on Microsoft's 1 December post; no IOCs in this page.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Unit 42: 38 agentic offensive frameworks tracked; Cortex Xpanse daily detections of AOF platforms rose from about 4,000 (1-16 Oct) to about 8,300 (1-16 Dec), reported as +113% (the stated averages give about +108%)",
+      "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T17:07:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261222-10] seal: original; new. Unit 42 tracks 38 unique AOF platforms and reports a 113% increase in internet-detectable AOF platforms from October to December 2026, with daily detections averaging about 4,000 over 1-16 October and about 8,300 over 1-16 December; ARTEX and variants, CyberStrikeAI and PentAGI lead. The stated averages imply roughly a 108% rise, and the post does not explain the difference. It gives defensive guidance by lifecycle phase, including hunting behavioural tempo rather than static indicators.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Microsoft Perception adds preview agents and playbooks against ARTEX; Microsoft Threat Intelligence counts 12,551 publicly reachable hosts in 71 countries possibly tied to ARTEX and variants (1 Oct-21 Dec 2026), infrastructure not attacks",
+      "url": "https://4sysops.com/archives/microsoft-perception-adds-agentic-defenses-against-artex-attacks/",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-22T17:07:47Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261222-11] seal: secondary; new. Secondary reports of a Microsoft Security Blog post say Microsoft Threat Intelligence identified 12,551 publicly reachable hosts in 71 countries that may be tied to ARTEX and its variants between 1 October and 21 December 2026, a count of hosting infrastructure rather than attacks or victims, and that Microsoft Perception gains preview playbooks and agents for AOF defense from 22 December. The Microsoft original was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": false
     }
   ]
 }

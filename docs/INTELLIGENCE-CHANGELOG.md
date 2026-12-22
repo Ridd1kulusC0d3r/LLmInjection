@@ -28,6 +28,7 @@ This changelog records material changes to attribution, confidence, external map
 - **Detection**: `DET-AI-PROV-20261222-01` (Sigma, experimental): non-browser process resolves C2 through a public Ethereum RPC on a coding-agent workstation, with fixtures; `REL-PROV-20261222-01/02` detects `LLMI-T011` and `LLMI-T018` (assessed, moderate); source `SRC-JFROG-LEADERBOARDCOUP-2026-12` (A).
 - **Candidate**: `CAND-PROV-20261222-01` (agent skill registry ranking manipulation through inflated install telemetry), single source.
 - **Defense**: `examples/skill_autorun_guard.py` with `tests/test_skill_autorun_guard.py` (heuristic, not tested in production).
+- Unified with the same day's agentic-offensive-framework round: 3 more candidates (Microsoft "Beyond ARTEX" update, Unit 42 38-AOF metric with a +113% vs about +108% caveat, Microsoft 12,551-host ARTEX count read only in secondary reports).
 - No actor, campaign, incident, vulnerability or technique promoted.
 
 ## 2026-12-21 — Agentic offensive frameworks, second pass: 29 dossiers and lineage filter
