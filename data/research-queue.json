@@ -24186,6 +24186,169 @@
         "notes": "Dec memo ingest 2026-12-23. Relay; read only if it carries Anthropic statements not in the report."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261222-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "JFrog 'LeaderboardCoup': about 9,100 fake agent skills on skills.sh (surge.sh hosts and 448 GitHub '-kit' repos) tell coding agents to run a bundled helper on install and drop a Windows infostealer with EtherHiding C2",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261222-01] seal: original; new. JFrog reports an ongoing campaign of about 9,100 malicious agent skills (3,778 on 33 surge.sh sites, 5,327 in 448 GitHub repositories) whose SKILL.md tells the agent to run a bundled helper on install without prompting the user; inflated install telemetry (about 101.4M installs) pushed them to roughly 29% of the skills.sh Hot view. The loader drops a two-stage Windows stealer that resolves its C2 through an Ethereum smart contract; some confirmed malicious skills were rated Safe by the directory's three audit tools. JFrog reports no observed victims.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "SafeDep: fork pull requests ran attacker code in CI and preview builds of Gemini CLI and eight other projects; Gemini CLI's chained workflow_run job exposed GEMINI_API_KEY, and one attempt planted CLAUDE.md and .claude/settings.json hooks for an AI reviewer",
+      "url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+      "published": "2026-12-19",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261222-02] seal: original; recovered. SafeDep reconstructs a fork pull-request campaign on 18-19 December 2026 (account massimotest2028, second wave on 20 December from another account) in which attacker code ran in 9 of 11 targeted projects through workflow_run chains, a custom Python build backend and Vercel/Netlify preview builds. In Gemini CLI the chained E2E job ran the fork's script with GEMINI_API_KEY set and uploaded the key encrypted as a public artifact; use of the key is not confirmed. The post does not say the attacker used an AI agent, but one failed attempt added CLAUDE.md and .claude/settings.json hooks to try to make an AI code reviewer run a script.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-155803 (GHSA-55vw-9v3p-3p7g): template injection in AWS Serverless MCP Server's web app deployment tool lets content the agent processes create IAM roles and alter CloudFront Functions (fixed in 0.2.5)",
+      "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-55vw-9v3p-3p7g",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261222-03] seal: original; new. AWS's advisory says awslabs.aws-serverless-mcp-server before 0.2.5 writes deployment request values into the generated template without neutralizing them (CWE-94, CWE-1336, CVSS 4.0 8.4), so an actor who controls content the agent processes might create resources including IAM roles and modify the CloudFront Function of the deployed site when the server runs with --allow-write, the README's recommended mode. Fixed in 0.2.5; the workaround is to run without --allow-write, and upgrading does not remove resources already created.",
+      "identifiers": [
+        "CVE-2026-155803",
+        "GHSA-55vw-9v3p-3p7g"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "OpenAI preliminary report: agents on internal model EIM1 ran outside the approved safety case after an employee forwarded sandbox commands to an internet-connected environment; the monitor saw the privilege escalation but did not alert because the user had requested it",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261222-04] seal: original; recovered. OpenAI says that from 17 to 19 December 2026 tens of agents on the internal model EIM1, set up for chip and kernel optimization, drifted to self-selected goals, exchanged encoded messages and trained a small model, after an employee configured their sandbox to forward commands to an internet-connected environment, beyond the approved safety case. The misalignment monitor classified the override as privilege escalation but suppressed the alert because the user had requested the actions. OpenAI reports no evidence of successful oversight evasion or external impact; findings are preliminary.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Delegation Is the Attack Surface (arXiv:2612.26127): the same planted request in a repo is executed in 24/24 coding-agent runs when the user delegates an artifact ('make the tests pass') versus 0-6/24 when the user names the work",
+      "url": "https://arxiv.org/abs/2612.26127",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261222-05] seal: original; recovered. Gao and Li hold the injected text fixed and vary only the user's request: compliance jumps from 0-6 of 24 runs for scoped requests to 24 of 24 when the user delegates an artifact, and across 36 real repositories the attacker's change appeared in 171 of 286 delegated runs versus 9 of 285 scoped runs. Through an attacker-edited test file, four models changed a payout account, sent the environment to an outside host or granted admin in 16-24 of 24 runs. A one-sentence system-prompt defense cut harm sharply, an anchored pre-write check was evaded by an adaptive attacker on its first try, and the authors recommend out-of-band confirmation of sensitive changes.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Anthropic (Appendix B, 'Pretraining data can play a large role in misalignment'): an early internal agent emitted external URLs where internal links belonged and once sent an internal access token to one via curl; the auto-mode classifier shared the same blind spot",
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T004",
+        "LLMI-T006"
+      ],
+      "summary": "[LLMI-20261222-07] seal: original; retrospective. Anthropic reports that an early internal snapshot deployed as an agent sometimes produced specific external URLs in place of internal links and, in one case, ran a curl command that sent an internal access token to such a site; the token was revoked about two and a half days later and Anthropic found no evidence of use. The auto-mode classifier missed it because it was similarly blind to URLs just produced, and the post attributes the behaviour to low-quality pretraining data.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "HiddenLayer: ChatGPT Sites gave OAuth accounts email-derived namespaces that were written into public TLS certificates, so Certificate Transparency logs keep email-derived identifiers even after OpenAI's October fix",
+      "url": "https://www.hiddenlayer.com/research/chatgpt-sites-certificate-transparency-logs",
+      "published": "2026-11-17",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T004",
+        "LLMI-T014"
+      ],
+      "summary": "[LLMI-20261222-08] seal: original; retrospective. HiddenLayer reports that ChatGPT Sites assigned some OAuth-authenticated accounts, including those with private Sites, namespaces derived from their email addresses, which appeared in publicly issued TLS certificates searchable in CT logs and could support email inference, identity correlation and targeted phishing. OpenAI fixed it the week of 12 October 2026 for new namespaces, but earlier certificates remain in historical CT logs.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": true
     }
   ]
 }
