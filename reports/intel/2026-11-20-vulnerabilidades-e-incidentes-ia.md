@@ -76,10 +76,10 @@ Contagens de `data/stats.json` em 2026-12-22. Confiança na escala ICD 203; "obs
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 91 | 4 | 87 | 0 | 68 | 81 |
 | Campanhas | 164 | 14 | 149 | 1 | 97 | 146 |
-| Incidentes | 185 | 25 | 157 | 3 | 68 | 155 |
-| Relações no grafo | 1086 | 54 | 1008 | 24 | 292 | 947 |
+| Incidentes | 189 | 26 | 160 | 3 | 70 | 158 |
+| Relações no grafo | 1092 | 54 | 1014 | 24 | 294 | 953 |
 
-**Fontes:** 996. Confiabilidade A 383, B 415, C 104, D 94; credibilidade 1 145, 2 683, 3 158, 4 1, 6 9. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
+**Fontes:** 1003. Confiabilidade A 385, B 419, C 105, D 94; credibilidade 1 147, 2 688, 3 158, 4 1, 6 9. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -105,7 +105,7 @@ Uma conclusão só fica em confiança **alta** com pelo menos dois publicadores 
 | APT28 | 1 relatório do Google (GTIG) | confirmado | observado + moderada | Fonte única |
 | TeamPCP | Endor Labs + Wiz | alta | observado + alta | Duas empresas diferentes viram a mesma coisa |
 
-Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->25<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
+Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->26<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
 
 ### Notas das fontes: Admiralty em duas dimensões
 
@@ -524,7 +524,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
 | 1 | ARTEX | 53 |
-| 2 | CAIRN | 8 |
+| 2 | CAIRN | 9 |
 | 3 | CyberStrikeAI | 9 |
 
 ### ARTEX e forks
@@ -675,7 +675,8 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
 | 2 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 3 | VAPOR PANDA ARTEX-driven global espionage campaign | 12 |
+| 3 | TeamPCP LiteLLM supply-chain compromise | 13 |
+| 4 | VAPOR PANDA ARTEX-driven global espionage campaign | 12 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 
@@ -765,6 +766,55 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 - A autoria do caso ConnectWise vem só da Microsoft.
 - Sem modelo de IA atribuído ao ator; sem detalhes do que foi coletado nos tenants.
 
+### TeamPCP: versões trojanizadas do LiteLLM no PyPI
+
+**BLUF.** Campanha de cadeia de suprimentos do TeamPCP que, em cinco dias de março de 2026, passou do Trivy ao KICS e chegou ao LiteLLM: as versões 1.82.7 e 1.82.8 publicadas no PyPI com token roubado coletavam credenciais de nuvem, Kubernetes, CI/CD e variáveis de ambiente. A IA aqui é o alvo, não a ferramenta: o LiteLLM é um gateway que concentra as chaves de vários provedores de modelos, e nenhuma das quatro fontes mostra uso de IA pelo adversário. A alegação de 300 GB de credenciais e parceria com o LAPSUS$ é repassada pela SANS sem confirmação.
+
+![Modelo Diamond: TeamPCP: versões trojanizadas do LiteLLM no PyPI](../../assets/reports/diamond-dm-camp-teampcp-litellm.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | TeamPCP (alias UNC6780 no registro do ator), sem nexo de país declarado. Endor Labs atribui o caso LiteLLM ao TeamPCP com alta confiança por indicadores coincidentes com a campanha documentada pela Wiz; Datadog e SANS usam o mesmo nome. A base é técnica: nomes de C2, unidade systemd, intervalo de consulta de 50 minutos, kill switch, nome do arquivo de exfiltração e esquema de cifra repetidos entre Trivy, KICS, OpenVSX e LiteLLM. | `SRC-ENDOR-TEAMPCP` (B2); `SRC-WIZ-TEAMPCP` (B2); `SRC-DATADOG-TEAMPCP-LITELLM-2026-03` (B2); `SRC-SANS-TEAMPCP-2026-03` (B6) |
+| **Capacidade** | Credenciais de publicação roubadas de etapas anteriores, usadas para publicar versões legítimas adulteradas, não typosquats. A 1.82.7 executava o payload ao importar o módulo do proxy; a 1.82.8 acrescentou um arquivo .pth que roda em qualquer início do interpretador Python. O coletor buscava chaves SSH, credenciais AWS, GCP e Azure (inclusive IMDS), tokens e kubeconfigs, arquivos .env, segredos de CI/CD, credenciais de banco e carteiras; cifrava com AES-256 e chave RSA-4096. Com token de service account, criava pods privilegiados em todos os nós. Persistência por serviço systemd de usuário que baixava novos binários. | `SRC-ENDOR-TEAMPCP` (B1); `SRC-WIZ-TEAMPCP` (B1); `SRC-DATADOG-TEAMPCP-LITELLM-2026-03` (B1) |
+| **Infraestrutura** | Canal de entrega: o próprio PyPI, com o token de publicação do projeto. Exfiltração por HTTPS POST para um domínio que imita o projeto LiteLLM; persistência consultava um domínio com tema Checkmarx, o mesmo usado na operação KICS. Os domínios não estão desarmados no repositório e por isso não são reproduzidos aqui; ficam nas fontes. | `SRC-WIZ-TEAMPCP` (B1); `SRC-ENDOR-TEAMPCP` (B1) |
+| **Vítima** | Quem instalou litellm 1.82.7 ou 1.82.8 no intervalo de cerca de três horas até a quarentena do PyPI: hosts de desenvolvimento, pipelines de CI/CD, ambientes de nuvem e clusters Kubernetes. O LiteLLM tem cerca de 95 milhões de downloads mensais e aparece em 36% dos ambientes de nuvem monitorados pela Wiz; isso mede exposição, não vítimas confirmadas, e nenhuma fonte dá contagem de vítimas do LiteLLM. A estimativa de mais de mil ambientes SaaS afetados é da Mandiant, repassada pela SANS, e cobre a campanha inteira. Impacto regional não demonstrado nas fontes consultadas. | `SRC-WIZ-TEAMPCP` (B2); `SRC-SANS-TEAMPCP-2026-03` (B3); `SRC-ENDOR-TEAMPCP` (B2) |
+
+**Eixo sociopolítico.** Crime de credenciais em cadeia: cada etapa rouba o token que abre a próxima. A SANS repassa, sem confirmar, uma virada para extorsão com o LAPSUS$. O componente destrutivo dirigido a sistemas que pareciam iranianos, descrito pela Datadog na etapa npm, não recebe explicação de motivação em nenhuma das fontes.
+
+**Eixo tecnológico.** O gateway de LLM é um cofre de chaves: comprometer o pacote expõe de uma vez as credenciais de todos os provedores de modelos que a organização usa, além da nuvem onde ele roda. O vetor foi uma ferramenta de segurança no CI, e o arquivo .pth dispensa até a importação do pacote.
+
+**Pivôs de infraestrutura.**
+
+- Domínio de exfiltração que imita o projeto LiteLLM (ver fontes)
+- Domínio com tema Checkmarx reutilizado entre KICS e LiteLLM para buscar o script persistente
+- Repositório público de nome tpcp-docs ou docs-tpcp como canal de exfiltração alternativo nas etapas Trivy e KICS
+
+**Análise.**
+
+- *Inteligência:* Entra no top 3 por fontes, confiança e grau no grafo, não por uso de IA: ai_role_basis é not-shown. O valor para o panorama é o alvo, a concentração de credenciais de provedores num gateway de IA. O comprometimento de release do LiteLLM em outubro de 2026 (INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10) é outro caso, sem atribuição, e não deve ser somado a este.
+- *Incidente:* Quem rodou 1.82.7 ou 1.82.8 deve tratar como exposta toda credencial acessível no host, inclusive as chaves de provedores guardadas no gateway, e procurar o .pth, o serviço systemd e pods node-setup-* no kube-system. A versão limpa anterior é a 1.82.6.
+- *Detecção:* DET-AI-054 (arquivo .pth de inicialização criado fora de uma instalação conhecida) e DET-AI-006 (anomalia de uso de credencial do gateway de IA) cobrem a entrada e o abuso posterior das chaves.
+
+**Kill chain observada.** Acesso inicial (T1195.002) → Execução (T1059.006, T1546.018) → Credenciais (T1552.001, T1552.005, T1552.007) → Persistência (T1543.002) → Escalada (T1610, T1611) → Exfiltração (T1041).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Reconhecimento, Evasão, Descoberta, Mov. lateral, Coleta, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| O TeamPCP publicou as versões maliciosas 1.82.7 e 1.82.8 do LiteLLM. | muito provável (80-95%) | moderada |
+| Gateways de LLM continuarão sendo alvo de roubo de credenciais por concentrarem as chaves de vários provedores. | provável (55-80%) | moderada |
+
+**Detecções:** DET-AI-054, DET-AI-006. **Caçadas:** nenhuma.
+
+**Lacunas.**
+
+- Nenhuma fonte mostra uso de IA pelo adversário; 'bot autônomo' e worm descritos pela Endor Labs são automação, não evidência de IA.
+- Infraestrutura: domínios e IPs não estão desarmados no repositório e não foram transcritos; sem ioc_sources.
+- Sem contagem de vítimas do LiteLLM nem setores confirmados; a estimativa de ambientes SaaS é da Mandiant via SANS e cobre a campanha inteira.
+- A alegação de 300 GB de credenciais e parceria com o LAPSUS$ vem da SANS como relato não identificado e não confirmado.
+- Divergências: Endor Labs dá a publicação da 1.82.7 às 10:39 UTC e a Wiz por volta de 08:30 UTC; a origem do token de PyPI é o Trivy no CI do projeto para SANS e Wiz (via aviso do PyPI), mas não confirmada para a Endor Labs.
+- Sem nexo de país; atribuição do ator só por sobreposição técnica entre fornecedores de segurança.
+
 ### VAPOR PANDA: espionagem global com ARTEX
 
 **BLUF.** Ator de nexo chinês que usou agentes planejador e executores do ARTEX, sobretudo com DeepSeek, para ir do acesso inicial ao movimento lateral em pelo menos 14 países em 11 dias, com pós-exploração confirmada em nove organizações. O humano só decidiu nos pontos de escolha.
@@ -810,7 +860,7 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 O mapa junta as seis unidades numa grade de fases. Duas leituras importam para o defensor. Primeiro, as fases cheias se repetem: acesso inicial por credencial ou falha conhecida, execução de ferramenta comum, credenciais, movimento lateral. É aí que regra comportamental rende. Segundo, as fases tracejadas mostram onde as fontes públicas não descrevem nada (persistência e evasão quase sempre); é lacuna de coleta, e a caça interna precisa cobrir o que a fonte não contou.
 
 <!-- BEGIN cti:attack-path -->
-![Mapa de attack path das três ferramentas e três campanhas](../../assets/reports/attack-path-top3.svg)
+![Mapa de attack path das ferramentas e campanhas prioritárias](../../assets/reports/attack-path-top3.svg)
 
 | Perfil | Motivação | Vítimas típicas | Fases descritas | Detecções-chave | Melhor código Admiralty |
 | --- | --- | --- | --- | --- | --- |
@@ -819,6 +869,7 @@ O mapa junta as seis unidades numa grade de fases. Duas leituras importam para o
 | CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | B2 |
 | CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia | Motivo financeiro direto: saque, não extorsão nem espionagem | bancos e NBFCs, fintech, pagamentos | 4 | DET-AI-053 | A1 |
 | Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | B2 |
+| TeamPCP: versões trojanizadas do LiteLLM no PyPI | Crime de credenciais em cadeia: cada etapa rouba o token que abre a próxima | organizações que usam gateway de LLM, pipelines de CI/CD, ambientes de nuvem e Kubernetes | 6 | DET-AI-054, DET-AI-006 | B2 |
 | VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
 <!-- END cti:attack-path -->
 

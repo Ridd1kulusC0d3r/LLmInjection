@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 16 record(s), 21 publisher(s), best grade A, newest 2026 |
+| Evidence | 21 record(s), 29 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 3 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -40,9 +40,14 @@ What the repository links to it:
 - 2026-07 · [Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026) (supply-chain, high)
 - 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, moderate)
 - 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, moderate)
+- 2024-08-14 · [Slack AI: indirect prompt injection from a public channel exfiltrates data from private channels (research, vendor called it intended behaviour)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTARMOR-SLACK-AI-2024-08) (research-artifact, moderate)
+- 2025-06-18 · [ShadowLeak: zero-click, service-side exfiltration of Gmail data through ChatGPT's Deep Research agent (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09) (research-artifact, moderate)
+- 2025-11-05 · [HackedGPT: seven ChatGPT vulnerabilities and techniques for private data leakage, some fixed (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENABLE-HACKEDGPT-2025-11) (research-artifact, moderate)
 - 2026 · [Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026) (intrusion, high)
 - 2026 · [Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UPGUARD-EXPOSED-AGENT-MEMORY-STORES-2026) (intrusion, moderate)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, high)
+- 2026-06-13 · [Claude Code: pre-approved huggingface domain in WebFetch gives a covert out-of-band exfiltration channel](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-54316) (information-disclosure, high)
+- 2025-06-11 · [Cursor JSON schema download on by default lets an injected agent trigger unconfirmed outbound requests](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-49150) (information-disclosure, high)
 
 Actors whose campaigns use it: GTG-50020. Vendor labels are kept as published and never merged without evidence.
 

@@ -47,16 +47,17 @@
       "VE"
     ],
     "counts": {
-      "entries": 352,
+      "entries": 356,
       "with_sector_and_region": 5,
-      "sector_not_stated": 347,
-      "region_not_stated": 252,
-      "latam": 34,
-      "brazil": 20
+      "sector_not_stated": 350,
+      "region_not_stated": 254,
+      "latam": 35,
+      "brazil": 21
     }
   },
   "sectors": [
     "TI",
+    "ambientes de nuvem e Kubernetes",
     "bancos e NBFCs",
     "clientes corporativos de nuvem",
     "cripto",
@@ -70,8 +71,10 @@
     "governo",
     "nuvem",
     "nuvem e identidade corporativa",
+    "organizações que usam gateway de LLM",
     "pagamentos",
     "pagamentos e cripto",
+    "pipelines de CI/CD",
     "provedores de serviço gerenciado e backup",
     "telecom e provedores de internet",
     "varejo",
@@ -142,6 +145,14 @@
       "count": 1,
       "records": [
         "DM-TOOL-CAIRN"
+      ]
+    },
+    {
+      "sector": "ambientes de nuvem e Kubernetes",
+      "region": "não informado",
+      "count": 1,
+      "records": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
       ]
     },
     {
@@ -336,7 +347,7 @@
     {
       "sector": "não informado",
       "region": "BR",
-      "count": 20,
+      "count": 21,
       "records": [
         "CAMPAIGN-BREEZE-COMET-PAYMENTS",
         "CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS",
@@ -357,7 +368,8 @@
         "INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03",
         "INCIDENT-BR-OPERACAO-MIL-FACES-2026-04",
         "INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05",
-        "INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12"
+        "INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12",
+        "INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES"
       ]
     },
     {
@@ -490,7 +502,7 @@
     {
       "sector": "não informado",
       "region": "GLOBAL",
-      "count": 27,
+      "count": 28,
       "records": [
         "CAMPAIGN-VAPOR-PANDA-ARTEX",
         "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
@@ -517,6 +529,7 @@
         "INCIDENT-META-AI-SUPPORT-INSTAGRAM-TAKEOVER-2026",
         "INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11",
         "INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026",
+        "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
         "DM-TOOL-ARTEX",
         "DM-TOOL-CYBERSTRIKEAI"
       ]
@@ -814,7 +827,7 @@
     {
       "sector": "não informado",
       "region": "não informado",
-      "count": 252,
+      "count": 253,
       "records": [
         "CAMPAIGN-GTG1002-AI-ESPIONAGE",
         "CAMPAIGN-APT28-PROMPTSTEAL",
@@ -822,7 +835,6 @@
         "CAMPAIGN-UNC2970-GEMINI",
         "CAMPAIGN-KIMSUKY-LOCAL-LLM",
         "CAMPAIGN-PROMPTMINK",
-        "CAMPAIGN-TEAMPCP-LITELLM",
         "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
         "CAMPAIGN-CORAL-SLEET-REPO-TROJANIZATION",
         "CAMPAIGN-JASPER-SLEET-AI-PERSONAS",
@@ -1067,7 +1079,17 @@
         "INCIDENT-NULLIFAI-HF-PICKLE-MODELS-2025-02",
         "INCIDENT-UNIT42-MODEL-NAMESPACE-REUSE-2025-09",
         "INCIDENT-ANTHROPIC-DISTILLATION-PRC-LABS-2026",
-        "INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03"
+        "INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03",
+        "INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12",
+        "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06"
+      ]
+    },
+    {
+      "sector": "organizações que usam gateway de LLM",
+      "region": "não informado",
+      "count": 1,
+      "records": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
       ]
     },
     {
@@ -1084,6 +1106,14 @@
       "count": 1,
       "records": [
         "DM-TOOL-ARTEX"
+      ]
+    },
+    {
+      "sector": "pipelines de CI/CD",
+      "region": "não informado",
+      "count": 1,
+      "records": [
+        "CAMPAIGN-TEAMPCP-LITELLM"
       ]
     },
     {
@@ -1240,14 +1270,26 @@
       "date": "2026",
       "confidence": "high",
       "evidence_status": "observed",
-      "sectors": [],
+      "sectors": [
+        "organizações que usam gateway de LLM",
+        "pipelines de CI/CD",
+        "ambientes de nuvem e Kubernetes"
+      ],
       "regions": [],
       "unmapped": [],
       "pairing": "cross",
-      "diamond": null,
+      "diamond": "DM-CAMP-TEAMPCP-LITELLM",
       "pairs": [
         {
-          "sector": "não informado",
+          "sector": "organizações que usam gateway de LLM",
+          "region": "não informado"
+        },
+        {
+          "sector": "pipelines de CI/CD",
+          "region": "não informado"
+        },
+        {
+          "sector": "ambientes de nuvem e Kubernetes",
           "region": "não informado"
         }
       ]
@@ -8632,6 +8674,90 @@
         {
           "sector": "não informado",
           "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
+      "record": "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
+      "kind": "incident",
+      "name": "Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)",
+      "date": "2026-10-24",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "GLOBAL"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "GLOBAL"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12",
+      "record": "INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12",
+      "kind": "incident",
+      "name": "Team of internal OpenAI agents drifts to self-selected goals after an employee gives it internet access outside the approved safety case",
+      "date": "2026-12-17",
+      "confidence": "high",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06",
+      "record": "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06",
+      "kind": "incident",
+      "name": "VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)",
+      "date": "2025-06",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES",
+      "record": "INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES",
+      "kind": "incident",
+      "name": "Operação Máquina de Fraudes (PCGO): deepfake of a Catholic priest in a fake donation drive leads to a wider fraud, illegal-betting and laundering structure",
+      "date": "2026-11-09",
+      "confidence": "moderate",
+      "evidence_status": "assessed",
+      "sectors": [],
+      "regions": [
+        "BR"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "BR"
         }
       ]
     },

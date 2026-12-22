@@ -824,12 +824,8 @@
       "metric_kind": "telemetry",
       "ai_specific": true,
       "citation_status": "verified",
-      "name": "Mean CVSS base score of AI-related CVEs vs non-AI CVEs",
-      "value": {
-        "ai": 7.09,
-        "non_ai": 6.61,
-        "mcp": 7.62
-      },
+      "name": "Mean CVSS base score of AI-related CVEs (2025)",
+      "value": 7.09,
       "unit": "CVSS base score",
       "timeframe": "CVEs published in 2025",
       "confidence": "moderate",
@@ -839,7 +835,7 @@
         "url": "https://blog.barracuda.com/2026/08/12/ai-related-software-vulnerabilities--2025-2026",
         "source_id": "SRC-BARRACUDA-AI-CVES-2025-2026"
       },
-      "caveat": "Also: network attack vector 89% vs 73%; 17% critical vs 8.7%; in MCP, CWE-78 (30%) and CWE-77 (23%) are over half. Only one of ~2,100 AI CVEs (2025–2026) is tied to named actors, and Barracuda calls that attribution dubious."
+      "caveat": "Non-AI CVEs average 6.61 and MCP CVEs 7.62 in the same dataset. Also: network attack vector 89% vs 73%; 17% critical vs 8.7%; in MCP, CWE-78 (30%) and CWE-77 (23%) are over half. Only one of ~2,100 AI CVEs (2025–2026) is tied to named actors, and Barracuda calls that attribution dubious."
     },
     {
       "id": "METRIC-GREYNOISE-LLM-ENDPOINT-SESSIONS",

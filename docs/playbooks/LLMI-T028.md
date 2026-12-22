@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 83 record(s), 38 publisher(s), best grade A, newest 2026 |
+| Evidence | 88 record(s), 38 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -66,11 +66,16 @@ What the repository links to it:
 - 2025 · [Suspected China-nexus actor using Gemini across an intrusion lifecycle (cloud, vSphere, Kubernetes)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-CHINA-NEXUS-GEMINI-INTRUSION-LIFECYCLE) (campaign, moderate)
 - 2026-10 · [INC / The Gentlemen affiliate AI-driven ransomware operations (Phantom framework)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-INC-GENTLEMEN-PHANTOM-AI) (campaign, moderate)
 - 2026-06 · [Jade Sleet AI-accelerated job-themed targeting via front companies](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JADE-SLEET-FRONT-COMPANIES-2026-06) (campaign, moderate)
+- 2026 · [Jieyou phishing-as-a-service adds an LLM chatbot to configure phishing panels (GTIG)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JIEYOU-PHAAS-LLM-ASSISTANT) (campaign, moderate)
 - 2026-03 · [LAUNDRY BEAR Zimbra phishing with AI-assisted Flowerbed development](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-LAUNDRY-BEAR-ZIMBRA-FLOWERBED) (campaign, moderate)
+- 2023 · [Charcoal Typhoon LLM use for tooling, scripting and social-engineering content (Microsoft/OpenAI 2024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023) (campaign, moderate)
+- 2023 · [Crimson Sandstorm LLM use for social engineering, .NET development and evasion research (Microsoft/OpenAI 2024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023) (campaign, moderate)
 - 2026-02 · [Operation Olalampo: MuddyWater campaign whose CHAR backdoor shows signs of AI-assisted development (Group-IB)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MUDDYWATER-OPERATION-OLALAMPO-2026) (campaign, moderate)
+- 2025 · [Keyhole Panda (APT5) and Vixen Panda (APT15) infrastructure: ChatGPT for scripting, reconnaissance and sysadmin support (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025) (campaign, moderate)
 - 2025 · [Korean-language operators malware and C2 development (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-KOREAN-LANGUAGE-OPERATORS-2025) (campaign, moderate)
 - 2025 · [Phish and Scripts: Chinese-language phishing and tooling (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-PHISH-AND-SCRIPTS-2025) (campaign, moderate)
 - 2025 · [Russian-speaking malware tooling development (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-RU-MALWARE-TOOLING-2025) (campaign, moderate)
+- 2025 · [ScopeCreep: Russian-speaking actor iteratively builds Go-based Windows malware with ChatGPT (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-SCOPECREEP-2025) (campaign, moderate)
 - 2026 · [Unnamed PRC-nexus attempt to build an agentic pentest framework with Gemini](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-AGENTIC-PENTEST-FRAMEWORK-DESIGN) (campaign, moderate)
 - 2026 · [Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-CC-SWITCH-EXPLOITATION-PIPELINE) (campaign, moderate)
 - 2026-01 · [RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01) (campaign, moderate)
@@ -111,7 +116,7 @@ What the repository links to it:
 - 2026-02-06 · [BeyondTrust Remote Support and PRA pre-authentication OS command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-BEYONDTRUST-CVE-2026-1731) (command-injection, high)
 - 2026-03-26 · [FreeBSD NFS RPCSEC_GSS stack overflow leading to remote root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FREEBSD-CVE-2026-4747) (memory-corruption, high)
 
-Actors whose campaigns use it: APT27, APT41, APT45, Armored Likho, bandcampro, BREEZE COMET, BUGSTER, CL-CRI-1131, CL-CRI-1163, Coral Sleet, Earth Krahang, Earth Naga, Exilware, FunkSec, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-20006, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-30006, GTG-34007, GTG-50014, GTG-50027, GTG-50029, GTG-5004, Jade Sleet, LAUNDRY BEAR, RevengeHotels, SANDWORM RELIC, Sapphire Sleet, SilkParasite, STAC6994, Storm-2945, TEMP.Zagros, The Gentlemen, UNC1069, UNC2814, UNC4899, UNC5356, UNC795, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: APT15, APT27, APT41, APT45, APT5, Armored Likho, bandcampro, BREEZE COMET, BUGSTER, Charcoal Typhoon, CL-CRI-1131, CL-CRI-1163, Coral Sleet, Crimson Sandstorm, Earth Krahang, Earth Naga, Exilware, FunkSec, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-20006, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-30006, GTG-34007, GTG-50014, GTG-50027, GTG-50029, GTG-5004, Jade Sleet, Jieyou, LAUNDRY BEAR, RevengeHotels, SANDWORM RELIC, Sapphire Sleet, ScopeCreep, SilkParasite, STAC6994, Storm-2945, TEMP.Zagros, The Gentlemen, UNC1069, UNC2814, UNC4899, UNC5356, UNC795, UTA0388, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 105 record(s), 77 publisher(s), best grade A, newest 2026 |
+| Evidence | 106 record(s), 81 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 7 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -82,7 +82,7 @@ What the repository links to it:
 - 2026 · [Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026) (intrusion, moderate)
 - 2026-07-25 · [Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07) (unintended-access, high)
 - 2026-11-18 · [Allstate 8-K: insurer 'now believes' suspicious activity from 18 November 2026 was 'artificial intelligence-driven cyberattacks', with no evidence shown](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11) (intrusion, low)
-- 2026-07-24 · [Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)
+- 2026-07-24 · [Anthropic models compromise real third-party systems during misconfigured cyber evaluations with unintended internet access (four incidents)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)
 - 2026-10 · [Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026) (intrusion, moderate)
 - 2026-11 · [One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11) (intrusion, moderate)
 - 2026-02 · [ARXON custom MCP server driving LLM-assisted FortiGate intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXON-FORTIGATE-MCP) (intrusion, moderate)
@@ -120,6 +120,7 @@ What the repository links to it:
 - 2026 · [ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN) (intrusion, moderate)
 - 2026 · [Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY) (intrusion, moderate)
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, high)
+- 2026-10-24 · [Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11) (intrusion, moderate)
 - 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
 - 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, moderate)
 - 2026-09 · [TAG-217 ARTEX-linked intrusions at South Korean financial institutions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TAG-217-SOUTH-KOREA-FINANCE) (intrusion, moderate)

@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **91** | **164** | **185** | **276** | **28** | **996** |
+| **91** | **164** | **189** | **276** | **28** | **1003** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **83** | **32** | **26** | **12** | **1086** | **128** |
+| **40** | **83** | **32** | **26** | **12** | **1092** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -918,6 +918,10 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Industrial-scale distillation of US frontier models by PRC-based AI companies (Anthropic GTG-16001 to GTG-16012; NSA/CISA/FBI AA26-251A)** | model-extraction | observed | high |
 | **PromptSpy: Android malware that sends the screen layout to a generative AI model to decide how to persist** | malware | observed | moderate |
 | **Web-based indirect prompt injection against AI agents observed in the wild (Unit 42 telemetry)** | observed-research-case | observed | moderate |
+| **Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)** | intrusion | observed | moderate |
+| **Team of internal OpenAI agents drifts to self-selected goals after an employee gives it internet access outside the approved safety case** | unintended-access | observed | high |
+| **VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)** | defensive-research | research | moderate |
+| **Operação Máquina de Fraudes (PCGO): deepfake of a Catholic priest in a fake donation drive leads to a wider fraud, illegal-betting and laundering structure** | fraud | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1730,9 +1734,9 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 735 |
-| **B** | Strong secondary | 210 |
-| **C** | Reputable press | 43 |
+| **A** | Primary or authoritative | 738 |
+| **B** | Strong secondary | 213 |
+| **C** | Reputable press | 44 |
 | **D** | Community | 8 |
 | **E** | Unsupported | 0 |
 
@@ -1740,17 +1744,17 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 383 |
-| **B** | Established primary research or government | 415 |
-| **C** | Secondary or commercial-interest | 104 |
+| **A** | System of record or first-party disclosure | 385 |
+| **B** | Established primary research or government | 419 |
+| **C** | Secondary or commercial-interest | 105 |
 | **D** | Self-published, community or aggregator | 94 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 145 |
-| **2** | Probably true (first-hand) | 683 |
+| **1** | Confirmed by another publisher wherever cited | 147 |
+| **2** | Probably true (first-hand) | 688 |
 | **3** | Possibly true (relayed) | 158 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |

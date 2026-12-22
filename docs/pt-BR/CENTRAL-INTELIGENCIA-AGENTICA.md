@@ -10,7 +10,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 |---|---|---|---|---|---|---|
 | [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 140 | 18 | 13 | 9 | 8 | 35 |
 | [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 8 |
-| [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 7 |
+| [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 8 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
 | [PentestCode, HexStrike AI, Strix e frameworks sem nome](#hub-others) | 0 | 2 | 3 | 4 | 3 | 2 |
 | [Neural Override (RAT que pede a próxima ação ao LLM)](#hub-neural-override) | 6 | 1 | 2 | 3 | 2 | 0 |
@@ -404,6 +404,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
+- `INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11` (2026-10-24, moderate): Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)
 - `CAMPAIGN-NORFORGE-AIA0002-CAIRN` (2026-10, moderate): NorForge AIA0002: English-language Cairn operator after card and crypto theft
 - `CAMPAIGN-NORFORGE-AIA0001-CAIRN` (2026-10, moderate): NorForge AIA0001: Chinese-language Cairn operator seeking e-commerce access
 - `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, high): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities

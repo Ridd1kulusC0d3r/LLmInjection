@@ -867,6 +867,206 @@
       "technological_en": "Identity is the surface: spraying at machine pace, OAuth consent and service principals. The AI invented nothing; it took away the attacker's rest."
     },
     {
+      "id": "DM-CAMP-TEAMPCP-LITELLM",
+      "kind": "campaign",
+      "subject": "CAMPAIGN-TEAMPCP-LITELLM",
+      "rank": 3,
+      "title": "TeamPCP: versões trojanizadas do LiteLLM no PyPI",
+      "short": "TeamPCP (LiteLLM)",
+      "bluf": "Campanha de cadeia de suprimentos do TeamPCP que, em cinco dias de março de 2026, passou do Trivy ao KICS e chegou ao LiteLLM: as versões 1.82.7 e 1.82.8 publicadas no PyPI com token roubado coletavam credenciais de nuvem, Kubernetes, CI/CD e variáveis de ambiente. A IA aqui é o alvo, não a ferramenta: o LiteLLM é um gateway que concentra as chaves de vários provedores de modelos, e nenhuma das quatro fontes mostra uso de IA pelo adversário. A alegação de 300 GB de credenciais e parceria com o LAPSUS$ é repassada pela SANS sem confirmação.",
+      "adversary": {
+        "text": "TeamPCP (alias UNC6780 no registro do ator), sem nexo de país declarado. Endor Labs atribui o caso LiteLLM ao TeamPCP com alta confiança por indicadores coincidentes com a campanha documentada pela Wiz; Datadog e SANS usam o mesmo nome. A base é técnica: nomes de C2, unidade systemd, intervalo de consulta de 50 minutos, kill switch, nome do arquivo de exfiltração e esquema de cifra repetidos entre Trivy, KICS, OpenVSX e LiteLLM.",
+        "refs": [
+          "ACTOR-TEAMPCP"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-ENDOR-TEAMPCP",
+            "credibility": 2,
+            "claim": "atribuição ao TeamPCP com alta confiança por indicadores coincidentes"
+          },
+          {
+            "source": "SRC-WIZ-TEAMPCP",
+            "credibility": 2,
+            "claim": "LiteLLM é continuação da campanha de Trivy e KICS"
+          },
+          {
+            "source": "SRC-DATADOG-TEAMPCP-LITELLM-2026-03",
+            "credibility": 2,
+            "claim": "mesma campanha liga Trivy, npm, KICS, LiteLLM e Telnyx; sem atribuição adicional"
+          },
+          {
+            "source": "SRC-SANS-TEAMPCP-2026-03",
+            "credibility": 6,
+            "claim": "300 GB de credenciais e parceria com o LAPSUS$, relatado como 'reporting indicates', sem fonte nem confirmação"
+          }
+        ],
+        "text_en": "TeamPCP (alias UNC6780 in the actor record), with no country nexus stated. Endor Labs attributes the LiteLLM case to TeamPCP with high confidence on indicators matching the campaign documented by Wiz; Datadog and SANS use the same name. The basis is technical: C2 names, systemd unit, 50-minute polling interval, kill switch, exfiltration archive name and encryption scheme repeated across Trivy, KICS, OpenVSX and LiteLLM."
+      },
+      "capability": {
+        "text": "Credenciais de publicação roubadas de etapas anteriores, usadas para publicar versões legítimas adulteradas, não typosquats. A 1.82.7 executava o payload ao importar o módulo do proxy; a 1.82.8 acrescentou um arquivo .pth que roda em qualquer início do interpretador Python. O coletor buscava chaves SSH, credenciais AWS, GCP e Azure (inclusive IMDS), tokens e kubeconfigs, arquivos .env, segredos de CI/CD, credenciais de banco e carteiras; cifrava com AES-256 e chave RSA-4096. Com token de service account, criava pods privilegiados em todos os nós. Persistência por serviço systemd de usuário que baixava novos binários.",
+        "techniques": [
+          "LLMI-T011",
+          "LLMI-T016"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-ENDOR-TEAMPCP",
+            "credibility": 1,
+            "claim": "1.82.7 no proxy_server.py, 1.82.8 com .pth; RECORD regenerado para passar na verificação de integridade"
+          },
+          {
+            "source": "SRC-WIZ-TEAMPCP",
+            "credibility": 1,
+            "claim": "coleta de variáveis de ambiente, chaves de API, nuvem, Kubernetes e CI/CD; cifra AES-256 com chave RSA"
+          },
+          {
+            "source": "SRC-DATADOG-TEAMPCP-LITELLM-2026-03",
+            "credibility": 1,
+            "claim": "pods privilegiados node-setup-* com token de service account; serviço systemd de usuário"
+          }
+        ],
+        "text_en": "Publishing credentials stolen in earlier stages, used to publish tampered legitimate releases, not typosquats. 1.82.7 ran the payload when the proxy module was imported; 1.82.8 added a .pth file that runs on any Python interpreter start. The harvester sought SSH keys, AWS, GCP and Azure credentials (including IMDS), Kubernetes tokens and kubeconfigs, .env files, CI/CD secrets, database credentials and wallets; it encrypted with AES-256 and an RSA-4096 key. With a service-account token it created privileged pods on every node. Persistence through a user systemd service that downloaded new binaries."
+      },
+      "infrastructure": {
+        "text": "Canal de entrega: o próprio PyPI, com o token de publicação do projeto. Exfiltração por HTTPS POST para um domínio que imita o projeto LiteLLM; persistência consultava um domínio com tema Checkmarx, o mesmo usado na operação KICS. Os domínios não estão desarmados no repositório e por isso não são reproduzidos aqui; ficam nas fontes.",
+        "pivots": [
+          "Domínio de exfiltração que imita o projeto LiteLLM (ver fontes)",
+          "Domínio com tema Checkmarx reutilizado entre KICS e LiteLLM para buscar o script persistente",
+          "Repositório público de nome tpcp-docs ou docs-tpcp como canal de exfiltração alternativo nas etapas Trivy e KICS"
+        ],
+        "ioc_sources": [],
+        "evidence": [
+          {
+            "source": "SRC-WIZ-TEAMPCP",
+            "credibility": 1,
+            "claim": "domínios de exfiltração distintos em 1.82.7 e 1.82.8; mesmo domínio de persistência do KICS"
+          },
+          {
+            "source": "SRC-ENDOR-TEAMPCP",
+            "credibility": 1,
+            "claim": "HTTPS POST para domínio que imita o LiteLLM; consulta a domínio com tema Checkmarx a cada 50 minutos"
+          }
+        ],
+        "text_en": "Delivery channel: PyPI itself, with the project's publishing token. Exfiltration by HTTPS POST to a domain impersonating the LiteLLM project; persistence polled a Checkmarx-themed domain, the same one used in the KICS operation. The domains are not defanged in the repository and so are not reproduced here; they stay in the sources."
+      },
+      "victim": {
+        "text": "Quem instalou litellm 1.82.7 ou 1.82.8 no intervalo de cerca de três horas até a quarentena do PyPI: hosts de desenvolvimento, pipelines de CI/CD, ambientes de nuvem e clusters Kubernetes. O LiteLLM tem cerca de 95 milhões de downloads mensais e aparece em 36% dos ambientes de nuvem monitorados pela Wiz; isso mede exposição, não vítimas confirmadas, e nenhuma fonte dá contagem de vítimas do LiteLLM. A estimativa de mais de mil ambientes SaaS afetados é da Mandiant, repassada pela SANS, e cobre a campanha inteira. Impacto regional não demonstrado nas fontes consultadas.",
+        "sectors": [
+          "organizações que usam gateway de LLM",
+          "pipelines de CI/CD",
+          "ambientes de nuvem e Kubernetes"
+        ],
+        "regions": [],
+        "evidence": [
+          {
+            "source": "SRC-WIZ-TEAMPCP",
+            "credibility": 2,
+            "claim": "LiteLLM presente em 36% dos ambientes de nuvem; quarentena no PyPI no mesmo dia"
+          },
+          {
+            "source": "SRC-SANS-TEAMPCP-2026-03",
+            "credibility": 3,
+            "claim": "quarentena em cerca de três horas; estimativa da Mandiant de mais de mil ambientes SaaS na campanha"
+          },
+          {
+            "source": "SRC-ENDOR-TEAMPCP",
+            "credibility": 2,
+            "claim": "cerca de 95 milhões de downloads mensais; sem contagem de vítimas"
+          }
+        ],
+        "text_en": "Anyone who installed litellm 1.82.7 or 1.82.8 in the roughly three hours before PyPI's quarantine: developer hosts, CI/CD pipelines, cloud environments and Kubernetes clusters. LiteLLM has about 95 million monthly downloads and appears in 36% of the cloud environments Wiz monitors; that measures exposure, not confirmed victims, and no source gives a LiteLLM victim count. The estimate of more than a thousand affected SaaS environments is Mandiant's, relayed by SANS, and covers the whole campaign. Regional impact not shown in the sources consulted."
+      },
+      "socio_political": "Crime de credenciais em cadeia: cada etapa rouba o token que abre a próxima. A SANS repassa, sem confirmar, uma virada para extorsão com o LAPSUS$. O componente destrutivo dirigido a sistemas que pareciam iranianos, descrito pela Datadog na etapa npm, não recebe explicação de motivação em nenhuma das fontes.",
+      "technological": "O gateway de LLM é um cofre de chaves: comprometer o pacote expõe de uma vez as credenciais de todos os provedores de modelos que a organização usa, além da nuvem onde ele roda. O vetor foi uma ferramenta de segurança no CI, e o arquivo .pth dispensa até a importação do pacote.",
+      "related": [
+        "ACTOR-TEAMPCP"
+      ],
+      "analysis": {
+        "intelligence": "Entra no top 3 por fontes, confiança e grau no grafo, não por uso de IA: ai_role_basis é not-shown. O valor para o panorama é o alvo, a concentração de credenciais de provedores num gateway de IA. O comprometimento de release do LiteLLM em outubro de 2026 (INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10) é outro caso, sem atribuição, e não deve ser somado a este.",
+        "incident": "Quem rodou 1.82.7 ou 1.82.8 deve tratar como exposta toda credencial acessível no host, inclusive as chaves de provedores guardadas no gateway, e procurar o .pth, o serviço systemd e pods node-setup-* no kube-system. A versão limpa anterior é a 1.82.6.",
+        "detection": "DET-AI-054 (arquivo .pth de inicialização criado fora de uma instalação conhecida) e DET-AI-006 (anomalia de uso de credencial do gateway de IA) cobrem a entrada e o abuso posterior das chaves."
+      },
+      "judgments": [
+        {
+          "text": "O TeamPCP publicou as versões maliciosas 1.82.7 e 1.82.8 do LiteLLM.",
+          "likelihood": "muito provável",
+          "confidence": "moderada"
+        },
+        {
+          "text": "Gateways de LLM continuarão sendo alvo de roubo de credenciais por concentrarem as chaves de vários provedores.",
+          "likelihood": "provável",
+          "confidence": "moderada"
+        }
+      ],
+      "detections": [
+        "DET-AI-054",
+        "DET-AI-006"
+      ],
+      "hunts": [],
+      "gaps": [
+        "Nenhuma fonte mostra uso de IA pelo adversário; 'bot autônomo' e worm descritos pela Endor Labs são automação, não evidência de IA.",
+        "Infraestrutura: domínios e IPs não estão desarmados no repositório e não foram transcritos; sem ioc_sources.",
+        "Sem contagem de vítimas do LiteLLM nem setores confirmados; a estimativa de ambientes SaaS é da Mandiant via SANS e cobre a campanha inteira.",
+        "A alegação de 300 GB de credenciais e parceria com o LAPSUS$ vem da SANS como relato não identificado e não confirmado.",
+        "Divergências: Endor Labs dá a publicação da 1.82.7 às 10:39 UTC e a Wiz por volta de 08:30 UTC; a origem do token de PyPI é o Trivy no CI do projeto para SANS e Wiz (via aviso do PyPI), mas não confirmada para a Endor Labs.",
+        "Sem nexo de país; atribuição do ator só por sobreposição técnica entre fornecedores de segurança."
+      ],
+      "killchain": [
+        {
+          "phase": "initial-access",
+          "attack": [
+            "T1195.002"
+          ],
+          "pt": "Token de publicação do PyPI roubado via Trivy envenenado no CI; versões 1.82.7 e 1.82.8 publicadas direto no PyPI"
+        },
+        {
+          "phase": "execution",
+          "attack": [
+            "T1059.006",
+            "T1546.018"
+          ],
+          "pt": "Payload ao importar o proxy (1.82.7) e via .pth em qualquer início do Python (1.82.8)"
+        },
+        {
+          "phase": "credential-access",
+          "attack": [
+            "T1552.001",
+            "T1552.005",
+            "T1552.007"
+          ],
+          "pt": "Chaves de API, credenciais de nuvem e IMDS, tokens e segredos de Kubernetes, .env e segredos de CI/CD"
+        },
+        {
+          "phase": "persistence",
+          "attack": [
+            "T1543.002"
+          ],
+          "pt": "Serviço systemd de usuário que consulta o C2 e baixa novos binários"
+        },
+        {
+          "phase": "privilege-escalation",
+          "attack": [
+            "T1610",
+            "T1611"
+          ],
+          "pt": "Pods privilegiados node-setup-* em todos os nós, com sistema de arquivos do host montado"
+        },
+        {
+          "phase": "exfiltration",
+          "attack": [
+            "T1041"
+          ],
+          "pt": "Pacote cifrado com AES-256 e RSA-4096 enviado por HTTPS POST a domínio que imita o LiteLLM"
+        }
+      ],
+      "title_en": "TeamPCP: trojanised LiteLLM releases on PyPI",
+      "short_en": "TeamPCP (LiteLLM)",
+      "bluf_en": "A TeamPCP supply-chain campaign that, over five days in March 2026, moved from Trivy to KICS and reached LiteLLM: releases 1.82.7 and 1.82.8, published to PyPI with a stolen token, harvested cloud, Kubernetes, CI/CD credentials and environment variables. AI here is the target, not the tool: LiteLLM is a gateway that concentrates the keys of several model providers, and none of the four sources shows the adversary using AI. The claim of 300 GB of credentials and a partnership with LAPSUS$ is relayed by SANS without confirmation.",
+      "socio_political_en": "Chained credential crime: each stage steals the token that opens the next. SANS relays, without confirming, a turn to extortion with LAPSUS$. The destructive component aimed at systems that looked Iranian, described by Datadog in the npm stage, gets no explanation of motive in any of the sources.",
+      "technological_en": "The LLM gateway is a key vault: compromising the package exposes at once the credentials of every model provider the organisation uses, plus the cloud it runs in. The vector was a security tool in CI, and the .pth file does not even need the package to be imported."
+    },
+    {
       "id": "DM-CAMP-VAPOR-PANDA",
       "kind": "campaign",
       "subject": "CAMPAIGN-VAPOR-PANDA-ARTEX",

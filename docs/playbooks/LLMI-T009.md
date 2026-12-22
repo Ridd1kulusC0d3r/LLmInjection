@@ -5,15 +5,15 @@
 | | |
 |---|---|
 | Category | agentic |
-| Maturity | **demonstrated in research** |
-| Priority | 1 of 16 (maturity weight times the layers still missing) |
+| Maturity | **tied to a disclosed vulnerability** |
+| Priority | 1.5 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [ASI06:2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) OWASP Agentic Top 10 2026 (exact), [AML.T0080](https://atlas.mitre.org/techniques/AML.T0080) ATLAS (exact), [AML.T0094](https://atlas.mitre.org/techniques/AML.T0094) ATLAS (related), [AML.T0080.000](https://atlas.mitre.org/techniques/AML.T0080.000) ATLAS (exact), [AML.T0092](https://atlas.mitre.org/techniques/AML.T0092) ATLAS (related) |
 
 ## Where it stands
 
 | Layer | Status |
 |---|---|
-| Evidence | 2 record(s), 1 publisher(s), best grade A, newest 2025-09-25 |
+| Evidence | 4 record(s), 5 publisher(s), best grade A, newest 2026-08-18 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -29,6 +29,8 @@ What the repository links to it:
 
 - 2024-02-01 · [Hacking ChatGPT's Memories with Prompt Injection (AML.CS0040)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0040) (atlas-exercise, moderate)
 - 2025-09-25 · [ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0066) (atlas-exercise, moderate)
+- 2026-03-19 · [Microsoft 365 Copilot command injection information disclosure (Copirate 365 exfiltration chain)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-24299) (prompt-injection, high)
+- 2026-08-18 · [Microsoft Copilot (Personal) command injection information disclosure with persistent memory poisoning (CoSnitch)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MICROSOFT-COPILOT-CVE-2026-24301) (prompt-injection, high)
 
 ## 2. Test it safely
 
@@ -79,9 +81,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- The evidence is demonstrated in research. Do not read it as activity seen against real organisations.
-- All the evidence comes from one publisher (MITRE). Treat it as one voice until a second source confirms it.
-- The newest evidence (2025-09-25) is more than 365 days older than the newest in the dataset.
+- The evidence is tied to a disclosed vulnerability. Do not read it as activity seen against real organisations.
 - 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
