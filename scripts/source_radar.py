@@ -286,6 +286,51 @@ def entries_github_repos(payload: dict, min_stars: int = 0) -> list[dict]:
     return out
 
 
+def entries_research_queue(feed: dict, payload: dict, now: dt.datetime) -> list[dict]:
+    """Candidates that scripts/intel_intake.py already collected (CISA KEV, GitHub advisories), read from the committed
+    data/research-queue.json, so the radar does not fetch those sources a second time. Rejected and duplicate
+    candidates are skipped; KEV rows point to the CVE's NVD page so they merge with the NVD feed's item."""
+    wanted = set(feed.get("queue_feeds") or [])
+    since = (now - dt.timedelta(days=int(feed.get("lookback_days", 30)))).date().isoformat()
+    out = []
+    for it in (payload or {}).get("items", []):
+        if wanted and it.get("source_feed_id") not in wanted:
+            continue
+        if it.get("status") in {"rejected", "duplicate"}:
+            continue
+        published = str(it.get("published") or it.get("observed_at") or "")
+        if published[:10] < since:
+            continue
+        ids = it.get("identifiers") or identifiers(" ".join([it.get("title", ""), it.get("summary", "")]))
+        url = it.get("url")
+        cve = next((i for i in ids if i.upper().startswith("CVE-")), None)
+        if it.get("kind") == "known-exploited-vulnerability" and cve:
+            url = f"https://nvd.nist.gov/vuln/detail/{cve.upper()}"
+            title = f"CISA KEV: {cve.upper()}: {it.get('title', '')}"
+        else:
+            title = it.get("title", "")
+        out.append({"title": title, "url": url, "published": published, "summary": it.get("summary", ""),
+                    "extra": " ".join(ids + list(it.get("matched_terms") or []))})
+    return out
+
+
+def entries_camara(feed: dict, payload: dict, now: dt.datetime) -> list[dict]:
+    """Steps (tramitações) of one bill in the Câmara dos Deputados open-data API, newest first, within lookback_days."""
+    since = (now - dt.timedelta(days=int(feed.get("lookback_days", 60)))).isoformat()[:16]
+    label = feed.get("bill_label", "Projeto de lei")
+    page = feed.get("bill_page") or feed["url"]
+    out = []
+    for t in (payload or {}).get("dados", []):
+        when = str(t.get("dataHora") or "")
+        if when[:16] < since:
+            continue
+        seq = t.get("sequencia")
+        what = t.get("descricaoTramitacao") or t.get("descricaoSituacao") or "Tramitação"
+        out.append({"title": f"{label}: {what} ({t.get('siglaOrgao') or 'Câmara'})", "url": f"{page}?tramitacao={seq}",
+                    "published": when, "summary": clean_text(t.get("despacho") or "", 500)})
+    return sorted(out, key=lambda r: r["published"], reverse=True)
+
+
 def query_urls(feed: dict, now: dt.datetime) -> list[str]:
     """One request URL per query for API feeds; the feed URL itself for RSS/Atom."""
     kind = feed["kind"]
@@ -293,7 +338,7 @@ def query_urls(feed: dict, now: dt.datetime) -> list[str]:
     since = now - dt.timedelta(days=days)
     q = feed.get("queries") or []
     base = feed["url"]
-    if kind == "rss":
+    if kind in {"rss", "research-queue", "camara-tramitacoes"}:
         return [base]
     if kind == "nvd":
         fmt = "%Y-%m-%dT%H:%M:%S.000Z"
@@ -313,8 +358,13 @@ def query_urls(feed: dict, now: dt.datetime) -> list[str]:
     raise ValueError(f"unsupported radar feed kind: {kind}")
 
 
-def entries_from_payload(feed: dict, payload: Any) -> list[dict]:
+def entries_from_payload(feed: dict, payload: Any, now: dt.datetime | None = None) -> list[dict]:
     kind = feed["kind"]
+    now = now or utc_now()
+    if kind == "research-queue":
+        return entries_research_queue(feed, payload, now)
+    if kind == "camara-tramitacoes":
+        return entries_camara(feed, payload, now)
     if kind == "rss":
         return parse_feed_xml(payload if isinstance(payload, (bytes, str)) else json.dumps(payload))
     if kind == "openalex":
@@ -353,7 +403,10 @@ def score(item: dict) -> int:
     pts += 10 if item.get("identifiers") else 0
     pts += min(15, 5 * len(set(item.get("tags", [])) & PRIORITY_TAGS))
     pts += min(24, 8 * (len(item.get("sources", [])) - 1))
-    return max(0, min(100, pts))
+    # score_weight < 1 marks index-only feeds (e.g. AI-assisted notes): the best weight among an item's sources applies,
+    # so a lead corroborated by a primary source gets its full score back
+    weight = max((float(s.get("weight", 1.0)) for s in item.get("sources", [])), default=1.0)
+    return max(0, min(100, round(pts * weight)))
 
 
 def make_item(feed: dict, cfg: dict, raw: dict, now: dt.datetime) -> dict | None:
@@ -376,7 +429,8 @@ def make_item(feed: dict, cfg: dict, raw: dict, now: dt.datetime) -> dict | None
         "id": item_id(curl), "title": title, "url": url, "canonical_url": curl,
         "published": parse_date(raw.get("published")) or seen, "first_seen": seen, "last_seen": seen,
         "source_grade": feed.get("source_grade", "D"), "feed_category": feed.get("category", ""),
-        "sources": [{"feed_id": feed["id"], "name": feed.get("name", feed["id"]), "grade": feed.get("source_grade", "D"), "url": url}],
+        "sources": [{"feed_id": feed["id"], "name": feed.get("name", feed["id"]), "grade": feed.get("source_grade", "D"), "url": url,
+                     **({"weight": float(feed["score_weight"])} if "score_weight" in feed else {})}],
         "summary": summary, "matched_terms": hits, "identifiers": ids, "tags": tags, "status": "lead",
     }
     links = extract_links(raw.get("summary"), url)
@@ -510,8 +564,11 @@ def collect(config: dict, state: dict, *, now: dt.datetime, fixture: dict | None
                     elif n:
                         time.sleep(1)
                     hdrs = {"apiKey": os.environ["NVD_API_KEY"]} if feed["kind"] == "nvd" and os.getenv("NVD_API_KEY") else None
-                    payload = fetch(url) if feed["kind"] == "rss" else fetch_json(url, hdrs)
-                raws += entries_from_payload(feed, payload)
+                    if feed["kind"] == "research-queue":
+                        payload = load_json(ROOT / feed["local_path"])
+                    else:
+                        payload = fetch(url) if feed["kind"] == "rss" else fetch_json(url, hdrs)
+                raws += entries_from_payload(feed, payload, now)
             raws = raws[: int(feed.get("max_items", 100)) * max(1, len(urls))]
             row["entries"] = len(raws)
             for raw in raws:
