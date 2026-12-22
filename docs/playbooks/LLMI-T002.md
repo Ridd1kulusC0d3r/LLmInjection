@@ -13,10 +13,10 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 14 record(s), 14 publisher(s), best grade A, newest 2026 |
+| Evidence | 35 record(s), 32 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 4 specification(s) |
-| Controls | 3 |
+| Controls | 8 |
 | Benchmarks | 6 |
 
 **Next step:** All layers exist. Re-verify after any change to the model, prompt, tools or policy.
@@ -30,17 +30,38 @@ What the repository links to it:
 - 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, moderate)
 - 2026-11-30 · [Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12) (unintended-access, high)
 - 2026-12 · [AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AGENTTRICKSTER-2026-12) (defensive-research, moderate)
+- 2025-06 · [VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06) (defensive-research, moderate)
 - 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, moderate)
 - 2025-05-24 · [AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0055) (atlas-exercise, moderate)
 - 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, moderate)
 - 2025-08-06 · [Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0063) (atlas-exercise, moderate)
+- 2025-12 · [PipeLeak: a public lead form steers a Salesforce Agentforce agent into emailing lead records (research, no CVE, disputed)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04) (research-artifact, moderate)
+- 2026-02-09 · [Clinejection: prompt injection in Cline's AI issue triager plus Actions cache poisoning exposed release secrets; an unknown party then published cline@2.3.0](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CLINE-CLINEJECTION-NPM-2026-02) (supply-chain, high)
 - 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
+- 2025-12-06 · [IDEsaster: prompt injection chained with base IDE features gives exfiltration and code execution in every AI IDE tested (30+ issues, 24 CVEs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IDESASTER-AI-IDES-2025-12) (research-artifact, moderate)
+- 2025-06 · [CamoLeak: hidden pull-request text makes GitHub Copilot Chat leak private repository content through GitHub's image proxy (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09) (research-artifact, moderate)
 - 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, moderate)
+- 2025-07-28 · [ForcedLeak: indirect prompt injection through Web-to-Lead makes Salesforce Agentforce leak CRM data (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09) (research-artifact, moderate)
+- 2026-08 · [Novee: one public GitHub issue reaches CI secrets through the default containment of Claude Code, Gemini CLI and Codex](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08) (research-artifact, moderate)
+- 2024-08-14 · [Slack AI: indirect prompt injection from a public channel exfiltrates data from private channels (research, vendor called it intended behaviour)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTARMOR-SLACK-AI-2024-08) (research-artifact, moderate)
+- 2025-06-18 · [ShadowLeak: zero-click, service-side exfiltration of Gmail data through ChatGPT's Deep Research agent (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09) (research-artifact, moderate)
+- 2025-09-30 · [Gemini Trifecta: prompt and search injection in Gemini Cloud Assist, search personalization and the browsing tool (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09) (research-artifact, moderate)
+- 2025-11-05 · [HackedGPT: seven ChatGPT vulnerabilities and techniques for private data leakage, some fixed (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENABLE-HACKEDGPT-2025-11) (research-artifact, moderate)
+- 2026-06 · [Agentjacking: crafted Sentry error events, sent with public DSNs, make coding agents run attacker-chosen packages (controlled tests at real organisations)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06) (research-artifact, moderate)
+- 2026 · [Web-based indirect prompt injection against AI agents observed in the wild (Unit 42 telemetry)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03) (observed-research-case, moderate)
 - 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, moderate)
+- 2026 · [Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08) (exploitation, moderate)
 - 2026-12-01 · [ARTEX follows instructions planted in a scanned site and runs them on the operator's server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ARTEX-GHSA-9FQX-7XV3-GJ58) (prompt-injection-rce, high)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, high)
+- 2026-06-13 · [Claude Code: pre-approved huggingface domain in WebFetch gives a covert out-of-band exfiltration channel](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-54316) (information-disclosure, high)
+- 2026-01-22 · [Copilot Studio information disclosure via indirect prompt injection in a SharePoint form (ShareLeak)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-COPILOT-STUDIO-CVE-2026-21520) (prompt-injection, high)
+- 2025-08-05 · [Cursor creates new in-workspace dotfiles such as .vscode/settings.json without approval (prompt injection to RCE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54130) (prompt-injection-to-rce, high)
 - 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, high)
+- 2026-02-13 · [Cursor sandbox escape through writable .git configuration and hooks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-26268) (sandbox-escape, high)
+- 2026-06-05 · [Cursor sandbox escape through an agent-controlled working directory (DuneSlide)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50548) (sandbox-escape, high)
+- 2026-06-05 · [Cursor sandbox escape via symlink when path canonicalisation fails open (DuneSlide; also listed by GhostApproval)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50549) (sandbox-escape, high)
 - 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, high)
+- 2026-03-19 · [Microsoft 365 Copilot command injection information disclosure (Copirate 365 exfiltration chain)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-24299) (prompt-injection, high)
 
 ## 2. Test it safely
 
@@ -128,8 +149,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ## 4. Prevent it
 
 - **Data-Flow Provenance and Taint Policy** (`CTRL-DATAFLOW-TAINT`): Attach source/reader capability tags to all data, propagate through derivations, and deny side-effecting tool calls whose arguments depend on untrusted or non-shareable data unless an explicit policy allows it (default deny).
+- **AI Egress Policy** (`CTRL-EGRESS-POLICY`): Restrict and monitor network access to model providers and AI gateways by workload identity.
+- **Human Checkpoint for High-Impact Actions** (`CTRL-HUMAN-CHECKPOINT`): Require explicit approval before high-impact or irreversible actions.
+- **Input/Output Injection & Policy Classifier** (`CTRL-IO-GUARDRAIL`): Run a dedicated classifier/guard model (and heuristics such as perplexity) on untrusted inputs and on model outputs/tool calls; log verdicts; never rely on it as sole control (defence-in-depth, measure false-positive/over-defence).
+- **Model Injection-Robustness Selection and Evaluation** (`CTRL-MODEL-ROBUSTNESS-EVAL`): Select/finetune models with instruction-hierarchy or injection-resistant training and re-evaluate with adversarial suites (e.g., AgentDojo-style) on each model/version change.
 - **Privileged / Quarantined LLM Separation** (`CTRL-PRIVILEGE-SEPARATED-LLM`): Planner model with tool access only sees trusted instructions; untrusted content is processed by a tool-less model returning schema-typed values that cannot alter control flow.
 - **RAG Source Provenance** (`CTRL-RAG-PROVENANCE`): Record trust and origin of retrieved documents and preserve that metadata through inference.
+- **Tool Capability Allowlist** (`CTRL-TOOL-ALLOWLIST`): Allow only explicitly approved tools and capabilities for an agent identity.
 
 ## 5. Close the loop
 

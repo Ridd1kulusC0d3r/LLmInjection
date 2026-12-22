@@ -29,10 +29,11 @@ class CtiModel(unittest.TestCase):
             self.assertIsInstance(hunt.get("tools"), list, hunt["id"])
             self.assertTrue(set(cti_model.derived_hunt_tools(self.IX.diamonds, hunt)) <= set(hunt["tools"]), hunt["id"])
 
-    def test_six_diamonds_three_per_kind(self):
+    def test_three_tool_diamonds_and_the_top_three_campaigns(self):
         kinds = [d["kind"] for d in self.IX.diamonds]
         self.assertEqual(kinds.count("tool"), 3)
-        self.assertEqual(kinds.count("campaign"), 3)
+        ranks = sorted(d["rank"] for d in self.IX.diamonds if d["kind"] == "campaign")
+        self.assertEqual(ranks[:3], [1, 2, 3])  # a campaign that left the top 3 keeps its Diamond at its formula rank
 
     def test_every_vertex_with_text_has_evidence_or_is_a_declared_gap(self):
         for d in self.IX.diamonds:

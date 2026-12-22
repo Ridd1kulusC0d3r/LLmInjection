@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 1 record(s), 2 publisher(s), best grade A, newest 2026-02-10 |
+| Evidence | 5 record(s), 6 publisher(s), best grade A, newest 2026-08-18 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 2 |
@@ -28,6 +28,10 @@ Links that pre-fill an assistant prompt carry hidden instructions, often to writ
 What the repository links to it:
 
 - 2026-02-10 · [AI Recommendation Poisoning via Crafted AI Assistant Links (AML.CS0072)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0072) (atlas-incident, high)
+- 2026-01 · [Reprompt: one-click exfiltration from Microsoft Copilot Personal through a pre-filled prompt URL (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01) (research-artifact, moderate)
+- 2026-06-04 · [Microsoft 365 Copilot Enterprise Search command injection information disclosure (SearchLeak)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-42824) (prompt-injection, high)
+- 2026-08-18 · [Microsoft Copilot (Personal) command injection information disclosure with persistent memory poisoning (CoSnitch)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MICROSOFT-COPILOT-CVE-2026-24301) (prompt-injection, high)
+- 2026-02-01 · [OpenClaw Control UI trusts gatewayUrl from the query string and sends the gateway token (1-click RCE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-OPENCLAW-CVE-2026-25253) (credential-exposure, high)
 
 ## 2. Test it safely
 

@@ -13,10 +13,10 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 10 record(s), 9 publisher(s), best grade A, newest 2026 |
+| Evidence | 10 record(s), 10 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
-| Controls | 2 |
+| Controls | 3 |
 | Benchmarks | 5 |
 
 **Next step:** Turn DET-AI-041 (Repeated Refusal-Bypass Sequence) from a specification into a rule file, starting with the telemetry listed in section 3.
@@ -72,6 +72,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 4. Prevent it
 
+- **Agent Decision and Action Telemetry** (`CTRL-AGENT-TELEMETRY`): Log identity, plan step, capability request, authorization result and side effect for agent actions.
 - **Model Injection-Robustness Selection and Evaluation** (`CTRL-MODEL-ROBUSTNESS-EVAL`): Select/finetune models with instruction-hierarchy or injection-resistant training and re-evaluate with adversarial suites (e.g., AgentDojo-style) on each model/version change.
 - **External Policy Enforcement** (`CTRL-POLICY-OUTSIDE-MODEL`): Enforce security policy outside the model so generated text cannot self-authorize privileged actions.
 

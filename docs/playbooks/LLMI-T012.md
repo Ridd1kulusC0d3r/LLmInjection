@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 6 record(s), 9 publisher(s), best grade A, newest 2026 |
+| Evidence | 7 record(s), 10 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -33,6 +33,7 @@ What the repository links to it:
 - 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
 - 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, moderate)
 - 2026-01 · [MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026) (supply-chain, moderate)
+- 2026-06 · [Agentjacking: crafted Sentry error events, sent with public DSNs, make coding agents run attacker-chosen packages (controlled tests at real organisations)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06) (research-artifact, moderate)
 
 Actors whose campaigns use it: Famous Chollima. Vendor labels are kept as published and never merged without evidence.
 

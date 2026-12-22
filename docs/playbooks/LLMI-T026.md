@@ -16,7 +16,7 @@
 | Evidence | 4 record(s), 3 publisher(s), best grade A, newest 2026-07-25 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
-| Controls | 3 |
+| Controls | 4 |
 | Benchmarks | 0 |
 
 **Next step:** Turn DET-AI-037 (Agent Forwards Received Instructions to Peer Agents) from a specification into a rule file, starting with the telemetry listed in section 3.
@@ -64,6 +64,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ## 4. Prevent it
 
 - **Agent Decision and Action Telemetry** (`CTRL-AGENT-TELEMETRY`): Log identity, plan step, capability request, authorization result and side effect for agent actions.
+- **Contextual Tool Authorization** (`CTRL-CONTEXTUAL-AUTHZ`): Evaluate identity, requested capability, resource and context before each tool action.
 - **Privileged / Quarantined LLM Separation** (`CTRL-PRIVILEGE-SEPARATED-LLM`): Planner model with tool access only sees trusted instructions; untrusted content is processed by a tool-less model returning schema-typed values that cannot alter control flow.
 - **Task-Alignment Verification of Agent Actions** (`CTRL-TASK-ALIGNMENT-CHECK`): Verify each planned tool call contributes to the user-stated goal (Task Shield) or remains stable when untrusted context is masked/re-executed (MELON) or cross-checked by an independent model.
 

@@ -13,7 +13,7 @@ Generated from `data/actors.json`; every row cites at least one source.
 | Actor | Nexus | AI role | Activity | Confidence |
 |---|---|---|---|---|
 | **GTG-1002** | China | autonomous-operator, offensive-enabler | Anthropic assessed with high confidence that a Chinese state-sponsored group used Claude Code in a largely AI-orchestrated… | moderate |
-| **APT28** | Russia | runtime-enabler | Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying Qwen2.5-Coder-32B-Instruct through… | moderate |
+| **APT28** | Russia | runtime-enabler | Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying an open-weight coding model through… | moderate |
 | **APT42** | Iran | offensive-enabler | GTIG observed Gemini use supporting reconnaissance, target research, phishing content and localization. | moderate |
 | **UNC2970** | North Korea nexus | offensive-enabler | GTIG reported Gemini use to synthesize OSINT and profile high-value targets for campaign planning and reconnaissance. | moderate |
 | **Kimsuky** | North Korea | local-analysis, offensive-enabler | Genians reported local LLM environments including Ollama, GPT4All and Msty plus RAG-related artifacts on infrastructure linked to… | moderate |
@@ -89,6 +89,20 @@ Generated from `data/actors.json`; every row cites at least one source.
 | **Storm-3358** | Cambodia-based, financially motivated (Microsoft) | autonomous-operator | Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that mainly targets financial… | moderate |
 | **GTG-23003** | Russia (report: a Moscow-registered software company assessed with high confidence to have developed and managed the operation, described as a front for military recruitment for Russia's war in Ukraine) | tooling-development, offensive-enabler | Anthropic's designator for a 'deceptive recruitment as a service' operation run, it assesses with high confidence, by a… | moderate |
 | **O-UNC-103** | China (Okta: likely aligned with the interests of the PRC, assessed mainly from targeting and regional interest; Okta says it cannot attribute the cluster to any specific entity) | autonomous-operator | Okta Threat Intelligence cluster, active as of December 2026, that used agentic offensive frameworks including ARTEX against… | moderate |
+| **APT5** | China | tooling-development, offensive-enabler | OpenAI banned ChatGPT accounts that used infrastructure related to KEYHOLE PANDA (APT5), publicly attributed to the PRC, for… | moderate |
+| **APT15** | China | tooling-development, offensive-enabler | OpenAI banned ChatGPT accounts that used infrastructure related to VIXEN PANDA (APT15), publicly attributed to the PRC, in the… | moderate |
+| **ScopeCreep** | Unattributed (report: Russian-speaking actor) | tooling-development | OpenAI's name for a Russian-speaking actor that built multi-stage Go-based Windows malware with ChatGPT, one throwaway account… | moderate |
+| **STORM-2035** | Iran (report: likely Iran-linked) | offensive-enabler | Likely Iran-linked influence operation tracked in the industry as STORM-2035; OpenAI banned recidivist accounts in 2025 that… | moderate |
+| **GTG-14010** | China (report: PRC government-aligned; low-confidence assessment of a contractor for PRC state security) | offensive-enabler, tooling-development | Anthropic reports that GTG-14010, a PRC government-aligned operation it assesses with low confidence to be a state-security… | moderate |
+| **GTG-14020** | China (report: China-based, PRC government-aligned intelligence operation) | offensive-enabler | Anthropic reports that GTG-14020, a China-based PRC government-aligned intelligence operation, used Claude as a stand-in analyst… | moderate |
+| **GTG-34001** | Iran (report: state-aligned actors within or on behalf of named state propaganda institutions) | offensive-enabler | Anthropic reports that GTG-34001, three Iranian state-aligned accounts tied to named state propaganda institutions, used Claude… | moderate |
+| **Crimson Sandstorm** | Iran (report: assessed to be connected to the IRGC) | offensive-enabler, tooling-development | Microsoft reports that Crimson Sandstorm, an Iranian actor it assesses as connected to the IRGC, used LLMs in 2023 for social… | moderate |
+| **Charcoal Typhoon** | China (report: Chinese state-affiliated) | tooling-development, offensive-enabler | Microsoft reports limited, exploratory LLM use by the Chinese state-affiliated Charcoal Typhoon for tooling development… | moderate |
+| **Salmon Typhoon** | China (report: Chinese state-affiliated) | offensive-enabler | Microsoft reports exploratory LLM use by the Chinese state-affiliated Salmon Typhoon throughout 2023 to source information on… | moderate |
+| **Storm-2139** | Unattributed, financially motivated network (report: members located in several countries) | ai-infrastructure-targeting, tooling-development | Microsoft's Digital Crimes Unit tracks Storm-2139 as a global network of creators, providers and users that used credentials… | moderate |
+| **UTA0388** | Unattributed (OpenAI notes hallmarks consistent with PRC intelligence requirements) | tooling-development, offensive-enabler | OpenAI banned Chinese-language accounts whose activity overlaps public reporting on UTA0388 (Volexity) and UNK_DROPPITCH… | moderate |
+| **Jieyou** | Unattributed Chinese-language phishing-as-a-service platform | tooling-development | GTIG reports that the Chinese-language Jieyou phishing-as-a-service platform, first seen in March 2026, added an LLM chatbot in… | moderate |
+| **Xanthorox** | Unattributed underground 'malicious AI' service | offensive-enabler | GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a… | moderate |
 
 <!-- gen:actors:end -->
 
