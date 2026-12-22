@@ -1836,13 +1836,26 @@
     "regions": [
       "GLOBAL"
     ],
-    "summary": "Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on CVE-2026-142748, an unauthenticated RCE in the .NET Framework 3.5/4.x runtime compilation pipeline (fixed 2026-12-08). For the IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) it only assesses that actors are 'highly likely' to use AOFs. ARTEX cases: w3wp.exe launched vbc.exe and about one second later ran an echo of the marker artex-7421, followed within 21 minutes by machineKey searches, password-hash queries and Azure Arc identity probes; other servers saw Vault and connection-string searches, SYSVOL/NETLOGON access, a sh.aspx web-shell attempt and potato-style privilege tools. Hunting: a burst of vbc.exe plus an App_Web_*.dll load followed by an unusual w3wp.exe child within 10 seconds; IIS logs with cookieless '(X(' markers, encoded traversal and WebResource.axd, correlated with w3wp crashes. A 15 Dec update adds the 'NemesIIS Autohunt' worm (SYSTEM tasks WinDefUpd and WinDefUpdBoot, user agent autohunt/1.0), not linked to ARTEX. Both fixes need a full server reboot; treat machine keys as exposed after suspected compromise. Impacto regional não demonstrado nas fontes consultadas.",
+    "summary": "Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on CVE-2026-142748, an unauthenticated RCE in the .NET Framework 3.5/4.x runtime compilation pipeline (fixed 2026-12-08). For the IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) it only assesses that actors are 'highly likely' to use AOFs. ARTEX cases: w3wp.exe launched vbc.exe and about one second later ran an echo of the marker artex-7421, followed within 21 minutes by machineKey searches, password-hash queries and Azure Arc identity probes; other servers saw Vault and connection-string searches, SYSVOL/NETLOGON access, a sh.aspx web-shell attempt and potato-style privilege tools. Hunting: a burst of vbc.exe plus an App_Web_*.dll load followed by an unusual w3wp.exe child within 10 seconds; IIS logs with cookieless '(X(' markers, encoded traversal and WebResource.axd, correlated with w3wp crashes. A 15 Dec update adds the 'NemesIIS Autohunt' worm (SYSTEM tasks WinDefUpd and WinDefUpdBoot, user agent autohunt/1.0), not linked to ARTEX. Both fixes need a full server reboot; treat machine keys as exposed after suspected compromise. Additions read in the original on 2026-12-22: MSRC lists CVE-2026-142748 at CVSS 3.1 9.8, exploited as of 2026-12-09; CVE-2026-105519 is 8.1 (attack complexity high: it needs ASP.NET Forms authentication or URL-based authorization), exploited and publicly disclosed; the KEV feed shows them added on 2026-12-09 and 2026-12-10, with known ransomware use flagged for CVE-2026-142748 only. Sophos X-Ops (2026-12-10 update) says customer telemetry shows ARTEX orchestrating multiple NemesIIS attack chains beyond initial exploitation, extent under investigation, and on 2026-12-11 that several campaigns carry ARTEX artefacts. ESET Research (2026-12-14) reports that the Autohunt worm picks random /16 blocks from country lists (about 70% from 34 preferred countries, otherwise from 74 others), exploits IIS/ASP.NET hosts and drops a downloader; its status messages are in Simplified Chinese; neither ESET nor Microsoft ties the worm to ARTEX or to AI. Ransomware after NemesIIS, as each publisher reports it: Bitdefender saw attempted Mallox deployments on 2026-12-09; Sophos telemetry recorded Weaxor samples on 22 servers at 21 organizations from 2026-12-09 and judges NemesIIS a new access vector for existing Weaxor operations, with one Weaxor (revised Mallox) encryption about 22 hours after exploitation and a separate .sorry MSBuild chain on 27 servers at 25 organizations from 2026-12-10; Huntress saw .sorry encryption on Windows Server 2012 R2 hosts by 2026-12-12; Unit 42 saw Sorry deployed to an unpatched Exchange honeypot on 2026-12-12 in a single exploit request, and a blocked Mallox attempt it attributes to Eery Scorpius. Conflict: Sophos says SophosLabs and CTU have not tied the .sorry payload to a known family, while Huntress and Unit 42 call it the Sorry family. None of these publishers links the ransomware cases to ARTEX. Prophet Security (vendor blog, qualitative) saw first exploitation early on 2026-12-09, return visits from 2026-12-10, and EDR labelling some activity as agentic-framework activity, which it says does not by itself confirm one was used. Suspected agentic activity in Bitdefender telemetry: INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
+      "SRC-MSRC-CVE-2026-142748",
+      "SRC-MSRC-CVE-2026-105519",
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-CISA-ALERT-ASPNET-NEMESIIS-2026-12",
+      "SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12",
+      "SRC-ESET-NEMESIIS-AUTOHUNT-2026-12",
+      "SRC-HUNTRESS-NEMESIIS-2026-12",
+      "SRC-UNIT42-NEMESIIS-2026-12",
+      "SRC-SOPHOS-NEMESIIS-RANSOMWARE-2026-12",
+      "SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12",
+      "SRC-TENABLE-CVE-2026-105519-FAQ",
+      "SRC-PROPHET-NEMESIIS-2026-12"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
-      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12"
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
+      "SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12"
     ]
   },
   {
@@ -3831,6 +3844,33 @@
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-SSPGO-OPERACAO-MAQUINA-DE-FRAUDES-2026-11"
+    ]
+  },
+  {
+    "id": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+    "type": "incident",
+    "name": "Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)",
+    "kind": "exploitation",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "date": "2026-12-09",
+    "reported": "2026-12-09",
+    "regions": [
+      "GLOBAL",
+      "NL",
+      "IT",
+      "FR",
+      "GB"
+    ],
+    "summary": "Bitdefender analysed NemesIIS exploitation at 655 organizations in 62 countries from the first exploitation it saw (08:44 UTC on 2026-12-09) to 07:38 UTC on 2026-12-10 and rated its confidence that an agentic framework drove the activity: high for 96 organizations (a framework named, an AI-typical artefact or an agent seen working the host; mostly framework markers), medium for 4 and low for 555 (conventional automation). Hands-on activity began about 3 h 16 min after first exploitation. What Bitdefender calls the first 'ARTEX-style' deployment, one encoded script that installed a security-tool killer and the v8agent remote access tool and created six persistence entries in 87 seconds, came after 4 h 25 min and reached 66 organizations in about 18 hours with the same script. Bitdefender says none of the markers, hosts or tooling in earlier public ARTEX reporting appeared on these servers; its advisory lists ARTEX-labelled command output among the signs. Only the suspected-agentic group created scheduled tasks, startup entries or unpacked archives; agents also re-ran the same script on servers already compromised and one spent about twelve hours re-launching a ShadowPad payload (not attributed). Suspected agentic activity concentrated in Europe (40% of European organizations against 7% in North America; Netherlands 86%, Italy 71%, France 58%, United Kingdom 45%), while the conventional wave dominated the United States (7% agentic) and Brazil (4%). The ARTEX label is Bitdefender's assessment from artefacts and behaviour; it does not show that ARTEX wrote the exploit or who operated it. Related: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
+    "source_ids": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+      "SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
     ]
   }
 ]

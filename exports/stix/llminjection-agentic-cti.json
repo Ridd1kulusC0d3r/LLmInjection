@@ -7268,7 +7268,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on CVE-2026-142748, an unauthenticated RCE in the .NET Framework 3.5/4.x runtime compilation pipeline (fixed 2026-12-08). For the IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) it only assesses that actors are 'highly likely' to use AOFs. ARTEX cases: w3wp.exe launched vbc.exe and about one second later ran an echo of the marker artex-7421, followed within 21 minutes by machineKey searches, password-hash queries and Azure Arc identity probes; other servers saw Vault and connection-string searches, SYSVOL/NETLOGON access, a sh.aspx web-shell attempt and potato-style privilege tools. Hunting: a burst of vbc.exe plus an App_Web_*.dll load followed by an unusual w3wp.exe child within 10 seconds; IIS logs with cookieless '(X(' markers, encoded traversal and WebResource.axd, correlated with w3wp crashes. A 15 Dec update adds the 'NemesIIS Autohunt' worm (SYSTEM tasks WinDefUpd and WinDefUpdBoot, user agent autohunt/1.0), not linked to ARTEX. Both fixes need a full server reboot; treat machine keys as exposed after suspected compromise. Impacto regional não demonstrado nas fontes consultadas.",
+      "description": "Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on CVE-2026-142748, an unauthenticated RCE in the .NET Framework 3.5/4.x runtime compilation pipeline (fixed 2026-12-08). For the IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) it only assesses that actors are 'highly likely' to use AOFs. ARTEX cases: w3wp.exe launched vbc.exe and about one second later ran an echo of the marker artex-7421, followed within 21 minutes by machineKey searches, password-hash queries and Azure Arc identity probes; other servers saw Vault and connection-string searches, SYSVOL/NETLOGON access, a sh.aspx web-shell attempt and potato-style privilege tools. Hunting: a burst of vbc.exe plus an App_Web_*.dll load followed by an unusual w3wp.exe child within 10 seconds; IIS logs with cookieless '(X(' markers, encoded traversal and WebResource.axd, correlated with w3wp crashes. A 15 Dec update adds the 'NemesIIS Autohunt' worm (SYSTEM tasks WinDefUpd and WinDefUpdBoot, user agent autohunt/1.0), not linked to ARTEX. Both fixes need a full server reboot; treat machine keys as exposed after suspected compromise. Additions read in the original on 2026-12-22: MSRC lists CVE-2026-142748 at CVSS 3.1 9.8, exploited as of 2026-12-09; CVE-2026-105519 is 8.1 (attack complexity high: it needs ASP.NET Forms authentication or URL-based authorization), exploited and publicly disclosed; the KEV feed shows them added on 2026-12-09 and 2026-12-10, with known ransomware use flagged for CVE-2026-142748 only. Sophos X-Ops (2026-12-10 update) says customer telemetry shows ARTEX orchestrating multiple NemesIIS attack chains beyond initial exploitation, extent under investigation, and on 2026-12-11 that several campaigns carry ARTEX artefacts. ESET Research (2026-12-14) reports that the Autohunt worm picks random /16 blocks from country lists (about 70% from 34 preferred countries, otherwise from 74 others), exploits IIS/ASP.NET hosts and drops a downloader; its status messages are in Simplified Chinese; neither ESET nor Microsoft ties the worm to ARTEX or to AI. Ransomware after NemesIIS, as each publisher reports it: Bitdefender saw attempted Mallox deployments on 2026-12-09; Sophos telemetry recorded Weaxor samples on 22 servers at 21 organizations from 2026-12-09 and judges NemesIIS a new access vector for existing Weaxor operations, with one Weaxor (revised Mallox) encryption about 22 hours after exploitation and a separate .sorry MSBuild chain on 27 servers at 25 organizations from 2026-12-10; Huntress saw .sorry encryption on Windows Server 2012 R2 hosts by 2026-12-12; Unit 42 saw Sorry deployed to an unpatched Exchange honeypot on 2026-12-12 in a single exploit request, and a blocked Mallox attempt it attributes to Eery Scorpius. Conflict: Sophos says SophosLabs and CTU have not tied the .sorry payload to a known family, while Huntress and Unit 42 call it the Sorry family. None of these publishers links the ransomware cases to ARTEX. Prophet Security (vendor blog, qualitative) saw first exploitation early on 2026-12-09, return visits from 2026-12-10, and EDR labelling some activity as agentic-framework activity, which it says does not by itself confirm one was used. Suspected agentic activity in Bitdefender telemetry: INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -9189,6 +9189,26 @@
         }
       },
       "description": "SSP-GO: on 9 November 2026 the Goiás civil police (DEIC, Grupo de Repressão a Estelionato e Outras Fraudes) launched Operação Máquina de Fraudes, serving 12 temporary arrest warrants and 27 search warrants in Goiás, Paraíba, Bahia, Paraná, São Paulo, Minas Gerais and Rio de Janeiro, with one target in the United States, and obtaining seizure and freezing of assets worth almost R$ 40 million. The case began with an anonymous tip about a paid-social-media donation campaign for a supposedly ill child that used a fake video which, per the police, used artificial intelligence (deepfake) to reproduce the image and voice of a nationally known Catholic priest; Pix donations went to accounts of companies controlled by the suspects. The investigation tied it to a wider structure: social-media scams, bank fraud against financial-institution customers, illegal betting and online casinos, and laundering through shell companies, fintechs, payment gateways and a payment institution, with funds sent abroad including via crypto. COAF flagged over R$ 10 billion moved in five years and the group is suspected of more than 200,000 frauds nationwide. The R$ 40 million and the COAF figure refer to the whole structure under investigation, not to the deepfake or the donation campaign; the source does not say the group's other crimes used AI, which appears only as a credibility and fundraising device. Investigation stage, not a conviction; no suspect or impersonated person is named here.",
+      "confidence": 60
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)",
+      "x_llminjection_id": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Bitdefender analysed NemesIIS exploitation at 655 organizations in 62 countries from the first exploitation it saw (08:44 UTC on 2026-12-09) to 07:38 UTC on 2026-12-10 and rated its confidence that an agentic framework drove the activity: high for 96 organizations (a framework named, an AI-typical artefact or an agent seen working the host; mostly framework markers), medium for 4 and low for 555 (conventional automation). Hands-on activity began about 3 h 16 min after first exploitation. What Bitdefender calls the first 'ARTEX-style' deployment, one encoded script that installed a security-tool killer and the v8agent remote access tool and created six persistence entries in 87 seconds, came after 4 h 25 min and reached 66 organizations in about 18 hours with the same script. Bitdefender says none of the markers, hosts or tooling in earlier public ARTEX reporting appeared on these servers; its advisory lists ARTEX-labelled command output among the signs. Only the suspected-agentic group created scheduled tasks, startup entries or unpacked archives; agents also re-ran the same script on servers already compromised and one spent about twelve hours re-launching a ShadowPad payload (not attributed). Suspected agentic activity concentrated in Europe (40% of European organizations against 7% in North America; Netherlands 86%, Italy 71%, France 58%, United Kingdom 45%), while the conventional wave dominated the United States (7% agentic) and Brazil (4%). The ARTEX label is Bitdefender's assessment from artefacts and behaviour; it does not show that ARTEX wrote the exploit or who operated it. Related: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
       "confidence": 60
     },
     {
@@ -39391,6 +39411,552 @@
       "x_llminjection_grade": "C"
     },
     {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--02fad4fa-8d41-59f8-bd63-e56fa3b47613",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "MSRC Security Update Guide CVE-2026-142748: .NET Framework remote code execution (NemesIIS)",
+      "x_llminjection_id": "SRC-MSRC-CVE-2026-142748",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Microsoft Security Response Center",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "external_id": "SRC-MSRC-CVE-2026-142748"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5ded72d1-a8e6-57ec-82b2-56324ba5d135",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "MSRC Security Update Guide CVE-2026-105519: Microsoft IIS remote code execution (out-of-band)",
+      "x_llminjection_id": "SRC-MSRC-CVE-2026-105519",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Microsoft Security Response Center",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+          "external_id": "SRC-MSRC-CVE-2026-105519"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--4229c95c-b72e-56b4-97f6-3dd9a24ba077",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Microsoft Azure Network Security Blog: addressing NemesIIS (CVE-2026-142748), upgrade guidance and Azure WAF mitigations",
+      "x_llminjection_id": "SRC-MSFT-AZWAF-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Microsoft",
+          "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+          "external_id": "SRC-MSFT-AZWAF-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--7930e19b-389b-5613-a63a-b49ff9786e7f",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "VulnCheck: CVE-2026-142748 Microsoft .NET Framework RCE analysis (NemesIIS)",
+      "x_llminjection_id": "SRC-VULNCHECK-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "VulnCheck",
+          "url": "https://www.vulncheck.com/blog/cve-2026-142748-nemesiis",
+          "external_id": "SRC-VULNCHECK-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--13b30d2e-15d0-53a7-90db-eabdc8952448",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Searchlight Cyber: NemesIIS, pre-authentication RCE in Microsoft IIS and ASP.NET Framework (advisory)",
+      "x_llminjection_id": "SRC-SLCYBER-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Searchlight Cyber",
+          "url": "https://www.slcyber.io/research/nemesiis",
+          "external_id": "SRC-SLCYBER-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--938ae7a4-efed-588c-8e97-499093331c6a",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Searchlight Cyber: NemesIIS full technical write-up",
+      "x_llminjection_id": "SRC-SLCYBER-NEMESIIS-WRITEUP-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Searchlight Cyber",
+          "url": "https://www.slcyber.io/research/nemesiis-writeup",
+          "external_id": "SRC-SLCYBER-NEMESIIS-WRITEUP-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e0ca97ec-78de-584c-acab-653df434e169",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CISA alert: critical vulnerabilities impacting ASP.NET and .NET Framework require immediate patching",
+      "x_llminjection_id": "SRC-CISA-ALERT-ASPNET-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
+          "external_id": "SRC-CISA-ALERT-ASPNET-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--da8a4872-4f8b-5cd2-8a7f-3394f95077b4",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Huntress: exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET (live updates)",
+      "x_llminjection_id": "SRC-HUNTRESS-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Huntress",
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+          "external_id": "SRC-HUNTRESS-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--6998c722-23ae-5502-8717-8ba9d74e34bd",
+      "created": "2026-12-13T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Sophos: NemesIIS leads to multiple strains of ransomware",
+      "x_llminjection_id": "SRC-SOPHOS-NEMESIIS-RANSOMWARE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Sophos",
+          "url": "https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware",
+          "external_id": "SRC-SOPHOS-NEMESIIS-RANSOMWARE-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--82bb03d0-9365-5569-9e2c-909393a19f00",
+      "created": "2026-12-11T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Unit 42: NemesIIS, critical unauthenticated vulnerabilities in Microsoft IIS and ASP.NET actively exploited",
+      "x_llminjection_id": "SRC-UNIT42-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "external_id": "SRC-UNIT42-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--bf57055b-af08-591b-ba81-5fff34a1f860",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Bitdefender technical advisory: NemesIIS RCE in IIS and ASP.NET Framework (CVE-2026-142748)",
+      "x_llminjection_id": "SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Bitdefender",
+          "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+          "external_id": "SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--fb68f4ff-43e7-5663-9ccb-b7949f39c98f",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Bitdefender: NemesIIS, AI agents joined the edge exploitation playbook in four hours",
+      "x_llminjection_id": "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Bitdefender",
+          "url": "https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours",
+          "external_id": "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--59d0f27a-bf68-505c-a0f4-1c1aa8a63acb",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Wiz: CVE-2026-142748 ASP.NET Framework remote code execution vulnerability (exploitation clusters)",
+      "x_llminjection_id": "SRC-WIZ-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Wiz",
+          "url": "https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability",
+          "external_id": "SRC-WIZ-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--29254cc6-88d1-5ee4-bd99-63a22432bfcf",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "watchTowr intelligence: NemesIIS Microsoft IIS remote code execution (CVE-2026-142748)",
+      "x_llminjection_id": "SRC-WATCHTOWR-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "watchTowr",
+          "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/",
+          "external_id": "SRC-WATCHTOWR-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--16e57eb9-db33-5952-8769-37b31f3b209b",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "SANS Internet Storm Center diary 33592: NemesIIS, Infocon raised to yellow",
+      "x_llminjection_id": "SRC-SANS-ISC-33592",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "SANS Internet Storm Center",
+          "url": "https://isc.sans.edu/diary/33592",
+          "external_id": "SRC-SANS-ISC-33592"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e03a049f-f66f-5ffb-8f5d-4f0ffbb83e8d",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Tenable: CVE-2026-142748 (NemesIIS) frequently asked questions",
+      "x_llminjection_id": "SRC-TENABLE-NEMESIIS-FAQ-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Tenable",
+          "url": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+          "external_id": "SRC-TENABLE-NEMESIIS-FAQ-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--48e5b3c6-6b24-5175-b006-cfa58e3165bb",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Tenable: CVE-2026-105519 frequently asked questions about Microsoft IIS zero-day patched out of band",
+      "x_llminjection_id": "SRC-TENABLE-CVE-2026-105519-FAQ",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Tenable",
+          "url": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+          "external_id": "SRC-TENABLE-CVE-2026-105519-FAQ"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--65682f51-d166-5803-8626-3593c164f6ab",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ESET Research (X thread, 10 posts): NemesIIS Autohunt self-spreading worm",
+      "x_llminjection_id": "SRC-ESET-NEMESIIS-AUTOHUNT-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "ESET Research",
+          "url": "https://x.com/ESETresearch/status/2132531261348487376",
+          "external_id": "SRC-ESET-NEMESIIS-AUTOHUNT-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--aaa0dbac-6851-52ba-943d-6ab457e1201b",
+      "created": "2026-12-11T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Hudson Rock: inside an exposed NemesIIS workspace targeting government systems",
+      "x_llminjection_id": "SRC-HUDSONROCK-NEMESIIS-GOV-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Hudson Rock",
+          "url": "https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems",
+          "external_id": "SRC-HUDSONROCK-NEMESIIS-GOV-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--212ed403-840f-5eee-b60f-f25d665909ae",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Prophet Security: NemesIIS, how to check IIS exposure and hunt exploitation (vendor blog; own observations qualitative only)",
+      "x_llminjection_id": "SRC-PROPHET-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Prophet Security",
+          "url": "https://www.prophetsecurity.ai/blog/nemesiis",
+          "external_id": "SRC-PROPHET-NEMESIIS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--cc5d475a-5ad2-5342-9a58-8a4f26b13bfe",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Sophos X-Ops: NemesIIS exploitation targets ASP.NET machine keys (live updates, ARTEX statement of 2026-12-10)",
+      "x_llminjection_id": "SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Sophos",
+          "url": "https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys",
+          "external_id": "SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
       "type": "vulnerability",
       "spec_version": "2.1",
       "id": "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
@@ -41394,7 +41960,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Unauthenticated remote code execution in the .NET Framework runtime compilation pipeline. Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on it (w3wp.exe launching vbc.exe, an artex-7421 marker, then machineKey and credential searches). The related IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) is not recorded here because Microsoft only assesses agentic-framework use as 'highly likely' for it. Treat machine keys as exposed after suspected compromise. Infrawatch (2026-12-11) assesses that a Chinese-speaking actor 'almost certainly' used ARTEX or a fork to plant web shells on 81 U.S. government servers in under 13 hours, with LLM-written exploit tooling inside the framework. SOCRadar documents several operators on exposed servers: one whose numbered 'intents' and Simplified Chinese notes it reads as consistent with an agentic framework (low to moderate confidence; figures are the operator's own logs), and a second that ran ARTEX backed by a DeepSeek model and planted in-memory loaders on 532 IIS servers in 56 countries; SOCRadar says the files do not show whether ARTEX agents wrote the NemesIIS scripts. Incident: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
+      "description": "Unauthenticated remote code execution in the ASP.NET runtime compilation pipeline of .NET Framework 3.5 and 4.6.2 to 4.8.1 hosted on IIS: a crafted request path makes ASP.NET compile and run attacker code with the application's permissions (MSRC: CVSS 3.1 9.8, CWE-94; fixed in the 2026-12-08 .NET Framework updates, full server reboot required). Searchlight Cyber found it with the help of OpenAI's cyber-capable frontier models and reported it jointly with OpenAI on 2026-12-02; Searchlight says Windows Server 2012 to 2025 are vulnerable, while the MSRC update list covers supported versions only (2012/2012 R2 get no fix). VulnCheck published a root-cause analysis with a basic proof of concept on 2026-12-08. MSRC lists it as exploited as of 2026-12-09; CISA added it to KEV on 2026-12-09 (federal due date 2026-12-12) and the KEV feed flags known ransomware use. Wiz saw first attempts at 23:22 UTC on 2026-12-08 and Searchlight cites GreyNoise activity from 23:24 UTC. Scale, as each publisher counts it: Huntress at least 3,395 servers in about 3,066 organizations by 2026-12-12 13:33 UTC (3,722 servers in about 3,354 organizations by 2026-12-15 19:21 UTC); Sophos MDR more than 1,600 IIS servers at more than 1,200 customers between 2026-12-08 and 2026-12-13; Bitdefender 655 organizations in 62 countries through 2026-12-10 07:38 UTC. What ties ARTEX to it, strictly: Microsoft 'directly observed the use of ARTEX', which writes its name and an intent number into the commands it runs, in many attacks, alongside unidentified frameworks; Sophos X-Ops (2026-12-10) says customer telemetry shows ARTEX orchestrating multiple attack chains, extent still under investigation; Bitdefender rated 96 organizations high and 4 medium for suspected agentic activity and calls one kit seen on 66 organizations 'ARTEX-style', noting that none of the markers, hosts or tooling of earlier public ARTEX reporting appeared; Infrawatch assesses a Chinese-speaking actor 'almost certainly' used ARTEX or a fork on 81 U.S. government servers; SOCRadar found operator servers running ARTEX (one backed by a DeepSeek model, 532 IIS servers in 56 countries) but says the files do not show whether ARTEX agents wrote the NemesIIS scripts; Hudson Rock says a second exposed workspace does not independently establish ARTEX attribution, a model or autonomous operation; Unit 42 and Wiz mention 'AI-enabled' exploitation attempts and operations without detail. No source shows that ARTEX wrote the exploit: the mass waves used the public PoC, modified PoCs and scanner templates, and ARTEX appears in post-exploitation. Post-exploitation includes machine-key theft, web shells, miners and ransomware (Sorry, Weaxor/Mallox). Treat machine keys as exposed after suspected compromise. Incidents: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12, INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12.",
       "confidence": 85,
       "external_references": [
         {
@@ -72274,6 +72840,90 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--a8d8dad8-7007-5a32-9348-8f2481b9c05e",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "observed-in",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "confidence": 85,
+      "x_llminjection_id": "REL-1263",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f8c7b975-0e7b-5d58-96f2-466dbdeff1be",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "observed-in",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1264",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c291770-5f8d-58ed-b412-7b357c3cebbe",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1265",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6d5ea616-36ad-544c-9261-f86967d32f02",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "demonstrates",
+      "source_ref": "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1266",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -78868,6 +79518,258 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--4a84067f-c09b-5e4f-9f7f-ed2e0a4c425c",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--02fad4fa-8d41-59f8-bd63-e56fa3b47613",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-MSRC-CVE-2026-142748",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e7f11a58-4a18-57f6-8fbc-c6a1d9b12e73",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--5ded72d1-a8e6-57ec-82b2-56324ba5d135",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-MSRC-CVE-2026-105519",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7044de5c-ff63-5858-b2f7-6e168e859bbc",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--4d6182f7-23d7-5fea-bb1f-ff4fcbf73bce",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-CISA-KEV-CATALOG",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0f7f9180-a1ee-5a9f-8bcd-dade28e135c1",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--e0ca97ec-78de-584c-acab-653df434e169",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-CISA-ALERT-ASPNET-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--424e52f4-06fc-52e5-95d7-464f1ce53537",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--cc5d475a-5ad2-5342-9a58-8a4f26b13bfe",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3000c6aa-c1af-56da-8979-0d5a35b697ba",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--65682f51-d166-5803-8626-3593c164f6ab",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-ESET-NEMESIIS-AUTOHUNT-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c12dc13b-1a34-5248-b335-ac1e758daf26",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--da8a4872-4f8b-5cd2-8a7f-3394f95077b4",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-HUNTRESS-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--659b25ef-db9f-5a14-86cd-0da3b320dbe1",
+      "created": "2026-12-11T00:00:00.000Z",
+      "modified": "2026-12-11T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--82bb03d0-9365-5569-9e2c-909393a19f00",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-UNIT42-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b78d3b4f-6094-5f9c-a591-cce448c27028",
+      "created": "2026-12-13T00:00:00.000Z",
+      "modified": "2026-12-13T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--6998c722-23ae-5502-8717-8ba9d74e34bd",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-SOPHOS-NEMESIIS-RANSOMWARE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--084be280-9926-5130-b087-29e069adaed0",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--bf57055b-af08-591b-ba81-5fff34a1f860",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d7f5a712-2ec3-5a7a-87ae-fd7c5bda779b",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--48e5b3c6-6b24-5175-b006-cfa58e3165bb",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-TENABLE-CVE-2026-105519-FAQ",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--57965d5e-d77c-5230-aa55-12fed3321cac",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--ab051bb4-b522-55e9-90b5-9acb4762aa19",
+      "target_ref": "x-llminjection-source--212ed403-840f-5eee-b60f-f25d665909ae",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12>SRC-PROPHET-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--fd97e297-2a07-51a6-93be-e286fe5cf3dd",
       "created": "2026-12-01T00:00:00.000Z",
       "modified": "2026-12-01T00:00:00.000Z",
@@ -81295,6 +82197,48 @@
       "target_ref": "x-llminjection-source--49f7a9d6-3db9-5144-927a-5903ec1e83aa",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES>SRC-SSPGO-OPERACAO-MAQUINA-DE-FRAUDES-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a44ab707-bb71-52be-8054-2f7140f6a733",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
+      "target_ref": "x-llminjection-source--fb68f4ff-43e7-5663-9ccb-b7949f39c98f",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12>SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--85f5e53d-3a56-5b44-a151-c15ad0fa3b2b",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
+      "target_ref": "x-llminjection-source--bf57055b-af08-591b-ba81-5fff34a1f860",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12>SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -85096,6 +86040,384 @@
       "target_ref": "x-llminjection-source--f9a94bea-03de-5876-8b81-791b6a619db7",
       "confidence": 85,
       "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-SOCRADAR-NEMESIIS-GLOBAL-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c28020a4-b888-5332-a395-3dc19cbb1e75",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--02fad4fa-8d41-59f8-bd63-e56fa3b47613",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-MSRC-CVE-2026-142748",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a157a732-35fb-5f21-8363-8dad869532f7",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--4d6182f7-23d7-5fea-bb1f-ff4fcbf73bce",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-CISA-KEV-CATALOG",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--66dab710-e17c-5f79-988a-c57cc1dc7f64",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--e0ca97ec-78de-584c-acab-653df434e169",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-CISA-ALERT-ASPNET-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7a68be07-657e-5337-892e-becc24ffd476",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--13b30d2e-15d0-53a7-90db-eabdc8952448",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-SLCYBER-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--369dc7f6-2032-5857-a894-b946f40ba265",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--938ae7a4-efed-588c-8e97-499093331c6a",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-SLCYBER-NEMESIIS-WRITEUP-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f2daf06a-7f38-57c4-9c39-ae4d5beb02cb",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--7930e19b-389b-5613-a63a-b49ff9786e7f",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-VULNCHECK-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--68dd7093-5258-5fdc-ba50-1ac32978c5ac",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--4229c95c-b72e-56b4-97f6-3dd9a24ba077",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-MSFT-AZWAF-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ed90eb23-904e-5d4d-b3a0-cc01b35a4f53",
+      "created": "2026-12-08T00:00:00.000Z",
+      "modified": "2026-12-08T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--29254cc6-88d1-5ee4-bd99-63a22432bfcf",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-WATCHTOWR-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a313e946-197c-582a-960d-ed67e4a98d96",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--16e57eb9-db33-5952-8769-37b31f3b209b",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-SANS-ISC-33592",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--53971f56-bde6-501c-8dc2-a2a89b07b174",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--da8a4872-4f8b-5cd2-8a7f-3394f95077b4",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-HUNTRESS-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3d46c521-f303-5fb9-8183-03390e1144d2",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--cc5d475a-5ad2-5342-9a58-8a4f26b13bfe",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--14b5a0c4-0021-5462-bfb1-a6a1b06a2c14",
+      "created": "2026-12-13T00:00:00.000Z",
+      "modified": "2026-12-13T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--6998c722-23ae-5502-8717-8ba9d74e34bd",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-SOPHOS-NEMESIIS-RANSOMWARE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6188a206-5cc2-5466-8493-279292078c5a",
+      "created": "2026-12-11T00:00:00.000Z",
+      "modified": "2026-12-11T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--82bb03d0-9365-5569-9e2c-909393a19f00",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-UNIT42-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--74e2288f-cfca-57eb-b90e-a05f04de03ab",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--59d0f27a-bf68-505c-a0f4-1c1aa8a63acb",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-WIZ-NEMESIIS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f29b0104-82e8-584f-b4e9-46cb111cb964",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--bf57055b-af08-591b-ba81-5fff34a1f860",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9a3a9090-3387-57ac-98db-cba6f2f66078",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--fb68f4ff-43e7-5663-9ccb-b7949f39c98f",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--099b9229-2045-5c0d-8438-6a6a5ce3764d",
+      "created": "2026-12-11T00:00:00.000Z",
+      "modified": "2026-12-11T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--aaa0dbac-6851-52ba-943d-6ab457e1201b",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-HUDSONROCK-NEMESIIS-GOV-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0e5138e5-4209-5f8a-8742-b4b1a5e3bdd1",
+      "created": "2026-12-09T00:00:00.000Z",
+      "modified": "2026-12-09T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--21bd70ba-473a-5e2e-afd4-1494ba2a83e2",
+      "target_ref": "x-llminjection-source--e03a049f-f66f-5ffb-8f5d-4f0ffbb83e8d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:VULN-ASPNET-CVE-2026-142748>SRC-TENABLE-NEMESIIS-FAQ-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -111206,6 +112528,7 @@
         "incident--ce8386ff-0f64-57b7-b1e6-79f2b0fa6bbc",
         "incident--322ee797-2d41-563f-86ad-347828d03e31",
         "incident--0f2e01a7-5a48-5f9f-a042-2fbd6f618b0a",
+        "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
         "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
         "attack-pattern--5068d4cd-3a6d-5c29-8d83-810c1239524f",
         "attack-pattern--e2a2a47b-5ee3-5842-8976-0fd2e00145b1",
@@ -112430,6 +113753,27 @@
         "x-llminjection-source--795183c7-5e15-5aa8-81c9-c06165d28190",
         "x-llminjection-source--49f7a9d6-3db9-5144-927a-5903ec1e83aa",
         "x-llminjection-source--e77b84c0-836a-5284-948b-c72b9c67a6c5",
+        "x-llminjection-source--02fad4fa-8d41-59f8-bd63-e56fa3b47613",
+        "x-llminjection-source--5ded72d1-a8e6-57ec-82b2-56324ba5d135",
+        "x-llminjection-source--4229c95c-b72e-56b4-97f6-3dd9a24ba077",
+        "x-llminjection-source--7930e19b-389b-5613-a63a-b49ff9786e7f",
+        "x-llminjection-source--13b30d2e-15d0-53a7-90db-eabdc8952448",
+        "x-llminjection-source--938ae7a4-efed-588c-8e97-499093331c6a",
+        "x-llminjection-source--e0ca97ec-78de-584c-acab-653df434e169",
+        "x-llminjection-source--da8a4872-4f8b-5cd2-8a7f-3394f95077b4",
+        "x-llminjection-source--6998c722-23ae-5502-8717-8ba9d74e34bd",
+        "x-llminjection-source--82bb03d0-9365-5569-9e2c-909393a19f00",
+        "x-llminjection-source--bf57055b-af08-591b-ba81-5fff34a1f860",
+        "x-llminjection-source--fb68f4ff-43e7-5663-9ccb-b7949f39c98f",
+        "x-llminjection-source--59d0f27a-bf68-505c-a0f4-1c1aa8a63acb",
+        "x-llminjection-source--29254cc6-88d1-5ee4-bd99-63a22432bfcf",
+        "x-llminjection-source--16e57eb9-db33-5952-8769-37b31f3b209b",
+        "x-llminjection-source--e03a049f-f66f-5ffb-8f5d-4f0ffbb83e8d",
+        "x-llminjection-source--48e5b3c6-6b24-5175-b006-cfa58e3165bb",
+        "x-llminjection-source--65682f51-d166-5803-8626-3593c164f6ab",
+        "x-llminjection-source--aaa0dbac-6851-52ba-943d-6ab457e1201b",
+        "x-llminjection-source--212ed403-840f-5eee-b60f-f25d665909ae",
+        "x-llminjection-source--cc5d475a-5ad2-5342-9a58-8a4f26b13bfe",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -113891,6 +115235,10 @@
         "relationship--0b5dea80-933a-592c-bc0d-d8e4c9d6626c",
         "relationship--2f23746f-31bd-5ee1-bee9-144a75cdc7a3",
         "relationship--01d1481f-5336-5206-9798-8de3fbe1d5a7",
+        "relationship--a8d8dad8-7007-5a32-9348-8f2481b9c05e",
+        "relationship--f8c7b975-0e7b-5d58-96f2-466dbdeff1be",
+        "relationship--9c291770-5f8d-58ed-b412-7b357c3cebbe",
+        "relationship--6d5ea616-36ad-544c-9261-f86967d32f02",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -114205,6 +115553,18 @@
         "relationship--adc82570-9e7b-50b9-b533-efd25ccced00",
         "relationship--c5076568-1206-571d-b28b-c5abbd19b17f",
         "relationship--a2aa4dc2-fd92-574b-9716-63d0c18c010e",
+        "relationship--4a84067f-c09b-5e4f-9f7f-ed2e0a4c425c",
+        "relationship--e7f11a58-4a18-57f6-8fbc-c6a1d9b12e73",
+        "relationship--7044de5c-ff63-5858-b2f7-6e168e859bbc",
+        "relationship--0f7f9180-a1ee-5a9f-8bcd-dade28e135c1",
+        "relationship--424e52f4-06fc-52e5-95d7-464f1ce53537",
+        "relationship--3000c6aa-c1af-56da-8979-0d5a35b697ba",
+        "relationship--c12dc13b-1a34-5248-b335-ac1e758daf26",
+        "relationship--659b25ef-db9f-5a14-86cd-0da3b320dbe1",
+        "relationship--b78d3b4f-6094-5f9c-a591-cce448c27028",
+        "relationship--084be280-9926-5130-b087-29e069adaed0",
+        "relationship--d7f5a712-2ec3-5a7a-87ae-fd7c5bda779b",
+        "relationship--57965d5e-d77c-5230-aa55-12fed3321cac",
         "relationship--fd97e297-2a07-51a6-93be-e286fe5cf3dd",
         "relationship--79c28a21-0c9a-53e8-933f-5dfdc7ddbb8c",
         "relationship--3c2ac304-6a44-5de3-a00b-c85d45bde740",
@@ -114321,6 +115681,8 @@
         "relationship--ab55dbc3-4ab8-5cda-ad5b-a7950d95fd35",
         "relationship--5d203207-d3c5-51bd-87c4-06034e3d125a",
         "relationship--6929826e-a8d9-5ad1-8267-fc6d3a868e50",
+        "relationship--a44ab707-bb71-52be-8054-2f7140f6a733",
+        "relationship--85f5e53d-3a56-5b44-a151-c15ad0fa3b2b",
         "relationship--b28cd665-479a-5410-bf84-e8d983c82a64",
         "relationship--d4fd7bae-6573-5bea-9990-09d893af1993",
         "relationship--761e63e9-1702-529e-825e-78b3600b2dec",
@@ -114502,6 +115864,24 @@
         "relationship--df6d47a8-6e86-5797-b766-c6983208fd17",
         "relationship--318cfe2f-6302-51f7-b57d-7426a3bbfd52",
         "relationship--5800f2c5-51a2-52ec-b7ca-96abe394bbfc",
+        "relationship--c28020a4-b888-5332-a395-3dc19cbb1e75",
+        "relationship--a157a732-35fb-5f21-8363-8dad869532f7",
+        "relationship--66dab710-e17c-5f79-988a-c57cc1dc7f64",
+        "relationship--7a68be07-657e-5337-892e-becc24ffd476",
+        "relationship--369dc7f6-2032-5857-a894-b946f40ba265",
+        "relationship--f2daf06a-7f38-57c4-9c39-ae4d5beb02cb",
+        "relationship--68dd7093-5258-5fdc-ba50-1ac32978c5ac",
+        "relationship--ed90eb23-904e-5d4d-b3a0-cc01b35a4f53",
+        "relationship--a313e946-197c-582a-960d-ed67e4a98d96",
+        "relationship--53971f56-bde6-501c-8dc2-a2a89b07b174",
+        "relationship--3d46c521-f303-5fb9-8183-03390e1144d2",
+        "relationship--14b5a0c4-0021-5462-bfb1-a6a1b06a2c14",
+        "relationship--6188a206-5cc2-5466-8493-279292078c5a",
+        "relationship--74e2288f-cfca-57eb-b90e-a05f04de03ab",
+        "relationship--f29b0104-82e8-584f-b4e9-46cb111cb964",
+        "relationship--9a3a9090-3387-57ac-98db-cba6f2f66078",
+        "relationship--099b9229-2045-5c0d-8438-6a6a5ce3764d",
+        "relationship--0e5138e5-4209-5f8a-8742-b4b1a5e3bdd1",
         "relationship--3c0301b5-1694-5977-adab-26ef009aa24a",
         "relationship--3617afd2-292a-5a24-a24c-36c92607e0f7",
         "relationship--d0d95a03-805a-585e-9232-7b40aed065fa",

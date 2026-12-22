@@ -2699,7 +2699,7 @@
     },
     {
       "id": "RQ-DIG-20261213-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -2717,8 +2717,8 @@
         "CVE-2026-142748"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261213. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-22 (en-us URL); added as SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12 to VULN-ASPNET-CVE-2026-142748 and INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12",
+        "notes": "From digest LLMI-20261213. The ARTEX statement is the 2026-12-10 15:36 UTC update; the 2026-12-11 update adds that several campaigns carry ARTEX artefacts."
       },
       "original_read": true
     },
@@ -23242,6 +23242,104 @@
       "review": {
         "decision": null,
         "notes": "Follow-up, not a new record."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-6-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "CVE-2026-105519: Microsoft IIS path-equivalence RCE (out-of-band 2026-12-10), exploited; no AI role observed",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "MSRC (read 2026-12-22): CVSS 3.1 8.1, CWE-41, exploited and publicly disclosed, needs ASP.NET Forms authentication or URL-based authorization; CISA KEV added 2026-12-10 (due 2026-12-13). Microsoft only assesses actors 'highly likely' to use agentic frameworks against it; no source read shows AI or ARTEX use. Not given a VULN record because the repo tracks AI-system threats and does not track it; it is cited in INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12. Promote only if a primary shows agentic exploitation.",
+      "identifiers": [
+        "CVE-2026-105519"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. Primary read; held back for scope."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-PAN-20261222-6-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "known-exploited-vulnerability",
+      "title": "CVE-2026-145705 (IIS2Bleed): Windows HTTP.sys out-of-bounds read that can leak web.config and machine keys; exploited per MSRC and CISA KEV (2026-12-16)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "MSRC (read 2026-12-22): CVSS 3.1 7.5, CWE-125, information disclosure, fixed 2026-12-08; revision of 2026-12-16 says Microsoft has reliable evidence of exploitation (the 'exploited' field still read No); CISA KEV added 2026-12-16. The Hacker News (2026-12-09, read) reports HWG Sababa and Equixly turned it into unauthenticated code execution in a lab via leaked machine keys over HTTP/2 or HTTP/3; their technical analysis was not read. No AI or agentic angle in what was read; the repo does not track it.",
+      "identifiers": [
+        "CVE-2026-145705"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. MSRC read; researchers' write-up not read."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-PAN-20261222-6-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "GreyNoise NemesIIS tracker: about 220 events from late 2026-12-08 (first at 23:24 UTC)",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "BleepingComputer (read) says GreyNoise recorded nearly 220 events beginning late on 2026-12-08, earliest at 23:24 UTC; Searchlight's write-up cites the same first timestamp. The GreyNoise tracker or blog itself was not located or read; read it before citing GreyNoise counts.",
+      "identifiers": [
+        "CVE-2026-142748"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. Read the GreyNoise primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PAN-20261222-6-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "source-candidate",
+      "title": "Bitdefender: 3AM ransomware hybrid human-AI attack on a UK school estate (November 2026)",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/3am-ransomware-hybrid-ai-attack",
+      "published": "2026-11",
+      "observed_at": "2026-12-22T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "PANORAMA-2026",
+        "NemesIIS"
+      ],
+      "summary": "Cited by Bitdefender's NemesIIS research (read) as the first documented 'hybrid' case where a person sets goals and a model does the mechanical work, in a ransomware attack on a UK school estate; a separate investigation from NemesIIS, presented as a working model. Not in the repo; not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Panorama ingest 2026-12-22, group 6. Read the primary before promoting."
       },
       "original_read": false
     }

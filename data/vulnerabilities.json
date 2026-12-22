@@ -1794,21 +1794,45 @@
     ],
     "severity": "critical",
     "affected": [
-      "see vendor advisory"
+      ".NET Framework 3.5",
+      ".NET Framework 4.6.2/4.7/4.7.1/4.7.2",
+      ".NET Framework 4.8",
+      ".NET Framework 4.8.1",
+      "(supported Windows 10, Windows 11 and Windows Server 2016-2025 per MSRC; Searchlight also lists Windows Server 2012/2012 R2, which get no fix)"
     ],
     "patched": [
       "update of 2026-12-08 (full reboot required)"
     ],
     "published": "2026-12-08",
     "confidence": "high",
-    "summary": "Unauthenticated remote code execution in the .NET Framework runtime compilation pipeline. Microsoft 'directly observed the use of ARTEX', alongside unidentified frameworks, in attacks on it (w3wp.exe launching vbc.exe, an artex-7421 marker, then machineKey and credential searches). The related IIS authentication bypass CVE-2026-105519 (out-of-band fix 2026-12-10) is not recorded here because Microsoft only assesses agentic-framework use as 'highly likely' for it. Treat machine keys as exposed after suspected compromise. Infrawatch (2026-12-11) assesses that a Chinese-speaking actor 'almost certainly' used ARTEX or a fork to plant web shells on 81 U.S. government servers in under 13 hours, with LLM-written exploit tooling inside the framework. SOCRadar documents several operators on exposed servers: one whose numbered 'intents' and Simplified Chinese notes it reads as consistent with an agentic framework (low to moderate confidence; figures are the operator's own logs), and a second that ran ARTEX backed by a DeepSeek model and planted in-memory loaders on 532 IIS servers in 56 countries; SOCRadar says the files do not show whether ARTEX agents wrote the NemesIIS scripts. Incident: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
+    "summary": "Unauthenticated remote code execution in the ASP.NET runtime compilation pipeline of .NET Framework 3.5 and 4.6.2 to 4.8.1 hosted on IIS: a crafted request path makes ASP.NET compile and run attacker code with the application's permissions (MSRC: CVSS 3.1 9.8, CWE-94; fixed in the 2026-12-08 .NET Framework updates, full server reboot required). Searchlight Cyber found it with the help of OpenAI's cyber-capable frontier models and reported it jointly with OpenAI on 2026-12-02; Searchlight says Windows Server 2012 to 2025 are vulnerable, while the MSRC update list covers supported versions only (2012/2012 R2 get no fix). VulnCheck published a root-cause analysis with a basic proof of concept on 2026-12-08. MSRC lists it as exploited as of 2026-12-09; CISA added it to KEV on 2026-12-09 (federal due date 2026-12-12) and the KEV feed flags known ransomware use. Wiz saw first attempts at 23:22 UTC on 2026-12-08 and Searchlight cites GreyNoise activity from 23:24 UTC. Scale, as each publisher counts it: Huntress at least 3,395 servers in about 3,066 organizations by 2026-12-12 13:33 UTC (3,722 servers in about 3,354 organizations by 2026-12-15 19:21 UTC); Sophos MDR more than 1,600 IIS servers at more than 1,200 customers between 2026-12-08 and 2026-12-13; Bitdefender 655 organizations in 62 countries through 2026-12-10 07:38 UTC. What ties ARTEX to it, strictly: Microsoft 'directly observed the use of ARTEX', which writes its name and an intent number into the commands it runs, in many attacks, alongside unidentified frameworks; Sophos X-Ops (2026-12-10) says customer telemetry shows ARTEX orchestrating multiple attack chains, extent still under investigation; Bitdefender rated 96 organizations high and 4 medium for suspected agentic activity and calls one kit seen on 66 organizations 'ARTEX-style', noting that none of the markers, hosts or tooling of earlier public ARTEX reporting appeared; Infrawatch assesses a Chinese-speaking actor 'almost certainly' used ARTEX or a fork on 81 U.S. government servers; SOCRadar found operator servers running ARTEX (one backed by a DeepSeek model, 532 IIS servers in 56 countries) but says the files do not show whether ARTEX agents wrote the NemesIIS scripts; Hudson Rock says a second exposed workspace does not independently establish ARTEX attribution, a model or autonomous operation; Unit 42 and Wiz mention 'AI-enabled' exploitation attempts and operations without detail. No source shows that ARTEX wrote the exploit: the mass waves used the public PoC, modified PoCs and scanner templates, and ARTEX appears in post-exploitation. Post-exploitation includes machine-key theft, web shells, miners and ransomware (Sorry, Weaxor/Mallox). Treat machine keys as exposed after suspected compromise. Incidents: INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12, INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12.",
     "source_ids": [
       "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
       "SRC-INFRAWATCH-ARTEX-NEMESIIS-2026-12",
       "SRC-SOCRADAR-NEMESIIS-USGOV-2026-12",
-      "SRC-SOCRADAR-NEMESIIS-GLOBAL-2026-12"
+      "SRC-SOCRADAR-NEMESIIS-GLOBAL-2026-12",
+      "SRC-MSRC-CVE-2026-142748",
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-CISA-ALERT-ASPNET-NEMESIIS-2026-12",
+      "SRC-SLCYBER-NEMESIIS-2026-12",
+      "SRC-SLCYBER-NEMESIIS-WRITEUP-2026-12",
+      "SRC-VULNCHECK-NEMESIIS-2026-12",
+      "SRC-MSFT-AZWAF-NEMESIIS-2026-12",
+      "SRC-WATCHTOWR-NEMESIIS-2026-12",
+      "SRC-SANS-ISC-33592",
+      "SRC-HUNTRESS-NEMESIIS-2026-12",
+      "SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12",
+      "SRC-SOPHOS-NEMESIIS-RANSOMWARE-2026-12",
+      "SRC-UNIT42-NEMESIIS-2026-12",
+      "SRC-WIZ-NEMESIIS-2026-12",
+      "SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12",
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+      "SRC-HUDSONROCK-NEMESIIS-GOV-2026-12",
+      "SRC-TENABLE-NEMESIIS-FAQ-2026-12"
     ],
-    "ai_relation": "exploited-by-ai-agent"
+    "ai_relation": "exploited-by-ai-agent",
+    "kev_added": "2026-12-09",
+    "confidence_basis": "Exploitation is stated by MSRC, CISA KEV and several vendors' telemetry; the ARTEX link rests on Microsoft and Sophos observations and other vendors' assessments, none showing ARTEX wrote the exploit."
   },
   {
     "id": "VULN-CIRCLECI-MCP-CVE-2026-95856",

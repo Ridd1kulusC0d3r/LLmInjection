@@ -514,7 +514,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-356 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 350; região não informada: 254. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
+357 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 351; região não informada: 254. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -533,7 +533,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | Região | Registros |
 | --- | --- |
 | não informado | 270 |
-| GLOBAL | 31 |
+| GLOBAL | 32 |
 | BR | 21 |
 | US | 16 |
 | JP | 9 |
@@ -542,11 +542,11 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | AFRICA | 5 |
 | AR | 5 |
 | CN | 5 |
+| FR | 5 |
 | EUROPE | 4 |
-| FR | 4 |
+| GB | 4 |
 | MX | 4 |
 | AU | 3 |
-| GB | 3 |
 | IR | 3 |
 | KR | 3 |
 | MY | 3 |
@@ -577,7 +577,9 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | GH | 1 |
 | HU | 1 |
 | IQ | 1 |
+| IT | 1 |
 | NG | 1 |
+| NL | 1 |
 | NORTH-AMERICA | 1 |
 | PE | 1 |
 | PY | 1 |
@@ -601,13 +603,13 @@ Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attrib
 
 | Ator | Data | Campo | De | Para | Motivo | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ACTOR-APT28` | 2026-12-21 | aliases | FROZENLAKE | FROZENLAKE, Forest Blizzard, STRONTIUM, Fancy Bear | alteração ainda sem commit | — |
+| `ACTOR-APT28` | 2026-12-22 | aliases | FROZENLAKE | FROZENLAKE, Forest Blizzard, STRONTIUM, Fancy Bear | WIP panorama ingest | 29e6bd77c888 |
 | `ACTOR-APT42` | 2026-11-10 | aliases | — | CALANQUE ION | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
 | `ACTOR-GTG-23003` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
-| `ACTOR-KIMSUKY` | 2026-12-21 | aliases | — | Emerald Sleet, THALLIUM, Velvet Chollima | alteração ainda sem commit | — |
+| `ACTOR-KIMSUKY` | 2026-12-22 | aliases | — | Emerald Sleet, THALLIUM, Velvet Chollima | WIP panorama ingest | 29e6bd77c888 |
 | `ACTOR-O-UNC-103` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
 | `ACTOR-TEAMPCP` | 2026-11-10 | aliases | — | UNC6780 | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
-| `ACTOR-UNC1069` | 2026-12-21 | aliases | MASAN | MASAN, MIDNIGHT NEPTUNE | alteração ainda sem commit | — |
+| `ACTOR-UNC1069` | 2026-12-22 | aliases | MASAN | MASAN, MIDNIGHT NEPTUNE | WIP panorama ingest | 29e6bd77c888 |
 
 **Notas do changelog.**
 

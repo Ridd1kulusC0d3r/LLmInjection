@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 106 record(s), 81 publisher(s), best grade A, newest 2026 |
+| Evidence | 107 record(s), 87 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 7 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -92,6 +92,7 @@ What the repository links to it:
 - 2026-12 · [ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATOS-ARTEX-LATAM-2026-12) (intrusion, moderate)
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, moderate)
 - 2026-11-01 · [Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11) (intrusion, moderate)
+- 2026-12-09 · [Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12) (exploitation, moderate)
 - 2026-11-13 · [ARTEX-class intrusion at Bitrise through a dormant test bot account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BITRISE-ARTEX-2026-11) (intrusion, high)
 - 2026 · [Frontier models meet all eight OT attack objectives in a lab, reaching the control network in about 16 minutes (Booz Allen)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BOOZALLEN-FRONTIER-AI-OT-LAB-2026) (defensive-research, moderate)
 - 2026-09 · [C2Agent: Go implant whose LLM picks every post-exploitation step](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-C2AGENT-LLM-IMPLANT-2026-10) (malware, moderate)

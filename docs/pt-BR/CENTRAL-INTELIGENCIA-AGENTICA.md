@@ -1,6 +1,6 @@
 # Central de inteligência: frameworks ofensivos agênticos
 
-> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte 2026-12-07.
+> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte 2026-12-09.
 >
 > Indicador é pista, não prova. Varredura de exposição, toque em honeypot, dados de servidor de operador e relatório de incidente medem coisas diferentes e não se somam.
 
@@ -8,7 +8,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
-| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 140 | 18 | 13 | 9 | 8 | 35 |
+| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 140 | 18 | 13 | 9 | 8 | 36 |
 | [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 8 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 8 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
@@ -242,6 +242,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
+- `INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12` (2026-12-09, moderate): Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)
 - `INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12` (2026-12, high): DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived
 - `INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12` (2026-12, moderate): ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution
 - `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (2026-12, moderate): ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina

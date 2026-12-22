@@ -47,9 +47,9 @@
       "VE"
     ],
     "counts": {
-      "entries": 356,
+      "entries": 357,
       "with_sector_and_region": 5,
-      "sector_not_stated": 350,
+      "sector_not_stated": 351,
       "region_not_stated": 254,
       "latam": 35,
       "brazil": 21
@@ -117,6 +117,7 @@
     "IN",
     "IQ",
     "IR",
+    "IT",
     "JP",
     "KE",
     "KR",
@@ -124,6 +125,7 @@
     "MX",
     "MY",
     "NG",
+    "NL",
     "PE",
     "PY",
     "SE",
@@ -473,22 +475,24 @@
     {
       "sector": "não informado",
       "region": "FR",
-      "count": 4,
+      "count": 5,
       "records": [
         "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
         "CAMPAIGN-BURKE-INSTITUTE-FAKE-THINK-TANK-2026",
         "CAMPAIGN-META-CIB-GENAI-NETWORKS-H1-2026",
-        "CAMPAIGN-VIGINUM-FR-MUNICIPALES-2026"
+        "CAMPAIGN-VIGINUM-FR-MUNICIPALES-2026",
+        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12"
       ]
     },
     {
       "sector": "não informado",
       "region": "GB",
-      "count": 3,
+      "count": 4,
       "records": [
         "CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING",
         "CAMPAIGN-O-UNC-103-ARTEX-IDENTITY",
-        "INCIDENT-UK-DWP-2026-11"
+        "INCIDENT-UK-DWP-2026-11",
+        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12"
       ]
     },
     {
@@ -502,7 +506,7 @@
     {
       "sector": "não informado",
       "region": "GLOBAL",
-      "count": 28,
+      "count": 29,
       "records": [
         "CAMPAIGN-VAPOR-PANDA-ARTEX",
         "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
@@ -530,6 +534,7 @@
         "INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11",
         "INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026",
         "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
+        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
         "DM-TOOL-ARTEX",
         "DM-TOOL-CYBERSTRIKEAI"
       ]
@@ -577,6 +582,14 @@
         "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
         "CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01",
         "CAMPAIGN-GTG-34001"
+      ]
+    },
+    {
+      "sector": "não informado",
+      "region": "IT",
+      "count": 1,
+      "records": [
+        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12"
       ]
     },
     {
@@ -673,6 +686,14 @@
       "count": 1,
       "records": [
         "CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING"
+      ]
+    },
+    {
+      "sector": "não informado",
+      "region": "NL",
+      "count": 1,
+      "records": [
+        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12"
       ]
     },
     {
@@ -8758,6 +8779,48 @@
         {
           "sector": "não informado",
           "region": "BR"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+      "record": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+      "kind": "incident",
+      "name": "Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)",
+      "date": "2026-12-09",
+      "confidence": "moderate",
+      "evidence_status": "assessed",
+      "sectors": [],
+      "regions": [
+        "GLOBAL",
+        "NL",
+        "IT",
+        "FR",
+        "GB"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "GLOBAL"
+        },
+        {
+          "sector": "não informado",
+          "region": "NL"
+        },
+        {
+          "sector": "não informado",
+          "region": "IT"
+        },
+        {
+          "sector": "não informado",
+          "region": "FR"
+        },
+        {
+          "sector": "não informado",
+          "region": "GB"
         }
       ]
     },

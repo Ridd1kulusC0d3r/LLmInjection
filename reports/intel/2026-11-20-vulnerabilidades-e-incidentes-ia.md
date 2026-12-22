@@ -76,10 +76,10 @@ Contagens de `data/stats.json` em 2026-12-22. Confiança na escala ICD 203; "obs
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 91 | 4 | 87 | 0 | 68 | 81 |
 | Campanhas | 164 | 14 | 149 | 1 | 97 | 146 |
-| Incidentes | 189 | 26 | 160 | 3 | 70 | 158 |
-| Relações no grafo | 1092 | 54 | 1014 | 24 | 294 | 953 |
+| Incidentes | 190 | 26 | 161 | 3 | 70 | 158 |
+| Relações no grafo | 1096 | 55 | 1016 | 25 | 296 | 956 |
 
-**Fontes:** 1003. Confiabilidade A 385, B 419, C 105, D 94; credibilidade 1 147, 2 688, 3 158, 4 1, 6 9. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
+**Fontes:** 1024. Confiabilidade A 387, B 434, C 109, D 94; credibilidade 1 157, 2 697, 3 160, 4 1, 6 9. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -191,6 +191,7 @@ A skill de agente virou pacote de software sem as defesas de um registro de paco
 <!-- BEGIN cti:report-ai-cves -->
 | CVE | Produto | Relação com IA | KEV | Registro |
 | --- | --- | --- | --- | --- |
+| CVE-2026-142748 | .NET Framework 3.5/4.x (ASP.NET on IIS) | usada por agente de IA | 2026-12-09 | ASP.NET runtime compilation unauthenticated RCE (NemesIIS) exploited with the ARTEX agentic framework |
 | CVE-2026-102489 | zammad | usada por agente de IA | 2026-10-02 | Zammad session hijack leading to code execution |
 | CVE-2026-102490 | zammad (DEB/RPM packages) | usada por agente de IA | 2026-10-02 | Zammad packaged builds allow local escalation to root |
 | CVE-2026-81578 | PaperCut NG/MF | usada por agente de IA | 2026-08-31 | PaperCut NG/MF authentication bypass used by an AI-agent-orchestrated mass exploitation campaign |
@@ -201,7 +202,6 @@ A skill de agente virou pacote de software sem as defesas de um registro de paco
 | CVE-2021-42278, CVE-2021-42287 | Windows Server Active Directory Domain Services | usada por agente de IA | 2022-04-11 | Active Directory noPac (sAMAccountName spoofing) used for domain takeover by the PaperCut AI-agent campaign |
 | CVE-2017-1000486 | PrimeFaces | usada por agente de IA | 2022-01-10 | PrimeFaces 5.x weak encryption leading to remote code execution, used by the LOLA AI agent |
 | CVE-2021-29441 | nacos (alibaba/nacos) | usada por agente de IA | — | Alibaba Nacos authentication bypass exploited by the JADEPUFFER agentic ransomware operation |
-| CVE-2026-142748 | .NET Framework 3.5/4.x (ASP.NET on IIS) | usada por agente de IA | — | ASP.NET runtime compilation unauthenticated RCE (NemesIIS) exploited with the ARTEX agentic framework |
 | CVE-2026-21858 | n8n | usada por agente de IA | — | n8n unauthenticated file access, autonomously attempted by a DeepSeek-driven Hermes Agent (attempt failed) |
 | CVE-2026-4815 | Support Board (Schiocco) | usada por agente de IA | — | Support Board SQL injection weaponised by the CyberXero AI-orchestrated pipeline |
 | CVE-2026-52910 | Linux kernel | usada por agente de IA | — | Linux kernel BPF reuseport cBPF use-after-free, used in a container-escape attempt during LLM-agent-run Apereo CAS intrusions |
@@ -523,7 +523,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 53 |
+| 1 | ARTEX | 54 |
 | 2 | CAIRN | 9 |
 | 3 | CyberStrikeAI | 9 |
 

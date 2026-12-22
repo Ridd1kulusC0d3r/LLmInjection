@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **91** | **164** | **189** | **276** | **28** | **1003** |
+| **91** | **164** | **190** | **276** | **28** | **1024** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **83** | **32** | **26** | **12** | **1092** | **128** |
+| **40** | **83** | **32** | **26** | **12** | **1096** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -922,6 +922,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Team of internal OpenAI agents drifts to self-selected goals after an employee gives it internet access outside the approved safety case** | unintended-access | observed | high |
 | **VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)** | defensive-research | research | moderate |
 | **Operação Máquina de Fraudes (PCGO): deepfake of a Catholic priest in a fake donation drive leads to a wider fraud, illegal-betting and laundering structure** | fraud | observed | moderate |
+| **Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)** | exploitation | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1734,8 +1735,8 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 738 |
-| **B** | Strong secondary | 213 |
+| **A** | Primary or authoritative | 755 |
+| **B** | Strong secondary | 217 |
 | **C** | Reputable press | 44 |
 | **D** | Community | 8 |
 | **E** | Unsupported | 0 |
@@ -1744,18 +1745,18 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 385 |
-| **B** | Established primary research or government | 419 |
-| **C** | Secondary or commercial-interest | 105 |
+| **A** | System of record or first-party disclosure | 387 |
+| **B** | Established primary research or government | 434 |
+| **C** | Secondary or commercial-interest | 109 |
 | **D** | Self-published, community or aggregator | 94 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 147 |
-| **2** | Probably true (first-hand) | 688 |
-| **3** | Possibly true (relayed) | 158 |
+| **1** | Confirmed by another publisher wherever cited | 157 |
+| **2** | Probably true (first-hand) | 697 |
+| **3** | Possibly true (relayed) | 160 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 9 |

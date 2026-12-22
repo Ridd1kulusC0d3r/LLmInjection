@@ -13271,5 +13271,55 @@
     "evidence_sources": [
       "SRC-SSPGO-OPERACAO-MAQUINA-DE-FRAUDES-2026-11"
     ]
+  },
+  {
+    "id": "REL-1263",
+    "type": "relationship",
+    "source": "VULN-ASPNET-CVE-2026-142748",
+    "relationship": "observed-in",
+    "target": "INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-MSFT-ASPNET-IIS-ARTEX-2026-12",
+      "SRC-MSRC-CVE-2026-142748"
+    ]
+  },
+  {
+    "id": "REL-1264",
+    "type": "relationship",
+    "source": "VULN-ASPNET-CVE-2026-142748",
+    "relationship": "observed-in",
+    "target": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1265",
+    "type": "relationship",
+    "source": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+    "relationship": "uses-tool",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+      "SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1266",
+    "type": "relationship",
+    "source": "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
+    ]
   }
 ]
