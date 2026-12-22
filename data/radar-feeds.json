@@ -1037,6 +1037,373 @@
         "engenharia social"
       ],
       "notes": "Coleta BR/LATAM. RSS lido em 2026-12-21 (item mais recente de 2026-12-17). Notícias gerais da RNP, que opera o CAIS. No teste, o filtro amplo deixava passar editais e supercomputadores; por isso a lista de termos aqui só tem abuso e segurança de IA, sem \"IA\" sozinho."
+    },
+    {
+      "id": "RADAR-SYSDIG",
+      "name": "Sysdig blog (Threat Research)",
+      "publisher": "Sysdig",
+      "kind": "rss",
+      "url": "https://sysdig.com/feed/",
+      "source_grade": "B",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 60,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-SENTINELLABS",
+      "name": "SentinelLABS",
+      "publisher": "SentinelOne",
+      "kind": "rss",
+      "url": "https://www.sentinelone.com/labs/feed/",
+      "source_grade": "A",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-DATADOG-SECLABS",
+      "name": "Datadog Security Labs",
+      "publisher": "Datadog",
+      "kind": "rss",
+      "url": "https://securitylabs.datadoghq.com/rss/feed.xml",
+      "source_grade": "B",
+      "category": "vendor-research",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      },
+      "notes": "Datas em ISO 8601 em vez de RFC 822 e links com espaços; o coletor trata os dois."
+    },
+    {
+      "id": "RADAR-VULNCHECK",
+      "name": "VulnCheck blog",
+      "publisher": "VulnCheck",
+      "kind": "rss",
+      "url": "https://www.vulncheck.com/feed/blog/atom.xml",
+      "source_grade": "B",
+      "category": "vulnerability",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 60,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-OX-SECURITY",
+      "name": "OX Security research",
+      "publisher": "OX Security",
+      "kind": "rss",
+      "url": "https://www.ox.security/feed/",
+      "source_grade": "B",
+      "category": "ai-security-research",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      },
+      "notes": "Publica avisos de CVEs em MCP, LiteLLM e cadeias de CI de agentes; vários itens passam pelo filtro."
+    },
+    {
+      "id": "RADAR-CENSYS",
+      "name": "Censys blog",
+      "publisher": "Censys",
+      "kind": "rss",
+      "url": "https://censys.com/feed/",
+      "source_grade": "B",
+      "category": "exposure",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-GREYNOISE",
+      "name": "GreyNoise blog",
+      "publisher": "GreyNoise",
+      "kind": "rss",
+      "url": "https://www.greynoise.io/blog/rss.xml",
+      "source_grade": "B",
+      "category": "exposure",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 60,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-NCSC-UK-BLOG",
+      "name": "NCSC UK: blog",
+      "publisher": "NCSC (UK)",
+      "kind": "rss",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/blog-post-rss-feed.xml",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-NCSC-UK-NEWS",
+      "name": "NCSC UK: notícias",
+      "publisher": "NCSC (UK)",
+      "kind": "rss",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-NIST-NEWS",
+      "name": "NIST: notícias (inclui CAISI e AI RMF)",
+      "publisher": "NIST",
+      "kind": "rss",
+      "url": "https://www.nist.gov/news-events/news/rss.xml",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      },
+      "notes": "O CAISI não tem feed próprio; as notícias dele saem neste feed geral do NIST, filtrado por termos de IA."
+    },
+    {
+      "id": "RADAR-MITRE-CTID",
+      "name": "MITRE Center for Threat-Informed Defense",
+      "publisher": "MITRE",
+      "kind": "rss",
+      "url": "https://ctid.mitre.org/index.xml",
+      "source_grade": "A",
+      "category": "framework",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      },
+      "notes": "O feed não vem em ordem de data; o coletor ordena pelo campo de data. Os releases do ATLAS já entram pelo intel_intake.py."
+    },
+    {
+      "id": "RADAR-EPOCH-AI",
+      "name": "Epoch AI (newsletter)",
+      "publisher": "Epoch AI",
+      "kind": "rss",
+      "url": "https://epochai.substack.com/feed",
+      "source_grade": "B",
+      "category": "calibration",
+      "enabled": true,
+      "relevance_mode": "all",
+      "max_items": 20,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      },
+      "notes": "Calibração de capacidade e custo de modelos. O site epoch.ai não tem feed; a newsletter no Substack tem."
+    },
+    {
+      "id": "RADAR-CSA-LABS",
+      "name": "CSA Labs: notas diárias (só índice)",
+      "publisher": "Cloud Security Alliance",
+      "kind": "rss",
+      "url": "https://labs.cloudsecurityalliance.org/feed/",
+      "source_grade": "D",
+      "category": "index",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      },
+      "notes": "Notas assistidas por IA, segundo a própria CSA. Servem para chegar às fontes primárias, não como evidência: nota do radar pela metade enquanto nenhuma outra fonte confirmar a pista.",
+      "score_weight": 0.5
+    },
+    {
+      "id": "RADAR-KEV-AI",
+      "name": "CISA KEV: entradas ligadas a IA (via intake)",
+      "publisher": "CISA",
+      "kind": "research-queue",
+      "url": "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/research-queue.json",
+      "local_path": "data/research-queue.json",
+      "queue_feeds": [
+        "FEED-CISA-KEV"
+      ],
+      "source_grade": "A",
+      "category": "vulnerability",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 100,
+      "lookback_days": 45,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok",
+        "notes": "Lido do arquivo local; a coleta da KEV continua só no intel_intake.py."
+      },
+      "notes": "Não baixa a KEV de novo: lê os candidatos que o intel_intake.py já coletou do JSON oficial da CISA. Cada entrada aponta para a página da CVE na NVD e se junta ao item da NVD quando os dois existem. Fica um dia atrás da intake, porque o radar roda antes."
+    },
+    {
+      "id": "RADAR-GHSA-AI",
+      "name": "GitHub Advisory Database: pacotes de IA (via intake)",
+      "publisher": "GitHub",
+      "kind": "research-queue",
+      "url": "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/research-queue.json",
+      "local_path": "data/research-queue.json",
+      "queue_feeds": [
+        "FEED-GITHUB-ADVISORIES",
+        "FEED-GITHUB-MALWARE"
+      ],
+      "source_grade": "A",
+      "category": "vulnerability",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 200,
+      "lookback_days": 30,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok",
+        "notes": "Lido do arquivo local; a coleta continua só no intel_intake.py."
+      },
+      "notes": "Avisos revisados e de malware do GitHub que a intake já filtrou por pacotes de IA (langchain, litellm, ollama, vllm, MCP e outros)."
+    },
+    {
+      "id": "RADAR-PL-2338",
+      "name": "PL 2.338/2023 (marco legal da IA): tramitação na Câmara",
+      "publisher": "Câmara dos Deputados",
+      "kind": "camara-tramitacoes",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2487262/tramitacoes",
+      "bill_label": "PL 2.338/2023",
+      "bill_page": "https://www.camara.leg.br/propostas-legislativas/2487262",
+      "source_grade": "A",
+      "category": "regulation-br",
+      "enabled": true,
+      "relevance_mode": "all",
+      "max_items": 50,
+      "lookback_days": 60,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "ok"
+      },
+      "notes": "API de dados abertos da Câmara (proposição 2487262, o PL 2.338/2023 depois de aprovado no Senado). Cada nova tramitação vira uma pista; sem movimento na janela, não sai nada."
+    },
+    {
+      "id": "RADAR-TRENDMICRO",
+      "name": "Trend Micro research",
+      "publisher": "Trend Micro",
+      "kind": "rss",
+      "url": "https://www.trendmicro.com/en_us/research.html",
+      "source_grade": "A",
+      "category": "vendor-threat-intel",
+      "enabled": false,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "no-feed"
+      },
+      "notes": "A página de pesquisa não tem RSS (só botão Carregar mais) e o feed antigo do Feedburner não responde."
+    },
+    {
+      "id": "RADAR-UK-AISI",
+      "name": "UK AI Security Institute: blog",
+      "publisher": "UK AISI",
+      "kind": "rss",
+      "url": "https://www.aisi.gov.uk/blog",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": false,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "no-feed"
+      },
+      "notes": "O blog não publica feed RSS ou Atom."
+    },
+    {
+      "id": "RADAR-BARRACUDA",
+      "name": "Barracuda blog",
+      "publisher": "Barracuda",
+      "kind": "rss",
+      "url": "https://blog.barracuda.com/feed/",
+      "source_grade": "B",
+      "category": "calibration",
+      "enabled": false,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "robots_disallowed"
+      },
+      "notes": "O robots.txt do blog bloqueia coleta automática."
+    },
+    {
+      "id": "RADAR-ANPD",
+      "name": "ANPD: notícias",
+      "publisher": "ANPD",
+      "kind": "rss",
+      "url": "https://www.gov.br/anpd/pt-br",
+      "source_grade": "A",
+      "category": "regulation-br",
+      "enabled": false,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "no-feed"
+      },
+      "notes": "A página de notícias não tem RSS e monta a lista por script; não dá para ler de forma estável."
+    },
+    {
+      "id": "RADAR-ANTHROPIC",
+      "name": "Anthropic: notícias e threat intelligence",
+      "publisher": "Anthropic",
+      "kind": "rss",
+      "url": "https://www.anthropic.com/news",
+      "source_grade": "A",
+      "category": "model-provider",
+      "enabled": false,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-22",
+        "result": "no-feed"
+      },
+      "notes": "Sem RSS ou Atom. Ler a página HTML exigiria um raspador frágil, que quebra a cada mudança de layout; os relatórios da Anthropic seguem pela revisão manual e pelas notícias que os citam."
     }
   ]
 }

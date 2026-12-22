@@ -7,19 +7,21 @@ not registered yet. Manual in Portuguese: [docs/radar/manual.html](radar/manual.
 
 ```text
 data/radar-feeds.json ──► scripts/source_radar.py ──► data/radar.json ──► site: static/radar.html, radar.json, radar.xml
-  35 enabled feeds          fetch · AI gate · dedupe      rolling 45 days       review PR first (automation/source-radar)
-  8 parked feeds            tags · score · discovery      reports/intake/radar-latest.md
+  51 enabled feeds          fetch · AI gate · dedupe      rolling 45 days       review PR first (automation/source-radar)
+  13 parked feeds           tags · score · discovery      reports/intake/radar-latest.md
 ```
 
 ## What it collects
 
 | Kind | Feeds | Gate |
 |---|---|---|
-| `rss` (RSS 2.0, RSS 1.0, Atom) | Embrace The Red, Simon Willison (prompt-injection tag), OWASP GenAI, AI Incident Database, Google GTIG, Google Online Security, Microsoft Security, OpenAI News, Unit 42, Talos, Check Point Research, Securelist, ESET, Trail of Bits, PortSwigger Research, Wiz, Snyk, Hugging Face, NCSC UK, The Hacker News, BleepingComputer, SecurityWeek, Dark Reading, Schneier, arXiv cs.CR, arXiv API query | AI-specialist feeds pass everything; the rest need an AI/LLM/agent term |
+| `rss` (RSS 2.0, RSS 1.0, Atom) | Embrace The Red, Simon Willison (prompt-injection tag), OWASP GenAI, AI Incident Database, Google GTIG, Google Online Security, Microsoft Security, OpenAI News, Unit 42, Talos, Check Point Research, Securelist, ESET, Trail of Bits, PortSwigger Research, Wiz, Snyk, Hugging Face, NCSC UK, The Hacker News, BleepingComputer, SecurityWeek, Dark Reading, Schneier, arXiv cs.CR, arXiv API query, Sysdig, SentinelLABS, Datadog Security Labs, VulnCheck, OX Security, Censys, GreyNoise, NCSC UK blog and news, NIST news (CAISI), MITRE CTID, Epoch AI, CSA Labs (index only, half score), CERT.br, RNP, ecuCERT and Banco Central do Brasil | AI-specialist feeds pass everything; the rest need an AI/LLM/agent term |
 | `nvd` | NVD CVE API 2.0, CVEs published in the last 14 days matching AI terms | AI terms |
 | `openalex` | Papers from the last 30 days on prompt injection, jailbreaks, LLM agents, MCP | query |
 | `hn` | Hacker News stories from the last 7 days (grade D: discovery, not evidence) | AI terms |
 | `github-search-repos` | Repositories created in the last 30 days under AI-security topics, 5+ stars (grade D) | query |
+| `research-queue` | CISA KEV and GitHub Advisory Database (reviewed and malware) candidates that `intel_intake.py` already collected, read from the committed `data/research-queue.json` with no second download. Rejected and duplicate rows are skipped; KEV rows point to the CVE's NVD page and merge with the NVD item | AI terms |
+| `camara-tramitacoes` | Câmara dos Deputados open-data API: each new step of PL 2.338/2023 (Brazil's AI bill, proposição 2487262) in the last 60 days | all |
 
 Each feed in `data/radar-feeds.json` records when and how it was verified. Feeds that failed verification, moved,
 went stale or block crawlers stay in the file with `enabled: false` and the reason, so nobody re-adds them blindly.
@@ -35,6 +37,8 @@ went stale or block crawlers stay in the file with `enabled: false` and the reas
    data-poisoning, model-extraction-privacy, threat-actor-misuse, deepfake-fraud, defense-detection, incident).
 5. **Score** 0–100: source grade (A 30 · B 22 · C 14 · D 8) + matched terms (6 each, max 30) + identifiers
    (CVE, GHSA, ATLAS, OWASP; 10) + priority tags (5 each, max 15) + corroboration (8 per extra source, max 24).
+   A feed can carry `score_weight` (CSA Labs: 0.5, its notes are AI-assisted and serve as an index to primary
+   sources); the highest weight among an item's sources applies, so a corroborated lead gets its full score.
 6. **Discover sources**: the item URL and up to eight outbound links cited in its summary are reduced to a host
    (or `github.com/owner/repo`, `medium.com/@author`…). Anything not in `data/sources.json`, the AI and OT source
    registries, `data/source-feeds.json` or the radar feeds is listed in `discovered_sources`, split into sites and repositories.
