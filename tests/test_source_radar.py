@@ -159,19 +159,88 @@ class Outputs(unittest.TestCase):
             self.assertEqual(json.loads((Path(d) / "radar.json").read_text())["meta"]["item_count"], len(self.state["items"]))
 
 
+class NewKinds(unittest.TestCase):
+    CFG = {"relevance": {"strong_terms": ["llm", "mcp", "litellm", "langflow"], "weak_terms": ["AI"]},
+           "taxonomy": {"agents-mcp": ["mcp"], "ai-vulnerability": ["vulnerability"]}, "discovery": {}, "window_days": 45, "max_items": 50}
+
+    def test_research_queue_reads_intake_candidates_without_fetching(self):
+        feed = {"id": "K", "name": "KEV via intake", "kind": "research-queue", "url": "https://example.org/q.json", "local_path": "x.json",
+                "queue_feeds": ["FEED-CISA-KEV"], "source_grade": "A", "enabled": True, "relevance_mode": "keywords", "lookback_days": 30}
+        queue = {"items": [
+            {"source_feed_id": "FEED-CISA-KEV", "status": "candidate", "kind": "known-exploited-vulnerability", "title": "LiteLLM auth bypass",
+             "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "published": "2026-12-15", "identifiers": ["CVE-2026-40217"], "summary": "x"},
+            {"source_feed_id": "FEED-CISA-KEV", "status": "candidate", "kind": "known-exploited-vulnerability", "title": "Langflow code injection",
+             "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "published": "2026-12-12", "identifiers": ["CVE-2026-1111"], "summary": "y"},
+            {"source_feed_id": "FEED-CISA-KEV", "status": "rejected", "kind": "known-exploited-vulnerability", "title": "Veeam agent bypass",
+             "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "published": "2026-12-16", "identifiers": ["CVE-2026-2222"], "summary": "z"},
+            {"source_feed_id": "FEED-CISA-KEV", "status": "candidate", "kind": "known-exploited-vulnerability", "title": "Old LLM bug",
+             "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "published": "2025-01-01", "identifiers": ["CVE-2025-1"], "summary": ""},
+            {"source_feed_id": "FEED-GITHUB-ADVISORIES", "status": "candidate", "kind": "security-advisory", "title": "mcp thing",
+             "url": "https://github.com/advisories/GHSA-aaaa-bbbb-cccc", "published": "2026-12-15"}]}
+        cfg = {**self.CFG, "feeds": [feed]}
+        state, new, health = radar.collect(cfg, radar.empty_state(), now=NOW, fixture={"K": queue})
+        urls = sorted(i["url"] for i in state["items"])
+        # one item per KEV entry (not one per shared catalog URL), rejected, old and other-feed rows skipped
+        self.assertEqual(urls, ["https://nvd.nist.gov/vuln/detail/CVE-2026-1111", "https://nvd.nist.gov/vuln/detail/CVE-2026-40217"])
+        self.assertTrue(all(i["title"].startswith("CISA KEV: CVE-") for i in state["items"]))
+
+    def test_kev_item_merges_with_nvd_item_for_same_cve(self):
+        kev = {"id": "K", "kind": "research-queue", "url": "https://example.org/q.json", "queue_feeds": ["FEED-CISA-KEV"],
+               "source_grade": "A", "enabled": True, "relevance_mode": "all", "lookback_days": 30}
+        nvd = {"id": "N", "kind": "nvd", "url": "https://services.nvd.nist.gov/rest/json/cves/2.0", "queries": ["llm"],
+               "source_grade": "A", "enabled": True, "relevance_mode": "all"}
+        fx = {"K": {"items": [{"source_feed_id": "FEED-CISA-KEV", "status": "candidate", "kind": "known-exploited-vulnerability",
+                                "title": "LiteLLM bypass", "published": "2026-12-15", "identifiers": ["CVE-2026-40217"]}]},
+              "N": [{"vulnerabilities": [{"cve": {"id": "CVE-2026-40217", "published": "2026-12-10T00:00:00",
+                                                   "descriptions": [{"lang": "en", "value": "LiteLLM proxy vulnerability"}]}}]}]}
+        state, _, _ = radar.collect({**self.CFG, "feeds": [kev, nvd]}, radar.empty_state(), now=NOW, fixture=fx)
+        self.assertEqual(len(state["items"]), 1)
+        self.assertEqual(sorted(s["feed_id"] for s in state["items"][0]["sources"]), ["K", "N"])
+
+    def test_camara_tramitacoes_one_item_per_step_in_window(self):
+        feed = {"id": "PL", "kind": "camara-tramitacoes", "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2487262/tramitacoes",
+                "bill_label": "PL 2.338/2023", "bill_page": "https://www.camara.leg.br/propostas-legislativas/2487262",
+                "source_grade": "A", "enabled": True, "relevance_mode": "all", "lookback_days": 60}
+        fx = {"PL": [{"dados": [
+            {"dataHora": "2026-12-10T15:00", "sequencia": 120, "siglaOrgao": "PLEN", "descricaoTramitacao": "Votação", "despacho": "Aprovado o substitutivo."},
+            {"dataHora": "2026-11-30T10:00", "sequencia": 119, "siglaOrgao": "CESP", "descricaoTramitacao": "Parecer", "despacho": "Parecer do relator."},
+            {"dataHora": "2025-05-27T14:00", "sequencia": 96, "siglaOrgao": "CESP", "descricaoTramitacao": "Aprovação de Requerimento", "despacho": "x"}]}]}
+        state, _, _ = radar.collect({**self.CFG, "feeds": [feed]}, radar.empty_state(), now=NOW, fixture=fx)
+        titles = sorted(i["title"] for i in state["items"])
+        self.assertEqual(titles, ["PL 2.338/2023: Parecer (CESP)", "PL 2.338/2023: Votação (PLEN)"])
+        self.assertEqual(len({i["canonical_url"] for i in state["items"]}), 2)
+
+    def test_score_weight_halves_index_only_feed_until_corroborated(self):
+        rss = '<rss><channel><item><title>LLM jailbreak in MCP tool</title><link>https://idx.example/a</link></item></channel></rss>'
+        idx = {"id": "IDX", "kind": "rss", "url": "https://idx.example/feed", "source_grade": "D", "enabled": True, "relevance_mode": "keywords",
+               "score_weight": 0.5}
+        full = {**idx, "id": "IDX", "score_weight": 1.0}
+        half, _, _ = radar.collect({**self.CFG, "feeds": [idx]}, radar.empty_state(), now=NOW, fixture={"IDX": rss})
+        whole, _, _ = radar.collect({**self.CFG, "feeds": [full]}, radar.empty_state(), now=NOW, fixture={"IDX": rss})
+        self.assertEqual(half["items"][0]["score"], round(whole["items"][0]["score"] * 0.5))
+        other = {**idx, "id": "PRIMARY", "url": "https://primary.example/feed", "source_grade": "A"}
+        other.pop("score_weight")
+        both, _, _ = radar.collect({**self.CFG, "feeds": [idx, other]}, radar.empty_state(), now=NOW, fixture={"IDX": rss, "PRIMARY": rss})
+        self.assertGreater(both["items"][0]["score"], whole["items"][0]["score"])
+
+
 class RegistryConfig(unittest.TestCase):
     def test_radar_feed_config_is_consistent(self):
         cfg = json.loads((ROOT / "data" / "radar-feeds.json").read_text(encoding="utf-8"))
         ids = [f["id"] for f in cfg["feeds"]]
         self.assertEqual(len(ids), len(set(ids)))
-        kinds = {"rss", "nvd", "openalex", "hn", "github-search-repos"}
+        kinds = {"rss", "nvd", "openalex", "hn", "github-search-repos", "research-queue", "camara-tramitacoes"}
         for f in cfg["feeds"]:
             self.assertIn(f["kind"], kinds, f["id"])
             self.assertIn(f["source_grade"], "ABCD", f["id"])
             self.assertTrue(f["url"].startswith("https://"), f["id"])
             self.assertIn("verified", f, f["id"])
-            if f["kind"] != "rss":
+            if f["kind"] in {"nvd", "openalex", "hn", "github-search-repos"}:
                 self.assertTrue(f.get("queries"), f["id"])
+            if f["kind"] == "research-queue":
+                self.assertTrue((ROOT / f["local_path"]).exists(), f["id"])
+            if not f["enabled"]:
+                self.assertTrue(f.get("notes"), f["id"])  # a parked feed says why
         self.assertGreaterEqual(sum(f["enabled"] for f in cfg["feeds"]), 25)
 
 

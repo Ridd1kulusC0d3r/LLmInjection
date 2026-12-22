@@ -45,3 +45,15 @@ Cada endereço foi aberto por um leitor externo para confirmar que existe, respo
 
 A primeira execução do workflow no GitHub Actions, que tem internet aberta, vai ler as 30 fontes de uma vez. O resumo
 da execução mostra a saúde de cada feed; qualquer falha fica registrada em `data/radar.json` e no relatório.
+
+## Rodada 2 · 2026-12-22: 16 fontes novas, 5 desligadas
+
+| Situação | Fontes |
+|---|---|
+| Ligadas, feed verificado por leitor externo | Sysdig, SentinelLABS, Datadog Security Labs, VulnCheck (Atom), OX Security, Censys, GreyNoise, NCSC UK blog, NCSC UK notícias, NIST notícias (CAISI sai aqui), MITRE CTID, Epoch AI (newsletter), CSA Labs (só índice, nota pela metade) |
+| Ligadas, API verificada | PL 2.338/2023 na API de dados abertos da Câmara (proposição 2487262) |
+| Ligadas, lidas do arquivo local | CISA KEV e GitHub Advisory Database, a partir dos candidatos que o `intel_intake.py` já coleta (sem segundo download) |
+| Desligadas, com motivo no arquivo | Trend Micro (sem RSS), UK AISI (sem feed), Barracuda (robots.txt bloqueia), ANPD (sem RSS, lista montada por script), Anthropic (sem RSS; raspar a página seria frágil) |
+
+Do contêiner: as duas fontes locais rodaram (11 pistas: 2 da KEV, incluindo LiteLLM e F5 AI Guardrails, e 9 avisos do GitHub em MCP, vLLM e LiteLLM); a entrada da KEV sobre Veeam, rejeitada na revisão da intake, ficou de fora. As fontes de rede bloqueadas aqui rodam no Actions.
+Testes: 26 do radar (4 novos: fila da intake, junção KEV com NVD, tramitação na Câmara, peso da CSA Labs) e 568 no repositório, todos ok; todos os `--check` do `make check` passam.

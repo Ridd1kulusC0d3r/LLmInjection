@@ -1,6 +1,6 @@
 # Comece aqui: radar de fontes
 
-O radar lê todo dia 30 fontes sobre ameaças a IA, LLMs e agentes, junta o que se repete, dá uma nota para cada pista
+O radar lê todo dia 51 fontes sobre ameaças a IA, LLMs e agentes, junta o que se repete, dá uma nota para cada pista
 e aponta sites e repositórios que o LLMInjection ainda não conhece. Tudo é pista, não evidência.
 
 1. **Ver funcionando sem internet:** dê dois cliques em `rodar-radar.sh` (Linux), `rodar-radar.command` (macOS) ou
