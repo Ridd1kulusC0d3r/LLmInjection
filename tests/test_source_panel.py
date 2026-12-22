@@ -16,7 +16,7 @@ class UnverifiedLeads(unittest.TestCase):
         q = {x["id"]: x for x in json.loads((ROOT / "data" / "research-queue.json").read_text(encoding="utf-8"))["items"]}
         self.assertEqual(u["meta"]["count"], len(u["rows"]))
         for r in u["rows"]:
-            row = dict(zip(u["cols"], r))
+            row = dict(zip(u["cols"], r, strict=True))
             item = q[row["id"]]
             self.assertFalse(item.get("original_read"))
             self.assertIn(item["status"], ("candidate", "reviewing"))

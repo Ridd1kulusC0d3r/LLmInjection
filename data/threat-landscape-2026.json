@@ -199,7 +199,8 @@
       "source": {
         "publisher": "Check Point Research",
         "grade": "A",
-        "url": "https://research.checkpoint.com/2026/ai-security-report-2026/"
+        "url": "https://research.checkpoint.com/2026/ai-security-report-2026/",
+        "source_id": "SRC-CHECKPOINT-AI-SECURITY-2026"
       }
     },
     {
@@ -215,7 +216,8 @@
       "source": {
         "publisher": "Check Point Research",
         "grade": "A",
-        "url": "https://research.checkpoint.com/2026/ai-security-report-2026/"
+        "url": "https://research.checkpoint.com/2026/ai-security-report-2026/",
+        "source_id": "SRC-CHECKPOINT-AI-SECURITY-2026"
       }
     },
     {
@@ -231,7 +233,8 @@
       "source": {
         "publisher": "Check Point Research",
         "grade": "A",
-        "url": "https://research.checkpoint.com/2026/ai-security-report-2026/"
+        "url": "https://research.checkpoint.com/2026/ai-security-report-2026/",
+        "source_id": "SRC-CHECKPOINT-AI-SECURITY-2026"
       }
     },
     {
@@ -378,6 +381,501 @@
         "source_id": "SRC-HUDSONROCK-CAVALIER-AOF-FEED-2026-12"
       },
       "caveat": "Exposure counts of consoles and C2: defenders also run these frameworks for authorised testing, so a host is not proof of malicious use (Hudson Rock: 'a match alone doesn't establish a compromise'). No per-framework totals are given."
+    },
+    {
+      "id": "METRIC-IC3-AI-LOSSES-2025",
+      "metric_kind": "incident-count",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Adjusted losses in IC3 complaints carrying the new 'AI Related' descriptor",
+      "value": 893346472,
+      "unit": "USD",
+      "timeframe": "Complaints to FBI IC3 in calendar 2025 (22,364 complaints)",
+      "confidence": "high",
+      "source": {
+        "publisher": "FBI Internet Crime Complaint Center",
+        "grade": "A",
+        "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+        "source_id": "SRC-FBI-IC3-2025-REPORT"
+      },
+      "caveat": "A floor: counts only complaints where the victim recognised and reported AI involvement. First year of the descriptor, so no trend."
+    },
+    {
+      "id": "METRIC-IC3-AI-COMPLAINTS-2025",
+      "metric_kind": "incident-count",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "IC3 complaints carrying the 'AI Related' descriptor",
+      "value": 22364,
+      "unit": "complaints",
+      "timeframe": "Calendar 2025",
+      "confidence": "high",
+      "source": {
+        "publisher": "FBI Internet Crime Complaint Center",
+        "grade": "A",
+        "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+        "source_id": "SRC-FBI-IC3-2025-REPORT"
+      },
+      "caveat": "Out of 1,008,597 total complaints (USD 20.877 billion)."
+    },
+    {
+      "id": "METRIC-SURFSHARK-DEEPFAKE-LOSSES-2025",
+      "metric_kind": "estimate",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Losses from media-verified deepfake incidents",
+      "value": 2520000000,
+      "unit": "USD",
+      "timeframe": "Calendar 2025 (USD 335 million in 2024; USD 972 million in 2026 to Q3)",
+      "confidence": "low",
+      "source": {
+        "publisher": "Surfshark",
+        "grade": "B",
+        "url": "https://surfshark.com/research/deepfake-fraud-statistics",
+        "source_id": "SRC-SURFSHARK-DEEPFAKE-FRAUD-2026"
+      },
+      "caveat": "Compilation of media-reported incidents (AIID, Resemble AI, OECD); a different method from IC3; the two figures are not additive."
+    },
+    {
+      "id": "METRIC-NETSKOPE-GENAI-DLP-VIOLATIONS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "GenAI data-policy violations per organisation per month",
+      "value": 223,
+      "unit": "violations per organisation per month",
+      "timeframe": "Netskope telemetry 2024-10-01 to 2025-10-31",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Netskope Threat Labs",
+        "grade": "A",
+        "url": "https://threatlabs.netskope.com/reports/2026/cloud-and-threat-report-2026",
+        "source_id": "SRC-NETSKOPE-CLOUD-THREAT-2026"
+      },
+      "caveat": "Source code was 42% of violations; counts users, not conversations (do not merge with LayerX)."
+    },
+    {
+      "id": "METRIC-IBM-CODB-AVG-COST-2026",
+      "metric_kind": "survey",
+      "ai_specific": false,
+      "citation_status": "verified",
+      "name": "Global average cost of a data breach",
+      "value": 4.99,
+      "unit": "USD millions",
+      "timeframe": "IBM/Ponemon sample of 600+ organisations breached March 2025 to February 2026",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "IBM",
+        "grade": "A",
+        "url": "https://www.ibm.com/reports/data-breach",
+        "source_id": "SRC-IBM-CODB-2026"
+      },
+      "caveat": "Record high, +12%. Not AI-specific."
+    },
+    {
+      "id": "METRIC-IBM-CODB-SHADOW-AI-2026",
+      "metric_kind": "survey",
+      "ai_specific": true,
+      "citation_status": "relayed",
+      "name": "Security incidents in which workers' use of unapproved AI tools figured",
+      "value": 43,
+      "unit": "percent of incidents",
+      "timeframe": "IBM Cost of a Data Breach 2026 sample",
+      "confidence": "low",
+      "source": {
+        "publisher": "Help Net Security (relaying IBM)",
+        "grade": "C",
+        "url": "https://www.helpnetsecurity.com/2026/07/30/ibm-cost-of-a-data-breach-2026/",
+        "source_id": "SRC-HNS-IBM-CODB-2026"
+      },
+      "caveat": "Not on the IBM landing page; metric definition changed from the 2025 edition, so not a homogeneous series. Queue item open for the PDF."
+    },
+    {
+      "id": "METRIC-GTIG-EXPLOITED-SHARE-2026",
+      "metric_kind": "telemetry",
+      "ai_specific": false,
+      "citation_status": "verified",
+      "name": "Share of 2026 vulnerability disclosures observed exploited in the wild",
+      "value": 0.23,
+      "unit": "percent (about 1 in 431)",
+      "timeframe": "Disclosures January-August 2026",
+      "confidence": "high",
+      "source": {
+        "publisher": "Google Threat Intelligence Group",
+        "grade": "A",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era",
+        "source_id": "SRC-GTIG-VULN-AI-ERA-2026-09"
+      },
+      "caveat": "141 exploited in 8 months of 2026 vs 127 in 12 months of 2025 (18/month vs 10.5/month). Raw CVE volume is inflated by automated CNA assignment."
+    },
+    {
+      "id": "METRIC-GTIG-AI-FOUND-RCE-SHARE",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Share of likely AI-discovered vulnerabilities that lead to remote code execution",
+      "value": 50,
+      "unit": "percent (vs 26% across the broader CVE ecosystem)",
+      "timeframe": "January 2025 to August 2026",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Google Threat Intelligence Group",
+        "grade": "A",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era",
+        "source_id": "SRC-GTIG-VULN-AI-ERA-2026-09"
+      },
+      "caveat": "AI attribution of discovery is GTIG's assessment; CVE records carry no standard AI-discovery tag, so the population is undercounted."
+    },
+    {
+      "id": "METRIC-GLASSWING-PATCHED",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Glasswing high/critical bugs disclosed to maintainers that had been patched",
+      "value": {
+        "from": 75,
+        "to": 530
+      },
+      "unit": "patched of disclosed",
+      "timeframe": "Project Glasswing initial update, 22 May 2026",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Anthropic",
+        "grade": "A",
+        "url": "https://www.anthropic.com/research/glasswing-initial-update",
+        "source_id": "SRC-ANTHROPIC-GLASSWING-UPDATE-2026-05"
+      },
+      "caveat": "Vendor self-report; 530 is an estimate relying partly on model-assessed severity; Anthropic says the patch count is likely an undercount. Value shape: from=patched, to=disclosed."
+    },
+    {
+      "id": "METRIC-CENSYS-MCP-SERVICES",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Internet-accessible MCP services",
+      "value": 12520,
+      "unit": "services (on 8,758 IPs)",
+      "timeframe": "Censys scan, as of 2026-04-28",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Censys",
+        "grade": "A",
+        "url": "https://censys.com/blog/mcp-servers-on-the-internet/",
+        "source_id": "SRC-CENSYS-MCP-SERVERS-2026-05"
+      },
+      "caveat": "89.4% spoke protocol 2025-03-26. Tools were enumerated, not executed; categories inferred by regex. Not comparable with TrendAI counts."
+    },
+    {
+      "id": "METRIC-TRENDAI-MCP-EXPOSED",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Exposed MCP servers found by TrendAI internet scanning",
+      "value": 1467,
+      "unit": "servers",
+      "timeframe": "TrendAI update of 2026-04-28 (492 unauthenticated instances in July 2025)",
+      "confidence": "low",
+      "source": {
+        "publisher": "TrendAI (Trend Micro)",
+        "grade": "A",
+        "url": "https://www.trendaisecurity.com/es-es/resources-insights/research/update-on-exposed-mcp-servers-the-threat-widens-to-the-cloud",
+        "source_id": "SRC-TRENDAI-EXPOSED-MCP-UPDATE"
+      },
+      "caveat": "The 492 figure counts instances without authentication; the 1,467 figure does not say how many lack authentication, so the two are not directly comparable. Scan method not described."
+    },
+    {
+      "id": "METRIC-TRENDAI-MCP-EXPLOITABLE",
+      "metric_kind": "estimate",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Share of MCP server repositories estimated to contain an exploitable vulnerability",
+      "value": {
+        "from": 3.1,
+        "to": 8.6
+      },
+      "unit": "percent (point estimate about 4%, ~770 of 19,077)",
+      "timeframe": "TrendAI sweep published 2026-05-27",
+      "confidence": "low",
+      "source": {
+        "publisher": "TrendAI (Trend Micro)",
+        "grade": "A",
+        "url": "https://www.trendaisecurity.com/pt/resources-insights/research/hunt-them-all-an-ai-powered-vulnerability-sweep-of-19-000-mcp-servers",
+        "source_id": "SRC-TRENDAI-MCP-SWEEP-19000"
+      },
+      "caveat": "Extrapolated from 93 confirmed of 2,287 sampled agent-flagged candidates; recall of the second filter unmeasured."
+    },
+    {
+      "id": "METRIC-WIZ-MCP-PREVALENCE",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Cloud environments in which MCP servers appear",
+      "value": 80,
+      "unit": "percent of environments",
+      "timeframe": "Wiz 2026 State of AI in the Cloud",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Wiz",
+        "grade": "A",
+        "url": "https://wiz.io/blog/state-of-ai-in-cloud-2026-recap",
+        "source_id": "SRC-WIZ-STATE-AI-CLOUD-2026"
+      },
+      "caveat": "'Hundreds of thousands' of environments; sample and period not stated on the recap page."
+    },
+    {
+      "id": "METRIC-AIID-INCIDENTS-2025",
+      "metric_kind": "incident-count",
+      "ai_specific": true,
+      "citation_status": "relayed",
+      "name": "AI incidents recorded by the AI Incident Database in 2025",
+      "value": 362,
+      "unit": "incidents (233 in 2024)",
+      "timeframe": "Calendar 2025",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Stanford HAI AI Index 2026 (citing AIID)",
+        "grade": "A",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai",
+        "source_id": "SRC-STANFORD-AI-INDEX-2026-RAI"
+      },
+      "caveat": "All AI harms, not security-only; voluntary reporting. Do not chart with OECD AIM or MIT tracker counts."
+    },
+    {
+      "id": "METRIC-BARRACUDA-AI-CVES-2025",
+      "metric_kind": "incident-count",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "AI-related software CVEs published in 2025 (Barracuda scope)",
+      "value": 874,
+      "unit": "CVEs",
+      "timeframe": "Calendar 2025; NVD/EPSS snapshot of 2026-06-10",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Barracuda",
+        "grade": "B",
+        "url": "https://blog.barracuda.com/2026/08/12/ai-related-software-vulnerabilities--2025-2026",
+        "source_id": "SRC-BARRACUDA-AI-CVES-2025-2026"
+      },
+      "caveat": "Classifier-based software scope; excludes CVEs lacking CVSS vector or EPSS. Not comparable with TrendAI's 2,130."
+    },
+    {
+      "id": "METRIC-AISI-CYBER-HORIZON-DOUBLING",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Doubling time of the 80%-reliability cyber task time horizon",
+      "value": 4.7,
+      "unit": "months",
+      "timeframe": "Since late 2024, February 2026 estimate (published 2026-05-13)",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "UK AI Security Institute",
+        "grade": "A",
+        "url": "https://aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing",
+        "source_id": "SRC-AISI-CYBER-TIME-HORIZON-2026-05"
+      },
+      "caveat": "Controlled evaluation on a narrow identify-and-exploit suite with a 2.5M-token cap; AISI says later models exceeded the trend and the fit is not a forecast."
+    },
+    {
+      "id": "METRIC-CS-AI-ADVERSARY-OPS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Year-over-year increase in operations by AI-enabled adversaries",
+      "value": 89,
+      "unit": "percent",
+      "timeframe": "CrowdStrike 2026 Global Threat Report (2025 activity)",
+      "confidence": "low",
+      "source": {
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report",
+        "source_id": "SRC-CROWDSTRIKE-GTR-2026-PR"
+      },
+      "caveat": "Vendor intelligence count with undefined denominator."
+    },
+    {
+      "id": "METRIC-CS-DPRK-ITW-COMPANIES",
+      "metric_kind": "incident-count",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Companies infiltrated by DPRK-nexus IT workers (FAMOUS CHOLLIMA) using GenAI",
+      "value": 320,
+      "unit": "companies (over; +220% year over year)",
+      "timeframe": "12 months to the CrowdStrike 2025 Threat Hunting Report (August 2025)",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-2025-threat-hunting-report-ai-weapon-target/",
+        "source_id": "SRC-CROWDSTRIKE-THR-2025"
+      },
+      "caveat": "CrowdStrike-investigated cases only."
+    },
+    {
+      "id": "METRIC-MANDIANT-TTE-2025",
+      "metric_kind": "telemetry",
+      "ai_specific": false,
+      "citation_status": "verified",
+      "name": "Mean time to exploit vulnerabilities",
+      "value": -7,
+      "unit": "days (estimated; negative means before patch)",
+      "timeframe": "Mandiant 2025 investigations (M-Trends 2026)",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Mandiant (Google Cloud)",
+        "grade": "A",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
+        "source_id": "SRC-MANDIANT-MTRENDS-2026"
+      },
+      "caveat": "Mean pulled by zero-days; VulnCheck's median of 80 days from CVE publication is a different metric. Mandiant does not consider 2025 the year breaches were the direct result of AI."
+    },
+    {
+      "id": "METRIC-ZSCALER-AI-BLOCKED",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Share of enterprise AI/ML access attempts blocked",
+      "value": 39,
+      "unit": "percent",
+      "timeframe": "Zscaler cloud, 2025",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Zscaler ThreatLabz",
+        "grade": "A",
+        "url": "https://www.zscaler.com/blogs/security-research/ai-now-default-enterprise-accelerator-takeaways-threatlabz-2026-ai-security",
+        "source_id": "SRC-ZSCALER-THREATLABZ-AI-2026"
+      }
+    },
+    {
+      "id": "METRIC-FEBRABAN-AI-FRAUD-GAINS",
+      "metric_kind": "survey",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Brazilian banks citing gains in fraud detection and prevention from AI",
+      "value": 48,
+      "unit": "percent of banks consulted",
+      "timeframe": "Pesquisa Febraban de Tecnologia Bancária 2026, volume 2",
+      "confidence": "low",
+      "source": {
+        "publisher": "Deloitte / Febraban",
+        "grade": "B",
+        "url": "https://www.deloitte.com/br/pt/about/press-room/pesquisa-febraban-2026-volume-2.html",
+        "source_id": "SRC-DELOITTE-FEBRABAN-2026-V2"
+      },
+      "caveat": "Sample size not disclosed on the page. Perceived benefit, not a measured fraud rate."
+    },
+    {
+      "id": "METRIC-TRENDAI-AI-CVES-2025",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "AI-related CVEs disclosed in 2025 (TrendAI taxonomy)",
+      "value": 2130,
+      "unit": "CVEs",
+      "timeframe": "2025 (queried 2026-01-28)",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "TrendAI Research (Trend Micro)",
+        "grade": "A",
+        "url": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report",
+        "source_id": "SRC-TRENDAI-FAULT-LINES-2026-03"
+      },
+      "caveat": "Broad taxonomy that includes GPU/AI hardware (51.4% of the 2018–2025 set); +34.6% on 2024 (1,583), 4.42% of all CVEs. Barracuda's stricter cohort counts about 870 for 2025: do not compare the two."
+    },
+    {
+      "id": "METRIC-TRENDAI-AGENTIC-CVES-2025",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Agentic AI CVEs in 2025 (TrendAI subcategory)",
+      "value": 263,
+      "unit": "CVEs",
+      "timeframe": "2025, against 74 in 2024 (+255.4%)",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "TrendAI Research (Trend Micro)",
+        "grade": "A",
+        "url": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report",
+        "source_id": "SRC-TRENDAI-FAULT-LINES-2026-03"
+      },
+      "caveat": "Subcategories overlap; the 2018–2025 agentic total is 363."
+    },
+    {
+      "id": "METRIC-TRENDAI-MCP-CVES-2025",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "MCP server CVEs in 2025 (TrendAI subcategory)",
+      "value": 95,
+      "unit": "CVEs",
+      "timeframe": "2025 (none in 2024)",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "TrendAI Research (Trend Micro)",
+        "grade": "A",
+        "url": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report",
+        "source_id": "SRC-TRENDAI-FAULT-LINES-2026-03"
+      },
+      "caveat": "TrendAI says injection (CWE-77/78/94) is over 60% of MCP CVEs."
+    },
+    {
+      "id": "METRIC-BARRACUDA-AI-CVSS-MEAN",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Mean CVSS base score of AI-related CVEs vs non-AI CVEs",
+      "value": {
+        "ai": 7.09,
+        "non_ai": 6.61,
+        "mcp": 7.62
+      },
+      "unit": "CVSS base score",
+      "timeframe": "CVEs published in 2025",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Barracuda Networks",
+        "grade": "A",
+        "url": "https://blog.barracuda.com/2026/08/12/ai-related-software-vulnerabilities--2025-2026",
+        "source_id": "SRC-BARRACUDA-AI-CVES-2025-2026"
+      },
+      "caveat": "Also: network attack vector 89% vs 73%; 17% critical vs 8.7%; in MCP, CWE-78 (30%) and CWE-77 (23%) are over half. Only one of ~2,100 AI CVEs (2025–2026) is tied to named actors, and Barracuda calls that attribution dubious."
+    },
+    {
+      "id": "METRIC-GREYNOISE-LLM-ENDPOINT-SESSIONS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Attack sessions against GreyNoise Ollama honeypots",
+      "value": 91403,
+      "unit": "sessions",
+      "timeframe": "October 2025 to January 2026",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "GreyNoise",
+        "grade": "A",
+        "url": "https://www.greynoise.io/blog/threat-actors-actively-targeting-llms",
+        "source_id": "SRC-GREYNOISE-LLM-ENDPOINTS-2026-01"
+      },
+      "caveat": "Two campaigns: SSRF/OAST probing (assessed as researchers or grey-hat) and 80,469 sessions of model-endpoint enumeration in 11 days from two IPs (assessed as a professional actor). Reconnaissance, not confirmed compromise."
+    },
+    {
+      "id": "METRIC-CISA-KEV-AI-PLATFORM-ENTRIES",
+      "metric_kind": "incident-count",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "CISA KEV entries for AI agent builders, LLM gateways and ML platforms",
+      "value": 14,
+      "unit": "KEV entries",
+      "timeframe": "Catalog version 2026.12.18 (counted 2026-12-22)",
+      "confidence": "high",
+      "source": {
+        "publisher": "CISA",
+        "grade": "A",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "source_id": "SRC-CISA-KEV-CATALOG"
+      },
+      "caveat": "Counted by this repository from the JSON feed: Langflow 6, LiteLLM 4, n8n 1, MLflow 1, Ray 1, F5 AI Guardrails 1. Adjacent but not counted: Starlette CVE-2026-48710, Kestra CVE-2026-49869, Marimo CVE-2026-39987. host0.ai's 13 (catalog 2026.11.18) matches before the F5 entry of 2026-12-09. No copilot, coding agent or MCP server product is listed."
     }
   ],
   "domains": [

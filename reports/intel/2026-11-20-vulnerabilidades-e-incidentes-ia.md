@@ -1,7 +1,7 @@
 ---
 pdf: reports/pdf/LLMI-RI-2026-11-20-ameacas-sistemas-ia.pdf
 title: "Threat Intelligence: vulnerabilidades e incidentes em sistemas de IA, 2026"
-kpis: "<!--n:v.kev2026-->15<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->11<!--/n--> de <!--n:d.total-->91<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->89%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->56<!--/n-->|casos com IA em execução mostrada por fonte citada"
+kpis: "<!--n:v.kev2026-->16<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->11<!--/n--> de <!--n:d.total-->91<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->56<!--/n-->|casos com IA em execução mostrada por fonte citada"
 kev_chart: true
 hot_days: 30
 hot_before: "## 6."
@@ -15,7 +15,7 @@ appendix: true
 
 ## 1. Sumário executivo
 
-**BLUF.** A infraestrutura que dá poder aos agentes de IA continua sendo o alvo principal de 2026, e dezembro estendeu esse alvo do servidor para o que o agente carrega. Gateways LLM, construtores de agentes e MLOps seguem explorados em massa (<!--n:v.kev2026-->15<!--/n--> falhas de software de IA entraram no CISA KEV em 2026). Somam-se agora skills maliciosas (ClawHavoc no ClawHub, troca de conteúdo depois da listagem no skills.sh), arquivos de configuração de agente plantados em repositórios (AI Hulud) e chaves de modelo roubadas e revendidas (LLMjacking). Atacantes já operam com frameworks agênticos: dos <!--n:d.total-->91<!--/n--> dossiês de ferramenta, <!--n:d.A-->11<!--/n--> têm uso malicioso descrito em fonte primária. O ganho é velocidade e escala sobre credencial exposta e falha conhecida, não técnica nova, e a ferramenta não identifica o ator. Agentes sem adversário causaram incidentes reais em avaliações e em pesquisa. No Brasil, a SpyCloud mostrou um operador com framework agêntico invadindo fornecedores de ERP e usando um token Pix para consultar pagamentos (confiança moderada); numa intrusão contra o setor financeiro (SHADOW-AETHER-064), o uso de agente é avaliação da Trend Micro, sem execução de IA demonstrada. A régua da avaliação ficou mais exigente: <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->89%<!--/n--> dos atores, campanhas e incidentes dependem de um único publicador, por isso a maior parte dos julgamentos fica em confiança moderada. Nenhum registro é mais "confirmado", e nenhuma atribuição de país chega a confiança alta.
+**BLUF.** A infraestrutura que dá poder aos agentes de IA continua sendo o alvo principal de 2026, e dezembro estendeu esse alvo do servidor para o que o agente carrega. Gateways LLM, construtores de agentes e MLOps seguem explorados em massa (<!--n:v.kev2026-->16<!--/n--> falhas de software de IA entraram no CISA KEV em 2026). Somam-se agora skills maliciosas (ClawHavoc no ClawHub, troca de conteúdo depois da listagem no skills.sh), arquivos de configuração de agente plantados em repositórios (AI Hulud) e chaves de modelo roubadas e revendidas (LLMjacking). Atacantes já operam com frameworks agênticos: dos <!--n:d.total-->91<!--/n--> dossiês de ferramenta, <!--n:d.A-->11<!--/n--> têm uso malicioso descrito em fonte primária. O ganho é velocidade e escala sobre credencial exposta e falha conhecida, não técnica nova, e a ferramenta não identifica o ator. Agentes sem adversário causaram incidentes reais em avaliações e em pesquisa. No Brasil, a SpyCloud mostrou um operador com framework agêntico invadindo fornecedores de ERP e usando um token Pix para consultar pagamentos (confiança moderada); numa intrusão contra o setor financeiro (SHADOW-AETHER-064), o uso de agente é avaliação da Trend Micro, sem execução de IA demonstrada. A régua da avaliação ficou mais exigente: <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n--> dos atores, campanhas e incidentes dependem de um único publicador, por isso a maior parte dos julgamentos fica em confiança moderada. Nenhum registro é mais "confirmado", e nenhuma atribuição de país chega a confiança alta.
 
 ### O que decidir agora
 
@@ -30,7 +30,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 
 | # | Julgamento | Impacto | Probabilidade | Confiança | Base | Desde a v3.1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| KJ1 | O plano de controle de IA (gateways, construtores de agentes, MLOps) continuará sendo o alvo preferido de exploração em massa. | muito alto | quase certo | alta | <!--n:v.kev2026-->15<!--/n--> entradas de software de IA no CISA KEV em 2026 (sistema de registro, confiabilidade A); exploração relatada por vários fornecedores (seção 7) | mantido (era J1) |
+| KJ1 | O plano de controle de IA (gateways, construtores de agentes, MLOps) continuará sendo o alvo preferido de exploração em massa. | muito alto | quase certo | alta | <!--n:v.kev2026-->16<!--/n--> entradas de software de IA no CISA KEV em 2026 (sistema de registro, confiabilidade A); exploração relatada por vários fornecedores (seção 7) | mantido (era J1) |
 | KJ2 | A cadeia de suprimentos dos agentes (skills, arquivos de instrução e de configuração, servidores MCP) já é canal ativo de entrega de ladrões de credenciais. | muito alto | quase certo | alta | ClawHavoc relatado por Koi Security, VirusTotal e Trend Micro (credibilidade 1); AI Hulud, TrojanPony e a troca de conteúdo no skills.sh vêm cada um de um publicador (seção 3) | novo |
 | KJ3 | Chaves e identidades de IA viraram ativo de revenda; o roubo delas (LLMjacking, invasão de plataformas de IA, infostealers) é o dano típico de uma intrusão em infraestrutura de IA. | muito alto | muito provável | moderada | GTIG e Mandiant (UNC6993 e "LLM mixers"), Wiz (Black October), divulgação da própria Fireworks AI, Symantec (relay de CLI); cada caso tem um publicador (seção 3) | novo |
 | KJ4 | O ganho do atacante com frameworks agênticos é velocidade e escala, não capacidade nova. | alto | muito provável | alta | Microsoft, CrowdStrike, GTIG, Eye Security e Barracuda descrevem o mesmo padrão; ACH-02 (seção 13); dossiês tier A (seção 4) | mantido (era J3) |
@@ -44,7 +44,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 | KJ12 | Detecções por user agent e título de console perdem eficácia até março de 2027. | médio | provável | moderada | RuoJi6 sorteia user agent desde 23/11, ALKAID desde 15/12 e a linha BaaRai deixou de enviar `artex-enrich` em 12/11 (dossiê ARTEX, fonte única) | mantido (era J9) |
 | KJ13 | Novos ataques de cadeia de suprimentos via provedores de serviço gerenciado usarão frameworks agênticos na fase de identidade. | médio | provável | moderada | Storm-0940 e ConnectWise (Microsoft, fonte única) e os ataques da Wiz a fornecedores de TI (seção 11) | probabilidade cai de muito provável: um caso só (era J10) |
 | KJ14 | Falhas encontradas por IA tendem a ser mais graves e a ser exploradas rápido depois de divulgadas. | médio | chance equilibrada | moderada | GTIG (fonte única): 50% levam a RCE; BeyondTrust explorado em quatro dias; PHP2Shell achado com análise por LLM | mantido (era J6) |
-| KJ15 | A contagem de atores por país reflete quem os fornecedores acompanham e publicam, não quem mais usa IA. | médio | provável | moderada | Toda atribuição de país vem de um único fornecedor; <!--n:c.unattributed-->27<!--/n--> atores sem país declarado; nenhum incidente ligado diretamente a ator (seção 5) | novo |
+| KJ15 | A contagem de atores por país reflete quem os fornecedores acompanham e publicam, não quem mais usa IA. | médio | provável | moderada | Toda atribuição de país vem de um único fornecedor; <!--n:c.unattributed-->32<!--/n--> atores sem país declarado; nenhum incidente ligado diretamente a ator (seção 5) | novo |
 | KJ16 | O desenho da CRAFTY FALCON (API de pagamento chamada da infraestrutura allowlistada da vítima) vai aparecer fora da Índia, inclusive contra Pix e Open Finance. | médio | provável | baixa | Aviso do CERT-In e o caso da SpyCloud com token Pix; nenhum caso brasileiro desse desenho em fonte primária (seção 11) | mantido (era J8) |
 
 ### O que mudou desde a v3.1 (07/12)
@@ -70,16 +70,16 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 ### A base em números
 
 <!-- BEGIN cti:report-base -->
-Contagens de `data/stats.json` em 2026-12-21. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
+Contagens de `data/stats.json` em 2026-12-22. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
-| Atores | 77 | 4 | 73 | 0 | 56 | 72 |
-| Campanhas | 153 | 14 | 138 | 1 | 86 | 136 |
-| Incidentes | 155 | 22 | 130 | 3 | 57 | 133 |
-| Relações no grafo | 948 | 48 | 882 | 18 | 247 | 862 |
+| Atores | 91 | 4 | 87 | 0 | 68 | 81 |
+| Campanhas | 164 | 14 | 149 | 1 | 97 | 146 |
+| Incidentes | 185 | 25 | 157 | 3 | 68 | 155 |
+| Relações no grafo | 1086 | 54 | 1008 | 24 | 292 | 947 |
 
-**Fontes:** 784. Confiabilidade A 298, B 308, C 88, D 90; credibilidade 1 77, 2 555, 3 146, 4 1, 6 5. **Vulnerabilidades:** 215. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
+**Fontes:** 996. Confiabilidade A 383, B 415, C 104, D 94; credibilidade 1 145, 2 683, 3 158, 4 1, 6 9. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -105,11 +105,11 @@ Uma conclusão só fica em confiança **alta** com pelo menos dois publicadores 
 | APT28 | 1 relatório do Google (GTIG) | confirmado | observado + moderada | Fonte única |
 | TeamPCP | Endor Labs + Wiz | alta | observado + alta | Duas empresas diferentes viram a mesma coisa |
 
-Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->89%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->22<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
+Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->25<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
 
 ### Notas das fontes: Admiralty em duas dimensões
 
-Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->73%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
+Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->74%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
 
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.
@@ -266,18 +266,18 @@ Cada ferramenta acompanhada na aba de exposição tem agora um dossiê com BLUF,
 <!-- BEGIN cti:report-countries -->
 | País do nexo | Atores | Tipo de nexo | Confiança da atribuição | Papéis da IA mais citados |
 | --- | --- | --- | --- | --- |
-| China (CN) | 22 | alinhado ao Estado 15, patrocinado pelo Estado 3, outro 3, em benefício de um Estado 1 | moderada 18, baixa 4 | desenvolvimento de ferramentas (11), apoio ofensivo (9) |
+| China (CN) | 28 | alinhado ao Estado 19, patrocinado pelo Estado 5, outro 3, em benefício de um Estado 1 | moderada 22, baixa 6 | apoio ofensivo (15), desenvolvimento de ferramentas (15) |
 | Coreia do Norte (KP) | 11 | alinhado ao Estado 11 | moderada 11 | apoio ofensivo (7), desenvolvimento de ferramentas (6) |
+| Irã (IR) | 9 | alinhado ao Estado 6, patrocinado pelo Estado 3 | moderada 8, baixa 1 | apoio ofensivo (7), desenvolvimento de ferramentas (6) |
 | Rússia (RU) | 9 | alinhado ao Estado 6, outro 1, patrocinado pelo Estado 1, em benefício de um Estado 1 | moderada 8, baixa 1 | desenvolvimento de ferramentas (7), apoio ofensivo (4) |
-| Irã (IR) | 6 | alinhado ao Estado 4, patrocinado pelo Estado 2 | moderada 6 | desenvolvimento de ferramentas (5), apoio ofensivo (4) |
 | Camboja (KH) | 1 | criminoso 1 | moderada 1 | operador autônomo (1) |
 | Mali (ML) | 1 | alinhado ao Estado 1 | baixa 1 | desenvolvimento de ferramentas (1) |
-| Sem país declarado | 27 | criminoso 17, não atribuído 8, hacktivista 1, outro 1 | baixa 27 | desenvolvimento de ferramentas (16), apoio ofensivo (11) |
+| Sem país declarado | 32 | criminoso 20, não atribuído 10, hacktivista 1, outro 1 | baixa 32 | desenvolvimento de ferramentas (20), apoio ofensivo (13) |
 
 Fonte: `data/actors-by-country.json` e os campos `nexus_country`, `nexus_type` e `attribution_confidence` de `data/actors.json`. A atribuição é a do fornecedor citado, não deste repositório. Ainda não há relação direta entre ator e incidente, por isso a tabela não conta incidentes por país.
 <!-- END cti:report-countries -->
 
-**Como ler a tabela.** China (<!--n:c.CN-->22<!--/n-->), Coreia do Norte (<!--n:c.KP-->11<!--/n-->), Rússia (<!--n:c.RU-->9<!--/n-->) e Irã (<!--n:c.IR-->6<!--/n-->) somam a maior parte dos atores com país, e <!--n:c.unattributed-->27<!--/n--> atores não têm país declarado. Três ressalvas valem para qualquer uso desses números:
+**Como ler a tabela.** China (<!--n:c.CN-->28<!--/n-->), Coreia do Norte (<!--n:c.KP-->11<!--/n-->), Rússia (<!--n:c.RU-->9<!--/n-->) e Irã (<!--n:c.IR-->9<!--/n-->) somam a maior parte dos atores com país, e <!--n:c.unattributed-->32<!--/n--> atores não têm país declarado. Três ressalvas valem para qualquer uso desses números:
 
 1. **A atribuição é do fornecedor.** O campo copia o nexo que a fonte declara; o repositório não atribui. Nenhuma atribuição de país tem confiança alta, porque nenhuma se apoia em dois publicadores.
 2. **A contagem mede cobertura, não atividade.** Fornecedores grandes acompanham e nomeiam mais os atores estatais que já rastreiam; crime financeiro aparece muitas vezes sem país. Isso não é ranking de países (KJ15).
@@ -1539,7 +1539,7 @@ Há evidência regional, e ela aponta para crime financeiro com apoio de IA, nã
 
 ## 25. Conclusão
 
-O ano de 2026 deslocou o risco de IA do modelo para a infraestrutura em volta dele. As <!--n:v.kev2026-->15<!--/n--> entradas de software de IA no KEV em 2026, a exploração em horas, os casos de novembro com frameworks agênticos e, em dezembro, as skills maliciosas e as chaves revendidas contam a mesma história: o atacante procura o lugar onde as chaves estão juntas e onde um recurso de conveniência ficou exposto, e chega lá com técnicas conhecidas, mais rápido.
+O ano de 2026 deslocou o risco de IA do modelo para a infraestrutura em volta dele. As <!--n:v.kev2026-->16<!--/n--> entradas de software de IA no KEV em 2026, a exploração em horas, os casos de novembro com frameworks agênticos e, em dezembro, as skills maliciosas e as chaves revendidas contam a mesma história: o atacante procura o lugar onde as chaves estão juntas e onde um recurso de conveniência ficou exposto, e chega lá com técnicas conhecidas, mais rápido.
 
 Três coisas decidem o resultado para o defensor. A primeira é velocidade de correção: 72 horas para software de IA com exploração observada em campo deixou de ser meta ambiciosa e virou o mínimo. A segunda é exposição: gateway, construtor de agentes e servidor MCP não precisam estar na internet, e tirá-los de lá protege contra o CVE que ainda não foi publicado. A terceira é o limite do agente: como injeção de prompt não tem correção estrutural, o que protege é restringir o que o agente alcança e exigir aprovação para o que não tem volta.
 

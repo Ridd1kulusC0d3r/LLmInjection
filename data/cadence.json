@@ -10,15 +10,34 @@
     "note": "Reporting cadence from public sources, not telemetry; a gap can mean no reporting."
   },
   "summary": {
-    "entities": 170,
-    "active": 12,
-    "due": 12,
-    "insufficient": 131,
-    "overdue": 12,
+    "entities": 184,
+    "active": 14,
+    "due": 13,
+    "insufficient": 141,
+    "overdue": 13,
     "quiet": 3,
     "recent_bursts": 11
   },
   "entities": [
+    {
+      "entity": "ACTOR-APT15",
+      "name": "APT15",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-06-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-06-15",
+      "last_seen": "2025-06-15",
+      "days_since_last": 550,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
     {
       "entity": "ACTOR-APT27",
       "name": "APT27",
@@ -144,6 +163,25 @@
       "first_seen": "2026-05-11",
       "last_seen": "2026-05-11",
       "days_since_last": 220,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-APT5",
+      "name": "APT5",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-06-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-06-15",
+      "last_seen": "2025-06-15",
+      "days_since_last": 550,
       "expected_next": null,
       "status": "insufficient",
       "bursts": [],
@@ -283,6 +321,25 @@
       "recent_burst": false
     },
     {
+      "entity": "ACTOR-CHARCOAL-TYPHOON",
+      "name": "Charcoal Typhoon",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2024-02-14"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2024-02-14",
+      "last_seen": "2024-02-14",
+      "days_since_last": 1037,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
       "entity": "ACTOR-CL-CRI-1131",
       "name": "CL-CRI-1131",
       "kind": "actor",
@@ -354,6 +411,25 @@
       "bursts": [],
       "recent_burst": false,
       "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-CRIMSON-SANDSTORM",
+      "name": "Crimson Sandstorm",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2024-02-14"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2024-02-14",
+      "last_seen": "2024-02-14",
+      "days_since_last": 1037,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
     },
     {
       "entity": "ACTOR-CYBERXERO",
@@ -478,18 +554,25 @@
       "entity": "ACTOR-FAMOUS-CHOLLIMA",
       "name": "Famous Chollima",
       "kind": "actor",
-      "observations": 3,
+      "observations": 5,
       "approximate_observations": 0,
       "episodes": [
+        "2025-11-12",
         "2026-04-29"
       ],
-      "intervals_days": [],
-      "median_gap_days": null,
-      "first_seen": "2026-04-29",
+      "intervals_days": [
+        168
+      ],
+      "median_gap_days": 168.0,
+      "first_seen": "2025-11-12",
       "last_seen": "2026-04-30",
       "days_since_last": 231,
-      "expected_next": null,
-      "status": "insufficient",
+      "expected_next": {
+        "from": "2026-07-23",
+        "to": "2027-01-07",
+        "basis": "single-interval"
+      },
+      "status": "due",
       "bursts": [
         {
           "start": "2026-04-29",
@@ -497,7 +580,8 @@
           "observations": 3
         }
       ],
-      "recent_burst": false
+      "recent_burst": false,
+      "days_past_window": 0
     },
     {
       "entity": "ACTOR-FUNKSEC",
@@ -580,28 +664,74 @@
       "entity": "ACTOR-GTG-1002",
       "name": "GTG-1002",
       "kind": "actor",
-      "observations": 3,
+      "observations": 5,
       "approximate_observations": 1,
       "episodes": [
         "2025-09-15",
-        "2025-11-13"
+        "2025-11-13",
+        "2026-04-20"
       ],
       "intervals_days": [
-        59
+        59,
+        157
       ],
-      "median_gap_days": 59.0,
+      "median_gap_days": 108.0,
       "first_seen": "2025-09-15",
-      "last_seen": "2025-11-13",
-      "days_since_last": 399,
+      "last_seen": "2026-04-20",
+      "days_since_last": 241,
       "expected_next": {
-        "from": "2025-12-13",
-        "to": "2026-02-09",
-        "basis": "single-interval"
+        "from": "2026-07-13",
+        "to": "2026-08-30",
+        "basis": "interquartile"
       },
-      "status": "quiet",
-      "bursts": [],
+      "status": "overdue",
+      "bursts": [
+        {
+          "start": "2025-11-13",
+          "end": "2025-11-14",
+          "observations": 3
+        }
+      ],
       "recent_burst": false,
-      "days_past_window": 311
+      "days_past_window": 109
+    },
+    {
+      "entity": "ACTOR-GTG-14010",
+      "name": "GTG-14010",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-14020",
+      "name": "GTG-14020",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
     },
     {
       "entity": "ACTOR-GTG-14021",
@@ -824,6 +954,25 @@
     {
       "entity": "ACTOR-GTG-30006",
       "name": "GTG-30006",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2026-09-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "days_since_last": 93,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-GTG-34001",
+      "name": "GTG-34001",
       "kind": "actor",
       "observations": 2,
       "approximate_observations": 2,
@@ -1086,20 +1235,55 @@
       "entity": "ACTOR-JASPER-SLEET",
       "name": "Jasper Sleet",
       "kind": "actor",
-      "observations": 2,
+      "observations": 4,
       "approximate_observations": 0,
       "episodes": [
+        "2025-11-12",
         "2026-10-29"
       ],
-      "intervals_days": [],
-      "median_gap_days": null,
-      "first_seen": "2026-10-29",
+      "intervals_days": [
+        351
+      ],
+      "median_gap_days": 351.0,
+      "first_seen": "2025-11-12",
       "last_seen": "2026-10-29",
       "days_since_last": 49,
-      "expected_next": null,
-      "status": "insufficient",
+      "expected_next": {
+        "from": "2027-04-23",
+        "to": "2028-04-07",
+        "basis": "single-interval"
+      },
+      "status": "active",
       "bursts": [],
-      "recent_burst": false
+      "recent_burst": false,
+      "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-JIEYOU",
+      "name": "Jieyou",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-03-15",
+        "2026-11-16"
+      ],
+      "intervals_days": [
+        246
+      ],
+      "median_gap_days": 246.0,
+      "first_seen": "2026-03-15",
+      "last_seen": "2026-11-16",
+      "days_since_last": 31,
+      "expected_next": {
+        "from": "2027-03-19",
+        "to": "2027-11-20",
+        "basis": "single-interval"
+      },
+      "status": "active",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 0
     },
     {
       "entity": "ACTOR-KIMSUKY",
@@ -1296,6 +1480,25 @@
       "recent_burst": false
     },
     {
+      "entity": "ACTOR-SALMON-TYPHOON",
+      "name": "Salmon Typhoon",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2024-02-14"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2024-02-14",
+      "last_seen": "2024-02-14",
+      "days_since_last": 1037,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
       "entity": "ACTOR-SANDWORM-RELIC",
       "name": "SANDWORM RELIC",
       "kind": "actor",
@@ -1340,6 +1543,25 @@
       "bursts": [],
       "recent_burst": false,
       "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-SCOPECREEP",
+      "name": "ScopeCreep",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-06-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-06-15",
+      "last_seen": "2025-06-15",
+      "days_since_last": 550,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
     },
     {
       "entity": "ACTOR-SILKPARASITE",
@@ -1437,6 +1659,52 @@
       "days_past_window": 8
     },
     {
+      "entity": "ACTOR-STORM-2035",
+      "name": "STORM-2035",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 2,
+      "episodes": [
+        "2025-06-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-06-15",
+      "last_seen": "2025-06-15",
+      "days_since_last": 550,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
+      "entity": "ACTOR-STORM-2139",
+      "name": "Storm-2139",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2024-12-01",
+        "2025-02-27"
+      ],
+      "intervals_days": [
+        88
+      ],
+      "median_gap_days": 88.0,
+      "first_seen": "2024-12-01",
+      "last_seen": "2025-02-27",
+      "days_since_last": 658,
+      "expected_next": {
+        "from": "2025-04-12",
+        "to": "2025-07-09",
+        "basis": "single-interval"
+      },
+      "status": "quiet",
+      "bursts": [],
+      "recent_burst": false,
+      "days_past_window": 526
+    },
+    {
       "entity": "ACTOR-STORM-2945",
       "name": "Storm-2945",
       "kind": "actor",
@@ -1502,7 +1770,7 @@
       "entity": "ACTOR-TEAMPCP",
       "name": "TeamPCP",
       "kind": "actor",
-      "observations": 3,
+      "observations": 5,
       "approximate_observations": 0,
       "episodes": [
         "2026-03-24"
@@ -1510,15 +1778,15 @@
       "intervals_days": [],
       "median_gap_days": null,
       "first_seen": "2026-03-24",
-      "last_seen": "2026-03-24",
-      "days_since_last": 268,
+      "last_seen": "2026-03-25",
+      "days_since_last": 267,
       "expected_next": null,
       "status": "insufficient",
       "bursts": [
         {
           "start": "2026-03-24",
-          "end": "2026-03-24",
-          "observations": 3
+          "end": "2026-03-25",
+          "observations": 5
         }
       ],
       "recent_burst": false
@@ -1798,6 +2066,25 @@
       "recent_burst": false
     },
     {
+      "entity": "ACTOR-UTA0388",
+      "name": "UTA0388",
+      "kind": "actor",
+      "observations": 2,
+      "approximate_observations": 0,
+      "episodes": [
+        "2025-10-07"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2025-10-07",
+      "last_seen": "2025-10-07",
+      "days_since_last": 436,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
+    },
+    {
       "entity": "ACTOR-VAPOR-PANDA",
       "name": "VAPOR PANDA",
       "kind": "actor",
@@ -1821,6 +2108,23 @@
         }
       ],
       "recent_burst": true
+    },
+    {
+      "entity": "ACTOR-XANTHOROX",
+      "name": "Xanthorox",
+      "kind": "actor",
+      "observations": 0,
+      "approximate_observations": 0,
+      "episodes": [],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": null,
+      "last_seen": null,
+      "days_since_last": null,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [],
+      "recent_burst": false
     },
     {
       "entity": "TOOL-AGENT-ZERO",

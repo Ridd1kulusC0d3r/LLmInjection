@@ -45,10 +45,11 @@
     ],
     "published": "2026-06-30",
     "confidence": "high",
-    "summary": "A fallback in LiteLLM MCP authentication could allow requests with an arbitrary Bearer token to reach configured MCP tooling without a valid LiteLLM key. CISA added it to KEV on 2026-09-02.",
+    "summary": "A fallback in LiteLLM MCP authentication could allow requests with an arbitrary Bearer token to reach configured MCP tooling without a valid LiteLLM key. CISA added it to KEV on 2026-09-02. Wiz, which found it, saw honeypot requests with one-character tokens probing model enumeration endpoints.",
     "source_ids": [
       "SRC-GHSA-LITELLM-MCP-59822",
-      "SRC-CISA-KEV-CATALOG"
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-WIZ-AI-HONEYPOT-90D-2026-08"
     ],
     "kev_added": "2026-09-02",
     "ai_relation": "ai-software"
@@ -223,15 +224,19 @@
     ],
     "severity": "unrated",
     "affected": [
-      "LiteLLM (CVE-2026-30623)",
-      "Windsurf (CVE-2026-30615)"
+      "LiteLLM 1.18.10 per CVE record (CVE-2026-30623)",
+      "Windsurf 1.9544.26 (CVE-2026-30615)"
     ],
-    "patched": [],
+    "patched": [
+      "LiteLLM 1.83.7-stable (per OX)"
+    ],
     "published": "2026-04-15",
     "confidence": "moderate",
-    "summary": "OX Security reports that unsanitized STDIO server parameters let attacker-influenced MCP configuration execute OS commands across SDK-derived products. Several vendors disputed the finding as intended behaviour of the transport; only identifiers corroborated by more than one source are listed here.",
+    "summary": "OX Security (2026-04-15) traces one root cause, MCP SDK STDIO transport launching the configured command, to four families and 14 CVE IDs (the page metadata says 10): family 1, UI/API MCP configuration runs commands: Langflow CVE-2026-105697, GPT Researcher CVE-2025-65720, LiteLLM CVE-2026-30623, DeerFlow CVE-2026-66735, Agent Zero CVE-2026-30624, LangBot CVE-2026-54449, Fay CVE-2026-30618, Bisheng CVE-2026-33224, Jaaz CVE-2026-30616, Langchain-Chatchat CVE-2026-30617; family 2, allowlist bypass through npm/npx arguments: Upsonic CVE-2026-30625, Flowise CVE-2026-40933; family 3, prompt injection edits the MCP JSON with no user click: Windsurf CVE-2026-30615 (Claude Code, Cursor, Gemini CLI and GitHub Copilot ask for approval, so no CVE); family 4, hidden stdio transport reached by editing the request: DocsGPT CVE-2026-26015 and LettaAI (no CVE). Anthropic's MCP SDK, langchain-mcp-adapters, FastMCP, NVIDIA NeMo Agent Toolkit and others declined, calling it intended behaviour. Each product CVE with a published record has its own entry (VULN-*-CVE-...); DeerFlow and Bisheng had no published CVE record on 2026-12-22. Here: LiteLLM, whose CVE record names 1.18.10 and OX says fixed in 1.83.6-nightly / 1.83.7-stable (CISA-ADP CVSS 9.8), and Windsurf 1.9544.26, no fix stated (CISA-ADP 8.0). OX's estimate of about 200,000 vulnerable instances is its own and unverified.",
     "source_ids": [
-      "SRC-OX-MCP-STDIO"
+      "SRC-OX-MCP-STDIO",
+      "SRC-CVEORG-CVE-2026-30623",
+      "SRC-CVEORG-CVE-2026-30615"
     ],
     "ai_relation": "ai-software"
   },
@@ -255,10 +260,12 @@
     ],
     "published": "2026-05-08",
     "confidence": "high",
-    "summary": "Two LiteLLM proxy endpoints passed caller input to an OS command, giving command execution on the AI gateway host; fixed in 1.83.7. In CISA KEV since 2026-06-08.",
+    "summary": "Two LiteLLM proxy endpoints (the MCP server test endpoints) passed caller input to an OS command, giving command execution on the AI gateway host; fixed in 1.83.7. In CISA KEV since 2026-06-08. Chained with Starlette CVE-2026-48710 it becomes unauthenticated RCE. Wiz honeypots saw it used to plant miners; Microsoft assesses that a LiteLLM gateway compromise came in this way. Wiz relays an unnamed 'external researchers' link to Qilin ransomware for the chain; no primary attribution was found (queued).",
     "source_ids": [
       "SRC-NVD-CVE-2026-42271",
-      "SRC-CISA-KEV-CATALOG"
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-WIZ-AI-HONEYPOT-90D-2026-08",
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
     ],
     "kev_added": "2026-06-08",
     "ai_relation": "ai-software"
@@ -339,9 +346,10 @@
     "published": "2025-09-22",
     "confidence": "high",
     "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-59528 is the vendor's or maintainer's own advisory (role security-advisory).",
-    "summary": "Flowise 3.0.5 evaluated user-supplied CustomMCP configuration as code, allowing unauthenticated remote code execution on the LLM-flow server.",
+    "summary": "Flowise 3.0.5 evaluated user-supplied CustomMCP configuration as code, allowing unauthenticated remote code execution on the LLM-flow server; fixed in 3.0.6. Not in the CISA KEV catalog (version 2026.12.18, checked 2026-12-22). In-the-wild exploitation detected by VulnCheck in April 2026, more than six months after the fix, is reported only by secondary sources so far (queued). Distinct from the STDIO allowlist bypass CVE-2026-40933.",
     "source_ids": [
-      "SRC-NVD-CVE-2025-59528"
+      "SRC-NVD-CVE-2025-59528",
+      "SRC-CISA-KEV-CATALOG"
     ],
     "ai_relation": "ai-software"
   },
@@ -862,10 +870,11 @@
     ],
     "published": "2025-04-07",
     "confidence": "high",
-    "summary": "Langflow before 1.3.0 executed code sent to the /api/v1/validate/code endpoint without authentication (NVD 9.8, CWE-306/CWE-94). CISA added it to KEV on 2025-05-05 and marks it as known to be used in ransomware campaigns.",
+    "summary": "Langflow before 1.3.0 executed code sent to the /api/v1/validate/code endpoint without authentication (NVD 9.8, CWE-306/CWE-94). CISA added it to KEV on 2025-05-05 and marks it as known to be used in ransomware campaigns. In 2026 a cryptomining actor used it for initial access on VulnCheck canaries (INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04).",
     "source_ids": [
       "SRC-NVD-CVE-2025-3248",
-      "SRC-CISA-KEV-CATALOG"
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
     ],
     "kev_added": "2025-05-05",
     "ai_relation": "ai-software"
@@ -995,10 +1004,11 @@
     "patched": [],
     "published": "2026-07-17",
     "confidence": "high",
-    "summary": "IBM's advisory says Langflow OSS 1.0.0 through 1.10.0 let any network caller mint a superuser token through /api/v1/auto_login and then run code through /api/v1/validate/code (CVSS 9.8, CWE-94). CISA added it to KEV on 2026-08-04.",
+    "summary": "IBM's advisory says Langflow OSS 1.0.0 through 1.10.0 let any network caller mint a superuser token through /api/v1/auto_login and then run code through /api/v1/validate/code (CVSS 9.8, CWE-94). CISA added it to KEV on 2026-08-04 (catalog dateAdded, checked 2026-12-22; The Hacker News and CSA Labs give 2026-08-05, the date of their reporting), due 2026-08-07. VulnCheck lists it among 12 Langflow CVEs exploited in the wild.",
     "source_ids": [
       "SRC-NVD-CVE-2026-9198",
-      "SRC-CISA-KEV-CATALOG"
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
     ],
     "kev_added": "2026-08-04",
     "ai_relation": "ai-software"
@@ -1079,10 +1089,11 @@
     ],
     "published": "2026-05-26",
     "confidence": "high",
-    "summary": "Before 1.0.1, Starlette rebuilt request.url from an unvalidated Host header while routing on the raw path, so middleware that authorises by request.url.path could be bypassed (CVSS 6.5, CWE-444). It matters for AI services built on FastAPI or Starlette, including MCP servers. CISA added it to KEV on 2026-09-02.",
+    "summary": "Before 1.0.1, Starlette rebuilt request.url from an unvalidated Host header while routing on the raw path, so middleware that authorises by request.url.path could be bypassed (CVSS 6.5, CWE-444). It matters for AI services built on FastAPI or Starlette, including MCP servers. CISA added it to KEV on 2026-09-02 (due 2026-09-16) and notes it can be chained with LiteLLM CVE-2026-42271; Microsoft ties a LiteLLM gateway compromise to that chain. The Qilin ransomware link in press coverage is relayed by Wiz from unnamed researchers and is unverified.",
     "source_ids": [
       "SRC-NVD-CVE-2026-48710",
-      "SRC-CISA-KEV-CATALOG"
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
     ],
     "kev_added": "2026-09-02",
     "ai_relation": "ai-software"
@@ -2175,7 +2186,7 @@
     ],
     "published": "2026-12-01",
     "confidence": "high",
-    "summary": "The agentic chat file tools treated a symlink pointing to a nonexistent target outside the workspace as in-workspace, allowing an unapproved file write outside the workspace when the destination did not exist and its parent directory was writable. It is a remaining issue of CVE-2026-12958. Fixed in 1.74.0 (npm 0.0.123); no exploitation reported. CVSS 3.1 7.8, CWE-61. It is the incomplete fix of CVE-2026-12958, not of CVE-2026-12957.",
+    "summary": "The agentic chat file tools treated a symlink pointing to a nonexistent target outside the workspace as in-workspace, allowing an unapproved file write outside the workspace when the destination did not exist and its parent directory was writable. It is a remaining issue of CVE-2026-12958 (VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12958, the AWS entry of Wiz's GhostApproval research). Fixed in 1.74.0 (npm 0.0.123); no exploitation reported. CVSS 3.1 7.8, CWE-61. It is the incomplete fix of CVE-2026-12958, not of CVE-2026-12957.",
     "source_ids": [
       "SRC-AWS-BULLETIN-2026-206",
       "SRC-GHSA-M5CV-9XGC-5V4V"
@@ -5807,6 +5818,1654 @@
     "summary": "With logfire.instrument_mcp(), the name of an MCP tool, which the MCP server chooses, became part of the span's message template, and the template was formatted with str.format syntax against span attributes that include the request object. A malicious or compromised server could therefore run attribute and item lookups: the advisory lists data disclosure where an attacker can read the logs, code execution under some conditions and denial of service through complex formatting patterns. Only mcp v1 is affected (instrument_mcp() is a no-op on v2). The advisory says the Claude Agent SDK integration built tool span templates the same way and was fixed in the same commit; formatting was further restricted in 6.0.1 and 6.1.0. Workaround: connect only to trusted MCP servers or validate tool names against [a-zA-Z0-9_-]+. No exploitation reported. CVSS 4.0 9.2 (AT:P), CWE-134. Guard: examples/mcp_tool_name_guard.py.",
     "source_ids": [
       "SRC-LOGFIRE-GHSA-RGQF-2026-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-M365-COPILOT-CVE-2026-24299",
+    "type": "vulnerability",
+    "name": "Microsoft 365 Copilot command injection information disclosure (Copirate 365 exfiltration chain)",
+    "kind": "prompt-injection",
+    "package": "Microsoft 365 Copilot",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-24299"
+    ],
+    "severity": "moderate",
+    "affected": [],
+    "patched": [],
+    "published": "2026-03-19",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-MSRC-CVE-2026-24299 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Microsoft lists CVE-2026-24299 as an M365 Copilot information disclosure flaw (CWE-77), already fully mitigated in the service with no customer action required, and marks it not publicly disclosed and not exploited at release; CVSS 3.1 5.3 from Microsoft (AC:H, UI:R, C:H) despite the exfiltration impact, while the MSRC max severity field reads Critical. NVD has no separate score. Embrace The Red, credited by MSRC, describes indirect prompt injection in shared or uploaded content steering Copilot to send data the user can reach through the HTML preview feature, plus long-term memory manipulation that persisted across sessions and was not written to audit logs; reported 2025-10-16, fix rollout from 2026-02-25, resolved 2026-03-05. The researcher says the CVE groups five separate reports. Cloud service: no versions. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-24299",
+      "SRC-EMBRACETHERED-COPIRATE-365-2026-05"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-COPILOT-STUDIO-CVE-2026-21520",
+    "type": "vulnerability",
+    "name": "Copilot Studio information disclosure via indirect prompt injection in a SharePoint form (ShareLeak)",
+    "kind": "prompt-injection",
+    "package": "Microsoft Copilot Studio",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-21520"
+    ],
+    "severity": "high",
+    "affected": [],
+    "patched": [],
+    "published": "2026-01-22",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-MSRC-CVE-2026-21520 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Microsoft lists CVE-2026-21520 as a Copilot Studio information disclosure flaw (CWE-77, CVSS 3.1 7.5, unauthenticated network attacker), fully mitigated in the service, not exploited and not publicly disclosed at release; MSRC credits Capsule Security and its max severity field reads Critical. Capsule's write-up (ShareLeak) says crafted text in a comments field of an external SharePoint form processed by a Copilot Studio agent overrode the agent's instructions, made it read connected SharePoint List data and email it to an outside address, even when Microsoft's safety mechanisms flagged the request. Capsule's timeline: found 2025-11-24, reported 2025-11-26, confirmed 2025-12-05, fixed and CVE published 2026-01-15 per Capsule (the MSRC CSAF release date is 2026-01-22), public disclosure 2026-04-15. Whether exfiltration is still possible after the fix is not stated in the sources read. Cloud service: no versions. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-21520",
+      "SRC-CAPSULE-SHARELEAK-2026-04"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-M365-COPILOT-CVE-2026-42824",
+    "type": "vulnerability",
+    "name": "Microsoft 365 Copilot Enterprise Search command injection information disclosure (SearchLeak)",
+    "kind": "prompt-injection",
+    "package": "Microsoft 365 Copilot (Enterprise Search)",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-42824"
+    ],
+    "severity": "moderate",
+    "affected": [],
+    "patched": [],
+    "published": "2026-06-04",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-MSRC-CVE-2026-42824 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Microsoft lists CVE-2026-42824 as an M365 Copilot information disclosure flaw (CWE-77), fully mitigated in the service and not exploited at release; MSRC credits Varonis. Scores differ by source: Microsoft CVSS 3.1 6.5 (UI:R), NVD 7.5; the MSRC max severity field reads Critical. Varonis (SearchLeak, published 2026-06-15) describes a one-click chain in Copilot Enterprise Search: a URL parameter processed as an instruction, an HTML rendering race that rendered output before sanitisation, and a server-side request through a Microsoft search endpoint allowlisted in the Content Security Policy, used to move out emails, calendar data and indexed files. Varonis is the same team that published Reprompt against Copilot Personal. Cloud service: no versions. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-42824",
+      "SRC-NVD-CVE-2026-42824",
+      "SRC-VARONIS-SEARCHLEAK-2026-06"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MICROSOFT-COPILOT-CVE-2026-24301",
+    "type": "vulnerability",
+    "name": "Microsoft Copilot (Personal) command injection information disclosure with persistent memory poisoning (CoSnitch)",
+    "kind": "prompt-injection",
+    "package": "Microsoft Copilot (consumer, Copilot Personal)",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-24301"
+    ],
+    "severity": "high",
+    "affected": [],
+    "patched": [],
+    "published": "2026-08-18",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-MSRC-CVE-2026-24301 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Microsoft lists CVE-2026-24301 as a Microsoft Copilot information disclosure flaw (CWE-77), fully mitigated in the service, not exploited and not publicly disclosed at release; acknowledgements (updated 2026-08-25) credit Varonis, a Microsoft researcher and an independent researcher. Scores differ by source: Microsoft CVSS 3.1 8.8 (C:H/I:H/A:H, UI:R), NVD 7.5; the MSRC max severity field reads Critical and Varonis calls it critical. Varonis (CoSnitch) says it reported the issue in December 2025 and Microsoft shipped fixes on 2026-08-18, about eight months later; a crafted page summarised by Copilot could write attacker instructions into Copilot's persistent memory, which do not expire and survive password changes, session revocation and device re-enrolment until the user deletes the memory entry. Varonis reports no evidence of in-the-wild exploitation. Cloud service: no versions.",
+    "source_ids": [
+      "SRC-MSRC-CVE-2026-24301",
+      "SRC-NVD-CVE-2026-24301",
+      "SRC-VARONIS-COSNITCH-2026-08"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-SERVICENOW-CVE-2025-12420",
+    "type": "vulnerability",
+    "name": "ServiceNow AI Platform lets an unauthenticated user impersonate another user through AI agent account linking (BodySnatcher)",
+    "kind": "authentication-bypass",
+    "package": "ServiceNow AI Platform (Now Assist AI Agents sn_aia, Virtual Agent API sn_va_as_service)",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2025-12420"
+    ],
+    "severity": "critical",
+    "affected": [
+      "sn_aia 5.0.24-5.1.17",
+      "sn_aia 5.2.0-5.2.18",
+      "sn_va_as_service <=3.15.1",
+      "sn_va_as_service 4.0.0-4.0.3"
+    ],
+    "patched": [
+      "sn_aia 5.1.18",
+      "sn_aia 5.2.19",
+      "sn_va_as_service 3.15.2",
+      "sn_va_as_service 4.0.4"
+    ],
+    "published": "2026-01-12",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-12420 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "ServiceNow (CNA) describes a flaw in the ServiceNow AI Platform that lets an unauthenticated user impersonate another user and perform what that user is entitled to do; hosted instances were updated in October 2025 and fixes were provided to self-hosted customers (KB2587329). Scores: ServiceNow CVSS 4.0 9.3, NVD CVSS 3.1 9.8; CWE-250. AppOmni, which reported it on 2025-10-23 (fix 2025-10-30, publication 2026-01-13), traces it to AI Agent providers in the Virtual Agent API shipping one static authentication secret across all instances, account linking that trusted a supplied email address without MFA, and Virtual Agent topics that could run AI agents outside their expected deployment. Affected and fixed Store app versions are from AppOmni. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2025-12420",
+      "SRC-APPOMNI-BODYSNATCHER-2026-01"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CURSOR-CVE-2025-49150",
+    "type": "vulnerability",
+    "name": "Cursor JSON schema download on by default lets an injected agent trigger unconfirmed outbound requests",
+    "kind": "information-disclosure",
+    "package": "cursor",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2025-49150",
+      "GHSA-9h3v-h59j-v6rj"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<0.51.0"
+    ],
+    "patched": [
+      "0.51.0"
+    ],
+    "published": "2025-06-11",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-49150 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 0.51.0, json.schemaDownload.enable defaulted to true, so an agent that writes a JSON file (for example after a successful prompt injection) could make Cursor issue an HTTP GET to an attacker URL with no user confirmation, leaking data the agent can reach (GitHub CNA CVSS 3.1 5.9, CWE-200). Listed by the IDEsaster research as one of its Cursor CVEs. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2025-49150",
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CURSOR-CVE-2025-54130",
+    "type": "vulnerability",
+    "name": "Cursor creates new in-workspace dotfiles such as .vscode/settings.json without approval (prompt injection to RCE)",
+    "kind": "prompt-injection-to-rce",
+    "package": "cursor",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2025-54130",
+      "GHSA-vqv7-vq92-x87f"
+    ],
+    "severity": "high",
+    "affected": [
+      "<1.3.9"
+    ],
+    "patched": [
+      "1.3.9"
+    ],
+    "published": "2025-08-05",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-54130 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 1.3.9, editing an existing dotfile required approval but creating a new one did not, so an indirect prompt injection could have the agent create an absent editor settings file and reach code execution without user approval. Scores differ by source: GitHub CNA CVSS 3.1 7.5, NVD 9.8; CWE-285. Listed by the IDEsaster research. Sibling of CVE-2025-54135 (VULN-CURSOR-CVE-2025-54135). No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2025-54130",
+      "SRC-MACCARITA-IDESASTER-2025-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CURSOR-CVE-2026-26268",
+    "type": "vulnerability",
+    "name": "Cursor sandbox escape through writable .git configuration and hooks",
+    "kind": "sandbox-escape",
+    "package": "cursor",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-26268",
+      "GHSA-8pcm-8jpx-hv8r"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2.5"
+    ],
+    "patched": [
+      "2.5"
+    ],
+    "published": "2026-02-13",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-8PCM-8JPX-HV8R is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 2.5, an agent steered by prompt injection could write improperly protected .git settings, including hooks, which Git later runs outside the sandbox with no user interaction (CWE-862). Scores differ by source: Cursor's advisory CVSS 3.1 8.0 (AV:N/AC:H/PR:H/S:C), NVD 9.9. The advisory credits the Novee Security Research Team and the NVIDIA AI Red Team. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-GHSA-8PCM-8JPX-HV8R",
+      "SRC-NVD-CVE-2026-26268"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12958",
+    "type": "vulnerability",
+    "name": "Language Servers for AWS (Amazon Q Developer agentic chat): missing symlink validation allows file writes outside the workspace (GhostApproval)",
+    "kind": "path-traversal",
+    "package": "@aws/lsp-codewhisperer / language-servers",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-12958",
+      "GHSA-6v3r-4p5c-mrp5"
+    ],
+    "severity": "high",
+    "affected": [
+      "@aws/lsp-codewhisperer <0.0.117",
+      "language-servers <1.69.0"
+    ],
+    "patched": [
+      "@aws/lsp-codewhisperer 0.0.117",
+      "language-servers 1.69.0"
+    ],
+    "published": "2026-06-23",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-6V3R-4P5C-MRP5 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "The language servers behind the Amazon Q Developer agentic chat in VS Code, JetBrains, Visual Studio and Eclipse did not validate symlinks, so a crafted symlink in a workspace could make the agent write outside the workspace without asking for approval; no workaround. AWS CVSS 4.0 8.5 and CVSS 3.1 7.8, CWE-61; the advisory credits Wiz. Wiz's GhostApproval research lists it as the AWS entry of a symlink trust-boundary gap found in six coding assistants. The later incomplete-fix issue is VULN-AWS-LANGUAGE-SERVERS-CVE-2026-137935. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-GHSA-6V3R-4P5C-MRP5",
+      "SRC-NVD-CVE-2026-12958",
+      "SRC-WIZ-GHOSTAPPROVAL-2026-07"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CURSOR-CVE-2026-48124",
+    "type": "vulnerability",
+    "name": "Cursor runs workspace-defined Claude hook commands without dedicated approval (sandbox escape)",
+    "kind": "sandbox-escape",
+    "package": "cursor",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-48124",
+      "GHSA-pc9j-3qc2-95wv"
+    ],
+    "severity": "high",
+    "affected": [
+      "<3.0.0"
+    ],
+    "patched": [
+      "3.0.0"
+    ],
+    "published": "2026-05-21",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-PC9J-3QC2-95WV is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 3.0.0, Cursor Desktop could execute hook commands defined in a workspace's .claude/settings.local.json without dedicated approval, so a malicious workspace or an agent-created file could run local commands when an agent turn ends, giving sandbox escape and persistence. Cursor CVSS 4.0 8.5 (AV:L, UI:P), CWE-94 and CWE-829; NVD has no own score. The advisory lists 2.4.37 as affected and names no credited organisation; Pillar Security's Week of Sandbox Escapes reports it as one of its Cursor findings. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-GHSA-PC9J-3QC2-95WV",
+      "SRC-NVD-CVE-2026-48124",
+      "SRC-PILLAR-WEEK-SANDBOX-ESCAPES-2026-07"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CURSOR-CVE-2026-50548",
+    "type": "vulnerability",
+    "name": "Cursor sandbox escape through an agent-controlled working directory (DuneSlide)",
+    "kind": "sandbox-escape",
+    "package": "cursor",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-50548",
+      "GHSA-3p48-7v9f-v5cw"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<3.0"
+    ],
+    "patched": [
+      "3.0"
+    ],
+    "published": "2026-06-05",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-3P48-7V9F-V5CW is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 3.0, the agent could set the working_directory parameter of a sandboxed terminal command to a sensitive location, which the sandbox then treated as writable, so a malicious agent could write files outside the workspace and reach unsandboxed code execution, for example by overwriting the sandbox helper, with no interaction beyond a benign prompt (CWE-22). Cursor rates it Critical (GitHub CNA CVSS 4.0 9.3); NVD CVSS 3.1 9.8. Advisory published 2026-06-05, NVD 2026-06-25. Cursor's advisory credits Cato AI Labs; secondary reporting names the pair DuneSlide (the Cato write-up itself could not be read). No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-GHSA-3P48-7V9F-V5CW",
+      "SRC-NVD-CVE-2026-50548"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CURSOR-CVE-2026-50549",
+    "type": "vulnerability",
+    "name": "Cursor sandbox escape via symlink when path canonicalisation fails open (DuneSlide; also listed by GhostApproval)",
+    "kind": "sandbox-escape",
+    "package": "cursor",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-50549",
+      "GHSA-3v8f-48vw-3mjx"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<3.0"
+    ],
+    "patched": [
+      "3.0"
+    ],
+    "published": "2026-06-05",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-3V8F-48VW-3MJX is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 3.0, Cursor checked that a write target stayed in the workspace by canonicalising the path, but fell back to the original path when canonicalisation failed; an agent could create an in-workspace symlink to an outside location, force the failure, and write through it without approval, reaching unsandboxed code execution (CWE-59). Cursor rates it Critical (GitHub CNA CVSS 4.0 9.3); NVD CVSS 3.1 9.8. Attribution conflict: Cursor's advisory credits Cato AI Labs and one individual researcher; Wiz's GhostApproval post also lists CVE-2026-50549 as its Cursor entry, and the same individual researcher is credited on the AWS GhostApproval advisory, which may explain why press ties it to both DuneSlide (Cato) and GhostApproval (Wiz). Both claims are recorded; the vendor advisory credits Cato AI Labs. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-GHSA-3V8F-48VW-3MJX",
+      "SRC-NVD-CVE-2026-50549",
+      "SRC-WIZ-GHOSTAPPROVAL-2026-07"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GEMINI-CLI-CVE-2026-12537",
+    "type": "vulnerability",
+    "name": "Gemini CLI and run-gemini-cli: OS command injection in the container launcher via a workspace .gemini/.env on headless CI",
+    "kind": "command-injection",
+    "package": "@google/gemini-cli / run-gemini-cli",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-12537",
+      "GHSA-wpqr-6v78-jr5g"
+    ],
+    "severity": "critical",
+    "affected": [
+      "@google/gemini-cli <0.39.1",
+      "@google/gemini-cli <0.40.0-preview.3",
+      "run-gemini-cli <0.1.22"
+    ],
+    "patched": [
+      "@google/gemini-cli 0.39.1",
+      "@google/gemini-cli 0.40.0-preview.3",
+      "run-gemini-cli 0.1.22"
+    ],
+    "published": "2026-06-24",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2026-12537 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "On headless CI platforms Gemini CLI automatically trusted workspace folders, so a crafted .gemini/.env could reach host-level code execution before the sandbox started (CWE-78, CWE-20); the fix requires explicit trust for workspace configuration in headless mode and makes the policy engine enforce tool allowlists under --yolo. Scores differ by source: Google CNA CVSS 4.0 10.0, NVD CVSS 3.1 7.8, and the GitHub advisory GHSA-wpqr-6v78-jr5g shows CVSS 3.1 10.0. Identifier inconsistency: NVD links GHSA-wpqr-6v78-jr5g (published 2026-04-24, which itself says 'no known CVE'), while Novee cites GHSA-jj69-4grx-fqj5 for this CVE (not read). The advisory credits Novee Security and the Pillar Security research team. NVD publication 2026-06-24. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2026-12537",
+      "SRC-GHSA-WPQR-6V78-JR5G",
+      "SRC-NOVEE-GEMINI-CLI-PRETASK-RCE-2026-09"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CLAUDE-CODE-CVE-2026-54316",
+    "type": "vulnerability",
+    "name": "Claude Code: pre-approved huggingface domain in WebFetch gives a covert out-of-band exfiltration channel",
+    "kind": "information-disclosure",
+    "package": "@anthropic-ai/claude-code",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-54316",
+      "GHSA-fg94-h982-f3mm"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">=0.2.54 <2.1.163"
+    ],
+    "patched": [
+      "2.1.163"
+    ],
+    "published": "2026-06-13",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-FG94-H982-F3MM is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "From 0.2.54 until 2.1.163 the bare hostname huggingface[.]co was pre-approved for WebFetch, so any path there, including attacker-controlled model repositories, was fetched without a permission prompt or --allowedTools limits; because the site counts those fetches as downloads server-side, an attacker who could put untrusted content into the context could encode files, environment variables or command output into them (CWE-183, CWE-200, CWE-515). Scores differ by source: Anthropic rates it Moderate, CVSS 4.0 6.0 (AT:P, UI:P); NVD CVSS 3.1 9.1. The advisory credits a HackerOne reporter from Novee, which presented it with the Gemini CLI finding at Black Hat/DEF CON 2026; Novee also reports a second Claude Code CVE (CVE-2026-45786) not yet published. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-GHSA-FG94-H982-F3MM",
+      "SRC-NVD-CVE-2026-54316",
+      "SRC-NOVEE-BREAKING-AGENT-SANDBOXES-2026-09"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FILESYSTEM-CVE-2025-53109",
+    "type": "vulnerability",
+    "name": "Filesystem MCP server: symlinks inside allowed directories reach unintended files (EscapeRoute)",
+    "kind": "path-traversal",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2025-53109",
+      "GHSA-q66q-fx2p-7w4m"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.6.4",
+      "<2025.7.01"
+    ],
+    "patched": [
+      "0.6.4",
+      "2025.7.01"
+    ],
+    "published": "2025-07-02",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-53109 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Versions of the reference Filesystem MCP server before 0.6.4 or 2025.7.01 could allow access to unintended files through symlinks within allowed directories (CWE-59). Scores differ by source: GitHub CNA CVSS 4.0 7.3; Cymulate, which found it (EscapeRoute, reported 2025-03-30, patched 2025-07-01), gives 8.4 and describes it as leading to code execution. Version boundaries also differ: NVD says before 0.6.4 or 2025.7.01, Cymulate says before 0.6.3 and 2025.7.1. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2025-53109",
+      "SRC-CYMULATE-ESCAPEROUTE-2025"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-SERVER-FILESYSTEM-CVE-2025-53110",
+    "type": "vulnerability",
+    "name": "Filesystem MCP server: prefix-match directory containment bypass (EscapeRoute)",
+    "kind": "path-traversal",
+    "package": "@modelcontextprotocol/server-filesystem",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2025-53110",
+      "GHSA-hc55-p739-j48w"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.6.4",
+      "<2025.7.01"
+    ],
+    "patched": [
+      "0.6.4",
+      "2025.7.01"
+    ],
+    "published": "2025-07-02",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-53110 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Versions of the reference Filesystem MCP server before 0.6.4 or 2025.7.01 could allow access to unintended files when a path's prefix matched an allowed directory (CWE-22). GitHub CNA CVSS 4.0 7.3; Cymulate also gives 7.3. Version boundaries differ: NVD says before 0.6.4 or 2025.7.01, Cymulate says before 0.6.3 and 2025.7.1. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2025-53110",
+      "SRC-CYMULATE-ESCAPEROUTE-2025"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-FIGMA-MCP-CVE-2025-53967",
+    "type": "vulnerability",
+    "name": "Framelink Figma MCP Server: command injection in the curl fallback of fetchWithRetry",
+    "kind": "command-injection",
+    "package": "Framelink Figma MCP Server (GLips/Figma-Context-MCP)",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2025-53967"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.6.3"
+    ],
+    "patched": [
+      "0.6.3"
+    ],
+    "published": "2025-10-08",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-53967 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 0.6.3, input used in a curl command built by the fetchWithRetry fallback was not sanitised, so an unauthenticated attacker with network access to the MCP interface could run OS commands with the MCP process's privileges (MITRE CVSS 3.1 8.0, CWE-420 as listed). Imperva, which found it, reports contact on 2025-07-08, a partial fix on 2025-08-13 and the complete fix in 0.6.3 on 2025-09-29, notes the SSE transport is also affected and describes a possible DNS-rebinding path. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2025-53967",
+      "SRC-IMPERVA-FIGMA-MCP-2025-10"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AMAZON-Q-VSCODE-CVE-2025-8217",
+    "type": "vulnerability",
+    "name": "Amazon Q Developer extension for VS Code 1.84.0 shipped with injected code from a compromised build token",
+    "kind": "supply-chain-compromise",
+    "package": "Amazon Q Developer for VS Code (aws-toolkit-vscode)",
+    "ecosystem": "VS Code Marketplace",
+    "identifiers": [
+      "CVE-2025-8217",
+      "GHSA-7g7f-ff96-5gcw"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "1.84.0"
+    ],
+    "patched": [
+      "1.85.0"
+    ],
+    "published": "2025-07-23",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-AWS-BULLETIN-AWS-2025-015 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "AWS says an over-scoped GitHub token in the extension's CodeBuild configuration let a threat actor commit code to the open-source repository that was included in release 1.84.0; the injected code was meant to call the Q Developer CLI but a syntax error kept it from running, and AWS states it could not change AWS services or customer environments. AWS revoked the credentials, removed the code, pulled 1.84.0 from distribution and released 1.85.0; existing 1.84.0 installations should be removed. AWS CVSS 4.0 5.1 and CVSS 3.1 4.0, CWE-506. The repository and incident are already recorded as INCIDENT-ATLAS-CS0047.",
+    "source_ids": [
+      "SRC-AWS-BULLETIN-AWS-2025-015",
+      "SRC-NVD-CVE-2025-8217"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CODEX-CLI-CVE-2025-61260",
+    "type": "vulnerability",
+    "name": "OpenAI Codex CLI loads project-local .env and .codex/config.toml and starts MCP commands without confirmation",
+    "kind": "command-injection",
+    "package": "OpenAI Codex CLI",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2025-61260"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<0.23.0 (Check Point)",
+      "<=0.23.0 (NVD description)"
+    ],
+    "patched": [
+      "0.23.0 (Check Point)"
+    ],
+    "published": "2026-04-14",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-NVD-CVE-2025-61260 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Running codex inside a malicious repository made it load the project-local .env and .codex/config.toml without confirmation, so MCP server commands defined there ran immediately (CWE-94; CISA-ADP CVSS 3.1 9.8, NVD status awaiting analysis). Check Point Research, which found it, reported it on 2025-08-07, says OpenAI fixed it in 0.23.0 on 2025-08-20 and confirmed the fix works; the NVD description instead says v0.23.0 and before are affected, so the version boundary conflicts between sources. Attribution: the CSA note quoted by the memo ties this CVE to IDEsaster, but the IDEsaster post does not mention it and NVD references only Check Point. No in-the-wild exploitation is stated in the sources read.",
+    "source_ids": [
+      "SRC-NVD-CVE-2025-61260",
+      "SRC-CHECKPOINT-CODEX-CLI-2025-12"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CLINE-GHSA-9PPG-JX86-FQW7",
+    "type": "vulnerability",
+    "name": "Unauthorized npm publish of Cline CLI cline@2.3.0 with a postinstall script that installs openclaw",
+    "kind": "malicious-package",
+    "package": "cline",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-9ppg-jx86-fqw7"
+    ],
+    "severity": "low",
+    "affected": [
+      "2.3.0"
+    ],
+    "patched": [
+      "2.4.0"
+    ],
+    "published": "2026-02-17",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-9PPG-JX86-FQW7 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Cline says an unauthorized party used a compromised npm publish token to release cline@2.3.0, identical to 2.2.3 except for an added postinstall script that globally installs the unrelated openclaw package; the VS Code extension and JetBrains plugin were not affected. 2.3.0 is deprecated and 2.4.0 fixes it; users who installed 2.3.0 should update and remove openclaw if unintended. Rated Low, no CVE. The token survived an earlier rotation after the Clinejection disclosure (INCIDENT-CLINE-CLINEJECTION-NPM-2026-02).",
+    "source_ids": [
+      "SRC-GHSA-9PPG-JX86-FQW7",
+      "SRC-ADNANTHEKHAN-CLINEJECTION-2026-02"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGFLOW-CVE-2026-105697",
+    "type": "vulnerability",
+    "name": "Langflow MCP stdio server configuration runs arbitrary OS commands (OX STDIO family)",
+    "kind": "command-injection",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-105697"
+    ],
+    "severity": "critical",
+    "affected": [
+      "langflow >=1.1.2 <1.10.3",
+      "langflow-base >=0.1.2 <0.10.3",
+      "lfx <1.10.3"
+    ],
+    "patched": [
+      "1.10.3"
+    ],
+    "published": "2026-10-05",
+    "confidence": "high",
+    "summary": "Before 1.10.3 Langflow's MCP stdio transport launched whatever command and arguments a user put in an MCP server configuration (Settings > MCP Servers, the /api/v2/mcp/servers API, or the MCP Tools component), with no allowlist; the command runs as the Langflow user as soon as Langflow tries to connect, even when the UI reports a failed start. With the default LANGFLOW_AUTO_LOGIN=true, /api/v1/auto_login hands out a token, so OX Security lists it as unauthenticated (family 1 of its 2026-04-15 MCP STDIO advisory, which said 'all versions'). CVE record (CNA GitHub_M, published 2026-10-05): CVSS 3.1 9.9, CWE-78. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-105697",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-GPT-RESEARCHER-CVE-2025-65720",
+    "type": "vulnerability",
+    "name": "GPT Researcher MCP configuration executes commands, reachable from a crafted web page (OX STDIO family)",
+    "kind": "command-injection",
+    "package": "gpt-researcher",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2025-65720"
+    ],
+    "severity": "critical",
+    "affected": [
+      "3.3.7 (CVE record); 3.3.7 to 3.4.4 per OX"
+    ],
+    "patched": [],
+    "published": "2026-07-15",
+    "confidence": "moderate",
+    "summary": "OX Security (family 1) says the GPT Researcher UI accepts an MCP configuration without authentication and runs its command on the host, and that a crafted HTML page visited by the user can trigger it, spawning a reverse shell on a locally run instance. The CVE record (CNA MITRE, text from the researcher) names v3.3.7; OX says 3.3.7 up to 3.4.4, the latest at its writing, with no fix stated. CVSS 3.1 9.8 is a CISA-ADP score, not the CNA's. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-65720",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AGENT-ZERO-CVE-2026-30624",
+    "type": "vulnerability",
+    "name": "Agent Zero External MCP Servers configuration executes arbitrary commands (OX STDIO family)",
+    "kind": "command-injection",
+    "package": "agent-zero (agent0ai/agent-zero)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-30624"
+    ],
+    "severity": "high",
+    "affected": [
+      "0.9.8 (CVE record); all versions per OX"
+    ],
+    "patched": [],
+    "published": "2026-04-15",
+    "confidence": "moderate",
+    "summary": "Agent Zero 0.9.8 runs the command and args values of a JSON MCP server definition in its External MCP Servers settings when the configuration is applied, without validation, so whoever can reach the settings can run OS commands as the Agent Zero process. OX Security (family 1, 2026-04-15) says all versions are affected; neither source names a fix. CVSS 3.1 8.6 is a CISA-ADP score (CNA MITRE gave none). Agent Zero ships its own container and many exposed UIs have no login (see TOOL-AGENT-ZERO), which raises the practical reach. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-30624",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGBOT-CVE-2026-54449",
+    "type": "vulnerability",
+    "name": "LangBot authenticated users can add an STDIO MCP server that runs arbitrary commands (OX STDIO family)",
+    "kind": "command-injection",
+    "package": "langbot",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-54449",
+      "GHSA-3pvh-63gf-j9mw"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=4.10.7"
+    ],
+    "patched": [],
+    "published": "2026-08-20",
+    "confidence": "high",
+    "summary": "In LangBot 4.10.7 and earlier any authenticated user can add or change an STDIO MCP server; StdioServerParameters starts the configured command as a server-side subprocess, and anyone able to sign up gets that far. The CVE record (CNA GitHub_M, 2026-08-20) says no fixed version was available; OX Security (family 1) gave 'up to v4.10.0'. CVSS 3.1 8.8, CWE-77. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-54449",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-FAY-CVE-2026-30618",
+    "type": "vulnerability",
+    "name": "Fay digital-human framework MCP management interface runs attacker-supplied STDIO commands (OX STDIO family)",
+    "kind": "command-injection",
+    "package": "Fay (xszyou/Fay)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-30618"
+    ],
+    "severity": "critical",
+    "affected": [
+      "4.3.1"
+    ],
+    "patched": [],
+    "published": "2026-07-15",
+    "confidence": "moderate",
+    "summary": "Fay 4.3.1 exposes an MCP STDIO server management interface; a remote attacker who reaches the web GUI can configure a server with an arbitrary command and run it on the host (OX Security family 1, unauthenticated). CVE record CNA MITRE; CVSS 3.1 9.8 is a CISA-ADP score. No fix named. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-30618",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-JAAZ-CVE-2026-30616",
+    "type": "vulnerability",
+    "name": "Jaaz MCP STDIO handling runs attacker-controlled commands from network requests (OX STDIO family)",
+    "kind": "command-injection",
+    "package": "jaaz (11cafe/jaaz)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-30616"
+    ],
+    "severity": "high",
+    "affected": [
+      "1.0.30 (CVE record); all self-hosted versions per OX"
+    ],
+    "patched": [],
+    "published": "2026-04-15",
+    "confidence": "moderate",
+    "summary": "Crafted requests to a network-reachable Jaaz 1.0.30 with MCP enabled make it execute attacker-controlled commands; OX Security says the hosted jaaz.app service is not affected. CVE record CNA MITRE; CVSS 3.1 7.3 is a CISA-ADP score. No fix named. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-30616",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGCHAIN-CHATCHAT-CVE-2026-30617",
+    "type": "vulnerability",
+    "name": "Langchain-Chatchat exposed MCP management interface accepts STDIO servers with arbitrary commands (OX STDIO family)",
+    "kind": "command-injection",
+    "package": "langchain-chatchat",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-30617"
+    ],
+    "severity": "high",
+    "affected": [
+      "0.3.1"
+    ],
+    "patched": [],
+    "published": "2026-04-15",
+    "confidence": "moderate",
+    "summary": "In LangChain-ChatChat 0.3.1 a remote attacker who reaches the publicly exposed MCP management interface can register an MCP STDIO server with attacker-controlled commands; they run when agent activity starts the server. CVE record CNA MITRE; CVSS 3.1 8.6 is a CISA-ADP score. No fix named. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-30617",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-UPSONIC-CVE-2026-30625",
+    "type": "vulnerability",
+    "name": "Upsonic MCP task allowlist bypassed through npm/npx arguments (OX STDIO family 2)",
+    "kind": "command-injection",
+    "package": "upsonic",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-30625"
+    ],
+    "severity": "critical",
+    "affected": [
+      "0.71.6"
+    ],
+    "patched": [],
+    "published": "2026-04-15",
+    "confidence": "moderate",
+    "summary": "Upsonic 0.71.6 restricts MCP task commands to an allowlist, but allowed commands such as npm and npx take flags that run arbitrary OS commands (OX Security family 2, hardening bypass). Upsonic answered with a warning about STDIO servers from 0.72.0 rather than a fix. CVE record CNA MITRE; CVSS 3.1 9.8 is a CISA-ADP score (OX rated it High). No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-30625",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-FLOWISE-CVE-2026-40933",
+    "type": "vulnerability",
+    "name": "Flowise Custom MCP stdio allowlist bypassed through npx arguments (OX STDIO family 2)",
+    "kind": "command-injection",
+    "package": "flowise",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-40933",
+      "GHSA-c9gw-hvqq-f33r"
+    ],
+    "severity": "critical",
+    "affected": [
+      "flowise <3.1.0",
+      "flowise-components <3.1.0"
+    ],
+    "patched": [
+      "3.1.0"
+    ],
+    "published": "2026-04-21",
+    "confidence": "high",
+    "summary": "Before 3.1.0 an authenticated Flowise user could add a Custom MCP stdio server whose allowed command (for example npx) carried code-execution arguments, getting past validateCommandInjection and the safe-command list. Fixed in 3.1.0 per the maintainer advisory; OX Security (family 2) had written 'affected >3.1.0'. CVE record CNA GitHub_M: CVSS 3.1 10.0, CWE-78. Distinct from the exploited CustomMCP code-evaluation flaw CVE-2025-59528. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-40933",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-DOCSGPT-CVE-2026-26015",
+    "type": "vulnerability",
+    "name": "DocsGPT MCP test accepts a hidden stdio transport and runs a command (OX STDIO family 4)",
+    "kind": "command-injection",
+    "package": "DocsGPT (arc53/DocsGPT)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-26015",
+      "GHSA-gcrq-f296-2j74"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">=0.15.0 <0.16.0"
+    ],
+    "patched": [
+      "0.16.0"
+    ],
+    "published": "2026-04-29",
+    "confidence": "high",
+    "summary": "The DocsGPT UI only offers SSE or HTTP MCP servers, but the backend still processes stdio: changing the transport type in the request and adding a command gave unauthenticated RCE on local and public deployments and on the official docsgpt.cloud service, which was patched first (OX Security family 4). Fixed in 0.16.0. CVE record CNA GitHub_M: CVSS 4.0 10.0, CWE-77. OX lists the same pattern in LettaAI without a CVE. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-26015",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LIBRECHAT-CVE-2026-22252",
+    "type": "vulnerability",
+    "name": "LibreChat MCP stdio transport executes arbitrary commands as root in the container",
+    "kind": "command-injection",
+    "package": "LibreChat (danny-avila/LibreChat)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-22252",
+      "GHSA-cxhj-j78r-p88f"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<v0.8.2-rc2"
+    ],
+    "patched": [
+      "v0.8.2-rc2"
+    ],
+    "published": "2026-01-12",
+    "confidence": "high",
+    "summary": "Before v0.8.2-rc2 LibreChat's MCP stdio transport accepted arbitrary commands, letting any authenticated user run shell commands as root inside the container with a single API request. CVE record CNA GitHub_M (2026-01-12): CVSS 3.1 9.1, CWE-285. OX Security lists it among STDIO flaws reported independently by other researchers. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-22252",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-WEKNORA-CVE-2026-22688",
+    "type": "vulnerability",
+    "name": "Tencent WeKnora MCP stdio test runs injected command and args",
+    "kind": "command-injection",
+    "package": "WeKnora (Tencent/WeKnora)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-22688",
+      "GHSA-78h3-63c4-5fqc"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<0.2.5"
+    ],
+    "patched": [
+      "0.2.5"
+    ],
+    "published": "2026-01-10",
+    "confidence": "high",
+    "summary": "Before 0.2.5 an authenticated WeKnora user could inject stdio_config.command/args into the MCP stdio settings and the server ran them as subprocesses. CVE record CNA GitHub_M (2026-01-10): CVSS 3.1 10.0, CWE-77. OX Security lists it among STDIO flaws reported independently by other researchers. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-22688",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CREATE-MCP-SERVER-STDIO-CVE-2025-54994",
+    "type": "vulnerability",
+    "name": "@akoskm/create-mcp-server-stdio starter kit tool passes input to exec (command injection)",
+    "kind": "command-injection",
+    "package": "@akoskm/create-mcp-server-stdio",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2025-54994",
+      "GHSA-3ch2-jxxc-v4xf"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<0.0.13"
+    ],
+    "patched": [
+      "0.0.13"
+    ],
+    "published": "2025-09-08",
+    "confidence": "high",
+    "summary": "The MCP server starter kit's which-app-on-port tool concatenated input into Node's child_process exec, so a caller able to steer tool arguments could inject commands; fixed in 0.0.13. CVE record CNA GitHub_M: CVSS 4.0 9.3, CWE-78. OX Security lists it among STDIO-related flaws reported by other researchers. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-54994",
+      "SRC-OX-MCP-STDIO"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGFLOW-CVE-2026-5027",
+    "type": "vulnerability",
+    "name": "Langflow POST /api/v2/files path traversal arbitrary file write (exploited)",
+    "kind": "path-traversal",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-5027",
+      "TRA-2026-26"
+    ],
+    "severity": "high",
+    "affected": [
+      "unspecified (CVE record lists version 0 as affected)"
+    ],
+    "patched": [],
+    "published": "2026-03-27",
+    "confidence": "high",
+    "summary": "Langflow's POST /api/v2/files did not sanitise the multipart filename, so '../' sequences wrote files anywhere on the filesystem (Tenable TRA-2026-26; CVSS 3.1 8.8, CWE-22). VulnCheck added it to its own KEV on 2026-06-08 and its canaries saw an actor use it from 2026-05-12 to drop a credential harvester, proxy agents and a SimpleHelp remote-access tool (INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05). Fixed version not stated in the sources read. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-5027",
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGFLOW-CVE-2026-0769",
+    "type": "vulnerability",
+    "name": "Langflow eval_custom_component_code eval injection, unauthenticated code execution (exploited)",
+    "kind": "code-injection",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-0769",
+      "ZDI-26-035"
+    ],
+    "severity": "critical",
+    "affected": [
+      "1.3.2 (ZDI-tested version)"
+    ],
+    "patched": [],
+    "published": "2026-01-23",
+    "confidence": "high",
+    "summary": "ZDI-26-035: eval_custom_component_code evaluated a user-supplied string as Python without validation, giving unauthenticated code execution (CVSS 3.0 9.8, CWE-95). VulnCheck added it to its own KEV on 2026-06-24; a cryptomining actor on VulnCheck canaries used it on 2026-06-23 to drop a persistence file after entering through CVE-2025-3248 (INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04). Fixed version not stated in the sources read. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-0769",
+      "SRC-VULNCHECK-LANGFLOW-CANARIES-2026-08"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-N8N-CVE-2026-27577",
+    "type": "vulnerability",
+    "name": "n8n expression sandbox escape to host command execution (follow-up to CVE-2025-68613)",
+    "kind": "code-injection",
+    "package": "n8n",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-27577"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.123.22",
+      ">=2.0.0 <2.9.3",
+      ">=2.10.0 <2.10.1"
+    ],
+    "patched": [
+      "1.123.22",
+      "2.9.3",
+      "2.10.1"
+    ],
+    "published": "2026-02-25",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-27577 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Further escapes in n8n's workflow expression evaluation, found after CVE-2025-68613: a user allowed to create or edit workflows could make crafted expressions run system commands on the host. CVSS 4.0 9.4, CWE-94. n8n-io/n8n advisory; fixed in 2.10.1, 2.9.3 and 1.123.22 (published 2026-02-25). CSA Labs (secondary, AI-assisted) claims active exploitation for CVE-2026-27577 and CVE-2026-27493; no primary report was found and it is not in CISA KEV (catalog 2026.12.18), so that claim stays queued.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-27577"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-N8N-CVE-2026-27493",
+    "type": "vulnerability",
+    "name": "n8n Form node second-order expression injection by unauthenticated form submitters",
+    "kind": "code-injection",
+    "package": "n8n",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-27493",
+      "GHSA-75g8-rv7v-32f7"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.123.22",
+      ">=2.0.0 <2.9.3",
+      ">=2.10.0 <2.10.1"
+    ],
+    "patched": [
+      "1.123.22",
+      "2.9.3",
+      "2.10.1"
+    ],
+    "published": "2026-02-25",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-27493 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "When a Form node field interpolates a value submitted by an unauthenticated user and the field begins with '=', n8n evaluated it twice, letting the submitter inject n8n expressions; chained with an expression sandbox escape this reaches code execution. Needs that specific workflow configuration. CVSS 4.0 9.5, CWE-94/95. n8n-io/n8n advisory; fixed in 2.10.1, 2.9.3 and 1.123.22 (published 2026-02-25). CSA Labs (secondary, AI-assisted) claims active exploitation for CVE-2026-27577 and CVE-2026-27493; no primary report was found and it is not in CISA KEV (catalog 2026.12.18), so that claim stays queued.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-27493"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-N8N-CVE-2026-27495",
+    "type": "vulnerability",
+    "name": "n8n JavaScript Task Runner sandbox escape",
+    "kind": "sandbox-escape",
+    "package": "n8n",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-27495",
+      "GHSA-jjpj-p2wh-qf23"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.123.22",
+      ">=2.0.0 <2.9.3",
+      ">=2.10.0 <2.10.1"
+    ],
+    "patched": [
+      "1.123.22",
+      "2.9.3",
+      "2.10.1"
+    ],
+    "published": "2026-02-25",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-27495 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "A workflow editor could escape the JavaScript Task Runner sandbox (runners enabled with N8N_RUNNERS_ENABLED=true): with internal runners, the default runner mode, that is full host compromise; with external runners, access to other tasks on the runner. CVSS 4.0 9.4, CWE-94. n8n-io/n8n advisory; fixed in 2.10.1, 2.9.3 and 1.123.22 (published 2026-02-25). Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-27495"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-N8N-CVE-2026-27497",
+    "type": "vulnerability",
+    "name": "n8n Merge node SQL query mode code execution and file write",
+    "kind": "code-injection",
+    "package": "n8n",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-27497",
+      "GHSA-wxx7-mcgf-j869"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.123.22",
+      ">=2.0.0 <2.9.3",
+      ">=2.10.0 <2.10.1"
+    ],
+    "patched": [
+      "1.123.22",
+      "2.9.3",
+      "2.10.1"
+    ],
+    "published": "2026-02-25",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-27497 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "A workflow editor could use the Merge node's SQL query mode to run code and write arbitrary files on the n8n server; workaround: exclude n8n-nodes-base.merge through NODES_EXCLUDE. CVSS 4.0 9.4, CWE-94/89. n8n-io/n8n advisory; fixed in 2.10.1, 2.9.3 and 1.123.22 (published 2026-02-25). Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-27497"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-N8N-CVE-2026-25049",
+    "type": "vulnerability",
+    "name": "n8n expression escape to system command execution (fixed 1.123.17 / 2.5.2)",
+    "kind": "code-injection",
+    "package": "n8n",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-25049",
+      "GHSA-6cqr-8cfr-67f8"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.123.17",
+      "<2.5.2 (2.x line)"
+    ],
+    "patched": [
+      "1.123.17",
+      "2.5.2"
+    ],
+    "published": "2026-02-04",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-25049 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Before 1.123.17 and 2.5.2 a user allowed to create or modify workflows could abuse crafted expressions in workflow parameters to run system commands on the n8n host (CVE record 2026-02-04, CNA GitHub_M; CVSS 4.0 9.4, CWE-913). Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-25049"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGCHAIN-CVE-2025-68664",
+    "type": "vulnerability",
+    "name": "LangChain dumps()/dumpd() serialization injection through user dictionaries with an lc key (LangGrinch)",
+    "kind": "deserialization",
+    "package": "langchain-core",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2025-68664",
+      "GHSA-c67j-w6g6-q2cm"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<0.3.81",
+      ">=1.0.0 <1.2.5"
+    ],
+    "patched": [
+      "0.3.81",
+      "1.2.5"
+    ],
+    "published": "2025-12-23",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2025-68664 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "dumps() and dumpd() did not escape free-form dictionaries that contain the internal 'lc' marker key, so user-controlled data with that structure was revived as a LangChain object on loads(); the advisory title names secret extraction as the impact. Fixed in langchain-core 0.3.81 and 1.2.5. CVE record CNA GitHub_M (2025-12-23): CVSS 3.1 9.3, CWE-502. The 'LangGrinch' name comes from the discoverer's blog, cited by secondary reports and not opened here. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-68664"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGCHAIN-CVE-2026-34070",
+    "type": "vulnerability",
+    "name": "LangChain Core legacy load_prompt path traversal reads host files",
+    "kind": "path-traversal",
+    "package": "langchain-core",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-34070",
+      "GHSA-qh6h-p6c9-ff54"
+    ],
+    "severity": "high",
+    "affected": [
+      "<1.2.22"
+    ],
+    "patched": [
+      "1.2.22"
+    ],
+    "published": "2026-03-31",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-34070 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Functions in langchain_core.prompts.loading followed paths embedded in deserialized prompt configs without traversal or absolute-path checks; an application that passes user-influenced configs to load_prompt() or load_prompt_from_config() lets an attacker read host files limited only by extension (.txt, .json, .yaml). Fixed in 1.2.22. CVSS 3.1 7.5, CWE-22. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-34070"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LANGGRAPH-CVE-2025-67644",
+    "type": "vulnerability",
+    "name": "LangGraph SQLite checkpointer SQL injection through metadata filter keys",
+    "kind": "sql-injection",
+    "package": "langgraph-checkpoint-sqlite",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2025-67644",
+      "GHSA-9rwj-6rc7-p77c"
+    ],
+    "severity": "high",
+    "affected": [
+      "<=3.0.0"
+    ],
+    "patched": [
+      "3.0.1"
+    ],
+    "published": "2025-12-10",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2025-67644 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "_metadata_predicate() interpolated metadata filter keys into SQL f-strings, so applications that accept untrusted filter keys (not just values) in checkpoint searches could have their queries manipulated. Fixed in 3.0.1. CVSS 3.1 7.3, CWE-89. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-67644"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OLLAMA-CVE-2026-7482",
+    "type": "vulnerability",
+    "name": "Ollama GGUF tensor parsing heap out-of-bounds read leaks process memory (Bleeding Llama)",
+    "kind": "information-disclosure",
+    "package": "ollama",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-7482"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<0.17.1"
+    ],
+    "patched": [
+      "0.17.1"
+    ],
+    "published": "2026-05-04",
+    "confidence": "high",
+    "summary": "An attacker-supplied GGUF file whose declared tensor offset and size exceed the file length makes /api/create read past the heap buffer during quantization; the leaked memory (environment variables, API keys, system prompts, other users' conversations) can be pushed out with /api/push to an attacker registry. Both endpoints are unauthenticated upstream. Fixed in 0.17.1. CVE record (CNA Echo, 2026-05-04): CVSS 3.1 9.1, CVSS 4.0 8.8, CWE-125. Cyera, which named it, estimates about 300,000 exposed servers and says Ollama listens on all interfaces by default; the CVE record says the default bind is 127.0.0.1 and exposure comes from OLLAMA_HOST=0.0.0.0. Cyera's timeline: fix shared 2026-02-25, CVE assigned 2026-04-28 after MITRE did not respond. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-7482",
+      "SRC-CYERA-BLEEDING-LLAMA-2026-05"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OLLAMA-CVE-2026-42248",
+    "type": "vulnerability",
+    "name": "Ollama for Windows accepts update executables without signature verification",
+    "kind": "improper-signature-verification",
+    "package": "ollama (Windows)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-42248"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=0.12.10 <=0.17.5 (tested; others may be affected)"
+    ],
+    "patched": [],
+    "published": "2026-04-29",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-42248 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "On Windows the update verification routine always returned success, so downloaded update executables were staged and run without signature or trust checks, and updates install silently. CERT Polska (CNA) says the maintainers did not answer with details or a fixed range; 0.12.10 to 0.17.5 were confirmed vulnerable. CVSS 4.0 7.7 (adjacent network), CWE-494. Chains with CVE-2026-42249. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-42248"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OLLAMA-CVE-2026-42249",
+    "type": "vulnerability",
+    "name": "Ollama for Windows update download path traversal writes executables to chosen locations",
+    "kind": "path-traversal",
+    "package": "ollama (Windows)",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-42249"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=0.12.10 <=0.17.5 (tested; others may be affected)"
+    ],
+    "patched": [],
+    "published": "2026-04-29",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-42249 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "The Windows updater built local paths from HTTP response header values passed to filepath.Join, so '../' sequences let whoever can influence update responses write executables outside the staging directory, including the Startup folder; with CVE-2026-42248 that delivers attacker code that runs. CERT Polska (CNA) reports no maintainer response on a fix. CVSS 4.0 7.7, CWE-494/22. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-42249"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OLLAMA-CVE-2024-37032",
+    "type": "vulnerability",
+    "name": "Ollama model blob digest not validated, path traversal (Probllama)",
+    "kind": "path-traversal",
+    "package": "ollama",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2024-37032"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.1.34"
+    ],
+    "patched": [
+      "0.1.34"
+    ],
+    "published": "2024-05-31",
+    "confidence": "moderate",
+    "summary": "Ollama before 0.1.34 did not validate the sha256 digest format when resolving model paths, accepting short, long or '../'-prefixed digests (path traversal). CVE record CNA MITRE; CVSS 3.1 8.8 is a CISA-ADP score. The 'Probllama' name and the RCE impact come from third-party write-ups referenced by the record and not opened here. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2024-37032"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-VLLM-CVE-2026-22778",
+    "type": "vulnerability",
+    "name": "vLLM multimodal endpoint leaks a heap address in PIL errors, enabling an RCE chain",
+    "kind": "information-disclosure",
+    "package": "vllm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-22778",
+      "GHSA-4r2x-xpjr-7cvv"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">=0.8.3 <0.14.1"
+    ],
+    "patched": [
+      "0.14.1"
+    ],
+    "published": "2026-02-02",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-22778 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "From 0.8.3 to before 0.14.1, sending an invalid image to vLLM's multimodal endpoint returned the PIL error to the client with a heap address, cutting ASLR guessing to about eight tries; the advisory says this can be chained with a heap overflow in the JPEG2000 decoder of OpenCV/FFmpeg for remote code execution. Fixed in 0.14.1. CVE record CNA GitHub_M: CVSS 3.1 9.8, CWE-532. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-22778"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LLAMA-STACK-CVE-2024-50050",
+    "type": "vulnerability",
+    "name": "Meta Llama Stack pickle deserialization over socket communication (ShadowMQ origin)",
+    "kind": "deserialization",
+    "package": "llama-stack",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2024-50050"
+    ],
+    "severity": "medium",
+    "affected": [
+      "before revision 7a8aa775e5a267cf8660d83140011a0b7f91e005"
+    ],
+    "patched": [
+      "revision 7a8aa775 (JSON serialization)"
+    ],
+    "published": "2024-10-23",
+    "confidence": "high",
+    "summary": "Llama Stack used pickle for socket communication, allowing remote code execution; Meta switched it to JSON. Oligo Security reported it in October 2024 and later found the same pickle-over-ZeroMQ pattern copied into other inference servers (ShadowMQ: CVE-2025-30165, CVE-2025-23254, CVE-2025-60455; SGLang fixes incomplete and Microsoft's Sarathi-Serve unpatched per Oligo). CVSS 3.1 6.3 is a CISA-ADP score (CNA Meta gave none). No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2024-50050",
+      "SRC-OLIGO-SHADOWMQ-2025-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-VLLM-CVE-2025-30165",
+    "type": "vulnerability",
+    "name": "vLLM V0 multi-node ZeroMQ SUB socket unpickles received data (ShadowMQ)",
+    "kind": "deserialization",
+    "package": "vllm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2025-30165",
+      "GHSA-9pcc-gvx5-r5wm"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=0.5.2 <=0.8.5.post1"
+    ],
+    "patched": [],
+    "published": "2025-05-06",
+    "confidence": "high",
+    "summary": "In multi-node vLLM deployments on the V0 engine, secondary hosts deserialize data from a ZeroMQ SUB socket with pickle, so a compromised primary, or an attacker who can redirect the traffic (for example by ARP poisoning), can run code on the other hosts. Oligo Security reported it in May 2025; vLLM's fix was making the V1 engine the default. CVSS 3.1 8.0 (adjacent), CWE-502. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-30165",
+      "SRC-OLIGO-SHADOWMQ-2025-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-TENSORRT-LLM-CVE-2025-23254",
+    "type": "vulnerability",
+    "name": "NVIDIA TensorRT-LLM python executor unsafe deserialization (ShadowMQ)",
+    "kind": "deserialization",
+    "package": "tensorrt-llm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2025-23254"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.18.2"
+    ],
+    "patched": [
+      "0.18.2"
+    ],
+    "published": "2025-05-01",
+    "confidence": "high",
+    "summary": "NVIDIA's bulletin says an attacker with local access to the TRTLLM server can trigger a data-validation issue in the python executor leading to code execution, information disclosure and tampering; fixed in 0.18.2. CNA NVIDIA scores CVSS 3.1 8.8 (local vector); Oligo Security, which reported it as part of ShadowMQ (pickle over ZeroMQ, fixed with HMAC validation), says NVD rates it 9.3. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-23254",
+      "SRC-OLIGO-SHADOWMQ-2025-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MAX-SERVE-CVE-2025-60455",
+    "type": "vulnerability",
+    "name": "Modular Max Serve kvcache agent unsafe deserialization (ShadowMQ)",
+    "kind": "deserialization",
+    "package": "modular (Max Serve)",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2025-60455"
+    ],
+    "severity": "high",
+    "affected": [
+      "<25.6 with --experimental-enable-kvcache-agent"
+    ],
+    "patched": [
+      "25.6"
+    ],
+    "published": "2025-11-18",
+    "confidence": "moderate",
+    "summary": "Modular Max Serve before 25.6 deserialized untrusted data when the --experimental-enable-kvcache-agent feature was on, allowing code execution; Oligo Security says the logic was borrowed from vLLM and SGLang and was replaced with msgpack in June 2025. CVE record CNA MITRE; CVSS 3.1 8.4 is a CISA-ADP score. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-60455",
+      "SRC-OLIGO-SHADOWMQ-2025-11"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-TRITON-CVE-2025-23319",
+    "type": "vulnerability",
+    "name": "NVIDIA Triton Inference Server Python backend out-of-bounds write",
+    "kind": "memory-corruption",
+    "package": "Triton Inference Server",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2025-23319"
+    ],
+    "severity": "high",
+    "affected": [
+      "<25.07"
+    ],
+    "patched": [
+      "25.07"
+    ],
+    "published": "2025-08-06",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2025-23319 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "A request to the Python backend can cause an out-of-bounds write, with possible remote code execution, denial of service, tampering or disclosure. CVSS 3.1 8.1 (AC:H), CWE-805. NVIDIA bulletin a_id 5687 (August 2025), fixed in 25.07. Secondary reports describe 23320 + 23319 (+ 23334) as a chain to unauthenticated RCE (Wiz research, not opened here). No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-23319"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-TRITON-CVE-2025-23320",
+    "type": "vulnerability",
+    "name": "NVIDIA Triton Inference Server Python backend shared-memory limit exceeded by large request (information disclosure)",
+    "kind": "information-disclosure",
+    "package": "Triton Inference Server",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2025-23320"
+    ],
+    "severity": "high",
+    "affected": [
+      "<25.07"
+    ],
+    "patched": [
+      "25.07"
+    ],
+    "published": "2025-08-06",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2025-23320 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "A very large request can exceed the Python backend's shared memory limit and disclose information (the error leaks backend shared-memory details used by the chain). CVSS 3.1 7.5, CWE-209. NVIDIA bulletin a_id 5687 (August 2025), fixed in 25.07. Secondary reports describe 23320 + 23319 (+ 23334) as a chain to unauthenticated RCE (Wiz research, not opened here). No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-23320"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-TRITON-CVE-2025-23334",
+    "type": "vulnerability",
+    "name": "NVIDIA Triton Inference Server Python backend out-of-bounds read",
+    "kind": "information-disclosure",
+    "package": "Triton Inference Server",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2025-23334"
+    ],
+    "severity": "medium",
+    "affected": [
+      "<25.07"
+    ],
+    "patched": [
+      "25.07"
+    ],
+    "published": "2025-08-06",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2025-23334 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "A request can cause an out-of-bounds read in the Python backend, disclosing information. CVSS 3.1 5.9, CWE-125. NVIDIA bulletin a_id 5687 (August 2025), fixed in 25.07. Secondary reports describe 23320 + 23319 (+ 23334) as a chain to unauthenticated RCE (Wiz research, not opened here). No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-23334"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CHAINLIT-CVE-2026-22218",
+    "type": "vulnerability",
+    "name": "Chainlit /project/element arbitrary file read (ChainLeak)",
+    "kind": "arbitrary-file-read",
+    "package": "chainlit",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-22218"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2.9.4"
+    ],
+    "patched": [
+      "2.9.4"
+    ],
+    "published": "2026-01-19",
+    "confidence": "high",
+    "summary": "An authenticated client can send a custom Element with a chosen path; the server copies that file into the attacker's session and serves it at /project/file/<chainlitKey>, exposing any file the service can read (for example the process environment with API keys). Zafran Labs, which named the pair ChainLeak, reported on 2025-11-23; fixed in 2.9.4 (2025-12-24). CVE record CNA VulnCheck: CVSS 4.0 7.1, CWE-22. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-22218",
+      "SRC-ZAFRAN-CHAINLEAK-2026-01"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-CHAINLIT-CVE-2026-22219",
+    "type": "vulnerability",
+    "name": "Chainlit SQLAlchemy data layer SSRF through /project/element (ChainLeak)",
+    "kind": "server-side-request-forgery",
+    "package": "chainlit",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-22219"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2.9.4"
+    ],
+    "patched": [
+      "2.9.4"
+    ],
+    "published": "2026-01-19",
+    "confidence": "high",
+    "summary": "With the SQLAlchemy data layer, a user-controlled Element url is fetched server-side and the response stored, so an authenticated client can reach internal services or cloud metadata (IMDSv1 on EC2 per Zafran). Fixed in 2.9.4. CVE record CNA VulnCheck: CVSS 4.0 8.3, CWE-918. No exploitation reported.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-22219",
+      "SRC-ZAFRAN-CHAINLEAK-2026-01"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-OPENCLAW-CVE-2026-25253",
+    "type": "vulnerability",
+    "name": "OpenClaw Control UI trusts gatewayUrl from the query string and sends the gateway token (1-click RCE)",
+    "kind": "credential-exposure",
+    "package": "openclaw",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-25253",
+      "GHSA-g8p2-7wf7-98mq"
+    ],
+    "severity": "high",
+    "affected": [
+      "<2026.1.29"
+    ],
+    "patched": [
+      "2026.1.29"
+    ],
+    "published": "2026-02-01",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2026-25253 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "OpenClaw (formerly clawdbot/Moltbot) before 2026.1.29 took gatewayUrl from the query string and auto-connected over WebSocket, sending the stored token; a crafted link therefore hands the token to an attacker, who can then use the operator scopes to switch off exec approvals, move tool execution from the container to the host and run commands (the researcher's chain, relayed by the press). CVE record CNA MITRE; CVSS 3.1 8.8 (user interaction), CWE-669. The CVE record references the maintainer advisory. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-25253"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-KESTRA-CVE-2026-49869",
+    "type": "vulnerability",
+    "name": "Kestra OSS AuthenticationFilter suffix match bypasses Basic Auth, unauthenticated workflow execution (exploited)",
+    "kind": "authentication-bypass",
+    "package": "kestra",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-49869",
+      "GHSA-5vc5-wxxq-3fjx"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<1.0.45",
+      ">=1.1.0 <1.3.21"
+    ],
+    "patched": [
+      "1.0.45",
+      "1.3.21"
+    ],
+    "published": "2026-06-26",
+    "confidence": "high",
+    "summary": "Kestra OSS whitelisted its public configuration endpoint with request.getPath().endsWith('/configs'), so any API path ending in 'configs' skipped authentication; with script plugins enabled by default an unauthenticated attacker can create and run workflows, which is code execution as root in the worker container. Fixed in 1.0.45 and 1.3.21. CVE record CNA GitHub_M (2026-06-26): CVSS 3.1 10.0, CWE-78/184/287/918. CISA added it to KEV on 2026-09-02 (due 2026-09-05, forensic triage required). Microsoft assesses with high confidence that it was the initial access in a Kestra compromise that ran XMRig and harvested container secrets (INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08); Microsoft gives no date, and the 'late June 2026' in press coverage is not in its text. Kestra is a general orchestration platform; it is here as an AI workload target.",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2026-49869",
+      "SRC-CISA-KEV-CATALOG",
+      "SRC-MSFT-AI-WORKLOADS-TARGET-2026-08"
+    ],
+    "kev_added": "2026-09-02",
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-PYTORCH-CVE-2025-32434",
+    "type": "vulnerability",
+    "name": "PyTorch torch.load with weights_only=True still allows remote code execution",
+    "kind": "deserialization",
+    "package": "torch",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2025-32434",
+      "GHSA-53q9-r3pm-6pq6"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<=2.5.1"
+    ],
+    "patched": [
+      "2.6.0"
+    ],
+    "published": "2025-04-18",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-CVEORG-CVE-2025-32434 is the vendor's or maintainer's own advisory (role security-advisory).",
+    "summary": "Loading a model with torch.load(weights_only=True), the mode recommended as safe, could still execute code in PyTorch 2.5.1 and earlier; fixed in 2.6.0. CVE record CNA GitHub_M (2025-04-18): CVSS 4.0 9.3, CWE-502. Relevant to anyone loading third-party model checkpoints. No exploitation reported. Not in the CISA KEV catalog (version 2026.12.18).",
+    "source_ids": [
+      "SRC-CVEORG-CVE-2025-32434"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-LITELLM-MALWARE-1-107-0",
+    "type": "vulnerability",
+    "name": "Malicious LiteLLM PyPI and container release 1.107.0",
+    "kind": "malicious-package",
+    "package": "litellm",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "MAL-2026-2144"
+    ],
+    "severity": "malware",
+    "affected": [
+      "1.107.0"
+    ],
+    "patched": [],
+    "published": "2026-10-21",
+    "confidence": "high",
+    "confidence_basis": "Maintainer's own incident disclosure (SRC-LITELLM-INCIDENT-2026-10, role incident-disclosure) corroborated by the OSV malicious-package record from a separate publisher.",
+    "summary": "All seven wheels of litellm 1.107.0 on PyPI (live on 2026-10-21 from 11:39 UTC until removal at about 13:23 UTC) and the v1.107.0, latest, main-latest and main-stable container tags (about 11:46 to 14:20 UTC) carried a compiled credential stealer and a remote-code loader that are not in the upstream source tag; startup files installed at the site-packages root run the payload at every Python interpreter start, without importing litellm. The stealer targets cloud, Kubernetes, CI, registry and SSH secrets and AI developer tool configurations. The maintainers say to pin 1.106.2 and treat any host that installed 1.107.0 as compromised; the enterprise private registry was not affected. This is a separate event from the March 2026 releases 1.82.7 and 1.82.8 (VULN-LITELLM-MALWARE-2026). The OSV record's identifier MAL-2026-2144 is also listed on VULN-LITELLM-MALWARE-2026 in this repository; the OSV record read on 2026-12-22 describes 1.107.0, so the lead should check which record the identifier belongs to.",
+    "source_ids": [
+      "SRC-LITELLM-INCIDENT-2026-10",
+      "SRC-LITELLM-ATTACK-CHAIN-2026-10",
+      "SRC-OSV-MAL-2026-2144"
     ],
     "ai_relation": "ai-software"
   }

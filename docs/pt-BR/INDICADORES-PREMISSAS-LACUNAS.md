@@ -507,7 +507,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-311 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 306; região não informada: 215. Com região no Brasil: 20; no foco Brasil e América Latina: 33.
+352 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 347; região não informada: 252. Com região no Brasil: 20; no foco Brasil e América Latina: 34.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -525,7 +525,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 
 | Região | Registros |
 | --- | --- |
-| não informado | 229 |
+| não informado | 266 |
 | GLOBAL | 30 |
 | BR | 20 |
 | US | 16 |
@@ -533,28 +533,28 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | IN | 7 |
 | LATAM | 7 |
 | AFRICA | 5 |
-| AR | 4 |
+| AR | 5 |
+| CN | 5 |
 | EUROPE | 4 |
 | FR | 4 |
 | MX | 4 |
 | AU | 3 |
-| CN | 3 |
 | GB | 3 |
+| IR | 3 |
 | KR | 3 |
 | MY | 3 |
+| TW | 3 |
 | AM | 2 |
 | DE | 2 |
 | EC | 2 |
 | ES | 2 |
 | HK | 2 |
-| IR | 2 |
 | KE | 2 |
 | MD | 2 |
 | MIDDLE-EAST | 2 |
 | SOUTH-AMERICA | 2 |
 | SOUTHEAST-ASIA | 2 |
 | TH | 2 |
-| TW | 2 |
 | WEST-AFRICA | 2 |
 | AO | 1 |
 | ASIA-PACIFIC | 1 |
@@ -576,6 +576,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | PY | 1 |
 | SE | 1 |
 | SG | 1 |
+| SY | 1 |
 | SZ | 1 |
 | UA | 1 |
 | ZA | 1 |
@@ -587,16 +588,19 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attribution_history.py` a partir do histórico git de `data/actors.json` e das entradas de `docs/INTELLIGENCE-CHANGELOG.md`.
 
 <!-- BEGIN cti:attribution -->
-308 entradas para 77 atores: 4 mudanças de valor, 7 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
+368 entradas para 91 atores: 7 mudanças de valor, 7 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
 
 **Mudanças de valor.**
 
 | Ator | Data | Campo | De | Para | Motivo | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
+| `ACTOR-APT28` | 2026-12-21 | aliases | FROZENLAKE | FROZENLAKE, Forest Blizzard, STRONTIUM, Fancy Bear | alteração ainda sem commit | — |
 | `ACTOR-APT42` | 2026-11-10 | aliases | — | CALANQUE ION | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
-| `ACTOR-GTG-23003` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | alteração ainda sem commit | — |
-| `ACTOR-O-UNC-103` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | alteração ainda sem commit | — |
+| `ACTOR-GTG-23003` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
+| `ACTOR-KIMSUKY` | 2026-12-21 | aliases | — | Emerald Sleet, THALLIUM, Velvet Chollima | alteração ainda sem commit | — |
+| `ACTOR-O-UNC-103` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
 | `ACTOR-TEAMPCP` | 2026-11-10 | aliases | — | UNC6780 | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
+| `ACTOR-UNC1069` | 2026-12-21 | aliases | MASAN | MASAN, MIDNIGHT NEPTUNE | alteração ainda sem commit | — |
 
 **Notas do changelog.**
 

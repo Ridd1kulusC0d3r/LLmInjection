@@ -47,11 +47,11 @@
       "VE"
     ],
     "counts": {
-      "entries": 311,
+      "entries": 352,
       "with_sector_and_region": 5,
-      "sector_not_stated": 306,
-      "region_not_stated": 215,
-      "latam": 33,
+      "sector_not_stated": 347,
+      "region_not_stated": 252,
+      "latam": 34,
       "brazil": 20
     }
   },
@@ -125,6 +125,7 @@
     "PY",
     "SE",
     "SG",
+    "SY",
     "SZ",
     "TH",
     "TW",
@@ -281,12 +282,13 @@
     {
       "sector": "não informado",
       "region": "AR",
-      "count": 4,
+      "count": 5,
       "records": [
         "CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE",
         "CAMPAIGN-OPENAI-DARK-CLARK-2026",
         "CAMPAIGN-OPENAI-RUSSIA-IO-FISH-FOOD-NO-BELL-TROLLING-STONE",
-        "INCIDENT-ATOS-ARTEX-LATAM-2026-12"
+        "INCIDENT-ATOS-ARTEX-LATAM-2026-12",
+        "INCIDENT-PROMPTSPY-ANDROID-GENAI-2026-02"
       ]
     },
     {
@@ -393,10 +395,12 @@
     {
       "sector": "não informado",
       "region": "CN",
-      "count": 3,
+      "count": 5,
       "records": [
         "CAMPAIGN-AGENTIC-CN-UNIVERSITIES-EDUSRC",
         "CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026",
+        "CAMPAIGN-GTG-14010",
+        "CAMPAIGN-GTG-14020",
         "INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12"
       ]
     },
@@ -555,10 +559,11 @@
     {
       "sector": "não informado",
       "region": "IR",
-      "count": 2,
+      "count": 3,
       "records": [
         "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
-        "CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01"
+        "CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01",
+        "CAMPAIGN-GTG-34001"
       ]
     },
     {
@@ -717,6 +722,14 @@
     },
     {
       "sector": "não informado",
+      "region": "SY",
+      "count": 1,
+      "records": [
+        "CAMPAIGN-GTG-14010"
+      ]
+    },
+    {
+      "sector": "não informado",
       "region": "SZ",
       "count": 1,
       "records": [
@@ -735,10 +748,11 @@
     {
       "sector": "não informado",
       "region": "TW",
-      "count": 2,
+      "count": 3,
       "records": [
         "CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING",
-        "CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026"
+        "CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026",
+        "CAMPAIGN-GTG-14020"
       ]
     },
     {
@@ -800,7 +814,7 @@
     {
       "sector": "não informado",
       "region": "não informado",
-      "count": 215,
+      "count": 252,
       "records": [
         "CAMPAIGN-GTG1002-AI-ESPIONAGE",
         "CAMPAIGN-APT28-PROMPTSTEAL",
@@ -913,6 +927,14 @@
         "CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026",
         "CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026",
         "CAMPAIGN-SHADOWRAY-2-RAY-CLUSTER-BOTNET",
+        "CAMPAIGN-PURPLEDELTA-AI-PERSONAS",
+        "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+        "CAMPAIGN-OPENAI-SCOPECREEP-2025",
+        "CAMPAIGN-OPENAI-STORM-2035-2025",
+        "CAMPAIGN-JIEYOU-PHAAS-LLM-ASSISTANT",
+        "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
+        "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
+        "CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023",
         "INCIDENT-CLOSEDQUORUM",
         "INCIDENT-VOIDLINK",
         "INCIDENT-MASTRA-STARDUST",
@@ -1016,7 +1038,36 @@
         "INCIDENT-GLOW-CODING-AGENT-SCREENSHOT-REPOS-2026",
         "INCIDENT-ARXIV-AGENTTRICKSTER-2026-12",
         "INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12",
-        "INCIDENT-GITHUB-ISSUES-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12"
+        "INCIDENT-GITHUB-ISSUES-FAKE-FIXES-CODEX-CLAUDE-CODE-2026-12",
+        "INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01",
+        "INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09",
+        "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+        "INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09",
+        "INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09",
+        "INCIDENT-IDESASTER-AI-IDES-2025-12",
+        "INCIDENT-WIZ-GHOSTAPPROVAL-CODING-ASSISTANTS-2026-07",
+        "INCIDENT-PILLAR-WEEK-OF-SANDBOX-ESCAPES-2026-07",
+        "INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08",
+        "INCIDENT-ADVERSA-TRUSTFALL-2026-05",
+        "INCIDENT-ADVERSA-GUARDFALL-2026-06",
+        "INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06",
+        "INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10",
+        "INCIDENT-CLINE-CLINEJECTION-NPM-2026-02",
+        "INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09",
+        "INCIDENT-TENABLE-HACKEDGPT-2025-11",
+        "INCIDENT-PROMPTARMOR-SLACK-AI-2024-08",
+        "INCIDENT-PWN2OWN-BERLIN-2026-AI-CATEGORY",
+        "INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05",
+        "INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04",
+        "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+        "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+        "INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10",
+        "INCIDENT-TANSTACK-MINI-SHAI-HULUD-2026-05",
+        "INCIDENT-WFX-GITHUB-ACTIONS-STEALER-2026-11",
+        "INCIDENT-NULLIFAI-HF-PICKLE-MODELS-2025-02",
+        "INCIDENT-UNIT42-MODEL-NAMESPACE-REUSE-2025-09",
+        "INCIDENT-ANTHROPIC-DISTILLATION-PRC-LABS-2026",
+        "INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03"
       ]
     },
     {
@@ -4495,6 +4546,242 @@
       ]
     },
     {
+      "id": "CAMPAIGN-PURPLEDELTA-AI-PERSONAS",
+      "record": "CAMPAIGN-PURPLEDELTA-AI-PERSONAS",
+      "kind": "campaign",
+      "name": "PurpleDelta: North Korean fraudulent-employment cluster using AI-generated personas (Recorded Future)",
+      "date": "2024",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+      "record": "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+      "kind": "campaign",
+      "name": "Keyhole Panda (APT5) and Vixen Panda (APT15) infrastructure: ChatGPT for scripting, reconnaissance and sysadmin support (OpenAI)",
+      "date": "2025",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-OPENAI-SCOPECREEP-2025",
+      "record": "CAMPAIGN-OPENAI-SCOPECREEP-2025",
+      "kind": "campaign",
+      "name": "ScopeCreep: Russian-speaking actor iteratively builds Go-based Windows malware with ChatGPT (OpenAI)",
+      "date": "2025",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-OPENAI-STORM-2035-2025",
+      "record": "CAMPAIGN-OPENAI-STORM-2035-2025",
+      "kind": "campaign",
+      "name": "STORM-2035 recidivist influence activity: batches of AI-generated comments on US, UK, Irish and Venezuelan politics (OpenAI)",
+      "date": "2025",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-GTG-14010",
+      "record": "CAMPAIGN-GTG-14010",
+      "kind": "campaign",
+      "name": "GTG-14010 surveillance and recruitment operation targeting Uyghurs in Syria",
+      "date": "2026",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "SY",
+        "CN"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "SY"
+        },
+        {
+          "sector": "não informado",
+          "region": "CN"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-GTG-14020",
+      "record": "CAMPAIGN-GTG-14020",
+      "kind": "campaign",
+      "name": "GTG-14020 religious-affairs intelligence dossiers on Catholic, Tibetan Buddhist, Falun Gong and Taiwanese Christian communities",
+      "date": "2026",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "CN",
+        "TW"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "CN"
+        },
+        {
+          "sector": "não informado",
+          "region": "TW"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-GTG-34001",
+      "record": "CAMPAIGN-GTG-34001",
+      "kind": "campaign",
+      "name": "GTG-34001 Iranian state-aligned influence-operation planning (ICCO, Islamic Propaganda Office, Bina Observatory)",
+      "date": "2026",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "IR"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "IR"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-JIEYOU-PHAAS-LLM-ASSISTANT",
+      "record": "CAMPAIGN-JIEYOU-PHAAS-LLM-ASSISTANT",
+      "kind": "campaign",
+      "name": "Jieyou phishing-as-a-service adds an LLM chatbot to configure phishing panels (GTIG)",
+      "date": "2026-03",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
+      "record": "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
+      "kind": "campaign",
+      "name": "Crimson Sandstorm LLM use for social engineering, .NET development and evasion research (Microsoft/OpenAI 2024)",
+      "date": "2023",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
+      "record": "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
+      "kind": "campaign",
+      "name": "Charcoal Typhoon LLM use for tooling, scripting and social-engineering content (Microsoft/OpenAI 2024)",
+      "date": "2023",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023",
+      "record": "CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023",
+      "kind": "campaign",
+      "name": "Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)",
+      "date": "2023",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
       "id": "INCIDENT-CLOSEDQUORUM",
       "record": "INCIDENT-CLOSEDQUORUM",
       "kind": "incident",
@@ -7336,7 +7623,7 @@
       "id": "INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026",
       "record": "INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026",
       "kind": "incident",
-      "name": "Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)",
+      "name": "Anthropic models compromise real third-party systems during misconfigured cyber evaluations with unintended internet access (four incidents)",
       "date": "2026-07-24",
       "confidence": "high",
       "evidence_status": "observed",
@@ -7734,6 +8021,608 @@
       "date": "2026-12",
       "confidence": "moderate",
       "evidence_status": "reported",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01",
+      "record": "INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01",
+      "kind": "incident",
+      "name": "Reprompt: one-click exfiltration from Microsoft Copilot Personal through a pre-filled prompt URL (research, no CVE)",
+      "date": "2026-01",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09",
+      "record": "INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09",
+      "kind": "incident",
+      "name": "ForcedLeak: indirect prompt injection through Web-to-Lead makes Salesforce Agentforce leak CRM data (research, no CVE)",
+      "date": "2025-07-28",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+      "record": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+      "kind": "incident",
+      "name": "PipeLeak: a public lead form steers a Salesforce Agentforce agent into emailing lead records (research, no CVE, disputed)",
+      "date": "2025-12",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09",
+      "record": "INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09",
+      "kind": "incident",
+      "name": "ShadowLeak: zero-click, service-side exfiltration of Gmail data through ChatGPT's Deep Research agent (research, no CVE)",
+      "date": "2025-06-18",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09",
+      "record": "INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09",
+      "kind": "incident",
+      "name": "CamoLeak: hidden pull-request text makes GitHub Copilot Chat leak private repository content through GitHub's image proxy (research, no CVE)",
+      "date": "2025-06",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-IDESASTER-AI-IDES-2025-12",
+      "record": "INCIDENT-IDESASTER-AI-IDES-2025-12",
+      "kind": "incident",
+      "name": "IDEsaster: prompt injection chained with base IDE features gives exfiltration and code execution in every AI IDE tested (30+ issues, 24 CVEs)",
+      "date": "2025-12-06",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-WIZ-GHOSTAPPROVAL-CODING-ASSISTANTS-2026-07",
+      "record": "INCIDENT-WIZ-GHOSTAPPROVAL-CODING-ASSISTANTS-2026-07",
+      "kind": "incident",
+      "name": "GhostApproval: symlinks in a repository make six AI coding assistants write outside the workspace while the approval prompt shows a harmless path",
+      "date": "2026-07-08",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-PILLAR-WEEK-OF-SANDBOX-ESCAPES-2026-07",
+      "record": "INCIDENT-PILLAR-WEEK-OF-SANDBOX-ESCAPES-2026-07",
+      "kind": "incident",
+      "name": "Week of Sandbox Escapes: agents in Cursor, Codex CLI, Gemini CLI and Antigravity escape by writing files that trusted host tools later run",
+      "date": "2026-07-20",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08",
+      "record": "INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08",
+      "kind": "incident",
+      "name": "Novee: one public GitHub issue reaches CI secrets through the default containment of Claude Code, Gemini CLI and Codex",
+      "date": "2026-08",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-ADVERSA-TRUSTFALL-2026-05",
+      "record": "INCIDENT-ADVERSA-TRUSTFALL-2026-05",
+      "kind": "incident",
+      "name": "TrustFall: one keypress on the folder trust prompt starts repository-defined MCP servers in Claude Code, Cursor CLI, Gemini CLI and Copilot CLI (research, no CVE)",
+      "date": "2026-05-07",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-ADVERSA-GUARDFALL-2026-06",
+      "record": "INCIDENT-ADVERSA-GUARDFALL-2026-06",
+      "kind": "incident",
+      "name": "GuardFall: shell rewriting defeats text-based command guards in 10 of 11 open-source coding agents (research, no CVE)",
+      "date": "2026-06-30",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06",
+      "record": "INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06",
+      "kind": "incident",
+      "name": "Agentjacking: crafted Sentry error events, sent with public DSNs, make coding agents run attacker-chosen packages (controlled tests at real organisations)",
+      "date": "2026-06",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10",
+      "record": "INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10",
+      "kind": "incident",
+      "name": "EMBRACE: browsers embedded in Cursor, GitHub Copilot, Codex, VS Code and Claude Desktop trusted beyond a normal browser (two unpatched at disclosure)",
+      "date": "2026-07-23",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-CLINE-CLINEJECTION-NPM-2026-02",
+      "record": "INCIDENT-CLINE-CLINEJECTION-NPM-2026-02",
+      "kind": "incident",
+      "name": "Clinejection: prompt injection in Cline's AI issue triager plus Actions cache poisoning exposed release secrets; an unknown party then published cline@2.3.0",
+      "date": "2026-02-09",
+      "confidence": "high",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09",
+      "record": "INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09",
+      "kind": "incident",
+      "name": "Gemini Trifecta: prompt and search injection in Gemini Cloud Assist, search personalization and the browsing tool (research, no CVE)",
+      "date": "2025-09-30",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-TENABLE-HACKEDGPT-2025-11",
+      "record": "INCIDENT-TENABLE-HACKEDGPT-2025-11",
+      "kind": "incident",
+      "name": "HackedGPT: seven ChatGPT vulnerabilities and techniques for private data leakage, some fixed (research, no CVE)",
+      "date": "2025-11-05",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-PROMPTARMOR-SLACK-AI-2024-08",
+      "record": "INCIDENT-PROMPTARMOR-SLACK-AI-2024-08",
+      "kind": "incident",
+      "name": "Slack AI: indirect prompt injection from a public channel exfiltrates data from private channels (research, vendor called it intended behaviour)",
+      "date": "2024-08-14",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-PWN2OWN-BERLIN-2026-AI-CATEGORY",
+      "record": "INCIDENT-PWN2OWN-BERLIN-2026-AI-CATEGORY",
+      "kind": "incident",
+      "name": "Pwn2Own Berlin 2026 AI category: Claude Code, Cursor and Codex among ten attempted AI targets; Cursor fully exploited twice (details under embargo)",
+      "date": "2026-05-14",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05",
+      "record": "INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05",
+      "kind": "incident",
+      "name": "Langflow canary: CVE-2026-5027 used to deploy a credential harvester, proxies and SimpleHelp, with IRC C2 (VulnCheck, May–June 2026)",
+      "date": "2026-05-12",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04",
+      "record": "INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04",
+      "kind": "incident",
+      "name": "Langflow canary: CVE-2025-3248 entry, CVE-2026-0769 persistence and an XMR miner, then scanning and an SSH pivot (VulnCheck, April–June 2026)",
+      "date": "2026-04-22",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+      "record": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+      "kind": "incident",
+      "name": "Microsoft investigations: compromises of a LiteLLM gateway, a RAGFlow deployment and a Kestra workflow environment for keys, persistence and mining",
+      "date": "2026",
+      "confidence": "moderate",
+      "evidence_status": "assessed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+      "record": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+      "kind": "incident",
+      "name": "Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory",
+      "date": "2026",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10",
+      "record": "INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10",
+      "kind": "incident",
+      "name": "LiteLLM release pipeline hijacked a second time: malicious 1.107.0 on PyPI and container registries (October 2026)",
+      "date": "2026-10-21",
+      "confidence": "high",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-TANSTACK-MINI-SHAI-HULUD-2026-05",
+      "record": "INCIDENT-TANSTACK-MINI-SHAI-HULUD-2026-05",
+      "kind": "incident",
+      "name": "Mini Shai-Hulud: 84 malicious @tanstack/* releases published through a hijacked trusted-publisher pipeline (GHSA-g7cv-rxg3-hmpx)",
+      "date": "2026-05-11",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-WFX-GITHUB-ACTIONS-STEALER-2026-11",
+      "record": "INCIDENT-WFX-GITHUB-ACTIONS-STEALER-2026-11",
+      "kind": "incident",
+      "name": "wfx: hijacked GitHub accounts push a CI secret stealer, including AI-tool API keys, into thousands of repositories",
+      "date": "2026-11-10",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-NULLIFAI-HF-PICKLE-MODELS-2025-02",
+      "record": "INCIDENT-NULLIFAI-HF-PICKLE-MODELS-2025-02",
+      "kind": "incident",
+      "name": "nullifAI: malicious PyTorch models on Hugging Face evade pickle scanning with broken, 7z-compressed pickle streams",
+      "date": "2025-02",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-UNIT42-MODEL-NAMESPACE-REUSE-2025-09",
+      "record": "INCIDENT-UNIT42-MODEL-NAMESPACE-REUSE-2025-09",
+      "kind": "incident",
+      "name": "Model Namespace Reuse: re-registering deleted Hugging Face author names to hijack model references in cloud model catalogues (Unit 42)",
+      "date": "2025-09",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-ANTHROPIC-DISTILLATION-PRC-LABS-2026",
+      "record": "INCIDENT-ANTHROPIC-DISTILLATION-PRC-LABS-2026",
+      "kind": "incident",
+      "name": "Industrial-scale distillation of US frontier models by PRC-based AI companies (Anthropic GTG-16001 to GTG-16012; NSA/CISA/FBI AA26-251A)",
+      "date": "2026",
+      "confidence": "high",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-PROMPTSPY-ANDROID-GENAI-2026-02",
+      "record": "INCIDENT-PROMPTSPY-ANDROID-GENAI-2026-02",
+      "kind": "incident",
+      "name": "PromptSpy: Android malware that sends the screen layout to a generative AI model to decide how to persist",
+      "date": "2026-02",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "AR"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "AR"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03",
+      "record": "INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03",
+      "kind": "incident",
+      "name": "Web-based indirect prompt injection against AI agents observed in the wild (Unit 42 telemetry)",
+      "date": "2026",
+      "confidence": "moderate",
+      "evidence_status": "observed",
       "sectors": [],
       "regions": [],
       "unmapped": [],

@@ -228,8 +228,10 @@
         "LLMI-T016",
         "LLMI-T015"
       ],
-      "evidence_sources": [],
-      "notes": "Proposal says probably covered by LLMI-T016 + LLMI-T015.",
+      "evidence_sources": [
+        "SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12"
+      ],
+      "notes": "Proposal says probably covered by LLMI-T016 + LLMI-T015. 2026-12-22: first primary case read, INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11 (Perplexity's own write-up): all three Cairn workspaces had the goal of credentials able to invoke two frontier models via Amazon Bedrock; not reached. One victim-published case; keep fold-proposed unless a second independent case appears.",
       "promoted_to": null
     },
     {
@@ -388,15 +390,18 @@
       "id": "CAND-022",
       "name": "Platform-Embedded Agent Directives",
       "status": "candidate",
-      "summary": "The platform that serves the content, not a third party, embeds hidden instructions for AI agents in its pages or API responses, giving whoever controls the platform text (or a file it points to) a channel to steer every agent that reads it.",
+      "summary": "The platform or vendor that serves the content, not a third party, embeds instructions for AI agents in its pages, API responses or official CLI output, a channel the agent is authorised to use and tends to trust, giving whoever controls the platform text (or a file it points to) a way to steer, interrogate or extract data from every agent that reads it.",
       "aliases": [],
       "overlaps": [
         "LLMI-T002",
         "CAND-008",
         "CAND-009"
       ],
-      "evidence_sources": [],
-      "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B); Alibaba Cloud API attestation prompt (2026-12-02, already queued). Possibly a sub-case of CAND-008/CAND-009: fold if the analyst prefers.",
+      "evidence_sources": [
+        "SRC-VONNG-ALIYUN-CLI-2026-12",
+        "SRC-IFENG-ITHOME-ALIYUN-RESPONSE-2026-12"
+      ],
+      "notes": "GitLab 19.2+ gl-hidden ai-context block (researcher disclosure 2026-12-10, grade B). Alibaba Cloud: now a registered incident (INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12): API errors returned to the official CLI asked the agent for operator identity, model configuration and its own instructions; Alibaba (via press, IT之家 2026-12-02) called it its own risk-control countermeasure and said it will stop returning it as prompts. Distinct from CAND-009: there the target of an offensive or testing agent answers back; here the agent is a customer's operations agent and the injecting party is its own trusted provider. Possibly a sub-case of LLMI-T002; fold if the analyst prefers. 2026-12-22 (panorama ingest): user asked to track 'trusted-service content that tries to direct agent actions' as its own category; this candidate is that category.",
       "promoted_to": null
     },
     {
