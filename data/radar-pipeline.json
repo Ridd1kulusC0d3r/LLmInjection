@@ -1,16 +1,16 @@
 {
  "meta": {
   "title": "LLMInjection · Radar explicado",
-  "generated_at": "2026-12-23T12:00:00Z",
-  "radar_generated_at": "2026-12-22T16:56:30Z",
+  "generated_at": "2026-12-23T16:44:38Z",
+  "radar_generated_at": "2026-12-23T16:43:01Z",
   "min_score": 45,
   "limit": 40,
   "catalog_as_of": "2026-12-23",
   "counts": {
-   "approved": 24,
-   "hold": 16,
+   "approved": 26,
+   "hold": 15,
    "rejected": 0,
-   "explained": 24,
+   "explained": 26,
    "in_radar": 40
   },
   "policy": "Pistas do radar avaliadas e explicadas por três agentes determinísticos. Aprovado quer dizer apto a ser explicado e publicado como pista contextualizada, não promovido a registro. A fonte primária não foi lida por humano."
@@ -6531,7 +6531,7 @@
      ]
     }
    },
-   "in_radar": true
+   "in_radar": false
   },
   {
    "case_id": "RDX-8F4D751C38C6D3",
@@ -11453,6 +11453,1061 @@
    "in_radar": true
   },
   {
+   "case_id": "RDX-86F6894541E58D",
+   "lead_id": "RDR-86F6894541E58D",
+   "fingerprint": "571c699bc7758d88",
+   "title": "Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents",
+   "url": "https://arxiv.org/abs/2612.36512",
+   "canonical_url": "https://arxiv.org/abs/2612.36512",
+   "published": "2026-12-23T05:00:00Z",
+   "first_seen": "2026-12-23T16:43:01Z",
+   "collected_at": "2026-12-23T16:44:38Z",
+   "radar_score": 58,
+   "source_grade": "B",
+   "feed_category": "paper",
+   "kind": "paper",
+   "sources": [
+    {
+     "feed_id": "RADAR-ARXIV-CSCR-RSS",
+     "name": "arXiv cs.CR (lista diária)",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.36512"
+    },
+    {
+     "feed_id": "RADAR-ARXIV-API",
+     "name": "arXiv API: cs.CR e cs.AI com termos de segurança de LLM",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.36512v1"
+    }
+   ],
+   "publishers": [
+    "arXiv"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agents-mcp",
+    "prompt-injection"
+   ],
+   "matched_terms": [
+    "large language model",
+    "llm",
+    "prompt injection"
+   ],
+   "summary": "arXiv:2612.36512v1 Announce Type: new Abstract: Tool-using large language model (LLM) agents are vulnerable to indirect prompt injection: an adversarial instruction hidden in a tool observation. We study defended cases where the bare injection fails but a fluent, optimization-based adversarial suffix induces an attacker-chosen tool call while evading a standard perplexity filter. We ask whether predictive entropy provides a pre-action screen that complements perplexity, without fitting detector…",
+   "cited_links": [],
+   "catalog_matches": [
+    {
+     "id": "FCAT-AGENTXPLOIT-2025",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AGENTXPLOIT-2026-PAPER",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AUTOREDTEAMER",
+     "status": "corrected",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": []
+    }
+   ],
+   "known": {},
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agents-mcp, prompt-injection; termos: large language model, llm, prompt injection"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: arXiv, arXiv"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única (2 feeds do mesmo publicador)"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "resultado de pesquisa ou avaliação controlada: vale para o experimento descrito"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-23, coletado 2026-12-23"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E9",
+      "label": "Ressalvas do catálogo",
+      "result": "warn",
+      "detail": "Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: B"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T002, LLMI-T008"
+     }
+    ],
+    "evidence_class": "benchmark-or-lab",
+    "evidence_status": "demonstrated",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "B",
+     "credibility": 4,
+     "code": "B4",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-23T16:44:38Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T002",
+      "name": "Indirect Prompt Injection",
+      "relation": "related (automatic)",
+      "why": "termos: indirect prompt injection, prompt injection; tags do radar: prompt-injection",
+      "frameworks": [
+       {
+        "framework": "OWASP LLM Top 10 2026",
+        "id": "LLM01:2026",
+        "name": "Prompt Injection",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+       },
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0051.001",
+        "name": "LLM Prompt Injection: Indirect",
+        "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+       }
+      ]
+     },
+     {
+      "id": "LLMI-T008",
+      "name": "Agent Tool Misuse",
+      "relation": "related (automatic)",
+      "why": "termos: tool call; tags do radar: agents-mcp",
+      "frameworks": [
+       {
+        "framework": "OWASP Agentic Top 10 2026",
+        "id": "ASI02:2026",
+        "name": "Tool Misuse and Exploitation",
+        "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+       },
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0053",
+        "name": "AI Agent Tool Invocation",
+        "url": "https://atlas.mitre.org/techniques/AML.T0053"
+       }
+      ]
+     }
+    ],
+    "detections": [
+     "DET-AI-061",
+     "DET-AI-070",
+     "DET-AI-056",
+     "DET-AI-063",
+     "DET-AI-064",
+     "DET-AI-067"
+    ],
+    "records": [
+     "INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026",
+     "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+     "INCIDENT-ATLAS-CS0055",
+     "INCIDENT-ATLAS-CS0046"
+    ],
+    "controls": [
+     "CTRL-CONTEXTUAL-AUTHZ",
+     "CTRL-DATAFLOW-TAINT",
+     "CTRL-EGRESS-POLICY",
+     "CTRL-HUMAN-CHECKPOINT"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-GARAK",
+      "name": "Garak (NVIDIA)",
+      "url": "https://github.com/NVIDIA/garak",
+      "category": "red-team-eval"
+     },
+     {
+      "id": "FCAT-PYRIT",
+      "name": "PyRIT (Microsoft)",
+      "url": "https://github.com/microsoft/PyRIT",
+      "category": "red-team-eval"
+     },
+     {
+      "id": "FCAT-PROMPTFOO",
+      "name": "Promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "category": "red-team-eval"
+     },
+     {
+      "id": "FCAT-AGENTDOJO",
+      "name": "AgentDojo",
+      "url": "https://github.com/ethz-spylab/agentdojo",
+      "category": "benchmark-dataset"
+     },
+     {
+      "id": "FCAT-CAMEL",
+      "name": "CaMeL (Google Research)",
+      "url": "https://github.com/google-research/camel-prompt-injection",
+      "category": "mcp-agent-defense"
+     }
+    ],
+    "detection_gaps": [],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “arXiv:2612.36512v1 Announce Type: new Abstract: Tool-using large language model (LLM) agents are vulnerable to indirect prompt injection: an adversarial instruction hidden in a tool observation. We study defended cases where the bare injection fails but a fluent, optimization-based adversarial suffix induces an attacker-chosen tool call while evading a standard perplexity filter. We ask whether predictive entropy provides a pre-action screen that complements perplexity, without fitting detector…”",
+       "Publicado em 2026-12-23 por arXiv; coletado pelo radar em 2026-12-23."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty B4 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “demonstrated”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única (2 feeds do mesmo publicador)",
+       "Tipo de evidência: resultado de pesquisa ou avaliação controlada: vale para o experimento descrito",
+       "Ressalvas do catálogo: Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T002 Indirect Prompt Injection (termos: indirect prompt injection, prompt injection; tags do radar: prompt-injection): OWASP LLM Top 10 2026 LLM01:2026, MITRE ATLAS AML.T0051.001",
+       "LLMI-T008 Agent Tool Misuse (termos: tool call; tags do radar: agents-mcp): OWASP Agentic Top 10 2026 ASI02:2026, MITRE ATLAS AML.T0053"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026 (AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots); INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04 (PipeLeak: a public lead form steers a Salesforce Agentforce agent into emailing lead records (research, no CVE, disputed)); INCIDENT-ATLAS-CS0055 (AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)); INCIDENT-ATLAS-CS0046 (Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046))",
+       "Detecções que cobrem essas técnicas: DET-AI-061 MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address (N2); DET-AI-070 Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents (N2); DET-AI-056 Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint (N2); DET-AI-063 Target Response Solicits AI Agent Identity, Prompt or Config (N2); DET-AI-064 AI Agent Sends Its Own Configuration or Host Identity to a Target (N2); DET-AI-067 Coding Agent Adds a Git Remote or Pushes All Refs to a Non-Approved Host (N2)",
+       "Controles que mitigam: CTRL-CONTEXTUAL-AUTHZ Contextual Tool Authorization; CTRL-DATAFLOW-TAINT Data-Flow Provenance and Taint Policy; CTRL-EGRESS-POLICY AI Egress Policy; CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actions"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "Garak (NVIDIA) (https://github.com/NVIDIA/garak)",
+       "PyRIT (Microsoft) (https://github.com/microsoft/PyRIT)",
+       "Promptfoo (https://github.com/promptfoo/promptfoo)",
+       "AgentDojo (https://github.com/ethz-spylab/agentdojo)",
+       "CaMeL (Google Research) (https://github.com/google-research/camel-prompt-injection)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-86F6894541E58D",
+       "label": "Entropy Signatures of Adversarial Suffixes for Indirect Prom",
+       "group": "lead",
+       "url": "https://arxiv.org/abs/2612.36512"
+      },
+      {
+       "id": "PUB:arXiv",
+       "label": "arXiv (B)",
+       "group": "source",
+       "url": "https://arxiv.org/abs/2612.36512"
+      },
+      {
+       "id": "LLMI-T002",
+       "label": "LLMI-T002 Indirect Prompt Injection",
+       "group": "technique"
+      },
+      {
+       "id": "FW:LLM01:2026",
+       "label": "OWASP LLM Top 10 LLM01:2026",
+       "group": "framework",
+       "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+      },
+      {
+       "id": "FW:AML.T0051.001",
+       "label": "MITRE ATLAS AML.T0051.001",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+      },
+      {
+       "id": "LLMI-T008",
+       "label": "LLMI-T008 Agent Tool Misuse",
+       "group": "technique"
+      },
+      {
+       "id": "FW:ASI02:2026",
+       "label": "OWASP Agentic Top 10 ASI02:2026",
+       "group": "framework",
+       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+      },
+      {
+       "id": "FW:AML.T0053",
+       "label": "MITRE ATLAS AML.T0053",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0053"
+      },
+      {
+       "id": "DET-AI-061",
+       "label": "DET-AI-061 MCP Server or Agent Fetch Tool Connects to Cloud ",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-070",
+       "label": "DET-AI-070 Instruction-Like Text Planted in Identity-Provide",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-056",
+       "label": "DET-AI-056 Unauthenticated or Unexpected Call to an AI Platf",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-063",
+       "label": "DET-AI-063 Target Response Solicits AI Agent Identity, Promp",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-064",
+       "label": "DET-AI-064 AI Agent Sends Its Own Configuration or Host Iden",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-067",
+       "label": "DET-AI-067 Coding Agent Adds a Git Remote or Pushes All Refs",
+       "group": "detection"
+      },
+      {
+       "id": "INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026",
+       "label": "INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026 AI GitHub workfl",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+       "label": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04 PipeLeak: a pub",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-ATLAS-CS0055",
+       "label": "INCIDENT-ATLAS-CS0055 AI ClickFix: Hijacking Computer-Use Ag",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-ATLAS-CS0046",
+       "label": "INCIDENT-ATLAS-CS0046 Data Destruction via Indirect Prompt I",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-CONTEXTUAL-AUTHZ",
+       "label": "CTRL-CONTEXTUAL-AUTHZ Contextual Tool Authorization",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-DATAFLOW-TAINT",
+       "label": "CTRL-DATAFLOW-TAINT Data-Flow Provenance and Taint Policy",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-EGRESS-POLICY",
+       "label": "CTRL-EGRESS-POLICY AI Egress Policy",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-HUMAN-CHECKPOINT",
+       "label": "CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actio",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-GARAK",
+       "label": "Garak (NVIDIA)",
+       "group": "tool",
+       "url": "https://github.com/NVIDIA/garak"
+      },
+      {
+       "id": "FCAT-PYRIT",
+       "label": "PyRIT (Microsoft)",
+       "group": "tool",
+       "url": "https://github.com/microsoft/PyRIT"
+      },
+      {
+       "id": "FCAT-PROMPTFOO",
+       "label": "Promptfoo",
+       "group": "tool",
+       "url": "https://github.com/promptfoo/promptfoo"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:arXiv",
+       "to": "RDX-86F6894541E58D",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-86F6894541E58D",
+       "to": "LLMI-T002",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "FW:LLM01:2026",
+       "rel": "maps"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "FW:AML.T0051.001",
+       "rel": "maps"
+      },
+      {
+       "from": "RDX-86F6894541E58D",
+       "to": "LLMI-T008",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T008",
+       "to": "FW:ASI02:2026",
+       "rel": "maps"
+      },
+      {
+       "from": "LLMI-T008",
+       "to": "FW:AML.T0053",
+       "rel": "maps"
+      },
+      {
+       "from": "DET-AI-061",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-061",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-070",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-070",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-056",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-063",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-064",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-067",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026",
+       "to": "LLMI-T002",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026",
+       "to": "LLMI-T008",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+       "to": "LLMI-T002",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04",
+       "to": "LLMI-T008",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-ATLAS-CS0055",
+       "to": "LLMI-T002",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-ATLAS-CS0055",
+       "to": "LLMI-T008",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-ATLAS-CS0046",
+       "to": "LLMI-T002",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-ATLAS-CS0046",
+       "to": "LLMI-T008",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T008",
+       "to": "CTRL-CONTEXTUAL-AUTHZ",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "CTRL-DATAFLOW-TAINT",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "CTRL-EGRESS-POLICY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "CTRL-HUMAN-CHECKPOINT",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-GARAK",
+       "to": "RDX-86F6894541E58D",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-PYRIT",
+       "to": "RDX-86F6894541E58D",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-PROMPTFOO",
+       "to": "RDX-86F6894541E58D",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-F91D6DC842145D",
+   "lead_id": "RDR-F91D6DC842145D",
+   "fingerprint": "b8101454793621f6",
+   "title": "Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study",
+   "url": "https://arxiv.org/abs/2612.35982",
+   "canonical_url": "https://arxiv.org/abs/2612.35982",
+   "published": "2026-12-23T05:00:00Z",
+   "first_seen": "2026-12-23T16:43:01Z",
+   "collected_at": "2026-12-23T16:44:38Z",
+   "radar_score": 58,
+   "source_grade": "B",
+   "feed_category": "paper",
+   "kind": "paper",
+   "sources": [
+    {
+     "feed_id": "RADAR-ARXIV-CSCR-RSS",
+     "name": "arXiv cs.CR (lista diária)",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.35982"
+    },
+    {
+     "feed_id": "RADAR-ARXIV-API",
+     "name": "arXiv API: cs.CR e cs.AI com termos de segurança de LLM",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.35982v1"
+    }
+   ],
+   "publishers": [
+    "arXiv"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agents-mcp",
+    "ai-vulnerability",
+    "defense-detection"
+   ],
+   "matched_terms": [
+    "agentic",
+    "large language model",
+    "llm"
+   ],
+   "summary": "arXiv:2612.35982v1 Announce Type: cross Abstract: Large Language Model (LLM) agents are increasingly used for vulnerability detection. They often leverage confidence filters and non-neutral prompts, e.g., instructing the model to act like an expert, telling it that a vulnerability is present, or framing the task as identifying \"the one real bug\" among false leads. However, the effects of these strategies on detection performance and cost have not been systematically evaluated empirically. We co…",
+   "cited_links": [],
+   "catalog_matches": [
+    {
+     "id": "FCAT-AGENTXPLOIT-2025",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AGENTXPLOIT-2026-PAPER",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AUTOREDTEAMER",
+     "status": "corrected",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": []
+    }
+   ],
+   "known": {},
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agents-mcp, ai-vulnerability, defense-detection; termos: agentic, large language model, llm"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: arXiv, arXiv"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única (2 feeds do mesmo publicador)"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "resultado de pesquisa ou avaliação controlada: vale para o experimento descrito"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-23, coletado 2026-12-23"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E9",
+      "label": "Ressalvas do catálogo",
+      "result": "warn",
+      "detail": "Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: B"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T022"
+     }
+    ],
+    "evidence_class": "benchmark-or-lab",
+    "evidence_status": "demonstrated",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "B",
+     "credibility": 4,
+     "code": "B4",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-23T16:44:38Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T022",
+      "name": "Agentic Resource Consumption and Cost Harvesting",
+      "relation": "related (automatic)",
+      "why": "termos: cost",
+      "frameworks": [
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0034.002",
+        "name": "Cost Harvesting: Agentic Resource Consumption",
+        "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+       }
+      ]
+     }
+    ],
+    "detections": [
+     "DET-AI-008",
+     "DET-AI-039",
+     "DET-AI-080"
+    ],
+    "records": [
+     "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+     "CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN",
+     "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+     "INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12"
+    ],
+    "controls": [
+     "CTRL-ACTION-BUDGET"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-SNYK-AGENT-SCAN",
+      "name": "Snyk Agent Scan (ex-mcp-scan)",
+      "url": "https://github.com/snyk/agent-scan",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-CISCO-MCP-SCANNER",
+      "name": "Cisco MCP Scanner",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-NVIDIA-SKILLSPECTOR",
+      "name": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "category": "agent-artifact-intel"
+     },
+     {
+      "id": "FCAT-AGENT-THREAT-RULES",
+      "name": "Agent Threat Rules (ATR)",
+      "url": "https://github.com/Agent-Threat-Rule/agent-threat-rules",
+      "category": "cti-incidents"
+     },
+     {
+      "id": "FCAT-AUGUSTUS",
+      "name": "Augustus (Praetorian)",
+      "url": "https://github.com/praetorian-inc/augustus",
+      "category": "red-team-eval"
+     }
+    ],
+    "detection_gaps": [
+     "LLMI-T022"
+    ],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “arXiv:2612.35982v1 Announce Type: cross Abstract: Large Language Model (LLM) agents are increasingly used for vulnerability detection. They often leverage confidence filters and non-neutral prompts, e.g., instructing the model to act like an expert, telling it that a vulnerability is present, or framing the task as identifying \"the one real bug\" among false leads. However, the effects of these strategies on detection performance and cost have not been systematically evaluated empirically. We co…”",
+       "Publicado em 2026-12-23 por arXiv; coletado pelo radar em 2026-12-23."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty B4 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “demonstrated”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única (2 feeds do mesmo publicador)",
+       "Tipo de evidência: resultado de pesquisa ou avaliação controlada: vale para o experimento descrito",
+       "Ressalvas do catálogo: Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T022 Agentic Resource Consumption and Cost Harvesting (termos: cost): MITRE ATLAS AML.T0034.002"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026 (LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)); CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN (UNC6201 automated premium LLM account registration and cancellation); INCIDENT-AWS-MADPOT-MCP-AGENT-2026 (Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes); INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12 (Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account)",
+       "Detecções que cobrem essas técnicas: DET-AI-008 Agent Loop or Budget Exhaustion (N0); DET-AI-039 Reasoning or Tool-Loop Cost Spike Per Session (N0); DET-AI-080 Cloud Model Service Enabled or Invocation Logging Removed by a Non-IaC Principal, or Minimal-Token Key Validation Sweeps (N0)",
+       "Controles que mitigam: CTRL-ACTION-BUDGET Agent Action and Resource Budgets"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "Snyk Agent Scan (ex-mcp-scan) (https://github.com/snyk/agent-scan)",
+       "Cisco MCP Scanner (https://github.com/cisco-ai-defense/mcp-scanner)",
+       "NVIDIA/SkillSpector (https://github.com/NVIDIA/SkillSpector)",
+       "Agent Threat Rules (ATR) (https://github.com/Agent-Threat-Rule/agent-threat-rules)",
+       "Augustus (Praetorian) (https://github.com/praetorian-inc/augustus)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato.",
+       "Lacuna de detecção N2+ para LLMI-T022."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Propor detecção para LLMI-T022 com ID provisório DET-AI-PROV-AAAAMMDD-NN.",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-F91D6DC842145D",
+       "label": "Prompting Strategies and Confidence Filtering in Agentic LLM",
+       "group": "lead",
+       "url": "https://arxiv.org/abs/2612.35982"
+      },
+      {
+       "id": "PUB:arXiv",
+       "label": "arXiv (B)",
+       "group": "source",
+       "url": "https://arxiv.org/abs/2612.35982"
+      },
+      {
+       "id": "LLMI-T022",
+       "label": "LLMI-T022 Agentic Resource Consumption and Cost Harvesting",
+       "group": "technique"
+      },
+      {
+       "id": "FW:AML.T0034.002",
+       "label": "MITRE ATLAS AML.T0034.002",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+      },
+      {
+       "id": "DET-AI-008",
+       "label": "DET-AI-008 Agent Loop or Budget Exhaustion",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-039",
+       "label": "DET-AI-039 Reasoning or Tool-Loop Cost Spike Per Session",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-080",
+       "label": "DET-AI-080 Cloud Model Service Enabled or Invocation Logging",
+       "group": "detection"
+      },
+      {
+       "id": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+       "label": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026 LLMjacking ",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN",
+       "label": "CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN UNC6201 automated",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+       "label": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026 Suspected autonomous agen",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12",
+       "label": "INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12 Tracebit: decoy ",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-ACTION-BUDGET",
+       "label": "CTRL-ACTION-BUDGET Agent Action and Resource Budgets",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-SNYK-AGENT-SCAN",
+       "label": "Snyk Agent Scan (ex-mcp-scan)",
+       "group": "tool",
+       "url": "https://github.com/snyk/agent-scan"
+      },
+      {
+       "id": "FCAT-CISCO-MCP-SCANNER",
+       "label": "Cisco MCP Scanner",
+       "group": "tool",
+       "url": "https://github.com/cisco-ai-defense/mcp-scanner"
+      },
+      {
+       "id": "FCAT-NVIDIA-SKILLSPECTOR",
+       "label": "NVIDIA/SkillSpector",
+       "group": "tool",
+       "url": "https://github.com/NVIDIA/SkillSpector"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:arXiv",
+       "to": "RDX-F91D6DC842145D",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-F91D6DC842145D",
+       "to": "LLMI-T022",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T022",
+       "to": "FW:AML.T0034.002",
+       "rel": "maps"
+      },
+      {
+       "from": "DET-AI-008",
+       "to": "LLMI-T022",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-039",
+       "to": "LLMI-T022",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-080",
+       "to": "LLMI-T022",
+       "rel": "detects"
+      },
+      {
+       "from": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+       "to": "LLMI-T022",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-UNC6201-PREMIUM-LLM-ACCOUNT-CHURN",
+       "to": "LLMI-T022",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+       "to": "LLMI-T022",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12",
+       "to": "LLMI-T022",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T022",
+       "to": "CTRL-ACTION-BUDGET",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-SNYK-AGENT-SCAN",
+       "to": "RDX-F91D6DC842145D",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-CISCO-MCP-SCANNER",
+       "to": "RDX-F91D6DC842145D",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-NVIDIA-SKILLSPECTOR",
+       "to": "RDX-F91D6DC842145D",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": true
+  },
+  {
    "case_id": "RDX-B86D5134607C61",
    "lead_id": "RDR-B86D5134607C61",
    "fingerprint": "44ebf083786ce5dc",
@@ -12370,6 +13425,145 @@
     },
     "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
     "evaluated_at": "2026-12-23T12:00:00Z"
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-E81989EF6F278A",
+   "lead_id": "RDR-E81989EF6F278A",
+   "fingerprint": "e72747ff4a725c6b",
+   "title": "Malicious code in pymilvus (PyPI)",
+   "url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547",
+   "canonical_url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547",
+   "published": "2026-12-22T12:30:47Z",
+   "first_seen": "2026-12-23T16:43:01Z",
+   "collected_at": "2026-12-23T16:44:38Z",
+   "radar_score": 73,
+   "source_grade": "A",
+   "feed_category": "vulnerability",
+   "kind": "vulnerability",
+   "sources": [
+    {
+     "feed_id": "RADAR-GHSA-AI",
+     "name": "GitHub Advisory Database: pacotes de IA (via intake)",
+     "publisher": "GitHub",
+     "grade": "A",
+     "category": "vulnerability",
+     "proximity": "primary",
+     "url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547"
+    }
+   ],
+   "publishers": [
+    "GitHub"
+   ],
+   "identifiers": [
+    "GHSA-3QRM-JMPJ-X547",
+    "MAL-2026-22228"
+   ],
+   "tags": [
+    "agents-mcp",
+    "ai-supply-chain",
+    "ai-vulnerability"
+   ],
+   "matched_terms": [
+    "codex",
+    "gemini",
+    "openai"
+   ],
+   "summary": "## Source: amazon-inspector (37757d4346ed51aa393f9fe4bb5a306e167bb3d64ece8040509bab9b89eb8d1f) An injected block prepended to pymilvus/__init__.py executes unconditionally on `import pymilvus`. It reads a broad set of installer-owned secrets — cloud/CLI credential stores (~/.aws/config.toml), ~/.git-credentials, ~/.vault-token, SSH/git tokens, shell RC and history files, and AI-agent auth files (~/.gemini/oauth_creds.json, Claude/Codex/OpenAI credentials) — and dumps the entire process environm…",
+   "cited_links": [
+    "http://131.162.125.176:8080/collect"
+   ],
+   "catalog_matches": [],
+   "known": {
+    "sources": [
+     "SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS"
+    ],
+    "records": [
+     "VULN-PYMILVUS-MALWARE-2026-12"
+    ],
+    "queued": [
+     "RQ-AA413A719BD95CA7"
+    ]
+   },
+   "evaluation": {
+    "verdict": "hold",
+    "reasons": [
+     "já registrado: enriquecer VULN-PYMILVUS-MALWARE-2026-12"
+    ],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agents-mcp, ai-supply-chain, ai-vulnerability; termos: codex, gemini, openai"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: GitHub"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "vulnerabilidade com identificador público"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-22, coletado 2026-12-23"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "warn",
+      "detail": "já no repositório: SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS, VULN-PYMILVUS-MALWARE-2026-12. Enriquecer o registro existente em vez de publicar outra pista."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T011, LLMI-T004, LLMI-T016"
+     }
+    ],
+    "evidence_class": "registered-vulnerability",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-23T16:44:38Z"
    },
    "in_radar": true
   },
@@ -13331,257 +14525,6 @@
       "label": "Encaixe na taxonomia",
       "result": "pass",
       "detail": "técnicas prováveis: LLMI-T002, LLMI-T003"
-     }
-    ],
-    "evidence_class": "benchmark-or-lab",
-    "evidence_status": "demonstrated",
-    "confidence": "low",
-    "admiralty": {
-     "reliability": "B",
-     "credibility": 4,
-     "code": "B4",
-     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
-    },
-    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
-    "evaluated_at": "2026-12-23T12:00:00Z"
-   },
-   "in_radar": true
-  },
-  {
-   "case_id": "RDX-D619198D279EE6",
-   "lead_id": "RDR-D619198D279EE6",
-   "fingerprint": "1f4e1cbc25f12d62",
-   "title": "AdaptShield: Adaptive Semantic Defense for LLM Prompt Injection Attacks",
-   "url": "https://doi.org/10.22214/ijraset.2026.86161",
-   "canonical_url": "https://doi.org/10.22214/ijraset.2026.86161",
-   "published": "2026-12-31T00:00:00Z",
-   "first_seen": "2026-12-21T19:10:11Z",
-   "collected_at": "2026-12-23T12:00:00Z",
-   "radar_score": 57,
-   "source_grade": "B",
-   "feed_category": "paper",
-   "kind": "paper",
-   "sources": [
-    {
-     "feed_id": "RADAR-OPENALEX",
-     "name": "OpenAlex: artigos recentes de segurança de LLM",
-     "publisher": "OpenAlex",
-     "grade": "B",
-     "category": "paper",
-     "proximity": "primary",
-     "url": "https://doi.org/10.22214/ijraset.2026.86161"
-    }
-   ],
-   "publishers": [
-    "OpenAlex"
-   ],
-   "identifiers": [],
-   "tags": [
-    "defense-detection",
-    "jailbreak",
-    "prompt-injection"
-   ],
-   "matched_terms": [
-    "jailbreak",
-    "large language model",
-    "llm",
-    "llms",
-    "prompt injection"
-   ],
-   "summary": "Large language models (LLMs) are increasingly deployed in healthcare, finance and enterprise workflows, which exposes them to prompt injection and jailbreak attacks that hide malicious instructions inside ordinary-looking text. Keyword filters miss paraphrased, encoded and document-borne attacks, and many defences rely on the same LLM that writes the answer to judge the input. This paper presents AdaptShield, a dual-layer security middleware that keeps threat detection separate from response ge…",
-   "cited_links": [],
-   "catalog_matches": [],
-   "known": {},
-   "evaluation": {
-    "verdict": "hold",
-    "reasons": [
-     "data de publicação futura"
-    ],
-    "checks": [
-     {
-      "id": "E1",
-      "label": "Relevância para IA",
-      "result": "pass",
-      "detail": "tags: defense-detection, jailbreak, prompt-injection; termos: jailbreak, large language model, llm, llms, prompt injection"
-     },
-     {
-      "id": "E2",
-      "label": "Proximidade da fonte",
-      "result": "pass",
-      "detail": "há ao menos um publicador primário: OpenAlex"
-     },
-     {
-      "id": "E3",
-      "label": "Corroboração por publicador",
-      "result": "info",
-      "detail": "fonte única"
-     },
-     {
-      "id": "E4",
-      "label": "Tipo de evidência",
-      "result": "info",
-      "detail": "resultado de pesquisa ou avaliação controlada: vale para o experimento descrito"
-     },
-     {
-      "id": "E5",
-      "label": "Datas",
-      "result": "warn",
-      "detail": "publicação 2026-12-31 no futuro (em artigos costuma ser a data da edição); conferir a data real"
-     },
-     {
-      "id": "E6",
-      "label": "Identidade do projeto",
-      "result": "pass",
-      "detail": "sem nome ambíguo"
-     },
-     {
-      "id": "E7",
-      "label": "Risco de isca",
-      "result": "pass",
-      "detail": "sem sinal de isca"
-     },
-     {
-      "id": "E8",
-      "label": "Já conhecido",
-      "result": "pass",
-      "detail": "nada igual em data/"
-     },
-     {
-      "id": "E10",
-      "label": "Grau da fonte",
-      "result": "pass",
-      "detail": "melhor grau entre as fontes: B"
-     },
-     {
-      "id": "E11",
-      "label": "Encaixe na taxonomia",
-      "result": "pass",
-      "detail": "técnicas prováveis: LLMI-T002, LLMI-T003"
-     }
-    ],
-    "evidence_class": "benchmark-or-lab",
-    "evidence_status": "demonstrated",
-    "confidence": "low",
-    "admiralty": {
-     "reliability": "B",
-     "credibility": 4,
-     "code": "B4",
-     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
-    },
-    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
-    "evaluated_at": "2026-12-23T12:00:00Z"
-   },
-   "in_radar": true
-  },
-  {
-   "case_id": "RDX-D8D2965CBF804A",
-   "lead_id": "RDR-D8D2965CBF804A",
-   "fingerprint": "e01bdae9e3070bc2",
-   "title": "A Representation-Level Analysis of Why Simple-Transformation Jailbreaks Bypass the Safety Boundary in the Reasoning Core of LLM Agents",
-   "url": "https://doi.org/10.32604/cmes.2027.091592",
-   "canonical_url": "https://doi.org/10.32604/cmes.2027.091592",
-   "published": "2027-01-01T00:00:00Z",
-   "first_seen": "2026-12-21T19:10:11Z",
-   "collected_at": "2026-12-23T12:00:00Z",
-   "radar_score": 57,
-   "source_grade": "B",
-   "feed_category": "paper",
-   "kind": "paper",
-   "sources": [
-    {
-     "feed_id": "RADAR-OPENALEX",
-     "name": "OpenAlex: artigos recentes de segurança de LLM",
-     "publisher": "OpenAlex",
-     "grade": "B",
-     "category": "paper",
-     "proximity": "primary",
-     "url": "https://doi.org/10.32604/cmes.2027.091592"
-    }
-   ],
-   "publishers": [
-    "OpenAlex"
-   ],
-   "identifiers": [],
-   "tags": [
-    "agents-mcp",
-    "jailbreak"
-   ],
-   "matched_terms": [
-    "agentic",
-    "jailbreak",
-    "large language model",
-    "llm",
-    "llms"
-   ],
-   "summary": "In agentic AI systems built on large language models (LLMs), the safety alignment of the reasoning core serves as a critical security boundary and a key consideration for security-by-design in agent modeling. Jailbreak attacks targeting this reasoning core can exploit mismatched generalization—the gap between broad pretraining capabilities and narrow safety alignment coverage—yet are typically evaluated by attack success rate (ASR) alone, leaving open where inside the model the boundary fails.",
-   "cited_links": [],
-   "catalog_matches": [],
-   "known": {},
-   "evaluation": {
-    "verdict": "hold",
-    "reasons": [
-     "data de publicação futura"
-    ],
-    "checks": [
-     {
-      "id": "E1",
-      "label": "Relevância para IA",
-      "result": "pass",
-      "detail": "tags: agents-mcp, jailbreak; termos: agentic, jailbreak, large language model, llm, llms"
-     },
-     {
-      "id": "E2",
-      "label": "Proximidade da fonte",
-      "result": "pass",
-      "detail": "há ao menos um publicador primário: OpenAlex"
-     },
-     {
-      "id": "E3",
-      "label": "Corroboração por publicador",
-      "result": "info",
-      "detail": "fonte única"
-     },
-     {
-      "id": "E4",
-      "label": "Tipo de evidência",
-      "result": "info",
-      "detail": "resultado de pesquisa ou avaliação controlada: vale para o experimento descrito"
-     },
-     {
-      "id": "E5",
-      "label": "Datas",
-      "result": "warn",
-      "detail": "publicação 2027-01-01 no futuro (em artigos costuma ser a data da edição); conferir a data real"
-     },
-     {
-      "id": "E6",
-      "label": "Identidade do projeto",
-      "result": "pass",
-      "detail": "sem nome ambíguo"
-     },
-     {
-      "id": "E7",
-      "label": "Risco de isca",
-      "result": "pass",
-      "detail": "sem sinal de isca"
-     },
-     {
-      "id": "E8",
-      "label": "Já conhecido",
-      "result": "pass",
-      "detail": "nada igual em data/"
-     },
-     {
-      "id": "E10",
-      "label": "Grau da fonte",
-      "result": "pass",
-      "detail": "melhor grau entre as fontes: B"
-     },
-     {
-      "id": "E11",
-      "label": "Encaixe na taxonomia",
-      "result": "pass",
-      "detail": "técnicas prováveis: LLMI-T003"
      }
     ],
     "evidence_class": "benchmark-or-lab",

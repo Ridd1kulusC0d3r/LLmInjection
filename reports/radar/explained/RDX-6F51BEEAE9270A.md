@@ -14,7 +14,7 @@ Fonte: <https://nvd.nist.gov/vuln/detail/CVE-2026-149028>
 | Status de evidência | reported |
 | Confiança automática | low |
 | Técnicas (automático) | LLMI-T002 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 
