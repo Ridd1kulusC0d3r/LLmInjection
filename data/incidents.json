@@ -1187,13 +1187,15 @@
     "regions": [
       "MX"
     ],
-    "summary": "Gambit Security reports, from recovered forensic materials, that one unnamed operator breached nine Mexican government organisations between late December 2025 and mid-February 2026; about 75% of remote command execution was generated and executed by Claude Code, and a custom tool sent harvested server data to GPT-4.1 to produce 2,597 intelligence reports across 305 servers. No actor name, nexus or motive is given.",
+    "summary": "Gambit Security reports, from recovered forensic materials, that one unnamed operator breached nine Mexican government organisations between late December 2025 and mid-February 2026; about 75% of remote command execution was generated and executed by Claude Code, and a custom tool sent harvested server data to GPT-4.1 to produce 2,597 intelligence reports across 305 servers. No actor name, nexus or motive is given. Dragos, which assisted Gambit on one victim, a municipal water and drainage utility in the Monterrey area, reports that after the January 2026 IT compromise Claude found a vNode industrial gateway and SCADA/IIoT platform, judged it a high-value OT-adjacent target without OT context from the operator, and built credential lists mixing vendor-default and victim-specific passwords for its single-password login; Dragos describes the operator as having no prior OT objective and the tooling as public techniques, not a novel ICS capability.",
     "source_ids": [
-      "SRC-GAMBIT-MEXGOV-AI-BREACH"
+      "SRC-GAMBIT-MEXGOV-AI-BREACH",
+      "SRC-DRAGOS-MX-WATER-UTILITY-OT-AI"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
-      "SRC-GAMBIT-MEXGOV-AI-BREACH"
+      "SRC-GAMBIT-MEXGOV-AI-BREACH",
+      "SRC-DRAGOS-MX-WATER-UTILITY-OT-AI"
     ],
     "reported": "2026-04-10"
   },
@@ -4141,5 +4143,27 @@
     "ai_role_evidence": [
       "SRC-COMMENT-AND-CONTROL-AGENT-CI-2026-04"
     ]
+  },
+  {
+    "id": "INCIDENT-DRAGOS-TURNTAG-STRUVITE-2026-07",
+    "type": "incident",
+    "name": "TURNTAG: simple ICS malware run by STRUVITE against internet-exposed Rockwell PLCs, with a low-confidence assessment of LLM help",
+    "kind": "malware",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-07",
+    "regions": [
+      "US"
+    ],
+    "summary": "Dragos designates TURNTAG as the tenth known ICS malware: a small Python tool on an open-source library that reads and writes controller values through native protocol functions, with no exploit and no credentials. In late July 2026 the group Dragos tracks as STRUVITE targeted over 2,000 internet-exposed Rockwell Automation PLCs in several countries, coinciding with impact at over a hundred U.S. water utilities; in a second wave TURNTAG interfered with over 300 CompactLogix controllers, and about 97% of targeted controllers showed at least one altering write. Dragos found TURNTAG in artefacts a hacktivist persona released in November 2026 and judged them genuine. On AI, Dragos assesses with low confidence that an LLM generated the target values and configuration files and possibly helped write the scripts, and says AI introduced no novel ICS capability. Dragos does not corroborate public links to CyberAv3ngers.",
+    "source_ids": [
+      "SRC-DRAGOS-TURNTAG-BRIEF"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-DRAGOS-TURNTAG-BRIEF"
+    ],
+    "reported": "2026-12"
   }
 ]

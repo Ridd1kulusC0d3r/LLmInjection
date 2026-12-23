@@ -1,4 +1,4 @@
-.PHONY: cti-products tradecraft radar radar-agents radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief
+.PHONY: cti-products tradecraft radar radar-agents radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief eras
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -86,6 +86,11 @@ report-exports:
 executive-brief:
 	python3 scripts/build_executive_brief.py
 
+# whitepaper on the eras of the AI threat landscape (pt-BR, A4) from data/ai-threat-eras.json and data/incidents.json,
+# plus an English summary. Needs Playwright/Chromium, pypdf and poppler-utils; `make check` runs the stdlib --check.
+eras:
+	python3 scripts/build_ai_eras.py
+
 # only the editable DOCX of the 2026 report (needs pandoc and Playwright)
 docx:
 	python3 scripts/build_report_exports.py --docx
@@ -99,6 +104,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_report_numbers.py --check
 	python3 scripts/build_report_exports.py --check
 	python3 scripts/build_executive_brief.py --check
+	python3 scripts/build_ai_eras.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
