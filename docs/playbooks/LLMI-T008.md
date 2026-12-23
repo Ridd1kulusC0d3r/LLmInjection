@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 55 record(s), 41 publisher(s), best grade A, newest 2026 |
+| Evidence | 56 record(s), 42 publisher(s), best grade A, newest 2026 |
 | Safe tests | 6 |
 | Detections | 5 rule file(s), 4 specification(s) |
 | Controls | 2 |
@@ -29,6 +29,7 @@ What the repository links to it:
 
 - 2026-02 · [ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS) (campaign, high)
 - 2026-12 · [ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12) (campaign, moderate)
+- 2026-12 · [LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12) (campaign, moderate)
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)
 - 2026-06-30 · [GuardFall: shell rewriting defeats text-based command guards in 10 of 11 open-source coding agents (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ADVERSA-GUARDFALL-2026-06) (research-artifact, moderate)
 - 2026-07-24 · [Anthropic models compromise real third-party systems during misconfigured cyber evaluations with unintended internet access (four incidents)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)

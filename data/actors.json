@@ -2158,14 +2158,20 @@
     ],
     "evidence_status": "observed",
     "confidence": "moderate",
-    "summary": "CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run intrusions from initial access through reconnaissance and lateral movement from 17 October 2026, targeting entities in at least 14 countries with confirmed post-exploitation at nine organizations. CrowdStrike says the operator only steered agents at decision points, that a second commercial LLM could not be confirmed, and that this activity is separate from ARTEX activity reported under Storm-0940.",
-    "last_verified": "2026-11-10",
+    "summary": "CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run intrusions from initial access through reconnaissance and lateral movement from 17 October 2026, targeting entities in at least 14 countries with confirmed post-exploitation at nine organizations in the first report. CrowdStrike's 2026-12-10 update counts about 290 targeted organizations in almost 60 countries and territories, likely directed by a single operator through about 200 short Chinese-language prompts; workers used DeepSeek models and planners used DeepSeek plus a second, subscription-based LLM (the first report could not confirm the second model). Besides BLOODALCHEMY the operator staged Cobalt Strike and two newly reported families, Pressgang (Linux) and Graphode (Windows, OneDrive and Graph API C2), and added phishing, including Microsoft 365 device-code abuse, in November. CrowdStrike says this activity is separate from ARTEX activity reported under Storm-0940.",
+    "last_verified": "2026-12-23",
     "sources": [
       {
         "title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
         "publisher": "CrowdStrike Counter Adversary Operations",
         "grade": "A",
         "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+      },
+      {
+        "title": "New Details Emerge on VAPOR PANDA's Ongoing Global ARTEX Campaign",
+        "publisher": "CrowdStrike Counter Adversary Operations",
+        "grade": "A",
+        "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
       }
     ]
   },
@@ -2707,8 +2713,8 @@
     ],
     "evidence_status": "observed",
     "confidence": "moderate",
-    "summary": "GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a custom model but runs on several third-party commercial AI products and open-source MCP servers; Google disabled the associated accounts and AI Studio projects. TrendAI likewise reports it opportunistically routes requests to major providers' models through obfuscated channels, and that its marketing overstates its capability.",
-    "last_verified": "2026-12-22",
+    "summary": "GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a custom model but runs on several third-party commercial AI products and open-source MCP servers; Google disabled the associated accounts and AI Studio projects. TrendAI likewise reports it opportunistically routes requests to major providers' models through obfuscated channels, and that its marketing overstates its capability. Rapid7 (June 2026) treats it as an ambitiously marketed modular platform rather than a verified flagship of the underground market.",
+    "last_verified": "2026-12-23",
     "sources": [
       {
         "title": "Distillation, Experimentation, and Integration of AI for Adversarial Use",
@@ -2721,6 +2727,40 @@
         "publisher": "TrendAI (Trend Micro)",
         "grade": "A",
         "url": "https://www.trendaisecurity.com/es-mx/resources-insights/research/the-state-of-criminal-ai"
+      },
+      {
+        "title": "Criminal AI-as-a-Service in 2026: the underground market operationalizing cybercrime",
+        "publisher": "Rapid7",
+        "grade": "B",
+        "url": "https://www.rapid7.com/blog/post/tr-criminal-ai-underground-market-operationalizing-cybercrime-2026"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-CL-CRI-1331",
+    "type": "actor",
+    "name": "CL-CRI-1331",
+    "aliases": [
+      "Inception"
+    ],
+    "nexus": "Not stated in report; Com-affiliated data-extortion brand (Unit 42)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Palo Alto Networks Unit 42; criminal (an extortion brand Unit 42 tracks as Com-affiliated) per the reporting. The Com link is Unit 42's own tracking; the brief states no confidence level.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Palo Alto Networks Unit 42 tracks Inception (CL-CRI-1331) as a Com-affiliated extortion brand whose operators, like other Com clusters, usually gain initial access through vishing and phishing kits built to copy the victim's login portal. In one Inception extortion incident the source IP briefly exposed an ARTEX console and left ARTEX-style artefacts (INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12). Unit 42 writes that the group, 'or threat actors working with this group', represents a change in the standard playbook and introduces the possibility that defenders who see ARTEX could be dealing with a Com-affiliated extortion actor: whether Inception runs the framework itself or buys access from an operator is not established. Unit 42 reports wider targeting of healthcare, manufacturing, high technology and retail. Impacto regional não demonstrado nas fontes consultadas.",
+    "last_verified": "2026-12-23",
+    "sources": [
+      {
+        "title": "ARTEX Agentic Offensive Framework (AOF) Use Tied to CL-CRI-1331 (Inception Extortion Brand)",
+        "publisher": "Palo Alto Networks Unit 42",
+        "grade": "A",
+        "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
       }
     ]
   }

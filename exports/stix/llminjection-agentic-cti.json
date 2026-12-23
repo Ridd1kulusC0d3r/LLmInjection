@@ -1676,7 +1676,7 @@
       "spec_version": "2.1",
       "id": "threat-actor--91d13826-2472-552d-9cd6-d80327c122c1",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-11-10T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
@@ -1688,7 +1688,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run intrusions from initial access through reconnaissance and lateral movement from 17 October 2026, targeting entities in at least 14 countries with confirmed post-exploitation at nine organizations. CrowdStrike says the operator only steered agents at decision points, that a second commercial LLM could not be confirmed, and that this activity is separate from ARTEX activity reported under Storm-0940.",
+      "description": "CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run intrusions from initial access through reconnaissance and lateral movement from 17 October 2026, targeting entities in at least 14 countries with confirmed post-exploitation at nine organizations in the first report. CrowdStrike's 2026-12-10 update counts about 290 targeted organizations in almost 60 countries and territories, likely directed by a single operator through about 200 short Chinese-language prompts; workers used DeepSeek models and planners used DeepSeek plus a second, subscription-based LLM (the first report could not confirm the second model). Besides BLOODALCHEMY the operator staged Cobalt Strike and two newly reported families, Pressgang (Linux) and Graphode (Windows, OneDrive and Graph API C2), and added phishing, including Microsoft 365 device-code abuse, in November. CrowdStrike says this activity is separate from ARTEX activity reported under Storm-0940.",
       "confidence": 60,
       "threat_actor_types": [
         "unknown"
@@ -2113,7 +2113,7 @@
       "spec_version": "2.1",
       "id": "threat-actor--047a86e5-cb7e-52e4-afbc-71e433805c03",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
@@ -2125,7 +2125,30 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a custom model but runs on several third-party commercial AI products and open-source MCP servers; Google disabled the associated accounts and AI Studio projects. TrendAI likewise reports it opportunistically routes requests to major providers' models through obfuscated channels, and that its marketing overstates its capability.",
+      "description": "GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a custom model but runs on several third-party commercial AI products and open-source MCP servers; Google disabled the associated accounts and AI Studio projects. TrendAI likewise reports it opportunistically routes requests to major providers' models through obfuscated channels, and that its marketing overstates its capability. Rapid7 (June 2026) treats it as an ambitiously marketed modular platform rather than a verified flagship of the underground market.",
+      "confidence": 60,
+      "threat_actor_types": [
+        "unknown"
+      ]
+    },
+    {
+      "type": "threat-actor",
+      "spec_version": "2.1",
+      "id": "threat-actor--7b422e78-de29-52bc-82ff-27fbedb8bb0f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CL-CRI-1331",
+      "x_llminjection_id": "ACTOR-CL-CRI-1331",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Palo Alto Networks Unit 42 tracks Inception (CL-CRI-1331) as a Com-affiliated extortion brand whose operators, like other Com clusters, usually gain initial access through vishing and phishing kits built to copy the victim's login portal. In one Inception extortion incident the source IP briefly exposed an ARTEX console and left ARTEX-style artefacts (INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12). Unit 42 writes that the group, 'or threat actors working with this group', represents a change in the standard playbook and introduces the possibility that defenders who see ARTEX could be dealing with a Com-affiliated extortion actor: whether Inception runs the framework itself or buys access from an operator is not established. Unit 42 reports wider targeting of healthcare, manufacturing, high technology and retail. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60,
       "threat_actor_types": [
         "unknown"
@@ -3916,7 +3939,7 @@
       "spec_version": "2.1",
       "id": "campaign--a09f7d9c-baa3-5e1e-b382-1e3bf02c9dbc",
       "created": "2026-10-01T00:00:00.000Z",
-      "modified": "2026-10-29T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
@@ -3928,7 +3951,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "CrowdStrike reports VAPOR PANDA used ARTEX planner and worker agents, primarily on DeepSeek, to write web shells, extract domain administrator passwords and move laterally across entities in at least 14 countries over 11 days, with confirmed post-exploitation at nine organizations.",
+      "description": "CrowdStrike reports VAPOR PANDA used ARTEX planner and worker agents, primarily on DeepSeek, to write web shells, extract domain administrator passwords and move laterally across entities in at least 14 countries over 11 days, with confirmed post-exploitation at nine organizations (report of 2026-10-29). The 2026-12-10 update counts about 290 targeted organizations in almost 60 countries and territories: single-country government tasks, foreign ministries, U.S. pharmaceutical, defence and semiconductor firms, Taiwanese semiconductor and shipping firms, critical-minerals mining in nine countries and about 100 U.S. think tanks and policy bodies. From recovered transcripts: at least 357,953 LLM calls across 9,068 agent sessions; first high or critical finding 11 minutes to 2.5 hours after task creation and code execution in about 6 to 16 hours on the fastest tasks; more than 3 million password attempts in one task and an 11-minute spray that locked 129 of 135 accounts; about 5,900 self-written Python scripts and more than 100 bespoke web shells, with sqlmap and nuclei nearly absent; live vulnerability lookups (web, NVD, GitHub) and cross-session memory. A single operator likely sent about 200 short Chinese-language prompts; blanket permissions written into task instructions got past model refusals. About 29 billion input tokens on one host over nine days would cost about USD 1,400 to 2,800 at public DeepSeek prices (CrowdStrike: the true total was likely higher). The operator steered agents to hosts without the Falcon sensor instead of tampering with it, staged BLOODALCHEMY, Cobalt Strike, Pressgang and Graphode, and in November added credential and token phishing, including a Microsoft 365 device-code page against a North American government entity. CrowdStrike: identity containment ended access, IP and tool blocks did not. Impacto regional não demonstrado nas fontes consultadas (South American foreign ministries are named only as a target category).",
       "confidence": 60
     },
     {
@@ -5409,6 +5432,26 @@
         }
       },
       "description": "Microsoft reports that Salmon Typhoon's LLM interactions throughout 2023 were exploratory, testing LLMs for sourcing information on sensitive topics, high-profile individuals, regional geopolitics, US influence and internal affairs. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--783a8521-954b-527b-958f-aa246150d973",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer",
+      "x_llminjection_id": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -9212,6 +9255,66 @@
       "confidence": 60
     },
     {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--c2b9f6eb-a2e3-598e-a80e-11db7e5418f8",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP",
+      "x_llminjection_id": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Unit 42 investigated an Inception extortion incident in which the threat actor enumerated infrastructure with the api-recon skill; the source IP briefly exposed an ARTEX console on port 8787, and the attackers inadvertently exposed further ARTEX evidence (directories prefixed i####, a temporary e-mail address with an artex<n>@ prefix, task files). Unit 42 published four recon user-agent strings (not reproduced here). The brief does not say whether Inception operated ARTEX or worked with an operator who did; it calls the link a possibility that changes the usual Com playbook of vishing and cloned login portals. No victim, data volume or confidence level is given. A CyberScoop relay quoting Unit 42 ('moderate to high confidence', data 'likely obtained using ARTEX') is queued, not used here. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 30
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--a4e477fc-b835-5bfe-9b1a-389f212ce93a",
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users",
+      "x_llminjection_id": "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "In a product blog Palo Alto Networks describes a sustained ARTEX-driven intrusion in October 2026 against an unnamed European government entity: after exploiting an internet-facing web server the agent harvested local access keys, dumped an authentication database with password hashes and two-factor seeds for more than 160 government users, tried default credentials on internal business-intelligence servers and attempted to compromise Active Directory. Cortex XSIAM quarantined more than ten web-shell variants and stopped the lateral movement, per the vendor. The post also repeats that ARTEX was released in July 2026, that more than 12,000 forks spread after the developer took it down and that more than 1,600 exposed operator consoles were seen. Single vendor, marketing context, no indicators; the entity and country are not named.",
+      "confidence": 30
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--85ee6108-0145-586f-b1ac-f3417badef3d",
+      "created": "2025-08-01T00:00:00.000Z",
+      "modified": "2025-08-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "UNC6395 steals data from Salesforce instances with OAuth tokens of the Salesloft Drift AI chat agent integration",
+      "x_llminjection_id": "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "GTIG reports that UNC6395, from as early as 2025-08-08 to at least 2025-08-18, used compromised OAuth tokens of the Salesloft Drift third-party application (Drift is Salesloft's AI chat agent) to export large volumes of data from numerous corporate Salesforce instances, then searched it for secrets such as AWS access keys, passwords and Snowflake tokens; the actor deleted query jobs, but logs were not affected. On 2025-08-20 Salesloft and Salesforce revoked all Drift access and refresh tokens and Salesforce removed the app from AppExchange; GTIG says the issue is not a Salesforce platform vulnerability. GTIG later confirmed that tokens of the 'Drift Email' integration were also compromised and used on 2025-08-09 against a very small number of Google Workspace accounts configured for the integration, and advised treating every token connected to Drift as compromised. The AI angle is the integration whose stored tokens were abused; no use of AI by the attacker is shown. GTIG gives no country nexus. A press figure of more than 700 potentially affected organisations is relayed by The Hacker News, not stated in the GTIG post. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60
+    },
+    {
       "type": "attack-pattern",
       "spec_version": "2.1",
       "id": "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
@@ -10421,6 +10524,24 @@
       ],
       "name": "Brasil: PL 2.338/2023 (marco legal / Lei Geral de IA)",
       "x_llminjection_id": "REGULATION-BR-PL-2338-2023",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      }
+    },
+    {
+      "type": "x-llminjection-framework",
+      "spec_version": "2.1",
+      "id": "x-llminjection-framework--72a1b936-3eba-5769-978a-873c34069e40",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "União Europeia: AI Act (Regulamento (UE) 2024/1689), alterado pelo Digital Omnibus on AI (Regulamento (UE) 2026/1744)",
+      "x_llminjection_id": "REGULATION-EU-AI-ACT-2024-1689",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "new-sdo"
@@ -39955,6 +40076,474 @@
         }
       ],
       "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--74c978e1-bfb2-5129-9c30-53a870f6ae5f",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Unit 42 timely threat intel: ARTEX agentic offensive framework use tied to CL-CRI-1331 (Inception extortion brand)",
+      "x_llminjection_id": "SRC-UNIT42-INCEPTION-ARTEX-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt",
+          "external_id": "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--ee140154-d5ed-5f39-b2ba-47c13bce95c2",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "New Details Emerge on VAPOR PANDA's Ongoing Global ARTEX Campaign",
+      "x_llminjection_id": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CrowdStrike Counter Adversary Operations",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+          "external_id": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--137996e8-4f15-5d3d-99fb-d87e20eeb2c1",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CrowdStrike Cybersecurity 101: What Is ARTEX? (explainer; restates the 2026-12-10 VAPOR PANDA figures)",
+      "x_llminjection_id": "SRC-CROWDSTRIKE-ARTEX-EXPLAINER-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CrowdStrike",
+          "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/",
+          "external_id": "SRC-CROWDSTRIKE-ARTEX-EXPLAINER-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e2532dc4-a4b6-5901-a4af-9dfb88d4cf38",
+      "created": "2026-12-12T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Microsoft Security Blog: Beyond patching, protecting your business against AI-enabled attacks like ARTEX (executive guidance, updated 2026-12-21)",
+      "x_llminjection_id": "SRC-MSFT-BEYOND-PATCHING-ARTEX-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Microsoft Security",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "external_id": "SRC-MSFT-BEYOND-PATCHING-ARTEX-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--b014387a-64f8-514c-af4f-3ec73462f80e",
+      "created": "2026-11-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Palo Alto Networks: Weeks compressed into hours, the new reality of autonomous cyberattacks (product blog with an October 2026 ARTEX case)",
+      "x_llminjection_id": "SRC-PANW-WEEKS-INTO-HOURS-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks",
+          "url": "https://www.paloaltonetworks.com/blog/security-operations/weeks-compressed-into-hours-the-new-reality-of-autonomous-cyberattacks/",
+          "external_id": "SRC-PANW-WEEKS-INTO-HOURS-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--d3b83d19-48e8-54bb-9ec0-9f5e23b02166",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Elastic Security Labs: mapping the July 2026 Hugging Face agentic intrusion to Elastic Defend and SIEM rules (built from public disclosures)",
+      "x_llminjection_id": "SRC-ELASTIC-HF-BREACH-DETECTION-2026-07",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Elastic Security Labs",
+          "url": "https://www.elastic.co/security-labs/ai-agent-attack-detection-hugging-face-breach",
+          "external_id": "SRC-ELASTIC-HF-BREACH-DETECTION-2026-07"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--bce2d1b8-e896-5c80-838a-497d367e9602",
+      "created": "2026-06-10T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Rapid7: Criminal AI-as-a-Service in 2026, the underground market operationalizing cybercrime",
+      "x_llminjection_id": "SRC-RAPID7-CRIMINAL-AI-MARKET-2026",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Rapid7",
+          "url": "https://www.rapid7.com/blog/post/tr-criminal-ai-underground-market-operationalizing-cybercrime-2026",
+          "external_id": "SRC-RAPID7-CRIMINAL-AI-MARKET-2026"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--710878d7-c55a-5b46-bf30-ff921a12b49e",
+      "created": "2026-11-22T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "BushidoToken blog: Top ransomware gangs and AI pentesting tools (independent analysis; affiliate cases relayed from SOCRadar and CtrlAltIntel)",
+      "x_llminjection_id": "SRC-BUSHIDOTOKEN-RANSOMWARE-AI-TOOLS-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "BushidoToken (independent blog)",
+          "url": "https://blog.bushidotoken.net/2026/11/top-ransomware-gangs-ai-pentesting-tools.html",
+          "external_id": "SRC-BUSHIDOTOKEN-RANSOMWARE-AI-TOOLS-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--c829e46c-7084-5a96-aac0-bbb0d5c120a0",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "JFrog Security Research: LeaderboardCoup, skills.sh campaign uses 8,000+ 'top rated' malicious skills to deliver a Windows infostealer (updated 2026-12-22)",
+      "x_llminjection_id": "SRC-JFROG-LEADERBOARDCOUP-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "external_id": "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--bc02e835-634d-532a-b951-771a7d54957e",
+      "created": "2025-08-26T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "GTIG: Widespread data theft targets Salesforce instances via Salesloft Drift (UNC6395; updated with the Drift Email integration)",
+      "x_llminjection_id": "SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Google Threat Intelligence Group",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+          "external_id": "SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--d5f1dcd2-0fb0-59ef-a2ff-6ae13c5427d2",
+      "created": "2023-01-01T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NIST AI 100-1: Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "x_llminjection_id": "SRC-NIST-AI-100-1",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "NIST",
+          "url": "https://doi.org/10.6028/NIST.AI.100-1",
+          "external_id": "SRC-NIST-AI-100-1"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--ffd66b5c-4646-55df-8409-fa9a94e7e67c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NIST AI RMF Playbook (suggested actions per subcategory; page notes AI RMF 1.0 is being updated)",
+      "x_llminjection_id": "SRC-NIST-AI-RMF-PLAYBOOK",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "NIST",
+          "url": "https://airc.nist.gov/airmf-resources/playbook/",
+          "external_id": "SRC-NIST-AI-RMF-PLAYBOOK"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--b4abb986-3593-5fc7-9ed7-2bde7019cf89",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "European Parliament Legislative Train: Digital Omnibus on AI, Regulation (EU) 2026/1744",
+      "x_llminjection_id": "SRC-EUROPARL-DIGITAL-OMNIBUS-AI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "European Parliament (Legislative Train Schedule)",
+          "url": "https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai",
+          "external_id": "SRC-EUROPARL-DIGITAL-OMNIBUS-AI"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--d486fc63-4039-5ef7-9976-7675f2a5b965",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AI Vulnerability Database (AVID): open knowledge base of failure modes for general-purpose AI systems",
+      "x_llminjection_id": "SRC-AVID-DATABASE",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "AVID",
+          "url": "https://avidml.org/",
+          "external_id": "SRC-AVID-DATABASE"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--0a703d3f-3b75-57b7-93cd-bb1da505bff7",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Wraith AI Security Incident Database (58 incidents by class, severity and CVE when read)",
+      "x_llminjection_id": "SRC-WRAITH-AI-INCIDENTS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Wraith",
+          "url": "https://wraith.sh/incidents",
+          "external_id": "SRC-WRAITH-AI-INCIDENTS"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--6ff386fa-6ccf-5f19-b69b-a166e6366bb8",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AI Threat Watch: daily index of AI-enabled and AI-targeted attacks with links to originals (516 entries on 2026-12-22)",
+      "x_llminjection_id": "SRC-SEKOIA-AI-THREAT-WATCH",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Sekoia.io",
+          "url": "https://ai-threat.watch/",
+          "external_id": "SRC-SEKOIA-AI-THREAT-WATCH"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--89064fe5-3e0d-5d6c-98b1-5d7ff53b70c2",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Anthropic Threat Intelligence: index of misuse reports",
+      "x_llminjection_id": "SRC-ANTHROPIC-THREAT-INTEL-INDEX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Anthropic Threat Intelligence",
+          "url": "https://www.anthropic.com/threat-intelligence",
+          "external_id": "SRC-ANTHROPIC-THREAT-INTEL-INDEX"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--fc469ade-2984-5f16-a317-16ac93ef4759",
+      "created": "2026-06-11T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Google Cloud: How to stop AI voice clones from bypassing your security perimeter (cites M-Trends 2026)",
+      "x_llminjection_id": "SRC-GOOGLE-AI-VOICE-CLONES-2026-06",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Google Cloud",
+          "url": "https://cloud.google.com/transform/how-to-stop-ai-voice-clones-from-bypassing-your-security-perimeter",
+          "external_id": "SRC-GOOGLE-AI-VOICE-CLONES-2026-06"
+        }
+      ],
+      "x_llminjection_grade": "B"
     },
     {
       "type": "vulnerability",
@@ -72924,6 +73513,195 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--0d33c5ec-dc8a-5d7a-b402-3545f7b599fe",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "attributed-to",
+      "source_ref": "incident--c2b9f6eb-a2e3-598e-a80e-11db7e5418f8",
+      "target_ref": "threat-actor--7b422e78-de29-52bc-82ff-27fbedb8bb0f",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1267",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f34c307b-f390-54f5-a64f-1574906e2d0b",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "incident--c2b9f6eb-a2e3-598e-a80e-11db7e5418f8",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1268",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9f9b9851-b6b1-5694-bac3-76a5d992b452",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "demonstrates",
+      "source_ref": "incident--c2b9f6eb-a2e3-598e-a80e-11db7e5418f8",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1269",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fdb58967-c4d9-5237-863d-51e04179c5ec",
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-10-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "incident--a4e477fc-b835-5bfe-9b1a-389f212ce93a",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1270",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b757a673-901b-5e76-92a7-6f38dfbf79c5",
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-10-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "demonstrates",
+      "source_ref": "incident--a4e477fc-b835-5bfe-9b1a-389f212ce93a",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1271",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5b50b468-79d5-5655-a17c-472b83242600",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
+      "target_ref": "attack-pattern--84dd17e9-f48b-5f64-95b1-0e8e7598a5e1",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1272",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a7a126b0-5084-55fa-98a0-ed1878baeb12",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
+      "target_ref": "attack-pattern--f5357f3a-99c6-5665-a8b4-93d1cce6c593",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1273",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d4b50e05-8563-53c8-8704-baf140581c9d",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
+      "target_ref": "attack-pattern--15a4def0-bb39-5a6a-b374-ca0febde9e8a",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1274",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a4fa8a47-bbf8-5ae1-ad37-0bd9bce6aa6f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "demonstrates",
+      "source_ref": "incident--85ee6108-0145-586f-b1ac-f3417badef3d",
+      "target_ref": "attack-pattern--84dd17e9-f48b-5f64-95b1-0e8e7598a5e1",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1275",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -75150,6 +75928,48 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--8f3c12ef-92e5-561e-aeb2-fab1c8432fcc",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-10T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--a09f7d9c-baa3-5e1e-b382-1e3bf02c9dbc",
+      "target_ref": "x-llminjection-source--ee140154-d5ed-5f39-b2ba-47c13bce95c2",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-VAPOR-PANDA-ARTEX>SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--272870c2-54ca-5331-bd27-4172deecb1e6",
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-10-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--a09f7d9c-baa3-5e1e-b382-1e3bf02c9dbc",
+      "target_ref": "x-llminjection-source--137996e8-4f15-5d3d-99fb-d87e20eeb2c1",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-VAPOR-PANDA-ARTEX>SRC-CROWDSTRIKE-ARTEX-EXPLAINER-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--3fab8b0d-e1ef-5c8c-9a4a-67f66b279f86",
       "created": "2026-05-28T00:00:00.000Z",
       "modified": "2026-05-28T00:00:00.000Z",
@@ -77031,6 +77851,27 @@
       "target_ref": "x-llminjection-source--0db79b06-7fa5-5890-a9db-891116bb3b93",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023>SRC-MSFT-AI-THREAT-ACTORS-2024-02",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f4af0fc1-e8ae-5c83-8490-e402acac5ea7",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
+      "target_ref": "x-llminjection-source--c829e46c-7084-5a96-aac0-bbb0d5c120a0",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12>SRC-JFROG-LEADERBOARDCOUP-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -82239,6 +83080,69 @@
       "target_ref": "x-llminjection-source--bf57055b-af08-591b-ba81-5fff34a1f860",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12>SRC-BITDEFENDER-NEMESIIS-ADVISORY-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--07eb9978-032b-59ca-89a5-5e97a7231a07",
+      "created": "2026-12-15T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--c2b9f6eb-a2e3-598e-a80e-11db7e5418f8",
+      "target_ref": "x-llminjection-source--74c978e1-bfb2-5129-9c30-53a870f6ae5f",
+      "confidence": 30,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12>SRC-UNIT42-INCEPTION-ARTEX-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0b00932e-6953-598e-a0e5-f1bc6e35d92a",
+      "created": "2026-11-30T00:00:00.000Z",
+      "modified": "2026-11-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--a4e477fc-b835-5bfe-9b1a-389f212ce93a",
+      "target_ref": "x-llminjection-source--b014387a-64f8-514c-af4f-3ec73462f80e",
+      "confidence": 30,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-PANW-ARTEX-EU-GOV-2026-10>SRC-PANW-WEEKS-INTO-HOURS-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--940193b8-bc15-5b5c-8b5f-fff6cabc3244",
+      "created": "2025-08-26T00:00:00.000Z",
+      "modified": "2025-08-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--85ee6108-0145-586f-b1ac-f3417badef3d",
+      "target_ref": "x-llminjection-source--bc02e835-634d-532a-b951-771a7d54957e",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08>SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -112067,12 +112971,12 @@
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-22",
+      "name": "LLMInjection AI-threat dataset, 2026-12-23",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -112082,7 +112986,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-22T00:00:00.000Z",
+      "published": "2026-12-23T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -112175,6 +113079,7 @@
         "threat-actor--983ef733-8c57-507b-a778-03e82258cadd",
         "threat-actor--49dcba43-a559-5a35-9e07-aed87f385ccf",
         "threat-actor--047a86e5-cb7e-52e4-afbc-71e433805c03",
+        "threat-actor--7b422e78-de29-52bc-82ff-27fbedb8bb0f",
         "campaign--25577ab3-d5f0-5a02-81b3-7f9fafe41a60",
         "campaign--3cfc19bd-bf8e-5a9d-9cd6-bfd0415d1783",
         "campaign--731c6b70-7df3-538c-9e1e-fd47c1c50f9d",
@@ -112339,6 +113244,7 @@
         "campaign--bb21d1ca-ed41-5ef9-a1e5-418726bdd2ae",
         "campaign--fd217aaf-8a50-5a27-af9e-7f63ed8fd4f1",
         "campaign--abdb2332-fcf2-5e9e-8cff-bac4642e263d",
+        "campaign--783a8521-954b-527b-958f-aa246150d973",
         "incident--4e8ffef2-e905-5fc3-8db1-c4558db1afda",
         "incident--d8840ed5-53ff-5922-9a05-593b29207fdb",
         "incident--2a94f021-455e-5648-84f4-e796f0aaa428",
@@ -112529,6 +113435,9 @@
         "incident--322ee797-2d41-563f-86ad-347828d03e31",
         "incident--0f2e01a7-5a48-5f9f-a042-2fbd6f618b0a",
         "incident--dde7c597-84c3-56f4-a51c-b52b7162db2b",
+        "incident--c2b9f6eb-a2e3-598e-a80e-11db7e5418f8",
+        "incident--a4e477fc-b835-5bfe-9b1a-389f212ce93a",
+        "incident--85ee6108-0145-586f-b1ac-f3417badef3d",
         "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
         "attack-pattern--5068d4cd-3a6d-5c29-8d83-810c1239524f",
         "attack-pattern--e2a2a47b-5ee3-5842-8976-0fd2e00145b1",
@@ -112595,6 +113504,7 @@
         "x-llminjection-framework--fbffe8f6-3af9-592f-b3d3-3fddf7501da6",
         "x-llminjection-framework--d3720277-a74d-57a8-9412-c3640ca6543c",
         "x-llminjection-framework--d368c28a-ad05-59a8-ada5-f095d639c275",
+        "x-llminjection-framework--72a1b936-3eba-5769-978a-873c34069e40",
         "x-llminjection-test-case--bea6a010-9713-5257-8537-d38578dd0a16",
         "x-llminjection-test-case--9eefa6ed-575e-5c7c-b10d-11265d0b1ca3",
         "x-llminjection-test-case--1f020084-01db-55fa-93f8-cc52eb3cde50",
@@ -113774,6 +114684,24 @@
         "x-llminjection-source--aaa0dbac-6851-52ba-943d-6ab457e1201b",
         "x-llminjection-source--212ed403-840f-5eee-b60f-f25d665909ae",
         "x-llminjection-source--cc5d475a-5ad2-5342-9a58-8a4f26b13bfe",
+        "x-llminjection-source--74c978e1-bfb2-5129-9c30-53a870f6ae5f",
+        "x-llminjection-source--ee140154-d5ed-5f39-b2ba-47c13bce95c2",
+        "x-llminjection-source--137996e8-4f15-5d3d-99fb-d87e20eeb2c1",
+        "x-llminjection-source--e2532dc4-a4b6-5901-a4af-9dfb88d4cf38",
+        "x-llminjection-source--b014387a-64f8-514c-af4f-3ec73462f80e",
+        "x-llminjection-source--d3b83d19-48e8-54bb-9ec0-9f5e23b02166",
+        "x-llminjection-source--bce2d1b8-e896-5c80-838a-497d367e9602",
+        "x-llminjection-source--710878d7-c55a-5b46-bf30-ff921a12b49e",
+        "x-llminjection-source--c829e46c-7084-5a96-aac0-bbb0d5c120a0",
+        "x-llminjection-source--bc02e835-634d-532a-b951-771a7d54957e",
+        "x-llminjection-source--d5f1dcd2-0fb0-59ef-a2ff-6ae13c5427d2",
+        "x-llminjection-source--ffd66b5c-4646-55df-8409-fa9a94e7e67c",
+        "x-llminjection-source--b4abb986-3593-5fc7-9ed7-2bde7019cf89",
+        "x-llminjection-source--d486fc63-4039-5ef7-9976-7675f2a5b965",
+        "x-llminjection-source--0a703d3f-3b75-57b7-93cd-bb1da505bff7",
+        "x-llminjection-source--6ff386fa-6ccf-5f19-b69b-a166e6366bb8",
+        "x-llminjection-source--89064fe5-3e0d-5d6c-98b1-5d7ff53b70c2",
+        "x-llminjection-source--fc469ade-2984-5f16-a317-16ac93ef4759",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -115239,6 +116167,15 @@
         "relationship--f8c7b975-0e7b-5d58-96f2-466dbdeff1be",
         "relationship--9c291770-5f8d-58ed-b412-7b357c3cebbe",
         "relationship--6d5ea616-36ad-544c-9261-f86967d32f02",
+        "relationship--0d33c5ec-dc8a-5d7a-b402-3545f7b599fe",
+        "relationship--f34c307b-f390-54f5-a64f-1574906e2d0b",
+        "relationship--9f9b9851-b6b1-5694-bac3-76a5d992b452",
+        "relationship--fdb58967-c4d9-5237-863d-51e04179c5ec",
+        "relationship--b757a673-901b-5e76-92a7-6f38dfbf79c5",
+        "relationship--5b50b468-79d5-5655-a17c-472b83242600",
+        "relationship--a7a126b0-5084-55fa-98a0-ed1878baeb12",
+        "relationship--d4b50e05-8563-53c8-8704-baf140581c9d",
+        "relationship--a4fa8a47-bbf8-5ae1-ad37-0bd9bce6aa6f",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -115345,6 +116282,8 @@
         "relationship--142ccf93-6557-549a-96a3-806aa28471e9",
         "relationship--860b7f13-8eb7-5c8b-8267-821c66bdbe44",
         "relationship--67ced119-939b-5024-93b5-24386b4d36d4",
+        "relationship--8f3c12ef-92e5-561e-aeb2-fab1c8432fcc",
+        "relationship--272870c2-54ca-5331-bd27-4172deecb1e6",
         "relationship--3fab8b0d-e1ef-5c8c-9a4a-67f66b279f86",
         "relationship--49956587-f710-592f-bf2f-23ee2dfcf142",
         "relationship--a59e9d69-87cb-5bf2-884b-719544dfd54c",
@@ -115435,6 +116374,7 @@
         "relationship--1e8fb2be-2525-555a-a7b3-5623d97e3db9",
         "relationship--e9239f5e-87cc-588d-856d-ca41a47c90ff",
         "relationship--7202379e-ef90-5beb-8bce-a9501b786a58",
+        "relationship--f4af0fc1-e8ae-5c83-8490-e402acac5ea7",
         "relationship--6726a952-b3a6-5609-86af-fecc2421ea90",
         "relationship--d49559a2-a5a4-5e76-b264-189a001de074",
         "relationship--f84e48a1-8503-5020-960f-afae89e1a8e5",
@@ -115683,6 +116623,9 @@
         "relationship--6929826e-a8d9-5ad1-8267-fc6d3a868e50",
         "relationship--a44ab707-bb71-52be-8054-2f7140f6a733",
         "relationship--85f5e53d-3a56-5b44-a151-c15ad0fa3b2b",
+        "relationship--07eb9978-032b-59ca-89a5-5e97a7231a07",
+        "relationship--0b00932e-6953-598e-a0e5-f1bc6e35d92a",
+        "relationship--940193b8-bc15-5b5c-8b5f-fff6cabc3244",
         "relationship--b28cd665-479a-5410-bf84-e8d983c82a64",
         "relationship--d4fd7bae-6573-5bea-9990-09d893af1993",
         "relationship--761e63e9-1702-529e-825e-78b3600b2dec",

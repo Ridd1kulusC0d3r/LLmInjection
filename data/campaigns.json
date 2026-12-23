@@ -1663,11 +1663,13 @@
     "evidence_status": "observed",
     "confidence": "moderate",
     "first_seen": "2026-10",
-    "last_seen": "2026-10",
+    "last_seen": "2026-11",
     "reported": "2026-10-29",
-    "summary": "CrowdStrike reports VAPOR PANDA used ARTEX planner and worker agents, primarily on DeepSeek, to write web shells, extract domain administrator passwords and move laterally across entities in at least 14 countries over 11 days, with confirmed post-exploitation at nine organizations.",
+    "summary": "CrowdStrike reports VAPOR PANDA used ARTEX planner and worker agents, primarily on DeepSeek, to write web shells, extract domain administrator passwords and move laterally across entities in at least 14 countries over 11 days, with confirmed post-exploitation at nine organizations (report of 2026-10-29). The 2026-12-10 update counts about 290 targeted organizations in almost 60 countries and territories: single-country government tasks, foreign ministries, U.S. pharmaceutical, defence and semiconductor firms, Taiwanese semiconductor and shipping firms, critical-minerals mining in nine countries and about 100 U.S. think tanks and policy bodies. From recovered transcripts: at least 357,953 LLM calls across 9,068 agent sessions; first high or critical finding 11 minutes to 2.5 hours after task creation and code execution in about 6 to 16 hours on the fastest tasks; more than 3 million password attempts in one task and an 11-minute spray that locked 129 of 135 accounts; about 5,900 self-written Python scripts and more than 100 bespoke web shells, with sqlmap and nuclei nearly absent; live vulnerability lookups (web, NVD, GitHub) and cross-session memory. A single operator likely sent about 200 short Chinese-language prompts; blanket permissions written into task instructions got past model refusals. About 29 billion input tokens on one host over nine days would cost about USD 1,400 to 2,800 at public DeepSeek prices (CrowdStrike: the true total was likely higher). The operator steered agents to hosts without the Falcon sensor instead of tampering with it, staged BLOODALCHEMY, Cobalt Strike, Pressgang and Graphode, and in November added credential and token phishing, including a Microsoft 365 device-code page against a North American government entity. CrowdStrike: identity containment ended access, IP and tool blocks did not. Impacto regional não demonstrado nas fontes consultadas (South American foreign ministries are named only as a target category).",
     "source_ids": [
-      "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10"
+      "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+      "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12",
+      "SRC-CROWDSTRIKE-ARTEX-EXPLAINER-2026-12"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
@@ -3190,6 +3192,24 @@
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+    "type": "campaign",
+    "name": "LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-12",
+    "last_seen": "2026-12",
+    "reported": "2026-12-21",
+    "summary": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-JFROG-LEADERBOARDCOUP-2026-12"
     ]
   }
 ]

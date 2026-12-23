@@ -103,6 +103,7 @@ Generated from `data/actors.json`; every row cites at least one source.
 | **UTA0388** | Unattributed (OpenAI notes hallmarks consistent with PRC intelligence requirements) | tooling-development, offensive-enabler | OpenAI banned Chinese-language accounts whose activity overlaps public reporting on UTA0388 (Volexity) and UNK_DROPPITCH… | moderate |
 | **Jieyou** | Unattributed Chinese-language phishing-as-a-service platform | tooling-development | GTIG reports that the Chinese-language Jieyou phishing-as-a-service platform, first seen in March 2026, added an LLM chatbot in… | moderate |
 | **Xanthorox** | Unattributed underground 'malicious AI' service | offensive-enabler | GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a… | moderate |
+| **CL-CRI-1331** | Not stated in report; Com-affiliated data-extortion brand (Unit 42) | offensive-enabler | Palo Alto Networks Unit 42 tracks Inception (CL-CRI-1331) as a Com-affiliated extortion brand whose operators, like other Com… | moderate |
 
 <!-- gen:actors:end -->
 

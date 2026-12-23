@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "generated_by": "scripts/data_quality.py",
     "datasets": [
       "actors",
@@ -13,22 +13,22 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 814,
-    "single_source_share": 0.622,
-    "single_publisher_share": 0.638,
-    "top5_publisher_share": 0.198,
-    "orphan_share": 0.313,
+    "records": 819,
+    "single_source_share": 0.621,
+    "single_publisher_share": 0.639,
+    "top5_publisher_share": 0.197,
+    "orphan_share": 0.311,
     "missing_evidence": 1,
-    "sources_median_verification_age_days": 1,
+    "sources_median_verification_age_days": 2,
     "iocs_past_valid_until": 7
   },
   "datasets": {
     "actors": {
-      "records": 91,
+      "records": 92,
       "single_source": 77,
-      "single_source_share": 0.846,
-      "single_publisher": 81,
-      "single_publisher_share": 0.89,
+      "single_source_share": 0.837,
+      "single_publisher": 82,
+      "single_publisher_share": 0.891,
       "orphans": 1,
       "orphan_share": 0.011,
       "missing_evidence": 0,
@@ -71,11 +71,11 @@
       "missing_evidence_records": []
     },
     "campaigns": {
-      "records": 164,
+      "records": 165,
       "single_source": 143,
-      "single_source_share": 0.872,
+      "single_source_share": 0.867,
       "single_publisher": 146,
-      "single_publisher_share": 0.89,
+      "single_publisher_share": 0.885,
       "orphans": 1,
       "orphan_share": 0.006,
       "missing_evidence": 0,
@@ -117,13 +117,13 @@
       "missing_evidence_records": []
     },
     "incidents": {
-      "records": 190,
-      "single_source": 153,
-      "single_source_share": 0.805,
-      "single_publisher": 158,
-      "single_publisher_share": 0.832,
+      "records": 193,
+      "single_source": 156,
+      "single_source_share": 0.808,
+      "single_publisher": 161,
+      "single_publisher_share": 0.834,
       "orphans": 11,
-      "orphan_share": 0.058,
+      "orphan_share": 0.057,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "evidence_status",
@@ -299,13 +299,13 @@
     }
   },
   "publisher_concentration": {
-    "citations": 1369,
-    "publishers": 414,
-    "hhi": 0.015,
+    "citations": 1378,
+    "publishers": 417,
+    "hhi": 0.0149,
     "top": [
       {
         "publisher": "Google Threat Intelligence Group",
-        "citations": 85,
+        "citations": 86,
         "share": 0.062
       },
       {
@@ -332,11 +332,11 @@
   },
   "verification_age": {
     "sources": {
-      "records": 1024,
-      "median_days": 1,
-      "max_days": 83,
+      "records": 1042,
+      "median_days": 2,
+      "max_days": 84,
       "buckets": {
-        "0-90": 1024,
+        "0-90": 1042,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,
@@ -344,11 +344,11 @@
       }
     },
     "actors": {
-      "records": 91,
-      "median_days": 42,
-      "max_days": 83,
+      "records": 92,
+      "median_days": 43,
+      "max_days": 84,
       "buckets": {
-        "0-90": 91,
+        "0-90": 92,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,

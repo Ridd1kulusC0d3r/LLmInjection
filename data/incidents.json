@@ -3872,5 +3872,65 @@
     "ai_role_evidence": [
       "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
     ]
+  },
+  {
+    "id": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+    "type": "incident",
+    "name": "Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "date": "2026-12",
+    "reported": "2026-12-15",
+    "summary": "Unit 42 investigated an Inception extortion incident in which the threat actor enumerated infrastructure with the api-recon skill; the source IP briefly exposed an ARTEX console on port 8787, and the attackers inadvertently exposed further ARTEX evidence (directories prefixed i####, a temporary e-mail address with an artex<n>@ prefix, task files). Unit 42 published four recon user-agent strings (not reproduced here). The brief does not say whether Inception operated ARTEX or worked with an operator who did; it calls the link a possibility that changes the usual Com playbook of vishing and cloned login portals. No victim, data volume or confidence level is given. A CyberScoop relay quoting Unit 42 ('moderate to high confidence', data 'likely obtained using ARTEX') is queued, not used here. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+    "type": "incident",
+    "name": "ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "low",
+    "date": "2026-10",
+    "reported": "2026-11-30",
+    "regions": [
+      "EUROPE"
+    ],
+    "summary": "In a product blog Palo Alto Networks describes a sustained ARTEX-driven intrusion in October 2026 against an unnamed European government entity: after exploiting an internet-facing web server the agent harvested local access keys, dumped an authentication database with password hashes and two-factor seeds for more than 160 government users, tried default credentials on internal business-intelligence servers and attempted to compromise Active Directory. Cortex XSIAM quarantined more than ten web-shell variants and stopped the lateral movement, per the vendor. The post also repeats that ARTEX was released in July 2026, that more than 12,000 forks spread after the developer took it down and that more than 1,600 exposed operator consoles were seen. Single vendor, marketing context, no indicators; the entity and country are not named.",
+    "source_ids": [
+      "SRC-PANW-WEEKS-INTO-HOURS-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-PANW-WEEKS-INTO-HOURS-2026-11"
+    ]
+  },
+  {
+    "id": "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08",
+    "type": "incident",
+    "name": "UNC6395 steals data from Salesforce instances with OAuth tokens of the Salesloft Drift AI chat agent integration",
+    "kind": "supply-chain",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2025-08",
+    "reported": "2025-08-26",
+    "summary": "GTIG reports that UNC6395, from as early as 2025-08-08 to at least 2025-08-18, used compromised OAuth tokens of the Salesloft Drift third-party application (Drift is Salesloft's AI chat agent) to export large volumes of data from numerous corporate Salesforce instances, then searched it for secrets such as AWS access keys, passwords and Snowflake tokens; the actor deleted query jobs, but logs were not affected. On 2025-08-20 Salesloft and Salesforce revoked all Drift access and refresh tokens and Salesforce removed the app from AppExchange; GTIG says the issue is not a Salesforce platform vulnerability. GTIG later confirmed that tokens of the 'Drift Email' integration were also compromised and used on 2025-08-09 against a very small number of Google Workspace accounts configured for the integration, and advised treating every token connected to Drift as compromised. The AI angle is the integration whose stored tokens were abused; no use of AI by the attacker is shown. GTIG gives no country nexus. A press figure of more than 700 potentially affected organisations is relayed by The Hacker News, not stated in the GTIG post. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08"
+    ]
   }
 ]

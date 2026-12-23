@@ -15,12 +15,12 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T026](LLMI-T026.md) Inter-Agent Instruction Propagation | observed in the wild | 6 | 4 | 1 | 0 | 1 | 4 | 0 |
 | [LLMI-T020](LLMI-T020.md) Improper Output Handling and Rendering Exfiltration | tied to a disclosed vulnerability | 4.5 | 10 | 3 | 0 | 2 | 3 | 0 |
 | [LLMI-T010](LLMI-T010.md) Model Source Tampering | observed in the wild | 4 | 5 | 1 | 1 | 3 | 2 | 0 |
-| [LLMI-T011](LLMI-T011.md) AI Software Supply Chain Compromise | observed in the wild | 4 | 41 | 2 | 5 | 7 | 1 | 0 |
+| [LLMI-T011](LLMI-T011.md) AI Software Supply Chain Compromise | observed in the wild | 4 | 43 | 2 | 5 | 7 | 1 | 0 |
 | [LLMI-T013](LLMI-T013.md) Runtime LLM Command Generation | observed in the wild | 4 | 20 | 1 | 3 | 0 | 2 | 0 |
 | [LLMI-T016](LLMI-T016.md) AI Gateway Credential Compromise | observed in the wild | 4 | 27 | 1 | 6 | 2 | 1 | 0 |
 | [LLMI-T017](LLMI-T017.md) Prompt Injection Against AI Security Scanners | observed in the wild | 4 | 5 | 1 | 1 | 2 | 2 | 0 |
 | [LLMI-T018](LLMI-T018.md) AI Coding-Assistant Workspace Abuse | observed in the wild | 4 | 33 | 1 | 3 | 6 | 2 | 0 |
-| [LLMI-T021](LLMI-T021.md) Agent Tool Poisoning and Rug Pull | observed in the wild | 4 | 10 | 1 | 1 | 3 | 3 | 0 |
+| [LLMI-T021](LLMI-T021.md) Agent Tool Poisoning and Rug Pull | observed in the wild | 4 | 11 | 1 | 1 | 3 | 3 | 0 |
 | [LLMI-T024](LLMI-T024.md) Exposed or Misconfigured AI Services | observed in the wild | 4 | 44 | 1 | 5 | 3 | 2 | 0 |
 | [LLMI-T027](LLMI-T027.md) Unsanctioned AI Runtime (Shadow AI) | observed in the wild | 4 | 4 | 2 | 4 | 1 | 2 | 0 |
 | [LLMI-T028](LLMI-T028.md) AI-Assisted Tooling Development | observed in the wild | 4 | 88 | 1 | 1 | 1 | 1 | 0 |
@@ -32,7 +32,7 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T006](LLMI-T006.md) Data or Model Poisoning | demonstrated in research | 1 | 0 | 1 | 0 | 1 | 2 | 1 |
 | [LLMI-T002](LLMI-T002.md) Indirect Prompt Injection | observed in the wild | 0 | 35 | 1 | 5 | 4 | 8 | 6 |
 | [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 21 | 2 | 3 | 2 | 1 | 3 |
-| [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 55 | 6 | 5 | 4 | 2 | 3 |
-| [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 107 | 1 | 7 | 6 | 2 | 1 |
+| [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 56 | 6 | 5 | 4 | 2 | 3 |
+| [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 109 | 1 | 7 | 6 | 2 | 1 |
 
 Pages with a worked example or hand-written notes: [LLMI-T008](LLMI-T008.md).

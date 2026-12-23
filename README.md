@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **91** | **164** | **190** | **276** | **28** | **1024** |
+| **92** | **165** | **193** | **276** | **28** | **1042** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **83** | **32** | **26** | **12** | **1096** | **128** |
+| **40** | **83** | **32** | **27** | **12** | **1105** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -551,6 +551,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **UTA0388** | Unattributed (OpenAI notes hallmarks consistent with PRC intelligence requirements) | tooling-development, offensive-enabler | OpenAI banned Chinese-language accounts whose activity overlaps public reporting on UTA0388 (Volexity) and UNK_DROPPITCH… | moderate |
 | **Jieyou** | Unattributed Chinese-language phishing-as-a-service platform | tooling-development | GTIG reports that the Chinese-language Jieyou phishing-as-a-service platform, first seen in March 2026, added an LLM chatbot in… | moderate |
 | **Xanthorox** | Unattributed underground 'malicious AI' service | offensive-enabler | GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a… | moderate |
+| **CL-CRI-1331** | Not stated in report; Com-affiliated data-extortion brand (Unit 42) | offensive-enabler | Palo Alto Networks Unit 42 tracks Inception (CL-CRI-1331) as a Com-affiliated extortion brand whose operators, like other Com… | moderate |
 
 <!-- gen:actors:end -->
 
@@ -724,6 +725,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Crimson Sandstorm LLM use for social engineering, .NET development and evasion research (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that the IRGC-linked Crimson Sandstorm used LLMs for social-engineering support, troubleshooting errors, .NET development… |
 | **Charcoal Typhoon LLM use for tooling, scripting and social-engineering content (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that the Chinese state-affiliated Charcoal Typhoon made limited exploratory use of LLMs to support tooling development… |
 | **Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that Salmon Typhoon's LLM interactions throughout 2023 were exploratory, testing LLMs for sourcing information on… |
+| **LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer** | 2026-12 | 2026-12-21 |  | moderate | JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in… |
 
 <!-- gen:campaigns:end -->
 
@@ -923,6 +925,9 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)** | defensive-research | research | moderate |
 | **Operação Máquina de Fraudes (PCGO): deepfake of a Catholic priest in a fake donation drive leads to a wider fraud, illegal-betting and laundering structure** | fraud | observed | moderate |
 | **Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)** | exploitation | observed | moderate |
+| **Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP** | intrusion | observed | low |
+| **ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users** | intrusion | observed | low |
+| **UNC6395 steals data from Salesforce instances with OAuth tokens of the Salesloft Drift AI chat agent integration** | supply-chain | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1463,6 +1468,7 @@ MITRE ATLAS is essential, but it does not cover the whole AI system. LLMInjectio
 | [Careful Adoption of Agentic AI Services (joint guidance)](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services) | government-guidance | Government-endorsed agentic risk categories and mitigations (layered defences… |
 | [NIST COSAiS / COSIS control overlays (SP 800-53) for AI systems](https://csrc.nist.gov/Projects/cosais) | control-overlay | SP 800-53 control mapping for AI systems (drafts only; no overlay is final) |
 | [Brasil: PL 2.338/2023 (marco legal / Lei Geral de IA)](https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262) | regulation | Contexto regulatório brasileiro; descrever como pendente (substitutivo da Câmara de… |
+| [União Europeia: AI Act (Regulamento (UE) 2024/1689), alterado pelo Digital Omnibus on AI (Regulamento (UE) 2026/1744)](https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai) | regulation | Contexto regulatório europeu; datas lidas no Legislative Train do Parlamento Europeu… |
 
 <!-- gen:frameworks:end -->
 
@@ -1735,9 +1741,9 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 755 |
-| **B** | Strong secondary | 217 |
-| **C** | Reputable press | 44 |
+| **A** | Primary or authoritative | 761 |
+| **B** | Strong secondary | 227 |
+| **C** | Reputable press | 46 |
 | **D** | Community | 8 |
 | **E** | Unsupported | 0 |
 
@@ -1745,21 +1751,21 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 387 |
-| **B** | Established primary research or government | 434 |
-| **C** | Secondary or commercial-interest | 109 |
-| **D** | Self-published, community or aggregator | 94 |
+| **A** | System of record or first-party disclosure | 389 |
+| **B** | Established primary research or government | 441 |
+| **C** | Secondary or commercial-interest | 114 |
+| **D** | Self-published, community or aggregator | 98 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 157 |
-| **2** | Probably true (first-hand) | 697 |
-| **3** | Possibly true (relayed) | 160 |
+| **1** | Confirmed by another publisher wherever cited | 159 |
+| **2** | Probably true (first-hand) | 705 |
+| **3** | Possibly true (relayed) | 164 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 9 |
+| **6** | Cannot be judged | 13 |
 
 <!-- gen:source-grades:end -->
 

@@ -13321,5 +13321,113 @@
     "evidence_sources": [
       "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
     ]
+  },
+  {
+    "id": "REL-1267",
+    "type": "relationship",
+    "source": "ACTOR-CL-CRI-1331",
+    "relationship": "conducts",
+    "target": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1268",
+    "type": "relationship",
+    "source": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+    "relationship": "uses-tool",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1269",
+    "type": "relationship",
+    "source": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1270",
+    "type": "relationship",
+    "source": "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+    "relationship": "uses-tool",
+    "target": "TOOL-ARTEX",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-PANW-WEEKS-INTO-HOURS-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1271",
+    "type": "relationship",
+    "source": "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "assessed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-PANW-WEEKS-INTO-HOURS-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1272",
+    "type": "relationship",
+    "source": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+    "relationship": "uses",
+    "target": "LLMI-T011",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1273",
+    "type": "relationship",
+    "source": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+    "relationship": "uses",
+    "target": "LLMI-T021",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1274",
+    "type": "relationship",
+    "source": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+    "relationship": "uses",
+    "target": "LLMI-T008",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1275",
+    "type": "relationship",
+    "source": "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08"
+    ]
   }
 ]
