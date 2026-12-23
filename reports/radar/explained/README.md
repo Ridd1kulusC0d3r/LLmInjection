@@ -1,8 +1,8 @@
 # Radar explicado
 
-Gerado por `scripts/radar_pipeline.py` em 2026-12-23 12:00 UTC, a partir do radar de 2026-12-22. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
+Gerado por `scripts/radar_pipeline.py` em 2026-12-23 16:44 UTC, a partir do radar de 2026-12-23. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
 
-**24 aprovadas e explicadas · 16 aguardam analista · 0 rejeitadas.**
+**26 aprovadas e explicadas · 15 aguardam analista · 0 rejeitadas.**
 
 > Aprovado quer dizer apto a ser explicado e publicado como pista contextualizada. Nada aqui é registro validado.
 
@@ -33,6 +33,8 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-23 12:00 UTC, a partir do rada
 | [Memory Is a Feature. It Is Also an Attack Surface](RDX-5C319D9012682C.md) | LLMI-T009 | A2 | OWASP |
 | [FinBot CTF Is Live: A Hands-On Companion to the OWASP GenAI Security Project](RDX-5ECE7AE4B81C0F.md) | LLMI-T026 | A2 | OWASP |
 | [Mitigating prompt injection attacks with a layered defense strategy](RDX-91AA1A6E056818.md) | LLMI-T002, LLMI-T001 | A2 | Google |
+| [Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents](RDX-86F6894541E58D.md) | LLMI-T002, LLMI-T008 | B4 | arXiv |
+| [Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study](RDX-F91D6DC842145D.md) | LLMI-T022 | B4 | arXiv |
 | [Integrating LLMs into Web Applications: A Practical Framework for Architecture, Cost Control and Prompt-Inject](RDX-B86D5134607C61.md) | LLMI-T002, LLMI-T022 | B4 | OpenAlex |
 
 ## Aguardam analista
@@ -42,6 +44,7 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-23 12:00 UTC, a partir do rada
 | [Beyond patching: Protecting your business against AI-enabled attacks like ARTEX](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) | já registrado: enriquecer VULN-ASPNET-CVE-2026-142748 |
 | [CVE-2026-62970: Nextcloud MCP Server is a production-ready MCP server that connects AI assistants to a Nextclo](https://nvd.nist.gov/vuln/detail/CVE-2026-62970) | já registrado: enriquecer VULN-NEXTCLOUD-MCP-CVE-2026-62970 |
 | [CVE-2026-82400: OpenA2A AIM provides cryptographic identity, capability authorization, and audit trails for AI](https://nvd.nist.gov/vuln/detail/CVE-2026-82400) | já registrado: enriquecer VULN-OPENA2A-AIM-SDK-CVE-2026-82400 |
+| [Malicious code in pymilvus (PyPI)](https://github.com/advisories/GHSA-3qrm-jmpj-x547) | já registrado: enriquecer VULN-PYMILVUS-MALWARE-2026-12 |
 | [Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution](https://securelist.com/python-pickle-exploitation/122317/) | já registrado: enriquecer SRC-SECURELIST-PICKLE-2026-12 |
 | [CISA KEV: CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability](https://nvd.nist.gov/vuln/detail/CVE-2026-144435) | já registrado: enriquecer VULN-F5-AI-GUARDRAILS-CVE-2026-144435 |
 | [Millennium expands access to OpenAI models and expertise](https://openai.com/index/millennium-expands-openai-access) | sem ameaça explícita |
@@ -49,8 +52,6 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-23 12:00 UTC, a partir do rada
 | [OWASP GenAI Security Project Unveils 2026 Top 10 for LLM Applications, New Agent Control Standard and Sponsors](https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/?utm_source=rss&utm_medium=rss&utm_campaign=owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members) | já registrado: enriquecer SRC-OWASP-GENAI-2026-09-ANNOUNCE |
 | [GenAI and Agentic AI Exploit Roundup Q2 2026](https://genai.owasp.org/2026/07/08/genai-and-agentic-ai-exploit-roundup-q2-2026/?utm_source=rss&utm_medium=rss&utm_campaign=genai-and-agentic-ai-exploit-roundup-q2-2026) | já registrado: enriquecer SRC-OWASP-EXPLOIT-ROUNDUP-2026-Q2 |
 | [andyfresh72/coalescent-ai-ethics: v1.0.0 - Immanent Symplectic Ethics PoC Release](https://doi.org/10.5281/zenodo.25462207) | release de software indexado como artigo |
-| [AdaptShield: Adaptive Semantic Defense for LLM Prompt Injection Attacks](https://doi.org/10.22214/ijraset.2026.86161) | data de publicação futura |
-| [A Representation-Level Analysis of Why Simple-Transformation Jailbreaks Bypass the Safety Boundary in the Reas](https://doi.org/10.32604/cmes.2027.091592) | data de publicação futura |
 | [Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer](https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html) | sem fonte primária citada; fonte única de grau C |
 | [Shai-Hulud Returns, This Time Targeting AI Agents](https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents) | sem fonte primária citada; fonte única de grau C |
 | [AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment](https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html) | sem fonte primária citada; já registrado: enriquecer SRC-THN-BLOOM-PLACEHOLDERS-2026-12; fonte única de grau C |
