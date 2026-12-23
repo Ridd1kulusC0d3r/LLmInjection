@@ -2,6 +2,10 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-23 — Ecosystem: TRUDI defensive DFIR agent
+
+- `ECO-165` TRUDI (`nebulae/trudi`, MIT): autonomous DFIR agent on the SANS SIFT Workstation with an MCP tool server, a phase director and an adversarial reviewer that gates findings; read-only evidence handling enforced in code. Read from the README; hackathon project, accuracy figures self-reported, live-response layer experimental.
+
 ## 2026-12-23 — Source inventory: incident hubs, ecosystem and reliability checks
 
 - **Input**: a user-supplied, AI-compiled source inventory (memo, spreadsheet with 213 URLs and 8 reliability alerts). Its claims were treated as leads. Only pages read in the original were promoted.

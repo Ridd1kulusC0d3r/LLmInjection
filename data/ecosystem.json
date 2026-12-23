@@ -4286,5 +4286,28 @@
       "license": "CC-BY-4.0 (README statement)",
       "last_commit": "2026-12-07"
     }
+  },
+  {
+    "id": "ECO-165",
+    "type": "ecosystem",
+    "name": "TRUDI (Threat Response Unit for Digital Investigation)",
+    "owner": "nebulae",
+    "url": "https://github.com/nebulae/trudi",
+    "section": "defence",
+    "evidence_class": "defence-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Autonomous DFIR agent built on the SANS SIFT Workstation for the SANS/Devpost Find Evil! hackathon (April-June 2026). An LLM analyst runs forensic tools through an MCP server (disk triage, Volatility memory forensics, Windows artefact parsing, Plaso timelines, YARA hunting, IOC enrichment, ATT&CK mapping); a separate phase director drives a Triage-Collect-Analyze-Scan-Report state machine, and an adversarial reviewer generates competing hypotheses, checks citations and gates findings before the report. Reviewer and director backends are swappable, including local OpenAI-compatible models. Read-only evidence handling is enforced in code (output paths under evidence locations are refused before every subprocess call), not only by instruction. A Velociraptor live-monitoring and auto-response layer is marked experimental by the project and is the only mode that writes to a system, through a separately gated approval path. Relevance here: a defensive example of an agent operating on hostile evidence, with an execution-level guardrail and an adversarial review gate; its accuracy report is self-reported against the project's own case answer keys. Hackathon project; maturity not independently validated.",
+    "source_grade": "C",
+    "provenance": "read on 2026-12-23 from raw README and LICENSE (raw.githubusercontent.com HEAD d7eca52); lead supplied by the user; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "raw README and LICENSE fetch; git clone --depth 1 --no-checkout (commit date only)",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "MIT",
+      "last_commit": "2026-10-30"
+    }
   }
 ]
