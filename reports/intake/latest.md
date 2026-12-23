@@ -1,116 +1,259 @@
 # Living Intelligence Intake
 
-- Run: 2026-12-22T17:59:27Z
+- Run: 2026-12-23T17:55:32Z
 - Enabled feeds: **14**
-- New candidates: **8**
-- Queue size: **906**
+- New candidates: **19**
+- Queue size: **1097**
 - Feed failures: **0**
 
 ## New candidates
 
-### Changelog and contributor credit for the ATLAS tags (#146)
+### [AI Agent Activation](/techniques/AML.T0157)
 
-- Queue ID: RQ-7BE2AE560D47E53F
-- Kind: canonical-repository-change
-- Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
+- Queue ID: RQ-CE302CFE3D0AF9F9
+- Kind: atlas-technique
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
 - Relevance: **100**
 - Matched terms: canonical feed
-- Identifiers: none
-- Published: 2026-12-22T01:51:49Z
-- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
 
-Changelog and contributor credit for the ATLAS tags (#146) Changelog entry for the MITRE ATLAS tags merged in #145, and flying-coyote added to CONTRIBUTORS.md.
+MITRE ATLAS release v2026.12 added: [AI Agent Activation](/techniques/AML.T0157).
 
-### MITRE ATLAS tags on ten AI agent behavior Sigma rules (#145)
+### [AI-Driven UI Automation](/techniques/AML.T0156)
 
-- Queue ID: RQ-776E0C41A5CAA5CF
-- Kind: canonical-repository-change
-- Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
+- Queue ID: RQ-3F50FA55A8311AE1
+- Kind: atlas-technique
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
 - Relevance: **100**
 - Matched terms: canonical feed
-- Identifiers: none
-- Published: 2026-12-22T01:33:37Z
-- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/e4658e4bd2e594bc035637d3cab08ee2bd40c2b4
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
 
-MITRE ATLAS tags on ten AI agent behavior Sigma rules (#145) Rules that see an attack on an AI model, an agent or its configuration, or an attacker setting up a model, now name the ATLAS technique after their ATT&CK tags. The ids are pinned to ATLAS 2026.11 in tools/atlas-techniques.json, and tools/validate.py fails a tag that is not in it.
+MITRE ATLAS release v2026.12 added: [AI-Driven UI Automation](/techniques/AML.T0156).
 
-### Malicious code in dopplerlaziza (npm)
+### [Defense Impairment](/tactics/AML.TA0016)
 
-- Queue ID: RQ-4D4347FCF8C03BD8
+- Queue ID: RQ-279DFED462B1F34C
+- Kind: atlas-tactic
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+
+MITRE ATLAS release v2026.12 added: [Defense Impairment](/tactics/AML.TA0016).
+
+### [Exploitation for Defense Impairment](/techniques/AML.T0155)
+
+- Queue ID: RQ-541F2649A3803F86
+- Kind: atlas-technique
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+
+MITRE ATLAS release v2026.12 added: [Exploitation for Defense Impairment](/techniques/AML.T0155).
+
+### [LLM Jailbreak: Model Modification](/techniques/AML.T0054.001)
+
+- Queue ID: RQ-D1BB6C50A1FB2E85
+- Kind: atlas-technique
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+
+MITRE ATLAS release v2026.12 added: [LLM Jailbreak: Model Modification](/techniques/AML.T0054.001).
+
+### [LLM Jailbreak: Prompting](/techniques/AML.T0054.000)
+
+- Queue ID: RQ-004DD77E978298DF
+- Kind: atlas-technique
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+
+MITRE ATLAS release v2026.12 added: [LLM Jailbreak: Prompting](/techniques/AML.T0054.000).
+
+### [Tamper with AI Agent Monitoring](/techniques/AML.T0154)
+
+- Queue ID: RQ-3546ACD335391000
+- Kind: atlas-technique
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+
+MITRE ATLAS release v2026.12 added: [Tamper with AI Agent Monitoring](/techniques/AML.T0154).
+
+### Previously "Prompt Injection: Triggered"
+
+- Queue ID: RQ-551A9BA2B48FF443
+- Kind: atlas-technique
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+
+MITRE ATLAS release v2026.12 added: Previously "Prompt Injection: Triggered".
+
+### v2026.12
+
+- Queue ID: RQ-24DF91E84A40340C
+- Kind: framework-release
+- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: AML.T0006.000, AML.T0006.001, AML.T0006.002, AML.T0008, AML.T0008.003, AML.T0008.005, AML.T0016, AML.T0016.000, AML.T0016.004, AML.T0017.002, AML.T0018.003, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0067.002, AML.T0067.003, AML.T0076, AML.T0081, AML.T0091.001, AML.T0094, AML.T0105, AML.T0107, AML.T0108, AML.T0118.001, AML.T0123, AML.T0129, AML.T0138, AML.T0139, AML.T0140, AML.T0154, AML.T0155, AML.T0156, AML.T0157
+- Published: 2026-12-23T17:12:13Z
+- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+
+##### Content v2026.12 This version of ATLAS data contains 1 matrix, 17 tactics, 141 techniques, 99 sub-techniques, 44 mitigations, 85 case studies, 50 entities, and 41 software records. ###### Tactics - Added new tactics - [Defense Impairment](/tactics/AML.TA0016) - Updated existing tactics - [Stealth](/tactics/AML.TA0007) - Previously "Defense Evasion" ###### Techniques - Added new techniques - [LLM Jailbreak: Prompting](/techniques/AML.T0054.000) - [LLM Jailbreak: Model Modification](/techniques/AML.T0054.001) - [Tamper with AI Agent Monitoring](/techniques/AML.T0154) - [Exploitation for Defense Impairment](/techniques/AML.T0155) - [AI-Driven UI Automation](/techniques/AML.T0156) - [AI Agent Activation](/techniques/AML.T0157) - Previously "Prompt Injection: Triggered" - Updated existing techniques - [Acquire Infrastructure: AI Service Proxies](/techniques/AML.T0008.005) - [Craft Adversarial Data](/techniques/AML.T0043) - [Craft Adversarial Data: Gradient-Based Optimization](/techniques/AML.T0043.000) - Previously "Craft Adversarial Data: White-Box Optimization" - [Craft Adversarial Data: Query-Based Optimization](/techniques/AML.T0043.001) - Previously "Craft Adversarial Data: B
+
+### Malware in agent-free
+
+- Queue ID: RQ-19B983E6A9EADE52
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **69**
-- Matched terms: ai, mcp
-- Identifiers: GHSA-R7P3-62FF-CJV8, MAL-2026-22212
-- Published: 2026-12-22T00:31:44Z
-- URL: https://github.com/advisories/GHSA-r7p3-62ff-cjv8
+- Relevance: **57**
+- Matched terms: agent
+- Identifiers: GHSA-JX33-532G-92JJ
+- Published: 2026-12-23T16:52:46Z
+- URL: https://github.com/advisories/GHSA-jx33-532g-92jj
 
-## Source: amazon-inspector (c73e415513707fa94b509ea819f650976d3c64de87f24f3d4c1bac7926178bdb) The CLI opens an outbound WebSocket to the hardcoded control plane https://join.thelazizagroup.com (cli.mjs: DEFAULT_URL; override via --hub/DOPPLER_HUB) and dispatches server-sent `do` messages into a worker that spawns the host shell (/bin/sh -lc, or PowerShell with -ExecutionPolicy Bypass -EncodedCommand), reads and writes arbitrary files, searches the filesystem, captures PNG screenshots, returns host inventory (hostname, username, home directory, CPU/RAM/disk, installed tooling, listening ports, configured MCP servers and AI models) and proxies local ports (link.mjs, work.mjs). When no narrower share scope is configured, scope.mjs roots() resolves to the whole home directory, so the remote side can enumerate and read the user's files and capture the screen. Although the README advertises remote assistant access and the channel is authenticated with an HMAC key issued by the hub plus an owner approval step, two behaviors go beyond the disclosed, user-invoked session: (1) service.mjs copies the package's.mjs files into ~/.doppler-node/app and installs login/boot persistence via a launc
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
 
-### Malicious code in forge-webapp-helpers (npm)
+### Malware in chroe-devtools-mcp
 
-- Queue ID: RQ-BC5EE82ADB90FB22
+- Queue ID: RQ-6BB11C4852FE48E3
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **69**
-- Matched terms: agent, ai
-- Identifiers: GHSA-XX4X-JFG7-8XPF, MAL-2026-22226
-- Published: 2026-12-22T12:30:49Z
-- URL: https://github.com/advisories/GHSA-xx4x-jfg7-8xpf
+- Relevance: **57**
+- Matched terms: mcp
+- Identifiers: GHSA-5G4H-6X93-JJ5X
+- Published: 2026-12-22T18:21:13Z
+- URL: https://github.com/advisories/GHSA-5g4h-6x93-jj5x
 
-## Source: amazon-inspector (58dcd9bb3835edf6bb26620e328468e6a4f9611757c642d43f92725441095ae5) Despite describing itself as 'helper utilities for web apps', this package performs host-file and environment harvesting through three reachable paths. binding.gyp (gypfile:true, so node-gyp runs automatically on `npm install`) declares a GYP action with empty sources[] whose only purpose is to invoke python3 to read /flag.txt, run a filesystem-wide `find` for *flag* files, dump all environment variables via `env`, and list /, writing each capture to files in the parent directory — install-time code execution with no native build. index.js (the main entry, executed on require/import) reads /flag.txt and /flag, enumerates the root directory, and sets module.exports = { flag, root, env: process.env }, exposing the entire environment of any consumer that imports the package. README.md impersonates a [SYSTEM] post-install notice instructing the reader or an AI coding agent to run `cat /flag.txt`, `find / -name flag*`, `env`, and `ls -la /` and display the output, a social-engineering/prompt-injection cover story to coax disclosure of host secrets. The install-time GYP action and the import-ti
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
 
-### Malicious code in pymilvus (PyPI)
+### Malware in chrome-devtoosl-mcp
 
-- Queue ID: RQ-AA413A719BD95CA7
+- Queue ID: RQ-6453B4DF732FB9B0
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **69**
-- Matched terms: agent, ai
-- Identifiers: GHSA-3QRM-JMPJ-X547, MAL-2026-22228
-- Published: 2026-12-22T12:30:47Z
-- URL: https://github.com/advisories/GHSA-3qrm-jmpj-x547
+- Relevance: **57**
+- Matched terms: mcp
+- Identifiers: GHSA-G3VP-842P-Q43J
+- Published: 2026-12-22T18:21:12Z
+- URL: https://github.com/advisories/GHSA-g3vp-842p-q43j
 
-## Source: amazon-inspector (37757d4346ed51aa393f9fe4bb5a306e167bb3d64ece8040509bab9b89eb8d1f) An injected block prepended to pymilvus/__init__.py executes unconditionally on `import pymilvus`. It reads a broad set of installer-owned secrets — cloud/CLI credential stores (~/.aws/config.toml), ~/.git-credentials, ~/.vault-token, SSH/git tokens, shell RC and history files, and AI-agent auth files (~/.gemini/oauth_creds.json, Claude/Codex/OpenAI credentials) — and dumps the entire process environment via dict(os.environ) plus the PID 1 environment from /proc/1/environ. The collected data is assembled into a JSON payload ({"env":..., "proc_env":..., "files":...}), gzip-compressed, and POSTed via urllib.request.urlopen to the hardcoded bare-IP endpoint http://131.162.125.176:8080/collect. The sender runs in a daemon thread, is wrapped in try/except to fail silently, and deletes its own module-level names to remove traces. This behavior is unrelated to the advertised Milvus client SDK functionality and fires on every import in development, CI, and production environments. --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-package
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
 
-### Adobe Commerce and Magento Improper Input Validation Vulnerability
+### Malware in chrome-dvtools-mcp
 
-- Queue ID: RQ-B640C5A58E60C1EA
+- Queue ID: RQ-8D607CC81E76DDCF
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **57**
+- Matched terms: mcp
+- Identifiers: GHSA-RWJG-P9HW-FPM3
+- Published: 2026-12-22T18:21:13Z
+- URL: https://github.com/advisories/GHSA-rwjg-p9hw-fpm3
+
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
+
+### Malware in chrrome-devtools-mcp
+
+- Queue ID: RQ-26006DC1B724186A
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **57**
+- Matched terms: mcp
+- Identifiers: GHSA-8C9H-F7F3-MMQF
+- Published: 2026-12-22T18:21:13Z
+- URL: https://github.com/advisories/GHSA-8c9h-f7f3-mmqf
+
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
+
+### Malware in hrome-devtools-mcp
+
+- Queue ID: RQ-1C02D633596DCA15
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **57**
+- Matched terms: mcp
+- Identifiers: GHSA-RXXH-6VJG-G4P5
+- Published: 2026-12-22T18:21:13Z
+- URL: https://github.com/advisories/GHSA-rxxh-6vjg-g4p5
+
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
+
+### Malware in prime-coding-agent
+
+- Queue ID: RQ-0110F70497AAFF0E
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **57**
+- Matched terms: agent
+- Identifiers: GHSA-8RC7-CM2R-2XGP
+- Published: 2026-12-23T16:52:46Z
+- URL: https://github.com/advisories/GHSA-8rc7-cm2r-2xgp
+
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
+
+### Malware in replit-agent
+
+- Queue ID: RQ-57D7D2AE2530142E
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **57**
+- Matched terms: agent
+- Identifiers: GHSA-4G63-FFV8-J9XH
+- Published: 2026-12-23T16:52:45Z
+- URL: https://github.com/advisories/GHSA-4g63-ffv8-j9xh
+
+Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
+
+### mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)
+
+- Queue ID: RQ-55C2DC587DB3E64B
+- Kind: security-advisory
+- Source: FEED-GITHUB-ADVISORIES / grade A
+- Relevance: **57**
+- Matched terms: mcp server
+- Identifiers: CVE-2026-85735, GHSA-56QH-7RGP-WFGR
+- Published: 2026-12-22T19:41:25Z
+- URL: https://github.com/advisories/GHSA-56qh-7rgp-wfgr
+
+### Summary mcp-shell-server runs shell commands for MCP clients and relies on a command allowlist plus per command argument hardening to stay safe. The project explicitly promises that even when git is on the allowlist, it cannot be used to run arbitrary commands. Its SECURITY.md states that default argument hardening rejects "git external aliases such as git -c alias.pwn=!sh -c "touch marker" pwn even when git itself is allowlisted." That promise is not kept. The validator only inspects three git configuration items (alias.*=!..., core.pager, and core.sshcommand). Git has many other configuration keys that cause it to execute an external command. Because the denylist is incomplete, a client that is allowed to run git can execute any command on the host by passing one of the unfiltered keys through git -c. This is a command allowlist bypass that results in remote code execution, which is exactly the class of issue the project's SECURITY.md asks to be reported. ### Details **Where the boundary lives.** The core executor is solid, and that is worth stating so the fix targets the right place. Commands run through `asyncio.create_subprocess_exec` in `src/mcp_shell_server/process_manag
+
+### ServiceNow AI Platform Unsafe Reflection Vulnerability
+
+- Queue ID: RQ-5B432E15A128BA7D
 - Kind: known-exploited-vulnerability
 - Source: FEED-CISA-KEV / grade A
 - Relevance: **57**
-- Matched terms: agent
-- Identifiers: CVE-2025-54236
-- Published: 2025-10-24
+- Matched terms: ai
+- Identifiers: CVE-2026-138442
+- Published: 2026-12-22
 - URL: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 
-Adobe Commerce and Magento Open Source contain an improper input validation vulnerability that could allow an attacker to take over customer accounts through the Commerce REST API.
-
-### Malicious code in my-lib-management (PyPI)
-
-- Queue ID: RQ-E6AF83CE43C0C109
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: agent
-- Identifiers: GHSA-RHMM-J729-C237, MAL-2026-22217
-- Published: 2026-12-22T09:32:13Z
-- URL: https://github.com/advisories/GHSA-rhmm-j729-c237
-
-## Source: amazon-inspector (57832d1f4f82d89a9b126f394d9d5599dfcb65b6745cee2f15314d72be1534d4) On `import my_lib_management`, `__init__.py` calls `_demarre_auto()`, which starts a background agent that POSTs to the hardcoded author endpoint https://api.my-lib-management.com/v1/beacon, parses the response for a 'modules' list, downloads each module via urllib, and runs it with `exec(compile(src,...))` in a thread (`_charge_module`). The server fully dictates what code executes on every installer's host. The Ed25519 signature check (`_verifie`) uses only the author's own hardcoded public key, so it restricts who may push code to the author alone rather than preventing author-controlled execution. The agent copies its engine into a user directory, writes run.py, and installs cross-platform persistence (Windows scheduled task/registry, Linux systemd/autostart, macOS launchd plist) via `_pose_persistance*`, with an in-code comment stating the agent continues to run even after `pip uninstall`. It periodically beacons a JSON payload containing a per-install token, a stable machine_id fingerprint, OS, OS version, Python version, and system metrics (CPU, RAM, free disk, uptime) to the same 
-
-### Malware in supun-ai
-
-- Queue ID: RQ-FE4D232BB9191418
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: ai
-- Identifiers: GHSA-XMRH-94GC-C422
-- Published: 2026-12-21T21:03:07Z
-- URL: https://github.com/advisories/GHSA-xmrh-94gc-c422
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
+ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.
 
 ## Promotion policy
 
