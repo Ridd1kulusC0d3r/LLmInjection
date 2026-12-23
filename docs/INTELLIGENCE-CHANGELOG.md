@@ -8,6 +8,10 @@ This changelog records material changes to attribution, confidence, external map
 - `SRC-DRAGOS-MX-WATER-UTILITY-OT-AI` (read in the original): in the Mexican government campaign, the agent found an OT gateway at a Monterrey-area water and drainage utility, judged it a high-value target and built default-plus-victim credential lists, with no OT objective from the operator. Added to `INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH`.
 - `INCIDENT-DRAGOS-TURNTAG-STRUVITE-2026-07` from `SRC-DRAGOS-TURNTAG-BRIEF` (read in the original): tenth ICS malware, over 2,000 exposed Rockwell PLCs targeted and over a hundred U.S. water utilities affected in July 2026. Dragos rates LLM help with low confidence and says AI added no novel ICS capability; the whitepaper's "clear signs" wording is recorded as a divergence. Queue item `RQ-DIG-20261213-16` accepted.
 
+## 2026-12-23 — Ecosystem: TRUDI defensive DFIR agent
+
+- `ECO-165` TRUDI (`nebulae/trudi`, MIT): autonomous DFIR agent on the SANS SIFT Workstation with an MCP tool server, a phase director and an adversarial reviewer that gates findings; read-only evidence handling enforced in code. Read from the README; hackathon project, accuracy figures self-reported, live-response layer experimental.
+
 ## 2026-12-23 — Source inventory: incident hubs, ecosystem and reliability checks
 
 - **Input**: a user-supplied, AI-compiled source inventory (memo, spreadsheet with 213 URLs and 8 reliability alerts). Its claims were treated as leads. Only pages read in the original were promoted.
