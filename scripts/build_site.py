@@ -185,15 +185,18 @@ def version_assets(out: Path) -> str:
     """One build per page view (QA F-01). GitHub Pages caches every file for ten minutes, so without this a returning
     visitor can mix this build's JavaScript with the last build's JSON. The build id goes into build.json, into the
     LLMI_BUILD constant of i18n.js (which adds ?v=<id> to every same-origin fetch and checks build.json on load) and as
-    ?v=<id> onto every local script and stylesheet in the root HTML pages."""
+    ?v=<id> onto every local script and stylesheet in every HTML page of the build."""
     bid = build_id(out)
     i18n = out / "i18n.js"
     js = i18n.read_text(encoding="utf-8")
     assert 'const LLMI_BUILD="dev";' in js, "i18n.js lost its build-id placeholder"
     i18n.write_text(js.replace('const LLMI_BUILD="dev";', f'const LLMI_BUILD="{bid}";', 1), encoding="utf-8")
-    for page in sorted(out.glob("*.html")):
+    # every page, not only the root ones: the report pages under relatorios/ load ../style.css too
+    for page in sorted(out.rglob("*.html")):
         html = page.read_text(encoding="utf-8")
-        page.write_text(ASSET_REF.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={bid}{m.group(3)}", html), encoding="utf-8")
+        new = ASSET_REF.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={bid}{m.group(3)}", html)
+        if new != html:
+            page.write_text(new, encoding="utf-8")
     (out / "build.json").write_text(json.dumps({"build": bid}), encoding="utf-8")
     return bid
 
