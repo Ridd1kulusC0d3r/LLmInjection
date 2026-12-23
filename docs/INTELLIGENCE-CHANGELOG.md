@@ -2,6 +2,33 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-23 — Source inventory: incident hubs, ecosystem and reliability checks
+
+- **Input**: a user-supplied, AI-compiled source inventory (memo, spreadsheet with 213 URLs and 8 reliability alerts). Its claims were treated as leads. Only pages read in the original were promoted.
+- **Monitoring and incident hubs** (reference-only, `role: aggregator`; limits are in the `AISRC-*` notes):
+  - New sources: `SRC-HACKINGINCIDENTS-AI`, `SRC-MANIFOLD-AGENT-INCIDENT-LEDGER`, `SRC-AI-INCIDENT-INDEX`, `SRC-AIAAIC-REPOSITORY`, `SRC-AIWILLDESTROY-SIGNALS` and `SRC-BEACON-INTEL`.
+  - Registry entries (disabled): `AISRC-HACKINGINCIDENTS`, `-MANIFOLD-LEDGER`, `-AI-INCIDENT-INDEX`, `-MIT-AI-INCIDENT-TRACKER`, `-AIAAIC`, `-AIWILLDESTROY-SIGNALS`, `-BEACON-INTEL`, `-SEKOIA-AI-THREAT-WATCH` and `-AGENTCVE`.
+  - AIID, the MIT tracker and Sekoia AI Threat Watch were already held as sources and were re-verified. The MIT tracker is an LLM classification of AIID reports, not an independent event source, so it must not be counted alongside AIID.
+  - AIAAIC: the repository footer states CC BY-SA 4.0. Its terms page sits behind a Google sign-in and was not read, so the memo's claim of a commercial-reuse restriction is unverified.
+- **Ecosystem**:
+  - Added `ECO-162` (VulcanLab/genai-security-incidents: 4,328 records in three streams that must not be summed), `ECO-163` (DevDevvy/ai-incident-atlas) and `ECO-164` (DanielDcool/ai-incidents-dataset, the GitHub mirror of AI WILL DESTROY Signals).
+  - Orca: `github.com/orca-scan/ai-incident-archive` (the memo's URL) does not resolve. `ECO-129`'s Continuum-AI-Corp URL is canonical and was left unchanged, with a provenance note. `RQ-ECO-0015` is now accepted (held as `ECO-129`).
+  - MothLabs/ai-incidents is on Hugging Face, which the ecosystem schema does not accept, so it is queued.
+- **Fixes and enrichment**:
+  - `SRC-SPYCLOUD-ARTEX-OPERATORS-2026-12`: fixed the misspelled URL ("intrustion"; the old URL redirects).
+  - Sophos CTU ARTEX financial campaign (already held): added the AdaptixC2 `msdtc.exe` SHA-256 from the primary to the IOC CSV as retro-hunt only. It is linked to the campaign by co-location only, at moderate confidence from a single vendor.
+  - `SRC-ARXIV-2605-28588-SKILL-THREATS`: the arXiv technical report behind the Snyk ToxicSkills figures, which were already held.
+- **AgentCVE reliability check**:
+  - CVE-2026-51821: the CVE record (MITRE CNA) and NVD describe SQL injection in Shenzhou Shihan Video Conference System v1.0, not AgentCVE's Copilot Extensions MCP RCE.
+  - CVE-2026-75130 (Context7 ≤ 2.1.2): the CNA, VulnCheck, gives CVSS 4.0 6.4 Medium and CVSS 3.1 9.0 Critical. Tenable headlines Medium. AgentCVE's 9.1 uses a vector that matches neither.
+  - The repository did not cite AgentCVE or carry either CVE, so no record needed correcting. AgentCVE is held as `SRC-AGENTCVE` (reliability E: leads only, CVE mismatches observed). CVE-2026-75130 is queued as a vulnerability candidate.
+- **Queued or skipped** (`RQ-INV-20261223-01` to `-10`):
+  - Unread: Reuters EU Academy (HTTP 401), academy.europa.eu (maintenance page) and artex.sh/forks (HTTP 429). The EU Academy breach stays covered through the BleepingComputer relay in `INCIDENT-EC-ARTEX-2026-11`. No AI link was read in a primary.
+  - TengHu/autonomous-pentest-agent was rejected: by its own README it is a source backup of ARTEX.
+  - Translations of held English primaries were marked duplicate: Check Point PT, Securelist TR, TrendAI PL/PT.
+  - HackerSec (PT URL) returned HTTP 403; a note was added to `RQ-DOS-20261220-07`.
+  - arXiv 2602.06547 is already held as the USENIX paper. vulnerator-ai (`ECO-128`) and the SGITF catalogue (`SRC-SGITF-AI-AGENTS`) were already held. No dossier fact was confirmed in a primary, so no dossiers were changed.
+
 ## 2026-12-23 — Digest promotions, Strix and QA data fixes
 
 - **Digest candidates promoted (read in the original)**:

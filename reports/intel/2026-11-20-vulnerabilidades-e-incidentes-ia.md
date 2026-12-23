@@ -79,7 +79,7 @@ Contagens de `data/stats.json` em 2026-12-23. Confiança na escala ICD 203; "obs
 | Incidentes | 203 | 27 | 171 | 5 | 79 | 169 |
 | Relações no grafo | 1136 | 58 | 1048 | 30 | 317 | 994 |
 
-**Fontes:** 1072. Confiabilidade A 394, B 458, C 114, D 106; credibilidade 1 162, 2 724, 3 164, 4 1, 6 21. **Vulnerabilidades:** 280. **Detecções:** 85 (N0 54, N1 4, N2 27, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 236.
+**Fontes:** 1080. Confiabilidade A 394, B 459, C 114, D 112; credibilidade 1 162, 2 725, 3 164, 4 1, 6 28. **Vulnerabilidades:** 280. **Detecções:** 85 (N0 54, N1 4, N2 27, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -114,7 +114,7 @@ Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sou
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.
 
-Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->37%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
+Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->36%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
 
 ### Atribuição por país e detecções
 
@@ -1225,7 +1225,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 
 ### Indicadores publicados
 
-Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->236<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
+Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->237<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
 
 | Indicador | Tipo | Contexto | Fonte |
 | --- | --- | --- | --- |
@@ -1773,7 +1773,7 @@ Acrescentadas na v3.1 (fora da contagem de 156):
 ## Apêndice C. IOCs com ciclo de vida
 
 <!-- BEGIN cti:appendix-iocs -->
-236 indicadores, 236 desarmados (`[.]`) ou hashes, de 25 fontes públicas. Tipos: ipv4 161, domain 35, sha256 30, url 10. Ciclo de vida em 2026-12-21: envelhecendo 125, ativo 71, persistente 30, expirado 10.
+237 indicadores, 237 desarmados (`[.]`) ou hashes, de 25 fontes públicas. Tipos: ipv4 161, domain 35, sha256 31, url 10. Ciclo de vida em 2026-12-21: envelhecendo 125, ativo 71, persistente 31, expirado 10.
 
 Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira; IP de proxy vale no máximo 90 dias desde a primeira observação, e IP de proxy residencial ou rotativo, 30. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -2015,6 +2015,7 @@ Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 
 | `843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4` | sha256 | Oktos (SOCRadar): VShell agent (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | 2026-12-16 | — | persistente | `SRC-SOCRADAR-OKTOS-2026-12` (B2) |
 | `131.162.125[.]176` | ipv4 | pymilvus 3.0.6 malicious release: hard-coded exfiltration endpoint (GHSA-3qrm-jmpj-x547); confidence high (malware advisory); may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
 | `hxxp://131.162.125[.]176:8080/collect` | url | pymilvus 3.0.6 malicious release: POST target for the gzip JSON of stolen secrets (GHSA-3qrm-jmpj-x547); confidence high; may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
+| `527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5` | sha256 | ARTEX financial campaign (Sophos CTU): AdaptixC2 backdoor staged as msdtc.exe on an ARTEX-associated host (Sophos detection ATK/AdaptixC2-U); linked to the campaign by co-location only; confidence moderate (single vendor); hashes do not expire | 2026-11-30 | — | persistente | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B2) |
 <!-- END cti:appendix-iocs -->
 
 ## Apêndice D. IOAs e TTPs por família

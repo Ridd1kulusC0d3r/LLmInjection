@@ -615,7 +615,7 @@ IOAs descrevem comportamento, não artefato: continuam valendo quando o operador
 
 ## IOCs com ciclo de vida
 
-236 indicadores, 236 desarmados (`[.]`) ou hashes, de 25 fontes públicas. Tipos: ipv4 161, domain 35, sha256 30, url 10. Ciclo de vida em 2026-12-06: ativo 177, persistente 30, envelhecendo 19, expirado 10.
+237 indicadores, 237 desarmados (`[.]`) ou hashes, de 25 fontes públicas. Tipos: ipv4 161, domain 35, sha256 31, url 10. Ciclo de vida em 2026-12-06: ativo 177, persistente 31, envelhecendo 19, expirado 10.
 
 Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira; IP de proxy vale no máximo 90 dias desde a primeira observação, e IP de proxy residencial ou rotativo, 30. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -857,3 +857,4 @@ Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 
 | `843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4` | sha256 | Oktos (SOCRadar): VShell agent (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | 2026-12-16 | — | persistente | `SRC-SOCRADAR-OKTOS-2026-12` (B2) |
 | `131.162.125[.]176` | ipv4 | pymilvus 3.0.6 malicious release: hard-coded exfiltration endpoint (GHSA-3qrm-jmpj-x547); confidence high (malware advisory); may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
 | `hxxp://131.162.125[.]176:8080/collect` | url | pymilvus 3.0.6 malicious release: POST target for the gzip JSON of stolen secrets (GHSA-3qrm-jmpj-x547); confidence high; may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
+| `527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5` | sha256 | ARTEX financial campaign (Sophos CTU): AdaptixC2 backdoor staged as msdtc.exe on an ARTEX-associated host (Sophos detection ATK/AdaptixC2-U); linked to the campaign by co-location only; confidence moderate (single vendor); hashes do not expire | 2026-11-30 | — | persistente | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B2) |

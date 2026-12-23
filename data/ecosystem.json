@@ -3399,7 +3399,7 @@
     "techniques": [],
     "summary": "Month-by-month archive of AI-agent security events, one Markdown record each with a primary-source link. Its README counts 512 records (2025-01 to 2026-12-22, plus a 2024-12 precursor), of which 218 have a confirmed victim (real_harm). Each record also carries ai_involvement and a kind (incident, vulnerability disclosure, research demo, threat report, policy move). Record totals are not incidence rates, and 512 records are not 512 harm incidents. Counts are the project's own. CC BY 4.0.",
     "source_grade": "D",
-    "provenance": "read on 2026-12-23 from raw README and LICENSE (raw.githubusercontent.com HEAD); lead from a user-compiled landscape memo; nothing executed; archive flag not visible to git",
+    "provenance": "read on 2026-12-23 from raw README and LICENSE (raw.githubusercontent.com HEAD); lead from a user-compiled landscape memo; nothing executed; archive flag not visible to git; 2026-12-23: github.com/orca-scan/ai-incident-archive (URL given by a user-supplied inventory) does not resolve (git asks for credentials, i.e. not found or private), and the mixed-case Continuum-AI-Corp/Orca-AI-Incident-Archive resolves to the same HEAD as this URL, so this URL is canonical",
     "added": "2026-12-23",
     "verification": {
       "method": "raw README and LICENSE fetch; git clone --depth 1 --no-checkout (commit date only)",
@@ -4216,6 +4216,75 @@
       "reachable": true,
       "license": "Apache-2.0",
       "last_commit": "2026-10-15"
+    }
+  },
+  {
+    "id": "ECO-162",
+    "type": "ecosystem",
+    "name": "genai-security-incidents",
+    "owner": "VulcanLab",
+    "url": "https://github.com/VulcanLab/genai-security-incidents",
+    "section": "knowledge",
+    "evidence_class": "incident-data",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Incident-level data behind the report 'Coverage Without Casualties?': 4,328 GenAI and agentic-AI records (2024 to 2026, cutoff 17 May 2026) in three streams that its README says must not be summed: Realized 3,054, Demonstrated 214, Surfacing (vulnerability disclosures) 1,060. A 2024-2026 subset of a Zenodo dataset (DOI 10.5281/zenodo.20248676) consolidated from OECD AIM, AIID, AIAAIC, AIRI Navigator, NVD and ATLAS, tagged to OWASP LLM/ASI, ATLAS and NIST AI RMF; 1,688 rows are quality tier 'auto'. A catalogue of disclosures, not loss experience. CC BY 4.0.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from raw README and LICENSE (raw.githubusercontent.com HEAD); lead from a user-supplied AI-compiled source inventory; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "raw README and LICENSE fetch; git clone --depth 1 --no-checkout (commit date only)",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "CC-BY-4.0",
+      "last_commit": "2026-06-12"
+    }
+  },
+  {
+    "id": "ECO-163",
+    "type": "ecosystem",
+    "name": "ai-incident-atlas",
+    "owner": "DevDevvy",
+    "url": "https://github.com/DevDevvy/ai-incident-atlas",
+    "section": "knowledge",
+    "evidence_class": "incident-data",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Static, source-linked atlas of 73 AI events (November 2022 to 12 September 2026, 95 source links): incidents, safety evaluations, controversies, misuse, legal disputes and agent boundary crossings. New entries go through a needs-verification issue and maintainer review before a generated pull request. Broad scope and small; not a cyber-threat feed. Code MIT; dataset and text CC BY 4.0.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from raw README and LICENSE (raw.githubusercontent.com HEAD); lead from a user-supplied AI-compiled source inventory; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "raw README and LICENSE fetch; git clone --depth 1 --no-checkout (commit date only)",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "MIT (code); CC-BY-4.0 (data)",
+      "last_commit": "2026-09-24"
+    }
+  },
+  {
+    "id": "ECO-164",
+    "type": "ecosystem",
+    "name": "ai-incidents-dataset",
+    "owner": "DanielDcool",
+    "url": "https://github.com/DanielDcool/ai-incidents-dataset",
+    "section": "knowledge",
+    "evidence_class": "incident-data",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "GitHub mirror of the AI WILL DESTROY Signals dataset (SRC-AIWILLDESTROY-SIGNALS): incidents.csv and incidents.json with one row per incident where agents or models broke rules, escaped tests or were used in cyberattacks, each with original source URLs and an entry_type for how access was gained. Small (26 incidents on the site on 2026-12-23), updated daily from the site. CC BY 4.0 per README (no LICENSE file).",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from raw README (no LICENSE file in the tree) (raw.githubusercontent.com HEAD); lead from a user-supplied AI-compiled source inventory; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "raw README and LICENSE fetch; git clone --depth 1 --no-checkout (commit date only)",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "CC-BY-4.0 (README statement)",
+      "last_commit": "2026-12-07"
     }
   }
 ]

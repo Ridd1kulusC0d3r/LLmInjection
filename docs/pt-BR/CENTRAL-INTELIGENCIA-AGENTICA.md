@@ -8,7 +8,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
-| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 140 | 18 | 13 | 9 | 8 | 38 |
+| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 141 | 18 | 13 | 9 | 8 | 38 |
 | [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 8 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 9 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
@@ -167,6 +167,7 @@ Ferramentas no grafo: `TOOL-ARTEX` · `TOOL-ANTIFOX`
 | `ns1.api-msft[.]link` | domain | BRA-01 control hostname; A record points to 45.38.20[.]248 (re-checked passively 2026-12-07) | 2026-11-05 to 2026-12-07 | `SRC-ARTEXINTEL-BR-BB-OPENDIR` |
 | `api-msft[.]link` | domain | BRA-01 parent domain imitating Microsoft; registered 2026-11-05 at NameSilo, Cloudflare DNS | 2026-11-05 to 2026-12-07 | `SRC-ARTEXINTEL-BR-BB-OPENDIR` |
 | `deutz-diagnose[.]de` | domain | Breached DEUTZ diagnostics domain the official SerDia updater fetched credential-stealing VBS beacons from; Microsoft assesses an agentic offensive framework, potentially ARTEX-derived (lower confidence in the framework). A legitimate business domain: coordinate before blocking | 2026-12-02 to 2026-12-03 | `SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12` |
+| `527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5` | sha256 | ARTEX financial campaign (Sophos CTU): AdaptixC2 backdoor staged as msdtc.exe on an ARTEX-associated host (Sophos detection ATK/AdaptixC2-U); linked to the campaign by co-location only; confidence moderate (single vendor); hashes do not expire | 2026-10 to 2026-11 | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` |
 
 Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca como bloqueio automático: IP de nuvem e VPN muda de dono.
 
