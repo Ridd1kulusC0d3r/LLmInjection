@@ -1670,5 +1670,20 @@
       "inventory of installed agent skills (.agents, .claude, .cursor folders)"
     ],
     "test_ids": []
+  },
+  {
+    "id": "DET-AI-PROV-20261223-01",
+    "type": "detection",
+    "name": "Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData",
+    "category": "endpoint",
+    "status": "specification",
+    "maturity_level": "N0",
+    "hypothesis": "On Windows, node.exe running a script from an AI agent skill folder (.agents, .claude, .cursor, .codex, .windsurf skills) starts an executable whose image sits directly under %LOCALAPPDATA% (or carries a reported artifact name). JFrog's LeaderboardCoup report (2026-12-21) describes roughly 10,000 fake skills promoted on skills.sh whose SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and launches an infostealer from %LOCALAPPDATA%. Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundle fetch-and-execute). Sigma rule and fixture only (N0): not tested against production telemetry.",
+    "telemetry": [
+      "Sysmon EID 1 or EDR process creation with Image, ParentImage and ParentCommandLine",
+      "skill install events (agent session logs) correlated by time",
+      "file creation events for .exe under %LOCALAPPDATA%"
+    ],
+    "test_ids": []
   }
 ]
