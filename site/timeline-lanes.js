@@ -21,7 +21,7 @@ const TLL_TOP=12;
 .tll-c{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;height:22px;position:relative}
 .tll-c i{display:block;border-radius:50%;background:var(--seq-3)}.tll-c.burst i{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--seq-4)}
 .tll-c[aria-pressed=true] i{background:var(--ink)}.tll-c:focus-visible{outline:2px solid var(--signal)}
-.tll-axis{display:grid;font:10px var(--mono);color:var(--ink-3)}.tll-axis span{overflow:hidden;white-space:nowrap}
+.tll-axis{display:grid;font:12px var(--mono);color:var(--ink-3)}.tll-axis span{overflow:visible;white-space:nowrap}
 .tll-pick{margin:16px 0;padding:12px 14px;border:1px solid var(--rule-2);border-radius:12px;background:var(--card)}
 .tll-cards{display:none}
 .tll-card{border-top:1px solid var(--rule-2);padding:10px 0}.tll-card summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;cursor:pointer;list-style:none}

@@ -5,7 +5,8 @@
   actors-by-country.json when the file lives at api/v1/actors-by-country.json (QA F-02);
 - a script fetches or lazy-loads a local file that is not there (fetch("x.json"), the LAZY table in app.js, static
   href="..." in templates);
-- a data-i18n or data-i18n-attr key used by a page is missing from any of the five dictionaries.
+- a data-i18n or data-i18n-attr key used by a page is missing from any of the five dictionaries;
+- a page of a versioned build (build.json present) loads a local script or stylesheet without ?v=<build> (QA F-01).
 
     python scripts/build_site.py --out _site && python scripts/check_site.py _site
 
@@ -75,8 +76,24 @@ def missing_keys(out: Path) -> list[str]:
     return problems
 
 
+ASSET_TAG = re.compile(r'<(?:script|link)\b[^>]*?\s(?:src|href)="([^"#:]+\.(?:js|css)(?:\?[^"]*)?)"')
+
+
+def unversioned_assets(out: Path) -> list[str]:
+    build = out / "build.json"
+    if not build.exists():
+        return []
+    bid = json.loads(build.read_text(encoding="utf-8")).get("build", "")
+    problems = []
+    for page in sorted(out.rglob("*.html")):
+        for ref in ASSET_TAG.findall(page.read_text(encoding="utf-8", errors="replace")):
+            if not ref.endswith(f"?v={bid}"):
+                problems.append(f"{page.relative_to(out)}: {ref} is not versioned with build {bid}")
+    return problems
+
+
 def check(out: Path) -> list[str]:
-    return missing_targets(out) + missing_keys(out)
+    return missing_targets(out) + missing_keys(out) + unversioned_assets(out)
 
 
 def main() -> int:
