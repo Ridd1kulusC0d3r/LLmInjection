@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import email.utils
+import functools
 import gzip
 import hashlib
 import html
@@ -47,7 +48,12 @@ USER_AGENT = "LLMInjection-Source-Radar/1.0 (+https://github.com/Ridd1kulusC0d3r
 MAX_BYTES = 6 * 1024 * 1024
 GRADE_POINTS = {"A": 30, "B": 22, "C": 14, "D": 8}
 GRADE_ORDER = "ABCD"
-PRIORITY_TAGS = {"prompt-injection", "agents-mcp", "ai-vulnerability", "threat-actor-misuse", "ai-supply-chain"}
+PRIORITY_TAGS = {"prompt-injection", "agents-mcp", "ai-vulnerability", "threat-actor-misuse", "ai-supply-chain", "agentic-offensive"}
+TOOLS_FILE = ROOT / "data" / "tools.json"
+OFFENSIVE_TOOL_KINDS = {"agentic-offensive-framework", "offensive-mcp-harness", "ai-c2-platform", "code-audit-agent"}
+# a tool name counts only next to one of these words, so names that are also common words (Shannon, Nebula, Strix) do not pull in unrelated news
+OFFENSIVE_CONTEXT_RE = re.compile(r"\b(?:agents?|agentic|pentest\w*|penetration|llms?|red[- ]team\w*|offensive|autonomous|exploit\w*)\b", re.IGNORECASE)
+AI_WORD_RE = re.compile(r"\bAI\b")
 
 IDENTIFIER_RE = re.compile(
     r"\b(?:CVE-\d{4}-\d{4,8}|GHSA-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}|MAL-\d{4}-\d+|AML\.T\d{4}(?:\.\d{3})?|LLM\d{2}:\d{4}|ASI\d{2}:\d{4})\b",
@@ -380,9 +386,39 @@ def entries_from_payload(feed: dict, payload: Any, now: dt.datetime | None = Non
 
 # ----------------------------------------------------------------------------- relevance, tags, score
 
+@functools.lru_cache(maxsize=4)
+def offensive_tool_names(path: str = str(TOOLS_FILE)) -> tuple[str, ...]:
+    """Names of the offensive AI tools tracked in data/tools.json, without parenthetical qualifiers."""
+    try:
+        tools = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ()
+    names = set()
+    for t in tools:
+        if t.get("kind") in OFFENSIVE_TOOL_KINDS:
+            name = re.sub(r"\s*\(.*?\)\s*", " ", t.get("name", "")).strip()
+            if len(name) >= 4:
+                names.add(name)
+    return tuple(sorted(names, key=str.lower))
+
+
+def offensive_hits(cfg: dict, text: str) -> list[str]:
+    """Offensive-agent vocabulary plus tracked tool names; tool names need an agent, pentest or AI word nearby."""
+    rel = cfg.get("relevance", {})
+    hits = term_hits(text, rel.get("offensive_agent_terms", []))
+    if OFFENSIVE_CONTEXT_RE.search(text) or AI_WORD_RE.search(text):
+        names = cfg["offensive_tool_names"] if "offensive_tool_names" in cfg else offensive_tool_names()
+        ignore = {n.lower() for n in rel.get("offensive_tool_name_ignore", [])}
+        names = [n for n in names if n.lower() not in ignore]
+        low = text.lower()
+        hits += [n for n in names if re.search(rf"(?<![\w-]){re.escape(n.lower())}(?![\w-])", low)]
+    return sorted(set(hits), key=str.lower)
+
+
 def relevant(feed: dict, cfg: dict, title: str, text: str) -> tuple[bool, list[str]]:
     rel = cfg.get("relevance", {})
     strong = term_hits(text, feed.get("keywords") or rel.get("strong_terms", []))
+    strong = sorted(set(strong + offensive_hits(cfg, text)), key=str.lower)
     if feed.get("relevance_mode") == "all":
         return True, strong
     weak = [w for w in rel.get("weak_terms", []) if re.search(rf"\b{re.escape(w)}\b", title)]  # case-sensitive, title only
@@ -391,6 +427,8 @@ def relevant(feed: dict, cfg: dict, title: str, text: str) -> tuple[bool, list[s
 
 def tags_for(cfg: dict, text: str, ids: list[str]) -> list[str]:
     tags = [tag for tag, terms in cfg.get("taxonomy", {}).items() if term_hits(text, terms)]
+    if offensive_hits(cfg, text):
+        tags.append("agentic-offensive")
     if ids and "ai-vulnerability" not in tags and any(i.startswith(("CVE", "GHSA")) for i in ids):
         tags.append("ai-vulnerability")
     return sorted(tags)

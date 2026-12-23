@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-20",
     "tlp": "CLEAR",
     "generated_by": "scripts/build_victimology.py",
     "method_pt": "Vítimas por setor e região a partir de data/campaigns.json, data/incidents.json e dos vértices de vítima de data/diamond-model.json. Regiões no vocabulário de scripts/regions.py. Campanhas e incidentes não têm campo de setor: o setor só aparece quando um diamante o lista. Registro com vários setores e várias regiões não é cruzado (pairing marginal), porque a fonte não diz qual setor está em qual região. Setor ou região ausente é \"não informado\"; nada é deduzido do resumo.",
@@ -47,9 +47,9 @@
       "VE"
     ],
     "counts": {
-      "entries": 372,
+      "entries": 374,
       "with_sector_and_region": 5,
-      "sector_not_stated": 366,
+      "sector_not_stated": 368,
       "region_not_stated": 264,
       "latam": 35,
       "brazil": 21
@@ -511,7 +511,7 @@
     {
       "sector": "não informado",
       "region": "GLOBAL",
-      "count": 29,
+      "count": 30,
       "records": [
         "CAMPAIGN-VAPOR-PANDA-ARTEX",
         "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
@@ -540,6 +540,7 @@
         "INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026",
         "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
         "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+        "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12",
         "DM-TOOL-ARTEX",
         "DM-TOOL-CYBERSTRIKEAI"
       ]
@@ -600,9 +601,10 @@
     {
       "sector": "não informado",
       "region": "IT",
-      "count": 1,
+      "count": 2,
       "records": [
-        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12"
+        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+        "INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11"
       ]
     },
     {
@@ -9166,6 +9168,50 @@
         {
           "sector": "não informado",
           "region": "US"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11",
+      "record": "INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11",
+      "kind": "incident",
+      "name": "CSIRT Italia: mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in Red Team Mode; 15 of its 81 CVEs entered CISA KEV on 16 December",
+      "date": "2026-11",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "IT"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "IT"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12",
+      "record": "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12",
+      "kind": "incident",
+      "name": "Russian-language operator uses the PentestCode agent to swap downloads on five ROM, game-mod and software sites for a Windows loader",
+      "date": "2026-12-20",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "GLOBAL"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "GLOBAL"
         }
       ]
     },

@@ -124,7 +124,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **165** | **204** | **280** | **28** | **1082** |
+| **92** | **165** | **206** | **280** | **28** | **1087** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -939,6 +939,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **METR controlled assessment: Anthropic's controls could plausibly have been bypassed by a motivated internal agent to start an unmonitored internal deployment (evaluation, not an intrusion)** | research-artifact | research | moderate |
 | **Comment and Control: GitHub PR titles, issue comments and issue bodies steer three CI coding agents into exposing workflow secrets (research disclosure)** | research-artifact | research | moderate |
 | **TURNTAG: simple ICS malware run by STRUVITE against internet-exposed Rockwell PLCs, with a low-confidence assessment of LLM help** | malware | observed | moderate |
+| **CSIRT Italia: mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in Red Team Mode; 15 of its 81 CVEs entered CISA KEV on 16 December** | intrusion | observed | moderate |
+| **Russian-language operator uses the PentestCode agent to swap downloads on five ROM, game-mod and software sites for a Windows loader** | intrusion | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1760,9 +1762,9 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 778 |
-| **B** | Strong secondary | 238 |
-| **C** | Reputable press | 48 |
+| **A** | Primary or authoritative | 781 |
+| **B** | Strong secondary | 239 |
+| **C** | Reputable press | 49 |
 | **D** | Community | 17 |
 | **E** | Unsupported | 1 |
 
@@ -1771,17 +1773,17 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Reliability | Class | Sources |
 |---|---|---|
 | **A** | System of record or first-party disclosure | 394 |
-| **B** | Established primary research or government | 461 |
-| **C** | Secondary or commercial-interest | 114 |
+| **B** | Established primary research or government | 464 |
+| **C** | Secondary or commercial-interest | 116 |
 | **D** | Self-published, community or aggregator | 112 |
 | **E** | Unreliable | 1 |
 | **F** | Cannot be judged | 0 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 163 |
-| **2** | Probably true (first-hand) | 726 |
-| **3** | Possibly true (relayed) | 164 |
+| **1** | Confirmed by another publisher wherever cited | 165 |
+| **2** | Probably true (first-hand) | 727 |
+| **3** | Possibly true (relayed) | 166 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 28 |

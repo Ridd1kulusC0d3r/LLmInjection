@@ -63,7 +63,46 @@
     "weak_terms": [
       "AI"
     ],
-    "weak_term_note": "Termos fracos (a sigla AI isolada) só contam no título, para não deixar entrar toda notícia que cita IA de passagem."
+    "weak_term_note": "Termos fracos (a sigla AI isolada) só contam no título, para não deixar entrar toda notícia que cita IA de passagem.",
+    "offensive_agent_terms": [
+      "pentest agent",
+      "penetration testing agent",
+      "penetration-testing agent",
+      "ai pentest",
+      "ai-powered pentest",
+      "autonomous pentest",
+      "autonomous penetration",
+      "agentic offensive",
+      "offensive ai",
+      "offensive agent",
+      "ai agent attack",
+      "ai agents to exploit",
+      "ai agents to discover",
+      "agent-driven attack",
+      "ai-driven attack",
+      "ai-orchestrated",
+      "exploitbench",
+      "exploitgym",
+      "cyber-critical model",
+      "agenti di ia",
+      "agenti autonomi",
+      "agentes de ia",
+      "agentes autónomos",
+      "agentes autônomos",
+      "ai-powered attack",
+      "ai-assisted attack",
+      "ai-assisted intrusion",
+      "exploitation benchmark",
+      "vulnerability research model",
+      "offensive security llm",
+      "security llm",
+      "red team mode"
+    ],
+    "offensive_agent_note": "Também contam os nomes dos frameworks em data/tools.json (kind agentic-offensive-framework), mas só quando o texto também fala de agente, pentest, IA ou LLM, para que nomes comuns (Viper, Nebula) não puxem notícia alheia.",
+    "offensive_tool_name_ignore": [
+      "Guardian",
+      "Sage"
+    ]
   },
   "taxonomy": {
     "prompt-injection": [
@@ -1404,6 +1443,73 @@
         "result": "no-feed"
       },
       "notes": "Sem RSS ou Atom. Ler a página HTML exigiria um raspador frágil, que quebra a cada mudança de layout; os relatórios da Anthropic seguem pela revisão manual e pelas notícias que os citam."
+    },
+    {
+      "id": "RADAR-CENSYS-TI",
+      "name": "Censys: tag threat-intelligence",
+      "publisher": "Censys",
+      "kind": "rss",
+      "url": "https://censys.com/tag/threat-intelligence/feed/",
+      "source_grade": "A",
+      "category": "exposure",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok"
+      },
+      "notes": "O feed principal (censys.com/feed/) não trouxe a pesquisa de 23/12 sobre o PentestCode; ela só aparece nesta tag."
+    },
+    {
+      "id": "RADAR-ECLYPSIUM",
+      "name": "Eclypsium blog",
+      "publisher": "Eclypsium",
+      "kind": "rss",
+      "url": "https://eclypsium.com/feed/",
+      "source_grade": "B",
+      "category": "vendor-research",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok"
+      }
+    },
+    {
+      "id": "RADAR-INFRATRUST-PULSE",
+      "name": "InfraTrust Pulse (relatório mensal da Eclypsium)",
+      "publisher": "Eclypsium (InfraTrust)",
+      "kind": "rss",
+      "url": "https://pulse.infra-trust.org/feed/",
+      "source_grade": "B",
+      "category": "threat-landscape",
+      "enabled": true,
+      "relevance_mode": "all",
+      "max_items": 12,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok"
+      },
+      "notes": "Um item por mês com título genérico ('Pulse December 2026'), por isso relevance_mode all. Foi por ele que o cruzamento CSIRT Italia x KEV de 16/12 apareceu."
+    },
+    {
+      "id": "RADAR-CSIRT-ITALIA",
+      "name": "CSIRT Italia (ACN): avvisi e bollettini",
+      "publisher": "CSIRT Italia (ACN)",
+      "kind": "rss",
+      "url": "https://www.csirt.gov.it/data/indexer/rss",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": false,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "client_error"
+      },
+      "notes": "Akamai responde 403 a clientes de nuvem (testado em 23/12). O boletim BL01/261123 foi lido pelo espelho do CSIRT Toscana, que não tem RSS. Ligar se o Actions conseguir ler; até lá, a cobertura vem do InfraTrust Pulse e da imprensa."
     }
   ]
 }

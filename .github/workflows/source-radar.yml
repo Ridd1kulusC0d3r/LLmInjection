@@ -48,7 +48,9 @@ jobs:
           cat reports/intake/radar-latest.md >> "$GITHUB_STEP_SUMMARY"
       - name: Collector, CTI evaluator and explainer
         if: steps.radar.outputs.new_count != '0'
-        run: python scripts/radar_pipeline.py
+        run: |
+          python scripts/radar_pipeline.py
+          python scripts/radar_to_queue.py
       - uses: actions/upload-artifact@v7
         with:
           name: source-radar
@@ -61,7 +63,7 @@ jobs:
         run: |
           git config user.name "llminjection-intel-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/radar.json reports/intake/radar-latest.md data/radar-pipeline.json reports/radar/explained docs/FEED-CATALOG.md
+          git add data/radar.json data/research-queue.json reports/intake/radar-latest.md data/radar-pipeline.json reports/radar/explained docs/FEED-CATALOG.md
           git commit -m "chore: refresh source radar leads and explanations"
           git push --force origin automation/source-radar
       - name: Create or update review PR
