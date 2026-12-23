@@ -2,6 +2,10 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-23 — MAL-2026-2144 reviewed
+
+- The OSV API shows one malicious-package record, `MAL-2026-2144` (alias `PYSEC-2026-2`), covering litellm 1.82.7, 1.82.8 and 1.107.0: published 2026-03-24 for the March releases and extended to 1.107.0 (modified 2026-10-29). The identifier stays on both `VULN-LITELLM-MALWARE-2026` and `VULN-LITELLM-MALWARE-1-107-0`; both now also carry `PYSEC-2026-2`. The review note in the 1.107.0 record and in `docs/PANORAMA-2026-CONFLICTS.md` is replaced by this finding.
+
 ## 2026-12-23 — "Panorama de ameaças de IA — dezembro de 2026" memo: gaps ingested or queued
 
 - **Read in the original and promoted**: 18 sources, `ACTOR-CL-CRI-1331` (Inception, a Com-affiliated extortion brand per Unit 42; attribution confidence low), 3 incidents (`INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12`, `INCIDENT-PANW-ARTEX-EU-GOV-2026-10`, `INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08`), 1 campaign (`CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12`), 1 framework (`REGULATION-EU-AI-ACT-2024-1689`, dates from the European Parliament Legislative Train), 9 relationships (`REL-1267` to `REL-1275`) and 4 landscape metrics (CrowdStrike VAPOR PANDA targets, LLM calls and model cost; JFrog LeaderboardCoup skills).

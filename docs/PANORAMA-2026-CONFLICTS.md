@@ -186,6 +186,6 @@ Cada linha separa o que foi lido no original (✔) do que só foi visto em relay
 - **Laboratórios na destilação:** a Anthropic nomeia 7 laboratórios, incluindo Xiaomi e SenseTime; o AA26-251A nomeia a StepFun e omite esses dois.
 - **PurpleDelta:** o memorando data em 2026 (via THN); a Recorded Future diz fim de 2024 a início de 2025, publicado em 2025-11-12.
 - **C0062:** 27 usos de técnica contados no ATT&CK contra 28 no memorando; a MITRE suaviza a atribuição para "provável nexo China".
-- **MAL-2026-2144:** o registro OSV lido descreve o litellm 1.107.0, mas o repositório já usava o ID para as versões 1.82.7/1.82.8. Sinalizado no registro novo; precisa de revisão.
+- **MAL-2026-2144:** resolvido em 2026-12-23. O OSV mantém um único registro (alias PYSEC-2026-2) para os dois eventos: publicado em 2026-03-24 para 1.82.7/1.82.8 e estendido a 1.107.0. O ID fica nos dois registros.
 
 Impacto regional não demonstrado nas fontes consultadas.
