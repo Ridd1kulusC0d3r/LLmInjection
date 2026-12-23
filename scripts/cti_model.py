@@ -5,7 +5,7 @@ Reads data/diamond-model.json, data/ach.json, data/pirs.json, data/hunts.json,
 data/intel-hub.json and detections/iocs/*.csv, then:
 
   --check   validates references, ICD 203 terms, Admiralty values, ACH ratings
-            and that the top-3 ranking in data still matches the formula
+            and that every top-3 tool and campaign by the formula has a Diamond, ranked as the formula ranks it
   --svg     writes the diamond figures and the attack-path map to assets/reports
   --report  rewrites the generated blocks (<!-- BEGIN cti:NAME --> ... <!-- END cti:NAME -->)
             in the report and in docs/pt-BR/MODELO-ANALITICO-CTI.md
@@ -321,8 +321,13 @@ def check(IX: Intel) -> list[str]:
     have_c = [d["subject"] for d in sorted((d for d in IX.diamonds if d["kind"] == "campaign"), key=lambda d: d.get("rank", 9))]
     if set(have_t) != set(tools):
         err.append(f"top-3 tools by formula are {tools}, diamonds cover {have_t}")
-    if set(have_c) != set(camps):
+    # A campaign that leaves the top 3 keeps its Diamond (hunts, PIRs and gaps cite it); the top 3 must all be covered.
+    if not set(camps) <= set(have_c):
         err.append(f"top-3 campaigns by formula are {camps}, diamonds cover {have_c}")
+    ranked = [c for c, _ in rank_campaigns(IX, tools)]
+    for d in IX.diamonds:
+        if d["kind"] == "campaign" and d.get("rank") != ranked.index(d["subject"]) + 1:
+            err.append(f"{d['id']}: rank {d.get('rank')} but the formula ranks it {ranked.index(d['subject']) + 1}")
     return err
 
 
@@ -446,7 +451,7 @@ def svg_attack_path(IX: Intel) -> str:
     H = top + rh * len(lanes) + 50
     muted = "#5b6470"
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" font-family="Inter, Helvetica, Arial, sans-serif">',
-         "<title>Mapa de attack path: três ferramentas e três campanhas</title>",
+         "<title>Mapa de attack path: ferramentas e campanhas prioritárias</title>",
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
          '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a929c"/></marker></defs>',
          '<text x="16" y="26" font-size="15" font-weight="700" fill="#1b1f24">Attack path observado por ferramenta e campanha</text>',
@@ -548,7 +553,7 @@ def block_diamonds(IX: Intel, kind: str, img_prefix: str) -> str:
 
 
 def block_profiles(IX: Intel, img_prefix: str) -> str:
-    L = [f"![Mapa de attack path das três ferramentas e três campanhas]({img_prefix}attack-path-top3.svg)", "",
+    L = [f"![Mapa de attack path das ferramentas e campanhas prioritárias]({img_prefix}attack-path-top3.svg)", "",
          "| Perfil | Motivação | Vítimas típicas | Fases descritas | Detecções-chave | Melhor código Admiralty |",
          "| --- | --- | --- | --- | --- | --- |"]
     for d in sorted(IX.diamonds, key=lambda d: (d["kind"] != "tool", d.get("rank", 9))):

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 0 record(s), 0 publisher(s), best grade n/a, newest undated |
+| Evidence | 1 record(s), 1 publisher(s), best grade B, newest 2025-06 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 2 |
@@ -24,6 +24,10 @@
 ## 1. Understand it
 
 Instructions hidden in images, audio, documents or image-scaling artifacts reach the model while staying unnoticed by human reviewers and text filters.
+
+What the repository links to it:
+
+- 2025-06 · [VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06) (defensive-research, moderate)
 
 ## 2. Test it safely
 
@@ -76,7 +80,9 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- No incident, campaign or vulnerability in this repository is linked to this technique. That is a gap here, not proof that it has not happened.
+- The evidence is demonstrated in research. Do not read it as activity seen against real organisations.
+- All the evidence comes from one publisher (arXiv (Cao, Lim, Liu et al.; ICLR 2026)). Treat it as one voice until a second source confirms it.
+- The newest evidence (2025-06) is more than 365 days older than the newest in the dataset.
 - 1 of 1 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.

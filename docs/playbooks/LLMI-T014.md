@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 77 record(s), 45 publisher(s), best grade A, newest 2026 |
+| Evidence | 87 record(s), 47 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -40,6 +40,8 @@ What the repository links to it:
 - 2026-06-10 · [Russian state-aligned FIMI against Armenia's June 2026 election (Storm-1516, Operation Overload, Portal Kombat), much of it likely AI-generated (G7 RRM)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-G7RRM-ARMENIA-FIMI-2026) (campaign, moderate)
 - 2026-04 · [GREYVIBE AI-assisted operations against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GREYVIBE-UKRAINE) (campaign, moderate)
 - 2026 · [GTG-10007 exploit foundry and autonomous attack frameworks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-10007) (campaign, moderate)
+- 2026 · [GTG-14010 surveillance and recruitment operation targeting Uyghurs in Syria](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-14010) (campaign, moderate)
+- 2026 · [GTG-14020 religious-affairs intelligence dossiers on Catholic, Tibetan Buddhist, Falun Gong and Taiwanese Christian communities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-14020) (campaign, moderate)
 - 2026 · [GTG-14021 stability-maintenance and transnational repression tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-14021) (campaign, moderate)
 - 2026 · [GTG-14022 public-opinion monitoring pipeline](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-14022) (campaign, moderate)
 - 2026-04 · [GTG-15001 deceptive dating-app network](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-15001) (campaign, moderate)
@@ -47,6 +49,7 @@ What the repository links to it:
 - 2026-12 · [GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT) (campaign, moderate)
 - 2026 · [GTG-30004 OSINT profiling and malware obfuscation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-30004) (campaign, moderate)
 - 2026 · [GTG-30005 military reconnaissance and surveillance tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-30005) (campaign, moderate)
+- 2026 · [GTG-34001 Iranian state-aligned influence-operation planning (ICCO, Islamic Propaganda Office, Bina Observatory)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-34001) (campaign, moderate)
 - 2026 · [GTG-34007 paramilitary surveillance tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-34007) (campaign, moderate)
 - 2026-07 · [GTG-50029 hacktivist campaign against European political entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50029) (campaign, moderate)
 - 2026-09 · [AI influence-as-a-service platforms: model-API astroturfing with residential proxies and a 100,000-account phone-farm platform (GTIG)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026) (campaign, moderate)
@@ -59,16 +62,22 @@ What the repository links to it:
 - 2026 · [Jasper Sleet AI-built remote-worker personas](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JASPER-SLEET-AI-PERSONAS) (campaign, moderate)
 - 2025-05 · [Fake-police special fraud against victims in Japan run from an overseas base, with the 'officer' wearing an AI-generated face on video calls (NPA)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JP-FAKE-POLICE-MALAYSIA-AI-FACES-2024-2025) (campaign, moderate)
 - 2026-06 · [Meta H2 2026 report: generative AI in every coordinated inauthentic behaviour network disrupted (Doppelganger in Hungary, ANO Dialog in Armenia, Israel for-hire comment automation)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-META-CIB-GENAI-NETWORKS-H1-2026) (campaign, moderate)
+- 2023 · [Charcoal Typhoon LLM use for tooling, scripting and social-engineering content (Microsoft/OpenAI 2024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023) (campaign, moderate)
+- 2023 · [Crimson Sandstorm LLM use for social engineering, .NET development and evasion research (Microsoft/OpenAI 2024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023) (campaign, moderate)
+- 2023 · [Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023) (campaign, moderate)
 - 2026-11 · [AI engagement farming and 'propatainment': Storm-3260 AI music-video network and China-linked AI videos in Taiwan's November 2026 elections (MTAC)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING) (campaign, moderate)
 - 2026-09 · [Onyx Sleet AI-generated lures against South Korea](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ONYX-SLEET-AI-LURES) (campaign, moderate)
 - 2026-10 · [Bogus Bylines: Iran-origin fake journalists placed about 100 ChatGPT-refined articles in a dozen-plus outlets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-BOGUS-BYLINES-2025-2026) (campaign, moderate)
 - 2026 · [Dark Clark: Russia-origin front think tank used ChatGPT for internal reporting and content aimed at Latin America (OpenAI Category 5)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-DARK-CLARK-2026) (campaign, moderate)
+- 2025 · [Keyhole Panda (APT5) and Vixen Panda (APT15) infrastructure: ChatGPT for scripting, reconnaissance and sysadmin support (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025) (campaign, moderate)
 - 2025 · [Korean-language operators malware and C2 development (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-KOREAN-LANGUAGE-OPERATORS-2025) (campaign, moderate)
 - 2025 · [Phish and Scripts: Chinese-language phishing and tooling (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-PHISH-AND-SCRIPTS-2025) (campaign, moderate)
 - 2026-01 · [Russia-origin influence operations Fish Food, No Bell and Trolling Stone (OpenAI, February 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-RUSSIA-IO-FISH-FOOD-NO-BELL-TROLLING-STONE) (campaign, moderate)
 - 2026 · [Silver Lining Playbook: likely China-origin fake consultancy drafted paid-consultation outreach to US state officials and journalists with ChatGPT](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-SILVER-LINING-PLAYBOOK-2026) (campaign, moderate)
+- 2025 · [STORM-2035 recidivist influence activity: batches of AI-generated comments on US, UK, Irish and Venezuelan politics (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-STORM-2035-2025) (campaign, moderate)
 - 2026 · [Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-CC-SWITCH-EXPLOITATION-PIPELINE) (campaign, moderate)
 - 2026-01 · [Chinese law-enforcement 'cyber special operations' against dissidents and Japan's Prime Minister, with status reports polished in ChatGPT (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-CYBER-SPECIAL-OPERATIONS-2025-2026) (campaign, moderate)
+- 2025 · [PurpleDelta: North Korean fraudulent-employment cluster using AI-generated personas (Recorded Future)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PURPLEDELTA-AI-PERSONAS) (campaign, moderate)
 - 2026 · [RAVINE CASTLE Gemini misuse across the attack lifecycle](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-RAVINE-CASTLE-GEMINI-MISUSE-2026) (campaign, moderate)
 - 2026-01 · [RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01) (campaign, moderate)
 - 2026 · [SANDWORM RELIC Gemini-assisted operations against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SANDWORM-RELIC-UKRAINE-GEMINI-2026) (campaign, moderate)
@@ -83,6 +92,7 @@ What the repository links to it:
 - 2026-02 · [ARXON custom MCP server driving LLM-assisted FortiGate intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXON-FORTIGATE-MCP) (intrusion, moderate)
 - 2026-12-18 · [Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12) (fraud, moderate)
 - 2025-10 · [Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES) (fraud, moderate)
+- 2026-11-09 · [Operação Máquina de Fraudes (PCGO): deepfake of a Catholic priest in a fake donation drive leads to a wider fraud, illegal-betting and laundering structure](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES) (fraud, moderate)
 - 2026-04 · [Operação Mil Faces (PJC-MT): AI-generated facial biometrics to pass telecom checks, then SIM swaps](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-OPERACAO-MIL-FACES-2026-04) (fraud, moderate)
 - 2026-05 · [Fake-lawyer scam with cloned lawyer voices: Operação SP Advocacia Mais Segura and the 2026 OAB-SP update](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05) (fraud, high)
 - 2026-07 · [Colombia: Ibagué call centres posing as US consulates altered faces and accents on video calls with AI; victims in seven countries (DIJIN-INTERPOL)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07) (fraud, moderate)
@@ -105,7 +115,7 @@ What the repository links to it:
 - 2026-03 · [TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-THEMAILER-AI-PHISHING-KIT-2026) (fraud, moderate)
 - 2026-09 · [WaterPlum (Contagious Interview) use of AI face-swapping in online interviews](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WATERPLUM-AI-FACE-SWAP-INTERVIEWS) (fraud, high)
 
-Actors whose campaigns use it: APT31, APT42, BUGSTER, DragonForce, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-34007, GTG-50029, Jade Sleet, Jasper Sleet, Onyx Sleet, RAVINE CASTLE, SANDWORM RELIC, SilkParasite, Storm-2945, Temp.HEX, UNC1069, UNC2970, UNC5792, UNC6418. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: APT15, APT31, APT42, APT5, BUGSTER, Charcoal Typhoon, Crimson Sandstorm, DragonForce, Famous Chollima, GREYVIBE, GTG-10007, GTG-14010, GTG-14020, GTG-14021, GTG-14022, GTG-15001, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-34001, GTG-34007, GTG-50029, Jade Sleet, Jasper Sleet, Onyx Sleet, RAVINE CASTLE, Salmon Typhoon, SANDWORM RELIC, SilkParasite, STORM-2035, Storm-2945, Temp.HEX, UNC1069, UNC2970, UNC5792, UNC6418, UTA0388. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

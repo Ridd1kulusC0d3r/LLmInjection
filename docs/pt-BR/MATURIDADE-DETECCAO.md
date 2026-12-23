@@ -42,7 +42,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-003 | Agent Privilege Boundary Crossing | agent-runtime | — | **N0** | — | não | — | — | — | — |
 | DET-AI-004 | RAG or Memory Integrity Drift | rag-memory | — | **N0** | — | não | — | — | — | — |
 | DET-AI-005 | Model Artifact Provenance Drift | supply-chain | — | **N0** | — | não | — | — | — | — |
-| DET-AI-006 | AI Gateway Credential Anomaly | identity | — | **N0** | — | não | — | — | — | — |
+| DET-AI-006 | AI Gateway Credential Anomaly | identity | — | **N0** | — | não | — | — | — | DM-CAMP-TEAMPCP-LITELLM |
 | DET-AI-007 | New or Changed MCP Capability | mcp | — | **N0** | — | não | — | — | — | — |
 | DET-AI-008 | Agent Loop or Budget Exhaustion | availability | — | **N0** | — | não | — | — | — | — |
 | DET-AI-009 | Automated Dependency Admission Without Review | supply-chain | — | **N0** | — | não | — | — | — | — |
@@ -90,7 +90,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-051 | Self-Service Sign-Up Abuse Followed by Discovery | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940 |
 | DET-AI-052 | Offensive Agent Console or Backdoored Agent Image Inside the Network | endpoint | — | **N0** | — | não | — | — | — | DM-TOOL-ARTEX, HUNT-006 |
 | DET-AI-053 | AI Service or Gateway Process Spawns a Shell or Network Utility | endpoint | critical | **N2** | Sigma, KQL | sim | passou | LLMInjection | 2026-11-20 | DM-CAMP-CRAFTY-FALCON, DM-CAMP-VAPOR-PANDA, DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-TOOL-CYBERSTRIKEAI, HUNT-001, HUNT-007, HUNT-009 |
-| DET-AI-054 | Python Startup .pth File Created Outside a Known Package Install | endpoint | critical | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-20 | — |
+| DET-AI-054 | Python Startup .pth File Created Outside a Known Package Install | endpoint | critical | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-20 | DM-CAMP-TEAMPCP-LITELLM |
 | DET-AI-055 | Malformed Host Header Reaching a Starlette or FastAPI AI Service | network | — | **N0** | — | não | — | — | — | — |
 | DET-AI-056 | Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint | network | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-20 | DM-TOOL-CAIRN, HUNT-005 |
 | DET-AI-057 | MLflow Webhook Test Followed by Egress to Metadata or Internal Address | network | — | **N0** | — | não | — | — | — | — |

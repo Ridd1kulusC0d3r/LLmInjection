@@ -69,3 +69,27 @@ function renderSourcePanel(){
   box.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{const v=b.dataset.sf;patchHash({sf:v&&v!==sqSel()?v:null,sp:null});renderSources();afterRender();
     if(v)requestAnimationFrame(()=>$("#sourceList").scrollIntoView({block:"start",behavior:"smooth"}))});
 }
+
+/* Opt-in list of sources NOT read in the original: research-queue leads (secondary coverage, claims, catalogs) from
+   unverified-sources.json (scripts/build_source_panel.py --unverified). Hidden by default; #unv=1 shows it, each row
+   marked "not verified". Nothing here backs a record in data/. */
+const UV={limit:60,q:""};
+const uvOn=()=>new URLSearchParams(location.hash.slice(1)).get("unv")==="1";
+function renderUnverified(){
+  const box=$("#unverifiedList");if(!box)return;
+  const n=state.srcPanel?.meta?.unverified;if(!n){box.innerHTML="";return}
+  const on=uvOn();
+  const head=`<section class="uv" aria-labelledby="uv-h"><h3 class="sect" id="uv-h">${esc(t("uv.title"))} <span class="id">${nf(n)}</span></h3><p class="note">${esc(t("uv.note"))}</p>
+    <p><button type="button" class="chip${on?" on":""}" data-uv aria-pressed="${on}">${esc(on?t("uv.hide"):t("uv.show",{n:nf(n)}))}</button></p>`;
+  if(!on){box.innerHTML=head+"</section>";box.querySelector("[data-uv]").onclick=()=>{patchHash({unv:"1"});renderUnverified();afterRender()};return}
+  if(!state.unv){box.innerHTML=head+`<p class="note">${esc(t("common.loading"))}</p></section>`;need(["unv"]).then(()=>{renderUnverified();afterRender()});box.querySelector("[data-uv]").onclick=()=>{patchHash({unv:null});renderUnverified();afterRender()};return}
+  const U=state.unv,c=U.cols,rows=U.rows.map(r=>Object.fromEntries(c.map((k,i)=>[k,r[i]])));
+  const q=UV.q.trim().toLowerCase(),hit=q?rows.filter(r=>(r.title+" "+r.url+" "+r.summary).toLowerCase().includes(q)):rows;
+  const host=u=>{try{return new URL(u).host.replace(/^www\./,"")}catch(_){return""}};
+  box.innerHTML=head+`<p><label class="uv-q">${esc(t("uv.search"))} <input type="search" value="${esc(UV.q)}" data-uvq></label> <span class="id">${nf(hit.length)}</span></p>
+    <div class="src uv-list">${hit.slice(0,UV.limit).map(r=>`<div class="it uv-it"><div class="grade uv-badge" title="${esc(t("uv.badge.title"))}">?</div><div><h3><a class="out" href="${esc(r.url)}" rel="noopener nofollow">${esc(r.title||r.url)}</a></h3><p><span class="xev xev-not-found">${esc(t("uv.badge"))}</span> ${esc(host(r.url))} · ${esc(r.kind)}${r.published?" · "+esc(r.published):""} · <span class="id">${esc(r.id)}</span></p>${r.summary?`<p class="note">${esc(r.summary)}</p>`:""}</div></div>`).join("")}</div>
+    ${hit.length>UV.limit?`<p><button type="button" class="export" data-uvmore>${esc(t("common.more",{n:nf(hit.length-UV.limit)}))}</button></p>`:""}</section>`;
+  box.querySelector("[data-uv]").onclick=()=>{patchHash({unv:null});renderUnverified();afterRender()};
+  const inp=box.querySelector("[data-uvq]");inp.oninput=()=>{UV.q=inp.value;UV.limit=60;clearTimeout(UV.tm);UV.tm=setTimeout(()=>{renderUnverified();const i=$("[data-uvq]");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},200)};
+  box.querySelector("[data-uvmore]")?.addEventListener("click",()=>{UV.limit+=120;renderUnverified();afterRender()});
+}
