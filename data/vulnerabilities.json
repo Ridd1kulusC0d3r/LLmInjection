@@ -8,7 +8,8 @@
     "ecosystem": "PyPI",
     "identifiers": [
       "GHSA-92x9-889m-jgmw",
-      "MAL-2026-2144"
+      "MAL-2026-2144",
+      "PYSEC-2026-2"
     ],
     "severity": "malware",
     "affected": [
@@ -7475,7 +7476,8 @@
     "package": "litellm",
     "ecosystem": "PyPI",
     "identifiers": [
-      "MAL-2026-2144"
+      "MAL-2026-2144",
+      "PYSEC-2026-2"
     ],
     "severity": "malware",
     "affected": [
@@ -7485,7 +7487,7 @@
     "published": "2026-10-21",
     "confidence": "high",
     "confidence_basis": "Maintainer's own incident disclosure (SRC-LITELLM-INCIDENT-2026-10, role incident-disclosure) corroborated by the OSV malicious-package record from a separate publisher.",
-    "summary": "All seven wheels of litellm 1.107.0 on PyPI (live on 2026-10-21 from 11:39 UTC until removal at about 13:23 UTC) and the v1.107.0, latest, main-latest and main-stable container tags (about 11:46 to 14:20 UTC) carried a compiled credential stealer and a remote-code loader that are not in the upstream source tag; startup files installed at the site-packages root run the payload at every Python interpreter start, without importing litellm. The stealer targets cloud, Kubernetes, CI, registry and SSH secrets and AI developer tool configurations. The maintainers say to pin 1.106.2 and treat any host that installed 1.107.0 as compromised; the enterprise private registry was not affected. This is a separate event from the March 2026 releases 1.82.7 and 1.82.8 (VULN-LITELLM-MALWARE-2026). The OSV record's identifier MAL-2026-2144 is also listed on VULN-LITELLM-MALWARE-2026 in this repository; the OSV record read on 2026-12-22 describes 1.107.0, so the lead should check which record the identifier belongs to.",
+    "summary": "All seven wheels of litellm 1.107.0 on PyPI (live on 2026-10-21 from 11:39 UTC until removal at about 13:23 UTC) and the v1.107.0, latest, main-latest and main-stable container tags (about 11:46 to 14:20 UTC) carried a compiled credential stealer and a remote-code loader that are not in the upstream source tag; startup files installed at the site-packages root run the payload at every Python interpreter start, without importing litellm. The stealer targets cloud, Kubernetes, CI, registry and SSH secrets and AI developer tool configurations. The maintainers say to pin 1.106.2 and treat any host that installed 1.107.0 as compromised; the enterprise private registry was not affected. This is a separate event from the March 2026 releases 1.82.7 and 1.82.8 (VULN-LITELLM-MALWARE-2026). OSV keeps one malicious-package record, MAL-2026-2144 (alias PYSEC-2026-2), for both events: published 2026-03-24 for 1.82.7 and 1.82.8 and extended to 1.107.0 (last modified 2026-10-29), so the identifier is correctly listed on both records.",
     "source_ids": [
       "SRC-LITELLM-INCIDENT-2026-10",
       "SRC-LITELLM-ATTACK-CHAIN-2026-10",
