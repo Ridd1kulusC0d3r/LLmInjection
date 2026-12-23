@@ -472,6 +472,38 @@
       ],
       "notes": "Proposed by the 2026-12-22 digest from JFrog's LeaderboardCoup post (21 Dec 2026, read in the original): about 101.4M inflated installs, roughly 29% of the skills.sh Hot view, rows with zero installs the previous day and a daily change equal to the total. Single source; consider folding into CAND-012 (agent-bait skill files served at scale) if no second registry case appears.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261223-01",
+      "name": "Agent Skill Directory Ranking Manipulation",
+      "status": "candidate",
+      "summary": "The attacker inflates the install or popularity signal a skill directory uses for its Trending/Hot lists (for example anonymous CLI install telemetry) and clones the names of popular genuine skills, so malicious skills sit next to or above the real ones and are picked by users and agents that trust the ranking.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T011",
+        "LLMI-T018",
+        "CAND-012",
+        "CAND-017"
+      ],
+      "evidence_sources": [
+        "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+      ],
+      "notes": "Proposed by the 2026-12-23 digest from JFrog LeaderboardCoup (21-22 Dec 2026, read in the original): about 10,000 skills, ~29% of the skills.sh Hot list at one point per CSA's summary of the report. Distinct from CAND-012 (bait files served on many domains for fetching agents) because the lever is the directory's trust signal, not the content an agent fetches. Fold into LLMI-T011 if a second directory is not seen gamed the same way.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261223-02",
+      "name": "Recovery-Aware Injection Persistence",
+      "status": "candidate",
+      "summary": "An injected instruction places its harm where the deployment's recovery step cannot reach it: dormant scheduled effects, re-infection carriers left in persistent state, hijacked remediation, or effects outside the user's own state, so conversation reset, self-repair, trace undo or snapshot restore leave the compromise in place.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T002",
+        "LLMI-T009"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposed by the 2026-12-23 digest from arXiv:2612.31782 (19 Dec 2026, abstract page read; https://arxiv.org/abs/2612.31782): snapshot restore leaves harm in 24-34% of successful attacks. Research only, no observed use; no source record added yet (queue item RQ-DIG-20261223-07). Fold into LLMI-T009 unless field evidence appears.",
+      "promoted_to": null
     }
   ]
 }
