@@ -13,14 +13,14 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 819,
-    "single_source_share": 0.621,
-    "single_publisher_share": 0.639,
-    "top5_publisher_share": 0.197,
-    "orphan_share": 0.311,
-    "missing_evidence": 1,
+    "records": 834,
+    "single_source_share": 0.625,
+    "single_publisher_share": 0.641,
+    "top5_publisher_share": 0.194,
+    "orphan_share": 0.307,
+    "missing_evidence": 2,
     "sources_median_verification_age_days": 2,
-    "iocs_past_valid_until": 7
+    "iocs_past_valid_until": 24
   },
   "datasets": {
     "actors": {
@@ -117,13 +117,13 @@
       "missing_evidence_records": []
     },
     "incidents": {
-      "records": 193,
-      "single_source": 156,
+      "records": 203,
+      "single_source": 164,
       "single_source_share": 0.808,
-      "single_publisher": 161,
-      "single_publisher_share": 0.834,
-      "orphans": 11,
-      "orphan_share": 0.057,
+      "single_publisher": 169,
+      "single_publisher_share": 0.833,
+      "orphans": 12,
+      "orphan_share": 0.059,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "evidence_status",
@@ -168,19 +168,20 @@
         "INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03",
         "INCIDENT-TANSTACK-MINI-SHAI-HULUD-2026-05",
         "INCIDENT-WFX-GITHUB-ACTIONS-STEALER-2026-11",
-        "INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12"
+        "INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12",
+        "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026"
       ],
       "missing_evidence_records": []
     },
     "tools": {
-      "records": 93,
+      "records": 94,
       "single_source": 7,
-      "single_source_share": 0.075,
+      "single_source_share": 0.074,
       "single_publisher": 7,
-      "single_publisher_share": 0.075,
+      "single_publisher_share": 0.074,
       "orphans": 73,
-      "orphan_share": 0.785,
-      "missing_evidence": 1,
+      "orphan_share": 0.777,
+      "missing_evidence": 2,
       "required_evidence_fields": [
         "malicious_use_evidence"
       ],
@@ -190,8 +191,8 @@
         "TOOL-CAI",
         "TOOL-SHANNON",
         "TOOL-RAPTOR",
-        "TOOL-HOUNDED",
-        "TOOL-AUTOREDTEAM-ORCHESTRATOR"
+        "TOOL-AUTOREDTEAM-ORCHESTRATOR",
+        "TOOL-OKTOS"
       ],
       "orphan_ids": [
         "TOOL-VIPER",
@@ -226,17 +227,23 @@
           "missing": [
             "malicious_use_evidence"
           ]
+        },
+        {
+          "id": "TOOL-OKTOS",
+          "missing": [
+            "malicious_use_evidence"
+          ]
         }
       ]
     },
     "vulnerabilities": {
-      "records": 276,
-      "single_source": 126,
-      "single_source_share": 0.457,
-      "single_publisher": 127,
-      "single_publisher_share": 0.46,
+      "records": 280,
+      "single_source": 130,
+      "single_source_share": 0.464,
+      "single_publisher": 131,
+      "single_publisher_share": 0.468,
       "orphans": 169,
-      "orphan_share": 0.612,
+      "orphan_share": 0.604,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "confidence"
@@ -299,19 +306,19 @@
     }
   },
   "publisher_concentration": {
-    "citations": 1378,
-    "publishers": 417,
-    "hhi": 0.0149,
+    "citations": 1402,
+    "publishers": 423,
+    "hhi": 0.0145,
     "top": [
       {
         "publisher": "Google Threat Intelligence Group",
         "citations": 86,
-        "share": 0.062
+        "share": 0.061
       },
       {
         "publisher": "offensive.agency / ONYPHE",
         "citations": 51,
-        "share": 0.037
+        "share": 0.036
       },
       {
         "publisher": "GitHub Advisory Database",
@@ -321,7 +328,7 @@
       {
         "publisher": "CVE Program (CNA: GitHub_M)",
         "citations": 45,
-        "share": 0.033
+        "share": 0.032
       },
       {
         "publisher": "Anthropic Threat Intelligence",
@@ -332,11 +339,11 @@
   },
   "verification_age": {
     "sources": {
-      "records": 1042,
+      "records": 1072,
       "median_days": 2,
       "max_days": 84,
       "buckets": {
-        "0-90": 1042,
+        "0-90": 1072,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,
@@ -357,12 +364,12 @@
     }
   },
   "iocs": {
-    "total": 186,
+    "total": 236,
     "by_status": {
-      "active": 179,
-      "expired": 7
+      "active": 212,
+      "expired": 24
     },
-    "past_valid_until": 7,
+    "past_valid_until": 24,
     "past_valid_until_still_active": 0
   }
 }

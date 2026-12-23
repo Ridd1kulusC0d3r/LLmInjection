@@ -6,20 +6,20 @@
 |---|---|
 | Category | supply-chain |
 | Maturity | **observed in the wild** |
-| Priority | 4 of 16 (maturity weight times the layers still missing) |
+| Priority | 0 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [LLM04:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [ASI04:2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) OWASP Agentic Top 10 2026 (related), [AML.T0010](https://atlas.mitre.org/techniques/AML.T0010) ATLAS (exact), [AML.T0010.001](https://atlas.mitre.org/techniques/AML.T0010.001) ATLAS (exact) |
 
 ## Where it stands
 
 | Layer | Status |
 |---|---|
-| Evidence | 43 record(s), 52 publisher(s), best grade A, newest 2026 |
+| Evidence | 45 record(s), 54 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 7 rule file(s), 7 specification(s) |
 | Controls | 1 |
-| Benchmarks | 0 |
+| Benchmarks | 1 |
 
-**Next step:** No public benchmark maps to this technique. Check the ecosystem for one, or measure it with your own regression tests.
+**Next step:** All layers exist. Re-verify after any change to the model, prompt, tools or policy.
 
 ## 1. Understand it
 
@@ -57,6 +57,7 @@ What the repository links to it:
 - 2026 · [Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-KASPERSKY-HF-PICKLE-2026-12) (supply-chain, high)
 - 2026-10-21 · [LiteLLM release pipeline hijacked a second time: malicious 1.107.0 on PyPI and container registries (October 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10) (supply-chain, high)
 - 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, moderate)
+- 2026-12-18 · [Fork pull requests from one account run attacker code in CI and preview builds of 9 of 11 open-source projects (Gemini CLI API key encrypted into a public artifact; CLAUDE.md and hook attempt against an AI reviewer)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12) (supply-chain, moderate)
 - 2026 · [STARDUST CHOLLIMA Mastra AI package compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MASTRA-STARDUST) (supply-chain, moderate)
 - 2026-06-05 · [Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06) (supply-chain, moderate)
 - 2026-01 · [MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026) (supply-chain, moderate)
@@ -69,6 +70,7 @@ What the repository links to it:
 - 2026-12-02 · [Docker MCP Gateway runs MCP server images without signature verification](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094) (improper-signature-verification, high)
 - 2026-10-21 · [Malicious LiteLLM PyPI and container release 1.107.0](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-MALWARE-1-107-0) (malicious-package, high)
 - 2026-12-21 · [Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LOGFIRE-CVE-2026-156489) (code-injection, high)
+- 2026-12-22 · [Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent auth file stealer)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-PYMILVUS-MALWARE-2026-12) (malicious-package, high)
 - 2026-03-21 · [Trivy Ecosystem Supply-Chain Compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-TRIVY-CVE-2026-33634) (supply-chain-compromise, high)
 
 Actors whose campaigns use it: GTG-50020, TeamPCP. Vendor labels are kept as published and never merged without evidence.
@@ -211,12 +213,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ## 6. Limits of this page
 
 - 7 of 14 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
-- No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 
 ## 7. Go deeper (links only)
 
-- **Tools and projects:** [Agent-Threat-Rule/agent-threat-rules](https://github.com/Agent-Threat-Rule/agent-threat-rules), [LLMSecurity/awesome-agent-skills-security](https://github.com/LLMSecurity/awesome-agent-skills-security), [ShenaoW/awesome-llm-supply-chain-security](https://github.com/ShenaoW/awesome-llm-supply-chain-security), [Tencent/AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard), [praetorian-inc/augustus](https://github.com/praetorian-inc/augustus), [protectai/modelscan](https://github.com/protectai/modelscan), [snyk/agent-scan](https://github.com/snyk/agent-scan), [cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner), and 11 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
+- **Benchmarks:** [protectskills/MaliciousAgentSkillsBench](https://github.com/protectskills/MaliciousAgentSkillsBench)
+- **Tools and projects:** [Agent-Threat-Rule/agent-threat-rules](https://github.com/Agent-Threat-Rule/agent-threat-rules), [LLMSecurity/awesome-agent-skills-security](https://github.com/LLMSecurity/awesome-agent-skills-security), [ShenaoW/awesome-llm-supply-chain-security](https://github.com/ShenaoW/awesome-llm-supply-chain-security), [Tencent/AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard), [praetorian-inc/augustus](https://github.com/praetorian-inc/augustus), [protectai/modelscan](https://github.com/protectai/modelscan), [snyk/agent-scan](https://github.com/snyk/agent-scan), [cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner), and 12 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
 - **Third-party procedures (not ours, link only):** [auditing-mcp-servers-for-tool-poisoning](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/auditing-mcp-servers-for-tool-poisoning) (audit: tool poisoning, shadowing and rug pulls with an MCP scanner). Independent community project, Apache-2.0, not affiliated with Anthropic; see the [knowledge strategy](../KNOWLEDGE-STRATEGY.md).
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T011)

@@ -85,5 +85,5 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 7. Go deeper (links only)
 
-- **Tools and projects:** [greshake/llm-security](https://github.com/greshake/llm-security)
+- **Tools and projects:** [greshake/llm-security](https://github.com/greshake/llm-security), [cisco-ai-defense/a2a-scanner](https://github.com/cisco-ai-defense/a2a-scanner)
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T026)

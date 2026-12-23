@@ -2805,6 +2805,756 @@
         ],
         "first_seen": "2026-09-01T00:00:00.000Z",
         "last_seen": "2026-12-15T00:00:00.000Z"
+      },
+      {
+        "uuid": "99df1b70-086a-546f-8277-dd034032b6ad",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "108.61.198.194",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator workspace and card-exfiltration server (Vultr), listeners on 8087 and 8891; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "e8d45516-fa66-5a0f-a0c2-4db16444a2f3",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "45.32.187.213",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: Cairn C2, extraction host and exfiltration sink (Vultr), ports 8091 and 4455; Cairn role assessed by SOCRadar with medium confidence; may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "da083b45-6f36-5a73-90d5-28ab58052fcd",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "2b5c5a913adba19ec0380052bf0482bc3c1791b1931686408ff9775faf523d22",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script save_to_goal.sh (card delivery and victim cleanup); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "5bfe1b1a-bdc7-560d-aff2-98900522383f",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "733fa7a58393fda91bba50108f150b3d0ce8e23e1ad9119e598583668c63a0dd",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script normalize_cards.py (card-record normaliser); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "ef72c5bb-1f9c-509e-a9f2-1d7f9e72da7f",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "1037d3ae96dc24605c0736b9df4c6fe80e2841da818c3b1fd829c25d09f2bc0e",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script i360/stage1.py (post-exploitation card hunt); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "a5b92766-82be-540e-a94d-1ec2225a90cb",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "e360e38da42d4e013f5b2233ac0a4ff6df3e6af46b80e1ab4dbb03e3ad9928f2",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script capture_listener.py (HTTP exfiltration listener); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "05651cbb-876d-5c95-9d3d-22112cf18894",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "0275e6ec6302249d0473e17ec96995c4ba5aca45b364bfdeffc77a14ad426598",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script enum487.py (MySQL backend sweep with card delivery); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "d82c79b1-2218-59ec-ac7e-f5ce7c04e7e2",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "87e5ab4c217dfb531f246fd1210f4a11bc93ade0df5ebfaeb14079d6e22d58e8",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script pgw.py (PostgreSQL credential attack and schema dump); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "91145335-537b-54a4-b376-223d248d6d75",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "d905ffa0493e71a6cde4ab69178e27bcaa7f51878afd6559d2d3644df0ebf3b0",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script pg_attack.py (PostgreSQL attack and card-schema dump); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "e4eb5595-1785-58c6-8bf6-ab7f61f6c8b1",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "4f926930f093b60f2bac5b6ee13d198da9d8d0896ce12432e2914d69295b9416",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script m7b.py (MongoDB dump client); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "832d755f-4429-524c-a7f6-5200d6a13766",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "5c0bad6caadf4235ed51150783973ea5e74c65e48859ea40bb516dadd3c956a9",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script rsmine.py (Amazon Redshift client); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "a164be70-b3dd-5391-986d-4c4da46f20b5",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "144c2388ddbcae1776ae5de14a972846a53cb19197ace03b475204d61dd96737",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script bbrute_st.py (HTTP Basic brute-forcer); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "d94c9a55-cd07-51eb-a89d-08a90eac3e48",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "faafbf07de2458367a5e168c7ac3f6c2a11d09b946cc5997bb2470457c4656a8",
+        "to_ids": true,
+        "comment": "Strix/Cairn payment-processor campaign: operator script bbrute_bl.py (payment-panel HTTP Basic brute-forcer); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-11-17T00:00:00.000Z",
+        "last_seen": "2026-11-25T00:00:00.000Z"
+      },
+      {
+        "uuid": "cf8044eb-b2e0-52bb-a914-07195bff417a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "88.191.137.55",
+        "to_ids": false,
+        "comment": "Zenity honeypot: source that sent the full Strix prompt to an exposed Ollama and aimed it at a French auction site; not flagged on VirusTotal at the time per Zenity; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06 | expired 2026-06-18: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-03-20T00:00:00.000Z",
+        "last_seen": "2026-03-20T00:00:00.000Z"
+      },
+      {
+        "uuid": "df5b9c5e-7b26-57a1-8ea6-c885a2cf5737",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "124.127.28.49",
+        "to_ids": false,
+        "comment": "Zenity honeypot: source that staged 150 HexStrike AI tool definitions on an exposed Ollama (no target); not flagged on VirusTotal at the time per Zenity; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06 | expired 2026-06-17: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-03-19T00:00:00.000Z",
+        "last_seen": "2026-03-19T00:00:00.000Z"
+      },
+      {
+        "uuid": "2284bc16-42f6-57ad-b5a8-98d8c6b8d08f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "121.28.177.210",
+        "to_ids": false,
+        "comment": "Zenity honeypot: source of a Codex agent session on a LiteLLM proxy with a default placeholder key; not flagged on VirusTotal at the time per Zenity; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06 | expired 2026-06-17: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-03-19T00:00:00.000Z",
+        "last_seen": "2026-03-19T00:00:00.000Z"
+      },
+      {
+        "uuid": "6e4af58f-c5a2-5d13-b1b8-474a443cf823",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "95.214.181.14",
+        "to_ids": true,
+        "comment": "JPCERT/CC appendix: attack infrastructure in Strix-assisted NemesIIS (CVE-2026-142748) attacks on IIS in Japan; JPCERT/CC gives no per-IP role; confidence moderate; may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-10T00:00:00.000Z",
+        "last_seen": "2026-12-10T00:00:00.000Z"
+      },
+      {
+        "uuid": "7adf90c4-f161-55de-bd0d-6b51787a3581",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "103.213.248.178",
+        "to_ids": true,
+        "comment": "JPCERT/CC appendix: attack infrastructure in Strix-assisted NemesIIS (CVE-2026-142748) attacks on IIS in Japan; JPCERT/CC gives no per-IP role; confidence moderate; may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-10T00:00:00.000Z",
+        "last_seen": "2026-12-10T00:00:00.000Z"
+      },
+      {
+        "uuid": "cdae6caf-9938-5b20-8d15-c7766000a0e2",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "155.254.22.215",
+        "to_ids": false,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): staging and command server, AI console; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "0401cc2e-9942-5a5e-8446-c68b27d1badb",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "209.126.4.170",
+        "to_ids": false,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): DNS exfiltration, catch-all mail, HTTP listeners; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "210a5aeb-31f8-58fe-beca-8ae0ed243133",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "213.21.239.62",
+        "to_ids": false,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): C2; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "a5e32d5e-3c29-5ff5-b3ef-4eb8a23c7500",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "172.245.224.188",
+        "to_ids": false,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): C2; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "74dc17cf-22d2-5d83-b031-71ff1796e319",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "172.245.89.137",
+        "to_ids": false,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "21408eab-b877-5bdf-9b3e-fceded4df0b4",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "medbooksource.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): operator console, OOB and DNS exfiltration; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "5d23934e-a534-577c-97cf-ce9ca0b631c9",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "traffic-analyzer.net",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): C2; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "92125663-4b8b-57df-8d49-5a4639e8e487",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "b8t.shop",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "8ac63517-c6c8-53a2-a5c2-092f92d03546",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "cdn.netlfjs.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "fc82a13c-a91a-5880-9c71-d38f62c84ea6",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "x1opay.co",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "66e0b271-4ecf-576c-9655-039445bcd526",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "static-js.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "2a112ffb-f036-590d-9a4a-4ced8e715f1f",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "cdn.js-static.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "bcccb00a-7d12-50b6-858a-5da3d8c2770a",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "js-static.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "0dbcefb0-dd8e-5eb4-9d73-c72e9d34eaf2",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "jsnetlify.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "317e1fc3-5242-512b-a172-acb9ddcdaf66",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "netlifyjs.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "d51e2367-66e6-5ba9-85e3-14911c315c13",
+        "type": "domain",
+        "category": "Network activity",
+        "value": "newssjs.com",
+        "to_ids": true,
+        "comment": "Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "ab56ceb4-aa3f-511e-b84a-6f14207a6529",
+        "type": "url",
+        "category": "Network activity",
+        "value": "b8t.shop/js/sby.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "96c8f999-7a8c-5857-b3de-9a4e987884f7",
+        "type": "url",
+        "category": "Network activity",
+        "value": "cdn.netlfjs.com/js/cts.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "eea4126d-b65d-56eb-b060-ffc0d847242c",
+        "type": "url",
+        "category": "Network activity",
+        "value": "cdn.netlfjs.com/js/vla.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "ec269aed-49dc-5fa4-9fe4-1a59a58235a4",
+        "type": "url",
+        "category": "Network activity",
+        "value": "x1opay.co/js/eut.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "165702fc-ea81-57a7-b9a2-10b4eca75168",
+        "type": "url",
+        "category": "Network activity",
+        "value": "x1opay.co/js/l.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "235a5302-2686-533e-a103-9c4ab118f2d4",
+        "type": "url",
+        "category": "Network activity",
+        "value": "static-js.com/js/bmws.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "1b2bd364-b875-5eff-8f22-10875c9095f3",
+        "type": "url",
+        "category": "Network activity",
+        "value": "static-js.com/js/nrt.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "12c914c5-6f49-58cf-acd2-0621b28c2542",
+        "type": "url",
+        "category": "Network activity",
+        "value": "cdn.js-static.com/js/tgo.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "58581324-2bd0-50d8-b670-375c5fa3c85c",
+        "type": "url",
+        "category": "Network activity",
+        "value": "cdn.js-static.com/js/pps.js",
+        "to_ids": false,
+        "comment": "Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | SRC-GAMBIT-AI-AGENTS-RETAILERS | expired 2026-12-21: retro-hunt only",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"expired\""
+          }
+        ],
+        "first_seen": "2026-07-01T00:00:00.000Z",
+        "last_seen": "2026-09-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "4dce8f8d-7899-5a02-87ae-f7f6fd9032d4",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "cd568d8bca4a2535654489e9ba91c333e27e508d3350beb3a65620437a553ff8",
+        "to_ids": true,
+        "comment": "Oktos (SOCRadar): go.aspx downloader delivering Oktos and VShell (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-OKTOS-2026-12",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-01T00:00:00.000Z",
+        "last_seen": "2026-12-16T00:00:00.000Z"
+      },
+      {
+        "uuid": "c5be65c1-dbab-5056-b573-36fc40a13438",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "380f2e28d1c49e514bdf201deeedd4818fe0167c364ea7b83ea974101c057f1a",
+        "to_ids": true,
+        "comment": "Oktos (SOCRadar): go3.aspx downloader delivering Oktos and VShell (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-OKTOS-2026-12",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-01T00:00:00.000Z",
+        "last_seen": "2026-12-16T00:00:00.000Z"
+      },
+      {
+        "uuid": "133830aa-2008-52c7-b824-2ffd9e666ed3",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "e49125d3c15c76b94ce0131181c74a48d87da4efeb1e885eaf20921cdaca872d",
+        "to_ids": true,
+        "comment": "Oktos (SOCRadar): Linux Oktos agent; confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-OKTOS-2026-12",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-01T00:00:00.000Z",
+        "last_seen": "2026-12-16T00:00:00.000Z"
+      },
+      {
+        "uuid": "0c032539-bf7a-58a4-838f-23041ab81a4f",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "d60a4e782e18b88dfcd0857eca63a569d60e331fcf7e3e9b06f8d69aad37e8cd",
+        "to_ids": true,
+        "comment": "Oktos (SOCRadar): Windows Oktos agent; confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-OKTOS-2026-12",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-01T00:00:00.000Z",
+        "last_seen": "2026-12-16T00:00:00.000Z"
+      },
+      {
+        "uuid": "05518b14-c13a-5130-81f1-a2d8334c5f5d",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "value": "843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4",
+        "to_ids": true,
+        "comment": "Oktos (SOCRadar): VShell agent (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | SRC-SOCRADAR-OKTOS-2026-12",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-01T00:00:00.000Z",
+        "last_seen": "2026-12-16T00:00:00.000Z"
+      },
+      {
+        "uuid": "0f693995-8b57-5ca0-9771-9417d013d99f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "value": "131.162.125.176",
+        "to_ids": true,
+        "comment": "pymilvus 3.0.6 malicious release: hard-coded exfiltration endpoint (GHSA-3qrm-jmpj-x547); confidence high (malware advisory); may be shared or reassigned infrastructure; retro-hunt only | SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-22T00:00:00.000Z",
+        "last_seen": "2026-12-22T00:00:00.000Z"
+      },
+      {
+        "uuid": "16c563ed-9c45-5c18-a1af-f28def5fa2ea",
+        "type": "url",
+        "category": "Network activity",
+        "value": "http://131.162.125.176:8080/collect",
+        "to_ids": true,
+        "comment": "pymilvus 3.0.6 malicious release: POST target for the gzip JSON of stolen secrets (GHSA-3qrm-jmpj-x547); confidence high; may be shared or reassigned infrastructure; retro-hunt only | SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS",
+        "Tag": [
+          {
+            "name": "llminjection:lifecycle=\"active\""
+          }
+        ],
+        "first_seen": "2026-12-22T00:00:00.000Z",
+        "last_seen": "2026-12-22T00:00:00.000Z"
       }
     ]
   }

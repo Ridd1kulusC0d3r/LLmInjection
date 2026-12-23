@@ -6,7 +6,7 @@
 |---|---|
 | Category | agentic-supply-chain |
 | Maturity | **observed in the wild** |
-| Priority | 4 of 16 (maturity weight times the layers still missing) |
+| Priority | 0 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [AML.T0110](https://atlas.mitre.org/techniques/AML.T0110) ATLAS (exact), [AML.T0011.002](https://atlas.mitre.org/techniques/AML.T0011.002) ATLAS (related), [AML.T0010.005](https://atlas.mitre.org/techniques/AML.T0010.005) ATLAS (related), [AML.T0109](https://atlas.mitre.org/techniques/AML.T0109) ATLAS (related), [AML.T0115.002](https://atlas.mitre.org/techniques/AML.T0115.002) ATLAS (related), [AML.T0110.000](https://atlas.mitre.org/techniques/AML.T0110.000) ATLAS (related) |
 
 ## Where it stands
@@ -17,9 +17,9 @@
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 3 specification(s) |
 | Controls | 3 |
-| Benchmarks | 0 |
+| Benchmarks | 1 |
 
-**Next step:** No public benchmark maps to this technique. Check the ecosystem for one, or measure it with your own regression tests.
+**Next step:** All layers exist. Re-verify after any change to the model, prompt, tools or policy.
 
 ## 1. Understand it
 
@@ -104,12 +104,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ## 6. Limits of this page
 
 - 3 of 4 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
-- No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 
 ## 7. Go deeper (links only)
 
-- **Tools and projects:** [Agent-Threat-Rule/agent-threat-rules](https://github.com/Agent-Threat-Rule/agent-threat-rules), [crazywifi/Redteam_LLM_Injection_payloads](https://github.com/crazywifi/Redteam_LLM_Injection_payloads), [invariantlabs-ai/mcp-injection-experiments](https://github.com/invariantlabs-ai/mcp-injection-experiments), [pathakabhi24/LLM-MCP-Security-Field-Guide](https://github.com/pathakabhi24/LLM-MCP-Security-Field-Guide), [Puliczek/awesome-mcp-security](https://github.com/Puliczek/awesome-mcp-security), [mukul975/anthropic-cybersecurity-skills](https://github.com/mukul975/anthropic-cybersecurity-skills), [TiaMEOWS/mcp-sentinel](https://github.com/TiaMEOWS/mcp-sentinel), [bryand410/mcp-scrutiny](https://github.com/bryand410/mcp-scrutiny), and 3 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
+- **Benchmarks:** [protectskills/MaliciousAgentSkillsBench](https://github.com/protectskills/MaliciousAgentSkillsBench)
+- **Tools and projects:** [Agent-Threat-Rule/agent-threat-rules](https://github.com/Agent-Threat-Rule/agent-threat-rules), [crazywifi/Redteam_LLM_Injection_payloads](https://github.com/crazywifi/Redteam_LLM_Injection_payloads), [invariantlabs-ai/mcp-injection-experiments](https://github.com/invariantlabs-ai/mcp-injection-experiments), [pathakabhi24/LLM-MCP-Security-Field-Guide](https://github.com/pathakabhi24/LLM-MCP-Security-Field-Guide), [Puliczek/awesome-mcp-security](https://github.com/Puliczek/awesome-mcp-security), [mukul975/anthropic-cybersecurity-skills](https://github.com/mukul975/anthropic-cybersecurity-skills), [TiaMEOWS/mcp-sentinel](https://github.com/TiaMEOWS/mcp-sentinel), [bryand410/mcp-scrutiny](https://github.com/bryand410/mcp-scrutiny), and 8 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
 - **Third-party procedures (not ours, link only):** [auditing-mcp-servers-for-tool-poisoning](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/auditing-mcp-servers-for-tool-poisoning) (audit: tool poisoning, shadowing and rug pulls with an MCP scanner). Independent community project, Apache-2.0, not affiliated with Anthropic; see the [knowledge strategy](../KNOWLEDGE-STRATEGY.md).
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T021)

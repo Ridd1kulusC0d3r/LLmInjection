@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 15 record(s), 13 publisher(s), best grade A, newest 2026-12 |
+| Evidence | 16 record(s), 14 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 2 |
 | Detections | 0 rule file(s), 3 specification(s) |
 | Controls | 1 |
@@ -42,6 +42,7 @@ What the repository links to it:
 - 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
 - 2026-12 · [Tracebit: decoy games promising a canary credential cut confirmed objectives by 21% and made offensive agents 2.7 times slower in a vulnerable AWS account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRACEBIT-AGENTS-PLAY-GAMES-2026-12) (defensive-research, moderate)
 - 2026-04-22 · [Langflow canary: CVE-2025-3248 entry, CVE-2026-0769 persistence and an XMR miner, then scanning and an SSH pivot (VulnCheck, April–June 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04) (exploitation, moderate)
+- 2026-03-20 · [Exposed Ollama and LiteLLM honeypots used as free compute for offensive agents: full Strix prompt aimed at a French auction site (blocked), HexStrike tool set staged, Codex agent on a default-key proxy (Zenity Labs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03) (exploitation, moderate)
 
 Actors whose campaigns use it: GTG-50014, GTG-50020, GTG-50029, UNC6201. Vendor labels are kept as published and never merged without evidence.
 

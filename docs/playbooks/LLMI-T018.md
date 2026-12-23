@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 33 record(s), 24 publisher(s), best grade A, newest 2026 |
+| Evidence | 35 record(s), 26 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -35,12 +35,14 @@ What the repository links to it:
 - 2026-05-07 · [TrustFall: one keypress on the folder trust prompt starts repository-defined MCP servers in Claude Code, Cursor CLI, Gemini CLI and Copilot CLI (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ADVERSA-TRUSTFALL-2026-05) (research-artifact, moderate)
 - 2026-12 · [AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AGENTTRICKSTER-2026-12) (defensive-research, moderate)
 - 2025-03-18 · [Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0041) (atlas-exercise, moderate)
+- 2025-10 · [Comment and Control: GitHub PR titles, issue comments and issue bodies steer three CI coding agents into exposing workflow secrets (research disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026) (research-artifact, moderate)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, moderate)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, moderate)
 - 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
 - 2026-07-23 · [EMBRACE: browsers embedded in Cursor, GitHub Copilot, Codex, VS Code and Claude Desktop trusted beyond a normal browser (two unpatched at disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10) (research-artifact, moderate)
 - 2025-12-06 · [IDEsaster: prompt injection chained with base IDE features gives exfiltration and code execution in every AI IDE tested (30+ issues, 24 CVEs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IDESASTER-AI-IDES-2025-12) (research-artifact, moderate)
 - 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, moderate)
+- 2026-12-18 · [Fork pull requests from one account run attacker code in CI and preview builds of 9 of 11 open-source projects (Gemini CLI API key encrypted into a public artifact; CLAUDE.md and hook attempt against an AI reviewer)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12) (supply-chain, moderate)
 - 2026-06-05 · [Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06) (supply-chain, moderate)
 - 2026-08 · [Novee: one public GitHub issue reaches CI secrets through the default containment of Claude Code, Gemini CLI and Codex](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08) (research-artifact, moderate)
 - 2026-07-20 · [Week of Sandbox Escapes: agents in Cursor, Codex CLI, Gemini CLI and Antigravity escape by writing files that trusted host tools later run](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PILLAR-WEEK-OF-SANDBOX-ESCAPES-2026-07) (research-artifact, moderate)

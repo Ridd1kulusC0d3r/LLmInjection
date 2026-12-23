@@ -13477,5 +13477,334 @@
     "evidence_sources": [
       "SRC-JFROG-LEADERBOARDCOUP-2026-12"
     ]
+  },
+  {
+    "id": "REL-1280",
+    "type": "relationship",
+    "source": "INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SAFEDEP-FORK-PR-SECRET-THEFT-2026-12",
+      "SRC-STEPSECURITY-MASSIMOTEST2028-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1281",
+    "type": "relationship",
+    "source": "INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SAFEDEP-FORK-PR-SECRET-THEFT-2026-12",
+      "SRC-STEPSECURITY-MASSIMOTEST2028-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1282",
+    "type": "relationship",
+    "source": "VULN-AWS-SERVERLESS-MCP-CVE-2026-155803",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-55VW-9V3P-3P7G-AWS-SERVERLESS-MCP"
+    ]
+  },
+  {
+    "id": "REL-1283",
+    "type": "relationship",
+    "source": "VULN-AWS-SERVERLESS-MCP-CVE-2026-155803",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-55VW-9V3P-3P7G-AWS-SERVERLESS-MCP"
+    ]
+  },
+  {
+    "id": "REL-1284",
+    "type": "relationship",
+    "source": "VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "assessed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-ELASTIC-ESA-2026-V2CV-XWFV"
+    ],
+    "confidence_basis": "Single publisher, but it is the vendor's, CNA's or affected party's own first-party record."
+  },
+  {
+    "id": "REL-1285",
+    "type": "relationship",
+    "source": "VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665",
+    "relationship": "demonstrates",
+    "target": "LLMI-T008",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ELASTIC-ESA-2026-V2CV-XWFV"
+    ]
+  },
+  {
+    "id": "REL-1286",
+    "type": "relationship",
+    "source": "VULN-MCP-MEMORY-SERVICE-CVE-2026-157276",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "assessed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-VULNCHECK-CVE-2026-157276"
+    ],
+    "confidence_basis": "Single publisher, but it is the vendor's, CNA's or affected party's own first-party record."
+  },
+  {
+    "id": "REL-1287",
+    "type": "relationship",
+    "source": "VULN-MCP-MEMORY-SERVICE-CVE-2026-157276",
+    "relationship": "demonstrates",
+    "target": "LLMI-T009",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-VULNCHECK-CVE-2026-157276"
+    ]
+  },
+  {
+    "id": "REL-1288",
+    "type": "relationship",
+    "source": "INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10",
+    "relationship": "demonstrates",
+    "target": "LLMI-T004",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-HIDDENLAYER-CHATGPT-SITES-CT-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1289",
+    "type": "relationship",
+    "source": "INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026",
+    "relationship": "demonstrates",
+    "target": "LLMI-T004",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "evidence_sources": [
+      "SRC-ANTHROPIC-PRETRAINING-MISALIGNMENT-2026-12"
+    ],
+    "confidence_basis": "Single publisher, but it is the vendor's, CNA's or affected party's own first-party record."
+  },
+  {
+    "id": "REL-1290",
+    "type": "relationship",
+    "source": "INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09",
+    "relationship": "uses-tool",
+    "target": "TOOL-OKTOS",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1291",
+    "type": "relationship",
+    "source": "INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09",
+    "relationship": "uses-tool",
+    "target": "TOOL-HERMES-AGENT",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1292",
+    "type": "relationship",
+    "source": "INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1293",
+    "type": "relationship",
+    "source": "INCIDENT-SOCRADAR-OKTOS-VSHELL-ECOMMERCE-GAMBLING-2026-12",
+    "relationship": "uses-tool",
+    "target": "TOOL-OKTOS",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1294",
+    "type": "relationship",
+    "source": "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
+    "relationship": "uses-tool",
+    "target": "TOOL-STRIX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1295",
+    "type": "relationship",
+    "source": "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
+    "relationship": "uses-tool",
+    "target": "TOOL-CAIRN",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1296",
+    "type": "relationship",
+    "source": "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
+    ]
+  },
+  {
+    "id": "REL-1297",
+    "type": "relationship",
+    "source": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+    "relationship": "uses-tool",
+    "target": "TOOL-STRIX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1298",
+    "type": "relationship",
+    "source": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+    "relationship": "uses-tool",
+    "target": "TOOL-HEXSTRIKE-AI",
+    "evidence_status": "observed",
+    "confidence": "low",
+    "evidence_sources": [
+      "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1299",
+    "type": "relationship",
+    "source": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+    "relationship": "demonstrates",
+    "target": "LLMI-T024",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1300",
+    "type": "relationship",
+    "source": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+    "relationship": "demonstrates",
+    "target": "LLMI-T022",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+    ]
+  },
+  {
+    "id": "REL-1301",
+    "type": "relationship",
+    "source": "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
+    "relationship": "uses-tool",
+    "target": "TOOL-STRIX",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1302",
+    "type": "relationship",
+    "source": "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T015",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1303",
+    "type": "relationship",
+    "source": "VULN-ASPNET-CVE-2026-142748",
+    "relationship": "observed-in",
+    "target": "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
+    ]
+  },
+  {
+    "id": "REL-1304",
+    "type": "relationship",
+    "source": "VULN-PYMILVUS-MALWARE-2026-12",
+    "relationship": "demonstrates",
+    "target": "LLMI-T011",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS"
+    ]
+  },
+  {
+    "id": "REL-1305",
+    "type": "relationship",
+    "source": "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026",
+    "relationship": "demonstrates",
+    "target": "LLMI-T002",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-COMMENT-AND-CONTROL-AGENT-CI-2026-04"
+    ]
+  },
+  {
+    "id": "REL-1306",
+    "type": "relationship",
+    "source": "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026",
+    "relationship": "demonstrates",
+    "target": "LLMI-T018",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "evidence_sources": [
+      "SRC-COMMENT-AND-CONTROL-AGENT-CI-2026-04"
+    ]
   }
 ]

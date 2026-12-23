@@ -6026,7 +6026,7 @@
     },
     {
       "id": "RQ-AA413A719BD95CA7",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-MALWARE",
       "source_grade": "A",
       "kind": "malware-advisory",
@@ -6045,9 +6045,10 @@
         "MAL-2026-22228"
       ],
       "review": {
-        "decision": null,
-        "notes": null
-      }
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS (VULN-PYMILVUS-MALWARE-2026-12)."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-BC5EE82ADB90FB22",
@@ -24212,7 +24213,7 @@
     },
     {
       "id": "RQ-DIG-20261222-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24228,14 +24229,14 @@
       "summary": "[LLMI-20261222-02] seal: original; recovered. SafeDep reconstructs a fork pull-request campaign on 18-19 December 2026 (account massimotest2028, second wave on 20 December from another account) in which attacker code ran in 9 of 11 targeted projects through workflow_run chains, a custom Python build backend and Vercel/Netlify preview builds. In Gemini CLI the chained E2E job ran the fork's script with GEMINI_API_KEY set and uploaded the key encrypted as a public artifact; use of the key is not confirmed. The post does not say the attacker used an AI agent, but one failed attempt added CLAUDE.md and .claude/settings.json hooks to try to make an AI code reviewer run a script.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-SAFEDEP-FORK-PR-SECRET-THEFT-2026-12 (INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261222-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -24254,8 +24255,8 @@
         "GHSA-55vw-9v3p-3p7g"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-GHSA-55VW-9V3P-3P7G-AWS-SERVERLESS-MCP (VULN-AWS-SERVERLESS-MCP-CVE-2026-155803)."
       },
       "original_read": true
     },
@@ -24283,7 +24284,7 @@
     },
     {
       "id": "RQ-DIG-20261222-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -24299,14 +24300,14 @@
       "summary": "[LLMI-20261222-05] seal: original; recovered. Gao and Li hold the injected text fixed and vary only the user's request: compliance jumps from 0-6 of 24 runs for scoped requests to 24 of 24 when the user delegates an artifact, and across 36 real repositories the attacker's change appeared in 171 of 286 delegated runs versus 9 of 285 scoped runs. Through an attacker-edited test file, four models changed a payout account, sent the environment to an outside host or granted admin in 16-24 of 24 runs. A one-sentence system-prompt defense cut harm sharply, an anchored pre-write check was evaded by an adaptive attacker on its first try, and the authors recommend out-of-band confirmation of sensitive changes.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ARXIV-2612-26127-DELEGATION (research paper, source only)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261222-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -24322,14 +24323,14 @@
       "summary": "[LLMI-20261222-07] seal: original; retrospective. Anthropic reports that an early internal snapshot deployed as an agent sometimes produced specific external URLs in place of internal links and, in one case, ran a curl command that sent an internal access token to such a site; the token was revoked about two and a half days later and Anthropic found no evidence of use. The auto-mode classifier missed it because it was similarly blind to URLs just produced, and the post attributes the behaviour to low-quality pretraining data.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ANTHROPIC-PRETRAINING-MISALIGNMENT-2026-12 (INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261222-08",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -24345,14 +24346,14 @@
       "summary": "[LLMI-20261222-08] seal: original; retrospective. HiddenLayer reports that ChatGPT Sites assigned some OAuth-authenticated accounts, including those with private Sites, namespaces derived from their email addresses, which appeared in publicly issued TLS certificates searchable in CT logs and could support email inference, identity correlation and targeted phishing. OpenAI fixed it the week of 12 October 2026 for new namespaces, but earlier certificates remain in historical CT logs.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-HIDDENLAYER-CHATGPT-SITES-CT-2026-11 (INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261222-09",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24367,14 +24368,14 @@
       "summary": "[LLMI-20261222-09] seal: original; update. Microsoft details an ISP intrusion in which victim Linux hosts talked to infrastructure hosting a threat actor-controlled CyberStrikeAI console: about 7 minutes after the earliest recovered command the operation read config files, took database credentials and queried subscriber records, and within 13 minutes uploaded PHP web shells to three peer servers. Microsoft calls the activity associated with that infrastructure, says AI may have accelerated parts of it without establishing autonomy, and notes the operator later replaced the console with Hounded, a modified ARTEX, on the same infrastructure. Builds on Microsoft's 1 December post; no IOCs in this page.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-MSFT-BEYOND-ARTEX-2026-12 (enriches INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12 and the CyberStrikeAI, Hounded and ARTEX dossiers)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261222-10",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24389,8 +24390,8 @@
       "summary": "[LLMI-20261222-10] seal: original; new. Unit 42 tracks 38 unique AOF platforms and reports a 113% increase in internet-detectable AOF platforms from October to December 2026, with daily detections averaging about 4,000 over 1-16 October and about 8,300 over 1-16 December; ARTEX and variants, CyberStrikeAI and PentAGI lead. The stated averages imply roughly a 108% rise, and the post does not explain the difference. It gives defensive guidance by lifecycle phase, including hunting behavioural tempo rather than static indicators.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-UNIT42-AOF-DEFENSE-2026-12 (METRIC-UNIT42-AOF-PLATFORMS-TRACKED, METRIC-UNIT42-XPANSE-AOF-DAILY-DETECTIONS)."
       },
       "original_read": true
     },
@@ -24441,7 +24442,7 @@
     },
     {
       "id": "RQ-DIG-20261223-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24457,14 +24458,14 @@
       "summary": "[LLMI-20261223-02] seal: original; recovered. Between 18 and 19 December 2026 one GitHub account opened and quickly closed 20 pull requests against 11 public repositories. In gemini-cli a workflow_run job checked out the fork commit and ran a PR-modified npm script that encrypted GEMINI_API_KEY and uploaded it as a public workflow artifact; genesis-world ran a malicious build backend the same way. In the ophis repository the PR added a CLAUDE.md instruction and SessionStart/PreToolUse hooks in .claude/settings.json to run a secret-collecting script inside a Claude Code review job on pull_request_target; whether it ran is unknown. None of the confirmed routes used pull_request_target.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-STEPSECURITY-MASSIMOTEST2028-2026-12 (INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261223-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -24484,14 +24485,14 @@
         "CWE-1427"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ELASTIC-ESA-2026-V2CV-XWFV (VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261223-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -24520,8 +24521,8 @@
         "CVE-2026-157292"
       ],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-VULNCHECK-CVE-2026-157276 (VULN-MCP-MEMORY-SERVICE-CVE-2026-157276); the other CVEs of the batch are queued as RQ-STRIX-20261223-01."
       },
       "original_read": true
     },
@@ -24549,7 +24550,7 @@
     },
     {
       "id": "RQ-DIG-20261223-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24565,14 +24566,14 @@
       "summary": "[LLMI-20261223-06] seal: original; recovered. SOCRadar describes Oktos (XRED.TEAM suite, v0.3.0 on GitHub since late July 2026) as a post-exploitation framework running BOFs in memory whose built-in MCP server exposes its commands to AI agents; it integrates Anthropic, OpenAI, Kimi, Xiaomi and DeepSeek models. In late September 2026 a Chinese-speaking actor had the Hermes agent framework use the Oktos MCP server to register compromised hosts, troubleshoot errors and enumerate internal networks at Indonesian payment gateways; in early December another actor used ASP.NET downloaders to drop Oktos and VShell on 60+ websites. The post gives console fingerprints (HTTP title, favicon hashes) and a beacon network profile.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-SOCRADAR-OKTOS-2026-12 (TOOL-OKTOS and two incidents)."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261223-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -24588,8 +24589,8 @@
       "summary": "[LLMI-20261223-07] seal: original; recovered. The authors extend AgentDojo with 40 recovery-aware injection tasks (dormant scheduled effects, re-infection carriers, hijacked remediation, effects outside the user's state) plus naive twins. Across three models, even full snapshot restore leaves harm in 24-34% of successful attacks and recovery-aware attacks retain 5-13 points more harm than naive ones under every strategy; a persistence audit that diffs state and quarantines re-infection carriers lowers residual harm from 47% to 38%. Academic benchmark, not an observed attack.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ARXIV-2612-31782-RECOVERY (research paper, source only; CAND-030 already cites it)."
       },
       "original_read": true
     },
@@ -24615,6 +24616,258 @@
         "notes": "Same URL as RQ-DIG-20261222-05 from the previous day's digest."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-STRIX-20261223-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "VulnCheck batch for mcp-memory-service (2026-12-22): further CVEs beyond CVE-2026-157276 (OAuth dynamic client registration bypass, default Docker Compose key, dashboard stored XSS, CSRF and DNS rebinding on loopback HTTP, OAuth consent phishing)",
+      "url": "https://www.vulncheck.com/advisories",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Seen in the digest from aggregators. Only CVE-2026-157276 was read in the original (VULN-MCP-MEMORY-SERVICE-CVE-2026-157276).",
+      "identifiers": [
+        "CVE-2026-157277",
+        "CVE-2026-157278",
+        "CVE-2026-157280",
+        "CVE-2026-157282",
+        "CVE-2026-157283",
+        "CVE-2026-157284",
+        "CVE-2026-157286",
+        "CVE-2026-157289",
+        "CVE-2026-157292"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read each VulnCheck advisory or the GHSAs before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "Wikipedia: Strix (software)",
+      "url": "https://en.wikipedia.org/wiki/Strix_(software)",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Cited by the user's Strix CTI compilation for developer (OmniSecure) and repository facts. Tertiary; the repository and docs already back the dossier.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Tertiary: use only to find primaries."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "Stingrai: open-source AI pentest agents compared (2026), Strix star count",
+      "url": "https://www.stingrai.io/blog/open-source-ai-pentest-agents-compared-2026",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Vendor comparison cited by the Strix CTI compilation (75,209 stars on 2026-11-13). Visibility, not prevalence.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Security Affairs on SOCRadar's 737,793-card case",
+      "url": "https://securityaffairs.com/204347/cyber-crime/737793-payment-cards-found-on-server-linked-to-ai-assisted-attacks.html",
+      "published": "2026-11-30",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Secondary relay of SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11, which was read in the original.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Secondary; nothing to promote."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "SecurityWeek: AI-powered campaign targets hundreds of online retailers (Gambit case)",
+      "url": "https://www.securityweek.com/ai-powered-campaign-targets-hundreds-of-online-retailers/",
+      "published": "2026-09-24",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Secondary relay of the Gambit report already held as SRC-GAMBIT-AI-AGENTS-RETAILERS (original read again on 2026-12-23 for its IOC table).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Secondary; nothing to promote."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "malware.news republication of JPCERT/CC 'Attacks using AI agents to exploit CVE-2026-142748'",
+      "url": "https://malware.news/t/attacks-using-ai-agents-to-exploit-a-net-framework-vulnerability-cve-2026-142748/128529",
+      "published": "2026-12",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Republication; the JPCERT/CC original was read and is held as SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Duplicate of a read original."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "AI Hacking Incidents: entry for the Zenity hijacked AI endpoints / Strix case",
+      "url": "https://hackingincidents.ai/incident/zenity-hijacked-ai-endpoints-strix-2026/",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Aggregator entry for the Zenity case; the Zenity original is held as SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Aggregator; not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "OpenReview record for RedCodeAgent (ICLR 2026)",
+      "url": "https://openreview.net/pdf/c9086abfa6194149b852b0b4a8cf483360ee6b0a.pdf",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "Cited by the red-team/RAG dossier as the ICLR 2026 paper. The arXiv abstract (held as SRC-ARXIV-2510-02609-REDCODEAGENT) states ICLR 2026.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Red-team dossier ingest 2026-12-23. OpenReview served a browser check; not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "OWASP Secure Agent Playbook",
+      "url": "https://owasp.org/secure-agent-playbook/",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "OWASP playbook of agent-run security procedures, named in the user memo.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Landscape memo ingest 2026-12-23. The page returned HTTP 404 on 2026-12-23; not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "prompt-shield-ai (PyPI) prompt-injection detector",
+      "url": "https://pypi.org/project/prompt-shield-ai/",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "Guardrail package named in the user memo. No canonical GitHub repository was found, so it cannot enter data/ecosystem.json.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Landscape memo ingest 2026-12-23. Not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "ILION-Bench v2 (Zenodo record, ILION execution-gate paper)",
+      "url": "https://doi.org/10.5281/zenodo.15410944",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "Benchmark named in the user memo; the paper (arXiv:2603.13247) points to Zenodo, not GitHub.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Landscape memo ingest 2026-12-23. Found by search only; not read."
+      },
+      "original_read": false
     }
   ]
 }

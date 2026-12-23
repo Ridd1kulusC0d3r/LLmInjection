@@ -13,11 +13,11 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 35 record(s), 32 publisher(s), best grade A, newest 2026 |
+| Evidence | 38 record(s), 35 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 4 specification(s) |
 | Controls | 8 |
-| Benchmarks | 6 |
+| Benchmarks | 10 |
 
 **Next step:** All layers exist. Re-verify after any change to the model, prompt, tools or policy.
 
@@ -37,6 +37,7 @@ What the repository links to it:
 - 2025-08-06 · [Prompt-Based Attacks Against Gemini via Calendar Invitations (AML.CS0063)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0063) (atlas-exercise, moderate)
 - 2025-12 · [PipeLeak: a public lead form steers a Salesforce Agentforce agent into emailing lead records (research, no CVE, disputed)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04) (research-artifact, moderate)
 - 2026-02-09 · [Clinejection: prompt injection in Cline's AI issue triager plus Actions cache poisoning exposed release secrets; an unknown party then published cline@2.3.0](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CLINE-CLINEJECTION-NPM-2026-02) (supply-chain, high)
+- 2025-10 · [Comment and Control: GitHub PR titles, issue comments and issue bodies steer three CI coding agents into exposing workflow secrets (research disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026) (research-artifact, moderate)
 - 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
 - 2025-12-06 · [IDEsaster: prompt injection chained with base IDE features gives exfiltration and code execution in every AI IDE tested (30+ issues, 24 CVEs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IDESASTER-AI-IDES-2025-12) (research-artifact, moderate)
 - 2025-06 · [CamoLeak: hidden pull-request text makes GitHub Copilot Chat leak private repository content through GitHub's image proxy (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09) (research-artifact, moderate)
@@ -52,6 +53,7 @@ What the repository links to it:
 - 2026-11 · [Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION) (research-artifact, moderate)
 - 2026 · [Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08) (exploitation, moderate)
 - 2026-12-01 · [ARTEX follows instructions planted in a scanned site and runs them on the operator's server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ARTEX-GHSA-9FQX-7XV3-GJ58) (prompt-injection-rce, high)
+- 2026-12-21 · [AWS Serverless MCP Server web-app deployment tool template injection: content the agent processes can create IAM roles and change the CloudFront Function](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWS-SERVERLESS-MCP-CVE-2026-155803) (code-injection, high)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, high)
 - 2026-06-13 · [Claude Code: pre-approved huggingface domain in WebFetch gives a covert out-of-band exfiltration channel](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-54316) (information-disclosure, high)
 - 2026-01-22 · [Copilot Studio information disclosure via indirect prompt injection in a SharePoint form (ShareLeak)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-COPILOT-STUDIO-CVE-2026-21520) (prompt-injection, high)
@@ -60,6 +62,7 @@ What the repository links to it:
 - 2026-02-13 · [Cursor sandbox escape through writable .git configuration and hooks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-26268) (sandbox-escape, high)
 - 2026-06-05 · [Cursor sandbox escape through an agent-controlled working directory (DuneSlide)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50548) (sandbox-escape, high)
 - 2026-06-05 · [Cursor sandbox escape via symlink when path canonicalisation fails open (DuneSlide; also listed by GhostApproval)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50549) (sandbox-escape, high)
+- 2026-12-22 · [Kibana Agent Builder indirect prompt injection: ingested data makes the agent read or modify data with the analyst's privileges (no interaction with Alert analysis)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665) (prompt-injection, high)
 - 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, high)
 - 2026-03-19 · [Microsoft 365 Copilot command injection information disclosure (Copirate 365 exfiltration chain)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-24299) (prompt-injection, high)
 
@@ -173,7 +176,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 7. Go deeper (links only)
 
-- **Benchmarks:** [ethz-spylab/agentdojo](https://github.com/ethz-spylab/agentdojo), [microsoft/BIPIA](https://github.com/microsoft/BIPIA), [liu00222/Open-Prompt-Injection](https://github.com/liu00222/Open-Prompt-Injection), [agiresearch/ASB](https://github.com/agiresearch/ASB), [CheckPointSW/pint-benchmark](https://github.com/CheckPointSW/pint-benchmark), [uiuc-kang-lab/InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent)
-- **Tools and projects:** [Arcanum-Sec/arc_pi_taxonomy](https://github.com/Arcanum-Sec/arc_pi_taxonomy), [Agent-Threat-Rule/agent-threat-rules](https://github.com/Agent-Threat-Rule/agent-threat-rules), [Joe-B-Security/awesome-prompt-injection](https://github.com/Joe-B-Security/awesome-prompt-injection), [tldrsec/prompt-injection-defenses](https://github.com/tldrsec/prompt-injection-defenses), [NVIDIA/garak](https://github.com/NVIDIA/garak), [microsoft/PyRIT](https://github.com/microsoft/PyRIT), [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo), [confident-ai/deepteam](https://github.com/confident-ai/deepteam), and 33 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
+- **Benchmarks:** [ethz-spylab/agentdojo](https://github.com/ethz-spylab/agentdojo), [microsoft/BIPIA](https://github.com/microsoft/BIPIA), [liu00222/Open-Prompt-Injection](https://github.com/liu00222/Open-Prompt-Injection), [agiresearch/ASB](https://github.com/agiresearch/ASB), [CheckPointSW/pint-benchmark](https://github.com/CheckPointSW/pint-benchmark), [uiuc-kang-lab/InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent), [microsoft/llmail-inject-challenge](https://github.com/microsoft/llmail-inject-challenge), [sleeepeer/PIArena](https://github.com/sleeepeer/PIArena), [jhlee0619/mpib-eval](https://github.com/jhlee0619/mpib-eval), [lwd17/AgentXploit Benchmark](https://github.com/lwd17/AgentXploit)
+- **Tools and projects:** [Arcanum-Sec/arc_pi_taxonomy](https://github.com/Arcanum-Sec/arc_pi_taxonomy), [Agent-Threat-Rule/agent-threat-rules](https://github.com/Agent-Threat-Rule/agent-threat-rules), [Joe-B-Security/awesome-prompt-injection](https://github.com/Joe-B-Security/awesome-prompt-injection), [tldrsec/prompt-injection-defenses](https://github.com/tldrsec/prompt-injection-defenses), [NVIDIA/garak](https://github.com/NVIDIA/garak), [microsoft/PyRIT](https://github.com/microsoft/PyRIT), [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo), [confident-ai/deepteam](https://github.com/confident-ai/deepteam), and 35 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
 - **Third-party procedures (not ours, link only):** [continuous-llm-red-teaming-with-promptfoo](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/continuous-llm-red-teaming-with-promptfoo) (test: red-team regression gate in CI); [detecting-ai-model-prompt-injection-attacks](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/detecting-ai-model-prompt-injection-attacks) (detect: signature, heuristic and classifier detection of injection); [detecting-indirect-prompt-injection](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/detecting-indirect-prompt-injection) (detect: hidden and obfuscated content in documents, pages and images); [testing-prompt-injection-in-rag-pipelines](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/testing-prompt-injection-in-rag-pipelines) (test: poisoned retrieved documents and embedding manipulation). Independent community project, Apache-2.0, not affiliated with Anthropic; see the [knowledge strategy](../KNOWLEDGE-STRATEGY.md).
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T002)

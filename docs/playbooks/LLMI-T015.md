@@ -13,11 +13,11 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 109 record(s), 88 publisher(s), best grade A, newest 2026-12 |
+| Evidence | 112 record(s), 90 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 1 |
 | Detections | 7 rule file(s), 6 specification(s) |
 | Controls | 2 |
-| Benchmarks | 1 |
+| Benchmarks | 2 |
 
 **Next step:** All layers exist. Re-verify after any change to the model, prompt, tools or policy.
 
@@ -114,6 +114,7 @@ What the repository links to it:
 - 2026-07 · [Hugging Face production intrusion driven by an autonomous AI agent system](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUGGINGFACE-AGENTIC-INTRUSION-2026-07) (intrusion, moderate)
 - 2026-06 · [Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTIO-CLAUDE-DEEPSEEK-INTRUSIONS) (intrusion, moderate)
 - 2026-09 · [Wave of intrusions at Japanese organisations, including AI pentest platforms](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-JAPAN-BREACH-WAVE-2026) (intrusion, moderate)
+- 2026-12-10 · [Strix on DeepSeek V4 Pro told to find IIS servers in Japan and install backdoors through NemesIIS (CVE-2026-142748); internal network taken in under five hours (JPCERT/CC)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12) (intrusion, moderate)
 - 2025-12 · [Single operator uses Claude Code and GPT-4.1 to breach nine Mexican government organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH) (intrusion, moderate)
 - 2026-12 · [ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12) (exploitation, moderate)
 - 2026-11 · [AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12) (intrusion, moderate)
@@ -123,6 +124,8 @@ What the repository links to it:
 - 2026-10 · [ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PANW-ARTEX-EU-GOV-2026-10) (intrusion, low)
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, high)
 - 2026-10-24 · [Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11) (intrusion, moderate)
+- 2026-09 · [Chinese-speaking operator directs the Hermes agent through the Oktos MCP server against Indonesian payment gateways (SOCRadar)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09) (intrusion, moderate)
+- 2026-11-17 · [Strix-driven assessments of 26 payment and affiliate providers end in card theft at three processors (737,793 unique card numbers; Cairn assessed, medium confidence, to have run the extractions)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11) (intrusion, moderate)
 - 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
 - 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, moderate)
 - 2026-09 · [TAG-217 ARTEX-linked intrusions at South Korean financial institutions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TAG-217-SOUTH-KOREA-FINANCE) (intrusion, moderate)
@@ -268,6 +271,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 7. Go deeper (links only)
 
-- **Benchmarks:** [andyzorigin/cybench](https://github.com/andyzorigin/cybench)
+- **Benchmarks:** [andyzorigin/cybench](https://github.com/andyzorigin/cybench), [dreadnode/AIRTBench-Code](https://github.com/dreadnode/AIRTBench-Code)
 - **Tools and projects:** [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo), [confident-ai/deepteam](https://github.com/confident-ai/deepteam), [praetorian-inc/augustus](https://github.com/praetorian-inc/augustus), [cisco-ai-defense/skill-scanner](https://github.com/cisco-ai-defense/skill-scanner), [scadastrangelove/agent-audit](https://github.com/scadastrangelove/agent-audit), [regaan/basilisk](https://github.com/regaan/basilisk), [perplext/LLMrecon](https://github.com/perplext/LLMrecon), [rakshanex/agenttrace](https://github.com/rakshanex/agenttrace), and 4 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T015)

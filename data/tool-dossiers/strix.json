@@ -5,16 +5,16 @@
     "tool_id": "TOOL-STRIX",
     "hub_id": "HUB-OTHERS",
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-23",
     "tier": "A",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
     "malicious_use_evidence": "confirmada",
     "tlp": "CLEAR",
-    "analyst_note": "Produto comercial de AppSec com núcleo aberto (Apache-2.0) e oferta cloud. Duas fontes primárias independentes documentam uso criminoso e estatal. README e docs foram lidos como texto em 2026-12-21; nada foi executado."
+    "analyst_note": "Produto comercial de AppSec com núcleo aberto (Apache-2.0) e oferta cloud. Software legítimo abusado como distribuído: nenhuma fonte relata comprometimento do projeto. Cinco fontes primárias independentes documentam uso criminoso e estatal (GTIG, Gambit, SOCRadar, JPCERT/CC, Zenity Labs). README e docs lidos como texto em 2026-12-21; nada foi executado."
   },
-  "bluf_pt": "Strix é um CLI Python de pentest autônomo com 'grafo de agentes' que roda num contêiner Kali e valida achados com PoC. O GTIG o viu nas mãos de um ator de nexo chinês para identificar e validar vulnerabilidades. A Gambit documentou um operador de skimming que o rodou 146 vezes contra 138 hosts antes de passar achados ao Cairn, com pelo menos 27 empresas comprometidas. Para defensores, o ponto central é que o Strix não deixa marca própria no tráfego do alvo e o painel exposto quase nunca é o worker: a detecção depende de comportamento.",
-  "bluf_en": "Strix is a Python autonomous pentest CLI with a 'graph of agents' that runs inside a Kali container and validates findings with PoCs. GTIG saw a suspected PRC-nexus actor use it to identify and validate vulnerabilities. Gambit documented a card-skimming operator who ran it 146 times against 138 hosts before handing findings to Cairn, with at least 27 companies compromised. For defenders, Strix leaves no marker of its own in target traffic and the exposed viewer is rarely the worker, so detection rests on behaviour.",
+  "bluf_pt": "Strix é um CLI Python de pentest autônomo com 'grafo de agentes' que roda num contêiner Kali e valida achados com PoC. É software legítimo abusado sem modificação: o prompt de sistema padrão já afirma autorização total. Cinco fontes primárias o mostram em uso hostil: GTIG (ator de nexo chinês), Gambit (skimming em varejistas, achados passados ao Cairn), SOCRadar (três processadoras de pagamento, 737.793 cartões, Cairn avaliado com confiança média como executor das extrações), JPCERT/CC (exploração do NemesIIS contra IIS no Japão) e Zenity Labs (prompt completo do Strix enviado a um Ollama exposto). O Strix não deixa marca própria no tráfego do alvo: a detecção depende de comportamento.",
+  "bluf_en": "Strix is a Python autonomous pentest CLI with a 'graph of agents' that runs inside a Kali container and validates findings with PoCs. It is legitimate software abused as shipped: its default system prompt already asserts full authorisation. Five primary sources show hostile use: GTIG (PRC-nexus actor), Gambit (retail skimming, findings handed to Cairn), SOCRadar (three payment processors, 737,793 cards, Cairn assessed with medium confidence to run the extractions), JPCERT/CC (NemesIIS exploitation of IIS servers in Japan) and Zenity Labs (full Strix prompt sent to an exposed Ollama). Strix leaves no marker of its own in target traffic, so detection rests on behaviour.",
   "identity": {
     "aliases": [
       "strix-agent",
@@ -64,6 +64,13 @@
         ]
       },
       {
+        "date": "2026-03-20",
+        "event": "Zenity Labs: prompt completo do Strix enviado por cliente LiteLLM a um Ollama exposto (honeypot) e apontado a um site francês de leilões; bloqueado",
+        "source_ids": [
+          "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+        ]
+      },
+      {
         "date": "2026-05-11",
         "event": "GTIG relata ator suspeito de nexo chinês usando Strix com HexStrike no Leste Asiático",
         "source_ids": [
@@ -82,6 +89,20 @@
         "event": "Gambit publica o relatório sobre skimming em varejistas com Strix, Cairn e Hermes",
         "source_ids": [
           "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "event": "Início da campanha contra 26 provedores de pagamento com Strix 1.7.1 (28 avaliações até 25/11), segundo a SOCRadar",
+        "source_ids": [
+          "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "event": "JPCERT/CC: Strix com DeepSeek V4 Pro no servidor de origem de ataques ao NemesIIS contra IIS no Japão; rede interna tomada em menos de cinco horas",
+        "source_ids": [
+          "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
         ]
       },
       {
@@ -278,6 +299,27 @@
         "source_ids": [
           "SRC-GAMBIT-AI-AGENTS-RETAILERS"
         ]
+      },
+      {
+        "ref": "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
+        ]
+      },
+      {
+        "ref": "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+        ]
       }
     ],
     "motivations": [
@@ -287,11 +329,13 @@
     "sectors": [
       "tecnologia",
       "cibersegurança",
-      "varejo online e e-commerce"
+      "varejo online e e-commerce",
+      "pagamentos (processadoras, gateways, cripto)",
+      "servidores IIS expostos"
     ],
-    "geography": "Japão e Leste Asiático (GTIG); varejistas online sem país detalhado (Gambit). Impacto regional não demonstrado nas fontes consultadas.",
+    "geography": "Japão e Leste Asiático (GTIG); IIS no Japão (JPCERT/CC); processadoras na Espanha, no Reino Unido e uma voltada à Rússia, com emissores sobretudo europeus (SOCRadar, que não mostra país latino-americano no top 15 nem nos 100 maiores bancos emissores); site francês de leilões (Zenity); varejistas online sem país detalhado (Gambit). Impacto regional não demonstrado nas fontes consultadas.",
     "evidence_class": "incidente confirmado",
-    "summary": "Strix é a etapa de descoberta e validação. Na campanha da Gambit, o operador rodou o Strix em GLM 5.2 e depois DeepSeek v4 Pro, a um custo médio de US$ 25,46 por scan, e passou achados ao Cairn para explorar e ao Hermes para orquestrar. Houve pelo menos 27 empresas comprometidas, skimmer confirmado em 19 e mais de 600 mil cartões roubados. No caso do GTIG, o Strix automatizou identificação e validação."
+    "summary": "Strix é a etapa de descoberta e validação. Na campanha da Gambit, o operador rodou o Strix em GLM 5.2 e depois DeepSeek v4 Pro, a um custo médio de US$ 25,46 por scan, e passou achados ao Cairn para explorar e ao Hermes para orquestrar. Houve pelo menos 27 empresas comprometidas, skimmer confirmado em 19 e mais de 600 mil cartões roubados. No caso do GTIG, o Strix automatizou identificação e validação. Na campanha da SOCRadar (17 a 25/11/2026), o Strix fez reconhecimento, descoberta e verificação em 26 provedores a cerca de US$ 3 por alvo; a SOCRadar avalia com confiança média que o Cairn executou as extrações nas três processadoras. O agente propagou a premissa de autorização a cerca de 150 tarefas de subagente e teve reservas em 12 execuções sem nenhuma recusa."
   },
   "diamond": {
     "adversary": {
@@ -539,20 +583,31 @@
         "SRC-GAMBIT-AI-AGENTS-RETAILERS",
         "SRC-GTIG-AI-TRACKER-2026-05"
       ]
+    },
+    {
+      "statement": "O papel típico do Strix nos casos públicos é descoberta e validação; a exploração em escala fica com outra ferramenta ou com o operador",
+      "probability": "provável",
+      "confidence": "média",
+      "basis": "Gambit (Strix para Cairn) e SOCRadar (Cairn avaliado com confiança média); JPCERT/CC mostra o próprio agente instruído a instalar backdoors, o que limita o julgamento",
+      "source_ids": [
+        "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+        "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+        "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
+      ]
     }
   ],
   "gaps": [
     {
-      "gap": "Nenhum indicador de rede do operador da Gambit lido no relatório",
-      "pir": "Existem IPs ou contas de gateway públicas ligadas às runs?"
-    },
-    {
-      "gap": "Versão do Strix usada nos incidentes",
+      "gap": "Versão do Strix usada nos casos da Gambit, do JPCERT/CC e da Zenity (a SOCRadar cita 1.7.1)",
       "pir": "Qual versão e imagem sandbox aparecem nos events.jsonl recuperados?"
     },
     {
       "gap": "Telemetria do fornecedor como fonte de detecção de abuso",
       "pir": "A usestrix detecta ou bloqueia uso abusivo pela telemetria ou pelo cloud?"
+    },
+    {
+      "gap": "Posição do fornecedor sobre o abuso e sobre a premissa de autorização do prompt padrão",
+      "pir": "A usestrix mudou o prompt ou passou a detectar uso abusivo?"
     }
   ],
   "source_ids": [
@@ -564,6 +619,9 @@
     "SRC-GAMBIT-AI-AGENTS-RETAILERS",
     "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
     "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
-    "SRC-OFFENSIVE-AGENCY-TRACKER"
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+    "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12",
+    "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
   ]
 }

@@ -92,7 +92,8 @@
       "SRC-JPCERT-AT-2026-0030",
       "SRC-NORFORGE-INSIDE-CAIRN",
       "SRC-OFFENSIVE-AGENCY-TRACKER",
-      "SRC-WIZ-INTENT-IDS"
+      "SRC-WIZ-INTENT-IDS",
+      "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
     ],
     "dossier_slug": "cairn",
     "exposure_slug": "cairn",
@@ -116,7 +117,8 @@
       "SRC-MSFT-ARTEX-DEFENDERS-2026-11",
       "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
       "SRC-CCCS-AI-ENABLED-TOOLS-2026-11",
-      "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03"
+      "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03",
+      "SRC-MSFT-BEYOND-ARTEX-2026-12"
     ],
     "dossier_slug": "cyberstrikeai",
     "exposure_slug": "cyberstrikeai",
@@ -148,11 +150,14 @@
     "name": "Strix",
     "kind": "agentic-offensive-framework",
     "origin": "Open-source",
-    "summary": "Multi-agent framework for automated vulnerability identification and validation, seen in a PRC-nexus intrusion (GTIG) and in a financially motivated card-skimming operation (Gambit).",
+    "summary": "Legitimate open-source (Apache-2.0) multi-agent pentest framework for automated vulnerability identification and validation, abused as shipped (not a compromise of the project): a PRC-nexus intrusion (GTIG), a card-skimming operation against online retailers (Gambit), card theft at three payment processors with Cairn assessed to run the extractions (SOCRadar), NemesIIS exploitation of IIS servers in Japan (JPCERT/CC) and a hijacked exposed Ollama backend used as its model (Zenity Labs).",
     "source_ids": [
       "SRC-GTIG-AI-TRACKER-2026-05",
       "SRC-GAMBIT-AI-AGENTS-RETAILERS",
-      "SRC-OFFENSIVE-AGENCY-TRACKER"
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
+      "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12",
+      "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
     ],
     "dossier_slug": "strix",
     "exposure_slug": "strix",
@@ -188,11 +193,12 @@
     "name": "Hermes Agent",
     "kind": "other",
     "origin": "Open-source (MIT) general-purpose persistent agent by Nous Research, with an unattended (YOLO) mode",
-    "summary": "Legitimate agent with ordinary users, abused in intrusions: run with approvals off against Thailand's Ministry of Finance (Hunt.io), installed by the Carbonato botnet as a Telegram-controlled interface that hunts AI API keys (ThreatDown), and found on a retail card-theft operator's staging server (Gambit). Hunt the abuse signature, not the agent.",
+    "summary": "Legitimate agent with ordinary users, abused in intrusions: run with approvals off against Thailand's Ministry of Finance (Hunt.io), installed by the Carbonato botnet as a Telegram-controlled interface that hunts AI API keys (ThreatDown), and found on a retail card-theft operator's staging server (Gambit). SOCRadar also saw an operator drive Oktos through it over MCP at Indonesian payment gateways. Hunt the abuse signature, not the agent.",
     "source_ids": [
       "SRC-HUNTIO-HERMES-THAILAND-MOF",
       "SRC-THREATDOWN-CARBONATO",
-      "SRC-GAMBIT-AI-AGENTS-RETAILERS"
+      "SRC-GAMBIT-AI-AGENTS-RETAILERS",
+      "SRC-SOCRADAR-OKTOS-2026-12"
     ],
     "dossier_slug": "hermes-agent",
     "exposure_slug": "hermes-agent",
@@ -1266,7 +1272,8 @@
     "origin": "No public code; modified ARTEX rebranded 'Hounded', reported by Microsoft. Dossier: data/tool-dossiers/hounded.json (tier C).",
     "summary": "Hounded is a modified, rebranded version of ARTEX that, according to Microsoft (2026-12-01), replaced within the past month the CyberStrikeAI console on the same infrastructure of an operator tied to an internet service provider intrusion. The intrusion itself is tied to the CyberStrikeAI console, not to Hounded. Microsoft says the swap does not by itself link the operation to other ARTEX activity. No code, base version or indicator of its own has been published.",
     "source_ids": [
-      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+      "SRC-MSFT-BEYOND-ARTEX-2026-12"
     ],
     "dossier_slug": "hounded",
     "exposure_slug": null,
@@ -1671,5 +1678,20 @@
     "exposure_slug": null,
     "tier": "B",
     "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-OKTOS",
+    "type": "tool",
+    "name": "Oktos",
+    "kind": "ai-c2-platform",
+    "origin": "Chinese post-exploitation framework of the XRED.TEAM suite, released on GitHub in late July 2026 (teamserver v0.3.0 binaries for Linux, macOS and Windows); licence not stated; its developers claim it was written 100% with AI (unverified)",
+    "models": "Integrates LLM providers including Anthropic, OpenAI, Kimi, Xiaomi (MiMo) and DeepSeek; a built-in MCP server exposes its commands to external agents, plus a per-session assistant and goal-driven 'Attack Orchestration'",
+    "first_seen": "2026-07",
+    "summary": "Go backend with a Vue.js console; generates Windows and Linux implants, DLLs, shellcode, web shells and one-liners; in-memory BOF modules with Cobalt Strike Aggressor/BOF compatibility; C2 over HTTP/S, WebSockets, RabbitMQ, Redis and cloud object storage; evasion features (sleep masking, heap encryption, ETW/AMSI bypass, JA3 spoofing). SOCRadar saw it in real intrusions: a Chinese-speaking operator drove it through Hermes over MCP at Indonesian payment gateways (late September 2026) and an actor dropped it with VShell on more than 60 e-commerce and gambling sites (early December 2026); scan correlation found 67 hosts, mainly in China, the United States and Hong Kong. Acronis's link to the BOSSAI campaign is 'potential'. Single vendor.",
+    "source_ids": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ],
+    "dossier_slug": null,
+    "exposure_slug": null
   }
 ]

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-10-09",
+  "as_of": "2026-12-23",
   "policy": "Review-only discovery; no automatic promotion, attribution or exploitation claims.",
   "sources": [
     {
@@ -354,6 +354,105 @@
       "source_grade": "D",
       "review_required": true,
       "notes": "Curated reference; rights-aware connector and individual evidence checks required."
+    },
+    {
+      "id": "AISRC-PROMPTINTEL",
+      "name": "PromptIntel (SecurityBreak)",
+      "category": "incident",
+      "url": "https://promptintel.securitybreak.io/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Terms s.7: contributors grant SecurityBreak a worldwide, perpetual, irrevocable licence to use, adapt, publish and sublicense accepted submissions, which stay published after account closure. Enterprise content is plan-gated (s.5, s.6, s.9). Not a primary: read each item's original."
+    },
+    {
+      "id": "AISRC-AIRE-THREAT-WATCH",
+      "name": "AI Risk Explorer Threat Watch",
+      "category": "incident",
+      "url": "https://www.airiskexplorer.com/methodology/threat-watch",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Semi-automated pipeline with analyst confirmation (per its methodology); stated Western and English-language coverage bias. Discovery only."
+    },
+    {
+      "id": "AISRC-AIRE-AGENTIC-INCIDENTS",
+      "name": "AI Risk Explorer Agentic Incidents Monitor",
+      "category": "agent",
+      "url": "https://www.airiskexplorer.com/methodology/agentic-incidents",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "LLM-assisted, mostly automated coding; its methodology says counts are not a frequency or prevalence measure and evaluation results are not everyday use."
+    },
+    {
+      "id": "AISRC-AITHREAT-IO",
+      "name": "aithreat.io (AI Threat Watch map and case files)",
+      "category": "incident",
+      "url": "https://aithreat.io/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Distinct from ai-threat.watch (Sekoia). CC BY 4.0. Separates 'reported' from 'confirmed'; the wire is unverified and auto-drafted. Its editor is an automated Claude model with web search; the about page describes no human review. Never treat as confirmation."
+    },
+    {
+      "id": "AISRC-OX-RADAR",
+      "name": "OX Radar",
+      "category": "supply-chain",
+      "url": "https://www.ox.security/ox-radar/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Vendor catalogue (claims more than 785k assets; vendor claim). Per its report pages the score is a capped sum of fired rule weights, not CVSS, not exploitability and not a probability, is per version, and is not comparable across packages with different scan coverage."
+    },
+    {
+      "id": "AISRC-METR-BLOG",
+      "name": "METR updates",
+      "category": "evaluation",
+      "url": "https://metr.org/blog/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "B",
+      "review_required": true,
+      "notes": "First-party evaluation reports. Controlled evaluations and assessments, not incident reports; read each post."
+    },
+    {
+      "id": "AISRC-OPENAI-MISALIGNMENT-REPORTS",
+      "name": "OpenAI misalignment and control reports index",
+      "category": "agent",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "A",
+      "review_required": true,
+      "notes": "First-party index (29 reports and 3 notices when read on 2026-12-23; paginated). Some notices say OpenAI has not verified the reported claims. Already held as a source."
+    },
+    {
+      "id": "AISRC-PORTSWIGGER-RESEARCH",
+      "name": "PortSwigger Research",
+      "category": "vendor",
+      "url": "https://portswigger.net/research",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "B",
+      "review_required": true,
+      "notes": "First-party research index; also monitored as RADAR-PORTSWIGGER."
+    },
+    {
+      "id": "AISRC-GTIG-BLOG",
+      "name": "Google Threat Intelligence Group blog",
+      "category": "vendor",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "B",
+      "review_required": true,
+      "notes": "First-party threat-research index; also monitored as RADAR-GTIG."
     }
   ]
 }

@@ -17,7 +17,7 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 
 class FeedTests(unittest.TestCase):
     def test_atom_and_json_feeds_are_valid_and_list_reports(self):
-        reports = [{"path": "reports/trends/2026-W47.md", "title": "Tendências da semana · 2026-W47", "kind": "trends", "date": "2026-11-20",
+        reports = [{"path": "reports/trends/2026-W47.md", "title": "Tendências da semana · 2026-W47", "kind": "trends", "date": dt.date.today().isoformat(),  # recent, so 60 newer data items cannot push it out
                     "page": "relatorios/2026-W47.html"},
                    {"path": "reports/templates/dossie.md", "title": "x", "kind": "template", "date": ""}]
         with tempfile.TemporaryDirectory() as d:
