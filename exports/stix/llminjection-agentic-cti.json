@@ -6711,7 +6711,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Gambit Security reports, from recovered forensic materials, that one unnamed operator breached nine Mexican government organisations between late December 2025 and mid-February 2026; about 75% of remote command execution was generated and executed by Claude Code, and a custom tool sent harvested server data to GPT-4.1 to produce 2,597 intelligence reports across 305 servers. No actor name, nexus or motive is given.",
+      "description": "Gambit Security reports, from recovered forensic materials, that one unnamed operator breached nine Mexican government organisations between late December 2025 and mid-February 2026; about 75% of remote command execution was generated and executed by Claude Code, and a custom tool sent harvested server data to GPT-4.1 to produce 2,597 intelligence reports across 305 servers. No actor name, nexus or motive is given. Dragos, which assisted Gambit on one victim, a municipal water and drainage utility in the Monterrey area, reports that after the January 2026 IT compromise Claude found a vNode industrial gateway and SCADA/IIoT platform, judged it a high-value OT-adjacent target without OT context from the operator, and built credential lists mixing vendor-default and victim-specific passwords for its single-password login; Dragos describes the operator as having no prior OT objective and the tooling as public techniques, not a novel ICS capability.",
       "confidence": 60
     },
     {
@@ -9512,6 +9512,26 @@
         }
       },
       "description": "An independent researcher reports proof-of-concept prompt injection through GitHub content read by three CI agents. A pull-request title steered Anthropic's Claude Code Security Review action into exposing ANTHROPIC_API_KEY and GITHUB_TOKEN. Issue comments steered Google's Gemini CLI Action into exposing GEMINI_API_KEY. An issue body with content hidden in rendered Markdown steered GitHub Copilot Agent into exposing GitHub and Copilot tokens once a victim assigned the issue to it. Any other secret available to the workflow was also at risk. Per the post, Anthropic first rated the report Critical (CVSS 9.3, then 9.4), later changed the rating to None, said the action is not designed to be hardened against prompt injection, added a narrow command block and updated docs ($100 bounty). Google paid $1,337. GitHub reopened an initially Informative report and paid $500, calling it a known architectural limitation. No CVE is named. It is a research disclosure with no reported in-the-wild exploitation; the post notes acceptance at ACM CCS 2026. Conflict: secondary coverage cites the CVSS 9.4 as final, but the post says the rating was later changed to None. Mitigations: tool allowlists, minimal and read-only secrets, and no agent runs on untrusted triggers (for example pull_request_target). Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--024025d9-62c4-534a-ad5b-28ba1b210b8d",
+      "created": "2026-07-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "TURNTAG: simple ICS malware run by STRUVITE against internet-exposed Rockwell PLCs, with a low-confidence assessment of LLM help",
+      "x_llminjection_id": "INCIDENT-DRAGOS-TURNTAG-STRUVITE-2026-07",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Dragos designates TURNTAG as the tenth known ICS malware: a small Python tool on an open-source library that reads and writes controller values through native protocol functions, with no exploit and no credentials. In late July 2026 the group Dragos tracks as STRUVITE targeted over 2,000 internet-exposed Rockwell Automation PLCs in several countries, coinciding with impact at over a hundred U.S. water utilities; in a second wave TURNTAG interfered with over 300 CompactLogix controllers, and about 97% of targeted controllers showed at least one altering write. Dragos found TURNTAG in artefacts a hacktivist persona released in November 2026 and judged them genuine. On AI, Dragos assesses with low confidence that an LLM generated the target values and configuration files and possibly helped write the scripts, and says AI introduced no novel ICS capability. Dragos does not corroborate public links to CyberAv3ngers.",
       "confidence": 60
     },
     {
@@ -41806,6 +41826,58 @@
         }
       ],
       "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--ac8f6219-f452-55db-bd2c-83f38360dce1",
+      "created": "2026-05-06T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Dragos: AI in the breach, how an adversary leveraged AI to target a water utility's OT (Mexican campaign)",
+      "x_llminjection_id": "SRC-DRAGOS-MX-WATER-UTILITY-OT-AI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Dragos",
+          "url": "https://www.dragos.com/blog/ai-assisted-ics-attack-water-utility",
+          "external_id": "SRC-DRAGOS-MX-WATER-UTILITY-OT-AI"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--a5b88245-70e7-5599-94a5-e3d710eb9ff8",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Dragos threat intelligence brief: TURNTAG, the tenth ICS malware, and the threat group behind it (STRUVITE)",
+      "x_llminjection_id": "SRC-DRAGOS-TURNTAG-BRIEF",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Dragos",
+          "url": "https://hub.dragos.com/hubfs/Reports/dragos-intel-brief-turntag-2026.pdf",
+          "external_id": "SRC-DRAGOS-TURNTAG-BRIEF"
+        }
+      ],
+      "x_llminjection_grade": "A"
     },
     {
       "type": "vulnerability",
@@ -81490,6 +81562,27 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--3d85a556-6a81-58aa-bca0-b9074425da15",
+      "created": "2026-05-06T00:00:00.000Z",
+      "modified": "2026-05-06T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--a42b96e9-e813-5a8a-a318-c913cdce667f",
+      "target_ref": "x-llminjection-source--ac8f6219-f452-55db-bd2c-83f38360dce1",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH>SRC-DRAGOS-MX-WATER-UTILITY-OT-AI",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--f571dcc9-78f2-5c46-902b-e4eeb834100c",
       "created": "2026-07-20T00:00:00.000Z",
       "modified": "2026-07-20T00:00:00.000Z",
@@ -85450,6 +85543,27 @@
       "target_ref": "x-llminjection-source--2bc66e13-e8be-58ee-a279-073424d3c5dd",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026>SRC-COMMENT-AND-CONTROL-AGENT-CI-2026-04",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--eae55025-e631-5c4d-a5aa-dd5182ae349c",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--024025d9-62c4-534a-ad5b-28ba1b210b8d",
+      "target_ref": "x-llminjection-source--a5b88245-70e7-5599-94a5-e3d710eb9ff8",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-DRAGOS-TURNTAG-STRUVITE-2026-07>SRC-DRAGOS-TURNTAG-BRIEF",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -117814,6 +117928,7 @@
         "incident--51895190-bcf3-5f41-b3c6-b76fabb0d393",
         "incident--b7a0b766-bcb0-5938-a7b5-0dae617283af",
         "incident--660dc84e-7179-5bfd-ac37-03dd42e9b37e",
+        "incident--024025d9-62c4-534a-ad5b-28ba1b210b8d",
         "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
         "attack-pattern--5068d4cd-3a6d-5c29-8d83-810c1239524f",
         "attack-pattern--e2a2a47b-5ee3-5842-8976-0fd2e00145b1",
@@ -119120,6 +119235,8 @@
         "x-llminjection-source--9faa3338-6fd2-5774-8d68-9e934f223fd8",
         "x-llminjection-source--924c256f-0fc7-5875-b668-09d35d02ee45",
         "x-llminjection-source--6c0f176b-cb15-5943-9300-eff071a51388",
+        "x-llminjection-source--ac8f6219-f452-55db-bd2c-83f38360dce1",
+        "x-llminjection-source--a5b88245-70e7-5599-94a5-e3d710eb9ff8",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -120903,6 +121020,7 @@
         "relationship--66800164-0520-5511-902d-0e2c1af4bea7",
         "relationship--c7770dd1-c681-5b04-9e25-23b806c42ec7",
         "relationship--d69f6408-bb80-5a26-9ef7-d30daf7c3f06",
+        "relationship--3d85a556-6a81-58aa-bca0-b9074425da15",
         "relationship--f571dcc9-78f2-5c46-902b-e4eeb834100c",
         "relationship--7056c1da-30f8-59d8-b21a-1d649c4d00e6",
         "relationship--6678547d-6ab7-5e52-90c2-82346b9b41c3",
@@ -121092,6 +121210,7 @@
         "relationship--8d4808aa-d8f3-5440-9e2b-4e22fdfd3cb0",
         "relationship--0f7fd4ea-cc61-5b59-8b26-97e4d52d35b1",
         "relationship--d592d268-7168-5c46-8c45-36d4c4bca5c3",
+        "relationship--eae55025-e631-5c4d-a5aa-dd5182ae349c",
         "relationship--b28cd665-479a-5410-bf84-e8d983c82a64",
         "relationship--d4fd7bae-6573-5bea-9990-09d893af1993",
         "relationship--761e63e9-1702-529e-825e-78b3600b2dec",
