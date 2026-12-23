@@ -2925,7 +2925,7 @@
     },
     {
       "id": "RQ-DIG-20261219-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -2941,8 +2941,8 @@
       "summary": "[LLMI-20261219-04] seal: original; recovered. Unit 42 reports an Inception extortion incident in which the actor used an api-recon skill and briefly exposed an ARTEX console on port 8787, plus ARTEX-style task files and mailbox prefixes. It publishes four user-agent strings as indicators and says targeting spans healthcare, manufacturing, high tech and retail. No confidence level is stated.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+        "decision": "accepted: read in the original on 2026-12-23; registered as SRC-UNIT42-INCEPTION-ARTEX-2026-12; ACTOR-CL-CRI-1331, INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12 and REL to TOOL-ARTEX (assessed, low)",
+        "notes": "From digest LLMI-20261219. Read the primary source before promoting. Dec memo ingest 2026-12-23."
       },
       "original_read": true
     },
@@ -4031,7 +4031,7 @@
     },
     {
       "id": "RQ-DOS-20261220-09",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -4049,10 +4049,10 @@
         "VAPOR PANDA"
       ],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.1); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted: read in the original on 2026-12-23; registered as SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12 on CAMPAIGN-VAPOR-PANDA-ARTEX and ACTOR-VAPOR-PANDA; three landscape metrics",
+        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.1); original not read in this repository yet. Read the primary before promoting. Dec memo ingest 2026-12-23."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261220-16",
@@ -20363,7 +20363,7 @@
     },
     {
       "id": "RQ-AOF-20261221-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
@@ -20379,10 +20379,10 @@
       "summary": "OPSWAT (2026-12-18) figure; the repo campaign still carries the October source only. Update the campaign once the primary update is read.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "accepted: the 290-organisation / almost-60-country figure is confirmed in CrowdStrike's own update (SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12); CAMPAIGN-VAPOR-PANDA-ARTEX updated",
+        "notes": " Dec memo ingest 2026-12-23."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AOF-20261221-06",
@@ -23523,6 +23523,667 @@
       "review": {
         "decision": null,
         "notes": "Panorama ingest 2026-12-22, group 6. Read the primary before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CyberScoop: Unit 42 links Inception to ARTEX with 'moderate to high confidence'; group surfaced in November 2026 with a public victim list",
+      "url": "https://cyberscoop.com/unit-42-com-extortion-group-inception-artex-ai-framework/",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Inception",
+        "ARTEX"
+      ],
+      "summary": "Read. Quotes Unit 42 that the finding is 'moderate to high confidence', that new tranches of data were likely obtained using ARTEX, and that Unit 42 cannot say whether Inception runs the framework or partners with an access broker; says Inception first surfaced in November with an initial list of claimed victims. None of these statements is in the Unit 42 brief (SRC-UNIT42-INCEPTION-ARTEX-2026-12), which states no confidence.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Secondary relay with an interview quote. Do not raise ACTOR-CL-CRI-1331 confidence on it; look for a Unit 42 blog or report."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "BreachNews: VAPOR PANDA used ARTEX against about 290 organisations, run by a single operator",
+      "url": "https://breachnews.com/cyber-attacks/vapor-panda-artex-ai-campaign-290-organizations/",
+      "published": "2026-12-11",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 30,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "VAPOR PANDA",
+        "ARTEX"
+      ],
+      "summary": "Read. Faithful relay of CrowdStrike's 2026-12-10 update, which is now read in the original and registered (SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12). Adds an NBC News characterisation not checked.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay of a primary already in data/; recommend duplicate."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "The Hacker News: 531 websites try to trick AI coding agents (Unit 42 /index.md campaign)",
+      "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      "published": "2026-12",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 30,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "gitcopies",
+        "LLMI-T002"
+      ],
+      "summary": "Read. Relays Unit 42's brief already registered as SRC-UNIT42-AGENT-INDEX-MD-2026-12 and modelled as CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12; adds a researcher comment that web IDPI is shifting to subtler attacks, no new fact.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay of a primary already in data/; recommend duplicate."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Hacker News on NemesIIS and ARTEX: eSentire saw one ARTEX panel try to exploit 27 servers across 15 customers in about four hours",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "published": "2026-12",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "NemesIIS",
+        "ARTEX"
+      ],
+      "summary": "Read. Otherwise relays Microsoft, Sophos, Bitdefender and Huntress figures already on INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12. The eSentire figure has no primary in the repo.",
+      "identifiers": [
+        "CVE-2026-142748"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Read eSentire's own write-up before adding it to the incident."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "TrendAI: Uma atualização sobre o estado da IA criminosa (Portuguese edition)",
+      "url": "https://www.trendmicro.com/vinfo/br/security/news/cybercrime-and-digital-threats/the-state-of-criminal-ai",
+      "published": null,
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "criminal AI"
+      ],
+      "summary": "Read. Same report as SRC-TRENDAI-STATE-CRIMINAL-AI (Spanish edition), including the judgment that runtime LLM code generation in malware is limited by API-key revocation and unpredictability.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Another language edition of a registered source; recommend duplicate."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Axios on Halcyon: AI-tool ads on underground forums rose from under 50 a month in late 2025 to more than 1,400 in February 2026",
+      "url": "https://www.axios.com/2026/10/06/ai-cybercrime-hacker-tools-marketplace",
+      "published": "2026-10-06",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Halcyon",
+        "underground"
+      ],
+      "summary": "Axios returns 403 here; the figure is known from search snippets. Search found no Halcyon primary (report or blog). Other relays give different numbers (38 posts in December to 1,486 in February), and a study window of October 2025 to May 2026 across about 4,000 posts, 77 Telegram channels, 20 forums and five markets.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Find Halcyon's own publication before citing any figure; numbers conflict across relays."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Correio da Manhã: researcher reveals ARTEX attempt against Banco do Brasil",
+      "url": "https://www.correiodamanha.com.br/colunistas/paulo-cappelli/2026/12/342103-ciberpesquisador-revela-tentativa-de-invasao-ao-banco-do-brasil-com-ia.html",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Banco do Brasil",
+        "ARTEX"
+      ],
+      "summary": "Read. Relays the BRA-01 open-directory find already modelled as CAMPAIGN-ARTEX-BRA01-BB-OPENDIR (SRC-ARTEXINTEL-BR-BB-OPENDIR); says itself that the material was not independently validated and no intrusion or data access is confirmed. No new fact.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay; primary already in data/. Recommend duplicate."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-DEC-20261223-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Agora RN: Polícia Federal says 42.5% of 2025 financial frauds used some AI tool",
+      "url": "https://agorarn.com.br/ultimas/uso-de-ia-impulsiona-fraudes-e-golpes/",
+      "published": "2026-05",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Brasil",
+        "fraude"
+      ],
+      "summary": "Not read (403). The memo attributes the 42.5% figure to the Polícia Federal via this regional outlet.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Find the PF statement or report."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-DEC-20261223-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "DN Brasil: Quod counts more than 9 million fraud indications in H1 2026; social engineering 40%",
+      "url": "https://dnbrasil.dn.pt/negcios-br/engenharia-social-responde-por-40-das-fraudes-financeiras-no-brasil",
+      "published": "2026-08-22",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Brasil",
+        "fraude",
+        "Pix"
+      ],
+      "summary": "Read. Relays Quod: social engineering behind 40% of fraud indications, mobile phone in 78% and Pix in 85% of cases. AI role is not quantified.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Read Quod's own release before adding a metric."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-DEC-20261223-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Band: deepfake fraud attempts up 126% in Brazil in one year (Sumsub)",
+      "url": "https://www.band.com.br/noticias/jornal-da-band/ultimas/deepfake-vira-arma-de-golpistas-e-causa-prejuizos-milionarios-no-brasil-202606032050",
+      "published": "2026-06-03",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Brasil",
+        "deepfake"
+      ],
+      "summary": "Read. TV report relaying Sumsub's figure; the individual victim cases it shows are not usable here.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Read the Sumsub identity fraud report."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-DEC-20261223-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "IT Forum: ESET warns Pix scams will grow more sophisticated with AI in 2026 (about 28 million Pix scam victims in 2025, ADDP)",
+      "url": "https://itforum.com.br/?p=9616648",
+      "published": "2026-01-29",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Brasil",
+        "Pix"
+      ],
+      "summary": "Read. ESET forecast article; the victim count is attributed to an association and is not about AI.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Forecast plus relayed figure; read ESET and ADDP originals before use."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-DEC-20261223-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Antihype: cyberattacks of December 2026 on four continents and the role of AI",
+      "url": "https://antihype.com.br/c/seguranca/ciberataques-dezembro-2026-quatro-continentes-ia/",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 30,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Brasil",
+        "ARTEX"
+      ],
+      "summary": "Read in part. Brazilian roundup of the December wave; the memo uses it for the point that only a minority of listed incidents have AI use stated by the victim or a government.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Secondary roundup; each incident needs its own primary."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-DEC-20261223-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Felsberg Advogados: four points in the Câmara substitute text of PL 2.338/2023",
+      "url": "https://www.felsberg.com.br/marco-legal-da-ia-quatro-pontos-de-atencao-no-substitutivo-da-camara/",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "PL 2.338/2023",
+        "regulation"
+      ],
+      "summary": "Read in part. Law-firm alert: urgency approved on 16/12 and a new substitute text; per the memo's reading coordination moves to the Conselho Brasileiro para IA with the ANPD as Executive Secretariat, which differs from REGULATION-BR-PL-2338-2023 ('ANPD competência central').",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Conflict on the ANPD's role; read the substitute text on the Câmara site before editing the framework record."
+      },
+      "original_read": false,
+      "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-DEC-20261223-14",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Orrick: EU AI Act update, Digital Omnibus finalises eight compliance changes",
+      "url": "https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes",
+      "published": "2026-07",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "eu-ai-act",
+        "regulation"
+      ],
+      "summary": "Read. Law-firm summary consistent with the European Parliament page now registered (SRC-EUROPARL-DIGITAL-OMNIBUS-AI): Annex III high-risk from 2 December 2027, Annex I from 2 August 2028, Article 50(2) for systems already on the market by 2 December 2026, new prohibitions.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Secondary; primary EU page registered. Read the Official Journal text for article numbers."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-15",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "MITRE AI Incidents (ai-incidents.mitre.org)",
+      "url": "https://ai-incidents.mitre.org/",
+      "published": null,
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "aggregator",
+        "incidents"
+      ],
+      "summary": "Not read: the site's TLS certificate chain could not be validated from this environment, and verification was not disabled.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Retry from another network; candidate aggregator (role aggregator, reliability D)."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-16",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Speakeasy: MITRE ATLAS v2026.09 counts (16 tactics, 120 techniques, 88 sub-techniques; 139 of 208 entries tagged Agentic AI)",
+      "url": "https://www.speakeasy.com/blog/mitre-atlas-explained",
+      "published": "2026-09-18",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "ATLAS"
+      ],
+      "summary": "Read. Third-party explainer of the ATLAS release; the counts should be checked against the release data already registered as SRC-MITRE-ATLAS-2026-09.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Count from atlas-data v2026.09 directly instead of citing the explainer."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-17",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "CSA research note: incident response capacity saturation in 2026",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-incident-response-capacity-saturation-2026",
+      "published": "2026-12",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "incident response"
+      ],
+      "summary": "Read. Synthesis of a Reuters survey of 16 firms and FBI reporting; the 24 to 72 hour planning window is, in CSA's words, an assumption of the authors, not a sourced figure.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Secondary synthesis; read the Reuters survey before using any firm's figure."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-18",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "CSA research note: LiteLLM AI gateway critical vulnerability chain",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-ai-gateway-critical-vuln-chain-202/",
+      "published": "2026-06",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "LiteLLM"
+      ],
+      "summary": "Read in part. Summarises CVE-2026-33634, CVE-2026-42208 and the KEV-listed chain, all already held as vulnerability records with primary advisories.",
+      "identifiers": [
+        "CVE-2026-33634",
+        "CVE-2026-42208"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Secondary; nothing to promote."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-19",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "CSA research note: patched but still owned, ARTEX-driven ASP.NET machine-key theft (NemesIIS)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-nemesiis-machine-key-persistence-20261214/",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "NemesIIS",
+        "ARTEX"
+      ],
+      "summary": "Read in part. Synthesis of Microsoft and other NemesIIS primaries already on INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12.",
+      "identifiers": [
+        "CVE-2026-142748"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Secondary; nothing to promote."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-20",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "eSecurity Planet: Wiz observes attacks on LiteLLM and MCP servers",
+      "url": "https://www.esecurityplanet.com/news/news-litellm-mcp-server-attacks/",
+      "published": "2026-09-02",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "LiteLLM",
+        "MCP"
+      ],
+      "summary": "Read in part. Relays the Wiz 90-day honeypot research already registered as SRC-WIZ-AI-HONEYPOT-90D-2026-08.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay of a primary already in data/; recommend duplicate."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-21",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Cloud News: Mooncrack LiteLLM AI gateway attack and lockdown checklist",
+      "url": "https://cloudnews.tech/mooncrack-litellm-ai-gateway-attack-lockdown-checklist/",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Mooncrack",
+        "LiteLLM"
+      ],
+      "summary": "Read in part. Relays Symantec's Mooncrack honeypot report already registered as SRC-SYMANTEC-MOONCRACK-2026-12 (accepted RQ-DOS-20261220-05).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay of a primary already in data/; recommend duplicate."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-22",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Decryption Digest: ARTEX and a surge of attacks on the financial sector (cites a WSJ report of 2026-12-20)",
+      "url": "https://www.decryptiondigest.com/blog/artex-ai-hacking-framework-financial-sector-surge",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "ARTEX",
+        "financial"
+      ],
+      "summary": "Read in part. Aggregates FBI, CISA, Wiz and a Wall Street Journal article on a Chinese AI hacking tool fuelling attacks on global banks; the WSJ piece was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Secondary; read the WSJ article and its sources before any financial-sector claim."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-23",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Brandefense: AI gateway exploitation against LiteLLM, RAGFlow and Kestra",
+      "url": "https://brandefense.io/blog/ai-gateway-exploitation-litellm-ragflow-kestra/",
+      "published": "2026-08-31",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "LiteLLM",
+        "Kestra",
+        "RAGFlow"
+      ],
+      "summary": "Read in part. Vendor blog asserting exploitation of RAGFlow and Kestra (CVE-2026-49869) with provider-key theft and miners; the memo cites it for Kestra exploitation.",
+      "identifiers": [
+        "CVE-2026-49869"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Exploitation claims for RAGFlow need a primary (advisory, KEV or incident report); Kestra is already in KEV per the repo."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-24",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "CyberScoop: Anthropic report finds AI lets small actors run state-level hacking campaigns",
+      "url": "https://cyberscoop.com/anthropic-report-ai-enabled-cyber-attacks/",
+      "published": "2026-09-10",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Anthropic"
+      ],
+      "summary": "Read in part. Relays Anthropic's September 2026 report already registered as SRC-ANTHROPIC-TI-REPORT-2026-09.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay of a primary already in data/; recommend duplicate."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-25",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "CISA GovDelivery bulletin: Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d",
+      "published": "2026-12-01",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "CISA",
+        "AOF"
+      ],
+      "summary": "Read. This is the bulletin through which the CISA alert registered as SRC-CISA-AOF-2026-12 was read (cisa.gov returns 403).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Same document as a registered source; recommend duplicate."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-26",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "The Hacker News: Salesloft OAuth breach via Drift AI chat agent exposes Salesforce customer data",
+      "url": "https://thehackernews.com/2025/08/salesloft-oauth-breach-via-drift-ai.html",
+      "published": "2025-08",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Salesloft",
+        "Drift",
+        "UNC6395"
+      ],
+      "summary": "Read. Relays GTIG (now registered as SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08, INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08) and adds GTIG's statement to the outlet of more than 700 potentially impacted organisations.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay; the 700 figure is not in the GTIG post. Read Salesloft's advisory for an affected-customer count."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DEC-20261223-27",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "The Register: latest Anthropic report on AI misuse (September 2026)",
+      "url": "https://theregister.com/ai-and-ml/2026/09/10/latest-anthropic-horror-story-chills-with-tales-of-kamikaze-drone-swarms-and-bioweapons-research/5295702",
+      "published": "2026-09-10",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 20,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "Anthropic"
+      ],
+      "summary": "Not read beyond the headline. Press coverage of Anthropic's September 2026 report (SRC-ANTHROPIC-TI-REPORT-2026-09).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Dec memo ingest 2026-12-23. Relay; read only if it carries Anthropic statements not in the report."
       },
       "original_read": false
     }

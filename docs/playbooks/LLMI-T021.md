@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 10 record(s), 8 publisher(s), best grade A, newest 2026 |
+| Evidence | 11 record(s), 9 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 3 specification(s) |
 | Controls | 3 |
@@ -28,6 +28,7 @@ A tool's model-visible definition, implementation or response is poisoned, or si
 What the repository links to it:
 
 - 2026-08-10 · [Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08) (campaign, moderate)
+- 2026-12 · [LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12) (campaign, moderate)
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)
 - 2026-12 · [Malicious MCP server packages: 134 malicious and 130 benign Python packages characterised; three scanners trade recall for specificity (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12) (defensive-research, moderate)
 - 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, moderate)

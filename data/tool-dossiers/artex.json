@@ -5,13 +5,13 @@
     "tool_id": "TOOL-ARTEX",
     "hub_id": "HUB-ARTEX",
     "diamond_id": "DM-TOOL-ARTEX",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "tier": "A",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
     "malicious_use_evidence": "confirmada",
     "tlp": "CLEAR",
-    "analyst_note": "Síntese de HUB-ARTEX, DM-TOOL-ARTEX, das campanhas e incidentes ligados a TOOL-ARTEX e do dossiê reports/dossiers/artex.md (v0.11), mais leitura primária de 21/12: repositório BaaRai/ARTEX, registro CVE-2026-151911 (CVE.org, NVD, OSV), deps.dev e a página do rastreador. 'ARTEX' é hoje uma família: o original (Autumn-27, fora do ar desde 08/10), duas linhas mantidas (BaaRai e RuoJi6, segundo fontes diferentes), forks, rebrands e uma edição comercial alegada. O CVE-2026-151911 é do ARTEX (BaaRai), não do ARTEX-CC. Nada aqui foi executado; nenhum host listado foi contatado. Em 21/12 (v0.13) foram lidos também os arquivos do ARTEX Arsenal Kit além do README (regras de interceptação, perfis de ambiente, presets MCP, documentos de OPSEC, stealth, redirecionador e C2, a skill de detecção de iscas e o instalador). Na v0.14 (21/12) foram lidos o código do redirecionador (core.py, agent.py, relay.py), as skills c2-operations e stealth-fingerprint-control e o corpo de 18 das 29 ferramentas, e confirmado que third-party-code-review é skill embutida do ARTEX (BaaRai), não do kit."
+    "analyst_note": "Síntese de HUB-ARTEX, DM-TOOL-ARTEX, das campanhas e incidentes ligados a TOOL-ARTEX e do dossiê reports/dossiers/artex.md (v0.11), mais leitura primária de 21/12: repositório BaaRai/ARTEX, registro CVE-2026-151911 (CVE.org, NVD, OSV), deps.dev e a página do rastreador. 'ARTEX' é hoje uma família: o original (Autumn-27, fora do ar desde 08/10), duas linhas mantidas (BaaRai e RuoJi6, segundo fontes diferentes), forks, rebrands e uma edição comercial alegada. O CVE-2026-151911 é do ARTEX (BaaRai), não do ARTEX-CC. Nada aqui foi executado; nenhum host listado foi contatado. Em 21/12 (v0.13) foram lidos também os arquivos do ARTEX Arsenal Kit além do README (regras de interceptação, perfis de ambiente, presets MCP, documentos de OPSEC, stealth, redirecionador e C2, a skill de detecção de iscas e o instalador). Na v0.14 (21/12) foram lidos o código do redirecionador (core.py, agent.py, relay.py), as skills c2-operations e stealth-fingerprint-control e o corpo de 18 das 29 ferramentas, e confirmado que third-party-code-review é skill embutida do ARTEX (BaaRai), não do kit. Em 23/12 foram lidos no original o brief da Unit 42 sobre CL-CRI-1331 (Inception), a atualização da CrowdStrike sobre VAPOR PANDA e o blog da Palo Alto Networks sobre a intrusão em governo europeu."
   },
   "bluf_pt": "ARTEX é uma plataforma open-source de pentest multiagente (Go com console Next.js, AGPL-3.0): um planejador divide o objetivo em intents e workers rodam ferramentas comuns, guardando tudo em dois grafos. É a ferramenta agêntica com mais uso malicioso documentado: atores de nexo China e Coreia do Norte, grupos financeiros e de extorsão, com vítimas em finanças, nuvem, governo e, desde dezembro, Brasil, Paraguai e Argentina (Atos). O ganho do atacante é velocidade e escala sobre credenciais expostas e falhas conhecidas, não técnica nova. Para o defensor, forks, rebrands e a linha mantida trocam título, porta e user agent: detecte ritmo e comportamento e trate as assinaturas como sinais que envelhecem.",
   "bluf_en": "ARTEX is an open-source multi-agent penetration-testing platform (Go with a Next.js console, AGPL-3.0): a planner splits a goal into intents and workers run standard tools, recording everything in two graphs. It is the agentic tool with the most documented malicious use: China- and North Korea-nexus actors plus financial and extortion groups, with victims in finance, cloud, government and, since December, Brazil, Paraguay and Argentina (Atos). The attacker gains speed and scale over exposed credentials and known flaws, not new technique. For defenders, forks, rebrands and the maintained line change title, port and user agent: detect cadence and behaviour, and treat signatures as decaying signals.",
@@ -281,6 +281,13 @@
         ]
       },
       {
+        "date": "2026-11-30",
+        "event": "Palo Alto Networks descreve intrusão guiada por ARTEX contra órgão de governo europeu (outubro): base de autenticação com hashes e sementes de 2FA de mais de 160 usuários; >12.000 forks e >1.600 consoles expostos",
+        "source_ids": [
+          "SRC-PANW-WEEKS-INTO-HOURS-2026-11"
+        ]
+      },
+      {
         "date": "2026-12-01",
         "event": "BaaRai 0.7.1 corrige GHSA-9fqx-7xv3-gj58 e torna o sandbox por tarefa o padrão; Endor publica; Microsoft relata o rebrand Hounded",
         "source_ids": [
@@ -327,6 +334,13 @@
         ]
       },
       {
+        "date": "2026-12-10",
+        "event": "CrowdStrike atualiza VAPOR PANDA: ~290 organizações-alvo em quase 60 países e territórios, ~200 prompts curtos em chinês de um provável operador único, planejadores com DeepSeek e um segundo LLM por assinatura, custo estimado de US$ 1.400–2.800 em nove dias de transcrições de um host",
+        "source_ids": [
+          "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12"
+        ]
+      },
+      {
         "date": "2026-12-11",
         "event": "Microsoft observa ARTEX explorando a CVE-2026-142748 do ASP.NET (NemesIIS)",
         "source_ids": [
@@ -340,6 +354,13 @@
           "SRC-CVEORG-CVE-2026-151911",
           "SRC-GH-BAARAI-ARTEX",
           "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "event": "Unit 42: console ARTEX exposto no IP de origem de um incidente de extorsão do Inception (CL-CRI-1331), marca ligada à Com; vínculo tratado como possibilidade (operar o framework ou trabalhar com quem o opera)",
+        "source_ids": [
+          "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
         ]
       },
       {
@@ -831,7 +852,8 @@
         "ref": "ACTOR-VAPOR-PANDA",
         "relation": "observed",
         "source_ids": [
-          "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10"
+          "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10",
+          "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12"
         ]
       },
       {
@@ -1074,6 +1096,27 @@
         "relation": "observed",
         "source_ids": [
           "SRC-OKTA-O-UNC-103-ARTEX-2026-12"
+        ]
+      },
+      {
+        "ref": "ACTOR-CL-CRI-1331",
+        "relation": "assessed",
+        "source_ids": [
+          "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+        "relation": "assessed",
+        "source_ids": [
+          "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
+        ]
+      },
+      {
+        "ref": "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+        "relation": "observed",
+        "source_ids": [
+          "SRC-PANW-WEEKS-INTO-HOURS-2026-11"
         ]
       }
     ],
@@ -1976,6 +2019,9 @@
     "SRC-GH-ARTEX-ARSENAL-KIT-CODE",
     "SRC-GH-BAARAI-ARTEX-SKILL-TPCR",
     "SRC-SOPHOS-NEMESIIS-MACHINE-KEYS-2026-12",
-    "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12"
+    "SRC-BITDEFENDER-NEMESIIS-AI-AGENTS-2026-12",
+    "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12",
+    "SRC-PANW-WEEKS-INTO-HOURS-2026-11",
+    "SRC-UNIT42-INCEPTION-ARTEX-2026-12"
   ]
 }

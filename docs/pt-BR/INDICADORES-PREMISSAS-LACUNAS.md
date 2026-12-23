@@ -514,7 +514,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-357 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 351; região não informada: 254. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
+361 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 355; região não informada: 257. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -532,7 +532,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 
 | Região | Registros |
 | --- | --- |
-| não informado | 270 |
+| não informado | 273 |
 | GLOBAL | 32 |
 | BR | 21 |
 | US | 16 |
@@ -542,8 +542,8 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | AFRICA | 5 |
 | AR | 5 |
 | CN | 5 |
+| EUROPE | 5 |
 | FR | 5 |
-| EUROPE | 4 |
 | GB | 4 |
 | MX | 4 |
 | AU | 3 |
@@ -597,7 +597,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attribution_history.py` a partir do histórico git de `data/actors.json` e das entradas de `docs/INTELLIGENCE-CHANGELOG.md`.
 
 <!-- BEGIN cti:attribution -->
-368 entradas para 91 atores: 7 mudanças de valor, 7 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
+373 entradas para 92 atores: 7 mudanças de valor, 8 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
 
 **Mudanças de valor.**
 
@@ -617,6 +617,7 @@ Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attrib
 | --- | --- | --- | --- |
 | `ACTOR-APT28` | 2026-12-21 | Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two l… | 562ab6051bb2 |
 | `ACTOR-BREEZE-COMET` | 2026-12-21 | `ACTOR-BREEZE-COMET` now cites CrowdStrike's PLUMP SPIDER profile, which lists SHADOW-AETHER-064, BREEZE COMET and CL-CRI-1163. The labels are not merged. | c6223b70f233 |
+| `ACTOR-CL-CRI-1331` | 2026-12-23 | Read in the original and promoted**: 18 sources, `ACTOR-CL-CRI-1331` (Inception, a Com-affiliated extortion brand per Unit 42; attribution confidence low), 3 incidents (`INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12`, `INCIDENT-PANW-ARTEX-EU-GOV-… | — |
 | `ACTOR-GTG-23003` | 2026-12-21 | C-05, nexus type.** New `nexus_type` `state-benefiting` (analyst-set; the actor benefits a state but the source states no direction or declared alignment). Reclassified from `state-aligned`: `ACTOR-GTG-23003` (the tie to the Russian state i… | a612a31df3ec |
 | `ACTOR-GTG-23003` | 2026-12-21 | Attribution: `RU`, `state-aligned`. Anthropic states high confidence, but this record has attribution confidence moderate because only one publisher reports it. | c4bc61f18aa4 |
 | `ACTOR-KNAITHE` | 2026-12-21 | Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two l… | 562ab6051bb2 |

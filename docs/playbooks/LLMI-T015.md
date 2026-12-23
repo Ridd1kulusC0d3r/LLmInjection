@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 107 record(s), 87 publisher(s), best grade A, newest 2026 |
+| Evidence | 109 record(s), 88 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 1 |
 | Detections | 7 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -78,7 +78,7 @@ What the repository links to it:
 - 2026 · [STAC6994 agent-driven EDR-evasion development lab](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STAC6994-AGENTIC-EDR-EVASION-LAB) (campaign, moderate)
 - 2026-10 · [Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE) (campaign, high)
 - 2026-11 · [Storm-3358 ARTEX-driven intrusions against financial organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-3358-ARTEX-FINANCE) (campaign, moderate)
-- 2026-10 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, moderate)
+- 2026-11 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, moderate)
 - 2026 · [Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026) (intrusion, moderate)
 - 2026-07-25 · [Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-07) (unintended-access, high)
 - 2026-11-18 · [Allstate 8-K: insurer 'now believes' suspicious activity from 18 November 2026 was 'artificial intelligence-driven cyberattacks', with no evidence shown](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALLSTATE-8K-AI-DRIVEN-CLAIM-2026-11) (intrusion, low)
@@ -120,6 +120,7 @@ What the repository links to it:
 - 2026-12 · [DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12) (supply-chain, high)
 - 2026 · [ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN) (intrusion, moderate)
 - 2026 · [Cairn agents turn an admin password from a public GitHub repo into a web shell and a live payment-processor API key (Okta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-OKTA-CAIRN-IT-PAYMENT-KEY) (intrusion, moderate)
+- 2026-10 · [ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PANW-ARTEX-EU-GOV-2026-10) (intrusion, low)
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, high)
 - 2026-10-24 · [Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11) (intrusion, moderate)
 - 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
@@ -130,6 +131,7 @@ What the repository links to it:
 - 2026 · [Claude Code CLI run as autonomous lateral-movement agent against a Thai organisation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TREND-CLAUDE-CODE-AGENT-THAILAND) (intrusion, moderate)
 - 2026-11 · [UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UK-DWP-2026-11) (intrusion, moderate)
 - 2026 · [Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-AI-ASSISTED-INTRUSION) (intrusion, moderate)
+- 2026-12 · [Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12) (intrusion, low)
 - 2026-10 · [Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10) (intrusion, moderate)
 - 2026-10-30 · [ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE) (unintended-access, high)
 - 2026-09-30 · [Zammad session hijack leading to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102489) (session-hijack, high)

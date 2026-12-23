@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "tlp": "CLEAR",
     "generated_by": "scripts/build_attribution_history.py",
     "tracked_fields": [
@@ -14,10 +14,10 @@
     "method_pt": "Mudanças de atribuição por ator, lidas do histórico git de data/actors.json (cada commit comparado com o anterior nos campos de atribuição; from nulo quando o registro ou o campo nasce) e dos parágrafos de docs/INTELLIGENCE-CHANGELOG.md que citam o ator com um termo de atribuição. Nada é inferido.",
     "method_en": "Attribution changes per actor from the git history of data/actors.json (each commit compared with the previous one on the attribution fields; from is null when the record or the field is born) and from changelog paragraphs that name the actor with an attribution term. Nothing is inferred.",
     "counts": {
-      "changes": 368,
-      "actors": 91,
+      "changes": 373,
+      "actors": 92,
       "value_changes": 7,
-      "changelog_entries": 7
+      "changelog_entries": 8
     }
   },
   "changes": [
@@ -853,6 +853,69 @@
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
       "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CL-CRI-1331",
+      "date": "2026-12-21",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: alteração ainda sem commit",
+      "basis": "No country nexus stated by Palo Alto Networks Unit 42; criminal (an extortion brand Unit 42 tracks as Com-affiliated) per the reporting. The Com link is Unit 42's own tracking; the brief states no confidence level.",
+      "source": "data/actors.json",
+      "commit": null,
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CL-CRI-1331",
+      "date": "2026-12-21",
+      "field": "nexus",
+      "from": null,
+      "to": "Not stated in report; Com-affiliated data-extortion brand (Unit 42)",
+      "reason": "registro criado: alteração ainda sem commit",
+      "basis": "No country nexus stated by Palo Alto Networks Unit 42; criminal (an extortion brand Unit 42 tracks as Com-affiliated) per the reporting. The Com link is Unit 42's own tracking; the brief states no confidence level.",
+      "source": "data/actors.json",
+      "commit": null,
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CL-CRI-1331",
+      "date": "2026-12-21",
+      "field": "nexus_type",
+      "from": null,
+      "to": "criminal",
+      "reason": "registro criado: alteração ainda sem commit",
+      "basis": "No country nexus stated by Palo Alto Networks Unit 42; criminal (an extortion brand Unit 42 tracks as Com-affiliated) per the reporting. The Com link is Unit 42's own tracking; the brief states no confidence level.",
+      "source": "data/actors.json",
+      "commit": null,
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CL-CRI-1331",
+      "date": "2026-12-21",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "Inception"
+      ],
+      "reason": "registro criado: alteração ainda sem commit",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": null,
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CL-CRI-1331",
+      "date": "2026-12-23",
+      "field": "changelog",
+      "from": null,
+      "to": null,
+      "reason": "Read in the original and promoted**: 18 sources, `ACTOR-CL-CRI-1331` (Inception, a Com-affiliated extortion brand per Unit 42; attribution confidence low), 3 incidents (`INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12`, `INCIDENT-PANW-ARTEX-EU-GOV-2026-10`, `INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08`), 1 campaign (`CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12`), 1 framework (`REGULATION-EU-AI-ACT-2024-1689`, dates from the European Parliament Legislative Train), 9 relationships (`REL-1267` to `REL-1275`) and 4 landscape metrics (CrowdStrike VAPOR PANDA targets, LLM calls and model cost; JF…",
+      "basis": null,
+      "source": "docs/INTELLIGENCE-CHANGELOG.md#2026-12-23",
+      "section": "\"Panorama de ameaças de IA — dezembro de 2026\" memo: gaps ingested or queued",
+      "commit": null,
+      "origin": "changelog"
     },
     {
       "actor": "ACTOR-CORAL-SLEET",

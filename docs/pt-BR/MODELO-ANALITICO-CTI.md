@@ -8,13 +8,13 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 - **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (campo `reliability`, A a F por papel da fonte, regras em `docs/TRADECRAFT.md`; o grau legado só quando falta). Número = credibilidade da informação: 1 confirmada por outra fonte independente, 2 observada diretamente pela fonte, 3 inferida pela fonte, 4 duvidosa, 6 não avaliável.
 - **ICD 203.** Julgamentos usam só os sete termos de probabilidade (quase sem chance 01-05%, muito improvável 05-20%, improvável 20-45%, chance equilibrada 45-55%, provável 55-80%, muito provável 80-95%, quase certo 95-99%) e uma confiança separada (baixa, moderada, alta) que mede a qualidade da base, não a probabilidade.
 - **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pela confiabilidade da fonte. O validador falha se a conclusão escrita divergir da matriz.
-- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CAIRN, TOOL-CYBERSTRIKEAI); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE, CAMPAIGN-TEAMPCP-LITELLM). O validador falha se os diamantes deixarem de bater com a fórmula.
+- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CAIRN, TOOL-CYBERSTRIKEAI); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-VAPOR-PANDA-ARTEX, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE). O validador falha se os diamantes deixarem de bater com a fórmula.
 
 ## Diamantes: ferramentas
 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 54 |
+| 1 | ARTEX | 56 |
 | 2 | CAIRN | 9 |
 | 3 | CyberStrikeAI | 9 |
 
@@ -162,9 +162,9 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | # | Campanha | Pontuação |
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
-| 2 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 3 | TeamPCP LiteLLM supply-chain compromise | 13 |
-| 4 | VAPOR PANDA ARTEX-driven global espionage campaign | 12 |
+| 2 | VAPOR PANDA ARTEX-driven global espionage campaign | 14 |
+| 3 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
+| 4 | TeamPCP LiteLLM supply-chain compromise | 13 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 
@@ -209,6 +209,45 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 - Sem IOCs do atacante, sem número de vítimas e sem valores nas fontes lidas.
 - O aviso completo do CERT-In não tem tradução de TTPs para ATT&CK; o mapeamento aqui é do analista.
+
+### VAPOR PANDA: espionagem global com ARTEX
+
+**BLUF.** Ator de nexo chinês que usou agentes planejador e executores do ARTEX, sobretudo com DeepSeek, para ir do acesso inicial ao movimento lateral em pelo menos 14 países em 11 dias, com pós-exploração confirmada em nove organizações. O humano só decidiu nos pontos de escolha.
+
+![Modelo Diamond: VAPOR PANDA: espionagem global com ARTEX](../../assets/reports/diamond-dm-camp-vapor-panda.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
+| **Capacidade** | ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
+| **Infraestrutura** | Os registros do repositório não trazem a infraestrutura da campanha. É a principal lacuna deste diamante. | — |
+| **Vítima** | Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
+
+**Eixo sociopolítico.** Espionagem em escala. Usar ferramenta pública dá ao operador estatal a mesma assinatura de criminosos comuns, o que dificulta atribuição e resposta diplomática.
+
+**Eixo tecnológico.** O ganho é paralelismo: um operador conduz várias intrusões ao mesmo tempo, porque os agentes fazem o trabalho entre as decisões.
+
+**Análise.**
+
+- *Inteligência:* Caso mais limpo de ator estatal com ARTEX: fonte única, mas de grau A e com confirmação de pós-exploração. Serve de linha de base para medir se outros grupos chineses seguem o mesmo modelo de supervisão humana mínima.
+- *Incidente:* Onze dias para 14 países é ritmo de campanha automatizada. As nove pós-explorações confirmadas passaram por web shell e credencial de admin de domínio, etapas que um EDR comum registra.
+- *Detecção:* Web shell e shell a partir de processo web (DET-AI-053), extração de credencial de domínio e movimento lateral. A HUNT-007 procura a sequência completa num intervalo curto, que é o que diferencia agente de operador humano.
+
+**Kill chain observada.** Acesso inicial (T1190) → Persistência (T1505.003) → Credenciais (T1003) → Mov. lateral (T1021).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Reconhecimento, Execução, Escalada, Evasão, Descoberta, Coleta, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| VAPOR PANDA mantém o uso de frameworks agênticos em novas campanhas de espionagem. | muito provável (80-95%) | moderada |
+| A supervisão humana apenas nos pontos de decisão é o modelo operacional padrão de atores estatais chineses com agentes. | provável (55-80%) | baixa |
+
+**Detecções:** DET-AI-053. **Caçadas:** HUNT-007, HUNT-001.
+
+**Lacunas.**
+
+- Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.
+- Fonte única (CrowdStrike); nenhuma confirmação independente lida.
 
 ### Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup
 
@@ -303,45 +342,6 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 - Divergências: Endor Labs dá a publicação da 1.82.7 às 10:39 UTC e a Wiz por volta de 08:30 UTC; a origem do token de PyPI é o Trivy no CI do projeto para SANS e Wiz (via aviso do PyPI), mas não confirmada para a Endor Labs.
 - Sem nexo de país; atribuição do ator só por sobreposição técnica entre fornecedores de segurança.
 
-### VAPOR PANDA: espionagem global com ARTEX
-
-**BLUF.** Ator de nexo chinês que usou agentes planejador e executores do ARTEX, sobretudo com DeepSeek, para ir do acesso inicial ao movimento lateral em pelo menos 14 países em 11 dias, com pós-exploração confirmada em nove organizações. O humano só decidiu nos pontos de escolha.
-
-![Modelo Diamond: VAPOR PANDA: espionagem global com ARTEX](../../assets/reports/diamond-dm-camp-vapor-panda.svg)
-
-| Vértice | Leitura | Evidências (Admiralty) |
-| --- | --- | --- |
-| **Adversário** | VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
-| **Capacidade** | ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
-| **Infraestrutura** | Os registros do repositório não trazem a infraestrutura da campanha. É a principal lacuna deste diamante. | — |
-| **Vítima** | Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
-
-**Eixo sociopolítico.** Espionagem em escala. Usar ferramenta pública dá ao operador estatal a mesma assinatura de criminosos comuns, o que dificulta atribuição e resposta diplomática.
-
-**Eixo tecnológico.** O ganho é paralelismo: um operador conduz várias intrusões ao mesmo tempo, porque os agentes fazem o trabalho entre as decisões.
-
-**Análise.**
-
-- *Inteligência:* Caso mais limpo de ator estatal com ARTEX: fonte única, mas de grau A e com confirmação de pós-exploração. Serve de linha de base para medir se outros grupos chineses seguem o mesmo modelo de supervisão humana mínima.
-- *Incidente:* Onze dias para 14 países é ritmo de campanha automatizada. As nove pós-explorações confirmadas passaram por web shell e credencial de admin de domínio, etapas que um EDR comum registra.
-- *Detecção:* Web shell e shell a partir de processo web (DET-AI-053), extração de credencial de domínio e movimento lateral. A HUNT-007 procura a sequência completa num intervalo curto, que é o que diferencia agente de operador humano.
-
-**Kill chain observada.** Acesso inicial (T1190) → Persistência (T1505.003) → Credenciais (T1003) → Mov. lateral (T1021).
-
-*Fases sem descrição nas fontes (lacunas de coleta):* Reconhecimento, Execução, Escalada, Evasão, Descoberta, Coleta, Exfiltração, Impacto.
-
-| Julgamento | Probabilidade (ICD 203) | Confiança |
-| --- | --- | --- |
-| VAPOR PANDA mantém o uso de frameworks agênticos em novas campanhas de espionagem. | muito provável (80-95%) | moderada |
-| A supervisão humana apenas nos pontos de decisão é o modelo operacional padrão de atores estatais chineses com agentes. | provável (55-80%) | baixa |
-
-**Detecções:** DET-AI-053. **Caçadas:** HUNT-007, HUNT-001.
-
-**Lacunas.**
-
-- Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.
-- Fonte única (CrowdStrike); nenhuma confirmação independente lida.
-
 
 ## Attack path e perfis
 
@@ -353,9 +353,9 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | Cairn | Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto | educação e pesquisa, e-commerce e pagamentos, varejo | 6 | DET-AI-056, DET-AI-053 | B1 |
 | CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | B2 |
 | CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia | Motivo financeiro direto: saque, não extorsão nem espionagem | bancos e NBFCs, fintech, pagamentos | 4 | DET-AI-053 | A1 |
+| VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
 | Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | B2 |
 | TeamPCP: versões trojanizadas do LiteLLM no PyPI | Crime de credenciais em cadeia: cada etapa rouba o token que abre a próxima | organizações que usam gateway de LLM, pipelines de CI/CD, ambientes de nuvem e Kubernetes | 6 | DET-AI-054, DET-AI-006 | B2 |
-| VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
 
 
 ## Hipóteses concorrentes
