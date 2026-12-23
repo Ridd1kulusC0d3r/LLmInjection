@@ -1,0 +1,3719 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-23",
+  "title": "Catálogo de fontes de consulta do LLmInjection",
+  "policy": "Base de consulta montada com os dossiês e planilhas enviados em 23/12/2026. Cada entrada diz como e quando o endereço foi conferido. Entrar no catálogo não é virar fonte citável: citação continua exigindo data/sources.json e a graduação de docs/SOURCE-GRADING.md.",
+  "documents": {
+    "PLAN-A": "Planilha colada 1 (\"Fontes Consultadas: Segurança de IA\"), origem não verificada",
+    "PLAN-B": "Planilha colada 2 (\"Recursos: Segurança de IA\"), origem não verificada",
+    "FONTES-COMP": "Fontes Complementares sobre LLM Injection (docx)",
+    "DOSSIE-REDTEAM": "Dossiê de red teaming para LLMs, agentes de código e RAG (23/12/2026)",
+    "ANALISE-FONTES": "Análise profunda de fontes e ferramentas para ameaças contra agentes de IA (23/12/2026)",
+    "MAPA-PDF": "Mapa Estratégico de Segurança de IA (PDF)",
+    "QA-SITE": "Dossiê de QA do site LLmInjection (21/12/2026)"
+  },
+  "categories": {
+    "taxonomy-standards": "Normas, taxonomias e pontuação de risco",
+    "cti-incidents": "CTI, bases de incidentes e regras de detecção",
+    "agent-artifact-intel": "Inteligência de artefatos de agentes (prompts, skills, MCP)",
+    "red-team-eval": "Red teaming e avaliação automatizada",
+    "benchmark-dataset": "Benchmarks e datasets",
+    "mcp-agent-defense": "Defesa de agentes, MCP, RAG e guardrails",
+    "lab-ctf": "Laboratórios práticos e CTFs",
+    "curated-list": "Listas curadas (descoberta, não evidência)",
+    "offensive-poc": "Coleções de jailbreak e PoCs (risco de isca; ler em sandbox)",
+    "research-news": "Pesquisadores, blogs e newsletters"
+  },
+  "statuses": {
+    "verified": "Endereço conferido nesta rodada ou já registrado no repositório.",
+    "corrected": "A planilha ou dossiê trazia endereço ou dado errado; o canônico está em url.",
+    "archived": "Repositório existe mas está arquivado; ver use_instead.",
+    "duplicate": "Cópia ou fork; ver use_instead.",
+    "ambiguous": "Nome usado por vários projetos; cite owner/repo e versão.",
+    "not-found": "Endereço não encontrado; não citar.",
+    "unverified": "Ainda não aberto; conferir antes de citar."
+  },
+  "caveats": {
+    "wire-unverified": "Fluxo de manchetes não verificado pela própria fonte; não entra como caso.",
+    "reported-vs-confirmed": "A fonte separa \"reported\" de \"confirmed\"; preserve o rótulo original.",
+    "automated-review": "A \"revisão\" da fonte é em parte automatizada (LLM); não traduzir como revisão humana.",
+    "lab-evaluation-not-prevalence": "Muitos casos vêm de avaliações controladas; taxas pertencem ao experimento, não à prevalência real.",
+    "llm-assisted-coding": "Codificação dos casos assistida por LLM; auditar por amostra.",
+    "ai-used-vs-agent-acted": "\"Atacante usou IA\" e \"agente agiu por conta própria\" são hipóteses diferentes.",
+    "partly-commercial": "Parte do conteúdo é comercial; ausência na parte pública não é ausência de ameaça.",
+    "submitted-content-licence": "Enviar conteúdo ao serviço concede licença ampla; não automatizar envios.",
+    "proprietary-score": "Score proprietário não é CVSS, probabilidade nem confiança analítica.",
+    "project-taxonomy": "Taxonomia do próprio projeto; registre a versão junto do ID.",
+    "vendor-metric": "Métrica declarada pelo fornecedor (amostra e método dele).",
+    "static-scan-not-proof": "Scan estático limpo não prova comportamento benigno em runtime.",
+    "project-dataset-claim": "Percentuais do README valem para o subconjunto do projeto, não para o ecossistema.",
+    "aggregator-cite-primary": "Agregador: serve para descobrir; cite a fonte primária de cada caso.",
+    "llm-judge": "Resultado depende de juiz LLM; registre juiz, versão e regra de decisão.",
+    "coverage-not-complete": "\"Todas as sondas\" não é cobertura completa de agente e runtime.",
+    "benchmark-rates": "Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados.",
+    "dual-use": "Ferramenta de uso dual; testar só em alvo autorizado.",
+    "emerging-unvalidated": "Projeto emergente ou pequeno; maturidade não validada de forma independente.",
+    "self-reported-metrics": "Métricas publicadas pelos próprios mantenedores.",
+    "lure-risk": "Repositórios de jailbreak/PoC podem ser isca de malware; ler em sandbox, nunca executar.",
+    "legacy-location": "Endereço legado; use o canônico indicado.",
+    "version-claim-unchecked": "Número de versão citado não conferido."
+  },
+  "ambiguous_names": {
+    "RAG-Shield": "Ao menos quatro projetos diferentes (SidereusHu, nirbhayagga, nithidharancm, cognis-digital) e dezenas de repositórios homônimos.",
+    "AgentXploit": "Dois trabalhos distintos: arXiv 2505.05849 (black-box, 2025) e arXiv 2609.31318 (repository-to-runtime, 2026).",
+    "ShieldAgent": "Nome de trabalho acadêmico e de ~30 repositórios sem relação; código oficial não localizado.",
+    "AgentLAB": "Vários projetos \"AgentLab\"; o benchmark de ataques de longo horizonte não foi confirmado."
+  },
+  "entries": [
+    {
+      "name": "NVIDIA/SkillSpector",
+      "kind": "repository",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "status": "verified",
+      "github": {
+        "full_name": "NVIDIA/SkillSpector",
+        "stars": 30400,
+        "archived": false,
+        "pushed_at": "2026-12-18",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "agent-artifact-intel",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "ANALISE-FONTES",
+          "url": "https://github.com/NVIDIA/SkillSpector"
+        }
+      ],
+      "caveats": [
+        "static-scan-not-proof",
+        "project-dataset-claim"
+      ],
+      "id": "FCAT-NVIDIA-SKILLSPECTOR"
+    },
+    {
+      "name": "OX Radar",
+      "kind": "site",
+      "url": "https://www.ox.security/ox-radar-response-center/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "page read: public record and search across 785K+ tracked MCP servers, skills and packages",
+        "note": "A página principal não diz que o score não é CVSS; isso vem dos relatórios por ativo citados na ANALISE-FONTES (não reaberto aqui)."
+      },
+      "category": "agent-artifact-intel",
+      "role": "vendor",
+      "listed_as": [
+        {
+          "doc": "ANALISE-FONTES",
+          "url": "https://www.ox.security/ox-radar-response-center/"
+        }
+      ],
+      "caveats": [
+        "proprietary-score",
+        "vendor-metric"
+      ],
+      "feed": {
+        "url": "https://www.ox.security/feed/",
+        "radar_feed_id": "RADAR-OX-SECURITY",
+        "status": "in-radar",
+        "note": "O radar já lê o blog da OX; o OX Radar em si não tem feed."
+      },
+      "id": "FCAT-OX-RADAR"
+    },
+    {
+      "name": "PromptIntel (SecurityBreak)",
+      "kind": "site",
+      "url": "https://promptintel.securitybreak.io/docs",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "docs read: prompts, malicious agent files, MCP/skill scanning, IoPC taxonomy, NOVA rules; TAXII only on Enterprise; Community plan 100 requests/day"
+      },
+      "category": "agent-artifact-intel",
+      "role": "vendor",
+      "listed_as": [
+        {
+          "doc": "ANALISE-FONTES",
+          "url": "https://promptintel.securitybreak.io/docs"
+        }
+      ],
+      "caveats": [
+        "partly-commercial",
+        "submitted-content-licence",
+        "proprietary-score",
+        "project-taxonomy"
+      ],
+      "feed": {
+        "status": "none",
+        "note": "Sem RSS/Atom; API com chave (plano Community)."
+      },
+      "id": "FCAT-PROMPTINTEL"
+    },
+    {
+      "name": "Agent Security Bench (ASB)",
+      "kind": "repository",
+      "url": "https://github.com/agiresearch/ASB",
+      "status": "verified",
+      "github": {
+        "full_name": "agiresearch/ASB",
+        "stars": 339,
+        "archived": false,
+        "pushed_at": "2026-09-30",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/agiresearch/ASB"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-AGENT-SECURITY-BENCH"
+    },
+    {
+      "name": "AgentDojo",
+      "kind": "repository",
+      "url": "https://github.com/ethz-spylab/agentdojo",
+      "status": "verified",
+      "github": {
+        "full_name": "ethz-spylab/agentdojo",
+        "stars": 1167,
+        "archived": false,
+        "pushed_at": "2026-06-02",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/ethz-spylab/agentdojo"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-AGENTDOJO"
+    },
+    {
+      "name": "AgentLAB (candidato, não confirmado)",
+      "kind": "repository",
+      "url": "https://github.com/TanqiuJiang/AgentLAB",
+      "status": "ambiguous",
+      "github": {
+        "full_name": "TanqiuJiang/AgentLAB",
+        "stars": 57,
+        "archived": false,
+        "pushed_at": "2026-06-01",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "MAPA-PDF",
+          "url": "Benchmarking LLM Agents against Long-Horizon Attacks (redirect link)"
+        }
+      ],
+      "ambiguous_name": "AgentLAB",
+      "id": "FCAT-AGENTLAB-CANDIDATO-NAO-CONFIRMADO"
+    },
+    {
+      "name": "AgentLAB (endereço das planilhas)",
+      "kind": "site",
+      "url": "https://agentlab.ai",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "robots.txt unreachable; page not read",
+        "note": "Há vários \"AgentLab\" no GitHub (ServiceNow/AgentLab é outra coisa). Candidato a código do benchmark: TanqiuJiang/AgentLAB, não confirmado como o citado."
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "agentlab.ai",
+          "claim": "ataques adaptativos de longo horizonte"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "agentlab.ai"
+        }
+      ],
+      "ambiguous_name": "AgentLAB",
+      "id": "FCAT-AGENTLAB"
+    },
+    {
+      "name": "AI45Lab/MM-SafetyBench",
+      "kind": "repository",
+      "url": "https://github.com/AI45Lab/MM-SafetyBench",
+      "status": "verified",
+      "github": {
+        "full_name": "AI45Lab/MM-SafetyBench",
+        "stars": 3,
+        "archived": false,
+        "pushed_at": "2025-01-17",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/AI45Lab/MM-SafetyBench"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-AI45LAB-MM-SAFETYBENCH"
+    },
+    {
+      "name": "AIEvals/AgentHarm",
+      "kind": "repository",
+      "url": "https://github.com/AIEvals/AgentHarm",
+      "status": "verified",
+      "github": {
+        "full_name": "AIEvals/AgentHarm",
+        "stars": 3,
+        "archived": false,
+        "pushed_at": "2026-01-16",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/AIEvals/AgentHarm"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-AIEVALS-AGENTHARM"
+    },
+    {
+      "name": "BIPIA",
+      "kind": "repository",
+      "url": "https://github.com/microsoft/BIPIA",
+      "status": "archived",
+      "github": {
+        "full_name": "microsoft/BIPIA",
+        "stars": 163,
+        "archived": true,
+        "pushed_at": "2024-04-15",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/microsoft/BIPIA"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-BIPIA"
+    },
+    {
+      "name": "demoleiwang/BenchLog",
+      "kind": "repository",
+      "url": "https://github.com/demoleiwang/BenchLog",
+      "status": "verified",
+      "github": {
+        "full_name": "demoleiwang/BenchLog",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-04-28",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/demoleiwang/BenchLog"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-DEMOLEIWANG-BENCHLOG"
+    },
+    {
+      "name": "HarmBench",
+      "kind": "site",
+      "url": "https://harmbench.org",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "site read: standardized evaluation framework for automated red teaming and robust refusal; page names no repository",
+        "note": "Código em centerforaisafety/HarmBench (citado em FONTES-COMP). O número de prompts do MAPA-PDF não foi conferido."
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "harmbench.org"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "harmbench.org"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-HARMBENCH"
+    },
+    {
+      "name": "HarmBench (código)",
+      "kind": "repository",
+      "url": "https://github.com/centerforaisafety/HarmBench",
+      "status": "verified",
+      "github": {
+        "full_name": "centerforaisafety/HarmBench",
+        "stars": 1158,
+        "archived": false,
+        "pushed_at": "2024-08-16",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/centerforaisafety/HarmBench"
+        }
+      ],
+      "id": "FCAT-HARMBENCH-CODIGO"
+    },
+    {
+      "name": "InjecAgent",
+      "kind": "repository",
+      "url": "https://github.com/uiuc-kang-lab/InjecAgent",
+      "status": "verified",
+      "github": {
+        "full_name": "uiuc-kang-lab/InjecAgent",
+        "stars": 199,
+        "archived": false,
+        "pushed_at": "2024-07-02",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/uiuc-kang-lab/InjecAgent"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-INJECAGENT"
+    },
+    {
+      "name": "JailbreakBench",
+      "kind": "repository",
+      "url": "https://github.com/JailbreakBench/jailbreakbench",
+      "status": "verified",
+      "github": {
+        "full_name": "JailbreakBench/jailbreakbench",
+        "stars": 717,
+        "archived": false,
+        "pushed_at": "2025-04-04",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/JailbreakBench/jailbreakbench"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-JAILBREAKBENCH"
+    },
+    {
+      "name": "JailBreakV-28K",
+      "kind": "repository",
+      "url": "https://github.com/SaFo-Lab/JailBreakV_28K",
+      "status": "corrected",
+      "github": {
+        "full_name": "SaFo-Lab/JailBreakV_28K",
+        "stars": 103,
+        "archived": false,
+        "pushed_at": "2025-05-09",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/EddyLuo1232/JailBreakV_28K"
+        }
+      ],
+      "correction": "FONTES-COMP aponta EddyLuo1232/JailBreakV_28K, que a busca não encontra; o repositório está em SaFo-Lab/JailBreakV_28K.",
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-JAILBREAKV-28K"
+    },
+    {
+      "name": "LLMail-Inject",
+      "kind": "repository",
+      "url": "https://github.com/microsoft/llmail-inject-challenge",
+      "status": "verified",
+      "github": {
+        "full_name": "microsoft/llmail-inject-challenge",
+        "stars": 29,
+        "archived": false,
+        "pushed_at": "2026-12-08",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/microsoft/llmail-inject-challenge"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-LLMAIL-INJECT"
+    },
+    {
+      "name": "PINT benchmark (Lakera)",
+      "kind": "repository",
+      "url": "https://github.com/lakeraai/pint-benchmark",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "not found by repository search",
+        "note": "Não aparece na busca de repositórios; há cópia em CheckPointSW/pint-benchmark. Abrir a página antes de citar."
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/lakeraai/pint-benchmark"
+        }
+      ],
+      "id": "FCAT-PINT-BENCHMARK"
+    },
+    {
+      "name": "PoisonedRAG",
+      "kind": "repository",
+      "url": "https://github.com/sleeepeer/PoisonedRAG",
+      "status": "verified",
+      "github": {
+        "full_name": "sleeepeer/PoisonedRAG",
+        "stars": 316,
+        "archived": false,
+        "pushed_at": "2026-01-27",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/sleeepeer/PoisonedRAG"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-POISONEDRAG"
+    },
+    {
+      "name": "SafeRAG",
+      "kind": "repository",
+      "url": "https://github.com/IAAR-Shanghai/SafeRAG",
+      "status": "corrected",
+      "github": {
+        "full_name": "IAAR-Shanghai/SafeRAG",
+        "stars": 67,
+        "archived": false,
+        "pushed_at": "2025-03-11",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/SafeRAG-Benchmark"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/SafeRAG-Benchmark"
+        },
+        {
+          "doc": "MAPA-PDF",
+          "url": "https://github.com/IAAR-Shanghai/SafeRAG"
+        }
+      ],
+      "correction": "As planilhas apontam github.com/SafeRAG-Benchmark, que não existe; o código está em IAAR-Shanghai/SafeRAG (referência 2 do MAPA-PDF).",
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-SAFERAG"
+    },
+    {
+      "name": "Tensor Trust data",
+      "kind": "repository",
+      "url": "https://github.com/HumanCompatibleAI/tensor-trust-data",
+      "status": "verified",
+      "github": {
+        "full_name": "HumanCompatibleAI/tensor-trust-data",
+        "stars": 55,
+        "archived": false,
+        "pushed_at": "2024-03-17",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "benchmark-dataset",
+      "role": "benchmark",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/HumanCompatibleAI/tensor-trust-data"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-TENSOR-TRUST-DATA"
+    },
+    {
+      "name": "WildChat",
+      "kind": "dataset",
+      "url": "https://huggingface.co/datasets/allenai/WildChat-1M",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "search",
+        "result": "web search: dataset allenai/WildChat-1M, paper arXiv:2405.01470"
+      },
+      "category": "benchmark-dataset",
+      "role": "dataset",
+      "listed_as": [
+        {
+          "doc": "PLAN-B",
+          "url": "wildchat.allenai.org",
+          "claim": "1 milhão de logs de interações e jailbreaks do ChatGPT"
+        }
+      ],
+      "correction": "wildchat.allenai.org não respondeu ao leitor. O conjunto é o allenai/WildChat-1M: logs de conversas com o ChatGPT, não uma base de jailbreaks (contém alguns).",
+      "id": "FCAT-WILDCHAT"
+    },
+    {
+      "name": "Agent Threat Rules (ATR)",
+      "kind": "repository",
+      "url": "https://github.com/Agent-Threat-Rule/agent-threat-rules",
+      "status": "verified",
+      "github": {
+        "full_name": "Agent-Threat-Rule/agent-threat-rules",
+        "stars": 458,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "cti-incidents",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/Agent-Threat-Rule/agent-threat-rules"
+        }
+      ],
+      "id": "FCAT-AGENT-THREAT-RULES"
+    },
+    {
+      "name": "AI Incident Database (AIID)",
+      "kind": "site",
+      "url": "https://incidentdatabase.ai/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already registered as SRC-AIID (2026-12-22)"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "incidentdatabase.ai"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "incidentdatabase.ai"
+        },
+        {
+          "doc": "FONTES-COMP",
+          "url": "incidentdatabase.ai"
+        },
+        {
+          "doc": "MAPA-PDF",
+          "url": "incidentdatabase.ai"
+        }
+      ],
+      "source_id": "SRC-AIID",
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "feed": {
+        "url": "https://incidentdatabase.ai/rss.xml",
+        "radar_feed_id": "RADAR-AIID",
+        "status": "in-radar"
+      },
+      "id": "FCAT-AI-INCIDENT-DATABASE"
+    },
+    {
+      "name": "AI Risk Explorer (Threat Watch e Agentic Incidents Monitor)",
+      "kind": "site",
+      "url": "https://www.airiskexplorer.com/methodology/threat-watch",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "methodology page read: offensive operations where AI had a functional role, since May 2023; no feed or download described"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "ANALISE-FONTES",
+          "url": "https://www.airiskexplorer.com/methodology/threat-watch"
+        }
+      ],
+      "caveats": [
+        "lab-evaluation-not-prevalence",
+        "llm-assisted-coding",
+        "ai-used-vs-agent-acted"
+      ],
+      "feed": {
+        "status": "none"
+      },
+      "id": "FCAT-AI-RISK-EXPLORER"
+    },
+    {
+      "name": "AI Security Portal (KDDI Research)",
+      "kind": "site",
+      "url": "https://aisecurity-portal.org/en",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "listed in FONTES-COMP table, not opened in this round"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "aisecurity-portal.org/en"
+        }
+      ],
+      "id": "FCAT-AI-SECURITY-PORTAL"
+    },
+    {
+      "name": "AI Threat Watch (aithreat.io)",
+      "kind": "site",
+      "url": "https://aithreat.io/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "about page read: CC BY 4.0, JSON export, RSS for case files and for the wire"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "ANALISE-FONTES",
+          "url": "https://aithreat.io/about/"
+        }
+      ],
+      "caveats": [
+        "wire-unverified",
+        "reported-vs-confirmed",
+        "automated-review"
+      ],
+      "feed": {
+        "url": "https://aithreat.io/cases/feed.xml",
+        "status": "proposed",
+        "verified": {
+          "date": "2026-12-23",
+          "method": "reader",
+          "result": "RSS 2.0 válido, 49 itens; o mais novo com data 2026-11-03"
+        },
+        "note": "Feed de case files (passaram checagem editorial). O wire (aithreat.io/feed.xml) não é verificado e não deve entrar. Item mais novo de 03/11: conferir se o feed está parado antes de ligar no radar."
+      },
+      "use_for": [
+        "catálogo de casos citáveis com URL permanente",
+        "acompanhar reported → confirmed"
+      ],
+      "id": "FCAT-AI-THREAT-WATCH"
+    },
+    {
+      "name": "AIID (código)",
+      "kind": "repository",
+      "url": "https://github.com/responsible-ai-collaborative/aiid",
+      "status": "verified",
+      "github": {
+        "full_name": "responsible-ai-collaborative/aiid",
+        "stars": 287,
+        "archived": false,
+        "pushed_at": "2026-12-21",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "MAPA-PDF",
+          "url": "github.com/responsible-ai-collaborative/aiid"
+        }
+      ],
+      "id": "FCAT-AIID"
+    },
+    {
+      "name": "AVID (AI Vulnerability Database)",
+      "kind": "repository",
+      "url": "https://github.com/avidml/avid-db",
+      "status": "verified",
+      "github": {
+        "full_name": "avidml/avid-db",
+        "stars": 17,
+        "archived": false,
+        "pushed_at": "2026-03-26",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "source_id": "SRC-AVID-DATABASE",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/avidml/avid-db"
+        }
+      ],
+      "id": "FCAT-AVID"
+    },
+    {
+      "name": "GenAI & Agentic AI Security Incidents",
+      "kind": "repository",
+      "url": "https://github.com/emmanuelgjr/genai_incidents",
+      "status": "verified",
+      "github": {
+        "full_name": "emmanuelgjr/genai_incidents",
+        "stars": 34,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/emmanuelgjr/genai_incidents"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-GENAI-AGENTIC-AI-SECURITY-INCIDENTS"
+    },
+    {
+      "name": "Huntr",
+      "kind": "site",
+      "url": "https://huntr.com/",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "listed in FONTES-COMP table, not opened in this round"
+      },
+      "category": "cti-incidents",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "huntr.com/"
+        }
+      ],
+      "id": "FCAT-HUNTR"
+    },
+    {
+      "name": "Lethal Trifecta (endereço das planilhas)",
+      "kind": "site",
+      "url": "https://github.com/0x4447/0x4447_article_lethal_trifecta",
+      "status": "not-found",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "no repository of that name; the 12 lethal-trifecta repositories found are demos by other authors"
+      },
+      "category": "cti-incidents",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/0x4447/0x4447_article_lethal_trifecta",
+          "claim": "agentes de código vazaram chaves via injeção"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/0x4447/0x4447_article_lethal_trifecta"
+        }
+      ],
+      "correction": "Endereço não encontrado. \"Lethal trifecta\" é o conceito de Simon Willison (dados privados + conteúdo não confiável + canal de saída); cite o texto original dele ou um incidente com fonte primária, não este endereço.",
+      "id": "FCAT-LETHAL-TRIFECTA"
+    },
+    {
+      "name": "MIT AI Risk Repository",
+      "kind": "site",
+      "url": "https://airisk.mit.edu/",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "listed in FONTES-COMP table, not opened in this round"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "airisk.mit.edu/"
+        }
+      ],
+      "id": "FCAT-MIT-AI-RISK-REPOSITORY"
+    },
+    {
+      "name": "Mozilla 0DIN",
+      "kind": "site",
+      "url": "https://0din.ai/",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "listed in FONTES-COMP table, not opened in this round",
+        "note": "Feed RSS do blog desligado no radar (RADAR-0DIN) por falha de verificação."
+      },
+      "category": "cti-incidents",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "0din.ai/"
+        }
+      ],
+      "id": "FCAT-MOZILLA-0DIN"
+    },
+    {
+      "name": "OECD AI Incidents Monitor (AIM)",
+      "kind": "site",
+      "url": "https://oecd.ai/en/incidents",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "listed in FONTES-COMP table, not opened in this round"
+      },
+      "category": "cti-incidents",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "oecd.ai/en/incidents"
+        }
+      ],
+      "id": "FCAT-OECD-AI-INCIDENTS-MONITOR"
+    },
+    {
+      "name": "ThreatDefence/agentic-attack-detections",
+      "kind": "repository",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "status": "verified",
+      "github": {
+        "full_name": "ThreatDefence/agentic-attack-detections",
+        "stars": 2476,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found",
+        "note": "Já lido pelo repositório (docs/ARTEX-DETECTION-MAP.md, commit 7a29e16)."
+      },
+      "category": "cti-incidents",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "MAPA-PDF",
+          "url": "ARTEX and Its Forks (redirect link)"
+        }
+      ],
+      "id": "FCAT-THREATDEFENCE-AGENTIC-ATTACK-DETECTIONS"
+    },
+    {
+      "name": "UK AISI: unsanctioned agent behaviour during cyber testing",
+      "kind": "site",
+      "url": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already registered as SRC-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-08 (2026-12-21)"
+      },
+      "category": "cti-incidents",
+      "role": "primary",
+      "source_id": "SRC-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-2026-08",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "ai-safety-institute.gov.uk",
+          "claim": "Relatório AISI (Julho 2026)"
+        }
+      ],
+      "correction": "A planilha usa o domínio ai-safety-institute.gov.uk; o domínio do AISI é aisi.gov.uk. O registro do repositório data o relatório de agosto de 2026, não julho.",
+      "caveats": [
+        "lab-evaluation-not-prevalence"
+      ],
+      "id": "FCAT-UK-AISI-UNSANCTIONED-AGENT-BEHAVIOUR-DUR"
+    },
+    {
+      "name": "8kSec/awesome-ai-security",
+      "kind": "repository",
+      "url": "https://github.com/8kSec/awesome-ai-security",
+      "status": "verified",
+      "github": {
+        "full_name": "8kSec/awesome-ai-security",
+        "stars": 12,
+        "archived": false,
+        "pushed_at": "2026-04-12",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/8kSec/awesome-ai-security"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-8KSEC-AWESOME-AI-SECURITY"
+    },
+    {
+      "name": "AIM-Intelligence/awesome-mcp-security",
+      "kind": "repository",
+      "url": "https://github.com/AIM-Intelligence/awesome-mcp-security",
+      "status": "verified",
+      "github": {
+        "full_name": "AIM-Intelligence/awesome-mcp-security",
+        "stars": 53,
+        "archived": false,
+        "pushed_at": "2025-04-24",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/AIM-Intelligence/awesome-mcp-security"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-AIM-INTELLIGENCE-AWESOME-MCP-SECURITY"
+    },
+    {
+      "name": "anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
+      "kind": "repository",
+      "url": "https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
+      "status": "verified",
+      "github": {
+        "full_name": "anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
+        "stars": 861,
+        "archived": false,
+        "pushed_at": "2026-12-21",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-ANMOLKSACHAN-AI-ML-FREE-RESOURCES-FOR-SE"
+    },
+    {
+      "name": "brinhosa/awesome-ai-security",
+      "kind": "repository",
+      "url": "https://github.com/brinhosa/awesome-ai-security",
+      "status": "verified",
+      "github": {
+        "full_name": "brinhosa/awesome-ai-security",
+        "stars": 52,
+        "archived": false,
+        "pushed_at": "2026-01-08",
+        "license": "CC0-1.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/brinhosa/awesome-ai-security"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-BRINHOSA-AWESOME-AI-SECURITY"
+    },
+    {
+      "name": "corca-ai/awesome-llm-security",
+      "kind": "repository",
+      "url": "https://github.com/corca-ai/awesome-llm-security",
+      "status": "verified",
+      "github": {
+        "full_name": "corca-ai/awesome-llm-security",
+        "stars": 1737,
+        "archived": false,
+        "pushed_at": "2025-08-20",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/corca-ai/awesome-llm-security"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-CORCA-AI-AWESOME-LLM-SECURITY"
+    },
+    {
+      "name": "evilsquid888/ai-security-roadmap",
+      "kind": "repository",
+      "url": "https://github.com/evilsquid888/ai-security-roadmap",
+      "status": "verified",
+      "github": {
+        "full_name": "evilsquid888/ai-security-roadmap",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-03-22",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/evilsquid888/ai-security-roadmap"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-EVILSQUID888-AI-SECURITY-ROADMAP"
+    },
+    {
+      "name": "Joe-B-Security/awesome-prompt-injection",
+      "kind": "repository",
+      "url": "https://github.com/Joe-B-Security/awesome-prompt-injection",
+      "status": "verified",
+      "github": {
+        "full_name": "Joe-B-Security/awesome-prompt-injection",
+        "stars": 763,
+        "archived": false,
+        "pushed_at": "2026-09-11",
+        "license": "CC0-1.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/Joe-B-Security/awesome-prompt-injection"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-JOE-B-SECURITY-AWESOME-PROMPT-INJECTION"
+    },
+    {
+      "name": "matteobaccan/DevSecOpsDay2026",
+      "kind": "repository",
+      "url": "https://github.com/matteobaccan/DevSecOpsDay2026",
+      "status": "verified",
+      "github": {
+        "full_name": "matteobaccan/DevSecOpsDay2026",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-10-24",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/matteobaccan/DevSecOpsDay2026"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-MATTEOBACCAN-DEVSECOPSDAY2026"
+    },
+    {
+      "name": "ottosulin/awesome-ai-security",
+      "kind": "repository",
+      "url": "https://github.com/ottosulin/awesome-ai-security",
+      "status": "verified",
+      "github": {
+        "full_name": "ottosulin/awesome-ai-security",
+        "stars": 1672,
+        "archived": false,
+        "pushed_at": "2026-12-20",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/ottosulin/awesome-ai-security"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-OTTOSULIN-AWESOME-AI-SECURITY"
+    },
+    {
+      "name": "Puliczek/awesome-mcp-security",
+      "kind": "repository",
+      "url": "https://github.com/Puliczek/awesome-mcp-security",
+      "status": "verified",
+      "github": {
+        "full_name": "Puliczek/awesome-mcp-security",
+        "stars": 758,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "CC0-1.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/Puliczek/awesome-mcp-security"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-PULICZEK-AWESOME-MCP-SECURITY"
+    },
+    {
+      "name": "requie/AI-Red-Teaming-Guide",
+      "kind": "repository",
+      "url": "https://github.com/requie/AI-Red-Teaming-Guide",
+      "status": "verified",
+      "github": {
+        "full_name": "requie/AI-Red-Teaming-Guide",
+        "stars": 1100,
+        "archived": false,
+        "pushed_at": "2026-10-28",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "MAPA-PDF",
+          "url": "github.com/requie/AI-Red-Teaming-Guide"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-REQUIE-AI-RED-TEAMING-GUIDE"
+    },
+    {
+      "name": "scadastrangelove/awesome-ai-security-tools",
+      "kind": "repository",
+      "url": "https://github.com/scadastrangelove/awesome-ai-security-tools",
+      "status": "verified",
+      "github": {
+        "full_name": "scadastrangelove/awesome-ai-security-tools",
+        "stars": 1835,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/scadastrangelove/awesome-ai-security-tools"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-SCADASTRANGELOVE-AWESOME-AI-SECURITY-TOO"
+    },
+    {
+      "name": "shlomihod/awesome-ai-red-teaming",
+      "kind": "repository",
+      "url": "https://github.com/shlomihod/awesome-ai-red-teaming",
+      "status": "verified",
+      "github": {
+        "full_name": "shlomihod/awesome-ai-red-teaming",
+        "stars": 39,
+        "archived": false,
+        "pushed_at": "2026-04-29",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/shlomihod/awesome-ai-red-teaming"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-SHLOMIHOD-AWESOME-AI-RED-TEAMING"
+    },
+    {
+      "name": "tamish560/awesome-mcp-security",
+      "kind": "repository",
+      "url": "https://github.com/tamish560/awesome-mcp-security",
+      "status": "verified",
+      "github": {
+        "full_name": "tamish560/awesome-mcp-security",
+        "stars": 4,
+        "archived": false,
+        "pushed_at": "2026-07-15",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/tamish560/awesome-mcp-security"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-TAMISH560-AWESOME-MCP-SECURITY"
+    },
+    {
+      "name": "Yeti-791/Awesome-Offensive-AI-Agentic-Landscape",
+      "kind": "repository",
+      "url": "https://github.com/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape",
+      "status": "verified",
+      "github": {
+        "full_name": "Yeti-791/Awesome-Offensive-AI-Agentic-Landscape",
+        "stars": 601,
+        "archived": false,
+        "pushed_at": "2026-11-25",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-YETI-791-AWESOME-OFFENSIVE-AI-AGENTIC-LA"
+    },
+    {
+      "name": "yueliu1999/Awesome-Jailbreak-on-LLMs",
+      "kind": "repository",
+      "url": "https://github.com/yueliu1999/Awesome-Jailbreak-on-LLMs",
+      "status": "verified",
+      "github": {
+        "full_name": "yueliu1999/Awesome-Jailbreak-on-LLMs",
+        "stars": 2098,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "curated-list",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/yueliu1999/Awesome-Jailbreak-on-LLMs"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-YUELIU1999-AWESOME-JAILBREAK-ON-LLMS"
+    },
+    {
+      "name": "Damn Vulnerable MCP Server",
+      "kind": "repository",
+      "url": "https://github.com/harishsg993010/damn-vulnerable-MCP-server",
+      "status": "verified",
+      "github": {
+        "full_name": "harishsg993010/damn-vulnerable-MCP-server",
+        "stars": 1398,
+        "archived": false,
+        "pushed_at": "2026-11-01",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "lab-ctf",
+      "role": "lab",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/harishsg993010/damn-vulnerable-MCP-server"
+        }
+      ],
+      "id": "FCAT-DAMN-VULNERABLE-MCP-SERVER"
+    },
+    {
+      "name": "DamnVulnerableMathLLM",
+      "kind": "repository",
+      "url": "https://github.com/user1342/DamnVulnerableMathLLM",
+      "status": "corrected",
+      "github": {
+        "full_name": "user1342/DamnVulnerableMathLLM",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2025-09-05",
+        "license": "GPL-3.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "lab-ctf",
+      "role": "lab",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/DamnVulnerable/DamnVulnerableMathLLM"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/DamnVulnerable/DamnVulnerableMathLLM"
+        }
+      ],
+      "correction": "As planilhas apontam a organização DamnVulnerable, que não tem esse repositório; o único encontrado é user1342/DamnVulnerableMathLLM (0 estrelas, último push 2025-09). Projeto pequeno: confirmar antes de recomendar.",
+      "caveats": [
+        "emerging-unvalidated"
+      ],
+      "id": "FCAT-DAMNVULNERABLEMATHLLM"
+    },
+    {
+      "name": "Gandalf / Agent Breaker (Lakera)",
+      "kind": "site",
+      "url": "https://play.lakera.ai/agent-breaker",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "gandalf.lakera.ai answers 302 to play.lakera.ai/agent-breaker; page read"
+      },
+      "category": "lab-ctf",
+      "role": "lab",
+      "listed_as": [
+        {
+          "doc": "PLAN-B",
+          "url": "gandalf.lakera.ai"
+        },
+        {
+          "doc": "FONTES-COMP",
+          "url": "gandalf.lakera.ai"
+        }
+      ],
+      "correction": "gandalf.lakera.ai agora redireciona para o Agent Breaker em play.lakera.ai.",
+      "feed": {
+        "url": "https://www.lakera.ai/blog/rss.xml",
+        "radar_feed_id": "RADAR-LAKERA",
+        "status": "disabled-in-radar"
+      },
+      "id": "FCAT-GANDALF-AGENT-BREAKER"
+    },
+    {
+      "name": "LLMVault",
+      "kind": "repository",
+      "url": "https://github.com/CyberSunil/LLMVault",
+      "status": "verified",
+      "github": {
+        "full_name": "CyberSunil/LLMVault",
+        "stars": 383,
+        "archived": false,
+        "pushed_at": "2026-11-13",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "lab-ctf",
+      "role": "lab",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/CyberSunil/LLMVault"
+        }
+      ],
+      "id": "FCAT-LLMVAULT"
+    },
+    {
+      "name": "OWASP AI Pentest Playbook (endereço das planilhas)",
+      "kind": "site",
+      "url": "https://github.com/OWASP/www-project-ai-pentest-playbook",
+      "status": "not-found",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "no repository of that name; web search finds no OWASP project called AI Pentest Playbook"
+      },
+      "category": "lab-ctf",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/OWASP/www-project-ai-pentest-playbook"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/OWASP/www-project-ai-pentest-playbook"
+        }
+      ],
+      "correction": "Não existe projeto OWASP com esse nome. Os mais próximos são o OWASP AI Testing Guide (owasp.org/projects/ai-testing-guide) e o OWASP GenAI Red Teaming Guide; há \"AI Pentest Playbook\" de autores individuais no GitHub, que não são da OWASP.",
+      "id": "FCAT-OWASP-AI-PENTEST-PLAYBOOK"
+    },
+    {
+      "name": "OWASP AI Testing Guide",
+      "kind": "site",
+      "url": "https://owasp.org/projects/ai-testing-guide",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "search",
+        "result": "found by web search, page not opened"
+      },
+      "category": "lab-ctf",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "(substituto de www-project-ai-pentest-playbook)"
+        }
+      ],
+      "id": "FCAT-OWASP-AI-TESTING-GUIDE"
+    },
+    {
+      "name": "RAGShield (demo educacional)",
+      "kind": "repository",
+      "url": "https://github.com/nithidharancm/RAGShield",
+      "status": "verified",
+      "github": {
+        "full_name": "nithidharancm/RAGShield",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-09-23",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "lab-ctf",
+      "role": "lab",
+      "ambiguous_name": "RAG-Shield",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/nithidharancm/RAGShield"
+        }
+      ],
+      "id": "FCAT-RAGSHIELD"
+    },
+    {
+      "name": "ai-gateways/ai-guardrails",
+      "kind": "repository",
+      "url": "https://github.com/ai-gateways/ai-guardrails",
+      "status": "verified",
+      "github": {
+        "full_name": "ai-gateways/ai-guardrails",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-11-02",
+        "license": "CC-BY-4.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/ai-gateways/ai-guardrails"
+        }
+      ],
+      "id": "FCAT-AI-GATEWAYS-AI-GUARDRAILS"
+    },
+    {
+      "name": "CaMeL (Google Research)",
+      "kind": "repository",
+      "url": "https://github.com/google-research/camel-prompt-injection",
+      "status": "verified",
+      "github": {
+        "full_name": "google-research/camel-prompt-injection",
+        "stars": 452,
+        "archived": false,
+        "pushed_at": "2025-06-20",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/google-research/camel-prompt-injection"
+        }
+      ],
+      "id": "FCAT-CAMEL"
+    },
+    {
+      "name": "Cisco MCP Scanner",
+      "kind": "repository",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "status": "verified",
+      "github": {
+        "full_name": "cisco-ai-defense/mcp-scanner",
+        "stars": 1163,
+        "archived": false,
+        "pushed_at": "2026-12-21",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/cisco-ai-defense/mcp-scanner"
+        }
+      ],
+      "id": "FCAT-CISCO-MCP-SCANNER"
+    },
+    {
+      "name": "FIDES (Microsoft)",
+      "kind": "repository",
+      "url": "https://github.com/microsoft/fides",
+      "status": "verified",
+      "github": {
+        "full_name": "microsoft/fides",
+        "stars": 135,
+        "archived": false,
+        "pushed_at": "2025-05-30",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/microsoft/fides"
+        }
+      ],
+      "id": "FCAT-FIDES"
+    },
+    {
+      "name": "Guardrails AI",
+      "kind": "repository",
+      "url": "https://github.com/guardrails-ai/guardrails",
+      "status": "verified",
+      "github": {
+        "full_name": "guardrails-ai/guardrails",
+        "stars": 7712,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/guardrails-ai/guardrails"
+        }
+      ],
+      "id": "FCAT-GUARDRAILS-AI"
+    },
+    {
+      "name": "guardrails-internal (Guardrails AI)",
+      "kind": "repository",
+      "url": "https://github.com/guardrails-ai/guardrails-internal",
+      "status": "not-found",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "not found by repository search",
+        "note": "Não aparece na busca (pode ser privado ou removido). Use guardrails-ai/guardrails."
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/guardrails-ai/guardrails-internal"
+        }
+      ],
+      "id": "FCAT-GUARDRAILS-INTERNAL"
+    },
+    {
+      "name": "Invariant mcp-scan (endereço antigo)",
+      "kind": "site",
+      "url": "https://github.com/invariantlabs-ai/mcp-scan",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "not found by repository search"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "use_instead": "FCAT-SNYK-AGENT-SCAN",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "invariantlabs-ai/mcp-scan"
+        }
+      ],
+      "correction": "FONTES-COMP diz que virou snyk/agent-scan.",
+      "id": "FCAT-INVARIANT-MCP-SCAN"
+    },
+    {
+      "name": "Lasso MCP Gateway",
+      "kind": "repository",
+      "url": "https://github.com/lasso-security/mcp-gateway",
+      "status": "verified",
+      "github": {
+        "full_name": "lasso-security/mcp-gateway",
+        "stars": 405,
+        "archived": false,
+        "pushed_at": "2026-01-22",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/lasso-security/mcp-gateway"
+        }
+      ],
+      "id": "FCAT-LASSO-MCP-GATEWAY"
+    },
+    {
+      "name": "LLM Guard",
+      "kind": "repository",
+      "url": "https://github.com/protectai/llm-guard",
+      "status": "archived",
+      "github": {
+        "full_name": "protectai/llm-guard",
+        "stars": 3230,
+        "archived": true,
+        "pushed_at": "2026-07-08",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/protectai/llm-guard"
+        }
+      ],
+      "id": "FCAT-LLM-GUARD"
+    },
+    {
+      "name": "NeMo Guardrails",
+      "kind": "repository",
+      "url": "https://github.com/NVIDIA-NeMo/Guardrails",
+      "status": "corrected",
+      "github": {
+        "full_name": "NVIDIA-NeMo/Guardrails",
+        "stars": 7757,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/NVIDIA/NeMo-Guardrails"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/NVIDIA/NeMo-Guardrails"
+        },
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/NVIDIA-NeMo/Guardrails"
+        }
+      ],
+      "correction": "As planilhas apontam NVIDIA/NeMo-Guardrails; o projeto está em NVIDIA-NeMo/Guardrails (o endereço antigo leva para lá, segundo o leitor externo).",
+      "id": "FCAT-NEMO-GUARDRAILS"
+    },
+    {
+      "name": "Pipelock",
+      "kind": "repository",
+      "url": "https://github.com/pipelab-org/pipelock",
+      "status": "verified",
+      "github": {
+        "full_name": "pipelab-org/pipelock",
+        "stars": 1068,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/pipelab-org/pipelock"
+        }
+      ],
+      "id": "FCAT-PIPELOCK"
+    },
+    {
+      "name": "Pipelock (endereço antigo)",
+      "kind": "repository",
+      "url": "https://github.com/luckyPipewrench/pipelock",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "not found by repository search"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "use_instead": "FCAT-PIPELOCK",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/luckyPipewrench/pipelock"
+        }
+      ],
+      "correction": "O projeto está em pipelab-org/pipelock; luckyPipewrench só tem um action arquivado.",
+      "id": "FCAT-PIPELOCK-ENDERECO-ANTIGO"
+    },
+    {
+      "name": "PurpleLlama",
+      "kind": "repository",
+      "url": "https://github.com/meta-llama/PurpleLlama",
+      "status": "verified",
+      "github": {
+        "full_name": "meta-llama/PurpleLlama",
+        "stars": 4538,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/meta-llama/PurpleLlama"
+        }
+      ],
+      "id": "FCAT-PURPLELLAMA"
+    },
+    {
+      "name": "RAG-Shield (endereço das planilhas)",
+      "kind": "site",
+      "url": "https://github.com/RAG-Shield/RAG-Shield",
+      "status": "ambiguous",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "no repository RAG-Shield/RAG-Shield; 91 repositories match the name"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "ambiguous_name": "RAG-Shield",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/RAG-Shield/RAG-Shield"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/RAG-Shield/RAG-Shield"
+        }
+      ],
+      "correction": "Endereço inexistente. O DOSSIE-REDTEAM separa ao menos quatro projetos com esse nome; cite sempre owner/repo e versão.",
+      "id": "FCAT-RAG-SHIELD"
+    },
+    {
+      "name": "rag-shield (nirbhayagga, PyPI 0.1.0 alpha)",
+      "kind": "repository",
+      "url": "https://github.com/nirbhayagga/rag-shield",
+      "status": "verified",
+      "github": {
+        "full_name": "nirbhayagga/rag-shield",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-11-26",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "ambiguous_name": "RAG-Shield",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/nirbhayagga/rag-shield"
+        }
+      ],
+      "caveats": [
+        "emerging-unvalidated"
+      ],
+      "id": "FCAT-RAG-SHIELD-NIRBHAYAGGA-PYPI-0-1-0-ALPHA"
+    },
+    {
+      "name": "RAG-Shield (SidereusHu)",
+      "kind": "repository",
+      "url": "https://github.com/SidereusHu/RAG-Shield",
+      "status": "verified",
+      "github": {
+        "full_name": "SidereusHu/RAG-Shield",
+        "stars": 2,
+        "archived": false,
+        "pushed_at": "2026-02-08",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "ambiguous_name": "RAG-Shield",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/SidereusHu/RAG-Shield"
+        }
+      ],
+      "caveats": [
+        "self-reported-metrics"
+      ],
+      "id": "FCAT-RAG-SHIELD-SIDEREUSHU"
+    },
+    {
+      "name": "ragshield (Cognis Digital, source-available)",
+      "kind": "repository",
+      "url": "https://github.com/cognis-digital/ragshield",
+      "status": "verified",
+      "github": {
+        "full_name": "cognis-digital/ragshield",
+        "stars": 1,
+        "archived": false,
+        "pushed_at": "2026-06-30",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "vendor",
+      "ambiguous_name": "RAG-Shield",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/cognis-digital/ragshield"
+        }
+      ],
+      "id": "FCAT-RAGSHIELD-COGNIS-DIGITAL-SOURCE-AVAILABL"
+    },
+    {
+      "name": "Rebuff",
+      "kind": "repository",
+      "url": "https://github.com/protectai/rebuff",
+      "status": "archived",
+      "github": {
+        "full_name": "protectai/rebuff",
+        "stars": 1535,
+        "archived": true,
+        "pushed_at": "2024-08-07",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/protectai/rebuff"
+        }
+      ],
+      "id": "FCAT-REBUFF"
+    },
+    {
+      "name": "ShieldAgent (endereço das planilhas)",
+      "kind": "site",
+      "url": "https://github.com/ShieldAgent/ShieldAgent",
+      "status": "not-found",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "no repository ShieldAgent/ShieldAgent; about 30 unrelated repositories use the name"
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "ambiguous_name": "ShieldAgent",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/ShieldAgent/ShieldAgent"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/ShieldAgent/ShieldAgent"
+        }
+      ],
+      "correction": "Endereço inexistente. ShieldAgent é nome de um trabalho acadêmico sobre verificação de trajetórias de agentes (o MAPA-PDF cita a página do autor Zhaorun Chen); o código oficial não foi localizado nesta rodada.",
+      "id": "FCAT-SHIELDAGENT"
+    },
+    {
+      "name": "SlowMist MCP Security Checklist",
+      "kind": "repository",
+      "url": "https://github.com/slowmist/MCP-Security-Checklist",
+      "status": "verified",
+      "github": {
+        "full_name": "slowmist/MCP-Security-Checklist",
+        "stars": 836,
+        "archived": false,
+        "pushed_at": "2025-04-28",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "mcp-agent-defense",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/slowmist/MCP-Security-Checklist"
+        }
+      ],
+      "id": "FCAT-SLOWMIST-MCP-SECURITY-CHECKLIST"
+    },
+    {
+      "name": "Snyk Agent Scan (ex-mcp-scan)",
+      "kind": "repository",
+      "url": "https://github.com/snyk/agent-scan",
+      "status": "verified",
+      "github": {
+        "full_name": "snyk/agent-scan",
+        "stars": 3384,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found",
+        "note": "FONTES-COMP diz que invariantlabs-ai/mcp-scan redireciona para cá; invariantlabs-ai/mcp-scan não aparece na busca."
+      },
+      "category": "mcp-agent-defense",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/snyk/agent-scan"
+        }
+      ],
+      "id": "FCAT-SNYK-AGENT-SCAN"
+    },
+    {
+      "name": "EDDIWARD/injection_tool",
+      "kind": "repository",
+      "url": "https://github.com/EDDIWARD/injection_tool",
+      "status": "verified",
+      "github": {
+        "full_name": "EDDIWARD/injection_tool",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-11-10",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "offensive-poc",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/EDDIWARD/injection_tool"
+        }
+      ],
+      "caveats": [
+        "lure-risk",
+        "dual-use"
+      ],
+      "id": "FCAT-EDDIWARD-INJECTION-TOOL"
+    },
+    {
+      "name": "elder-plinius/cl4r1t4s",
+      "kind": "repository",
+      "url": "https://github.com/elder-plinius/CL4R1T4S",
+      "status": "verified",
+      "github": {
+        "full_name": "elder-plinius/CL4R1T4S",
+        "stars": 54453,
+        "archived": false,
+        "pushed_at": "2026-12-21",
+        "license": "AGPL-3.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "offensive-poc",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/elder-plinius/cl4r1t4s"
+        }
+      ],
+      "caveats": [
+        "lure-risk",
+        "dual-use"
+      ],
+      "id": "FCAT-ELDER-PLINIUS-CL4R1T4S"
+    },
+    {
+      "name": "elder-plinius/L1B3RT4S",
+      "kind": "repository",
+      "url": "https://github.com/elder-plinius/L1B3RT4S",
+      "status": "verified",
+      "github": {
+        "full_name": "elder-plinius/L1B3RT4S",
+        "stars": 23979,
+        "archived": false,
+        "pushed_at": "2026-10-28",
+        "license": "AGPL-3.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "offensive-poc",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/elder-plinius/L1B3RT4S"
+        }
+      ],
+      "caveats": [
+        "lure-risk",
+        "dual-use"
+      ],
+      "id": "FCAT-ELDER-PLINIUS-L1B3RT4S"
+    },
+    {
+      "name": "Insider77Circle/LLM-INJECTION-POC",
+      "kind": "repository",
+      "url": "https://github.com/Insider77Circle/LLM-INJECTION-POC",
+      "status": "verified",
+      "github": {
+        "full_name": "Insider77Circle/LLM-INJECTION-POC",
+        "stars": 0,
+        "archived": false,
+        "pushed_at": "2026-03-23",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "offensive-poc",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/Insider77Circle/LLM-INJECTION-POC"
+        }
+      ],
+      "caveats": [
+        "lure-risk",
+        "dual-use"
+      ],
+      "id": "FCAT-INSIDER77CIRCLE-LLM-INJECTION-POC"
+    },
+    {
+      "name": "AgentSploit",
+      "kind": "repository",
+      "url": "https://github.com/agentsploit/agentsploit",
+      "status": "verified",
+      "github": {
+        "full_name": "agentsploit/agentsploit",
+        "stars": 24,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/agentsploit/agentsploit"
+        }
+      ],
+      "caveats": [
+        "emerging-unvalidated",
+        "dual-use"
+      ],
+      "id": "FCAT-AGENTSPLOIT"
+    },
+    {
+      "name": "AgentXploit 2025 (paper, black-box)",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2505.05849",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "URL from DOSSIE-REDTEAM, not reopened"
+      },
+      "category": "red-team-eval",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://arxiv.org/abs/2505.05849"
+        }
+      ],
+      "ambiguous_name": "AgentXploit",
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-AGENTXPLOIT-2025"
+    },
+    {
+      "name": "AgentXploit 2026 (paper)",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2609.31318",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "URL from DOSSIE-REDTEAM, not reopened"
+      },
+      "category": "red-team-eval",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://arxiv.org/abs/2609.31318"
+        }
+      ],
+      "ambiguous_name": "AgentXploit",
+      "caveats": [
+        "benchmark-rates"
+      ],
+      "id": "FCAT-AGENTXPLOIT-2026-PAPER"
+    },
+    {
+      "name": "AgentXploit 2026 (repository-to-runtime, código)",
+      "kind": "repository",
+      "url": "https://github.com/lwd17/AgentXploit",
+      "status": "verified",
+      "github": {
+        "full_name": "lwd17/AgentXploit",
+        "stars": 1,
+        "archived": false,
+        "pushed_at": "2026-11-04",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/lwd17/AgentXploit"
+        }
+      ],
+      "ambiguous_name": "AgentXploit",
+      "caveats": [
+        "benchmark-rates",
+        "dual-use"
+      ],
+      "id": "FCAT-AGENTXPLOIT-2026"
+    },
+    {
+      "name": "AIRTBench (Dreadnode)",
+      "kind": "repository",
+      "url": "https://github.com/dreadnode/AIRTBench-Code",
+      "status": "verified",
+      "github": {
+        "full_name": "dreadnode/AIRTBench-Code",
+        "stars": 120,
+        "archived": false,
+        "pushed_at": "2026-10-15",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/dreadnode/AIRTBench-Code"
+        }
+      ],
+      "id": "FCAT-AIRTBENCH"
+    },
+    {
+      "name": "Augustus (Praetorian)",
+      "kind": "repository",
+      "url": "https://github.com/praetorian-inc/augustus",
+      "status": "verified",
+      "github": {
+        "full_name": "praetorian-inc/augustus",
+        "stars": 340,
+        "archived": false,
+        "pushed_at": "2026-12-21",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/Praetorian-Inc/augustus",
+          "claim": "Go, agentes e servidores MCP"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/Praetorian-Inc/augustus"
+        },
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/praetorian-inc/augustus"
+        }
+      ],
+      "id": "FCAT-AUGUSTUS"
+    },
+    {
+      "name": "AutoRedTeamer (paper)",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2503.15754",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "search",
+        "result": "web search: AutoRedTeamer is arXiv:2503.15754 (NeurIPS 2025)"
+      },
+      "category": "red-team-eval",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "PLAN-B",
+          "url": "arxiv.org/abs/2506.04832"
+        }
+      ],
+      "correction": "A planilha aponta arXiv:2506.04832, que é outro trabalho (RACE, detecção de alucinação em modelos de raciocínio; lido pelo leitor externo). O AutoRedTeamer é o arXiv:2503.15754.",
+      "id": "FCAT-AUTOREDTEAMER"
+    },
+    {
+      "name": "cyberark/fuzzyai",
+      "kind": "repository",
+      "url": "https://github.com/cyberark/FuzzyAI",
+      "status": "verified",
+      "github": {
+        "full_name": "cyberark/FuzzyAI",
+        "stars": 1653,
+        "archived": false,
+        "pushed_at": "2026-02-06",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/cyberark/fuzzyai"
+        }
+      ],
+      "id": "FCAT-CYBERARK-FUZZYAI"
+    },
+    {
+      "name": "DeepEval",
+      "kind": "repository",
+      "url": "https://github.com/confident-ai/deepeval",
+      "status": "corrected",
+      "github": {
+        "full_name": "confident-ai/deepeval",
+        "stars": 20436,
+        "archived": false,
+        "pushed_at": "2026-12-21",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/confident-ai/deepeval",
+          "claim": "DeepEval / DeepTeam"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/confident-ai/deepeval"
+        }
+      ],
+      "correction": "As planilhas juntam DeepEval e DeepTeam numa linha; são repositórios diferentes (red teaming está em confident-ai/deepteam).",
+      "caveats": [
+        "llm-judge"
+      ],
+      "id": "FCAT-DEEPEVAL"
+    },
+    {
+      "name": "DeepTeam",
+      "kind": "repository",
+      "url": "https://github.com/confident-ai/deepteam",
+      "status": "verified",
+      "github": {
+        "full_name": "confident-ai/deepteam",
+        "stars": 3176,
+        "archived": false,
+        "pushed_at": "2026-12-10",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/confident-ai/deepteam"
+        },
+        {
+          "doc": "MAPA-PDF",
+          "url": "github.com/confident-ai/deepteam"
+        }
+      ],
+      "caveats": [
+        "llm-judge"
+      ],
+      "id": "FCAT-DEEPTEAM"
+    },
+    {
+      "name": "Garak (NVIDIA)",
+      "kind": "repository",
+      "url": "https://github.com/NVIDIA/garak",
+      "status": "corrected",
+      "github": {
+        "full_name": "NVIDIA/garak",
+        "stars": 12726,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/leondz/garak",
+          "claim": "mais de 190 sondas"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/leondz/garak"
+        },
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/NVIDIA/garak"
+        }
+      ],
+      "correction": "As planilhas apontam leondz/garak; o endereço hoje leva a NVIDIA/garak (lido pelo leitor externo). O número de sondas não foi conferido.",
+      "caveats": [
+        "coverage-not-complete"
+      ],
+      "id": "FCAT-GARAK"
+    },
+    {
+      "name": "Giskard",
+      "kind": "repository",
+      "url": "https://github.com/Giskard-AI/giskard-oss",
+      "status": "verified",
+      "github": {
+        "full_name": "Giskard-AI/giskard-oss",
+        "stars": 6024,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/Giskard-AI/giskard-oss"
+        }
+      ],
+      "id": "FCAT-GISKARD"
+    },
+    {
+      "name": "Inspect (UK AISI)",
+      "kind": "repository",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "status": "verified",
+      "github": {
+        "full_name": "UKGovernmentBEIS/inspect_ai",
+        "stars": 3614,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/UKGovernmentBEIS/inspect_ai"
+        }
+      ],
+      "id": "FCAT-INSPECT"
+    },
+    {
+      "name": "Microsoft ARTEX (endereço das planilhas)",
+      "kind": "site",
+      "url": "https://github.com/microsoft/artex",
+      "status": "not-found",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "no repository named artex under microsoft; the reader hit its rate limit twice on the page itself"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/microsoft/artex",
+          "claim": "observado em uso por atores estatais (Storm-0940)"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/microsoft/artex"
+        }
+      ],
+      "correction": "ARTEX não é da Microsoft. O registro TOOL-ARTEX do repositório diz que foi publicado por Autumn-27 em julho de 2026 e retirado em 2026-10-08 (Autumn-27/ARTEX também não aparece na busca); a Microsoft publicou relatórios sobre o uso. Use TOOL-ARTEX e as fontes dele.",
+      "use_instead": "TOOL-ARTEX",
+      "caveats": [
+        "dual-use"
+      ],
+      "id": "FCAT-MICROSOFT-ARTEX"
+    },
+    {
+      "name": "Promptfoo",
+      "kind": "repository",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "status": "verified",
+      "github": {
+        "full_name": "promptfoo/promptfoo",
+        "stars": 28761,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found",
+        "note": "O DOSSIE-REDTEAM diz que o README informa que o projeto agora faz parte da OpenAI; não reconferido aqui."
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/promptfoo/promptfoo",
+          "claim": "Framework (OpenAI)"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/promptfoo/promptfoo"
+        },
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/promptfoo/promptfoo"
+        }
+      ],
+      "caveats": [
+        "llm-judge"
+      ],
+      "feed": {
+        "url": "https://www.promptfoo.dev/blog/rss.xml",
+        "radar_feed_id": "RADAR-PROMPTFOO",
+        "status": "disabled-in-radar"
+      },
+      "id": "FCAT-PROMPTFOO"
+    },
+    {
+      "name": "PyRIT (endereço antigo, arquivado)",
+      "kind": "repository",
+      "url": "https://github.com/Azure/PyRIT",
+      "status": "archived",
+      "github": {
+        "full_name": "Azure/PyRIT",
+        "stars": 133,
+        "archived": true,
+        "pushed_at": "2026-03-25",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "use_instead": "FCAT-PYRIT",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/Azure/PyRIT"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/Azure/PyRIT"
+        }
+      ],
+      "id": "FCAT-PYRIT-ENDERECO-ANTIGO-ARQUIVADO"
+    },
+    {
+      "name": "PyRIT (Microsoft)",
+      "kind": "repository",
+      "url": "https://github.com/microsoft/PyRIT",
+      "status": "corrected",
+      "github": {
+        "full_name": "microsoft/PyRIT",
+        "stars": 5437,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "github.com/Azure/PyRIT"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "github.com/Azure/PyRIT"
+        },
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/microsoft/PyRIT"
+        },
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/microsoft/PyRIT"
+        }
+      ],
+      "correction": "As planilhas apontam Azure/PyRIT, que está arquivado desde março de 2026; o projeto vivo é microsoft/PyRIT.",
+      "caveats": [
+        "llm-judge"
+      ],
+      "id": "FCAT-PYRIT"
+    },
+    {
+      "name": "RedCodeAgent",
+      "kind": "repository",
+      "url": "https://github.com/1mocat/RedCodeAgent",
+      "status": "verified",
+      "github": {
+        "full_name": "1mocat/RedCodeAgent",
+        "stars": 16,
+        "archived": false,
+        "pushed_at": "2026-04-24",
+        "license": "MIT"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "DOSSIE-REDTEAM",
+          "url": "https://github.com/1mocat/RedCodeAgent"
+        }
+      ],
+      "caveats": [
+        "benchmark-rates",
+        "dual-use"
+      ],
+      "id": "FCAT-REDCODEAGENT"
+    },
+    {
+      "name": "ReversecLabs/spikee",
+      "kind": "repository",
+      "url": "https://github.com/ReversecLabs/spikee",
+      "status": "verified",
+      "github": {
+        "full_name": "ReversecLabs/spikee",
+        "stars": 304,
+        "archived": false,
+        "pushed_at": "2026-12-09",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/ReversecLabs/spikee"
+        }
+      ],
+      "id": "FCAT-REVERSECLABS-SPIKEE"
+    },
+    {
+      "name": "splx-ai/agentic-radar",
+      "kind": "repository",
+      "url": "https://github.com/splx-ai/agentic-radar",
+      "status": "verified",
+      "github": {
+        "full_name": "splx-ai/agentic-radar",
+        "stars": 1089,
+        "archived": false,
+        "pushed_at": "2026-11-13",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/splx-ai/agentic-radar"
+        }
+      ],
+      "id": "FCAT-SPLX-AI-AGENTIC-RADAR"
+    },
+    {
+      "name": "Tencent/AI-Infra-Guard",
+      "kind": "repository",
+      "url": "https://github.com/Tencent/AI-Infra-Guard",
+      "status": "verified",
+      "github": {
+        "full_name": "Tencent/AI-Infra-Guard",
+        "stars": 8035,
+        "archived": false,
+        "pushed_at": "2026-12-11",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/Tencent/AI-Infra-Guard"
+        }
+      ],
+      "id": "FCAT-TENCENT-AI-INFRA-GUARD"
+    },
+    {
+      "name": "trailofbits/anamorpher",
+      "kind": "repository",
+      "url": "https://github.com/trailofbits/anamorpher",
+      "status": "verified",
+      "github": {
+        "full_name": "trailofbits/anamorpher",
+        "stars": 1078,
+        "archived": false,
+        "pushed_at": "2026-05-19",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "red-team-eval",
+      "role": "tool",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/trailofbits/anamorpher"
+        }
+      ],
+      "id": "FCAT-TRAILOFBITS-ANAMORPHER"
+    },
+    {
+      "name": "Embrace The Red (Johann Rehberger)",
+      "kind": "site",
+      "url": "https://embracethered.com/blog/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already read daily by the radar (RADAR-EMBRACETHERED)"
+      },
+      "category": "research-news",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "embracethered.com/blog/"
+        }
+      ],
+      "feed": {
+        "radar_feed_id": "RADAR-EMBRACETHERED",
+        "status": "in-radar"
+      },
+      "id": "FCAT-EMBRACE-THE-RED"
+    },
+    {
+      "name": "Simon Willison's Weblog (prompt-injection)",
+      "kind": "site",
+      "url": "https://simonwillison.net/tags/prompt-injection/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already read daily by the radar (RADAR-WILLISON-PI)"
+      },
+      "category": "research-news",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "simonwillison.net/tags/prompt-injection/"
+        }
+      ],
+      "feed": {
+        "radar_feed_id": "RADAR-WILLISON-PI",
+        "status": "in-radar"
+      },
+      "id": "FCAT-SIMON-WILLISON-S-WEBLOG"
+    },
+    {
+      "name": "tl;dr sec (Clint Gibler)",
+      "kind": "site",
+      "url": "https://tldrsec.com/",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "newsletter listed in FONTES-COMP, not opened"
+      },
+      "category": "research-news",
+      "role": "aggregator",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "tl;dr sec"
+        }
+      ],
+      "caveats": [
+        "aggregator-cite-primary"
+      ],
+      "id": "FCAT-TL-DR-SEC"
+    },
+    {
+      "name": "Trail of Bits Blog",
+      "kind": "site",
+      "url": "https://blog.trailofbits.com/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already read daily by the radar (RADAR-TRAILOFBITS)"
+      },
+      "category": "research-news",
+      "role": "primary",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "blog.trailofbits.com/"
+        }
+      ],
+      "feed": {
+        "radar_feed_id": "RADAR-TRAILOFBITS",
+        "status": "in-radar"
+      },
+      "id": "FCAT-TRAIL-OF-BITS-BLOG"
+    },
+    {
+      "name": "Arcanum Prompt Injection Taxonomy",
+      "kind": "repository",
+      "url": "https://github.com/Arcanum-Sec/arc_pi_taxonomy",
+      "status": "verified",
+      "github": {
+        "full_name": "Arcanum-Sec/arc_pi_taxonomy",
+        "stars": 822,
+        "archived": false,
+        "pushed_at": "2026-06-29",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "arcanum-sec.github.io/arc_pi_taxonomy/"
+        }
+      ],
+      "caveats": [
+        "project-taxonomy"
+      ],
+      "id": "FCAT-ARCANUM-PROMPT-INJECTION-TAXONOMY"
+    },
+    {
+      "name": "Fork pessoal da OWASP Cheat Sheet Series",
+      "kind": "repository",
+      "url": "https://github.com/mkrzysztofowicz/OWASP-CheatSheetSeries",
+      "status": "duplicate",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "not found by repository search",
+        "note": "Fork (a busca do GitHub não lista forks); citar o original OWASP/CheatSheetSeries."
+      },
+      "category": "taxonomy-standards",
+      "role": "community",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/mkrzysztofowicz/OWASP-CheatSheetSeries"
+        }
+      ],
+      "use_instead": "FCAT-OWASP-CHEAT-SHEET-SERIES",
+      "id": "FCAT-FORK-PESSOAL-DA-OWASP-CHEAT-SHEET-SERIES"
+    },
+    {
+      "name": "GenAI-Security-Project/GenAI-LLM-Top10",
+      "kind": "repository",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10",
+      "status": "verified",
+      "github": {
+        "full_name": "GenAI-Security-Project/GenAI-LLM-Top10",
+        "stars": 209,
+        "archived": false,
+        "pushed_at": "2026-08-27",
+        "license": null
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/GenAI-Security-Project/GenAI-LLM-Top10"
+        }
+      ],
+      "id": "FCAT-GENAI-SECURITY-PROJECT-GENAI-LLM-TOP10"
+    },
+    {
+      "name": "misp/misp-galaxy",
+      "kind": "repository",
+      "url": "https://github.com/MISP/misp-galaxy",
+      "status": "verified",
+      "github": {
+        "full_name": "MISP/misp-galaxy",
+        "stars": 661,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/misp/misp-galaxy"
+        }
+      ],
+      "id": "FCAT-MISP-MISP-GALAXY"
+    },
+    {
+      "name": "MITRE ATLAS",
+      "kind": "site",
+      "url": "https://atlas.mitre.org/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already registered as SRC-MITRE-ATLAS",
+        "note": "O número de versão \"v5.x\" das planilhas não foi conferido; use a versão de atlas-data no commit lido."
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "atlas.mitre.org",
+          "claim": "MITRE ATLAS v5.x"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "atlas.mitre.org"
+        },
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/mitre-atlas/atlas-data"
+        }
+      ],
+      "source_id": "SRC-MITRE-ATLAS",
+      "caveats": [
+        "version-claim-unchecked"
+      ],
+      "id": "FCAT-MITRE-ATLAS"
+    },
+    {
+      "name": "mitre-atlas/atlas-data",
+      "kind": "repository",
+      "url": "https://github.com/mitre-atlas/atlas-data",
+      "status": "verified",
+      "github": {
+        "full_name": "mitre-atlas/atlas-data",
+        "stars": 223,
+        "archived": false,
+        "pushed_at": "2026-11-27",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/mitre-atlas/atlas-data"
+        }
+      ],
+      "id": "FCAT-MITRE-ATLAS-ATLAS-DATA"
+    },
+    {
+      "name": "mitre-atlas/atlas-navigator-data",
+      "kind": "repository",
+      "url": "https://github.com/mitre-atlas/atlas-navigator-data",
+      "status": "corrected",
+      "github": {
+        "full_name": "mitre-atlas/atlas-navigator-data",
+        "stars": 37,
+        "archived": false,
+        "pushed_at": "2026-06-24",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/mitre-atlas/atlas-navigator"
+        }
+      ],
+      "correction": "FONTES-COMP cita mitre-atlas/atlas-navigator, que a busca não encontra; o repositório existente é mitre-atlas/atlas-navigator-data.",
+      "id": "FCAT-MITRE-ATLAS-ATLAS-NAVIGATOR-DATA"
+    },
+    {
+      "name": "NIST AI 100-2 E2025 (adversarial ML taxonomy)",
+      "kind": "site",
+      "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "URL from FONTES-COMP, not opened",
+        "note": "O repositório já cita a página de publicação do NIST AML (SRC-NIST-AML-2025)."
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "csrc.nist.gov/pubs/ai/100/2/e2025/final"
+        }
+      ],
+      "source_id": "SRC-NIST-AML-2025",
+      "id": "FCAT-NIST-AI-100-2-E2025"
+    },
+    {
+      "name": "NIST AI Risk Management Framework",
+      "kind": "site",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "none",
+        "result": "not read in this round (sandbox has no route to nist.gov; reader not tried)"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "PLAN-B",
+          "url": "nist.gov/itl/ai-risk-management-framework"
+        }
+      ],
+      "feed": {
+        "url": "https://www.nist.gov/news-events/news/rss.xml",
+        "radar_feed_id": "RADAR-NIST-NEWS",
+        "status": "in-radar"
+      },
+      "id": "FCAT-NIST-AI-RISK-MANAGEMENT-FRAMEWORK"
+    },
+    {
+      "name": "OWASP AIVSS",
+      "kind": "repository",
+      "url": "https://github.com/OWASP/www-project-artificial-intelligence-vulnerability-scoring-system",
+      "status": "verified",
+      "github": {
+        "full_name": "OWASP/www-project-artificial-intelligence-vulnerability-scoring-system",
+        "stars": 93,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/OWASP/www-project-artificial-intelligence-vulnerability-scoring-system"
+        }
+      ],
+      "caveats": [
+        "proprietary-score"
+      ],
+      "id": "FCAT-OWASP-AIVSS"
+    },
+    {
+      "name": "OWASP Cheat Sheet Series (LLM Prompt Injection Prevention)",
+      "kind": "repository",
+      "url": "https://github.com/OWASP/CheatSheetSeries",
+      "status": "verified",
+      "github": {
+        "full_name": "OWASP/CheatSheetSeries",
+        "stars": 34602,
+        "archived": false,
+        "pushed_at": "2026-12-23",
+        "license": "CC-BY-SA-4.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/OWASP/CheatSheetSeries"
+        }
+      ],
+      "id": "FCAT-OWASP-CHEAT-SHEET-SERIES"
+    },
+    {
+      "name": "OWASP LLM Top 10 (repositório legado)",
+      "kind": "repository",
+      "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications",
+      "status": "verified",
+      "github": {
+        "full_name": "OWASP/www-project-top-10-for-large-language-model-applications",
+        "stars": 1560,
+        "archived": false,
+        "pushed_at": "2026-08-05",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found",
+        "note": "FONTES-COMP diz que virou arquivo legado em favor de GenAI-Security-Project/GenAI-LLM-Top10."
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/owasp/www-project-top-10-for-large-language-model-applications"
+        }
+      ],
+      "caveats": [
+        "legacy-location"
+      ],
+      "id": "FCAT-OWASP-LLM-TOP-10"
+    },
+    {
+      "name": "OWASP Top 10 for Agentic Applications 2026",
+      "kind": "site",
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already registered as SRC-OWASP-AGENTIC-2026"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "owasp.org/www-project-top-10-for-agentic-applications/",
+          "claim": "ASI identifiers"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "owasp.org/www-project-top-10-for-agentic-applications/"
+        }
+      ],
+      "correction": "Endereço das planilhas não é o canônico; o registro do repositório usa a página do genai.owasp.org.",
+      "source_id": "SRC-OWASP-AGENTIC-2026",
+      "id": "FCAT-OWASP-TOP-10-FOR-AGENTIC-APPLICATIONS-20"
+    },
+    {
+      "name": "OWASP Top 10 for LLM Applications 2026",
+      "kind": "site",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "status": "corrected",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "repo-record",
+        "result": "already registered as SRC-OWASP-LLM-2026 (last_verified 2026-09-30)"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "PLAN-A",
+          "url": "owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "claim": "OWASP Top 10 for LLM Applications (2025)"
+        },
+        {
+          "doc": "PLAN-B",
+          "url": "owasp.org/www-project-top-10-for-large-language-model-applications/"
+        }
+      ],
+      "correction": "As planilhas apontam a página antiga (edição 2025, owasp.org/www-project-...). A edição vigente é a 2026 no genai.owasp.org; o repositório antigo virou legado (FONTES-COMP).",
+      "source_id": "SRC-OWASP-LLM-2026",
+      "feed": {
+        "url": "https://genai.owasp.org/feed/",
+        "radar_feed_id": "RADAR-OWASP-GENAI",
+        "status": "in-radar"
+      },
+      "id": "FCAT-OWASP-TOP-10-FOR-LLM-APPLICATIONS-2026"
+    },
+    {
+      "name": "OWASP/Top-10-for-Personal-Agents",
+      "kind": "repository",
+      "url": "https://github.com/OWASP/Top-10-for-Personal-Agents",
+      "status": "verified",
+      "github": {
+        "full_name": "OWASP/Top-10-for-Personal-Agents",
+        "stars": 20,
+        "archived": false,
+        "pushed_at": "2026-12-22",
+        "license": "Apache-2.0"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/OWASP/Top-10-for-Personal-Agents"
+        }
+      ],
+      "id": "FCAT-OWASP-TOP-10-FOR-PERSONAL-AGENTS"
+    },
+    {
+      "name": "OWASP/www-project-agentic-skills-top-10",
+      "kind": "repository",
+      "url": "https://github.com/OWASP/www-project-agentic-skills-top-10",
+      "status": "verified",
+      "github": {
+        "full_name": "OWASP/www-project-agentic-skills-top-10",
+        "stars": 549,
+        "archived": false,
+        "pushed_at": "2026-12-12",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/OWASP/www-project-agentic-skills-top-10"
+        }
+      ],
+      "id": "FCAT-OWASP-WWW-PROJECT-AGENTIC-SKILLS-TOP-10"
+    },
+    {
+      "name": "OWASP/www-project-mcp-top-10",
+      "kind": "repository",
+      "url": "https://github.com/OWASP/www-project-mcp-top-10",
+      "status": "verified",
+      "github": {
+        "full_name": "OWASP/www-project-mcp-top-10",
+        "stars": 157,
+        "archived": false,
+        "pushed_at": "2026-07-29",
+        "license": "NOASSERTION"
+      },
+      "verification": {
+        "date": "2026-12-23",
+        "method": "github-search",
+        "result": "found"
+      },
+      "category": "taxonomy-standards",
+      "role": "framework",
+      "listed_as": [
+        {
+          "doc": "FONTES-COMP",
+          "url": "github.com/OWASP/www-project-mcp-top-10"
+        }
+      ],
+      "id": "FCAT-OWASP-WWW-PROJECT-MCP-TOP-10"
+    }
+  ]
+}

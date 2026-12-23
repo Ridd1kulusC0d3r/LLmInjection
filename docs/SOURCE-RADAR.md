@@ -11,6 +11,10 @@ data/radar-feeds.json ──► scripts/source_radar.py ──► data/radar.jso
   13 parked feeds           tags · score · discovery      reports/intake/radar-latest.md
 ```
 
+Leads with 45+ points then go through three agents (collector, CTI evaluator, explainer) that decide which are fit to
+publish and explain them with techniques, detections, related cases and a graph: [RADAR-AGENTS.md](RADAR-AGENTS.md).
+The sources they consult are in the [consultation catalog](FEED-CATALOG.md).
+
 ## What it collects
 
 | Kind | Feeds | Gate |

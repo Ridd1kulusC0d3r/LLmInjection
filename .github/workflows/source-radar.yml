@@ -46,6 +46,9 @@ jobs:
           echo "new_count=$(python -c 'import json; print(json.load(open("dist/radar-summary.json"))["new_count"])')" >> "$GITHUB_OUTPUT"
           echo "failure_count=$(python -c 'import json; print(json.load(open("dist/radar-summary.json"))["failure_count"])')" >> "$GITHUB_OUTPUT"
           cat reports/intake/radar-latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Collector, CTI evaluator and explainer
+        if: steps.radar.outputs.new_count != '0'
+        run: python scripts/radar_pipeline.py
       - uses: actions/upload-artifact@v7
         with:
           name: source-radar
@@ -58,8 +61,8 @@ jobs:
         run: |
           git config user.name "llminjection-intel-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/radar.json reports/intake/radar-latest.md
-          git commit -m "chore: refresh source radar leads"
+          git add data/radar.json reports/intake/radar-latest.md data/radar-pipeline.json reports/radar/explained docs/FEED-CATALOG.md
+          git commit -m "chore: refresh source radar leads and explanations"
           git push --force origin automation/source-radar
       - name: Create or update review PR
         if: steps.radar.outputs.new_count != '0'
@@ -75,7 +78,8 @@ jobs:
             echo "Fresh leads and not-yet-registered sources collected from data/radar-feeds.json. Review only:"
             echo "- leads are not incidents, campaigns, actors or vulnerabilities;"
             echo "- a discovered source enters data/sources.json only after grading (docs/SOURCE-GRADING.md);"
-            echo "- merging this PR publishes the leads on the site's Radar page and in radar.xml, labelled as unvalidated."
+            echo "- merging this PR publishes the leads on the site's Radar page and in radar.xml, labelled as unvalidated;"
+            echo "- approved leads also get an explanation and a graph (reports/radar/explained/, static/radar-explained.html); review them as leads too."
             echo
             sed -n '1,60p' reports/intake/radar-latest.md
           } > "$BODY_FILE"
