@@ -2,6 +2,10 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-23 — MAL-2026-2144 reviewed
+
+- The OSV API shows one malicious-package record, `MAL-2026-2144` (alias `PYSEC-2026-2`), covering litellm 1.82.7, 1.82.8 and 1.107.0: published 2026-03-24 for the March releases and extended to 1.107.0 (modified 2026-10-29). The identifier stays on both `VULN-LITELLM-MALWARE-2026` and `VULN-LITELLM-MALWARE-1-107-0`; both now also carry `PYSEC-2026-2`. The review note in the 1.107.0 record and in `docs/PANORAMA-2026-CONFLICTS.md` is replaced by this finding.
+
 ## 2026-12-22 — "Panorama de ameaças em IA 2026" memo: every cited URL ingested or queued, plus five follow-up leads
 
 - **Read in the original and promoted**: 254 new sources, 61 vulnerabilities, 34 incidents, 11 campaigns, 14 actors, 5 frameworks, 144 relationships (`REL-1119` to `REL-1262`) and 22 new landscape metrics. Highlights: Copilot/coding-agent chains (ShareLeak, SearchLeak, CoSnitch, BodySnatcher, Cursor, GhostApproval, EscapeRoute, Clinejection; no-CVE chains such as Reprompt, ForcedLeak, ShadowLeak, CamoLeak and IDEsaster as research incidents), the OX MCP STDIO family split per product, Langflow/n8n/Ollama/vLLM/Triton/ShadowMQ/Chainlit CVEs, KEV dates checked against the CISA JSON catalog (Kestra CVE-2026-49869 new; 14 AI-platform KEV entries), LiteLLM October release compromise, nullifAI, model namespace reuse, the distillation campaigns (GTG-140xx/340xx) and AA26-251A, MITRE C0062 on GTG-1002 with its caveats, annual reports (DBIR, M-Trends, MDDR, NCSC, ENISA, IOCTA, IC3), MCP exposure counts, PL 2.338/2023 (urgency vote 298–154–2 from Câmara open data).

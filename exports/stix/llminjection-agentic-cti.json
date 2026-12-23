@@ -36581,12 +36581,12 @@
       "spec_version": "2.1",
       "id": "x-llminjection-source--c13f4d5d-da7c-5161-aba4-d5f0f8f891fb",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "OSV MAL-2026-2144: malicious code in litellm (PyPI)",
+      "name": "OSV MAL-2026-2144: malicious code in litellm (PyPI), versions 1.82.7, 1.82.8 and 1.107.0",
       "x_llminjection_id": "SRC-OSV-MAL-2026-2144",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
@@ -48128,7 +48128,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "All seven wheels of litellm 1.107.0 on PyPI (live on 2026-10-21 from 11:39 UTC until removal at about 13:23 UTC) and the v1.107.0, latest, main-latest and main-stable container tags (about 11:46 to 14:20 UTC) carried a compiled credential stealer and a remote-code loader that are not in the upstream source tag; startup files installed at the site-packages root run the payload at every Python interpreter start, without importing litellm. The stealer targets cloud, Kubernetes, CI, registry and SSH secrets and AI developer tool configurations. The maintainers say to pin 1.106.2 and treat any host that installed 1.107.0 as compromised; the enterprise private registry was not affected. This is a separate event from the March 2026 releases 1.82.7 and 1.82.8 (VULN-LITELLM-MALWARE-2026). The OSV record's identifier MAL-2026-2144 is also listed on VULN-LITELLM-MALWARE-2026 in this repository; the OSV record read on 2026-12-22 describes 1.107.0, so the lead should check which record the identifier belongs to.",
+      "description": "All seven wheels of litellm 1.107.0 on PyPI (live on 2026-10-21 from 11:39 UTC until removal at about 13:23 UTC) and the v1.107.0, latest, main-latest and main-stable container tags (about 11:46 to 14:20 UTC) carried a compiled credential stealer and a remote-code loader that are not in the upstream source tag; startup files installed at the site-packages root run the payload at every Python interpreter start, without importing litellm. The stealer targets cloud, Kubernetes, CI, registry and SSH secrets and AI developer tool configurations. The maintainers say to pin 1.106.2 and treat any host that installed 1.107.0 as compromised; the enterprise private registry was not affected. This is a separate event from the March 2026 releases 1.82.7 and 1.82.8 (VULN-LITELLM-MALWARE-2026). OSV keeps one malicious-package record, MAL-2026-2144 (alias PYSEC-2026-2), for both events: published 2026-03-24 for 1.82.7 and 1.82.8 and extended to 1.107.0 (last modified 2026-10-29), so the identifier is correctly listed on both records.",
       "confidence": 85,
       "external_references": [
         {
@@ -112067,12 +112067,12 @@
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-22",
+      "name": "LLMInjection AI-threat dataset, 2026-12-23",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -112082,7 +112082,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-22T00:00:00.000Z",
+      "published": "2026-12-23T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",

@@ -1131,7 +1131,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 
 | Record | Identifiers | Kind | Severity | Published |
 |---|---|---|---|---|
-| Malicious LiteLLM PyPI releases 1.82.7 and 1.82.8 | `GHSA-92x9-889m-jgmw`<br>`MAL-2026-2144` | malicious-package | malware | 2026-07-21 |
+| Malicious LiteLLM PyPI releases 1.82.7 and 1.82.8 | `GHSA-92x9-889m-jgmw`<br>`MAL-2026-2144`<br>`PYSEC-2026-2` | malicious-package | malware | 2026-07-21 |
 | LiteLLM MCP OAuth2 Passthrough Authentication Bypass | `CVE-2026-59822`<br>`GHSA-7488-6r32-c95q` | authentication-bypass | high | 2026-06-30 |
 | LiteLLM MCP Proxy Improper Authentication | `CVE-2026-12773`<br>`GHSA-4jcj-7x88-m979` | improper-authentication | moderate | 2026-06-21 |
 | LiteLLM Custom Code Guardrails Production Safety-Check Bypass | `CVE-2026-59821`<br>`GHSA-72m8-9m7m-h278` | guardrail-code-execution | low | 2026-06-30 |
@@ -1406,7 +1406,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | OpenClaw Control UI trusts gatewayUrl from the query string and sends… | `CVE-2026-25253`<br>`GHSA-g8p2-7wf7-98mq` | credential-exposure | high | 2026-02-01 |
 | Kestra OSS AuthenticationFilter suffix match bypasses Basic Auth… | `CVE-2026-49869`<br>`GHSA-5vc5-wxxq-3fjx` | authentication-bypass | critical | 2026-06-26 |
 | PyTorch torch.load with weights_only=True still allows remote code… | `CVE-2025-32434`<br>`GHSA-53q9-r3pm-6pq6` | deserialization | critical | 2025-04-18 |
-| Malicious LiteLLM PyPI and container release 1.107.0 | `MAL-2026-2144` | malicious-package | malware | 2026-10-21 |
+| Malicious LiteLLM PyPI and container release 1.107.0 | `MAL-2026-2144`<br>`PYSEC-2026-2` | malicious-package | malware | 2026-10-21 |
 
 <!-- gen:vulnerabilities:end -->
 

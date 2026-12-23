@@ -8,7 +8,7 @@ tlp: CLEAR
 
 # Ameaças a sistemas de IA: briefing executivo
 
-**2026-12 · TLP:CLEAR · Para conselho e diretoria.** LLMI-BE-2026-12. Base: relatório LLMI-RI-2026-11-20 v4.0, corte 2026-12-21; dados de `data/stats.json` em 2026-12-22.
+**2026-12 · TLP:CLEAR · Para conselho e diretoria.** LLMI-BE-2026-12. Base: relatório LLMI-RI-2026-11-20 v4.0, corte 2026-12-21; dados de `data/stats.json` em 2026-12-23.
 
 ## 1. BLUF
 
