@@ -10,13 +10,13 @@
     "note": "Reporting cadence from public sources, not telemetry; a gap can mean no reporting."
   },
   "summary": {
-    "entities": 184,
-    "active": 15,
+    "entities": 185,
+    "active": 16,
     "due": 12,
     "insufficient": 141,
     "overdue": 13,
     "quiet": 3,
-    "recent_bursts": 11
+    "recent_bursts": 12
   },
   "entities": [
     {
@@ -384,6 +384,31 @@
       "bursts": [],
       "recent_burst": false,
       "days_past_window": 0
+    },
+    {
+      "entity": "ACTOR-CL-CRI-1331",
+      "name": "CL-CRI-1331",
+      "kind": "actor",
+      "observations": 3,
+      "approximate_observations": 1,
+      "episodes": [
+        "2026-12-15"
+      ],
+      "intervals_days": [],
+      "median_gap_days": null,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "days_since_last": 2,
+      "expected_next": null,
+      "status": "insufficient",
+      "bursts": [
+        {
+          "start": "2026-12-15",
+          "end": "2026-12-15",
+          "observations": 3
+        }
+      ],
+      "recent_burst": true
     },
     {
       "entity": "ACTOR-CORAL-SLEET",
@@ -2088,26 +2113,36 @@
       "entity": "ACTOR-VAPOR-PANDA",
       "name": "VAPOR PANDA",
       "kind": "actor",
-      "observations": 4,
+      "observations": 5,
       "approximate_observations": 2,
       "episodes": [
-        "2026-10-15"
+        "2026-10-15",
+        "2026-11-15",
+        "2026-12-10"
       ],
-      "intervals_days": [],
-      "median_gap_days": null,
+      "intervals_days": [
+        17,
+        25
+      ],
+      "median_gap_days": 21.0,
       "first_seen": "2026-10-15",
-      "last_seen": "2026-10-29",
-      "days_since_last": 49,
-      "expected_next": null,
-      "status": "insufficient",
+      "last_seen": "2026-12-10",
+      "days_since_last": 7,
+      "expected_next": {
+        "from": "2026-12-29",
+        "to": "2027-01-02",
+        "basis": "interquartile"
+      },
+      "status": "active",
       "bursts": [
         {
           "start": "2026-10-15",
           "end": "2026-10-29",
-          "observations": 4
+          "observations": 3
         }
       ],
-      "recent_burst": true
+      "recent_burst": true,
+      "days_past_window": 0
     },
     {
       "entity": "ACTOR-XANTHOROX",
@@ -2305,8 +2340,8 @@
       "entity": "TOOL-ARTEX",
       "name": "ARTEX",
       "kind": "tool",
-      "observations": 130,
-      "approximate_observations": 54,
+      "observations": 137,
+      "approximate_observations": 56,
       "episodes": [
         "2026-07-15",
         "2026-08-15",
@@ -2342,7 +2377,7 @@
         {
           "start": "2026-10-08",
           "end": "2026-12-17",
-          "observations": 122
+          "observations": 129
         }
       ],
       "recent_burst": true,

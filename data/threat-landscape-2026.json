@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AI / LLM Threat Landscape 2026",
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "scope": "Cyber threat intelligence focused on AI, LLM, GenAI and agentic systems",
     "methodology": "Evidence-first synthesis using primary vendor, standards-body and research sources. Metrics retain their original population/time window and are not generalized beyond it."
   },
@@ -872,6 +872,78 @@
         "source_id": "SRC-CISA-KEV-CATALOG"
       },
       "caveat": "Counted by this repository from the JSON feed: Langflow 6, LiteLLM 4, n8n 1, MLflow 1, Ray 1, F5 AI Guardrails 1. Adjacent but not counted: Starlette CVE-2026-48710, Kestra CVE-2026-49869, Marimo CVE-2026-39987. host0.ai's 13 (catalog 2026.11.18) matches before the F5 entry of 2026-12-09. No copilot, coding agent or MCP server product is listed."
+    },
+    {
+      "id": "METRIC-CS-VAPOR-PANDA-ARTEX-TARGETS",
+      "metric_kind": "incident-count",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Organisations targeted by VAPOR PANDA with ARTEX",
+      "value": 290,
+      "unit": "organisations (approximate; almost 60 countries and territories)",
+      "timeframe": "2026-10-17 to 2026-12-10",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+        "source_id": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12"
+      },
+      "caveat": "Targets, not victims: the October report confirmed post-exploitation at nine organisations; the update reports further compromises without a count."
+    },
+    {
+      "id": "METRIC-CS-VAPOR-PANDA-LLM-CALLS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "LLM calls made by VAPOR PANDA's ARTEX instances",
+      "value": 357953,
+      "unit": "LLM calls (at least; across 9,068 agent sessions)",
+      "timeframe": "VAPOR PANDA ARTEX campaign to 2026-12-10",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+        "source_id": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12"
+      },
+      "caveat": "From transcripts CrowdStrike recovered; a floor, not a full count."
+    },
+    {
+      "id": "METRIC-CS-VAPOR-PANDA-MODEL-COST",
+      "metric_kind": "estimate",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Estimated model cost of nine days of ARTEX transcripts on one VAPOR PANDA host",
+      "value": 2800,
+      "unit": "USD (upper end of a 1,400–2,800 estimate)",
+      "timeframe": "Nine days of transcripts from one ARTEX host (2026)",
+      "confidence": "low",
+      "source": {
+        "publisher": "CrowdStrike",
+        "grade": "A",
+        "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+        "source_id": "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12"
+      },
+      "caveat": "About 29 billion input tokens priced at public DeepSeek rates; CrowdStrike says the true total was likely higher. One host only."
+    },
+    {
+      "id": "METRIC-JFROG-LEADERBOARDCOUP-SKILLS",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Malicious agent skills found in the LeaderboardCoup campaign on skills.sh",
+      "value": 10025,
+      "unit": "skills (3,778 on static hosts plus 6,247 in GitHub '-kit' repositories)",
+      "timeframe": "2026-12-21 to 2026-12-22",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "JFrog Security Research",
+        "grade": "A",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "source_id": "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+      },
+      "caveat": "Sum computed here from JFrog's two counts; JFrog headlines '8,000+' and calls 3,778 a floor. Dropper confirmed in 4,628 of the GitHub skills and in six analysed static-host samples. Skills, not victims; install counts look artificial."
     }
   ],
   "domains": [

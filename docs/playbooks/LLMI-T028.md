@@ -93,7 +93,7 @@ What the repository links to it:
 - 2025 · [UNC4899 Gemini-assisted exploit research and tooling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC4899-GEMINI-EXPLOIT-RESEARCH) (campaign, moderate)
 - 2025-11 · [COINBAIT phishing kit built with Lovable AI](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC5356-COINBAIT) (campaign, moderate)
 - 2025 · [UNC795 Gemini use across the attack lifecycle](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC795-GEMINI-INTRUSION-TOOLING) (campaign, moderate)
-- 2026-10 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, moderate)
+- 2026-11 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, moderate)
 - 2025-12 · [Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WATER-SACI-SORVEPOTEL-2025-12) (campaign, moderate)
 - 2025 · [Carding store maintained with Claude Code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-AI-CARDING-STORE) (fraud, moderate)
 - 2026 · [CANFAIL and LONGSTREAM: LLM-generated decoy code in Russia-nexus malware against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CANFAIL-LONGSTREAM-LLM-DECOY-CODE) (malware, moderate)

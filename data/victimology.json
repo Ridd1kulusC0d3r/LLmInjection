@@ -47,10 +47,10 @@
       "VE"
     ],
     "counts": {
-      "entries": 357,
+      "entries": 361,
       "with_sector_and_region": 5,
-      "sector_not_stated": 351,
-      "region_not_stated": 254,
+      "sector_not_stated": 355,
+      "region_not_stated": 257,
       "latam": 35,
       "brazil": 21
     }
@@ -464,11 +464,12 @@
     {
       "sector": "não informado",
       "region": "EUROPE",
-      "count": 4,
+      "count": 5,
       "records": [
         "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
         "CAMPAIGN-BURKE-INSTITUTE-FAKE-THINK-TANK-2026",
         "CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026",
+        "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
         "DM-TOOL-ARTEX"
       ]
     },
@@ -848,7 +849,7 @@
     {
       "sector": "não informado",
       "region": "não informado",
-      "count": 253,
+      "count": 256,
       "records": [
         "CAMPAIGN-GTG1002-AI-ESPIONAGE",
         "CAMPAIGN-APT28-PROMPTSTEAL",
@@ -968,6 +969,7 @@
         "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
         "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
         "CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023",
+        "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
         "INCIDENT-CLOSEDQUORUM",
         "INCIDENT-VOIDLINK",
         "INCIDENT-MASTRA-STARDUST",
@@ -1102,7 +1104,9 @@
         "INCIDENT-ANTHROPIC-DISTILLATION-PRC-LABS-2026",
         "INCIDENT-UNIT42-WEB-IDPI-IN-THE-WILD-2026-03",
         "INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12",
-        "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06"
+        "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06",
+        "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+        "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08"
       ]
     },
     {
@@ -4830,6 +4834,26 @@
       "kind": "campaign",
       "name": "Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)",
       "date": "2023",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+      "record": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+      "kind": "campaign",
+      "name": "LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer",
+      "date": "2026-12",
       "confidence": "moderate",
       "evidence_status": "observed",
       "sectors": [],
@@ -8821,6 +8845,68 @@
         {
           "sector": "não informado",
           "region": "GB"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+      "record": "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
+      "kind": "incident",
+      "name": "Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP",
+      "date": "2026-12",
+      "confidence": "low",
+      "evidence_status": "assessed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+      "record": "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+      "kind": "incident",
+      "name": "ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users",
+      "date": "2026-10",
+      "confidence": "low",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "EUROPE"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "EUROPE"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08",
+      "record": "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08",
+      "kind": "incident",
+      "name": "UNC6395 steals data from Salesforce instances with OAuth tokens of the Salesloft Drift AI chat agent integration",
+      "date": "2025-08",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
         }
       ]
     },

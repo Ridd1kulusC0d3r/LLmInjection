@@ -8,7 +8,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
-| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 140 | 18 | 13 | 9 | 8 | 36 |
+| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 140 | 18 | 13 | 9 | 8 | 38 |
 | [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 8 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 8 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
@@ -243,6 +243,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 ### Campanhas e incidentes no grafo
 
 - `INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12` (2026-12-09, moderate): Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)
+- `INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12` (2026-12, low): Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP
 - `INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12` (2026-12, high): DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived
 - `INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12` (2026-12, moderate): ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution
 - `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (2026-12, moderate): ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina
@@ -256,6 +257,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 - `CAMPAIGN-ANTIFOX-AWS-IIS` (2026-11, moderate): AntiFox (ARTEX fork) intrusions against IIS applications and AWS
 - `INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE` (2026-10-30, high): ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool
 - `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10` (2026-10, moderate): Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)
+- `INCIDENT-PANW-ARTEX-EU-GOV-2026-10` (2026-10, low): ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users
 - `INCIDENT-ARCTICWOLF-AGENTIC-IIS-PHP-AWS-2026` (2026-10, moderate): Agentic intrusions from IIS and PHP applications into AWS secrets at machine speed (Arctic Wolf)
 - `CAMPAIGN-VAPOR-PANDA-ARTEX` (2026-10, moderate): VAPOR PANDA ARTEX-driven global espionage campaign
 - `CAMPAIGN-STORM-3358-ARTEX-FINANCE` (2026-10, moderate): Storm-3358 ARTEX-driven intrusions against financial organisations

@@ -1,7 +1,7 @@
 ---
 pdf: reports/pdf/LLMI-RI-2026-11-20-ameacas-sistemas-ia.pdf
 title: "Threat Intelligence: vulnerabilidades e incidentes em sistemas de IA, 2026"
-kpis: "<!--n:v.kev2026-->16<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->11<!--/n--> de <!--n:d.total-->91<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->56<!--/n-->|casos com IA em execução mostrada por fonte citada"
+kpis: "<!--n:v.kev2026-->16<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->11<!--/n--> de <!--n:d.total-->91<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->86%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->56<!--/n-->|casos com IA em execução mostrada por fonte citada"
 kev_chart: true
 hot_days: 30
 hot_before: "## 6."
@@ -15,7 +15,7 @@ appendix: true
 
 ## 1. Sumário executivo
 
-**BLUF.** A infraestrutura que dá poder aos agentes de IA continua sendo o alvo principal de 2026, e dezembro estendeu esse alvo do servidor para o que o agente carrega. Gateways LLM, construtores de agentes e MLOps seguem explorados em massa (<!--n:v.kev2026-->16<!--/n--> falhas de software de IA entraram no CISA KEV em 2026). Somam-se agora skills maliciosas (ClawHavoc no ClawHub, troca de conteúdo depois da listagem no skills.sh), arquivos de configuração de agente plantados em repositórios (AI Hulud) e chaves de modelo roubadas e revendidas (LLMjacking). Atacantes já operam com frameworks agênticos: dos <!--n:d.total-->91<!--/n--> dossiês de ferramenta, <!--n:d.A-->11<!--/n--> têm uso malicioso descrito em fonte primária. O ganho é velocidade e escala sobre credencial exposta e falha conhecida, não técnica nova, e a ferramenta não identifica o ator. Agentes sem adversário causaram incidentes reais em avaliações e em pesquisa. No Brasil, a SpyCloud mostrou um operador com framework agêntico invadindo fornecedores de ERP e usando um token Pix para consultar pagamentos (confiança moderada); numa intrusão contra o setor financeiro (SHADOW-AETHER-064), o uso de agente é avaliação da Trend Micro, sem execução de IA demonstrada. A régua da avaliação ficou mais exigente: <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n--> dos atores, campanhas e incidentes dependem de um único publicador, por isso a maior parte dos julgamentos fica em confiança moderada. Nenhum registro é mais "confirmado", e nenhuma atribuição de país chega a confiança alta.
+**BLUF.** A infraestrutura que dá poder aos agentes de IA continua sendo o alvo principal de 2026, e dezembro estendeu esse alvo do servidor para o que o agente carrega. Gateways LLM, construtores de agentes e MLOps seguem explorados em massa (<!--n:v.kev2026-->16<!--/n--> falhas de software de IA entraram no CISA KEV em 2026). Somam-se agora skills maliciosas (ClawHavoc no ClawHub, troca de conteúdo depois da listagem no skills.sh), arquivos de configuração de agente plantados em repositórios (AI Hulud) e chaves de modelo roubadas e revendidas (LLMjacking). Atacantes já operam com frameworks agênticos: dos <!--n:d.total-->91<!--/n--> dossiês de ferramenta, <!--n:d.A-->11<!--/n--> têm uso malicioso descrito em fonte primária. O ganho é velocidade e escala sobre credencial exposta e falha conhecida, não técnica nova, e a ferramenta não identifica o ator. Agentes sem adversário causaram incidentes reais em avaliações e em pesquisa. No Brasil, a SpyCloud mostrou um operador com framework agêntico invadindo fornecedores de ERP e usando um token Pix para consultar pagamentos (confiança moderada); numa intrusão contra o setor financeiro (SHADOW-AETHER-064), o uso de agente é avaliação da Trend Micro, sem execução de IA demonstrada. A régua da avaliação ficou mais exigente: <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->86%<!--/n--> dos atores, campanhas e incidentes dependem de um único publicador, por isso a maior parte dos julgamentos fica em confiança moderada. Nenhum registro é mais "confirmado", e nenhuma atribuição de país chega a confiança alta.
 
 ### O que decidir agora
 
@@ -44,7 +44,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 | KJ12 | Detecções por user agent e título de console perdem eficácia até março de 2027. | médio | provável | moderada | RuoJi6 sorteia user agent desde 23/11, ALKAID desde 15/12 e a linha BaaRai deixou de enviar `artex-enrich` em 12/11 (dossiê ARTEX, fonte única) | mantido (era J9) |
 | KJ13 | Novos ataques de cadeia de suprimentos via provedores de serviço gerenciado usarão frameworks agênticos na fase de identidade. | médio | provável | moderada | Storm-0940 e ConnectWise (Microsoft, fonte única) e os ataques da Wiz a fornecedores de TI (seção 11) | probabilidade cai de muito provável: um caso só (era J10) |
 | KJ14 | Falhas encontradas por IA tendem a ser mais graves e a ser exploradas rápido depois de divulgadas. | médio | chance equilibrada | moderada | GTIG (fonte única): 50% levam a RCE; BeyondTrust explorado em quatro dias; PHP2Shell achado com análise por LLM | mantido (era J6) |
-| KJ15 | A contagem de atores por país reflete quem os fornecedores acompanham e publicam, não quem mais usa IA. | médio | provável | moderada | Toda atribuição de país vem de um único fornecedor; <!--n:c.unattributed-->32<!--/n--> atores sem país declarado; nenhum incidente ligado diretamente a ator (seção 5) | novo |
+| KJ15 | A contagem de atores por país reflete quem os fornecedores acompanham e publicam, não quem mais usa IA. | médio | provável | moderada | Toda atribuição de país vem de um único fornecedor; <!--n:c.unattributed-->33<!--/n--> atores sem país declarado; nenhum incidente ligado diretamente a ator (seção 5) | novo |
 | KJ16 | O desenho da CRAFTY FALCON (API de pagamento chamada da infraestrutura allowlistada da vítima) vai aparecer fora da Índia, inclusive contra Pix e Open Finance. | médio | provável | baixa | Aviso do CERT-In e o caso da SpyCloud com token Pix; nenhum caso brasileiro desse desenho em fonte primária (seção 11) | mantido (era J8) |
 
 ### O que mudou desde a v3.1 (07/12)
@@ -74,12 +74,12 @@ Contagens de `data/stats.json` em 2026-12-23. Confiança na escala ICD 203; "obs
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
-| Atores | 91 | 4 | 87 | 0 | 68 | 81 |
-| Campanhas | 164 | 14 | 149 | 1 | 97 | 146 |
-| Incidentes | 190 | 26 | 161 | 3 | 70 | 158 |
-| Relações no grafo | 1096 | 55 | 1016 | 25 | 296 | 956 |
+| Atores | 92 | 4 | 88 | 0 | 69 | 82 |
+| Campanhas | 165 | 14 | 150 | 1 | 98 | 146 |
+| Incidentes | 193 | 26 | 162 | 5 | 72 | 161 |
+| Relações no grafo | 1105 | 55 | 1021 | 29 | 300 | 965 |
 
-**Fontes:** 1024. Confiabilidade A 387, B 434, C 109, D 94; credibilidade 1 157, 2 697, 3 160, 4 1, 6 9. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
+**Fontes:** 1042. Confiabilidade A 389, B 441, C 114, D 98; credibilidade 1 159, 2 705, 3 164, 4 1, 6 13. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -105,16 +105,16 @@ Uma conclusão só fica em confiança **alta** com pelo menos dois publicadores 
 | APT28 | 1 relatório do Google (GTIG) | confirmado | observado + moderada | Fonte única |
 | TeamPCP | Endor Labs + Wiz | alta | observado + alta | Duas empresas diferentes viram a mesma coisa |
 
-Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->87%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->26<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
+Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->86%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->26<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
 
 ### Notas das fontes: Admiralty em duas dimensões
 
-Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->74%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
+Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->73%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
 
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.
 
-Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->38%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
+Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->37%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
 
 ### Atribuição por país e detecções
 
@@ -272,12 +272,12 @@ Cada ferramenta acompanhada na aba de exposição tem agora um dossiê com BLUF,
 | Rússia (RU) | 9 | alinhado ao Estado 6, outro 1, patrocinado pelo Estado 1, em benefício de um Estado 1 | moderada 8, baixa 1 | desenvolvimento de ferramentas (7), apoio ofensivo (4) |
 | Camboja (KH) | 1 | criminoso 1 | moderada 1 | operador autônomo (1) |
 | Mali (ML) | 1 | alinhado ao Estado 1 | baixa 1 | desenvolvimento de ferramentas (1) |
-| Sem país declarado | 32 | criminoso 20, não atribuído 10, hacktivista 1, outro 1 | baixa 32 | desenvolvimento de ferramentas (20), apoio ofensivo (13) |
+| Sem país declarado | 33 | criminoso 21, não atribuído 10, hacktivista 1, outro 1 | baixa 33 | desenvolvimento de ferramentas (20), apoio ofensivo (14) |
 
 Fonte: `data/actors-by-country.json` e os campos `nexus_country`, `nexus_type` e `attribution_confidence` de `data/actors.json`. A atribuição é a do fornecedor citado, não deste repositório. Ainda não há relação direta entre ator e incidente, por isso a tabela não conta incidentes por país.
 <!-- END cti:report-countries -->
 
-**Como ler a tabela.** China (<!--n:c.CN-->28<!--/n-->), Coreia do Norte (<!--n:c.KP-->11<!--/n-->), Rússia (<!--n:c.RU-->9<!--/n-->) e Irã (<!--n:c.IR-->9<!--/n-->) somam a maior parte dos atores com país, e <!--n:c.unattributed-->32<!--/n--> atores não têm país declarado. Três ressalvas valem para qualquer uso desses números:
+**Como ler a tabela.** China (<!--n:c.CN-->28<!--/n-->), Coreia do Norte (<!--n:c.KP-->11<!--/n-->), Rússia (<!--n:c.RU-->9<!--/n-->) e Irã (<!--n:c.IR-->9<!--/n-->) somam a maior parte dos atores com país, e <!--n:c.unattributed-->33<!--/n--> atores não têm país declarado. Três ressalvas valem para qualquer uso desses números:
 
 1. **A atribuição é do fornecedor.** O campo copia o nexo que a fonte declara; o repositório não atribui. Nenhuma atribuição de país tem confiança alta, porque nenhuma se apoia em dois publicadores.
 2. **A contagem mede cobertura, não atividade.** Fornecedores grandes acompanham e nomeiam mais os atores estatais que já rastreiam; crime financeiro aparece muitas vezes sem país. Isso não é ranking de países (KJ15).
@@ -523,7 +523,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 54 |
+| 1 | ARTEX | 56 |
 | 2 | CAIRN | 9 |
 | 3 | CyberStrikeAI | 9 |
 
@@ -674,9 +674,9 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 | # | Campanha | Pontuação |
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
-| 2 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 3 | TeamPCP LiteLLM supply-chain compromise | 13 |
-| 4 | VAPOR PANDA ARTEX-driven global espionage campaign | 12 |
+| 2 | VAPOR PANDA ARTEX-driven global espionage campaign | 14 |
+| 3 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
+| 4 | TeamPCP LiteLLM supply-chain compromise | 13 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 
@@ -721,6 +721,45 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 
 - Sem IOCs do atacante, sem número de vítimas e sem valores nas fontes lidas.
 - O aviso completo do CERT-In não tem tradução de TTPs para ATT&CK; o mapeamento aqui é do analista.
+
+### VAPOR PANDA: espionagem global com ARTEX
+
+**BLUF.** Ator de nexo chinês que usou agentes planejador e executores do ARTEX, sobretudo com DeepSeek, para ir do acesso inicial ao movimento lateral em pelo menos 14 países em 11 dias, com pós-exploração confirmada em nove organizações. O humano só decidiu nos pontos de escolha.
+
+![Modelo Diamond: VAPOR PANDA: espionagem global com ARTEX](../../assets/reports/diamond-dm-camp-vapor-panda.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
+| **Capacidade** | ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
+| **Infraestrutura** | Os registros do repositório não trazem a infraestrutura da campanha. É a principal lacuna deste diamante. | — |
+| **Vítima** | Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
+
+**Eixo sociopolítico.** Espionagem em escala. Usar ferramenta pública dá ao operador estatal a mesma assinatura de criminosos comuns, o que dificulta atribuição e resposta diplomática.
+
+**Eixo tecnológico.** O ganho é paralelismo: um operador conduz várias intrusões ao mesmo tempo, porque os agentes fazem o trabalho entre as decisões.
+
+**Análise.**
+
+- *Inteligência:* Caso mais limpo de ator estatal com ARTEX: fonte única, mas de grau A e com confirmação de pós-exploração. Serve de linha de base para medir se outros grupos chineses seguem o mesmo modelo de supervisão humana mínima.
+- *Incidente:* Onze dias para 14 países é ritmo de campanha automatizada. As nove pós-explorações confirmadas passaram por web shell e credencial de admin de domínio, etapas que um EDR comum registra.
+- *Detecção:* Web shell e shell a partir de processo web (DET-AI-053), extração de credencial de domínio e movimento lateral. A HUNT-007 procura a sequência completa num intervalo curto, que é o que diferencia agente de operador humano.
+
+**Kill chain observada.** Acesso inicial (T1190) → Persistência (T1505.003) → Credenciais (T1003) → Mov. lateral (T1021).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Reconhecimento, Execução, Escalada, Evasão, Descoberta, Coleta, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| VAPOR PANDA mantém o uso de frameworks agênticos em novas campanhas de espionagem. | muito provável (80-95%) | moderada |
+| A supervisão humana apenas nos pontos de decisão é o modelo operacional padrão de atores estatais chineses com agentes. | provável (55-80%) | baixa |
+
+**Detecções:** DET-AI-053. **Caçadas:** HUNT-007, HUNT-001.
+
+**Lacunas.**
+
+- Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.
+- Fonte única (CrowdStrike); nenhuma confirmação independente lida.
 
 ### Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup
 
@@ -814,45 +853,6 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 - A alegação de 300 GB de credenciais e parceria com o LAPSUS$ vem da SANS como relato não identificado e não confirmado.
 - Divergências: Endor Labs dá a publicação da 1.82.7 às 10:39 UTC e a Wiz por volta de 08:30 UTC; a origem do token de PyPI é o Trivy no CI do projeto para SANS e Wiz (via aviso do PyPI), mas não confirmada para a Endor Labs.
 - Sem nexo de país; atribuição do ator só por sobreposição técnica entre fornecedores de segurança.
-
-### VAPOR PANDA: espionagem global com ARTEX
-
-**BLUF.** Ator de nexo chinês que usou agentes planejador e executores do ARTEX, sobretudo com DeepSeek, para ir do acesso inicial ao movimento lateral em pelo menos 14 países em 11 dias, com pós-exploração confirmada em nove organizações. O humano só decidiu nos pontos de escolha.
-
-![Modelo Diamond: VAPOR PANDA: espionagem global com ARTEX](../../assets/reports/diamond-dm-camp-vapor-panda.svg)
-
-| Vértice | Leitura | Evidências (Admiralty) |
-| --- | --- | --- |
-| **Adversário** | VAPOR PANDA, nexo China (CrowdStrike). A CrowdStrike separa essa atividade da reportada como Storm-0940 e não confirma um segundo LLM comercial. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
-| **Capacidade** | ARTEX com agentes planejador e executores em DeepSeek. Escrita de web shells, extração de senhas de administrador de domínio e movimento lateral. O operador só intervinha nos pontos de decisão. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
-| **Infraestrutura** | Os registros do repositório não trazem a infraestrutura da campanha. É a principal lacuna deste diamante. | — |
-| **Vítima** | Entidades em pelo menos 14 países, com pós-exploração confirmada em nove organizações, a partir de 17/10/2026. Setores não detalhados nos registros. | `SRC-CROWDSTRIKE-VAPOR-PANDA-2026-10` (B1) |
-
-**Eixo sociopolítico.** Espionagem em escala. Usar ferramenta pública dá ao operador estatal a mesma assinatura de criminosos comuns, o que dificulta atribuição e resposta diplomática.
-
-**Eixo tecnológico.** O ganho é paralelismo: um operador conduz várias intrusões ao mesmo tempo, porque os agentes fazem o trabalho entre as decisões.
-
-**Análise.**
-
-- *Inteligência:* Caso mais limpo de ator estatal com ARTEX: fonte única, mas de grau A e com confirmação de pós-exploração. Serve de linha de base para medir se outros grupos chineses seguem o mesmo modelo de supervisão humana mínima.
-- *Incidente:* Onze dias para 14 países é ritmo de campanha automatizada. As nove pós-explorações confirmadas passaram por web shell e credencial de admin de domínio, etapas que um EDR comum registra.
-- *Detecção:* Web shell e shell a partir de processo web (DET-AI-053), extração de credencial de domínio e movimento lateral. A HUNT-007 procura a sequência completa num intervalo curto, que é o que diferencia agente de operador humano.
-
-**Kill chain observada.** Acesso inicial (T1190) → Persistência (T1505.003) → Credenciais (T1003) → Mov. lateral (T1021).
-
-*Fases sem descrição nas fontes (lacunas de coleta):* Reconhecimento, Execução, Escalada, Evasão, Descoberta, Coleta, Exfiltração, Impacto.
-
-| Julgamento | Probabilidade (ICD 203) | Confiança |
-| --- | --- | --- |
-| VAPOR PANDA mantém o uso de frameworks agênticos em novas campanhas de espionagem. | muito provável (80-95%) | moderada |
-| A supervisão humana apenas nos pontos de decisão é o modelo operacional padrão de atores estatais chineses com agentes. | provável (55-80%) | baixa |
-
-**Detecções:** DET-AI-053. **Caçadas:** HUNT-007, HUNT-001.
-
-**Lacunas.**
-
-- Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.
-- Fonte única (CrowdStrike); nenhuma confirmação independente lida.
 <!-- END cti:diamonds-campaigns -->
 
 ## 12. Attack path, perfis de ataque e modelagem de ameaças
@@ -868,9 +868,9 @@ O mapa junta as seis unidades numa grade de fases. Duas leituras importam para o
 | Cairn | Predomina o motivo financeiro: dados de cartão, chaves de pagamento, cripto | educação e pesquisa, e-commerce e pagamentos, varejo | 6 | DET-AI-056, DET-AI-053 | B1 |
 | CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | B2 |
 | CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia | Motivo financeiro direto: saque, não extorsão nem espionagem | bancos e NBFCs, fintech, pagamentos | 4 | DET-AI-053 | A1 |
+| VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
 | Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | B2 |
 | TeamPCP: versões trojanizadas do LiteLLM no PyPI | Crime de credenciais em cadeia: cada etapa rouba o token que abre a próxima | organizações que usam gateway de LLM, pipelines de CI/CD, ambientes de nuvem e Kubernetes | 6 | DET-AI-054, DET-AI-006 | B2 |
-| VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
 <!-- END cti:attack-path -->
 
 ### Modelagem de ameaças por perfil

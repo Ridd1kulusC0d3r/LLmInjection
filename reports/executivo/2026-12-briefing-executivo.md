@@ -14,7 +14,7 @@ tlp: CLEAR
 
 1. A infraestrutura que dá poder aos agentes de IA (gateways LLM, construtores de agentes, MLOps e, desde dezembro, as skills e os arquivos de configuração que o agente carrega) é o alvo principal de 2026: **16 falhas** desse software entraram este ano no catálogo de vulnerabilidades exploradas da CISA (KEV).
 2. Os atacantes usam frameworks agênticos para ganhar velocidade e escala sobre credencial exposta e falha conhecida, não para criar técnica nova, e o dano típico é o roubo de chaves e identidades de IA, depois revendidas.
-3. A base declara seus limites: **87%** dos atores, campanhas e incidentes dependem de um único publicador, por isso **11 dos 16** julgamentos-chave ficam em confiança moderada ou baixa e nenhuma atribuição de país chega a confiança alta.
+3. A base declara seus limites: **86%** dos atores, campanhas e incidentes dependem de um único publicador, por isso **11 dos 16** julgamentos-chave ficam em confiança moderada ou baixa e nenhuma atribuição de país chega a confiança alta.
 
 ## 2. Cinco decisões para agora
 
@@ -36,8 +36,8 @@ A confiança é a do julgamento-chave que o número sustenta, na escala ICD 203.
 | ~36 h | do aviso à exploração do LiteLLM | moderada (provável, KJ8) | Medida de um único fornecedor · base do KJ8 no relatório principal |
 | 11 de 91 | ferramentas ofensivas com uso malicioso descrito em fonte primária (tier A) | alta (muito provável, KJ4) | Dossiês de ferramenta · data/tool-dossiers |
 | 9 | incidentes reais causados por agentes sem adversário, todos com IA em execução mostrada pela fonte | alta (muito provável, KJ6) | Divulgações das partes afetadas · data/case-lanes.json |
-| 87% | dos atores, campanhas e incidentes apoiados em um único publicador | medida da base, não julgamento | data/stats.json (single_publisher) |
-| 0 de 91 | atores com atribuição de país em confiança alta | moderada (provável, KJ15) | data/stats.json (attribution_confidence) |
+| 86% | dos atores, campanhas e incidentes apoiados em um único publicador | medida da base, não julgamento | data/stats.json (single_publisher) |
+| 0 de 92 | atores com atribuição de país em confiança alta | moderada (provável, KJ15) | data/stats.json (attribution_confidence) |
 
 ## 4. Riscos principais
 
@@ -154,7 +154,7 @@ De `data/indicators-warnings.json` (2026-12-21): 44 sinais, 15 observados, 4 par
 
 **Confiança (ICD 203).** Alta, moderada ou baixa: mede a qualidade da base do julgamento, não a probabilidade.
 
-**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1024 fontes, 387 têm confiabilidade A.
+**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1042 fontes, 389 têm confiabilidade A.
 
 **Regra do publicador único.** Confiança alta só com dois publicadores independentes ou justificativa escrita; dois relatórios da mesma empresa contam como um. A divulgação da própria parte afetada é fonte primária.
 
