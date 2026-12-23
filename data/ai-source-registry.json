@@ -453,6 +453,105 @@
       "source_grade": "B",
       "review_required": true,
       "notes": "First-party threat-research index; also monitored as RADAR-GTIG."
+    },
+    {
+      "id": "AISRC-HACKINGINCIDENTS",
+      "name": "AI Hacking Incidents",
+      "category": "incident",
+      "url": "https://hackingincidents.ai/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Per its method page: counts published reports of operations against real targets, not what happened; grades follow the source's own wording (Confirmed needs a primary source; aggregator relays of inferences are Suspected); two graders agreed blind on 248 of 346 (71.7%); makes no attribution of its own; excludes research tools and PoCs with no victim. JSON and CSV export. Discovery only: read each incident's sources."
+    },
+    {
+      "id": "AISRC-MANIFOLD-LEDGER",
+      "name": "Manifold Agent Incident Ledger",
+      "category": "agent",
+      "url": "https://www.manifold.security/incidents/methodology",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "C",
+      "review_required": true,
+      "notes": "Four tests per entry (agent acting through tools, harmful action, not intended by its original operator, publicly documented). Per its methodology: from mid-2025, every count is a lower bound and not a rate; vendors that publish detailed reports on their own models are over-represented; attackers using an agent as designed are generally out of scope. Distinct from AI-enabled attack trackers: do not sum."
+    },
+    {
+      "id": "AISRC-AI-INCIDENT-INDEX",
+      "name": "AI Incident Index",
+      "category": "incident",
+      "url": "https://www.aiincidentindex.com/methodology",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Each record is drafted by an automated system (Raidu Incident Detection) and classified by a second automated check; an editor's name appears only after review. Trackers (OECD AIM, AIID, AIAAIC, AVID) are discovery, not evidence. Broad AI harm index, not a cyber-threat feed; counts are not prevalence."
+    },
+    {
+      "id": "AISRC-MIT-AI-INCIDENT-TRACKER",
+      "name": "MIT AI Incident Tracker",
+      "category": "incident",
+      "url": "https://airisk.mit.edu/ai-incident-tracker",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Derived from the AI Incident Database: AIID reports classified by an LLM pipeline (Arcola AI) against the MIT AI Risk Repository and a CSET-based severity scale. Not an independent source of events; never count it alongside AISRC-AIID."
+    },
+    {
+      "id": "AISRC-AIAAIC",
+      "name": "AIAAIC Repository",
+      "category": "incident",
+      "url": "https://www.aiaaic.org/aiaaic-repository",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "C",
+      "review_required": true,
+      "notes": "Societal, governance and accountability incidents; not a cyber-threat feed. The repository page footer states CC BY-SA 4.0 (share-alike applies to reuse); its terms page requires a Google sign-in and was not read, so the commercial-reuse restriction claimed in a 2026-12-23 inventory memo is unverified. Check terms before any redistribution."
+    },
+    {
+      "id": "AISRC-AIWILLDESTROY-SIGNALS",
+      "name": "AI WILL DESTROY Signals",
+      "category": "agent",
+      "url": "https://aiwilldestroy.com/signals/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Small supplementary tracker (26 incidents, 2026-05-27 to 2026-12-15, plus 64 briefs); tags overlap (an incident can be both cyberattack and rogue agent). CSV and JSON under CC BY 4.0, mirrored on GitHub (ECO-164). Confirm every case in its original report."
+    },
+    {
+      "id": "AISRC-BEACON-INTEL",
+      "name": "Beacon Intel",
+      "category": "supply-chain",
+      "url": "https://intel.beacon.sh/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Indexes nine public registries (Glama, MCP Registry, awesome-mcp-servers, Docker MCP Catalog, Smithery, ClawHub, skills.sh, SkillsMP, GitHub) hourly. Its FAQ says verdicts combine static analysis with a model's judgment, can be wrong, are not a security certification, and a partial-coverage benign verdict is not a clearance. Free JSON API and feeds. Registry names and descriptions are untrusted data."
+    },
+    {
+      "id": "AISRC-SEKOIA-AI-THREAT-WATCH",
+      "name": "Sekoia AI Threat Watch",
+      "category": "incident",
+      "url": "https://ai-threat.watch/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "D",
+      "review_required": true,
+      "notes": "Per its about page: the pipeline runs every two hours with no human in the loop, keeps English-language items, and writes summaries and tags with a language model; only the must-read marker is chosen by hand. Never cite a summary; read the linked original. RSS and JSON feeds. Held as SRC-SEKOIA-AI-THREAT-WATCH."
+    },
+    {
+      "id": "AISRC-AGENTCVE",
+      "name": "AgentCVE",
+      "category": "vulnerability",
+      "url": "https://agentcve.acoco.ai/",
+      "adapter": "reference-only",
+      "enabled": false,
+      "source_grade": "E",
+      "review_required": true,
+      "notes": "Leads only; observed CVE mismatches. On 2026-12-23 its CVE-2026-51821 page described a GitHub Copilot Extensions MCP RCE, while the CVE record (MITRE CNA) and NVD describe SQL injection in Shenzhou Shihan Video Conference System v1.0. Its CVE-2026-75130 page gives CVSS 3.1 9.1 with a vector matching neither CNA score (VulnCheck: CVSS 4.0 6.4 Medium, CVSS 3.1 9.0 Critical) and says no fix is documented. Validate every identifier and score at cve.org, NVD or the CNA."
     }
   ]
 }

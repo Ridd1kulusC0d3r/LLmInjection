@@ -5074,7 +5074,7 @@
     },
     {
       "id": "RQ-ECO-0015",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "D",
       "kind": "ecosystem-candidate",
@@ -5090,9 +5090,10 @@
       "summary": "Cited by 3 curated lists. Archive of real agent security incidents (MCP, skill supply chain, indirect injection) with confirmation flags. Not cloned or verified yet.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Clone, read README and license, classify before promotion into ecosystem.json."
-      }
+        "decision": "accepted: Held as ECO-129",
+        "notes": "Clone, read README and license, classify before promotion into ecosystem.json. 2026-12-23: README and LICENSE were read for ECO-129 (Continuum-AI-Corp/orca-ai-incident-archive, same HEAD as this mixed-case URL); github.com/orca-scan/ai-incident-archive does not resolve."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-ECO-0016",
@@ -8611,7 +8612,7 @@
       ],
       "review": {
         "decision": "reviewing",
-        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible. 2026-12-21: hackersec.com refused the automated fetch (HTTP 403), so the methodology is still unread; the dossier's section 25 describes it as an internal lab benchmark with no public scenario set, corpus or run logs. 2026-12-21: Any framing of ARTEX as inherently uncontained does not hold for the maintained BaaRai line: v0.7.1 (2026-12-01) made the per-task sandbox and deny-by-default egress the default (CHANGELOG and docs/SANDBOX.md read). The benchmark does not say which ARTEX build or sandbox mode it tested, so its false-positive and scope figures cannot be attributed to the family. ibl.ai separately describes a default-deny lock around a pinned ARTEX build (vendor claim, C3)."
+        "notes": "2026-12-21: BoletimSec (17/12/2026, no byline) repeats the benchmark: coverage 98.2/98.8/99.2% (YAGA) vs 32.0/36.0/39.0% (ARTEX) in black-, gray- and white-box, false positives 1.2% vs 22 to 24.5%. The article names no builder or benchmark runner, gives no target count, environments or scoring method, and discloses no relationship with the vendor; it links only to this hackersec.com post. Vendor claim until the methodology is read and reproducible. 2026-12-21: hackersec.com refused the automated fetch (HTTP 403), so the methodology is still unread; the dossier's section 25 describes it as an internal lab benchmark with no public scenario set, corpus or run logs. 2026-12-21: Any framing of ARTEX as inherently uncontained does not hold for the maintained BaaRai line: v0.7.1 (2026-12-01) made the per-task sandbox and deny-by-default egress the default (CHANGELOG and docs/SANDBOX.md read). The benchmark does not say which ARTEX build or sandbox mode it tested, so its false-positive and scope figures cannot be attributed to the family. ibl.ai separately describes a default-deny lock around a pinned ARTEX build (vendor claim, C3). 2026-12-23: the Portuguese URL https://hackersec.com/blog/benchmark-yaga-vs-artex (from a user-supplied inventory) also returned HTTP 403 to curl and WebFetch; methodology still unread."
       },
       "original_read": false
     },
@@ -24868,6 +24869,217 @@
         "notes": "Landscape memo ingest 2026-12-23. Found by search only; not read."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Reuters: EU Academy platform disabled after cyber attack, Commission spokesperson says (2026-11-23)",
+      "url": "https://www.reuters.com/world/eu-academy-platform-disabled-after-cyber-attack-commission-spokesperson-says-2026-11-23",
+      "published": "2026-11-23",
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Wire report on the EU Academy outage. The breach is already held through BleepingComputer (SRC-BC-EU-ACADEMY-2026-11) inside INCIDENT-EC-ARTEX-2026-11, where the Commission's ARTEX statement is relayed, not read in a Commission primary.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads). Reuters refused automated fetch (HTTP 401; WebFetch blocked), so whether this article states an AI or agentic link is unknown. Promote only if a primary (Commission or CERT-EU) states the AI link."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "EU Academy platform (academy.europa.eu)",
+      "url": "https://academy.europa.eu/",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Affected platform's own site. On 2026-12-23 it redirected to a Moodle maintenance page (HTTP 202) with no statement about the incident.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads). No notice to read; recheck for a Commission statement. Not evidence of an AI link."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "artex.sh/forks: catalogue of ARTEX forks",
+      "url": "https://www.artex.sh/forks",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Fork catalogue cited by the inventory and by an earlier dossier (RQ-DIG-20261206-06 kept such catalogue references out of data/).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads). HTTP 429 to curl and WebFetch on 2026-12-23; not read. A fork list is repository inventory, not campaign evidence."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-04",
+      "status": "rejected",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "ecosystem-candidate",
+      "title": "TengHu/autonomous-pentest-agent: self-described source backup of the last ARTEX version",
+      "url": "https://github.com/TengHu/autonomous-pentest-agent",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "ARTEX",
+        "LLMI-T015"
+      ],
+      "summary": "README read on 2026-12-23 (raw.githubusercontent.com): the repository presents itself as a pure source-code backup of the last ARTEX release (Go backend, Next.js frontend, ScopeSentry asset sync), not a distinct agent. AGPL-3.0; last commit 2026-10-08 (shallow clone, no checkout). Nothing executed.",
+      "identifiers": [],
+      "review": {
+        "decision": "not promoted: a mirror of an offensive framework already covered by the ARTEX dossier, not a separate project; consistent with RQ-DIG-20261206-06",
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-INV-20261223-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "ecosystem-candidate",
+      "title": "MothLabs/ai-incidents (Hugging Face dataset)",
+      "url": "https://huggingface.co/datasets/MothLabs/ai-incidents",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "Dataset card read on 2026-12-23: about 13.6k rows mixing record types (CVE rows from NVD alongside incidents), with category and severity assigned by an open-weight classifier model and a per-row sourceLicense. Not GitHub-hosted, so it cannot enter ecosystem.json under its schema.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads). Review provenance, version and licence per row before any use; row totals are not incident counts."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-INV-20261223-06",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "Check Point Research: Relatório de Segurança de IA 2026 (Portuguese edition)",
+      "url": "https://engage.checkpoint.com/ai-security-report-2026-pt/items/check-point-research-relat%C3%B3rio-de-seguran%C3%A7a--de-ia-2026",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "Portuguese edition of the AI Security Report 2026; the English primary is held as SRC-CHECKPOINT-AI-SECURITY-2026.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: translation of a held English primary",
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads). engage.checkpoint.com returned HTTP 403."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-07",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "Securelist (Turkish): CyberStrikeAI attacks",
+      "url": "https://securelist.com/tr/cyberstrikeai-attacks/121715",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "Turkish translation; the English original is held as SRC-KASPERSKY-CYBERSTRIKEAI-2026-11.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: translation of a held English primary",
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads)."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-08",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "TrendAI (Polish): Vibe Hacking, two AI-augmented campaigns in Latin America",
+      "url": "https://www.trendaisecurity.com/pl/resources-insights/trendai-security-blog/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "Polish translation; the English original is held as SRC-TREND-SHADOW-AETHER.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: translation of a held English primary",
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads)."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-09",
+      "status": "duplicate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "TrendAI (Portuguese): Vibe Hacking, two AI-augmented campaigns in Latin America",
+      "url": "https://www.trendaisecurity.com/pt/resources-insights/trendai-security-blog/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america",
+      "published": null,
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [],
+      "summary": "Portuguese translation; the English original is held as SRC-TREND-SHADOW-AETHER.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate: translation of a held English primary",
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads)."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "vulnerability-candidate",
+      "title": "CVE-2026-75130: Context7 through 2.1.2 prompt injection via Custom AI Instructions served over MCP",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-75130",
+      "published": "2026-08-18",
+      "observed_at": "2026-12-23T12:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "CVE record read on 2026-12-23 (CNA VulnCheck; CWE-1427; CVSS 4.0 6.4 Medium and CVSS 3.1 9.0 Critical from the same CNA; CISA ADP SSVC exploitation none). Not in vulnerabilities.json. Surfaced through AgentCVE, which mis-states the score (SRC-AGENTCVE).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads). Read the finder's write-up (noma.security) and the vendor statement before promotion; cite both CNA scores, not AgentCVE's."
+      },
+      "original_read": true
     }
   ]
 }

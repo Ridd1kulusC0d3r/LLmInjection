@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **165** | **203** | **280** | **28** | **1072** |
+| **92** | **165** | **203** | **280** | **28** | **1080** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **85** | **32** | **29** | **12** | **1136** | **161** |
+| **40** | **85** | **32** | **29** | **12** | **1136** | **164** |
 
 <!-- gen:stats:end -->
 
@@ -1760,30 +1760,30 @@ Legacy single-letter grade (kept for compatibility):
 | Grade | Class | Sources |
 |---|---|---|
 | **A** | Primary or authoritative | 776 |
-| **B** | Strong secondary | 237 |
-| **C** | Reputable press | 46 |
-| **D** | Community | 13 |
-| **E** | Unsupported | 0 |
+| **B** | Strong secondary | 238 |
+| **C** | Reputable press | 48 |
+| **D** | Community | 17 |
+| **E** | Unsupported | 1 |
 
 Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
 | **A** | System of record or first-party disclosure | 394 |
-| **B** | Established primary research or government | 458 |
+| **B** | Established primary research or government | 459 |
 | **C** | Secondary or commercial-interest | 114 |
-| **D** | Self-published, community or aggregator | 106 |
-| **E** | Unreliable | 0 |
+| **D** | Self-published, community or aggregator | 112 |
+| **E** | Unreliable | 1 |
 | **F** | Cannot be judged | 0 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 162 |
-| **2** | Probably true (first-hand) | 724 |
+| **2** | Probably true (first-hand) | 725 |
 | **3** | Possibly true (relayed) | 164 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 21 |
+| **6** | Cannot be judged | 28 |
 
 <!-- gen:source-grades:end -->
 
@@ -1816,7 +1816,7 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | Evidence class | What it is | Can support | Cannot support | Entries |
 |---|---|---|---|---|
 | `framework-data` | Taxonomies and knowledge bases | Technique definitions and framework mappings | Observed activity | 8 |
-| `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 4 |
+| `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 7 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
 | `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 25 |
 | `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 43 |
