@@ -63,6 +63,7 @@ def page(title: str, body: str, path: str, desc: str) -> str:
     nav = " ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in [
         ("index.html", "Índice"), ("hub.html", "Ferramentas ofensivas"), ("exposure.html", "Exposição"), ("dossiers.html", "Dossiês"),
         ("vulnerabilities.html", "Vulnerabilidades"), ("news.html", "Novidades"), ("sources.html", "Fontes"), ("radar.html", "Radar de fontes"),
+        ("radar-explained.html", "Radar explicado"), ("feed-catalog.html", "Catálogo de fontes"),
         ("analysis.html", "PIRs, ACH, Diamond"), ("actors-by-country.html", "Atores por país"), ("method.html", "Método e confiança"),
         ("release-notes.html", "Notas de versão"), ("e/index.html", "Páginas por entidade"), ("en/index.html", "English"), ("../", "Explorer interativo")])
     return f"""<!doctype html>
@@ -253,6 +254,19 @@ def radar(p: Pages) -> str:
     return html_body(json.loads(path.read_text(encoding="utf-8")) if path.exists() else empty_state(), esc)
 
 
+def radar_explained(p: Pages) -> str:
+    import radar_pipeline  # noqa: PLC0415
+
+    path = ROOT / "data" / "radar-pipeline.json"
+    return radar_pipeline.html_body(json.loads(path.read_text(encoding="utf-8")) if path.exists() else radar_pipeline.empty_state(), esc)
+
+
+def feed_catalog(p: Pages) -> str:
+    import radar_pipeline  # noqa: PLC0415
+
+    return radar_pipeline.catalog_html(load("feed-catalog.json"), esc)
+
+
 def _explorer():
     sys.path.insert(0, str(ROOT / "scripts"))
     import build_explorer_data  # noqa: PLC0415
@@ -389,7 +403,11 @@ PAGES = [("hub.html", "Ferramentas ofensivas: IOCs, TTPs e IOAs", hub, "Família
          ("actors-by-country.html", "Atores por país", countries, "Nexo de país atribuído pelas fontes citadas e geografia das vítimas, mantidos separados."),
          ("release-notes.html", "Notas de versão", release_notes, "Mudanças na lógica, na estrutura dos dados ou na forma de avaliar, com data e explicação."),
          ("method.html", "Método e confiança", method, "Como ler status de evidência, confiança ICD 203, código Admiralty e papel da IA."),
-         ("radar.html", "Radar de fontes", radar, "Pistas recentes de blogs, notícias, artigos, CVEs e repositórios sobre ameaças a IA, e fontes ainda não registradas.")]
+         ("radar.html", "Radar de fontes", radar, "Pistas recentes de blogs, notícias, artigos, CVEs e repositórios sobre ameaças a IA, e fontes ainda não registradas."),
+         ("radar-explained.html", "Radar explicado", radar_explained,
+          "Pistas do radar aprovadas pelo avaliador de CTI e explicadas com técnicas, detecções, casos relacionados e grafo."),
+         ("feed-catalog.html", "Catálogo de fontes de consulta", feed_catalog,
+          "Fontes, ferramentas, benchmarks e bases de incidentes de segurança de IA, cada uma com a data e o método de conferência.")]
 
 
 def build(out: Path) -> list[str]:

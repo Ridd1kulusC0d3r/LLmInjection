@@ -143,10 +143,11 @@ def match_actor(entry: dict[str, Any], ours: dict[str, str]) -> tuple[str, str] 
 
 
 def our_urls() -> set[str]:
-    """Every URL that appears in the datasets; queues hold leads, not holdings, so they are skipped."""
+    """Every URL that appears in the datasets; queues hold leads, not holdings, so they are skipped, and so are the
+    consultation catalog and the radar agents' state (sources to consult and explained leads, not records)."""
     found = set()
     for path in DATA.glob("*.json"):
-        if "queue" in path.name:
+        if "queue" in path.name or path.name in {"feed-catalog.json", "radar-pipeline.json"}:
             continue
         found |= {norm_url(u) for u in URL.findall(path.read_text(encoding="utf-8"))}
     return found

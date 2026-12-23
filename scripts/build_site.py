@@ -130,6 +130,9 @@ def build(out: Path) -> None:
     from source_radar import publish as publish_radar
     radar_state = ROOT / "data" / "radar.json"
     publish_radar(out, json.loads(radar_state.read_text(encoding="utf-8")) if radar_state.exists() else empty_state())
+    import radar_pipeline  # noqa: PLC0415  collector -> CTI evaluator -> explainer (static/radar-explained.html reads the same state)
+    pipeline_state = ROOT / "data" / "radar-pipeline.json"
+    radar_pipeline.publish(out, json.loads(pipeline_state.read_text(encoding="utf-8")) if pipeline_state.exists() else radar_pipeline.empty_state())
     from build_static_pages import build as build_static  # noqa: PLC0415
     build_static(out)
     from build_tool_dossiers import build as build_dossiers  # noqa: PLC0415
