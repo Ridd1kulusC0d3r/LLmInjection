@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 44 record(s), 27 publisher(s), best grade A, newest 2026 |
+| Evidence | 46 record(s), 27 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 3 specification(s) |
 | Controls | 2 |
@@ -47,6 +47,7 @@ What the repository links to it:
 - 2026-05-12 · [Langflow canary: CVE-2026-5027 used to deploy a credential harvester, proxies and SimpleHelp, with IRC C2 (VulnCheck, May–June 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05) (exploitation, moderate)
 - 2026-04-22 · [Langflow canary: CVE-2025-3248 entry, CVE-2026-0769 persistence and an XMR miner, then scanning and an SSH pivot (VulnCheck, April–June 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04) (exploitation, moderate)
 - 2026 · [Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08) (exploitation, moderate)
+- 2026-03-20 · [Exposed Ollama and LiteLLM honeypots used as free compute for offensive agents: full Strix prompt aimed at a French auction site (blocked), HexStrike tool set staged, Codex agent on a default-key proxy (Zenity Labs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03) (exploitation, moderate)
 - 2026-12-02 · [Docker MCP Gateway serves its HTTP MCP endpoints without authentication in container mode](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76092) (missing-authentication, high)
 - 2024-08-27 · [Flowise 1.8.2 authentication bypass](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2024-8181) (authentication-bypass, high)
 - 2025-09-22 · [Flowise CustomMCP remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2025-59528) (remote-code-execution, high)
@@ -61,6 +62,7 @@ What the repository links to it:
 - 2026-04-10 · [LiteLLM guardrail tester sandbox escape to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-40217) (sandbox-escape, high)
 - 2026-05-08 · [LiteLLM proxy command injection in two endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42271) (command-injection, high)
 - 2025-06-13 · [MCP Inspector unauthenticated proxy remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-INSPECTOR-CVE-2025-49596) (remote-code-execution, high)
+- 2026-12-22 · [mcp-memory-service SSE transport serves /sse and /messages/ without authentication when bound off loopback](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-MEMORY-SERVICE-CVE-2026-157276) (missing-authentication, high)
 - 2026-11-22 · [mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817) (argument-injection, moderate)
 - 2023-03-24 · [MLflow path traversal](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2023-1177) (path-traversal, high)
 - 2026-08-17 · [MLflow webhook test endpoint follows redirects past URL validation (SSRF)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2026-64849) (ssrf, high)
@@ -172,5 +174,5 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 7. Go deeper (links only)
 
-- **Tools and projects:** [TiaMEOWS/mcp-sentinel](https://github.com/TiaMEOWS/mcp-sentinel), [BerkantACUN/guardmcp](https://github.com/BerkantACUN/guardmcp)
+- **Tools and projects:** [TiaMEOWS/mcp-sentinel](https://github.com/TiaMEOWS/mcp-sentinel), [BerkantACUN/guardmcp](https://github.com/BerkantACUN/guardmcp), [agentsploit/AgentSploit](https://github.com/agentsploit/agentsploit)
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T024)

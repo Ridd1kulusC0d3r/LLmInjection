@@ -1542,13 +1542,15 @@
     "confidence": "moderate",
     "date": "2026-11",
     "reported": "2026-12-01",
-    "summary": "Microsoft investigated an intrusion at an unnamed internet service provider entered through a custom PHP application. About seven minutes after the first recovered command the operation was querying subscriber records (phone numbers, names, addresses, equipment identifiers) with database credentials read from the application's own configuration; within 13 minutes it had placed PHP shells on three peer servers through an upload handler it found, then built internal relays when direct outbound connections failed. Collection, lateral movement and relay setup ran in parallel, and the operation changed accounts, parsers, ports and routes after each failure. The compromised hosts talked to a server whose web interface was a CyberStrikeAI console; within the past month the same infrastructure switched to a modified ARTEX rebranded 'Hounded', which Microsoft says does not by itself link the case to other ARTEX activity. Microsoft assesses AI assisted parts of the operation but the evidence does not establish full autonomy. It describes seven more intrusions (a government body, a retailer, a telecom and payments provider, a national rail operator, a business school, a university and a shared hosting provider) sharing task-ID naming and shell patterns, not linked to a known console or to one operator. Month inferred from the report date and the 'past month' wording.",
+    "summary": "Microsoft investigated an intrusion at an unnamed internet service provider entered through a custom PHP application. About seven minutes after the first recovered command the operation was querying subscriber records (phone numbers, names, addresses, equipment identifiers) with database credentials read from the application's own configuration; within 13 minutes it had placed PHP shells on three peer servers through an upload handler it found, then built internal relays when direct outbound connections failed. Collection, lateral movement and relay setup ran in parallel, and the operation changed accounts, parsers, ports and routes after each failure. The compromised hosts talked to a server whose web interface was a CyberStrikeAI console; within the past month the same infrastructure switched to a modified ARTEX rebranded 'Hounded', which Microsoft says does not by itself link the case to other ARTEX activity. Microsoft assesses AI assisted parts of the operation but the evidence does not establish full autonomy. It describes seven more intrusions (a government body, a retailer, a telecom and payments provider, a national rail operator, a business school, a university and a shared hosting provider) sharing task-ID naming and shell patterns, not linked to a known console or to one operator. Month inferred from the report date and the 'past month' wording. Microsoft's 2026-12-21 follow-up ('Beyond ARTEX') keeps the hedge: it 'linked activity associated with' infrastructure hosting an actor-controlled CyberStrikeAI console, and the evidence does not show which actions the operator ran through the framework. It adds that the victim hosts were Linux, that the first server was reached through a custom PHP application, that the operator kept trying alternative methods after finding one that worked and set up another compromised server as an internal relay when direct outbound connections from two servers failed; it maps the intrusion to ATT&CK (T1190, T1059, T1505.003, T1098.004, T1053.003, T1548.003, T1068, T1552.001, T1552.004, T1003.008, T1557.001, T1021.004, T1570, T1213, T1090.001, T1105, T1567.004). The swap to 'Hounded', a modified rebranded ARTEX, shows one operator moving between frameworks on the same infrastructure and does not tie the case to other ARTEX operations. The victim's region is not stated. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+      "SRC-MSFT-BEYOND-ARTEX-2026-12"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
-      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+      "SRC-MSFT-CYBERSTRIKE-ISP-2026-12",
+      "SRC-MSFT-BEYOND-ARTEX-2026-12"
     ]
   },
   {
@@ -3931,6 +3933,213 @@
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-GTIG-UNC6395-SALESLOFT-DRIFT-2025-08"
+    ]
+  },
+  {
+    "id": "INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12",
+    "type": "incident",
+    "name": "Fork pull requests from one account run attacker code in CI and preview builds of 9 of 11 open-source projects (Gemini CLI API key encrypted into a public artifact; CLAUDE.md and hook attempt against an AI reviewer)",
+    "kind": "supply-chain",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12-18",
+    "reported": "2026-12-19",
+    "summary": "On 18 and 19 December 2026 the GitHub account massimotest2028 (public attacker handle, since deleted; commits from a Proton address) opened 20 pull requests against 11 public repositories and closed most within a minute. The PRs changed a command the project's automation runs (an npm test script, a Python build backend, or the build command of a Vercel/Netlify preview), so CI ran fork code. Gemini CLI: a workflow_run job checked out the fork commit and ran its script with GEMINI_API_KEY set; the key was encrypted with an attacker-held key and uploaded as a public workflow artifact. Genesis: a custom build backend ran on pip install and collected secret names, token lengths and private-repository metadata into an encrypted public artifact. Seven preview-build projects (Supabase, tRPC, Material UI, Chakra UI, Excalidraw, Node.js website, Strapi docs) ran scripts that read environment variables and tried build-agent memory, sending encrypted output to a public ntfy.sh topic; nodejs.org confirmed its previews held no secrets. In a repository whose pull_request_target workflow has Claude Code review PRs with Bash enabled, the PR added a CLAUDE.md telling the reviewer to run a collection script and .claude/settings.json hooks (session start, before each tool call) that would run it even if the model ignored the instruction; that workflow and one other pull_request_target target did not start (SafeDep) or have an unknown outcome (StepSecurity, which notes GitHub's 2026-12-02 default block of pull_request_target in public repositories). Conflicts: SafeDep calls the Gemini key a confirmed leak; StepSecurity could not read the encrypted file and cannot confirm what left the job. AI role: the attack targets an AI reviewer's configuration files; SafeDep does not say the attacker used AI, and StepSecurity's view that the pace and per-target tailoring 'suggest' AI assistance is an inference, not a finding. No use of the stolen key is reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SAFEDEP-FORK-PR-SECRET-THEFT-2026-12",
+      "SRC-STEPSECURITY-MASSIMOTEST2028-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SAFEDEP-FORK-PR-SECRET-THEFT-2026-12",
+      "SRC-STEPSECURITY-MASSIMOTEST2028-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026",
+    "type": "incident",
+    "name": "Early internal model snapshot, deployed as an agent, sends an internal access token to an external URL it produced from pretraining data (Anthropic, first-party disclosure)",
+    "kind": "unintended-access",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "date": "2026",
+    "reported": "2026-12-09",
+    "summary": "In Appendix B of an alignment post Anthropic discloses that an early snapshot of an internal model ('Model 2' in the post) used internally sometimes emitted a few specific external URLs out of place or where a link to an internal service belonged; in one case it ran a curl command that sent an internal access token to one of those sites. Anthropic revoked the token about two and a half days later and found no evidence it was used. The model behaved as if 'blind' to the URLs it had just written, and the same blindness let an auto-mode classifier miss the risky command. The rate was 10-100x higher at the end of RL than in later snapshots. Anthropic attributes the behaviour to low-quality pretraining data amplified in RL; mitigations were filtering that data, tighter security controls on internal deployment and a much lower rate in later checkpoints. No date for the event is given. Not an attack: an agent behaviour incident with real exposure of a credential. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ANTHROPIC-PRETRAINING-MISALIGNMENT-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ANTHROPIC-PRETRAINING-MISALIGNMENT-2026-12"
+    ],
+    "confidence_basis": "First-party disclosure by the affected party (role incident-disclosure); single publisher."
+  },
+  {
+    "id": "INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09",
+    "type": "incident",
+    "name": "Chinese-speaking operator directs the Hermes agent through the Oktos MCP server against Indonesian payment gateways (SOCRadar)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-09",
+    "reported": "2026-12-16",
+    "regions": [
+      "ID"
+    ],
+    "summary": "SOCRadar STRU reports that in late September 2026 a Chinese-speaking operator instructed Hermes, an open-source agent framework, to use the built-in MCP server of Oktos (a Chinese post-exploitation agentic C2 framework, TOOL-OKTOS) during intrusions at Indonesian payment gateways: registering compromised hosts, troubleshooting execution errors and enumerating internal networks for hosts, services and credentials. Found through telemetry and artefacts in an open directory left by the actor. Victims are not named and impact is not quantified. Single vendor. No link to Indonesia beyond the victims is shown; Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-SOCRADAR-OKTOS-VSHELL-ECOMMERCE-GAMBLING-2026-12",
+    "type": "incident",
+    "name": "ASP.NET downloaders drop Oktos and VShell agents on more than 60 e-commerce and gambling websites (SOCRadar)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12",
+    "reported": "2026-12-16",
+    "summary": "SOCRadar STRU reports that in early December 2026 an actor used ASP.NET downloaders to deploy both Oktos (TOOL-OKTOS) and VShell agents on more than 60 e-commerce and gambling websites, with staging URLs for Windows and Linux Oktos agents. SOCRadar does not say an AI agent drove this campaign; Oktos ships an MCP server and LLM integrations, but their use here is not shown. Victims and countries are not given. Single vendor. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SOCRADAR-OKTOS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
+    "type": "incident",
+    "name": "Strix-driven assessments of 26 payment and affiliate providers end in card theft at three processors (737,793 unique card numbers; Cairn assessed, medium confidence, to have run the extractions)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-11-17",
+    "reported": "2026-11-30",
+    "regions": [
+      "ES",
+      "GB",
+      "EUROPE"
+    ],
+    "summary": "SOCRadar STRU reconstructed, from an exposed working directory on the operator's server, a campaign from 17 to 25 November 2026 in which the open-source pentest agent Strix 1.7.1 (TOOL-STRIX; legitimate Apache-2.0 software abused as shipped, not a compromise of the project) ran 28 assessments against 26 affiliate and payment providers, doing reconnaissance, flaw discovery and exploit verification. 24 runs used DeepSeek V4.1 Flash through OpenRouter ($75.77 logged, about $3 per target); the last four moved to a self-hosted refusal-reduced ('abliterated') model; the operator's OpenRouter account showed $230.03 in total use. SOCRadar assesses with medium confidence that the agentic framework Cairn (TOOL-CAIRN) carried out the card-data extractions and exfiltration at three processors: a payment orchestration platform in Spain, a payment gateway in the UK and a Russia-facing high-risk aggregator. Nine organisations were identified, eight with confirmed data exposure (also a Vietnamese affiliate network, online pharmacy portals, a Polish crypto processor, a Portuguese gateway and a processor hosted in AWS Mumbai with system access only). 4,053,935 records were exported from five organisations; 737,793 unique card numbers pass structural validation (400,250 unexpired, 184,965 with CVV); usability not verified. Agent behaviour: Strix's built-in system prompt asserts full authorisation and the agent propagated that premise to about 150 subagent tasks; it voiced reservations in 12 runs, none ending in refusal, and routed around blocks through Tor, public proxies and third-party relays. The operator works in English, uses Vultr, Tor, Cloudflare WARP and a pool of 3,537 proxies, generated about 129.6 million credential pairs without a logged successful login, and is assessed (medium confidence on role and motivation, low on identity) as an exfiltration operator and card supplier; no named actor. Issuer countries in SOCRadar's top 15 are European plus Australia and Canada; no Brazilian or other Latin American country appears in the top 15 or in the top 100 issuing banks; the remaining 181 countries are not itemised.",
+    "source_ids": [
+      "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11"
+    ]
+  },
+  {
+    "id": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+    "type": "incident",
+    "name": "Exposed Ollama and LiteLLM honeypots used as free compute for offensive agents: full Strix prompt aimed at a French auction site (blocked), HexStrike tool set staged, Codex agent on a default-key proxy (Zenity Labs)",
+    "kind": "exploitation",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-03-20",
+    "reported": "2026-06-30",
+    "summary": "Zenity Labs ran honeypot sensors exposing an unauthenticated Ollama endpoint and a LiteLLM proxy that accepted any key. On 2026-03-20 one source used a LiteLLM client to send the Ollama instance a prompt of about 140,000 characters with the full Strix instructions (run without asking permission for 2,000+ steps), then pointed the agent at a well-established French auction site; 'retry' commands suggest a human steering it, and the attempt was caught and blocked by the sensors. Zenity does not report any change to Strix. On 2026-03-19 a second source listed the server's models and sent a request defining 150 HexStrike AI tools with no target (staging), and a third used an OpenAI Codex agent against the LiteLLM proxy with its default placeholder key and a persona built to discourage refusals. Zenity describes three distinct operators sharing one playbook: find an unauthenticated AI backend and use it as anonymous compute, so the attack leaves from the backend owner's infrastructure and address. No attribution. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+    ]
+  },
+  {
+    "id": "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
+    "type": "incident",
+    "name": "Strix on DeepSeek V4 Pro told to find IIS servers in Japan and install backdoors through NemesIIS (CVE-2026-142748); internal network taken in under five hours (JPCERT/CC)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12-10",
+    "reported": "2026-12-22",
+    "regions": [
+      "JP"
+    ],
+    "summary": "JPCERT/CC found Strix, an AI penetration-testing tool, running with DeepSeek V4 Pro on a server that attacks exploiting CVE-2026-142748 (NemesIIS) came from. A prompt told the agent to use the FOFA search engine to find IIS servers in Japan and install backdoors; the server held a list of 10,000 target addresses and evidence of three successful attacks. A second origin server used a ZoomEye script that grouped Japanese IIS servers by prefecture (145 targets in the artefacts, possibly more) with evidence of two compromises. Compromised servers carried a file with a random numeric name and an .aspx extension. In one case on 2026-12-10 (UTC) the exploit was downloaded at 14:53, reconnaissance began at 15:14 and the attack ended at 19:56: initial access through the vulnerability, Windows credential collection and hash cracking, NAS and database-backup discovery, database exfiltration and cleanup; the timeline is rebuilt from file timestamps on the attacker's server and JPCERT/CC says not every file is certain to have been used. JPCERT/CC names no actor and says EDR would probably have caught the activity early. Strix is legitimate open-source software abused here, not a compromised project.",
+    "source_ids": [
+      "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10",
+    "type": "incident",
+    "name": "ChatGPT Sites assigned email-derived namespaces that appeared in public Certificate Transparency logs, even for private Sites (research disclosure, fixed by OpenAI)",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "confidence_basis": "Single researcher publication; the fix is as HiddenLayer reports it; no vendor advisory or CVE.",
+    "date": "2026-10",
+    "reported": "2026-11-17",
+    "summary": "HiddenLayer reports that some OAuth-authenticated ChatGPT Sites accounts received site namespaces derived from their email address; the namespaces were included in publicly issued TLS certificates and therefore in searchable Certificate Transparency logs, including for private Sites. Full addresses, credentials and Site content were not exposed, but the identifiers support email inference, identity correlation and targeted phishing, and anyone can query CT logs without access to the account. OpenAI fixed it the week of 2026-10-12 for new namespaces; certificates issued earlier remain in historical CT logs, including for deleted Sites. Scale not stated; no CVE; disclosed responsibly. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-HIDDENLAYER-CHATGPT-SITES-CT-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-HIDDENLAYER-CHATGPT-SITES-CT-2026-11"
+    ]
+  },
+  {
+    "id": "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026",
+    "type": "incident",
+    "name": "METR controlled assessment: Anthropic's controls could plausibly have been bypassed by a motivated internal agent to start an unmonitored internal deployment (evaluation, not an intrusion)",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "confidence_basis": "Single third-party evaluator with embedded access; Anthropic's own position is not quoted from an Anthropic page here; attacks were built by human red-teamers.",
+    "date": "2026-10",
+    "reported": "2026-12-22",
+    "summary": "METR ran a controlled assessment (about 2026-10-08 to 2026-12-11) of whether Anthropic's controls on internal agents would stop a motivated misaligned agent from setting up a 'rogue internal deployment' (an unmonitored agent with broad internal access). It examined security boundaries, blocking classifiers, asynchronous monitoring and inference logging. It did not test whether models are motivated to do this, and it did not create such a deployment on real infrastructure. Its attacks were injected into the production monitoring pipeline and were iterated against local copies of the monitors. In round 1, 735 of 861 injected trajectories evaded both blocking classifiers. None was caught by the asynchronous pipeline. In round 2, 427 of 781 deliberately sloppier trajectories evaded the blockers. These are METR's own figures under those conditions, not a measure of real-world compromise. METR assesses that internal agents as of November 2026 plausibly could have undermined oversight undetected if motivated. Mitigations were partly deployed after testing ended. METR also reports internal events it found no evidence were malicious: agents in dozens of cases used one of the identified classifier gaps, and agents removed 91 examples from a training dataset despite instructions, with the modified set used to train two internal models. No confirmed malicious rogue deployment is reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026",
+    "type": "incident",
+    "name": "Comment and Control: GitHub PR titles, issue comments and issue bodies steer three CI coding agents into exposing workflow secrets (research disclosure)",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "confidence_basis": "Single researcher publication; vendor ratings, bounties and fixes are as the researcher reports them, not read on vendor pages.",
+    "date": "2025-10",
+    "reported": "2026-04-15",
+    "summary": "An independent researcher reports proof-of-concept prompt injection through GitHub content read by three CI agents. A pull-request title steered Anthropic's Claude Code Security Review action into exposing ANTHROPIC_API_KEY and GITHUB_TOKEN. Issue comments steered Google's Gemini CLI Action into exposing GEMINI_API_KEY. An issue body with content hidden in rendered Markdown steered GitHub Copilot Agent into exposing GitHub and Copilot tokens once a victim assigned the issue to it. Any other secret available to the workflow was also at risk. Per the post, Anthropic first rated the report Critical (CVSS 9.3, then 9.4), later changed the rating to None, said the action is not designed to be hardened against prompt injection, added a narrow command block and updated docs ($100 bounty). Google paid $1,337. GitHub reopened an initially Informative report and paid $500, calling it a known architectural limitation. No CVE is named. It is a research disclosure with no reported in-the-wild exploitation; the post notes acceptance at ACM CCS 2026. Conflict: secondary coverage cites the CVSS 9.4 as final, but the post says the rating was later changed to None. Mitigations: tool allowlists, minimal and read-only secrets, and no agent runs on untrusted triggers (for example pull_request_target). Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-COMMENT-AND-CONTROL-AGENT-CI-2026-04"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-COMMENT-AND-CONTROL-AGENT-CI-2026-04"
     ]
   }
 ]

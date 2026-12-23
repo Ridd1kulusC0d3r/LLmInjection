@@ -208,7 +208,7 @@ Fonte: `data/key-assumptions.json`. Builder: `python3 scripts/build_key_assumpti
 Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_gaps.py`. Consolida as lacunas dos diamantes (`data/diamond-model.json`), das ACH (`data/ach.json`), dos dossiês de ferramenta (`data/tool-dossiers/*.json`) e as que `scripts/cti_model.py` desenha como lacuna (fases da kill chain sem descrição, vértice vazio, caçada e IOA sem detecção). Cada lacuna existente aparece como origem de exatamente uma entrada; o `--check` falha se alguma ficar de fora.
 
 <!-- BEGIN cti:cg -->
-268 lacunas consolidadas de 272 origens em 2026-12-21; PIR-01 7, PIR-02 18, PIR-03 16, PIR-04 207, PIR-05 11, PIR-06 9. 251 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
+269 lacunas consolidadas de 273 origens em 2026-12-21; PIR-01 7, PIR-02 18, PIR-03 16, PIR-04 207, PIR-05 12, PIR-06 9. 251 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
 
 ### PIR-01: Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina?
 
@@ -231,7 +231,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 | **CG-057** | Diferenças entre a versão aberta e a Pro não são públicas. | Limita o dossiê CyberStrike e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Que capacidades e marcadores a camada paga acrescenta? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | cyberstrike.json `gaps` |
 | **CG-061** | Versões anteriores a v1.3.25 não estão em cache; a primeira versão vem só do rastreador. | Limita o dossiê CyberStrikeAI e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Quando o projeto foi publicado e quais defaults tinha no início de 2026? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | cyberstrikeai.json `gaps` |
 | **CG-071** | Verificação independente dos CVEs creditados. | Limita o dossiê DeepAudit e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Os registros CVE creditam o DeepAudit ou só os pesquisadores? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | deepaudit.json `gaps` |
-| **CG-119** | Versão do Strix usada nos incidentes | Limita o dossiê Strix e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Qual versão e imagem sandbox aparecem nos events.jsonl recuperados? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | strix.json `gaps` |
+| **CG-119** | Versão do Strix usada nos casos da Gambit, do JPCERT/CC e da Zenity (a SOCRadar cita 1.7.1) | Limita o dossiê Strix e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Qual versão e imagem sandbox aparecem nos events.jsonl recuperados? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | strix.json `gaps` |
 | **CG-125** | CVE-2026-108584 sem aviso do fornecedor. | Limita o dossiê Viper e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Qual versão corrige a falha e se houve exploração? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | viper.json `gaps` |
 | **CG-166** | Vulnerabilidade de entrada nas aplicações IIS. | Limita o dossiê AntiFox e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Qual falha de upload ou processamento foi explorada e há CVE? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | antifox.json `gaps` |
 | **CG-189** | Relação com versões anteriores 'Nebula 3'. | Limita o dossiê Nebula e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Versões antigas tinham console web identificável? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | nebula.json `gaps` |
@@ -364,7 +364,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 | **CG-115** | Capacidades da edição Pro | Limita o dossiê StrikeAgent AtkBrain-Flash e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O que a Pro faz além da Flash e quem a usa? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | strikeagent-atkbrain.json `gaps` |
 | **CG-116** | Datas de release e commits | Limita o dossiê StrikeAgent AtkBrain-Flash e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Qual o ritmo de desenvolvimento após setembro de 2026? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | strikeagent-atkbrain.json `gaps` |
 | **CG-117** | Uso em intrusão | Limita o dossiê StrikeAgent AtkBrain-Flash e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Algum fornecedor viu a sonda nomeada em incidente? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | strikeagent-atkbrain.json `gaps` |
-| **CG-118** | Nenhum indicador de rede do operador da Gambit lido no relatório | Limita o dossiê Strix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Existem IPs ou contas de gateway públicas ligadas às runs? | parceiro: Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs). | média | aberta (revisão pendente) | strix.json `gaps` |
+| **CG-118** | Nenhum indicador de rede do operador da Gambit lido no relatório | Limita o dossiê Strix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Existem IPs ou contas de gateway públicas ligadas às runs? Fechada em 2026-12-23: os IOCs de rede da Gambit (5 IPv4, 11 domínios, 9 URLs) foram lidos no relatório original e estão em detections/iocs/agentic-frameworks-historical.csv (SRC-GAMBIT-AI-AGENTS-RETAILERS); a lacuna saiu do dossiê Strix. | parceiro: Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs). | média | fechada | strix.json `gaps` |
 | **CG-120** | Telemetria do fornecedor como fonte de detecção de abuso | Limita o dossiê Strix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: A usestrix detecta ou bloqueia uso abusivo pela telemetria ou pelo cloud? | telemetria: Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada. | média | aberta (revisão pendente) | strix.json `gaps` |
 | **CG-121** | Fases além do recon parcialmente scaffolded | Limita o dossiê T3MP3ST e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Quais operadores de exploração já funcionam na versão atual? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta | t3mp3st.json `gaps` |
 | **CG-122** | Sem métricas diretas do repositório | Limita o dossiê T3MP3ST e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Estrelas e frequência de releases? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | t3mp3st.json `gaps` |
@@ -493,6 +493,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 | **CG-235** | Detalhe das 13 skills (prompts e políticas) não lido. | Limita o dossiê Echidna (agente LLM para Mythic) e a resposta da PIR-05 (Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?). Pergunta do dossiê: Quais comandos o skill edr-bypass e o data-exfil emitem por padrão? | fonte-primária: Ler o original (advisory, relatório ou PDF) quando acessível e registrar em data/sources.json. | média | aberta (revisão pendente) | echidna-agent.json `gaps` |
 | **CG-261** | Autenticação real das APIs de admin e MCP. | Limita o dossiê Virga e a resposta da PIR-05 (Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?). Pergunta do dossiê: A porta 8443 e os servidores MCP exigem token por padrão? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | virga.json `gaps` |
 | **CG-265** | A GitGuardian diz que o ycode traz só texto de skill de caça a vazamentos no GitHub. | Limita o dossiê ycode (月落 YUELuo) e a resposta da PIR-05 (Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?). Pergunta do dossiê: A skill de vazamentos é parte do YUELuo ou de outra variante? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | ycode.json `gaps` |
+| **CG-275** | Posição do fornecedor sobre o abuso e sobre a premissa de autorização do prompt padrão | Limita o dossiê Strix e a resposta da PIR-05 (Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?). Pergunta do dossiê: A usestrix mudou o prompt ou passou a detectar uso abusivo? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | strix.json `gaps` |
 
 ### PIR-06: Algum caso regional exige alerta a setores brasileiros (governo, saúde, educação, varejo)?
 
@@ -514,7 +515,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-361 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 355; região não informada: 257. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
+371 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 365; região não informada: 264. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -532,21 +533,22 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 
 | Região | Registros |
 | --- | --- |
-| não informado | 273 |
+| não informado | 280 |
 | GLOBAL | 32 |
 | BR | 21 |
 | US | 16 |
-| JP | 9 |
+| JP | 10 |
 | IN | 7 |
 | LATAM | 7 |
+| EUROPE | 6 |
 | AFRICA | 5 |
 | AR | 5 |
 | CN | 5 |
-| EUROPE | 5 |
 | FR | 5 |
-| GB | 4 |
+| GB | 5 |
 | MX | 4 |
 | AU | 3 |
+| ES | 3 |
 | IR | 3 |
 | KR | 3 |
 | MY | 3 |
@@ -554,7 +556,6 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | AM | 2 |
 | DE | 2 |
 | EC | 2 |
-| ES | 2 |
 | HK | 2 |
 | KE | 2 |
 | MD | 2 |
@@ -576,6 +577,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | EAST-ASIA | 1 |
 | GH | 1 |
 | HU | 1 |
+| ID | 1 |
 | IQ | 1 |
 | IT | 1 |
 | NG | 1 |
@@ -617,7 +619,7 @@ Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attrib
 | --- | --- | --- | --- |
 | `ACTOR-APT28` | 2026-12-21 | Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two l… | 562ab6051bb2 |
 | `ACTOR-BREEZE-COMET` | 2026-12-21 | `ACTOR-BREEZE-COMET` now cites CrowdStrike's PLUMP SPIDER profile, which lists SHADOW-AETHER-064, BREEZE COMET and CL-CRI-1163. The labels are not merged. | c6223b70f233 |
-| `ACTOR-CL-CRI-1331` | 2026-12-23 | Read in the original and promoted**: 18 sources, `ACTOR-CL-CRI-1331` (Inception, a Com-affiliated extortion brand per Unit 42; attribution confidence low), 3 incidents (`INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12`, `INCIDENT-PANW-ARTEX-EU-GOV-… | — |
+| `ACTOR-CL-CRI-1331` | 2026-12-23 | Read in the original and promoted**: 18 sources, `ACTOR-CL-CRI-1331` (Inception, a Com-affiliated extortion brand per Unit 42; attribution confidence low), 3 incidents (`INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12`, `INCIDENT-PANW-ARTEX-EU-GOV-… | f3e18bedb902 |
 | `ACTOR-GTG-23003` | 2026-12-21 | C-05, nexus type.** New `nexus_type` `state-benefiting` (analyst-set; the actor benefits a state but the source states no direction or declared alignment). Reclassified from `state-aligned`: `ACTOR-GTG-23003` (the tie to the Russian state i… | a612a31df3ec |
 | `ACTOR-GTG-23003` | 2026-12-21 | Attribution: `RU`, `state-aligned`. Anthropic states high confidence, but this record has attribution confidence moderate because only one publisher reports it. | c4bc61f18aa4 |
 | `ACTOR-KNAITHE` | 2026-12-21 | Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two l… | 562ab6051bb2 |

@@ -7494,5 +7494,111 @@
       "SRC-OSV-MAL-2026-2144"
     ],
     "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-AWS-SERVERLESS-MCP-CVE-2026-155803",
+    "type": "vulnerability",
+    "name": "AWS Serverless MCP Server web-app deployment tool template injection: content the agent processes can create IAM roles and change the CloudFront Function",
+    "kind": "code-injection",
+    "package": "awslabs.aws-serverless-mcp-server",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-155803",
+      "GHSA-55vw-9v3p-3p7g"
+    ],
+    "severity": "high",
+    "affected": [
+      "<0.2.5"
+    ],
+    "patched": [
+      "0.2.5"
+    ],
+    "published": "2026-12-21",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-55VW-9V3P-3P7G-AWS-SERVERLESS-MCP is the maintainer's own advisory (role security-advisory).",
+    "summary": "The web application deployment tool wrote deployment request values into the generated deployment template without neutralising them in some cases (CWE-94, CWE-1336; CVSS 4.0 8.4, AV:L/UI:A). An actor who controls content the agent processes could steer crafted values into the template and create resources in the user's AWS account, including IAM roles, and possibly modify the CloudFront Function that serves the deployed site. Only servers started with write access (--allow-write, the README's recommended mode) are affected. Fixed in 0.2.5; workaround: run without --allow-write. Upgrading does not remove resources already deployed: review CloudFormation stacks for unexpected resources, especially IAM roles. No exploitation reported.",
+    "source_ids": [
+      "SRC-GHSA-55VW-9V3P-3P7G-AWS-SERVERLESS-MCP"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665",
+    "type": "vulnerability",
+    "name": "Kibana Agent Builder indirect prompt injection: ingested data makes the agent read or modify data with the analyst's privileges (no interaction with Alert analysis)",
+    "kind": "prompt-injection",
+    "package": "Kibana",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-156665",
+      "ESA-2026-v2cv-xwfv"
+    ],
+    "severity": "high",
+    "affected": [
+      ">=9.5.0 <=9.5.8"
+    ],
+    "patched": [
+      "9.5.9"
+    ],
+    "published": "2026-12-22",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-ELASTIC-ESA-2026-V2CV-XWFV is the vendor's own advisory (role security-advisory).",
+    "summary": "With an AI connector configured for Agent Builder, an attacker who can insert crafted content into data the deployment ingests can make the Agent Builder agent take unauthorised actions when a user asks it to process that data, reading or modifying data with that user's privileges (CWE-1427). If the Alert analysis workflow is enabled and attached to detection rules, no user interaction is needed: CVSS 3.1 7.4 (AV:N/AC:H/PR:N/UI:N), otherwise 6.8 medium (UI:R). Affects Kibana 9.5.0 to 9.5.8; fixed in 9.5.9; Elastic says there are no workarounds; Elastic Cloud Serverless was patched before disclosure. A detection pipeline that feeds attacker-reachable log content to an agent is the exposure to check. No exploitation reported.",
+    "source_ids": [
+      "SRC-ELASTIC-ESA-2026-V2CV-XWFV"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-MCP-MEMORY-SERVICE-CVE-2026-157276",
+    "type": "vulnerability",
+    "name": "mcp-memory-service SSE transport serves /sse and /messages/ without authentication when bound off loopback",
+    "kind": "missing-authentication",
+    "package": "mcp-memory-service",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-157276",
+      "GHSA-2hh8-qjxc-43x3"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<11.11.0"
+    ],
+    "patched": [
+      "11.11.0"
+    ],
+    "published": "2026-12-22",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-VULNCHECK-CVE-2026-157276 is the CNA's advisory (role security-advisory); the GHSA it cites was not read.",
+    "summary": "The SSE transport started by run_sse() served /sse and /messages/ with no API key or OAuth check (CWE-306; CVSS 4.0 9.3). When MCP_SSE_HOST binds to a non-loopback address an unauthenticated network attacker can call every MCP tool, including memory harvest and ingest: read, store and delete memories (poisoning the agent's memory) and read files on the host. Fixed in 11.11.0. VulnCheck published further CVEs for the project the same day; only this one was read in the original, the others stay in the research queue. No exploitation reported.",
+    "source_ids": [
+      "SRC-VULNCHECK-CVE-2026-157276"
+    ],
+    "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-PYMILVUS-MALWARE-2026-12",
+    "type": "vulnerability",
+    "name": "Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent auth file stealer)",
+    "kind": "malicious-package",
+    "package": "pymilvus",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-3qrm-jmpj-x547",
+      "MAL-2026-22228"
+    ],
+    "severity": "malware",
+    "affected": [
+      "3.0.6"
+    ],
+    "patched": [],
+    "published": "2026-12-22",
+    "confidence": "high",
+    "confidence_basis": "Single publisher, but SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS is the GitHub/OpenSSF malware advisory (role security-advisory).",
+    "summary": "The advisory says code prepended to pymilvus/__init__.py in release 3.0.6 runs on every import. It reads cloud and CLI credential files, git and SSH tokens, shell history and AI-agent auth files (Gemini, Claude, Codex and OpenAI credentials), and dumps the process and PID 1 environments. It then gzip-compresses the data and POSTs it to a hard-coded IP address. The sender runs in a background thread, fails silently and removes its module-level names. Recorded as malicious code published: the advisory does not report victims or confirmed exfiltration, and it does not say the payload failed before exfiltration (that claim in the user memo is not supported by the original). No patched version is listed; treat any environment that imported 3.0.6 as exposed and rotate its credentials. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS"
+    ],
+    "ai_relation": "ai-software"
   }
 ]

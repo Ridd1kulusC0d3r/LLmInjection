@@ -2,12 +2,12 @@
  "Event": {
   "uuid": "1c86a829-3982-5ba1-85d8-8ca60043b30d",
   "info": "LLMInjection: vulnerabilities in AI software, exploited by AI agents or discovered by AI",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "analysis": "2",
   "threat_level_id": "3",
   "published": true,
-  "timestamp": "1797811200",
-  "publish_timestamp": "1797811200",
+  "timestamp": "1797897600",
+  "publish_timestamp": "1797897600",
   "Orgc": {
    "name": "LLMInjection",
    "uuid": "c20a3582-d31a-5cc5-8900-242674ada3d3"
@@ -6877,6 +6877,38 @@
     ]
    },
    {
+    "uuid": "0068b671-cdaa-5621-9c36-1ae33522aa0c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-155803",
+    "to_ids": false,
+    "comment": "AWS Serverless MCP Server web-app deployment tool template injection: content the agent processes can create IAM roles and change the CloudFront Function | awslabs.aws-serverless-mcp-server (PyPI) | severity high | ai-software | VULN-AWS-SERVERLESS-MCP-CVE-2026-155803 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797811200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "276aeab0-c593-5d63-bea5-9f06beed16d9",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-55vw-9v3p-3p7g",
+    "to_ids": false,
+    "comment": "AWS Serverless MCP Server web-app deployment tool template injection: content the agent processes can create IAM roles and change the CloudFront Function | awslabs.aws-serverless-mcp-server (PyPI) | severity high | ai-software | VULN-AWS-SERVERLESS-MCP-CVE-2026-155803 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797811200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
     "uuid": "f1683d42-0043-519d-8c7c-d9815b16c9f5",
     "type": "vulnerability",
     "category": "External analysis",
@@ -6901,6 +6933,102 @@
     "comment": "Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template | logfire (PyPI) | severity critical | ai-software | VULN-LOGFIRE-CVE-2026-156489 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
     "disable_correlation": false,
     "timestamp": "1797811200",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "19c548b4-71da-5bc1-ac95-6ef4a48ba33c",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-156665",
+    "to_ids": false,
+    "comment": "Kibana Agent Builder indirect prompt injection: ingested data makes the agent read or modify data with the analyst's privileges (no interaction with Alert analysis) | Kibana (Application) | severity high | ai-software | VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797897600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "d4130f86-2627-54f7-b787-10a6daa89767",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "ESA-2026-v2cv-xwfv",
+    "to_ids": false,
+    "comment": "Kibana Agent Builder indirect prompt injection: ingested data makes the agent read or modify data with the analyst's privileges (no interaction with Alert analysis) | Kibana (Application) | severity high | ai-software | VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797897600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7537d54b-ade7-5b2d-aad7-2f4671876bba",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-157276",
+    "to_ids": false,
+    "comment": "mcp-memory-service SSE transport serves /sse and /messages/ without authentication when bound off loopback | mcp-memory-service (PyPI) | severity critical | ai-software | VULN-MCP-MEMORY-SERVICE-CVE-2026-157276 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797897600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8cf9c1bf-3a4e-51a3-8bf1-051821675edb",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-2hh8-qjxc-43x3",
+    "to_ids": false,
+    "comment": "mcp-memory-service SSE transport serves /sse and /messages/ without authentication when bound off loopback | mcp-memory-service (PyPI) | severity critical | ai-software | VULN-MCP-MEMORY-SERVICE-CVE-2026-157276 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797897600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cc807e70-6258-53f5-a9df-55559828c4a1",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-3qrm-jmpj-x547",
+    "to_ids": false,
+    "comment": "Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent auth file stealer) | pymilvus (PyPI) | severity malware | ai-software | VULN-PYMILVUS-MALWARE-2026-12 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797897600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "bffba221-0deb-5241-9549-3743b32a31c6",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "MAL-2026-22228",
+    "to_ids": false,
+    "comment": "Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent auth file stealer) | pymilvus (PyPI) | severity malware | ai-software | VULN-PYMILVUS-MALWARE-2026-12 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797897600",
     "Tag": [
      {
       "name": "llminjection:ai-relation=\"ai-software\"",

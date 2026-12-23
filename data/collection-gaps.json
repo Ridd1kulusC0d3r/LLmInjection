@@ -2757,15 +2757,15 @@
       "id": "CG-118",
       "pir": "PIR-04",
       "unknown": "Nenhum indicador de rede do operador da Gambit lido no relatório",
-      "why": "Limita o dossiê Strix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Existem IPs ou contas de gateway públicas ligadas às runs?",
+      "why": "Limita o dossiê Strix e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Existem IPs ou contas de gateway públicas ligadas às runs? Fechada em 2026-12-23: os IOCs de rede da Gambit (5 IPv4, 11 domínios, 9 URLs) foram lidos no relatório original e estão em detections/iocs/agentic-frameworks-historical.csv (SRC-GAMBIT-AI-AGENTS-RETAILERS); a lacuna saiu do dossiê Strix.",
       "collection_type": "parceiro",
       "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
       "feeds": [
         "FEED-AI-ACTOR-TRACKER"
       ],
       "priority": "média",
-      "status": "aberta",
-      "review": "pendente",
+      "status": "fechada",
+      "review": "analista",
       "refs": [
         "TOOL-STRIX"
       ],
@@ -2773,14 +2773,15 @@
         {
           "file": "data/tool-dossiers/strix.json",
           "pointer": "gaps",
-          "text": "Nenhum indicador de rede do operador da Gambit lido no relatório"
+          "text": "Nenhum indicador de rede do operador da Gambit lido no relatório",
+          "kind": "analyst"
         }
       ]
     },
     {
       "id": "CG-119",
       "pir": "PIR-02",
-      "unknown": "Versão do Strix usada nos incidentes",
+      "unknown": "Versão do Strix usada nos casos da Gambit, do JPCERT/CC e da Zenity (a SOCRadar cita 1.7.1)",
       "why": "Limita o dossiê Strix e a resposta da PIR-02 (Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?). Pergunta do dossiê: Qual versão e imagem sandbox aparecem nos events.jsonl recuperados?",
       "collection_type": "feed",
       "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
@@ -2797,7 +2798,7 @@
         {
           "file": "data/tool-dossiers/strix.json",
           "pointer": "gaps",
-          "text": "Versão do Strix usada nos incidentes"
+          "text": "Versão do Strix usada nos casos da Gambit, do JPCERT/CC e da Zenity (a SOCRadar cita 1.7.1)"
         }
       ]
     },
@@ -6443,6 +6444,30 @@
           "file": "scripts/cti_model.py",
           "pointer": "killchain.DM-CAMP-TEAMPCP-LITELLM",
           "text": "Fases da kill chain sem descrição nas fontes (TeamPCP (LiteLLM)): Reconhecimento, Evasão, Descoberta, Mov. lateral, Coleta, Impacto."
+        }
+      ]
+    },
+    {
+      "id": "CG-275",
+      "pir": "PIR-05",
+      "unknown": "Posição do fornecedor sobre o abuso e sobre a premissa de autorização do prompt padrão",
+      "why": "Limita o dossiê Strix e a resposta da PIR-05 (Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?). Pergunta do dossiê: A usestrix mudou o prompt ou passou a detectar uso abusivo?",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "TOOL-STRIX"
+      ],
+      "origin": [
+        {
+          "file": "data/tool-dossiers/strix.json",
+          "pointer": "gaps",
+          "text": "Posição do fornecedor sobre o abuso e sobre a premissa de autorização do prompt padrão"
         }
       ]
     }

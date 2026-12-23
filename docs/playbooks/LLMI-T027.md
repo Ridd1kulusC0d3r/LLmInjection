@@ -121,5 +121,5 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 7. Go deeper (links only)
 
-- **Tools and projects:** [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections)
+- **Tools and projects:** [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections), [cisco-ai-defense/aibom](https://github.com/cisco-ai-defense/aibom)
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T027)

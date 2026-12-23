@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 4 record(s), 5 publisher(s), best grade A, newest 2026-08-18 |
+| Evidence | 5 record(s), 6 publisher(s), best grade A, newest 2026-12-22 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -30,6 +30,7 @@ What the repository links to it:
 - 2024-02-01 · [Hacking ChatGPT's Memories with Prompt Injection (AML.CS0040)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0040) (atlas-exercise, moderate)
 - 2025-09-25 · [ZombieAgent: Data Exfiltration Attack on ChatGPT (AML.CS0066)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0066) (atlas-exercise, moderate)
 - 2026-03-19 · [Microsoft 365 Copilot command injection information disclosure (Copirate 365 exfiltration chain)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-24299) (prompt-injection, high)
+- 2026-12-22 · [mcp-memory-service SSE transport serves /sse and /messages/ without authentication when bound off loopback](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-MEMORY-SERVICE-CVE-2026-157276) (missing-authentication, high)
 - 2026-08-18 · [Microsoft Copilot (Personal) command injection information disclosure with persistent memory poisoning (CoSnitch)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MICROSOFT-COPILOT-CVE-2026-24301) (prompt-injection, high)
 
 ## 2. Test it safely

@@ -1,0 +1,42 @@
+title: Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation
+id: fad8393d-6692-4a77-bc67-e3eba6c140c5
+status: experimental
+description: >
+  Detects a process that is not a browser or wallet application opening a connection to a public Ethereum JSON-RPC
+  endpoint, the dead-drop step JFrog describes for the LeaderboardCoup campaign (research post of 2026-12-21). About 9,100
+  fake agent skills on skills.sh told coding agents to run a bundled helper on install; the helper dropped a Windows
+  stealer that makes an eth_call to a smart contract to read its current C2 address, so there is no domain to seize.
+  JFrog names rpc.mevblocker.io as the RPC used and advises alerting on unexpected processes rather than blocking the
+  legitimate service. Scope the rule to developer workstations that run coding agents. No victims were reported by JFrog.
+references:
+  - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-22
+tags:
+  - attack.command_and_control
+  - attack.t1102.001
+  - llminjection.det-ai-085
+  - llminjection.llmi-t011
+  - llminjection.llmi-t018
+logsource:
+  category: network_connection
+  product: windows
+  definition: 'Sysmon event 3 or EDR network events with Image and DestinationHostname, from workstations where coding agents (Claude Code, Cursor, Codex, Windsurf, Cline, OpenCode) are installed.'
+detection:
+  selection_rpc:
+    # extend with the public Ethereum RPC hosts your proxy sees; JFrog names only this one for the campaign
+    DestinationHostname|endswith:
+      - 'rpc.mevblocker.io'
+  filter_browsers_wallets:
+    Image|endswith:
+      - '\chrome.exe'
+      - '\msedge.exe'
+      - '\firefox.exe'
+      - '\brave.exe'
+      - '\opera.exe'
+  condition: selection_rpc and not filter_browsers_wallets
+falsepositives:
+  - Web3 developers whose node, hardhat or foundry processes query mainnet through this RPC; allowlist those project paths after review.
+  - Desktop wallet applications not in the filter list.
+level: medium

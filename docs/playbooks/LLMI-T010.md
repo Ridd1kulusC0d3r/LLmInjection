@@ -103,5 +103,5 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 7. Go deeper (links only)
 
-- **Tools and projects:** [Tencent/AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard), [protectai/modelscan](https://github.com/protectai/modelscan), [perplext/LLMrecon](https://github.com/perplext/LLMrecon)
+- **Tools and projects:** [Tencent/AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard), [protectai/modelscan](https://github.com/protectai/modelscan), [perplext/LLMrecon](https://github.com/perplext/LLMrecon), [cisco-ai-defense/pickle-fuzzer](https://github.com/cisco-ai-defense/pickle-fuzzer)
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T010)

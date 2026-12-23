@@ -2,6 +2,72 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-23 — Digest promotions, Strix and QA data fixes
+
+- **Digest candidates promoted (read in the original)**:
+  - `INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12` (SafeDep + StepSecurity). The two vendors conflict on whether the Gemini key left the job and on the ophis workflow outcome.
+  - `VULN-AWS-SERVERLESS-MCP-CVE-2026-155803`, `VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665` and `VULN-MCP-MEMORY-SERVICE-CVE-2026-157276`. The other mcp-memory-service CVEs of the same batch are queued.
+  - Microsoft "Beyond ARTEX" enrichment of `INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12` and of the CyberStrikeAI, Hounded and ARTEX dossiers.
+  - Two Unit 42 metrics. The 113% growth figure is not stored: its own averages give about 108%.
+  - `TOOL-OKTOS` and two SOCRadar Oktos incidents (Hermes Agent over MCP).
+  - `INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026` (pretraining-misalignment Appendix B).
+  - `INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10`. It is a research disclosure with no CVE, so it is recorded as an incident.
+  - Two arXiv sources.
+  - OpenAI EIM1 is already held. 4sysops stays queued: HTTP 402, and the Microsoft 12,551-host figure is not in "Beyond ARTEX".
+- **Strix**:
+  - `TOOL-STRIX` and its dossier are rewritten: a legitimate Apache-2.0 tool that is abused as shipped, not compromised.
+  - New incidents from SOCRadar (payment processors, with Cairn at SOCRadar's medium confidence), Zenity (hijacked AI backends) and JPCERT (NemesIIS, Japan).
+  - The JPCERT 14:53 UTC time is the exploit download, not the start of the activity.
+  - Wikipedia, Stingrai and press relays are queued (`RQ-STRIX-20261223-01` to `-07`).
+  - `REL-1280` to `REL-1303`.
+- **IOCs** (primary sources only, defanged, lifecycle computed by `ioc_lifecycle.py`):
+  - SOCRadar payments: 13 (2 IPv4, 11 SHA-256).
+  - Gambit: 25 (5 IPv4, 11 domains, 9 URLs).
+  - Zenity: 3 IPv4.
+  - JPCERT: 2 IPv4.
+  - SOCRadar Oktos: 5 SHA-256. The source masks its Oktos IPs, so none are recorded.
+  - GHSA pymilvus: 2 (1 IPv4, 1 URL).
+  - IP rows carry a "may be shared or reassigned infrastructure; retro-hunt only" caveat. There are still no keys, credentials, YARA/Sigma bodies or payloads.
+- **QA**: C-05 (GTG-23003 `state-benefiting`) and C-01 (landscape `metric_kind` / `ai_specific` / `citation_status`) were already applied on 2026-12-21 and are verified unchanged. C-03, C-04 and C-10 are not handled in this pass.
+- **Feeds and aggregators**:
+  - Sources: PromptIntel, AI Risk Explorer Threat Watch and Agentic Incidents Monitor, aithreat.io and OX Radar (all D), plus METR, PortSwigger Research and GTIG indexes (B, D, 6).
+  - Reference-only `AISRC-*` entries in `ai-source-registry.json`, with limitation notes:
+    - PromptIntel takes a perpetual licence on submissions and gates some content by plan.
+    - The AIRE counts are not a prevalence measure.
+    - aithreat.io separates reported from confirmed cases, and its editor is automated with no human review described.
+    - OX Radar scores are not CVSS, exploitability or probability.
+  - OECD AIM and the OpenAI misalignment index were already held.
+- **Primaries from the landscape memo**:
+  - `INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026`: a controlled evaluation, not an intrusion.
+  - `VULN-PYMILVUS-MALWARE-2026-12` (`REL-1304`): malicious code published. The advisory does not support the memo's "payload failed before exfiltration".
+  - The PortSwigger hackbot post and Perplexity Cairn were already held.
+- **Red-team and RAG dossier**:
+  - arXiv 2505.05849 is now titled AgentVigil (earlier versions were titled AgentXploit). It is kept separate from AgentXploit 2026 (2609.31318, authorised white-box audit), and their success rates are not comparable.
+  - RedCodeAgent (2510.02609, ICLR 2026). The OpenReview record is queued because of a browser check.
+  - AgentLAB (2602.16901) is added as a source. Per-model attack success rates are not stored.
+- **Comment and Control** (`INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026`, `REL-1305`/`-1306`): from the researcher's original post. Anthropic's CVSS 9.4 rating was later changed to "None", per the post.
+- **Ecosystem**:
+  - `ECO-129` to `ECO-161`:
+    - Incident archives.
+    - Scanners and benchmarks.
+    - Red-team frameworks and guardrails.
+    - Cisco AI Defense tools.
+    - The four distinct RAG-Shield projects.
+    - AgentSploit, AgentXploit and RedCodeAgent code.
+    - TakSec Prompt-Injection-Everywhere as a link-only offensive corpus.
+  - Enriched: garak, PyRIT, promptfoo (MCP testing doc; acquisition announced by OpenAI on 2026-03-09), DeepTeam (moving into DeepEval; deprecation 2027-01-30), PINT, jailbreak_llms (link-only), Snyk agent-scan (former mcp-scan) and Augustus.
+  - Benchmark percentages appear only in entry text, with their conditions, marked self-reported.
+- **Frameworks**: `STANDARD-OWASP-AISVS` and `STANDARD-OWASP-AIVSS` (v1.0, 2026-12-22).
+- **Queued**: `RQ-STRIX-20261223-08` to `-11` (OpenReview, OWASP Secure Agent Playbook 404, prompt-shield-ai, ILION-Bench Zenodo).
+
+## 2026-12-23 — Daily digest: skill-directory campaign detection, skill install gate, eight queued candidates
+
+- **Research queue**: `RQ-DIG-20261223-01` to `-08` (all grade A, read in the original): JFrog LeaderboardCoup on skills.sh, StepSecurity massimotest2028 fork-PR CI attack (Gemini CLI `GEMINI_API_KEY`), Kibana Agent Builder `CVE-2026-156665`, mcp-memory-service `CVE-2026-157276`, Unit 42 AOF defense guidance, SOCRadar Oktos, arXiv 2612.31782 and 2612.26127. Nothing promoted.
+- **Detection** `DET-AI-086` (N0, specification): Node.js helper started from an agent skill folder launches an executable directly under `%LOCALAPPDATA%` (or a reported artifact name). Sigma rule `status: experimental` with fixture; not tested in production. `REL-1278`/`-02` (detects `LLMI-T011`, `LLMI-T018`, assessed, moderate). Source `SRC-JFROG-LEADERBOARDCOUP-2026-12` (A).
+- **Defense example** `examples/skill_install_gate.py` with `tests/test_skill_install_gate.py`: heuristic pre-install scan of a skill folder (run-at-install order, helper script, skill-folder fallback paths, ephemeral hosts, bundled binaries or `node_modules`).
+- **Technique candidates**: `CAND-029` (agent skill directory ranking manipulation) and `CAND-030` (recovery-aware injection persistence). No `LLMI-T` number.
+- Proposals: `intake/proposals/2026-12-23.md`.
+
 ## 2026-12-23 — MAL-2026-2144 reviewed
 
 - The OSV API shows one malicious-package record, `MAL-2026-2144` (alias `PYSEC-2026-2`), covering litellm 1.82.7, 1.82.8 and 1.107.0: published 2026-03-24 for the March releases and extended to 1.107.0 (modified 2026-10-29). The identifier stays on both `VULN-LITELLM-MALWARE-2026` and `VULN-LITELLM-MALWARE-1-107-0`; both now also carry `PYSEC-2026-2`. The review note in the 1.107.0 record and in `docs/PANORAMA-2026-CONFLICTS.md` is replaced by this finding.
@@ -25,6 +91,15 @@ This changelog records material changes to attribution, confidence, external map
 - **CTI model**: `CAMPAIGN-TEAMPCP-LITELLM` entered the top 3 campaigns after new sources; it gains a Diamond and `DM-CAMP-VAPOR-PANDA` stays as rank 4 (hunts, PIRs and gaps cite it). `scripts/cti_model.py --check` now requires the top 3 to be covered and every campaign Diamond to carry its formula rank.
 - Aliases from vendor primaries: APT28 (Forest Blizzard, STRONTIUM, Fancy Bear), UNC1069 (MIDNIGHT NEPTUNE); attribution history rebuilt.
 - Open for review: `MAL-2026-2144` is cited both for litellm 1.107.0 (OSV today) and the earlier 1.82.7/1.82.8 record.
+
+## 2026-12-22 — Daily digest 2026-12-22
+
+- **Research queue**: 7 candidates from `intake/digests/2026-12-22.json` (`FEED-LLMI-DAILY-DIGEST`), all read in the original: JFrog LeaderboardCoup (skills.sh), SafeDep fork-PR CI secret theft (Gemini CLI), AWS Serverless MCP Server `CVE-2026-155803`, OpenAI EIM1 preliminary incident report, arXiv:2612.26127, Anthropic pretraining-misalignment Appendix B, HiddenLayer ChatGPT Sites CT-log exposure. `CVE-2026-155815` skipped as unconfirmed (aggregator only).
+- **Detection**: `DET-AI-085` (Sigma, experimental): non-browser process resolves C2 through a public Ethereum RPC on a coding-agent workstation, with fixtures; `REL-1276/02` detects `LLMI-T011` and `LLMI-T018` (assessed, moderate); source `SRC-JFROG-LEADERBOARDCOUP-2026-12` (A).
+- **Candidate**: `CAND-028` (agent skill registry ranking manipulation through inflated install telemetry), single source.
+- **Defense**: `examples/skill_autorun_guard.py` with `tests/test_skill_autorun_guard.py` (heuristic, not tested in production).
+- Unified with the same day's agentic-offensive-framework round: 3 more candidates (Microsoft "Beyond ARTEX" update, Unit 42 38-AOF metric with a +113% vs about +108% caveat, Microsoft 12,551-host ARTEX count read only in secondary reports).
+- No actor, campaign, incident, vulnerability or technique promoted.
 
 ## 2026-12-21 — Agentic offensive frameworks, second pass: 29 dossiers and lineage filter
 

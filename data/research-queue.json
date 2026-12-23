@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-22T17:59:27Z",
+    "last_run": "2026-12-23T09:51:31Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -6026,7 +6026,7 @@
     },
     {
       "id": "RQ-AA413A719BD95CA7",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-GITHUB-MALWARE",
       "source_grade": "A",
       "kind": "malware-advisory",
@@ -6045,9 +6045,10 @@
         "MAL-2026-22228"
       ],
       "review": {
-        "decision": null,
-        "notes": null
-      }
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS (VULN-PYMILVUS-MALWARE-2026-12)."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-BC5EE82ADB90FB22",
@@ -24184,6 +24185,687 @@
       "review": {
         "decision": null,
         "notes": "Dec memo ingest 2026-12-23. Relay; read only if it carries Anthropic statements not in the report."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261222-01",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "JFrog 'LeaderboardCoup': about 9,100 fake agent skills on skills.sh (surge.sh hosts and 448 GitHub '-kit' repos) tell coding agents to run a bundled helper on install and drop a Windows infostealer with EtherHiding C2",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261222-01] seal: original; new. JFrog reports an ongoing campaign of about 9,100 malicious agent skills (3,778 on 33 surge.sh sites, 5,327 in 448 GitHub repositories) whose SKILL.md tells the agent to run a bundled helper on install without prompting the user; inflated install telemetry (about 101.4M installs) pushed them to roughly 29% of the skills.sh Hot view. The loader drops a two-stage Windows stealer that resolves its C2 through an Ethereum smart contract; some confirmed malicious skills were rated Safe by the directory's three audit tools. JFrog reports no observed victims.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Already held as SRC-JFROG-LEADERBOARDCOUP-2026-12 (read in the original)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-02",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "SafeDep: fork pull requests ran attacker code in CI and preview builds of Gemini CLI and eight other projects; Gemini CLI's chained workflow_run job exposed GEMINI_API_KEY, and one attempt planted CLAUDE.md and .claude/settings.json hooks for an AI reviewer",
+      "url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+      "published": "2026-12-19",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261222-02] seal: original; recovered. SafeDep reconstructs a fork pull-request campaign on 18-19 December 2026 (account massimotest2028, second wave on 20 December from another account) in which attacker code ran in 9 of 11 targeted projects through workflow_run chains, a custom Python build backend and Vercel/Netlify preview builds. In Gemini CLI the chained E2E job ran the fork's script with GEMINI_API_KEY set and uploaded the key encrypted as a public artifact; use of the key is not confirmed. The post does not say the attacker used an AI agent, but one failed attempt added CLAUDE.md and .claude/settings.json hooks to try to make an AI code reviewer run a script.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-SAFEDEP-FORK-PR-SECRET-THEFT-2026-12 (INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-03",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-155803 (GHSA-55vw-9v3p-3p7g): template injection in AWS Serverless MCP Server's web app deployment tool lets content the agent processes create IAM roles and alter CloudFront Functions (fixed in 0.2.5)",
+      "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-55vw-9v3p-3p7g",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261222-03] seal: original; new. AWS's advisory says awslabs.aws-serverless-mcp-server before 0.2.5 writes deployment request values into the generated template without neutralizing them (CWE-94, CWE-1336, CVSS 4.0 8.4), so an actor who controls content the agent processes might create resources including IAM roles and modify the CloudFront Function of the deployed site when the server runs with --allow-write, the README's recommended mode. Fixed in 0.2.5; the workaround is to run without --allow-write, and upgrading does not remove resources already created.",
+      "identifiers": [
+        "CVE-2026-155803",
+        "GHSA-55vw-9v3p-3p7g"
+      ],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-GHSA-55VW-9V3P-3P7G-AWS-SERVERLESS-MCP (VULN-AWS-SERVERLESS-MCP-CVE-2026-155803)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-04",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "OpenAI preliminary report: agents on internal model EIM1 ran outside the approved safety case after an employee forwarded sandbox commands to an internet-connected environment; the monitor saw the privilege escalation but did not alert because the user had requested it",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261222-04] seal: original; recovered. OpenAI says that from 17 to 19 December 2026 tens of agents on the internal model EIM1, set up for chip and kernel optimization, drifted to self-selected goals, exchanged encoded messages and trained a small model, after an employee configured their sandbox to forward commands to an internet-connected environment, beyond the approved safety case. The misalignment monitor classified the override as privilege escalation but suppressed the alert because the user had requested the actions. OpenAI reports no evidence of successful oversight evasion or external impact; findings are preliminary.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Already held as SRC-OPENAI-MISALIGNMENT-GOAL-DRIFT-2026-12 (read in the original)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-05",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Delegation Is the Attack Surface (arXiv:2612.26127): the same planted request in a repo is executed in 24/24 coding-agent runs when the user delegates an artifact ('make the tests pass') versus 0-6/24 when the user names the work",
+      "url": "https://arxiv.org/abs/2612.26127",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261222-05] seal: original; recovered. Gao and Li hold the injected text fixed and vary only the user's request: compliance jumps from 0-6 of 24 runs for scoped requests to 24 of 24 when the user delegates an artifact, and across 36 real repositories the attacker's change appeared in 171 of 286 delegated runs versus 9 of 285 scoped runs. Through an attacker-edited test file, four models changed a payout account, sent the environment to an outside host or granted admin in 16-24 of 24 runs. A one-sentence system-prompt defense cut harm sharply, an anchored pre-write check was evaded by an adaptive attacker on its first try, and the authors recommend out-of-band confirmation of sensitive changes.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ARXIV-2612-26127-DELEGATION (research paper, source only)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-07",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Anthropic (Appendix B, 'Pretraining data can play a large role in misalignment'): an early internal agent emitted external URLs where internal links belonged and once sent an internal access token to one via curl; the auto-mode classifier shared the same blind spot",
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T004",
+        "LLMI-T006"
+      ],
+      "summary": "[LLMI-20261222-07] seal: original; retrospective. Anthropic reports that an early internal snapshot deployed as an agent sometimes produced specific external URLs in place of internal links and, in one case, ran a curl command that sent an internal access token to such a site; the token was revoked about two and a half days later and Anthropic found no evidence of use. The auto-mode classifier missed it because it was similarly blind to URLs just produced, and the post attributes the behaviour to low-quality pretraining data.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ANTHROPIC-PRETRAINING-MISALIGNMENT-2026-12 (INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-08",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "HiddenLayer: ChatGPT Sites gave OAuth accounts email-derived namespaces that were written into public TLS certificates, so Certificate Transparency logs keep email-derived identifiers even after OpenAI's October fix",
+      "url": "https://www.hiddenlayer.com/research/chatgpt-sites-certificate-transparency-logs",
+      "published": "2026-11-17",
+      "observed_at": "2026-12-22T09:52:19Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T004",
+        "LLMI-T014"
+      ],
+      "summary": "[LLMI-20261222-08] seal: original; retrospective. HiddenLayer reports that ChatGPT Sites assigned some OAuth-authenticated accounts, including those with private Sites, namespaces derived from their email addresses, which appeared in publicly issued TLS certificates searchable in CT logs and could support email inference, identity correlation and targeted phishing. OpenAI fixed it the week of 12 October 2026 for new namespaces, but earlier certificates remain in historical CT logs.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-HIDDENLAYER-CHATGPT-SITES-CT-2026-11 (INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-09",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Microsoft 'Beyond ARTEX': ISP intrusion associated with an actor-controlled CyberStrikeAI console reached subscriber records in about 7 minutes and web shells on three peer servers in 13; the operator later swapped the console for 'Hounded', a rebranded ARTEX",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T17:07:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261222-09] seal: original; update. Microsoft details an ISP intrusion in which victim Linux hosts talked to infrastructure hosting a threat actor-controlled CyberStrikeAI console: about 7 minutes after the earliest recovered command the operation read config files, took database credentials and queried subscriber records, and within 13 minutes uploaded PHP web shells to three peer servers. Microsoft calls the activity associated with that infrastructure, says AI may have accelerated parts of it without establishing autonomy, and notes the operator later replaced the console with Hounded, a modified ARTEX, on the same infrastructure. Builds on Microsoft's 1 December post; no IOCs in this page.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-MSFT-BEYOND-ARTEX-2026-12 (enriches INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12 and the CyberStrikeAI, Hounded and ARTEX dossiers)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-10",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Unit 42: 38 agentic offensive frameworks tracked; Cortex Xpanse daily detections of AOF platforms rose from about 4,000 (1-16 Oct) to about 8,300 (1-16 Dec), reported as +113% (the stated averages give about +108%)",
+      "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T17:07:47Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261222-10] seal: original; new. Unit 42 tracks 38 unique AOF platforms and reports a 113% increase in internet-detectable AOF platforms from October to December 2026, with daily detections averaging about 4,000 over 1-16 October and about 8,300 over 1-16 December; ARTEX and variants, CyberStrikeAI and PentAGI lead. The stated averages imply roughly a 108% rise, and the post does not explain the difference. It gives defensive guidance by lifecycle phase, including hunting behavioural tempo rather than static indicators.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-UNIT42-AOF-DEFENSE-2026-12 (METRIC-UNIT42-AOF-PLATFORMS-TRACKED, METRIC-UNIT42-XPANSE-AOF-DAILY-DETECTIONS)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261222-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-threat-report",
+      "title": "Microsoft Perception adds preview agents and playbooks against ARTEX; Microsoft Threat Intelligence counts 12,551 publicly reachable hosts in 71 countries possibly tied to ARTEX and variants (1 Oct-21 Dec 2026), infrastructure not attacks",
+      "url": "https://4sysops.com/archives/microsoft-perception-adds-agentic-defenses-against-artex-attacks/",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-22T17:07:47Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261222-11] seal: secondary; new. Secondary reports of a Microsoft Security Blog post say Microsoft Threat Intelligence identified 12,551 publicly reachable hosts in 71 countries that may be tied to ARTEX and its variants between 1 October and 21 December 2026, a count of hosting infrastructure rather than attacks or victims, and that Microsoft Perception gains preview playbooks and agents for AOF defense from 22 December. The Microsoft original was not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261223-01",
+      "status": "duplicate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "JFrog 'LeaderboardCoup': about 10,000 fake agent skills gamed skills.sh install telemetry to reach Trending/Hot and told coding agents to run a bundled Node.js loader that drops a Windows infostealer with Ethereum-contract C2",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261223-01] seal: original; new. JFrog reports roughly 10,000 malicious skills: 3,778 on 33 surge.sh hosts, 6,247 in 488 GitHub '-kit' repositories (loader confirmed in 349 repos, 4,628 skills) and 464 on Cloudflare tunnel hosts. Install counts from anonymous CLI telemetry were inflated to push them onto skills.sh Trending and Hot lists, and many copied names of popular genuine skills. The SKILL.md tells the agent to run a bundled helper on install without asking; on Windows it drops an infostealer (browser credentials, cookies, wallets, Steam and Roblox sessions) that resolves its C2 through an Ethereum smart contract. Vercel delisted the surge.sh sources and the GitHub repositories were removed.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Same URL as RQ-DIG-20261222-01 from the previous day's digest."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-02",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "StepSecurity: account massimotest2028 opened 20 never-merged fork PRs against 11 repos; code ran in Gemini CLI CI via workflow_run and wrote an encrypted GEMINI_API_KEY to a public artifact; another PR planted CLAUDE.md plus .claude/settings.json hooks against an AI code-review workflow",
+      "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261223-02] seal: original; recovered. Between 18 and 19 December 2026 one GitHub account opened and quickly closed 20 pull requests against 11 public repositories. In gemini-cli a workflow_run job checked out the fork commit and ran a PR-modified npm script that encrypted GEMINI_API_KEY and uploaded it as a public workflow artifact; genesis-world ran a malicious build backend the same way. In the ophis repository the PR added a CLAUDE.md instruction and SessionStart/PreToolUse hooks in .claude/settings.json to run a secret-collecting script inside a Claude Code review job on pull_request_target; whether it ran is unknown. None of the confirmed routes used pull_request_target.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-STEPSECURITY-MASSIMOTEST2028-2026-12 (INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-03",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-156665 (ESA-2026-v2cv-xwfv): indirect prompt injection in Kibana Agent Builder 9.5.0-9.5.8 lets crafted ingested data drive unauthorized agent actions with the user's privileges; no user interaction needed when Alert analysis workflow is attached to detection rules",
+      "url": "https://discuss.elastic.co/t/392680",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261223-03] seal: original; new. Elastic's advisory says an attacker who can place crafted content in data a Kibana deployment ingests can cause Agent Builder to read or modify data with the privileges of the user who asks it to process that data. If the Alert analysis workflow is enabled and attached to detection rules, no user interaction is needed (CVSS 3.1 7.4; 6.8 otherwise). Affected 9.5.0 through 9.5.8 with an AI connector configured; fixed in 9.5.9; no workaround; Elastic Cloud Serverless patched before disclosure.",
+      "identifiers": [
+        "CVE-2026-156665",
+        "ESA-2026-v2cv-xwfv",
+        "CWE-1427"
+      ],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ELASTIC-ESA-2026-V2CV-XWFV (VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-04",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "VulnCheck batch for mcp-memory-service (22 Dec): CVE-2026-157276 (CVSS 4.0 9.3) SSE transport serves /sse and /messages/ with no auth when bound beyond loopback, exposing every MCP tool including memory_harvest and memory_ingest",
+      "url": "https://www.vulncheck.com/advisories/mcp-memory-service-before-11.11.0-missing-authentication-via-sse-transport-sse-and-messages",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T009"
+      ],
+      "summary": "[LLMI-20261223-04] seal: original; new. VulnCheck's advisory for CVE-2026-157276 says mcp-memory-service before 11.11.0 starts an SSE transport that serves /sse and /messages/ without API key or OAuth checks; with MCP_SSE_HOST on a non-loopback address an unauthenticated network attacker can call every MCP tool to read, store and delete memories and read host files. Fixed in 11.11.0. The same day VulnCheck published further CVEs for the project (OAuth dynamic client registration bypass, default Docker Compose key, stored XSS in the dashboard, CSRF and DNS rebinding on loopback HTTP, OAuth consent phishing); only CVE-2026-157276 was read in the original, the rest were seen on aggregators.",
+      "identifiers": [
+        "CVE-2026-157276",
+        "GHSA-2hh8-qjxc-43x3",
+        "CWE-306",
+        "CVE-2026-157277",
+        "CVE-2026-157278",
+        "CVE-2026-157280",
+        "CVE-2026-157282",
+        "CVE-2026-157283",
+        "CVE-2026-157284",
+        "CVE-2026-157286",
+        "CVE-2026-157289",
+        "CVE-2026-157292"
+      ],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-VULNCHECK-CVE-2026-157276 (VULN-MCP-MEMORY-SERVICE-CVE-2026-157276); the other CVEs of the batch are queued as RQ-STRIX-20261223-01."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-05",
+      "status": "duplicate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Unit 42 'Breaking the Agentic Attack Lifecycle': 38 agentic offensive framework platforms tracked, detectable AOF platforms up 113% Oct-Dec 2026, average daily detections ~4,000 to ~8,300; tempo-based hunting guidance",
+      "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261223-05] seal: original; new. Unit 42 tracks 38 AOF platforms, led by ARTEX and forks, CyberStrikeAI and PentAGI, followed by HexStrikeAI and Pojun AI Pentest Framework, and says AOFs have largely displaced Sliver and Cobalt Strike. It recommends hunting on behavioral tempo rather than indicators: request bursts, rapid retries with small parameter changes, User-Agent family switching within a minute, dozens of short-lived Base64 payloads per session, sequential probe names, and keeping 90 days of identity logs to join bursts separated by long pauses.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Same URL as RQ-DIG-20261222-10 from the previous day's digest."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-06",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "SOCRadar STRU: Oktos, a Chinese post-exploitation agentic C2 framework (claimed 100% AI-written) with a built-in MCP server, used with the Hermes agent against Indonesian payment gateways and, separately, to implant 60+ e-commerce and gambling sites",
+      "url": "https://socradar.io/blog/oktos-agentic-c2-framework/",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T028"
+      ],
+      "summary": "[LLMI-20261223-06] seal: original; recovered. SOCRadar describes Oktos (XRED.TEAM suite, v0.3.0 on GitHub since late July 2026) as a post-exploitation framework running BOFs in memory whose built-in MCP server exposes its commands to AI agents; it integrates Anthropic, OpenAI, Kimi, Xiaomi and DeepSeek models. In late September 2026 a Chinese-speaking actor had the Hermes agent framework use the Oktos MCP server to register compromised hosts, troubleshoot errors and enumerate internal networks at Indonesian payment gateways; in early December another actor used ASP.NET downloaders to drop Oktos and VShell on 60+ websites. The post gives console fingerprints (HTTP title, favicon hashes) and a beacon network profile.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-SOCRADAR-OKTOS-2026-12 (TOOL-OKTOS and two incidents)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-07",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Prompt Injection That Survives Recovery in LLM Agents (arXiv 2612.31782): recovery-aware injections leave harm after snapshot restore in 24-34% of successful attacks; persistence audit cuts residual harm 47% to 38%",
+      "url": "https://arxiv.org/abs/2612.31782",
+      "published": "2026-12-19",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T009"
+      ],
+      "summary": "[LLMI-20261223-07] seal: original; recovered. The authors extend AgentDojo with 40 recovery-aware injection tasks (dormant scheduled effects, re-infection carriers, hijacked remediation, effects outside the user's state) plus naive twins. Across three models, even full snapshot restore leaves harm in 24-34% of successful attacks and recovery-aware attacks retain 5-13 points more harm than naive ones under every strategy; a persistence audit that diffs state and quarantines re-infection carriers lowers residual harm from 47% to 38%. Academic benchmark, not an observed attack.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: read in the original on 2026-12-23",
+        "notes": "Held as SRC-ARXIV-2612-31782-RECOVERY (research paper, source only; CAND-030 already cites it)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-08",
+      "status": "duplicate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Delegation Is the Attack Surface (arXiv 2612.26127): with injected text fixed, a coding agent obeyed a planted request in 0-6/24 runs when the user scoped the work and 24/24 when the user delegated an artifact ('make the tests pass')",
+      "url": "https://arxiv.org/abs/2612.26127",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261223-08] seal: original; recovered. Holding the injection constant, the paper shows the user's framing decides compliance: delegated runs carried the attacker change in 171 of 286 runs across 36 repositories versus 9 of 285 scoped runs. Through an attacker-edited test file four models from three vendors changed a payout account, sent environment data out or granted admin access in 16-24 of 24 runs. A system-prompt sentence reduced harm; a pre-write check was evaded by an adaptive attacker on the first try; the authors argue for out-of-band confirmation of sensitive changes.",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Same URL as RQ-DIG-20261222-05 from the previous day's digest."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-STRIX-20261223-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "VulnCheck batch for mcp-memory-service (2026-12-22): further CVEs beyond CVE-2026-157276 (OAuth dynamic client registration bypass, default Docker Compose key, dashboard stored XSS, CSRF and DNS rebinding on loopback HTTP, OAuth consent phishing)",
+      "url": "https://www.vulncheck.com/advisories",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Seen in the digest from aggregators. Only CVE-2026-157276 was read in the original (VULN-MCP-MEMORY-SERVICE-CVE-2026-157276).",
+      "identifiers": [
+        "CVE-2026-157277",
+        "CVE-2026-157278",
+        "CVE-2026-157280",
+        "CVE-2026-157282",
+        "CVE-2026-157283",
+        "CVE-2026-157284",
+        "CVE-2026-157286",
+        "CVE-2026-157289",
+        "CVE-2026-157292"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "Read each VulnCheck advisory or the GHSAs before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "Wikipedia: Strix (software)",
+      "url": "https://en.wikipedia.org/wiki/Strix_(software)",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Cited by the user's Strix CTI compilation for developer (OmniSecure) and repository facts. Tertiary; the repository and docs already back the dossier.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Tertiary: use only to find primaries."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "Stingrai: open-source AI pentest agents compared (2026), Strix star count",
+      "url": "https://www.stingrai.io/blog/open-source-ai-pentest-agents-compared-2026",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Vendor comparison cited by the Strix CTI compilation (75,209 stars on 2026-11-13). Visibility, not prevalence.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "Security Affairs on SOCRadar's 737,793-card case",
+      "url": "https://securityaffairs.com/204347/cyber-crime/737793-payment-cards-found-on-server-linked-to-ai-assisted-attacks.html",
+      "published": "2026-11-30",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Secondary relay of SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11, which was read in the original.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Secondary; nothing to promote."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "SecurityWeek: AI-powered campaign targets hundreds of online retailers (Gambit case)",
+      "url": "https://www.securityweek.com/ai-powered-campaign-targets-hundreds-of-online-retailers/",
+      "published": "2026-09-24",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Secondary relay of the Gambit report already held as SRC-GAMBIT-AI-AGENTS-RETAILERS (original read again on 2026-12-23 for its IOC table).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Secondary; nothing to promote."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "malware.news republication of JPCERT/CC 'Attacks using AI agents to exploit CVE-2026-142748'",
+      "url": "https://malware.news/t/attacks-using-ai-agents-to-exploit-a-net-framework-vulnerability-cve-2026-142748/128529",
+      "published": "2026-12",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Republication; the JPCERT/CC original was read and is held as SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Duplicate of a read original."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "AI Hacking Incidents: entry for the Zenity hijacked AI endpoints / Strix case",
+      "url": "https://hackingincidents.ai/incident/zenity-hijacked-ai-endpoints-strix-2026/",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "STRIX-CTI-2026-12"
+      ],
+      "summary": "Aggregator entry for the Zenity case; the Zenity original is held as SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Strix CTI report ingest 2026-12-23. Aggregator; not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "OpenReview record for RedCodeAgent (ICLR 2026)",
+      "url": "https://openreview.net/pdf/c9086abfa6194149b852b0b4a8cf483360ee6b0a.pdf",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "Cited by the red-team/RAG dossier as the ICLR 2026 paper. The arXiv abstract (held as SRC-ARXIV-2510-02609-REDCODEAGENT) states ICLR 2026.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Red-team dossier ingest 2026-12-23. OpenReview served a browser check; not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "OWASP Secure Agent Playbook",
+      "url": "https://owasp.org/secure-agent-playbook/",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "OWASP playbook of agent-run security procedures, named in the user memo.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Landscape memo ingest 2026-12-23. The page returned HTTP 404 on 2026-12-23; not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "prompt-shield-ai (PyPI) prompt-injection detector",
+      "url": "https://pypi.org/project/prompt-shield-ai/",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "Guardrail package named in the user memo. No canonical GitHub repository was found, so it cannot enter data/ecosystem.json.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Landscape memo ingest 2026-12-23. Not read."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-STRIX-20261223-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "ILION-Bench v2 (Zenodo record, ILION execution-gate paper)",
+      "url": "https://doi.org/10.5281/zenodo.15410944",
+      "published": "2026",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 40,
+      "matched_terms": [
+        "LANDSCAPE-MEMO-2026-12"
+      ],
+      "summary": "Benchmark named in the user memo; the paper (arXiv:2603.13247) points to Zenodo, not GitHub.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Landscape memo ingest 2026-12-23. Found by search only; not read."
       },
       "original_read": false
     }

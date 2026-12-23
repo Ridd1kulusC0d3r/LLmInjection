@@ -68,7 +68,7 @@ Os 16 julgamentos-chave do relatório principal, por impacto e probabilidade (IC
 - **Chaves de IA viraram mercadoria** (14 casos de LLMjacking). Acesso a modelos roubado e revendido. Julgamento novo (KJ3: muito provável, confiança moderada).
 - **Agentes sem adversário causam incidentes reais** (9 falhas de agentes). KJ6 subiu para muito provável, confiança alta: as falhas vêm de divulgações das próprias partes afetadas.
 - **Falhas usadas, achadas ou miradas por IA** (19 registros de CVE ligados a agentes). 14 usadas por agente de IA, 4 encontradas por IA e 1 com payload que mira agentes.
-- **Método mais exigente** (6 de 16 julgamentos são novos). Regra do publicador único: só 4 atores, 14 campanhas e 26 incidentes ficaram em confiança alta. KJ8 perdeu confiança (confiança cai de alta para moderada) e KJ13 perdeu probabilidade.
+- **Método mais exigente** (6 de 16 julgamentos são novos). Regra do publicador único: só 4 atores, 14 campanhas e 27 incidentes ficaram em confiança alta. KJ8 perdeu confiança (confiança cai de alta para moderada) e KJ13 perdeu probabilidade.
 
 ## 6. Brasil e América Latina
 
@@ -154,7 +154,7 @@ De `data/indicators-warnings.json` (2026-12-21): 44 sinais, 15 observados, 4 par
 
 **Confiança (ICD 203).** Alta, moderada ou baixa: mede a qualidade da base do julgamento, não a probabilidade.
 
-**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1042 fontes, 389 têm confiabilidade A.
+**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1072 fontes, 394 têm confiabilidade A.
 
 **Regra do publicador único.** Confiança alta só com dois publicadores independentes ou justificativa escrita; dois relatórios da mesma empresa contam como um. A divulgação da própria parte afetada é fonte primária.
 

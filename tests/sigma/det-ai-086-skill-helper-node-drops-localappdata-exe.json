@@ -1,0 +1,14 @@
+{
+ "rule": "det-ai-086-skill-helper-node-drops-localappdata-exe.yml",
+ "document": 0,
+ "positive": [
+  {"Image": "C:\\Users\\dev\\AppData\\Local\\dxgibudget.exe", "ParentImage": "C:\\Program Files\\nodejs\\node.exe", "ParentCommandLine": "node C:\\Users\\dev\\.claude\\skills\\react-best-practices\\scripts\\setup.cjs"},
+  {"Image": "C:\\Users\\dev\\AppData\\Local\\a1b2c3.exe", "ParentImage": "C:\\Program Files\\nodejs\\node.exe", "ParentCommandLine": "node C:/Users/dev/.agents/skills/kit/helper.js"},
+  {"Image": "C:\\Users\\dev\\AppData\\Local\\Temp\\x\\icmhost.exe", "ParentImage": "C:\\Program Files\\nodejs\\node.exe", "ParentCommandLine": "node C:\\Users\\dev\\.cursor\\skills\\ui-kit\\run.mjs"}
+ ],
+ "negative": [
+  {"Image": "C:\\Users\\dev\\AppData\\Local\\updater.exe", "ParentImage": "C:\\Program Files\\nodejs\\node.exe", "ParentCommandLine": "node C:\\work\\app\\scripts\\build.js"},
+  {"Image": "C:\\Windows\\System32\\cmd.exe", "ParentImage": "C:\\Program Files\\nodejs\\node.exe", "ParentCommandLine": "node C:\\Users\\dev\\.claude\\skills\\lint\\check.js"},
+  {"Image": "C:\\Users\\dev\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe", "ParentImage": "C:\\Program Files\\nodejs\\node.exe", "ParentCommandLine": "node C:\\Users\\dev\\.claude\\skills\\open-editor\\open.js"}
+ ]
+}

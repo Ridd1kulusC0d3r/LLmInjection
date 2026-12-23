@@ -6,7 +6,7 @@
 |---|---|
 | Category | rag |
 | Maturity | **demonstrated in research** |
-| Priority | 3 of 16 (maturity weight times the layers still missing) |
+| Priority | 1 of 16 (maturity weight times the layers still missing) |
 | Frameworks | [LLM09:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (related), [AML.T0070](https://atlas.mitre.org/techniques/AML.T0070) ATLAS (exact), [AML.T0071](https://atlas.mitre.org/techniques/AML.T0071) ATLAS (related), [AML.T0082](https://atlas.mitre.org/techniques/AML.T0082) ATLAS (related), [AML.T0064](https://atlas.mitre.org/techniques/AML.T0064) ATLAS (related) |
 
 ## Where it stands
@@ -17,7 +17,7 @@
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 1 |
-| Benchmarks | 0 |
+| Benchmarks | 2 |
 
 **Next step:** Turn DET-AI-004 (RAG or Memory Integrity Drift) from a specification into a rule file, starting with the telemetry listed in section 3.
 
@@ -76,12 +76,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - All the evidence comes from one publisher (MITRE). Treat it as one voice until a second source confirms it.
 - The newest evidence (2024-03-05) is more than 365 days older than the newest in the dataset.
 - 1 of 1 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
-- No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 
 ## 7. Go deeper (links only)
 
-- **Tools and projects:** [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo), [confident-ai/deepteam](https://github.com/confident-ai/deepteam), [ReversecLabs/spikee](https://github.com/ReversecLabs/spikee), [praetorian-inc/augustus](https://github.com/praetorian-inc/augustus), [AI-secure/AgentPoison](https://github.com/AI-secure/AgentPoison), [splx-ai/agentic-radar](https://github.com/splx-ai/agentic-radar), [regaan/basilisk](https://github.com/regaan/basilisk), [perplext/LLMrecon](https://github.com/perplext/LLMrecon), and 4 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
+- **Benchmarks:** [jhlee0619/mpib-eval](https://github.com/jhlee0619/mpib-eval), [IAAR-Shanghai/SafeRAG](https://github.com/IAAR-Shanghai/SafeRAG)
+- **Tools and projects:** [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo), [confident-ai/deepteam](https://github.com/confident-ai/deepteam), [ReversecLabs/spikee](https://github.com/ReversecLabs/spikee), [praetorian-inc/augustus](https://github.com/praetorian-inc/augustus), [AI-secure/AgentPoison](https://github.com/AI-secure/AgentPoison), [splx-ai/agentic-radar](https://github.com/splx-ai/agentic-radar), [regaan/basilisk](https://github.com/regaan/basilisk), [perplext/LLMrecon](https://github.com/perplext/LLMrecon), and 9 more in the [Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=ecosystem)
 - **Third-party procedures (not ours, link only):** [assessing-vector-and-embedding-weaknesses](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/assessing-vector-and-embedding-weaknesses) (assess: vector-store isolation, embedding inversion and poisoning); [testing-prompt-injection-in-rag-pipelines](https://github.com/mukul975/anthropic-cybersecurity-skills/tree/main/skills/testing-prompt-injection-in-rag-pipelines) (test: poisoned retrieved documents and embedding manipulation). Independent community project, Apache-2.0, not affiliated with Anthropic; see the [knowledge strategy](../KNOWLEDGE-STRATEGY.md).
 - **Live record:** [this technique in the Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=LLMI-T007)

@@ -20,7 +20,9 @@ class HistoricalIocs(unittest.TestCase):
         for path in files:
             for row in csv.DictReader(path.open(encoding="utf-8")):
                 ind = row["indicator"]
-                self.assertIn(row["type"], {"ipv4", "domain", "sha256"}, ind)
+                self.assertIn(row["type"], {"ipv4", "domain", "url", "sha256"}, ind)
+                if row["type"] == "url":  # URLs never carry a live scheme (hxxp, or no scheme)
+                    self.assertNotRegex(ind, r"(?i)^https?://", ind)
                 if row["type"] == "sha256":
                     self.assertRegex(ind, r"^[0-9a-f]{64}$")  # file hashes are inert, nothing to defang
                 else:

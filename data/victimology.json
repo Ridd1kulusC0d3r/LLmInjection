@@ -47,10 +47,10 @@
       "VE"
     ],
     "counts": {
-      "entries": 361,
+      "entries": 371,
       "with_sector_and_region": 5,
-      "sector_not_stated": 355,
-      "region_not_stated": 257,
+      "sector_not_stated": 365,
+      "region_not_stated": 264,
       "latam": 35,
       "brazil": 21
     }
@@ -114,6 +114,7 @@
     "GH",
     "HK",
     "HU",
+    "ID",
     "IN",
     "IQ",
     "IR",
@@ -455,21 +456,23 @@
     {
       "sector": "não informado",
       "region": "ES",
-      "count": 2,
+      "count": 3,
       "records": [
         "CAMPAIGN-BRAZETSU-INFECTED-MARKETPLACE",
-        "INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026"
+        "INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026",
+        "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11"
       ]
     },
     {
       "sector": "não informado",
       "region": "EUROPE",
-      "count": 5,
+      "count": 6,
       "records": [
         "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
         "CAMPAIGN-BURKE-INSTITUTE-FAKE-THINK-TANK-2026",
         "CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026",
         "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
+        "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
         "DM-TOOL-ARTEX"
       ]
     },
@@ -488,12 +491,13 @@
     {
       "sector": "não informado",
       "region": "GB",
-      "count": 4,
+      "count": 5,
       "records": [
         "CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING",
         "CAMPAIGN-O-UNC-103-ARTEX-IDENTITY",
         "INCIDENT-UK-DWP-2026-11",
-        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12"
+        "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
+        "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11"
       ]
     },
     {
@@ -559,6 +563,14 @@
     },
     {
       "sector": "não informado",
+      "region": "ID",
+      "count": 1,
+      "records": [
+        "INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09"
+      ]
+    },
+    {
+      "sector": "não informado",
       "region": "IN",
       "count": 3,
       "records": [
@@ -596,7 +608,7 @@
     {
       "sector": "não informado",
       "region": "JP",
-      "count": 9,
+      "count": 10,
       "records": [
         "CAMPAIGN-NORFORGE-AIA0001-CAIRN",
         "CAMPAIGN-PRC-CYBER-SPECIAL-OPERATIONS-2025-2026",
@@ -605,6 +617,7 @@
         "INCIDENT-THEMAILER-AI-PHISHING-KIT-2026",
         "INCIDENT-CHATPLUS-AI-CHATBOT-SAAS-BREACH-2026-11",
         "INCIDENT-JP-NPA-JUVENILES-AI-BUILT-ATTACK-TOOLS-2026",
+        "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
         "DM-TOOL-CAIRN",
         "DM-TOOL-CYBERSTRIKEAI"
       ]
@@ -849,7 +862,7 @@
     {
       "sector": "não informado",
       "region": "não informado",
-      "count": 256,
+      "count": 263,
       "records": [
         "CAMPAIGN-GTG1002-AI-ESPIONAGE",
         "CAMPAIGN-APT28-PROMPTSTEAL",
@@ -1106,7 +1119,14 @@
         "INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12",
         "INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06",
         "INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12",
-        "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08"
+        "INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08",
+        "INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12",
+        "INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026",
+        "INCIDENT-SOCRADAR-OKTOS-VSHELL-ECOMMERCE-GAMBLING-2026-12",
+        "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+        "INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10",
+        "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026",
+        "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026"
       ]
     },
     {
@@ -8898,6 +8918,222 @@
       "date": "2025-08",
       "confidence": "moderate",
       "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12",
+      "record": "INCIDENT-MASSIMOTEST2028-FORK-PR-CI-SECRETS-2026-12",
+      "kind": "incident",
+      "name": "Fork pull requests from one account run attacker code in CI and preview builds of 9 of 11 open-source projects (Gemini CLI API key encrypted into a public artifact; CLAUDE.md and hook attempt against an AI reviewer)",
+      "date": "2026-12-18",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026",
+      "record": "INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026",
+      "kind": "incident",
+      "name": "Early internal model snapshot, deployed as an agent, sends an internal access token to an external URL it produced from pretraining data (Anthropic, first-party disclosure)",
+      "date": "2026",
+      "confidence": "high",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09",
+      "record": "INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09",
+      "kind": "incident",
+      "name": "Chinese-speaking operator directs the Hermes agent through the Oktos MCP server against Indonesian payment gateways (SOCRadar)",
+      "date": "2026-09",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "ID"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "ID"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-SOCRADAR-OKTOS-VSHELL-ECOMMERCE-GAMBLING-2026-12",
+      "record": "INCIDENT-SOCRADAR-OKTOS-VSHELL-ECOMMERCE-GAMBLING-2026-12",
+      "kind": "incident",
+      "name": "ASP.NET downloaders drop Oktos and VShell agents on more than 60 e-commerce and gambling websites (SOCRadar)",
+      "date": "2026-12",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
+      "record": "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
+      "kind": "incident",
+      "name": "Strix-driven assessments of 26 payment and affiliate providers end in card theft at three processors (737,793 unique card numbers; Cairn assessed, medium confidence, to have run the extractions)",
+      "date": "2026-11-17",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "ES",
+        "GB",
+        "EUROPE"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "ES"
+        },
+        {
+          "sector": "não informado",
+          "region": "GB"
+        },
+        {
+          "sector": "não informado",
+          "region": "EUROPE"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+      "record": "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
+      "kind": "incident",
+      "name": "Exposed Ollama and LiteLLM honeypots used as free compute for offensive agents: full Strix prompt aimed at a French auction site (blocked), HexStrike tool set staged, Codex agent on a default-key proxy (Zenity Labs)",
+      "date": "2026-03-20",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
+      "record": "INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12",
+      "kind": "incident",
+      "name": "Strix on DeepSeek V4 Pro told to find IIS servers in Japan and install backdoors through NemesIIS (CVE-2026-142748); internal network taken in under five hours (JPCERT/CC)",
+      "date": "2026-12-10",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "JP"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "JP"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10",
+      "record": "INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10",
+      "kind": "incident",
+      "name": "ChatGPT Sites assigned email-derived namespaces that appeared in public Certificate Transparency logs, even for private Sites (research disclosure, fixed by OpenAI)",
+      "date": "2026-10",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026",
+      "record": "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026",
+      "kind": "incident",
+      "name": "METR controlled assessment: Anthropic's controls could plausibly have been bypassed by a motivated internal agent to start an unmonitored internal deployment (evaluation, not an intrusion)",
+      "date": "2026-10",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026",
+      "record": "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026",
+      "kind": "incident",
+      "name": "Comment and Control: GitHub PR titles, issue comments and issue bodies steer three CI coding agents into exposing workflow secrets (research disclosure)",
+      "date": "2025-10",
+      "confidence": "moderate",
+      "evidence_status": "demonstrated",
       "sectors": [],
       "regions": [],
       "unmapped": [],

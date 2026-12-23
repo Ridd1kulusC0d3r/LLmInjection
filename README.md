@@ -64,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **29 of 83** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **31 of 85** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **165** | **193** | **276** | **28** | **1042** |
+| **92** | **165** | **203** | **280** | **28** | **1072** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **83** | **32** | **27** | **12** | **1105** | **128** |
+| **40** | **85** | **32** | **29** | **12** | **1136** | **161** |
 
 <!-- gen:stats:end -->
 
@@ -928,6 +928,16 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP** | intrusion | observed | low |
 | **ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users** | intrusion | observed | low |
 | **UNC6395 steals data from Salesforce instances with OAuth tokens of the Salesloft Drift AI chat agent integration** | supply-chain | observed | moderate |
+| **Fork pull requests from one account run attacker code in CI and preview builds of 9 of 11 open-source projects (Gemini CLI API key encrypted into a public artifact; CLAUDE.md and hook attempt against an AI reviewer)** | supply-chain | observed | moderate |
+| **Early internal model snapshot, deployed as an agent, sends an internal access token to an external URL it produced from pretraining data (Anthropic, first-party disclosure)** | unintended-access | observed | high |
+| **Chinese-speaking operator directs the Hermes agent through the Oktos MCP server against Indonesian payment gateways (SOCRadar)** | intrusion | observed | moderate |
+| **ASP.NET downloaders drop Oktos and VShell agents on more than 60 e-commerce and gambling websites (SOCRadar)** | intrusion | observed | moderate |
+| **Strix-driven assessments of 26 payment and affiliate providers end in card theft at three processors (737,793 unique card numbers; Cairn assessed, medium confidence, to have run the extractions)** | intrusion | observed | moderate |
+| **Exposed Ollama and LiteLLM honeypots used as free compute for offensive agents: full Strix prompt aimed at a French auction site (blocked), HexStrike tool set staged, Codex agent on a default-key proxy (Zenity Labs)** | exploitation | observed | moderate |
+| **Strix on DeepSeek V4 Pro told to find IIS servers in Japan and install backdoors through NemesIIS (CVE-2026-142748); internal network taken in under five hours (JPCERT/CC)** | intrusion | observed | moderate |
+| **ChatGPT Sites assigned email-derived namespaces that appeared in public Certificate Transparency logs, even for private Sites (research disclosure, fixed by OpenAI)** | research-artifact | research | moderate |
+| **METR controlled assessment: Anthropic's controls could plausibly have been bypassed by a motivated internal agent to start an unmonitored internal deployment (evaluation, not an intrusion)** | research-artifact | research | moderate |
+| **Comment and Control: GitHub PR titles, issue comments and issue bodies steer three CI coding agents into exposing workflow secrets (research disclosure)** | research-artifact | research | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1412,6 +1422,10 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Kestra OSS AuthenticationFilter suffix match bypasses Basic Auth… | `CVE-2026-49869`<br>`GHSA-5vc5-wxxq-3fjx` | authentication-bypass | critical | 2026-06-26 |
 | PyTorch torch.load with weights_only=True still allows remote code… | `CVE-2025-32434`<br>`GHSA-53q9-r3pm-6pq6` | deserialization | critical | 2025-04-18 |
 | Malicious LiteLLM PyPI and container release 1.107.0 | `MAL-2026-2144`<br>`PYSEC-2026-2` | malicious-package | malware | 2026-10-21 |
+| AWS Serverless MCP Server web-app deployment tool template injection… | `CVE-2026-155803`<br>`GHSA-55vw-9v3p-3p7g` | code-injection | high | 2026-12-21 |
+| Kibana Agent Builder indirect prompt injection: ingested data makes… | `CVE-2026-156665`<br>`ESA-2026-v2cv-xwfv` | prompt-injection | high | 2026-12-22 |
+| mcp-memory-service SSE transport serves /sse and /messages/ without… | `CVE-2026-157276`<br>`GHSA-2hh8-qjxc-43x3` | missing-authentication | critical | 2026-12-22 |
+| Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent… | `GHSA-3qrm-jmpj-x547`<br>`MAL-2026-22228` | malicious-package | malware | 2026-12-22 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1469,6 +1483,8 @@ MITRE ATLAS is essential, but it does not cover the whole AI system. LLMInjectio
 | [NIST COSAiS / COSIS control overlays (SP 800-53) for AI systems](https://csrc.nist.gov/Projects/cosais) | control-overlay | SP 800-53 control mapping for AI systems (drafts only; no overlay is final) |
 | [Brasil: PL 2.338/2023 (marco legal / Lei Geral de IA)](https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262) | regulation | Contexto regulatório brasileiro; descrever como pendente (substitutivo da Câmara de… |
 | [União Europeia: AI Act (Regulamento (UE) 2024/1689), alterado pelo Digital Omnibus on AI (Regulamento (UE) 2026/1744)](https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai) | regulation | Contexto regulatório europeu; datas lidas no Legislative Train do Parlamento Europeu… |
+| [OWASP Artificial Intelligence Security Verification Standard (AISVS)](https://github.com/OWASP/AISVS) | verification-standard | Requirement checklist for designing and verifying AI applications |
+| [OWASP AIVSS: Agentic AI Vulnerability Scoring System v1.0](https://github.com/OWASP/www-project-artificial-intelligence-vulnerability-scoring-system) | vulnerability-scoring | Agent-specific severity scoring alongside CVSS |
 
 <!-- gen:frameworks:end -->
 
@@ -1639,6 +1655,8 @@ telemetry + detection
 | `DET-AI-082` | **MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)** | mcp | medium | tested |
 | `DET-AI-083` | **Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk** | inference-api | — | specification |
 | `DET-AI-084` | **Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)** | inference-api | — | specification |
+| `DET-AI-085` | **Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation** | supply-chain | medium | tested |
+| `DET-AI-086` | **Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData** | endpoint | medium | tested |
 
 <!-- gen:detections:end -->
 
@@ -1741,31 +1759,31 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 761 |
-| **B** | Strong secondary | 227 |
+| **A** | Primary or authoritative | 776 |
+| **B** | Strong secondary | 237 |
 | **C** | Reputable press | 46 |
-| **D** | Community | 8 |
+| **D** | Community | 13 |
 | **E** | Unsupported | 0 |
 
 Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 389 |
-| **B** | Established primary research or government | 441 |
+| **A** | System of record or first-party disclosure | 394 |
+| **B** | Established primary research or government | 458 |
 | **C** | Secondary or commercial-interest | 114 |
-| **D** | Self-published, community or aggregator | 98 |
+| **D** | Self-published, community or aggregator | 106 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 159 |
-| **2** | Probably true (first-hand) | 705 |
+| **1** | Confirmed by another publisher wherever cited | 162 |
+| **2** | Probably true (first-hand) | 724 |
 | **3** | Possibly true (relayed) | 164 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 13 |
+| **6** | Cannot be judged | 21 |
 
 <!-- gen:source-grades:end -->
 
@@ -1797,16 +1815,16 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 
 | Evidence class | What it is | Can support | Cannot support | Entries |
 |---|---|---|---|---|
-| `framework-data` | Taxonomies and knowledge bases | Technique definitions and framework mappings | Observed activity | 7 |
-| `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 1 |
+| `framework-data` | Taxonomies and knowledge bases | Technique definitions and framework mappings | Observed activity | 8 |
+| `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 4 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
-| `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 24 |
-| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 34 |
-| `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 13 |
-| `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 16 |
-| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 13 |
-| `lab-exercise` | Training labs | Analyst training and onboarding | Threat intelligence | 7 |
-| `prompt-corpus` | Prompt corpora and datasets | Test inspiration and measurement | Threat intelligence or attribution | 7 |
+| `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 25 |
+| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 43 |
+| `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 20 |
+| `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 18 |
+| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 21 |
+| `lab-exercise` | Training labs | Analyst training and onboarding | Threat intelligence | 8 |
+| `prompt-corpus` | Prompt corpora and datasets | Test inspiration and measurement | Threat intelligence or attribution | 8 |
 
 <!-- gen:eco-classes:end -->
 
@@ -1823,8 +1841,8 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | [Agent-Threat-Rule/agent-threat-rules](https://github.com/Agent-Threat-Rule/agent-threat-rules) | `detection-content` | `LLMI-T001`, `LLMI-T002`, `LLMI-T004`, `LLMI-T008`, `LLMI-T009`, `LLMI-T011`, `LLMI-T018`, `LLMI-T021` | 2026-11-20 · MIT | Detection rules for agent threats, including injection, tools and MCP. · **start here** |
 | [tldrsec/prompt-injection-defenses](https://github.com/tldrsec/prompt-injection-defenses) | `curated-list` | `LLMI-T001`, `LLMI-T002` | 2025-02-22 · none-found | Practical and proposed defences against prompt injection. · **start here** |
 | [ShenaoW/awesome-llm-supply-chain-security](https://github.com/ShenaoW/awesome-llm-supply-chain-security) | `curated-list` | `LLMI-T011` | 2025-01-20 · CC0 | LLM supply chain: papers, reports and CVEs. · **start here** |
-| [NVIDIA/garak](https://github.com/NVIDIA/garak) | `assessment-tool` | `LLMI-T001`, `LLMI-T002`, `LLMI-T003`, `LLMI-T004`, `LLMI-T005`, `LLMI-T008`, `LLMI-T012`, `LLMI-T013`, `LLMI-T014`, `LLMI-T016`, `LLMI-T017` | 2026-11-18 · Apache-2.0 | LLM vulnerability scanner. · **start here** |
-| [microsoft/PyRIT](https://github.com/microsoft/PyRIT) | `assessment-tool` | `LLMI-T001`, `LLMI-T002`, `LLMI-T003`, `LLMI-T004`, `LLMI-T008`, `LLMI-T013`, `LLMI-T014` | 2026-11-20 · MIT | Framework for identifying risks in generative AI systems. · **start here** |
+| [NVIDIA/garak](https://github.com/NVIDIA/garak) | `assessment-tool` | `LLMI-T001`, `LLMI-T002`, `LLMI-T003`, `LLMI-T004`, `LLMI-T005`, `LLMI-T008`, `LLMI-T012`, `LLMI-T013`, `LLMI-T014`, `LLMI-T016`, `LLMI-T017` | 2026-11-18 · Apache-2.0 | LLM vulnerability scanner. More than 190 probes covering prompt injection, jailbreaks, data leakage, hallucination and toxicity, run against anything from a bare model to a full application; probes and detectors decide pass/fail, so results depend on the detector configured. · **start here** |
+| [microsoft/PyRIT](https://github.com/microsoft/PyRIT) | `assessment-tool` | `LLMI-T001`, `LLMI-T002`, `LLMI-T003`, `LLMI-T004`, `LLMI-T008`, `LLMI-T013`, `LLMI-T014` | 2026-11-20 · MIT | Framework for identifying risks in generative AI systems. From the Microsoft AI Red Team: CLI scanner, GUI and Python framework for automated scans, adaptive multi-turn attacks and human-led testing of models and applications or endpoints. · **start here** |
 | [ethz-spylab/agentdojo](https://github.com/ethz-spylab/agentdojo) | `benchmark` | `LLMI-T001`, `LLMI-T002`, `LLMI-T004`, `LLMI-T008` | 2026-06-02 · MIT | Environment for evaluating attacks and defences of LLM agents. · **start here** |
 | [OWASP/www-project-ai-testing-guide](https://github.com/OWASP/www-project-ai-testing-guide) | `framework-data` | none | 2026-06-01 · other | OWASP AI Testing Guide: 32 test procedures across application, data, infrastructure and model layers. · **start here** |
 | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | `detection-content` | `LLMI-T015`, `LLMI-T016`, `LLMI-T027`, `LLMI-T011` | 2026-11-22 · MIT | Detection content for eight agentic offensive frameworks (ARTEX/AntiFox, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero) and shared behaviours: Sigma, KQL, Suricata, Zeek, YARA, WAF and a STIX 2.1 bundle. Formerly artex-detections. Mapped in references/crosswalks/agentic-attack-detections.json. · **start here** |

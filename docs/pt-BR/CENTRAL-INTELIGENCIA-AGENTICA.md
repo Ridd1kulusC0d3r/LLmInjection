@@ -1,6 +1,6 @@
 # Central de inteligência: frameworks ofensivos agênticos
 
-> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte 2026-12-09.
+> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte 2026-12-10.
 >
 > Indicador é pista, não prova. Varredura de exposição, toque em honeypot, dados de servidor de operador e relatório de incidente medem coisas diferentes e não se somam.
 
@@ -10,9 +10,9 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 |---|---|---|---|---|---|---|
 | [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 140 | 18 | 13 | 9 | 8 | 38 |
 | [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 8 |
-| [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 8 |
+| [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 9 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
-| [PentestCode, HexStrike AI, Strix e frameworks sem nome](#hub-others) | 0 | 2 | 3 | 4 | 3 | 2 |
+| [PentestCode, HexStrike AI, Strix e frameworks sem nome](#hub-others) | 0 | 2 | 3 | 4 | 3 | 5 |
 | [Neural Override (RAT que pede a próxima ação ao LLM)](#hub-neural-override) | 6 | 1 | 2 | 3 | 2 | 0 |
 
 ## ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)
@@ -407,6 +407,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
+- `INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11` (2026-11-17, moderate): Strix-driven assessments of 26 payment and affiliate providers end in card theft at three processors (737,793 unique card numbers; Cairn assessed, medium confidence, to have run the extractions)
 - `INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11` (2026-10-24, moderate): Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)
 - `CAMPAIGN-NORFORGE-AIA0002-CAIRN` (2026-10, moderate): NorForge AIA0002: English-language Cairn operator after card and crypto theft
 - `CAMPAIGN-NORFORGE-AIA0001-CAIRN` (2026-10, moderate): NorForge AIA0001: Chinese-language Cairn operator seeking e-commerce access
@@ -516,7 +517,10 @@ Nenhum IOC de rede publicado pelas fontes registradas.
 
 ### Campanhas e incidentes no grafo
 
+- `INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12` (2026-12-10, moderate): Strix on DeepSeek V4 Pro told to find IIS servers in Japan and install backdoors through NemesIIS (CVE-2026-142748); internal network taken in under five hours (JPCERT/CC)
+- `INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11` (2026-11-17, moderate): Strix-driven assessments of 26 payment and affiliate providers end in card theft at three processors (737,793 unique card numbers; Cairn assessed, medium confidence, to have run the extractions)
 - `INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING` (2026-09, moderate): Autonomous AI agents used to compromise online retailers and plant card skimmers
+- `INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03` (2026-03-20, moderate): Exposed Ollama and LiteLLM honeypots used as free compute for offensive agents: full Strix prompt aimed at a French auction site (blocked), HexStrike tool set staged, Codex agent on a default-key proxy (Zenity Labs)
 - `INCIDENT-HEXSTRIKE-STRIX-EAST-ASIA` (2026, moderate): Agentic Hexstrike and Strix operations against East Asian targets
 
 ## Neural Override (RAT que pede a próxima ação ao LLM)

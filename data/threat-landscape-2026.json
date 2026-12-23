@@ -944,6 +944,45 @@
         "source_id": "SRC-JFROG-LEADERBOARDCOUP-2026-12"
       },
       "caveat": "Sum computed here from JFrog's two counts; JFrog headlines '8,000+' and calls 3,778 a floor. Dropper confirmed in 4,628 of the GitHub skills and in six analysed static-host samples. Skills, not victims; install counts look artificial."
+    },
+    {
+      "id": "METRIC-UNIT42-AOF-PLATFORMS-TRACKED",
+      "metric_kind": "other",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Unique agentic offensive framework (AOF) platforms tracked by Unit 42",
+      "value": 38,
+      "unit": "platforms",
+      "timeframe": "As of 2026-12-21",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Palo Alto Networks Unit 42",
+        "grade": "A",
+        "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+        "source_id": "SRC-UNIT42-AOF-DEFENSE-2026-12"
+      },
+      "caveat": "A tracking count of distinct frameworks, not of operators, attacks or victims; single vendor; the list is not published in full. Impacto regional não demonstrado nas fontes consultadas."
+    },
+    {
+      "id": "METRIC-UNIT42-XPANSE-AOF-DAILY-DETECTIONS",
+      "metric_kind": "telemetry",
+      "ai_specific": true,
+      "citation_status": "verified",
+      "name": "Average daily internet detections of AOF platforms by Cortex Xpanse scans",
+      "value": {
+        "from": 4000,
+        "to": 8300
+      },
+      "unit": "detections per day (averages; the second is approximate)",
+      "timeframe": "2026-10-01 to 2026-10-16 versus 2026-12-01 to 2026-12-16",
+      "confidence": "moderate",
+      "source": {
+        "publisher": "Palo Alto Networks Unit 42",
+        "grade": "A",
+        "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+        "source_id": "SRC-UNIT42-AOF-DEFENSE-2026-12"
+      },
+      "caveat": "Exposure detections of framework infrastructure, not attacks or victims; defenders also run these frameworks. Unit 42 states a 113% increase in detectable AOF platforms, while its own averages (about 4,000 to about 8,300) imply about 108%; the post does not explain the gap, so the averages are recorded and the percentage is not. ARTEX and variants, CyberStrikeAI and PentAGI lead. Impacto regional não demonstrado nas fontes consultadas."
     }
   ],
   "domains": [

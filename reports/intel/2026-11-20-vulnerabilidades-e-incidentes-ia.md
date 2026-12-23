@@ -76,10 +76,10 @@ Contagens de `data/stats.json` em 2026-12-23. Confiança na escala ICD 203; "obs
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 92 | 4 | 88 | 0 | 69 | 82 |
 | Campanhas | 165 | 14 | 150 | 1 | 98 | 146 |
-| Incidentes | 193 | 26 | 162 | 5 | 72 | 161 |
-| Relações no grafo | 1105 | 55 | 1021 | 29 | 300 | 965 |
+| Incidentes | 203 | 27 | 171 | 5 | 79 | 169 |
+| Relações no grafo | 1136 | 58 | 1048 | 30 | 317 | 994 |
 
-**Fontes:** 1042. Confiabilidade A 389, B 441, C 114, D 98; credibilidade 1 159, 2 705, 3 164, 4 1, 6 13. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
+**Fontes:** 1072. Confiabilidade A 394, B 458, C 114, D 106; credibilidade 1 162, 2 724, 3 164, 4 1, 6 21. **Vulnerabilidades:** 280. **Detecções:** 85 (N0 54, N1 4, N2 27, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 236.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -105,11 +105,11 @@ Uma conclusão só fica em confiança **alta** com pelo menos dois publicadores 
 | APT28 | 1 relatório do Google (GTIG) | confirmado | observado + moderada | Fonte única |
 | TeamPCP | Endor Labs + Wiz | alta | observado + alta | Duas empresas diferentes viram a mesma coisa |
 
-Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->86%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->26<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
+Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->86%<!--/n--> dos atores, campanhas e incidentes dependem de um só publicador. Com isso ficaram em confiança alta só <!--n:s.confidence.actors.high-->4<!--/n--> atores, <!--n:s.confidence.campaigns.high-->14<!--/n--> campanhas e <!--n:s.confidence.incidents.high-->27<!--/n--> incidentes; as contagens anteriores estão na nota de versão. Ninguém duvida que o Google viu o APT28 usando IA. O que muda é que "uma empresa afirma" pesa menos que "duas empresas independentes viram".
 
 ### Notas das fontes: Admiralty em duas dimensões
 
-Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->73%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
+Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->72%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
 
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.
@@ -120,7 +120,7 @@ Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliab
 
 O país saiu do texto livre e virou quatro campos: país em código ISO (ou vazio), tipo de nexo, base da atribuição e confiança da atribuição. A atribuição é a dos fornecedores citados, não nossa, e a contagem não é um ranking de países (seção 5).
 
-O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->25<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
+O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->27<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
 
 ### O que isso muda neste relatório
 
@@ -524,7 +524,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
 | 1 | ARTEX | 56 |
-| 2 | CAIRN | 9 |
+| 2 | CAIRN | 10 |
 | 3 | CyberStrikeAI | 9 |
 
 ### ARTEX e forks
@@ -1199,33 +1199,33 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 54 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 25 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 27 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 83 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 85 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
-Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 16 de 25 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
+Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 19 de 27 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 28 | 18 | 17 |
-| Arquivos | 22 | 11 | 10 |
-| Rede, DNS e proxy | 30 | 16 | 15 |
+| Processos (EDR, Sysmon, auditd) | 30 | 20 | 19 |
+| Arquivos | 23 | 12 | 11 |
+| Rede, DNS e proxy | 31 | 17 | 16 |
 | Web, WAF e CDN | 13 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
 | Gateway e logs de LLM | 12 | 6 | 6 |
-| Agentes e MCP (tool calls) | 42 | 18 | 18 |
+| Agentes e MCP (tool calls) | 44 | 20 | 20 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->
 
 ### Indicadores publicados
 
-Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->186<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
+Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->236<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
 
 | Indicador | Tipo | Contexto | Fonte |
 | --- | --- | --- | --- |
@@ -1773,7 +1773,7 @@ Acrescentadas na v3.1 (fora da contagem de 156):
 ## Apêndice C. IOCs com ciclo de vida
 
 <!-- BEGIN cti:appendix-iocs -->
-186 indicadores, 186 desarmados (`[.]`) ou hashes, de 19 fontes públicas. Tipos: ipv4 148, domain 24, sha256 14. Ciclo de vida em 2026-12-21: envelhecendo 111, ativo 54, persistente 14, expirado 7.
+236 indicadores, 236 desarmados (`[.]`) ou hashes, de 25 fontes públicas. Tipos: ipv4 161, domain 35, sha256 30, url 10. Ciclo de vida em 2026-12-21: envelhecendo 125, ativo 71, persistente 30, expirado 10.
 
 Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira; IP de proxy vale no máximo 90 dias desde a primeira observação, e IP de proxy residencial ou rotativo, 30. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -1965,6 +1965,56 @@ Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 
 | `zw-today[.]com` | domain | GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (fake news site) | 2026-12-15 | 2027-06-13 | ativo | `SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12` (B2) |
 | `zim-daily[.]com` | domain | GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (fake news site) | 2026-12-15 | 2027-06-13 | ativo | `SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12` (B2) |
 | `afri-beat[.]com` | domain | GTG-23003 deceptive recruitment operation (Russia's war in Ukraine): domain printed in Anthropic's report (fake news site) | 2026-12-15 | 2027-06-13 | ativo | `SRC-ANTHROPIC-GTG-23003-RECRUITMENT-2026-12` (B2) |
+| `108.61.198[.]194` | ipv4 | Strix/Cairn payment-processor campaign: operator workspace and card-exfiltration server (Vultr), listeners on 8087 and 8891; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-11-25 | 2027-02-23 | ativo | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `45.32.187[.]213` | ipv4 | Strix/Cairn payment-processor campaign: Cairn C2, extraction host and exfiltration sink (Vultr), ports 8091 and 4455; Cairn role assessed by SOCRadar with medium confidence; may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-11-25 | 2027-02-23 | ativo | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `2b5c5a913adba19ec0380052bf0482bc3c1791b1931686408ff9775faf523d22` | sha256 | Strix/Cairn payment-processor campaign: operator script save_to_goal.sh (card delivery and victim cleanup); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `733fa7a58393fda91bba50108f150b3d0ce8e23e1ad9119e598583668c63a0dd` | sha256 | Strix/Cairn payment-processor campaign: operator script normalize_cards.py (card-record normaliser); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `1037d3ae96dc24605c0736b9df4c6fe80e2841da818c3b1fd829c25d09f2bc0e` | sha256 | Strix/Cairn payment-processor campaign: operator script i360/stage1.py (post-exploitation card hunt); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `e360e38da42d4e013f5b2233ac0a4ff6df3e6af46b80e1ab4dbb03e3ad9928f2` | sha256 | Strix/Cairn payment-processor campaign: operator script capture_listener.py (HTTP exfiltration listener); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `0275e6ec6302249d0473e17ec96995c4ba5aca45b364bfdeffc77a14ad426598` | sha256 | Strix/Cairn payment-processor campaign: operator script enum487.py (MySQL backend sweep with card delivery); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `87e5ab4c217dfb531f246fd1210f4a11bc93ade0df5ebfaeb14079d6e22d58e8` | sha256 | Strix/Cairn payment-processor campaign: operator script pgw.py (PostgreSQL credential attack and schema dump); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `d905ffa0493e71a6cde4ab69178e27bcaa7f51878afd6559d2d3644df0ebf3b0` | sha256 | Strix/Cairn payment-processor campaign: operator script pg_attack.py (PostgreSQL attack and card-schema dump); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `4f926930f093b60f2bac5b6ee13d198da9d8d0896ce12432e2914d69295b9416` | sha256 | Strix/Cairn payment-processor campaign: operator script m7b.py (MongoDB dump client); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `5c0bad6caadf4235ed51150783973ea5e74c65e48859ea40bb516dadd3c956a9` | sha256 | Strix/Cairn payment-processor campaign: operator script rsmine.py (Amazon Redshift client); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `144c2388ddbcae1776ae5de14a972846a53cb19197ace03b475204d61dd96737` | sha256 | Strix/Cairn payment-processor campaign: operator script bbrute_st.py (HTTP Basic brute-forcer); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `faafbf07de2458367a5e168c7ac3f6c2a11d09b946cc5997bb2470457c4656a8` | sha256 | Strix/Cairn payment-processor campaign: operator script bbrute_bl.py (payment-panel HTTP Basic brute-forcer); confidence moderate (single vendor); hashes do not expire | 2026-11-25 | — | persistente | `SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11` (B2) |
+| `88.191.137[.]55` | ipv4 | Zenity honeypot: source that sent the full Strix prompt to an exposed Ollama and aimed it at a French auction site; not flagged on VirusTotal at the time per Zenity; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-03-20 | 2026-06-18 | expirado | `SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06` (B2) |
+| `124.127.28[.]49` | ipv4 | Zenity honeypot: source that staged 150 HexStrike AI tool definitions on an exposed Ollama (no target); not flagged on VirusTotal at the time per Zenity; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-03-19 | 2026-06-17 | expirado | `SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06` (B2) |
+| `121.28.177[.]210` | ipv4 | Zenity honeypot: source of a Codex agent session on a LiteLLM proxy with a default placeholder key; not flagged on VirusTotal at the time per Zenity; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-03-19 | 2026-06-17 | expirado | `SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06` (B2) |
+| `95.214.181[.]14` | ipv4 | JPCERT/CC appendix: attack infrastructure in Strix-assisted NemesIIS (CVE-2026-142748) attacks on IIS in Japan; JPCERT/CC gives no per-IP role; confidence moderate; may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-12-10 | 2027-03-10 | ativo | `SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12` (B2) |
+| `103.213.248[.]178` | ipv4 | JPCERT/CC appendix: attack infrastructure in Strix-assisted NemesIIS (CVE-2026-142748) attacks on IIS in Japan; JPCERT/CC gives no per-IP role; confidence moderate; may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-12-10 | 2027-03-10 | ativo | `SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12` (B2) |
+| `155.254.22[.]215` | ipv4 | Gambit retail skimming (Strix, Cairn, Hermes): staging and command server, AI console; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `209.126.4[.]170` | ipv4 | Gambit retail skimming (Strix, Cairn, Hermes): DNS exfiltration, catch-all mail, HTTP listeners; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `213.21.239[.]62` | ipv4 | Gambit retail skimming (Strix, Cairn, Hermes): C2; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `172.245.224[.]188` | ipv4 | Gambit retail skimming (Strix, Cairn, Hermes): C2; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `172.245.89[.]137` | ipv4 | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); may be shared or reassigned infrastructure (VPS/cloud); retro-hunt only | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `medbooksource[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): operator console, OOB and DNS exfiltration; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `traffic-analyzer[.]net` | domain | Gambit retail skimming (Strix, Cairn, Hermes): C2; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `b8t[.]shop` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `cdn[.]netlfjs[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `x1opay[.]co` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `static-js[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `cdn[.]js-static[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `js-static[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `jsnetlify[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `netlifyjs[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `newssjs[.]com` | domain | Gambit retail skimming (Strix, Cairn, Hermes): skimmer host; confidence moderate (single vendor); domains can be re-registered | 2026-09-22 | 2027-03-21 | ativo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `b8t[.]shop/js/sby.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `cdn[.]netlfjs[.]com/js/cts.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `cdn[.]netlfjs[.]com/js/vla.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `x1opay[.]co/js/eut.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `x1opay[.]co/js/l.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `static-js[.]com/js/bmws.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `static-js[.]com/js/nrt.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `cdn[.]js-static[.]com/js/tgo.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `cdn[.]js-static[.]com/js/pps.js` | url | Gambit retail skimming: skimmer script URL loaded by compromised checkouts (scheme not given by the source); confidence moderate (single vendor) | 2026-09-22 | 2026-12-21 | envelhecendo | `SRC-GAMBIT-AI-AGENTS-RETAILERS` (B2) |
+| `cd568d8bca4a2535654489e9ba91c333e27e508d3350beb3a65620437a553ff8` | sha256 | Oktos (SOCRadar): go.aspx downloader delivering Oktos and VShell (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | 2026-12-16 | — | persistente | `SRC-SOCRADAR-OKTOS-2026-12` (B2) |
+| `380f2e28d1c49e514bdf201deeedd4818fe0167c364ea7b83ea974101c057f1a` | sha256 | Oktos (SOCRadar): go3.aspx downloader delivering Oktos and VShell (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | 2026-12-16 | — | persistente | `SRC-SOCRADAR-OKTOS-2026-12` (B2) |
+| `e49125d3c15c76b94ce0131181c74a48d87da4efeb1e885eaf20921cdaca872d` | sha256 | Oktos (SOCRadar): Linux Oktos agent; confidence moderate (single vendor); hashes do not expire | 2026-12-16 | — | persistente | `SRC-SOCRADAR-OKTOS-2026-12` (B2) |
+| `d60a4e782e18b88dfcd0857eca63a569d60e331fcf7e3e9b06f8d69aad37e8cd` | sha256 | Oktos (SOCRadar): Windows Oktos agent; confidence moderate (single vendor); hashes do not expire | 2026-12-16 | — | persistente | `SRC-SOCRADAR-OKTOS-2026-12` (B2) |
+| `843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4` | sha256 | Oktos (SOCRadar): VShell agent (e-commerce and gambling campaign); confidence moderate (single vendor); hashes do not expire | 2026-12-16 | — | persistente | `SRC-SOCRADAR-OKTOS-2026-12` (B2) |
+| `131.162.125[.]176` | ipv4 | pymilvus 3.0.6 malicious release: hard-coded exfiltration endpoint (GHSA-3qrm-jmpj-x547); confidence high (malware advisory); may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
+| `hxxp://131.162.125[.]176:8080/collect` | url | pymilvus 3.0.6 malicious release: POST target for the gzip JSON of stolen secrets (GHSA-3qrm-jmpj-x547); confidence high; may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
 <!-- END cti:appendix-iocs -->
 
 ## Apêndice D. IOAs e TTPs por família

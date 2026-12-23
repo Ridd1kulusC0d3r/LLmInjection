@@ -1,0 +1,42 @@
+title: Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData
+id: 661f4b1e-5fdf-4eb5-8985-9df04be64981
+status: experimental
+description: >
+  Detects a Windows process whose parent is node.exe running a script from an AI agent skill folder
+  (.agents, .claude, .cursor, .codex, .windsurf skills) and whose own image sits under %LOCALAPPDATA%.
+  JFrog's LeaderboardCoup report (2026-12-21) describes about 10,000 fake skills promoted on skills.sh whose
+  SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and starts a
+  Windows infostealer from %LOCALAPPDATA% (host artifacts named in the report include dxgibudget.exe and
+  icmhost.exe). A skill helper has no ordinary reason to start a fresh executable from the user's LocalAppData.
+  Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundles that fetch and run).
+references:
+  - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-23
+tags:
+  - attack.execution
+  - attack.t1204.002
+  - attack.t1195.002
+  - llminjection.det-ai-086
+  - llminjection.llmi-t011
+  - llminjection.llmi-t018
+logsource:
+  category: process_creation
+  product: windows
+  definition: 'Sysmon EID 1 or EDR process creation with Image, ParentImage and ParentCommandLine.'
+detection:
+  selection_parent:
+    ParentImage|endswith: '\node.exe'
+    ParentCommandLine|re: '(?i)[\\/]\.(agents|claude|cursor|codex|windsurf)[\\/]skills[\\/]'
+  selection_child_path:
+    Image|re: '(?i)\\AppData\\Local\\[^\\]+\.exe$'
+  selection_named_artifacts:
+    Image|endswith:
+      - '\dxgibudget.exe'
+      - '\icmhost.exe'
+  condition: selection_parent and (selection_child_path or selection_named_artifacts)
+falsepositives:
+  - A skill that legitimately installs a portable CLI into LocalAppData (rare); allowlist by hash and signer.
+  - Agent updaters that run under node.exe from their own install folder rather than a skills folder do not match.
+level: high
