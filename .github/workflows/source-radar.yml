@@ -1,12 +1,14 @@
 name: Source radar (review only)
 
 # Widens the living-intelligence intake with vendor and lab blogs, news, arXiv, OpenAlex, NVD, Hacker News and new
-# GitHub repositories (data/radar-feeds.json). Runs at 06:23 in Brasília, before the 07:00 daily AI threat landscape,
-# and proposes the refreshed data/radar.json in a review PR. Nothing is promoted into structured CTI automatically.
+# GitHub repositories (data/radar-feeds.json). Reads every enabled source daily at 07:30 in Brasília (10:30 UTC), after the
+# 07:00 daily AI threat landscape, so the landscape works from the previous day's radar; the 12:00 source discovery
+# (source-discovery.yml) runs after it. Proposes the refreshed data/radar.json in a review PR. Nothing is promoted into
+# structured CTI automatically.
 
 on:
   schedule:
-    - cron: "23 9 * * *"
+    - cron: "30 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -61,7 +63,7 @@ jobs:
         run: |
           git config user.name "llminjection-intel-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/radar.json reports/intake/radar-latest.md data/radar-pipeline.json reports/radar/explained docs/FEED-CATALOG.md
+          git add data/radar.json reports/intake/radar-latest.md data/radar-pipeline.json reports/radar/explained reports/radar/offensive-agent-watch.md docs/FEED-CATALOG.md
           git commit -m "chore: refresh source radar leads and explanations"
           git push --force origin automation/source-radar
       - name: Create or update review PR
@@ -79,7 +81,8 @@ jobs:
             echo "- leads are not incidents, campaigns, actors or vulnerabilities;"
             echo "- a discovered source enters data/sources.json only after grading (docs/SOURCE-GRADING.md);"
             echo "- merging this PR publishes the leads on the site's Radar page and in radar.xml, labelled as unvalidated;"
-            echo "- approved leads also get an explanation and a graph (reports/radar/explained/, static/radar-explained.html); review them as leads too."
+            echo "- approved leads also get an explanation and a graph (reports/radar/explained/, static/radar-explained.html); review them as leads too;"
+            echo "- reports/radar/offensive-agent-watch.md lists dossiers that a newer lead may have made stale."
             echo
             sed -n '1,60p' reports/intake/radar-latest.md
           } > "$BODY_FILE"

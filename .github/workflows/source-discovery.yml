@@ -1,0 +1,75 @@
+name: Source discovery (review only)
+
+# Daily at 12:00 in Brasília (15:00 UTC), after the 07:30 source radar. Looks for new sources that write about the
+# agentic offensive frameworks with a dossier in data/tool-dossiers (scripts/offensive_watch.py): hosts the radar
+# saw citing them, Hacker News stories, and new GitHub repositories on agentic pentest topics. For each host it
+# honours robots.txt and looks for an RSS or Atom feed. It only proposes: data/radar-feeds.json is never edited here;
+# an analyst grades a proposed source and turns its feed on in a separate change.
+
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: source-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Review branch
+        run: git checkout -B automation/source-discovery
+      - name: Discover candidate sources
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/source_discovery.py
+      - name: Commit candidates
+        id: commit
+        shell: bash
+        run: |
+          git config user.name "llminjection-intel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-candidates.json reports/radar/source-candidates.md
+          if git diff --cached --quiet; then
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: propose candidate sources on agentic offensive tooling"
+            git push --force origin automation/source-discovery
+            echo "changed=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Create or update review PR
+        if: steps.commit.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          PR="$(gh pr list --base main --head automation/source-discovery --state open --json number --jq '.[0].number // empty')"
+          BODY_FILE="$(mktemp)"
+          {
+            echo "## Source discovery"
+            echo
+            echo "Candidate sources about agentic offensive tooling. Review only:"
+            echo "- nothing here turns a feed on; grade the source (docs/SOURCE-GRADING.md) and add it to data/radar-feeds.json in a separate change;"
+            echo "- mark a host \`rejected\` or \`added\` in data/source-candidates.json so it is not proposed again;"
+            echo "- new repositories are candidates for a dossier, not sources."
+            echo
+            sed -n '1,80p' reports/radar/source-candidates.md
+          } > "$BODY_FILE"
+          if [ -z "$PR" ]; then
+            gh pr create --base main --head automation/source-discovery --title "chore: review candidate sources (agentic offensive tooling)" --body-file "$BODY_FILE"
+          else
+            gh pr edit "$PR" --body-file "$BODY_FILE"
+          fi

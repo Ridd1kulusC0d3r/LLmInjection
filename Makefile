@@ -137,6 +137,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_feedback_form.py --check
 	python3 scripts/build_cadence.py --check
 	python3 scripts/radar_pipeline.py --check
+	python3 scripts/source_discovery.py --check
 
 # activity cadence per actor and tool from incident, campaign and source dates: data/cadence.json and docs/CADENCE-HUNT.md
 cadence:

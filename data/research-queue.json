@@ -25080,6 +25080,27 @@
         "notes": "Source-inventory ingest 2026-12-23 (user-supplied AI-compiled inventory; its claims are leads). Read the finder's write-up (noma.security) and the vendor statement before promotion; cite both CNA scores, not AgentCVE's."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261223-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Censys ARC: Russian-language operator leverages Agentic Offensive Framework (PentestCode) to swap downloads on ROM, game-mod and software sites for malware",
+      "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-23T20:30:00Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "Censys ARC (Andrew Northern, Mark Ellzey) traced a Russian-language operator through an open directory on its server: the operator directed 'PentestCode, an open-source AI penetration-testing agent' with short Russian instructions and, from 2026-12-20 to 2026-12-22 UTC, swapped download links on five sites (Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World) for a packed Windows loader that installs a remote-control bot; data was also copied from MemuPlay and a SoftDeluxe application. About 34 indicators in the appendix. The post does not say which PentestCode repository or fork.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read on 2026-12-23 (stored reader copy of the page). Single source. Before promoting: decide which PentestCode (s0ld13rr, Arpitpm23 or the developer3000S/pentestcode-rus fork), import the indicators defanged, and grade the source. Dossier data/tool-dossiers/pentestcode.json carries it as a lead to validate. Not in Censys's /feed/ on 2026-12-23 (feed last built 2026-12-18)."
+      }
     }
   ]
 }

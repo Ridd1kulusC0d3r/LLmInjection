@@ -208,7 +208,7 @@ Fonte: `data/key-assumptions.json`. Builder: `python3 scripts/build_key_assumpti
 Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_gaps.py`. Consolida as lacunas dos diamantes (`data/diamond-model.json`), das ACH (`data/ach.json`), dos dossiês de ferramenta (`data/tool-dossiers/*.json`) e as que `scripts/cti_model.py` desenha como lacuna (fases da kill chain sem descrição, vértice vazio, caçada e IOA sem detecção). Cada lacuna existente aparece como origem de exatamente uma entrada; o `--check` falha se alguma ficar de fora.
 
 <!-- BEGIN cti:cg -->
-269 lacunas consolidadas de 273 origens em 2026-12-21; PIR-01 7, PIR-02 18, PIR-03 16, PIR-04 207, PIR-05 12, PIR-06 9. 251 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
+271 lacunas consolidadas de 275 origens em 2026-12-21; PIR-01 7, PIR-02 18, PIR-03 16, PIR-04 209, PIR-05 12, PIR-06 9. 253 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
 
 ### PIR-01: Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina?
 
@@ -477,6 +477,8 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 | **CG-262** | Data do último commit. | Limita o dossiê Virga e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: O projeto ainda é mantido? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | virga.json `gaps` |
 | **CG-263** | Exposição real da porta 7861 com assinatura VulnBot. | Limita o dossiê VulnBot e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há APIs da base de conhecimento do VulnBot abertas na internet? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | vulnbot.json `gaps` |
 | **CG-264** | Código no repositório: só 3 commits, o README fala de pacotes zip de release. | Limita o dossiê ycode (月落 YUELuo) e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Onde o binário YUELuo é distribuído e quem o baixa? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | ycode.json `gaps` |
+| **CG-276** | Qual PentestCode o operador do caso do Censys usou | Limita o dossiê PentestCode e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Os artefatos do diretório aberto apontam s0ld13rr, Arpitpm23 ou o fork pentestcode-rus? | varredura: Varredura passiva de exposição (rastreador offensive.agency e ONYPHE, Censys). | média | aberta (revisão pendente) | pentestcode.json `gaps` |
+| **CG-277** | IOCs do caso do Censys (cerca de 34 no apêndice) não importados | Limita o dossiê PentestCode e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Importar os indicadores, defangados, depois de ler o post original? | varredura: Varredura passiva de exposição (rastreador offensive.agency e ONYPHE, Censys). | média | aberta (revisão pendente) | pentestcode.json `gaps` |
 
 ### PIR-05: Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?
 

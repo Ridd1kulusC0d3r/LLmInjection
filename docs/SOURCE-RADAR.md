@@ -60,8 +60,10 @@ python scripts/source_radar.py --publish _site --no-collect     # what build_sit
 Optional environment: `GITHUB_TOKEN` (search rate limit), `NVD_API_KEY` (NVD allows 5 requests per 30 s without one;
 the radar waits 7 s between NVD queries), `OPENALEX_MAILTO` (OpenAlex polite pool).
 
-The workflow `.github/workflows/source-radar.yml` runs daily at 09:23 UTC (06:23 in Brasília, before the 07:00 daily
-landscape) and opens or refreshes a review PR on `automation/source-radar`. Merging that PR publishes the leads on
+The workflow `.github/workflows/source-radar.yml` reads every enabled source daily at 10:30 UTC (07:30 in Brasília). That is
+after the 07:00 daily landscape, which therefore works from the previous day's radar. It opens or refreshes a review PR on
+`automation/source-radar`. At 15:00 UTC (12:00 in Brasília) `.github/workflows/source-discovery.yml` looks for new sources
+about agentic offensive tooling and proposes them in its own review PR (see [RADAR-AGENTS.md](RADAR-AGENTS.md)). Merging that PR publishes the leads on
 `static/radar.html` and in `radar.xml`, labelled as unvalidated leads.
 
 ## What the radar cannot do

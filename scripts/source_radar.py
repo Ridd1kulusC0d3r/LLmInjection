@@ -47,7 +47,29 @@ USER_AGENT = "LLMInjection-Source-Radar/1.0 (+https://github.com/Ridd1kulusC0d3r
 MAX_BYTES = 6 * 1024 * 1024
 GRADE_POINTS = {"A": 30, "B": 22, "C": 14, "D": 8}
 GRADE_ORDER = "ABCD"
-PRIORITY_TAGS = {"prompt-injection", "agents-mcp", "ai-vulnerability", "threat-actor-misuse", "ai-supply-chain"}
+PRIORITY_TAGS = {"prompt-injection", "agents-mcp", "ai-vulnerability", "threat-actor-misuse", "ai-supply-chain", "offensive-agent"}
+_WATCH: dict[str, list[dict]] = {}
+
+
+def offensive_watch(cfg: dict) -> list[dict]:
+    """Names from data/tool-dossiers (scripts/offensive_watch.py) when relevance.offensive_watch is set; else nothing."""
+    if not cfg.get("relevance", {}).get("offensive_watch"):
+        return []
+    if "w" not in _WATCH:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import offensive_watch as ow  # noqa: PLC0415
+
+        _WATCH["w"] = ow.load_watch(ROOT)
+    return _WATCH["w"]
+
+
+def watch_hits(cfg: dict, text: str) -> list[str]:
+    w = offensive_watch(cfg)
+    if not w:
+        return []
+    import offensive_watch as ow  # noqa: PLC0415
+
+    return ow.hits(text, w)
 
 IDENTIFIER_RE = re.compile(
     r"\b(?:CVE-\d{4}-\d{4,8}|GHSA-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}|MAL-\d{4}-\d+|AML\.T\d{4}(?:\.\d{3})?|LLM\d{2}:\d{4}|ASI\d{2}:\d{4})\b",
@@ -103,9 +125,13 @@ def parse_date(value: Any) -> str | None:
             t = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
         except ValueError:
             m = re.match(r"(\d{4}-\d{2}-\d{2})", s)
-            if not m:
+            d = re.search(r"\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{4})\b", s)
+            if m:
+                t = dt.datetime.fromisoformat(m.group(1))
+            elif d:  # RFC 822 day without a time, as some government feeds publish ("Thu, 17 Dec 2026")
+                t = dt.datetime.strptime(f"{d.group(1)} {d.group(2)} {d.group(3)}", "%d %b %Y")
+            else:
                 return None
-            t = dt.datetime.fromisoformat(m.group(1))
     if t.tzinfo is None:
         t = t.replace(tzinfo=dt.UTC)
     return iso(t)
@@ -383,6 +409,7 @@ def entries_from_payload(feed: dict, payload: Any, now: dt.datetime | None = Non
 def relevant(feed: dict, cfg: dict, title: str, text: str) -> tuple[bool, list[str]]:
     rel = cfg.get("relevance", {})
     strong = term_hits(text, feed.get("keywords") or rel.get("strong_terms", []))
+    strong += [f"watch:{s}" for s in watch_hits(cfg, text)]  # a tracked offensive framework named next to an attack word
     if feed.get("relevance_mode") == "all":
         return True, strong
     weak = [w for w in rel.get("weak_terms", []) if re.search(rf"\b{re.escape(w)}\b", title)]  # case-sensitive, title only
@@ -391,6 +418,8 @@ def relevant(feed: dict, cfg: dict, title: str, text: str) -> tuple[bool, list[s
 
 def tags_for(cfg: dict, text: str, ids: list[str]) -> list[str]:
     tags = [tag for tag, terms in cfg.get("taxonomy", {}).items() if term_hits(text, terms)]
+    if watch_hits(cfg, text) and "offensive-agent" not in tags:
+        tags.append("offensive-agent")
     if ids and "ai-vulnerability" not in tags and any(i.startswith(("CVE", "GHSA")) for i in ids):
         tags.append("ai-vulnerability")
     return sorted(tags)
