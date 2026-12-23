@@ -5,7 +5,7 @@
   "tool_id": "TOOL-CAIRN",
   "hub_id": "HUB-CAIRN",
   "diamond_id": "DM-TOOL-CAIRN",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "tier": "A",
   "classification": "framework de pentest agêntico",
   "dual_use": true,
@@ -164,6 +164,13 @@
     "event": "Okta: senha de admin em repositório público vira web shell e chave de API de pagamentos.",
     "source_ids": [
      "SRC-OKTA-AOF-2026-12"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "event": "Perplexity publica relato próprio: campanha autônoma com Cairn (24/10 a 08/11) buscou credenciais capazes de invocar dois modelos de fronteira via Amazon Bedrock; bloqueada na Perplexity, intrusões em duas outras empresas, objetivo Bedrock não atingido.",
+    "source_ids": [
+     "SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12"
     ]
    },
    {
@@ -498,11 +505,19 @@
     "source_ids": [
      "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
     ]
+   },
+   {
+    "ref": "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
+    "relation": "observed",
+    "source_ids": [
+     "SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12"
+    ]
    }
   ],
   "motivations": [
    "financeira (cartões, chaves de pagamento, cripto)",
-   "coleta de inteligência de interesse estatal (avaliada)"
+   "coleta de inteligência de interesse estatal (avaliada)",
+   "acesso a capacidade de inferência de modelos de fronteira (Bedrock)"
   ],
   "sectors": [
    "e-commerce e pagamentos",
@@ -923,8 +938,8 @@
    "pir": "Quais IPs e domínios da Amazon e da NorForge podem ser publicados para retro-hunt?"
   },
   {
-   "gap": "Caso Perplexity/Bedrock só em imprensa; original não encontrado.",
-   "pir": "A Perplexity ou a Silent Push publicaram relato primário ligando o ataque ao Cairn?"
+   "gap": "Caso Perplexity/Bedrock lido no original (2026-12-02), mas a reconstrução das empresas A e B depende das notas comprimidas do próprio agente; Silent Push só repete os fatos centrais e acrescenta DNS/MX.",
+   "pir": "Alguma das empresas A e B, ou terceiro independente, confirmou as intrusões e quem operava a campanha?"
   },
   {
    "gap": "Origem dos builds com TLS 'Cairn Platform' e títulos 衍迹 desconhecida.",
@@ -953,7 +968,9 @@
   "SRC-OA-AGENT-CAIRN",
   "SRC-OFFENSIVE-AGENCY-TRACKER",
   "SRC-OKTA-AOF-2026-12",
+  "SRC-PERPLEXITY-AUTONOMOUS-ATTACKER-2026-12",
   "SRC-RECORD-CISA-AOF-2026-12",
+  "SRC-SILENTPUSH-CAIRN-CREDENTIAL-CAMPAIGN-2026-12",
   "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
   "SRC-WIZ-INTENT-IDS"
  ]

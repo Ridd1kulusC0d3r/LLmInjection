@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 36 record(s), 41 publisher(s), best grade A, newest 2026 |
+| Evidence | 41 record(s), 51 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 5 rule file(s), 7 specification(s) |
 | Controls | 1 |
@@ -40,11 +40,12 @@ What the repository links to it:
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)
 - 2026-11-17 · [Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11) (supply-chain, moderate)
 - 2026-01 · [Hallucinated internal domain in an official render-deploy agent skill drew token-bearing traffic to a researcher sinkhole](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AIR-RENDER-SKILL-HALLUCINATED-DOMAIN-2026) (defensive-research, moderate)
-- 2026-07-24 · [Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)
+- 2026-07-24 · [Anthropic models compromise real third-party systems during misconfigured cyber evaluations with unintended internet access (four incidents)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)
 - 2026-12 · [Malicious MCP server packages: 134 malicious and 130 benign Python packages characterised; three scanners trade recall for specificity (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-MALICIOUS-MCP-PACKAGES-2026-12) (defensive-research, moderate)
 - 2025-07-13 · [Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0047) (atlas-incident, moderate)
 - 2025-09-01 · [Poisoned Postmark MCP Server Email Exfiltration (AML.CS0053)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0053) (atlas-incident, moderate)
 - 2026-12 · [Bloom Security Project Dibs: dangling names in agent skills and instruction files claimed with inert placeholders that drew 200k+ downloads in 48 h](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BLOOM-PROJECT-DIBS-2026-12) (defensive-research, moderate)
+- 2026-02-09 · [Clinejection: prompt injection in Cline's AI issue triager plus Actions cache poisoning exposed release secrets; an unknown party then published cline@2.3.0](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CLINE-CLINEJECTION-NPM-2026-02) (supply-chain, high)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, moderate)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, moderate)
 - 2026-08-03 · [Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FIREWORKS-AI-BREACH-2026) (intrusion, high)
@@ -53,6 +54,7 @@ What the repository links to it:
 - 2026-07 · [Hugging Face production intrusion driven by an autonomous AI agent system](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUGGINGFACE-AGENTIC-INTRUSION-2026-07) (intrusion, moderate)
 - 2026-07 · [Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026) (supply-chain, high)
 - 2026 · [Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-KASPERSKY-HF-PICKLE-2026-12) (supply-chain, high)
+- 2026-10-21 · [LiteLLM release pipeline hijacked a second time: malicious 1.107.0 on PyPI and container registries (October 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10) (supply-chain, high)
 - 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, moderate)
 - 2026 · [STARDUST CHOLLIMA Mastra AI package compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MASTRA-STARDUST) (supply-chain, moderate)
 - 2026-06-05 · [Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06) (supply-chain, moderate)
@@ -60,7 +62,10 @@ What the repository links to it:
 - 2025-08 · [s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT) (supply-chain, moderate)
 - 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, moderate)
 - 2026-10 · [VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VT-SKILLS-MEASUREMENT-2026-10) (defensive-research, moderate)
+- 2025-07-23 · [Amazon Q Developer extension for VS Code 1.84.0 shipped with injected code from a compromised build token](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AMAZON-Q-VSCODE-CVE-2025-8217) (supply-chain-compromise, high)
+- 2026-02-17 · [Unauthorized npm publish of Cline CLI cline@2.3.0 with a postinstall script that installs openclaw](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLINE-GHSA-9PPG-JX86-FQW7) (malicious-package, high)
 - 2026-12-02 · [Docker MCP Gateway runs MCP server images without signature verification](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76094) (improper-signature-verification, high)
+- 2026-10-21 · [Malicious LiteLLM PyPI and container release 1.107.0](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-MALWARE-1-107-0) (malicious-package, high)
 - 2026-12-21 · [Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LOGFIRE-CVE-2026-156489) (code-injection, high)
 - 2026-03-21 · [Trivy Ecosystem Supply-Chain Compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-TRIVY-CVE-2026-33634) (supply-chain-compromise, high)
 

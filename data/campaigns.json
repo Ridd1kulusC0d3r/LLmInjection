@@ -7,13 +7,16 @@
     "confidence": "moderate",
     "first_seen": "2025-09",
     "last_seen": "2026",
-    "summary": "Campaign assessed by Anthropic as Chinese state-sponsored in which Claude Code performed the majority of tactical operations against roughly 30 targets.",
+    "summary": "Campaign assessed by Anthropic as Chinese state-sponsored in which Claude Code performed the majority of tactical operations against roughly 30 targets. MITRE ATT&CK catalogues it as C0062 (created 2026-04-20) but cites only Anthropic, so it is not independent corroboration. Anthropic's own PDF says the model frequently overstated findings and occasionally fabricated data; no IOCs were published and BleepingComputer's requests for technical detail went unanswered.",
     "source_ids": [
-      "SRC-ANTHROPIC-GTG1002"
+      "SRC-ANTHROPIC-GTG1002",
+      "SRC-MITRE-ATTACK-C0062",
+      "SRC-BLEEPING-GTG1002-DOUBT-2025-11"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
-      "SRC-ANTHROPIC-GTG1002"
+      "SRC-ANTHROPIC-GTG1002",
+      "SRC-MITRE-ATTACK-C0062"
     ],
     "reported": "2025-11-13"
   },
@@ -117,15 +120,19 @@
     "confidence": "high",
     "first_seen": "2026",
     "last_seen": "2026",
-    "summary": "TeamPCP-linked supply-chain activity affected LiteLLM releases and highlighted credential concentration in AI gateways.",
+    "summary": "TeamPCP-linked supply-chain activity affected LiteLLM releases and highlighted credential concentration in AI gateways. Datadog Security Labs traces the March 2026 litellm 1.82.7 and 1.82.8 releases and, in an update, malicious telnyx releases on 27 March to the same campaign; SANS says PyPI quarantined the packages within about three hours and repeats, as a report it did not confirm, that the group is working through about 300 GB of stolen credentials with the LAPSUS$ extortion group. The separate October 2026 LiteLLM release compromise is INCIDENT-LITELLM-RELEASE-COMPROMISE-2026-10; its disclosures give no attribution.",
     "source_ids": [
       "SRC-ENDOR-TEAMPCP",
-      "SRC-WIZ-TEAMPCP"
+      "SRC-WIZ-TEAMPCP",
+      "SRC-DATADOG-TEAMPCP-LITELLM-2026-03",
+      "SRC-SANS-TEAMPCP-2026-03"
     ],
     "ai_role_basis": "not-shown",
     "ai_role_evidence": [
       "SRC-ENDOR-TEAMPCP",
-      "SRC-WIZ-TEAMPCP"
+      "SRC-WIZ-TEAMPCP",
+      "SRC-DATADOG-TEAMPCP-LITELLM-2026-03",
+      "SRC-SANS-TEAMPCP-2026-03"
     ],
     "reported": "2026-03-24"
   },
@@ -2253,7 +2260,8 @@
       "SRC-VT-AUTOMATION-TO-INFECTION-I-2026-02",
       "SRC-VT-AUTOMATION-TO-INFECTION-II-2026-02",
       "SRC-TREND-OPENCLAW-AMOS-2026-02",
-      "SRC-OPENCLAW-VT-PARTNERSHIP-2026-02"
+      "SRC-OPENCLAW-VT-PARTNERSHIP-2026-02",
+      "SRC-SNYK-TOXICSKILLS-BLOG-2026-02"
     ],
     "ai_role_basis": "source-stated",
     "ai_role_evidence": [
@@ -2261,7 +2269,8 @@
       "SRC-VT-AUTOMATION-TO-INFECTION-I-2026-02",
       "SRC-VT-AUTOMATION-TO-INFECTION-II-2026-02",
       "SRC-TREND-OPENCLAW-AMOS-2026-02",
-      "SRC-OPENCLAW-VT-PARTNERSHIP-2026-02"
+      "SRC-OPENCLAW-VT-PARTNERSHIP-2026-02",
+      "SRC-SNYK-TOXICSKILLS-BLOG-2026-02"
     ]
   },
   {
@@ -2972,6 +2981,215 @@
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-OKTA-O-UNC-103-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-PURPLEDELTA-AI-PERSONAS",
+    "type": "campaign",
+    "name": "PurpleDelta: North Korean fraudulent-employment cluster using AI-generated personas (Recorded Future)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2024",
+    "last_seen": "2025",
+    "reported": "2025-11-12",
+    "summary": "Recorded Future tracks North Korean IT-worker activity as PurpleDelta, overlapping Jasper Sleet, UNC5267, Wagemole and Famous Chollima, with several clusters likely operating from China. One cluster applied to more than 1,100 companies between late 2024 and early 2025 using at least 22 fabricated personas with AI-generated photos, a custom chatbot assistant per persona and AI transcription during interviews, at a rate of at least 60 applications a day, and obtained employment at 10 or more organisations. Conflict: the memo dates this activity to 2026 via a December 2026 press article; the primary dates it to late 2024 and early 2025. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-RF-PURPLEDELTA-2025-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-RF-PURPLEDELTA-2025-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-OPENAI-KEYHOLE-VIXEN-PANDA-2025",
+    "type": "campaign",
+    "name": "Keyhole Panda (APT5) and Vixen Panda (APT15) infrastructure: ChatGPT for scripting, reconnaissance and sysadmin support (OpenAI)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2025",
+    "last_seen": "2025",
+    "reported": "2025-06",
+    "summary": "OpenAI banned accounts, working in Chinese and English, that used infrastructure related to groups known as KEYHOLE PANDA (APT5) and VIXEN PANDA (APT15). One subset did open-source research and modified scripts, including brute-force and port-scanning tools, a reconnaissance framework and login-automation code; another did Linux administration, software and Android development and infrastructure setup, including local model deployment. One operator researched using LLMs to automate penetration testing from scan output, another built code to drive a fleet of Android devices for social-media manipulation, and several researched US defence networks and satellite communications. OpenAI found no evidence of novel capability. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-OPENAI-SCOPECREEP-2025",
+    "type": "campaign",
+    "name": "ScopeCreep: Russian-speaking actor iteratively builds Go-based Windows malware with ChatGPT (OpenAI)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2025",
+    "last_seen": "2025",
+    "reported": "2025-06",
+    "summary": "OpenAI banned a cluster of accounts operated by a Russian-speaking actor that used one throwaway account per incremental code improvement to build and debug multi-stage Windows malware and set up command and control. The malware was distributed through a public repository impersonating a popular gaming crosshair-overlay tool and featured DLL side-loading, commercial packing, privilege escalation, Defender exclusions and padded payloads to evade signatures. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-OPENAI-STORM-2035-2025",
+    "type": "campaign",
+    "name": "STORM-2035 recidivist influence activity: batches of AI-generated comments on US, UK, Irish and Venezuelan politics (OpenAI)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2025",
+    "last_seen": "2025",
+    "reported": "2025-06",
+    "summary": "OpenAI banned recidivist accounts of the likely Iran-linked operation tracked in the industry as STORM-2035, first disrupted in August 2024. Operators prompted in Persian for small batches of English and Spanish comments on US immigration policy, Scottish independence, Irish reunification and US-Iran talks, posted on X by likely inauthentic accounts posing as residents of the target countries. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-OPENAI-DISRUPTING-2025-06"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-GTG-14010",
+    "type": "campaign",
+    "name": "GTG-14010 surveillance and recruitment operation targeting Uyghurs in Syria",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026",
+    "last_seen": "2026",
+    "reported": "2026-09",
+    "regions": [
+      "SY",
+      "CN"
+    ],
+    "summary": "Anthropic reports a PRC government-aligned operation, assessed with low confidence to be a contractor for PRC state security, that used Claude to convert chatter bulk-extracted from more than 100 monitored WhatsApp groups and dozens of Telegram channels into structured profiles, identify Uyghurs in Syria with possible access to Uyghur armed formations, quality-check recruitment messaging, locate Uyghur businesses, plan harassment of diaspora journalists and draft surveillance-platform bids for government clients. Claude declined some requests, including covert interrogation and large-scale fake personas.",
+    "source_ids": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-GTG-14020",
+    "type": "campaign",
+    "name": "GTG-14020 religious-affairs intelligence dossiers on Catholic, Tibetan Buddhist, Falun Gong and Taiwanese Christian communities",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026",
+    "last_seen": "2026",
+    "reported": "2026-09",
+    "regions": [
+      "CN",
+      "TW"
+    ],
+    "summary": "Anthropic banned accounts it links to a China-based, PRC government-aligned intelligence operation that used Claude in place of an analyst team to produce Chinese-language dossiers, 'clue reports' and daily situational digests on religious leaders and diaspora figures across Asia, including senior Catholic cardinals, Presbyterian Church in Taiwan leaders, Tibetan civil society and the administration in exile, and Falun Gong media, with reconnaissance of religious venues and coverage of domestic and foreign platforms.",
+    "source_ids": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-GTG-34001",
+    "type": "campaign",
+    "name": "GTG-34001 Iranian state-aligned influence-operation planning (ICCO, Islamic Propaganda Office, Bina Observatory)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026",
+    "last_seen": "2026",
+    "reported": "2026-09",
+    "regions": [
+      "IR"
+    ],
+    "summary": "Anthropic removed three Iranian state-aligned accounts, each tied to a named Iranian state propaganda institution, that used Claude to build influence-campaign plans, doctrine manuals, persona systems, target databases and ministerial planning documents for a 'soft war' or 'cognitive warfare' programme, with an emphasis on making state narratives look like independent voices. Access used VPNs and foreign phone numbers; some content was later seen on IRGC-aligned channels, which Anthropic rates Category Three on the Breakout Scale.",
+    "source_ids": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ANTHROPIC-TI-REPORT-2026-09"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-JIEYOU-PHAAS-LLM-ASSISTANT",
+    "type": "campaign",
+    "name": "Jieyou phishing-as-a-service adds an LLM chatbot to configure phishing panels (GTIG)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-03",
+    "last_seen": "2026",
+    "reported": "2026-11-16",
+    "summary": "GTIG reports that Jieyou, a Chinese-language phishing-as-a-service platform first observed in March 2026 and used mainly for e-commerce fraud, added a model-agnostic LLM chatbot assistant in a June 2026 backend update that lets customers configure phishing panels and modify templates in natural language, lowering the skill needed to run campaigns. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-GTIG-AGENTIC-THRESHOLD-2026-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-MSFT-CRIMSON-SANDSTORM-LLM-2023",
+    "type": "campaign",
+    "name": "Crimson Sandstorm LLM use for social engineering, .NET development and evasion research (Microsoft/OpenAI 2024)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2023",
+    "last_seen": "2023",
+    "reported": "2024-02-14",
+    "summary": "Microsoft reports that the IRGC-linked Crimson Sandstorm used LLMs for social-engineering support, troubleshooting errors, .NET development and research on how an attacker might evade detection on a compromised machine; the accounts were disabled together with OpenAI. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-MSFT-CHARCOAL-TYPHOON-LLM-2023",
+    "type": "campaign",
+    "name": "Charcoal Typhoon LLM use for tooling, scripting and social-engineering content (Microsoft/OpenAI 2024)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2023",
+    "last_seen": "2023",
+    "reported": "2024-02-14",
+    "summary": "Microsoft reports that the Chinese state-affiliated Charcoal Typhoon made limited exploratory use of LLMs to support tooling development, scripting, understanding commodity security tools and generating content that could be used to socially engineer targets. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-MSFT-SALMON-TYPHOON-LLM-2023",
+    "type": "campaign",
+    "name": "Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2023",
+    "last_seen": "2023",
+    "reported": "2024-02-14",
+    "summary": "Microsoft reports that Salmon Typhoon's LLM interactions throughout 2023 were exploratory, testing LLMs for sourcing information on sensitive topics, high-profile individuals, regional geopolitics, US influence and internal affairs. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-MSFT-AI-THREAT-ACTORS-2024-02"
     ]
   }
 ]

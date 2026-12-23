@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 19 record(s), 13 publisher(s), best grade A, newest 2026 |
+| Evidence | 20 record(s), 13 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 0 specification(s) |
 | Controls | 2 |
@@ -41,6 +41,7 @@ What the repository links to it:
 - 2025-06 · [PROMPTFLUX: experimental VBScript dropper that rewrites itself via the Gemini API](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTFLUX) (malware, moderate)
 - 2025-08 · [PromptLock: ransomware prototype that has a local gpt-oss model write its Lua scripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTLOCK-LOCAL-LLM-RANSOMWARE) (malware, high)
 - 2026 · [PROMPTSPY Android backdoor with a Gemini UI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTSPY) (malware, moderate)
+- 2026-02 · [PromptSpy: Android malware that sends the screen layout to a generative AI model to decide how to persist](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTSPY-ANDROID-GENAI-2026-02) (malware, moderate)
 - 2025 · [QUIETVAULT: JavaScript credential stealer using on-host AI CLI tools to hunt secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-QUIETVAULT) (malware, moderate)
 - 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, moderate)
 - 2026-10 · [VOLTA infostealer: a model ranks the victim's stolen assets by monetisation value](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VOLTA-LLM-VICTIM-TRIAGE-2026-10) (malware, moderate)

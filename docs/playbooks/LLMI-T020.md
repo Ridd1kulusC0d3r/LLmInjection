@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 4 record(s), 2 publisher(s), best grade A, newest 2025-08-18 |
+| Evidence | 10 record(s), 8 publisher(s), best grade A, newest 2026-06-04 |
 | Safe tests | 3 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 3 |
@@ -29,8 +29,14 @@ What the repository links to it:
 
 - 2025-05-25 · [EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration (AML.CS0059)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0059) (atlas-exercise, moderate)
 - 2025-08-18 · [Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot (AML.CS0060)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0060) (atlas-exercise, moderate)
+- 2025-06 · [CamoLeak: hidden pull-request text makes GitHub Copilot Chat leak private repository content through GitHub's image proxy (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LEGIT-CAMOLEAK-COPILOT-CHAT-2025-09) (research-artifact, moderate)
+- 2025-07-28 · [ForcedLeak: indirect prompt injection through Web-to-Lead makes Salesforce Agentforce leak CRM data (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NOMA-FORCEDLEAK-AGENTFORCE-2025-09) (research-artifact, moderate)
+- 2025-09-30 · [Gemini Trifecta: prompt and search injection in Gemini Cloud Assist, search personalization and the browsing tool (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09) (research-artifact, moderate)
+- 2026-01 · [Reprompt: one-click exfiltration from Microsoft Copilot Personal through a pre-filled prompt URL (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01) (research-artifact, moderate)
 - 2024-06-06 · [ChuanhuChatGPT stored cross-site scripting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CHUANHUCHATGPT-CVE-2024-3402) (improper-output-handling, high)
 - 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, high)
+- 2026-03-19 · [Microsoft 365 Copilot command injection information disclosure (Copirate 365 exfiltration chain)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-24299) (prompt-injection, high)
+- 2026-06-04 · [Microsoft 365 Copilot Enterprise Search command injection information disclosure (SearchLeak)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-42824) (prompt-injection, high)
 
 ## 2. Test it safely
 
@@ -100,7 +106,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 ## 6. Limits of this page
 
 - The evidence is tied to a disclosed vulnerability. Do not read it as activity seen against real organisations.
-- The newest evidence (2025-08-18) is more than 365 days older than the newest in the dataset.
 - 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.

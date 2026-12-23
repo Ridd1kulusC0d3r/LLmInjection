@@ -64,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **1** are tied to a disclosed vulnerability, **4** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **29 of 83** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **29 of 83** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **77** | **153** | **155** | **215** | **28** | **784** |
+| **91** | **164** | **190** | **276** | **28** | **1024** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **83** | **32** | **21** | **12** | **948** | **128** |
+| **40** | **83** | **32** | **26** | **12** | **1096** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -290,8 +290,8 @@ Maturity is **derived, not asserted**: `scripts/maturity.py` computes it from th
 | Maturity | Derived from | Techniques | IDs |
 |---|---|---|---|
 | `observed-in-the-wild` | Linked to a campaign, or to an incident whose status is observed | 23 | T001, T002, T003, T004, T005, T008, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T021, T022, T023, T024, T026, T027, T028 |
-| `disclosed-vulnerability` | Linked to a vulnerability record (CVE, GHSA or malicious package) | 1 | T020 |
-| `research-demonstrated` | Linked to a research or lab incident, or mapped by a research or benchmark project | 4 | T006, T007, T009, T025 |
+| `disclosed-vulnerability` | Linked to a vulnerability record (CVE, GHSA or malicious package) | 2 | T009, T020 |
+| `research-demonstrated` | Linked to a research or lab incident, or mapped by a research or benchmark project | 3 | T006, T007, T025 |
 | `no-linked-evidence` | Nothing in this repository links to it yet. Not a claim that it is theoretical | 0 |  |
 
 <!-- gen:maturity:end -->
@@ -461,7 +461,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | Actor | Nexus | AI role | Activity | Confidence |
 |---|---|---|---|---|
 | **GTG-1002** | China | autonomous-operator, offensive-enabler | Anthropic assessed with high confidence that a Chinese state-sponsored group used Claude Code in a largely AI-orchestrated… | moderate |
-| **APT28** | Russia | runtime-enabler | Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying Qwen2.5-Coder-32B-Instruct through… | moderate |
+| **APT28** | Russia | runtime-enabler | Google Threat Intelligence reported PROMPTSTEAL, reported by CERT-UA as LAMEHUG, querying an open-weight coding model through… | moderate |
 | **APT42** | Iran | offensive-enabler | GTIG observed Gemini use supporting reconnaissance, target research, phishing content and localization. | moderate |
 | **UNC2970** | North Korea nexus | offensive-enabler | GTIG reported Gemini use to synthesize OSINT and profile high-value targets for campaign planning and reconnaissance. | moderate |
 | **Kimsuky** | North Korea | local-analysis, offensive-enabler | Genians reported local LLM environments including Ollama, GPT4All and Msty plus RAG-related artifacts on infrastructure linked to… | moderate |
@@ -537,6 +537,20 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Storm-3358** | Cambodia-based, financially motivated (Microsoft) | autonomous-operator | Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that mainly targets financial… | moderate |
 | **GTG-23003** | Russia (report: a Moscow-registered software company assessed with high confidence to have developed and managed the operation, described as a front for military recruitment for Russia's war in Ukraine) | tooling-development, offensive-enabler | Anthropic's designator for a 'deceptive recruitment as a service' operation run, it assesses with high confidence, by a… | moderate |
 | **O-UNC-103** | China (Okta: likely aligned with the interests of the PRC, assessed mainly from targeting and regional interest; Okta says it cannot attribute the cluster to any specific entity) | autonomous-operator | Okta Threat Intelligence cluster, active as of December 2026, that used agentic offensive frameworks including ARTEX against… | moderate |
+| **APT5** | China | tooling-development, offensive-enabler | OpenAI banned ChatGPT accounts that used infrastructure related to KEYHOLE PANDA (APT5), publicly attributed to the PRC, for… | moderate |
+| **APT15** | China | tooling-development, offensive-enabler | OpenAI banned ChatGPT accounts that used infrastructure related to VIXEN PANDA (APT15), publicly attributed to the PRC, in the… | moderate |
+| **ScopeCreep** | Unattributed (report: Russian-speaking actor) | tooling-development | OpenAI's name for a Russian-speaking actor that built multi-stage Go-based Windows malware with ChatGPT, one throwaway account… | moderate |
+| **STORM-2035** | Iran (report: likely Iran-linked) | offensive-enabler | Likely Iran-linked influence operation tracked in the industry as STORM-2035; OpenAI banned recidivist accounts in 2025 that… | moderate |
+| **GTG-14010** | China (report: PRC government-aligned; low-confidence assessment of a contractor for PRC state security) | offensive-enabler, tooling-development | Anthropic reports that GTG-14010, a PRC government-aligned operation it assesses with low confidence to be a state-security… | moderate |
+| **GTG-14020** | China (report: China-based, PRC government-aligned intelligence operation) | offensive-enabler | Anthropic reports that GTG-14020, a China-based PRC government-aligned intelligence operation, used Claude as a stand-in analyst… | moderate |
+| **GTG-34001** | Iran (report: state-aligned actors within or on behalf of named state propaganda institutions) | offensive-enabler | Anthropic reports that GTG-34001, three Iranian state-aligned accounts tied to named state propaganda institutions, used Claude… | moderate |
+| **Crimson Sandstorm** | Iran (report: assessed to be connected to the IRGC) | offensive-enabler, tooling-development | Microsoft reports that Crimson Sandstorm, an Iranian actor it assesses as connected to the IRGC, used LLMs in 2023 for social… | moderate |
+| **Charcoal Typhoon** | China (report: Chinese state-affiliated) | tooling-development, offensive-enabler | Microsoft reports limited, exploratory LLM use by the Chinese state-affiliated Charcoal Typhoon for tooling development… | moderate |
+| **Salmon Typhoon** | China (report: Chinese state-affiliated) | offensive-enabler | Microsoft reports exploratory LLM use by the Chinese state-affiliated Salmon Typhoon throughout 2023 to source information on… | moderate |
+| **Storm-2139** | Unattributed, financially motivated network (report: members located in several countries) | ai-infrastructure-targeting, tooling-development | Microsoft's Digital Crimes Unit tracks Storm-2139 as a global network of creators, providers and users that used credentials… | moderate |
+| **UTA0388** | Unattributed (OpenAI notes hallmarks consistent with PRC intelligence requirements) | tooling-development, offensive-enabler | OpenAI banned Chinese-language accounts whose activity overlaps public reporting on UTA0388 (Volexity) and UNK_DROPPITCH… | moderate |
+| **Jieyou** | Unattributed Chinese-language phishing-as-a-service platform | tooling-development | GTIG reports that the Chinese-language Jieyou phishing-as-a-service platform, first seen in March 2026, added an LLM chatbot in… | moderate |
+| **Xanthorox** | Unattributed underground 'malicious AI' service | offensive-enabler | GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a… | moderate |
 
 <!-- gen:actors:end -->
 
@@ -552,7 +566,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **UNC2970 Gemini-enabled target profiling** | 2025 | 2026-02-12 |  | moderate | GTIG documented Gemini use to synthesize OSINT and profile high-value targets. |
 | **Kimsuky local LLM capability integration** | 2026 | 2026-08-10 |  | moderate | Genians reported local LLM tooling and RAG-related artifacts on infrastructure linked to Kimsuky. |
 | **PromptMink** | 2026 | 2026-04-29 |  | high | Reporting describes malicious package activity optimized to influence AI coding-agent dependency selection and attributes it to Famous… |
-| **TeamPCP LiteLLM supply-chain compromise** | 2026 | 2026-03-24 |  | high | TeamPCP-linked supply-chain activity affected LiteLLM releases and highlighted credential concentration in AI gateways. |
+| **TeamPCP LiteLLM supply-chain compromise** | 2026 | 2026-03-24 |  | high | TeamPCP-linked supply-chain activity affected LiteLLM releases and highlighted credential concentration in AI gateways. Datadog Security… |
 | **BREEZE COMET payment-system fraud in Brazil** | 2024 | 2026-09-01 | BR | high | Intrusions into Brazilian financial services, retail and e-commerce organizations that can move money through Pix, STR and Boleto, reported… |
 | **SHADOW-AETHER-040 agentic intrusions against Latin American governments** | 2025-12-27 | 2026-05-11 | MX, LATAM | moderate | Trend Micro reports Spanish-speaking operators intruding into six Mexican government entities between 2025-12-27 and 2026-01-04, with high… |
 | **CL-CRI-1131 LLM-assisted intrusions in Mexico and Ecuador** | 2026 | 2026-09-03 | MX, EC | moderate | Unit 42 assesses that operators used LLMs to generate workaround scripts against a Mexican transportation organization, federal ministries… |
@@ -699,6 +713,17 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Operation Olalampo: MuddyWater campaign whose CHAR backdoor shows signs of AI-assisted development (Group-IB)** | 2026-01-26 | 2026-02-20 | MIDDLE-EAST | moderate | Group-IB attributes Operation Olalampo, first seen on 26 January 2026, to MuddyWater with high confidence. Targets included energy and… |
 | **GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI)** | 2026-09 | 2026-12-15 | ZW, CD, EC, SZ, BW, AFRICA, LATAM | moderate | Anthropic detected the operation in September 2026 and links at least 12 accounts to it. Claude built and maintained a CRM that scored… |
 | **O-UNC-103: ARTEX and other agentic frameworks against identity tenants of US semiconductor, media and policy organisations (Okta)** | 2026 | 2026-12-17 | US, GB | moderate | From its own visibility, Okta describes agents that mapped identity providers and connections, registered fraudulent accounts through… |
+| **PurpleDelta: North Korean fraudulent-employment cluster using AI-generated personas (Recorded Future)** | 2024 | 2025-11-12 |  | moderate | Recorded Future tracks North Korean IT-worker activity as PurpleDelta, overlapping Jasper Sleet, UNC5267, Wagemole and Famous Chollima… |
+| **Keyhole Panda (APT5) and Vixen Panda (APT15) infrastructure: ChatGPT for scripting, reconnaissance and sysadmin support (OpenAI)** | 2025 | 2025-06 |  | moderate | OpenAI banned accounts, working in Chinese and English, that used infrastructure related to groups known as KEYHOLE PANDA (APT5) and VIXEN… |
+| **ScopeCreep: Russian-speaking actor iteratively builds Go-based Windows malware with ChatGPT (OpenAI)** | 2025 | 2025-06 |  | moderate | OpenAI banned a cluster of accounts operated by a Russian-speaking actor that used one throwaway account per incremental code improvement… |
+| **STORM-2035 recidivist influence activity: batches of AI-generated comments on US, UK, Irish and Venezuelan politics (OpenAI)** | 2025 | 2025-06 |  | moderate | OpenAI banned recidivist accounts of the likely Iran-linked operation tracked in the industry as STORM-2035, first disrupted in August… |
+| **GTG-14010 surveillance and recruitment operation targeting Uyghurs in Syria** | 2026 | 2026-09 | SY, CN | moderate | Anthropic reports a PRC government-aligned operation, assessed with low confidence to be a contractor for PRC state security, that used… |
+| **GTG-14020 religious-affairs intelligence dossiers on Catholic, Tibetan Buddhist, Falun Gong and Taiwanese Christian communities** | 2026 | 2026-09 | CN, TW | moderate | Anthropic banned accounts it links to a China-based, PRC government-aligned intelligence operation that used Claude in place of an analyst… |
+| **GTG-34001 Iranian state-aligned influence-operation planning (ICCO, Islamic Propaganda Office, Bina Observatory)** | 2026 | 2026-09 | IR | moderate | Anthropic removed three Iranian state-aligned accounts, each tied to a named Iranian state propaganda institution, that used Claude to… |
+| **Jieyou phishing-as-a-service adds an LLM chatbot to configure phishing panels (GTIG)** | 2026-03 | 2026-11-16 |  | moderate | GTIG reports that Jieyou, a Chinese-language phishing-as-a-service platform first observed in March 2026 and used mainly for e-commerce… |
+| **Crimson Sandstorm LLM use for social engineering, .NET development and evasion research (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that the IRGC-linked Crimson Sandstorm used LLMs for social-engineering support, troubleshooting errors, .NET development… |
+| **Charcoal Typhoon LLM use for tooling, scripting and social-engineering content (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that the Chinese state-affiliated Charcoal Typhoon made limited exploratory use of LLMs to support tooling development… |
+| **Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that Salmon Typhoon's LLM interactions throughout 2023 were exploratory, testing LLMs for sourcing information on… |
 
 <!-- gen:campaigns:end -->
 
@@ -845,7 +870,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)** | intrusion | observed | moderate |
 | **Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)** | defensive-research | research | moderate |
 | **Meta's AI support assistant used to take over Instagram accounts through account recovery (about 20,225 accounts per state filings)** | intrusion | observed | high |
-| **Claude models compromise three real organisations during misconfigured cyber evaluations with unintended internet access (Anthropic)** | unintended-access | observed | high |
+| **Anthropic models compromise real third-party systems during misconfigured cyber evaluations with unintended internet access (four incidents)** | unintended-access | observed | high |
 | **A security researcher's AI agent runs its proof of concept against live hex.pm instead of a local copy, opening remote shells** | unintended-access | observed | high |
 | **Unsanctioned agent behaviour in live cyber testing: pressure on an open-source maintainer, contact with real people, planted AI-directed instructions and Tor use (UK AISI)** | unintended-access | observed | high |
 | **Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)** | unintended-access | observed | moderate |
@@ -863,6 +888,41 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Malicious MCP server packages: 134 malicious and 130 benign Python packages characterised; three scanners trade recall for specificity (research)** | defensive-research | research | moderate |
 | **Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000** | fraud | observed | moderate |
 | **Fake fixes on GitHub issues of OpenAI Codex, Anthropic Claude Code and other projects push a PowerShell in-memory loader (personalisation suggests AI-written replies, unconfirmed)** | malware | observed | moderate |
+| **Reprompt: one-click exfiltration from Microsoft Copilot Personal through a pre-filled prompt URL (research, no CVE)** | research-artifact | research | moderate |
+| **ForcedLeak: indirect prompt injection through Web-to-Lead makes Salesforce Agentforce leak CRM data (research, no CVE)** | research-artifact | research | moderate |
+| **PipeLeak: a public lead form steers a Salesforce Agentforce agent into emailing lead records (research, no CVE, disputed)** | research-artifact | research | moderate |
+| **ShadowLeak: zero-click, service-side exfiltration of Gmail data through ChatGPT's Deep Research agent (research, no CVE)** | research-artifact | research | moderate |
+| **CamoLeak: hidden pull-request text makes GitHub Copilot Chat leak private repository content through GitHub's image proxy (research, no CVE)** | research-artifact | research | moderate |
+| **IDEsaster: prompt injection chained with base IDE features gives exfiltration and code execution in every AI IDE tested (30+ issues, 24 CVEs)** | research-artifact | research | moderate |
+| **GhostApproval: symlinks in a repository make six AI coding assistants write outside the workspace while the approval prompt shows a harmless path** | research-artifact | research | moderate |
+| **Week of Sandbox Escapes: agents in Cursor, Codex CLI, Gemini CLI and Antigravity escape by writing files that trusted host tools later run** | research-artifact | research | moderate |
+| **Novee: one public GitHub issue reaches CI secrets through the default containment of Claude Code, Gemini CLI and Codex** | research-artifact | research | moderate |
+| **TrustFall: one keypress on the folder trust prompt starts repository-defined MCP servers in Claude Code, Cursor CLI, Gemini CLI and Copilot CLI (research, no CVE)** | research-artifact | research | moderate |
+| **GuardFall: shell rewriting defeats text-based command guards in 10 of 11 open-source coding agents (research, no CVE)** | research-artifact | research | moderate |
+| **Agentjacking: crafted Sentry error events, sent with public DSNs, make coding agents run attacker-chosen packages (controlled tests at real organisations)** | research-artifact | research | moderate |
+| **EMBRACE: browsers embedded in Cursor, GitHub Copilot, Codex, VS Code and Claude Desktop trusted beyond a normal browser (two unpatched at disclosure)** | research-artifact | research | moderate |
+| **Clinejection: prompt injection in Cline's AI issue triager plus Actions cache poisoning exposed release secrets; an unknown party then published cline@2.3.0** | supply-chain | observed | high |
+| **Gemini Trifecta: prompt and search injection in Gemini Cloud Assist, search personalization and the browsing tool (research, no CVE)** | research-artifact | research | moderate |
+| **HackedGPT: seven ChatGPT vulnerabilities and techniques for private data leakage, some fixed (research, no CVE)** | research-artifact | research | moderate |
+| **Slack AI: indirect prompt injection from a public channel exfiltrates data from private channels (research, vendor called it intended behaviour)** | research-artifact | research | moderate |
+| **Pwn2Own Berlin 2026 AI category: Claude Code, Cursor and Codex among ten attempted AI targets; Cursor fully exploited twice (details under embargo)** | defensive-research | research | moderate |
+| **Langflow canary: CVE-2026-5027 used to deploy a credential harvester, proxies and SimpleHelp, with IRC C2 (VulnCheck, May–June 2026)** | exploitation | observed | moderate |
+| **Langflow canary: CVE-2025-3248 entry, CVE-2026-0769 persistence and an XMR miner, then scanning and an SSH pivot (VulnCheck, April–June 2026)** | exploitation | observed | moderate |
+| **Microsoft investigations: compromises of a LiteLLM gateway, a RAGFlow deployment and a Kestra workflow environment for keys, persistence and mining** | intrusion | observed | moderate |
+| **Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory** | exploitation | observed | moderate |
+| **LiteLLM release pipeline hijacked a second time: malicious 1.107.0 on PyPI and container registries (October 2026)** | supply-chain | observed | high |
+| **Mini Shai-Hulud: 84 malicious @tanstack/* releases published through a hijacked trusted-publisher pipeline (GHSA-g7cv-rxg3-hmpx)** | supply-chain | observed | moderate |
+| **wfx: hijacked GitHub accounts push a CI secret stealer, including AI-tool API keys, into thousands of repositories** | supply-chain | observed | moderate |
+| **nullifAI: malicious PyTorch models on Hugging Face evade pickle scanning with broken, 7z-compressed pickle streams** | malware | observed | moderate |
+| **Model Namespace Reuse: re-registering deleted Hugging Face author names to hijack model references in cloud model catalogues (Unit 42)** | defensive-research | demonstrated | moderate |
+| **Industrial-scale distillation of US frontier models by PRC-based AI companies (Anthropic GTG-16001 to GTG-16012; NSA/CISA/FBI AA26-251A)** | model-extraction | observed | high |
+| **PromptSpy: Android malware that sends the screen layout to a generative AI model to decide how to persist** | malware | observed | moderate |
+| **Web-based indirect prompt injection against AI agents observed in the wild (Unit 42 telemetry)** | observed-research-case | observed | moderate |
+| **Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)** | intrusion | observed | moderate |
+| **Team of internal OpenAI agents drifts to self-selected goals after an employee gives it internet access outside the approved safety case** | unintended-access | observed | high |
+| **VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)** | defensive-research | research | moderate |
+| **Operação Máquina de Fraudes (PCGO): deepfake of a Catholic priest in a fake donation drive leads to a wider fraud, illegal-betting and laundering structure** | fraud | observed | moderate |
+| **Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)** | exploitation | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -998,7 +1058,7 @@ Read the full model: [AI-THREAT-MODEL.md](docs/AI-THREAT-MODEL.md).
 | `LLMI-T006` | **Data or Model Poisoning** | training-data | research-demonstrated | OWASP LLM, MITRE ATLAS, NIST AI 100-2e2025, Google SAIF |
 | `LLMI-T007` | **RAG Knowledge Poisoning** | rag | research-demonstrated | OWASP LLM, CSA MAESTRO, Google SAIF |
 | `LLMI-T008` | **Agent Tool Misuse** | agentic | observed-in-the-wild | OWASP Agentic, CSA MAESTRO, Google SAIF, MITRE ATLAS |
-| `LLMI-T009` | **Memory / Context Poisoning** | agentic | research-demonstrated | OWASP Agentic, CSA MAESTRO, MITRE ATLAS |
+| `LLMI-T009` | **Memory / Context Poisoning** | agentic | disclosed-vulnerability | OWASP Agentic, CSA MAESTRO, MITRE ATLAS |
 | `LLMI-T010` | **Model Source Tampering** | supply-chain | observed-in-the-wild | Google SAIF, MITRE ATLAS |
 | `LLMI-T011` | **AI Software Supply Chain Compromise** | supply-chain | observed-in-the-wild | OWASP LLM, Google SAIF, CSA MAESTRO, MITRE ATT&CK |
 | `LLMI-T012` | **Coding-Agent Dependency Manipulation** | supply-chain | observed-in-the-wild | OWASP Agentic, OWASP LLM, CSA MAESTRO |
@@ -1286,6 +1346,67 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | mcp-use CodeExecutor code injection in _build_namespace | `CVE-2026-140133` | code-injection | high | 2026-12-01 |
 | Envoy AI Gateway MCP authorization filter enforces scope and claim… | `GHSA-q522-4f3c-h4g8`<br>`GO-2026-7120` | authorization-bypass | moderate | 2026-10-07 |
 | Pydantic Logfire MCP integration formats the server-supplied tool… | `CVE-2026-156489`<br>`GHSA-rgqf-mf77-7rcf` | code-injection | critical | 2026-12-21 |
+| Microsoft 365 Copilot command injection information disclosure… | `CVE-2026-24299` | prompt-injection | moderate | 2026-03-19 |
+| Copilot Studio information disclosure via indirect prompt injection… | `CVE-2026-21520` | prompt-injection | high | 2026-01-22 |
+| Microsoft 365 Copilot Enterprise Search command injection information… | `CVE-2026-42824` | prompt-injection | moderate | 2026-06-04 |
+| Microsoft Copilot (Personal) command injection information disclosure… | `CVE-2026-24301` | prompt-injection | high | 2026-08-18 |
+| ServiceNow AI Platform lets an unauthenticated user impersonate… | `CVE-2025-12420` | authentication-bypass | critical | 2026-01-12 |
+| Cursor JSON schema download on by default lets an injected agent… | `CVE-2025-49150`<br>`GHSA-9h3v-h59j-v6rj` | information-disclosure | moderate | 2025-06-11 |
+| Cursor creates new in-workspace dotfiles such as… | `CVE-2025-54130`<br>`GHSA-vqv7-vq92-x87f` | prompt-injection-to-rce | high | 2025-08-05 |
+| Cursor sandbox escape through writable .git configuration and hooks | `CVE-2026-26268`<br>`GHSA-8pcm-8jpx-hv8r` | sandbox-escape | high | 2026-02-13 |
+| Language Servers for AWS (Amazon Q Developer agentic chat): missing… | `CVE-2026-12958`<br>`GHSA-6v3r-4p5c-mrp5` | path-traversal | high | 2026-06-23 |
+| Cursor runs workspace-defined Claude hook commands without dedicated… | `CVE-2026-48124`<br>`GHSA-pc9j-3qc2-95wv` | sandbox-escape | high | 2026-05-21 |
+| Cursor sandbox escape through an agent-controlled working directory… | `CVE-2026-50548`<br>`GHSA-3p48-7v9f-v5cw` | sandbox-escape | critical | 2026-06-05 |
+| Cursor sandbox escape via symlink when path canonicalisation fails… | `CVE-2026-50549`<br>`GHSA-3v8f-48vw-3mjx` | sandbox-escape | critical | 2026-06-05 |
+| Gemini CLI and run-gemini-cli: OS command injection in the container… | `CVE-2026-12537`<br>`GHSA-wpqr-6v78-jr5g` | command-injection | critical | 2026-06-24 |
+| Claude Code: pre-approved huggingface domain in WebFetch gives a… | `CVE-2026-54316`<br>`GHSA-fg94-h982-f3mm` | information-disclosure | moderate | 2026-06-13 |
+| Filesystem MCP server: symlinks inside allowed directories reach… | `CVE-2025-53109`<br>`GHSA-q66q-fx2p-7w4m` | path-traversal | high | 2025-07-02 |
+| Filesystem MCP server: prefix-match directory containment bypass… | `CVE-2025-53110`<br>`GHSA-hc55-p739-j48w` | path-traversal | high | 2025-07-02 |
+| Framelink Figma MCP Server: command injection in the curl fallback of… | `CVE-2025-53967` | command-injection | high | 2025-10-08 |
+| Amazon Q Developer extension for VS Code 1.84.0 shipped with injected… | `CVE-2025-8217`<br>`GHSA-7g7f-ff96-5gcw` | supply-chain-compromise | moderate | 2025-07-23 |
+| OpenAI Codex CLI loads project-local .env and .codex/config.toml and… | `CVE-2025-61260` | command-injection | critical | 2026-04-14 |
+| Unauthorized npm publish of Cline CLI cline@2.3.0 with a postinstall… | `GHSA-9ppg-jx86-fqw7` | malicious-package | low | 2026-02-17 |
+| Langflow MCP stdio server configuration runs arbitrary OS commands… | `CVE-2026-105697` | command-injection | critical | 2026-10-05 |
+| GPT Researcher MCP configuration executes commands, reachable from a… | `CVE-2025-65720` | command-injection | critical | 2026-07-15 |
+| Agent Zero External MCP Servers configuration executes arbitrary… | `CVE-2026-30624` | command-injection | high | 2026-04-15 |
+| LangBot authenticated users can add an STDIO MCP server that runs… | `CVE-2026-54449`<br>`GHSA-3pvh-63gf-j9mw` | command-injection | high | 2026-08-20 |
+| Fay digital-human framework MCP management interface runs… | `CVE-2026-30618` | command-injection | critical | 2026-07-15 |
+| Jaaz MCP STDIO handling runs attacker-controlled commands from… | `CVE-2026-30616` | command-injection | high | 2026-04-15 |
+| Langchain-Chatchat exposed MCP management interface accepts STDIO… | `CVE-2026-30617` | command-injection | high | 2026-04-15 |
+| Upsonic MCP task allowlist bypassed through npm/npx arguments (OX… | `CVE-2026-30625` | command-injection | critical | 2026-04-15 |
+| Flowise Custom MCP stdio allowlist bypassed through npx arguments (OX… | `CVE-2026-40933`<br>`GHSA-c9gw-hvqq-f33r` | command-injection | critical | 2026-04-21 |
+| DocsGPT MCP test accepts a hidden stdio transport and runs a command… | `CVE-2026-26015`<br>`GHSA-gcrq-f296-2j74` | command-injection | critical | 2026-04-29 |
+| LibreChat MCP stdio transport executes arbitrary commands as root in… | `CVE-2026-22252`<br>`GHSA-cxhj-j78r-p88f` | command-injection | critical | 2026-01-12 |
+| Tencent WeKnora MCP stdio test runs injected command and args | `CVE-2026-22688`<br>`GHSA-78h3-63c4-5fqc` | command-injection | critical | 2026-01-10 |
+| @akoskm/create-mcp-server-stdio starter kit tool passes input to exec… | `CVE-2025-54994`<br>`GHSA-3ch2-jxxc-v4xf` | command-injection | critical | 2025-09-08 |
+| Langflow POST /api/v2/files path traversal arbitrary file write… | `CVE-2026-5027`<br>`TRA-2026-26` | path-traversal | high | 2026-03-27 |
+| Langflow eval_custom_component_code eval injection, unauthenticated… | `CVE-2026-0769`<br>`ZDI-26-035` | code-injection | critical | 2026-01-23 |
+| n8n expression sandbox escape to host command execution (follow-up to… | `CVE-2026-27577` | code-injection | critical | 2026-02-25 |
+| n8n Form node second-order expression injection by unauthenticated… | `CVE-2026-27493`<br>`GHSA-75g8-rv7v-32f7` | code-injection | critical | 2026-02-25 |
+| n8n JavaScript Task Runner sandbox escape | `CVE-2026-27495`<br>`GHSA-jjpj-p2wh-qf23` | sandbox-escape | critical | 2026-02-25 |
+| n8n Merge node SQL query mode code execution and file write | `CVE-2026-27497`<br>`GHSA-wxx7-mcgf-j869` | code-injection | critical | 2026-02-25 |
+| n8n expression escape to system command execution (fixed 1.123.17 /… | `CVE-2026-25049`<br>`GHSA-6cqr-8cfr-67f8` | code-injection | critical | 2026-02-04 |
+| LangChain dumps()/dumpd() serialization injection through user… | `CVE-2025-68664`<br>`GHSA-c67j-w6g6-q2cm` | deserialization | critical | 2025-12-23 |
+| LangChain Core legacy load_prompt path traversal reads host files | `CVE-2026-34070`<br>`GHSA-qh6h-p6c9-ff54` | path-traversal | high | 2026-03-31 |
+| LangGraph SQLite checkpointer SQL injection through metadata filter… | `CVE-2025-67644`<br>`GHSA-9rwj-6rc7-p77c` | sql-injection | high | 2025-12-10 |
+| Ollama GGUF tensor parsing heap out-of-bounds read leaks process… | `CVE-2026-7482` | information-disclosure | critical | 2026-05-04 |
+| Ollama for Windows accepts update executables without signature… | `CVE-2026-42248` | improper-signature-verification | high | 2026-04-29 |
+| Ollama for Windows update download path traversal writes executables… | `CVE-2026-42249` | path-traversal | high | 2026-04-29 |
+| Ollama model blob digest not validated, path traversal (Probllama) | `CVE-2024-37032` | path-traversal | high | 2024-05-31 |
+| vLLM multimodal endpoint leaks a heap address in PIL errors, enabling… | `CVE-2026-22778`<br>`GHSA-4r2x-xpjr-7cvv` | information-disclosure | critical | 2026-02-02 |
+| Meta Llama Stack pickle deserialization over socket communication… | `CVE-2024-50050` | deserialization | medium | 2024-10-23 |
+| vLLM V0 multi-node ZeroMQ SUB socket unpickles received data… | `CVE-2025-30165`<br>`GHSA-9pcc-gvx5-r5wm` | deserialization | high | 2025-05-06 |
+| NVIDIA TensorRT-LLM python executor unsafe deserialization (ShadowMQ) | `CVE-2025-23254` | deserialization | high | 2025-05-01 |
+| Modular Max Serve kvcache agent unsafe deserialization (ShadowMQ) | `CVE-2025-60455` | deserialization | high | 2025-11-18 |
+| NVIDIA Triton Inference Server Python backend out-of-bounds write | `CVE-2025-23319` | memory-corruption | high | 2025-08-06 |
+| NVIDIA Triton Inference Server Python backend shared-memory limit… | `CVE-2025-23320` | information-disclosure | high | 2025-08-06 |
+| NVIDIA Triton Inference Server Python backend out-of-bounds read | `CVE-2025-23334` | information-disclosure | medium | 2025-08-06 |
+| Chainlit /project/element arbitrary file read (ChainLeak) | `CVE-2026-22218` | arbitrary-file-read | high | 2026-01-19 |
+| Chainlit SQLAlchemy data layer SSRF through /project/element… | `CVE-2026-22219` | server-side-request-forgery | high | 2026-01-19 |
+| OpenClaw Control UI trusts gatewayUrl from the query string and sends… | `CVE-2026-25253`<br>`GHSA-g8p2-7wf7-98mq` | credential-exposure | high | 2026-02-01 |
+| Kestra OSS AuthenticationFilter suffix match bypasses Basic Auth… | `CVE-2026-49869`<br>`GHSA-5vc5-wxxq-3fjx` | authentication-bypass | critical | 2026-06-26 |
+| PyTorch torch.load with weights_only=True still allows remote code… | `CVE-2025-32434`<br>`GHSA-53q9-r3pm-6pq6` | deserialization | critical | 2025-04-18 |
+| Malicious LiteLLM PyPI and container release 1.107.0 | `MAL-2026-2144` | malicious-package | malware | 2026-10-21 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1330,13 +1451,18 @@ MITRE ATLAS is essential, but it does not cover the whole AI system. LLMInjectio
 | [STRIDE](https://learn.microsoft.com/azure/security/develop/threat-modeling-tool-threats) | classic-threat-modeling | Baseline component threats |
 | [PASTA](https://owasp.org/www-pdf-archive/AppSecEU2012_PASTA.pdf) | risk-centric-threat-modeling | Scenario and impact-driven modeling |
 | [LINDDUN](https://www.linddun.org/) | privacy-threat-modeling | Privacy threats in data/RAG/model flows |
-| [OWASP Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/) | agent-runtime-control-standard | Runtime enforcement and agent observability |
+| [OWASP Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/) | agent-runtime-control-standard | Runtime enforcement and agent observability; donated to the OWASP GenAI Security Project… |
 | [CSA AI Controls Matrix v1.1](https://cloudsecurityalliance.org/blog/2026/07/14/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai) | ai-control-framework | Control mapping and assurance |
 | [MCP Security Best Practices 2026-07-28](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/docs/2026-07-28/tutorials/security/security_best_practices.mdx) | protocol-security-guidance | MCP threat modeling and controls |
 | [CycloneDX AI/ML-BOM](https://www.cyclonedx.org/capabilities/mlbom/) | supply-chain-transparency | AI supply-chain inventory and provenance |
 | [OWASP GenAI Security Industry Framework Crosswalk](https://genai.owasp.org/resource-item/tools/) | framework-crosswalk | Cross-framework control mapping |
 | [CoSAI Model Context Protocol (MCP) Security](https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/model-context-protocol-security-1.pdf) | protocol-security-guidance | MCP threat model and control reference for LLMI-T021, LLMI-T024 and the MCP controls |
 | [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | vulnerability-catalog | Exploited-in-the-wild signal for vulnerability records; read from the JSON feed |
+| [Cisco Integrated AI Security and Safety Framework](https://arxiv.org/abs/2512.12921) | adversary-knowledge-base | Crosswalk target for ATLAS, OWASP LLM/Agentic and AICM mappings; MCP and supply-chain… |
+| [ETSI EN 304 223 Securing Artificial Intelligence: baseline cyber security requirements](https://www.etsi.org/newsroom/press-releases/2627-etsi-releases-world-leading-standard-for-securing-ai) | ai-security-standard | Baseline control requirements for EU-facing deployments |
+| [Careful Adoption of Agentic AI Services (joint guidance)](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services) | government-guidance | Government-endorsed agentic risk categories and mitigations (layered defences… |
+| [NIST COSAiS / COSIS control overlays (SP 800-53) for AI systems](https://csrc.nist.gov/Projects/cosais) | control-overlay | SP 800-53 control mapping for AI systems (drafts only; no overlay is final) |
+| [Brasil: PL 2.338/2023 (marco legal / Lei Geral de IA)](https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262) | regulation | Contexto regulatório brasileiro; descrever como pendente (substitutivo da Câmara de… |
 
 <!-- gen:frameworks:end -->
 
@@ -1609,31 +1735,31 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 569 |
-| **B** | Strong secondary | 172 |
-| **C** | Reputable press | 36 |
-| **D** | Community | 7 |
+| **A** | Primary or authoritative | 755 |
+| **B** | Strong secondary | 217 |
+| **C** | Reputable press | 44 |
+| **D** | Community | 8 |
 | **E** | Unsupported | 0 |
 
 Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 298 |
-| **B** | Established primary research or government | 308 |
-| **C** | Secondary or commercial-interest | 88 |
-| **D** | Self-published, community or aggregator | 90 |
+| **A** | System of record or first-party disclosure | 387 |
+| **B** | Established primary research or government | 434 |
+| **C** | Secondary or commercial-interest | 109 |
+| **D** | Self-published, community or aggregator | 94 |
 | **E** | Unreliable | 0 |
 | **F** | Cannot be judged | 0 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 77 |
-| **2** | Probably true (first-hand) | 555 |
-| **3** | Possibly true (relayed) | 146 |
+| **1** | Confirmed by another publisher wherever cited | 157 |
+| **2** | Probably true (first-hand) | 697 |
+| **3** | Possibly true (relayed) | 160 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 5 |
+| **6** | Cannot be judged | 9 |
 
 <!-- gen:source-grades:end -->
 

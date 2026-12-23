@@ -20,6 +20,11 @@ it counts.
 
     python scripts/build_source_panel.py --check          # build in memory and validate (make check)
     python scripts/build_source_panel.py --json out.json  # write the file the Sources page loads lazily
+    python scripts/build_source_panel.py --unverified out.json  # sources not read in the original (opt-in list)
+
+The opt-in list is every research-queue item with a URL that was not read in the original (original_read false),
+still open (candidate or reviewing) and whose URL is not already a source: secondary coverage, leads and claims the
+site shows only when the reader asks for them, each marked as not verified.
 """
 
 from __future__ import annotations
@@ -166,6 +171,21 @@ def build() -> dict:
     }
 
 
+UNVERIFIED_COLS = ["id", "title", "url", "kind", "grade", "published", "status", "summary"]
+
+
+def unverified() -> dict:
+    held = {x["url"] for x in _load("data/sources.json")}
+    items = [x for x in _load("data/research-queue.json")["items"]
+             if x.get("url") and not x.get("original_read") and x.get("status") in ("candidate", "reviewing") and x["url"] not in held]
+    items.sort(key=lambda x: (x.get("published") or "", x["id"]), reverse=True)
+    rows = [[x["id"], x.get("title") or "", x["url"], x.get("kind") or "", x.get("source_grade") or "", x.get("published") or "",
+             x["status"], (x.get("summary") or "")[:400]] for x in items]
+    return {"meta": {"generated_by": "scripts/build_source_panel.py", "count": len(rows),
+                     "rule": "research-queue items with a URL, original_read false, status candidate or reviewing, URL not in data/sources.json"},
+            "cols": UNVERIFIED_COLS, "rows": rows}
+
+
 def check(b: dict) -> list[str]:
     errs = []
     ids = [s["id"] for s in _load("data/sources.json")]
@@ -194,6 +214,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--unverified", type=Path)
     a = ap.parse_args()
     b = build()
     errs = check(b)
@@ -201,12 +222,21 @@ def main() -> int:
         print("source-panel:", e, file=sys.stderr)
     if errs:
         return 1
+    u = unverified()
+    held = {x["url"] for x in _load("data/sources.json")}
+    if any(r[2] in held for r in u["rows"]) or len({r[0] for r in u["rows"]}) != len(u["rows"]):
+        print("source-panel: unverified list repeats an id or holds a URL that is already a source", file=sys.stderr)
+        return 1
+    b["meta"]["unverified"] = u["meta"]["count"]
+    if a.unverified:
+        a.unverified.write_text(json.dumps(u, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if a.json:
         a.json.write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if a.check or not a.json:
         c = b["concentration"]
         print(f"source panel ok: {b['meta']['sources']} sources, {c['facts_single']}/{c['facts']} facts and "
-              f"{c['rels_single']}/{c['rels']} relationships on one source, {b['alta']['sources']} sources behind 'alta'")
+              f"{c['rels_single']}/{c['rels']} relationships on one source, {b['alta']['sources']} sources behind 'alta', "
+              f"{u['meta']['count']} unverified leads")
     return 0
 
 

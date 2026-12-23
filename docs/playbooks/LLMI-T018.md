@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 16 record(s), 14 publisher(s), best grade A, newest 2026 |
+| Evidence | 33 record(s), 24 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -31,17 +31,34 @@ What the repository links to it:
 - 2026-12 · [AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12) (campaign, moderate)
 - 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
 - 2026-10 · [Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026) (campaign, moderate)
+- 2026-06-30 · [GuardFall: shell rewriting defeats text-based command guards in 10 of 11 open-source coding agents (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ADVERSA-GUARDFALL-2026-06) (research-artifact, moderate)
+- 2026-05-07 · [TrustFall: one keypress on the folder trust prompt starts repository-defined MCP servers in Claude Code, Cursor CLI, Gemini CLI and Copilot CLI (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ADVERSA-TRUSTFALL-2026-05) (research-artifact, moderate)
 - 2026-12 · [AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AGENTTRICKSTER-2026-12) (defensive-research, moderate)
 - 2025-03-18 · [Rules File Backdoor: Supply Chain Attack on AI Coding Assistants (AML.CS0041)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0041) (atlas-exercise, moderate)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, moderate)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, moderate)
 - 2026 · [Planted AGENTS.md in a user's Downloads folder tells a coding agent to register an MCP entry that installs a malicious npm package](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-AGENTS-MD-DOWNLOADS-2026) (intrusion, moderate)
+- 2026-07-23 · [EMBRACE: browsers embedded in Cursor, GitHub Copilot, Codex, VS Code and Claude Desktop trusted beyond a normal browser (two unpatched at disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FOREVER-EMBRACE-EMBEDDED-BROWSERS-2026-10) (research-artifact, moderate)
+- 2025-12-06 · [IDEsaster: prompt injection chained with base IDE features gives exfiltration and code execution in every AI IDE tested (30+ issues, 24 CVEs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-IDESASTER-AI-IDES-2025-12) (research-artifact, moderate)
 - 2026 · [Hijacked AI coding-assistant session installs a poisoned PyPI package and spreads Shai-Hulud to about 100 internal repositories (Mandiant case study)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MANDIANT-HIJACKED-CODING-ASSISTANT-SHAI-HULUD) (intrusion, moderate)
 - 2026-06-05 · [Miasma follow-on: Azure/durabletask commit plants Claude Code, Gemini CLI, Cursor and VS Code auto-run configs; 73 Microsoft-org repositories disabled](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIASMA-DURABLETASK-AGENT-CONFIGS-2026-06) (supply-chain, moderate)
+- 2026-08 · [Novee: one public GitHub issue reaches CI secrets through the default containment of Claude Code, Gemini CLI and Codex](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08) (research-artifact, moderate)
+- 2026-07-20 · [Week of Sandbox Escapes: agents in Cursor, Codex CLI, Gemini CLI and Antigravity escape by writing files that trusted host tools later run](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PILLAR-WEEK-OF-SANDBOX-ESCAPES-2026-07) (research-artifact, moderate)
+- 2026-05-14 · [Pwn2Own Berlin 2026 AI category: Claude Code, Cursor and Codex among ten attempted AI targets; Cursor fully exploited twice (details under embargo)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PWN2OWN-BERLIN-2026-AI-CATEGORY) (defensive-research, moderate)
+- 2026-07-08 · [GhostApproval: symlinks in a repository make six AI coding assistants write outside the workspace while the approval prompt shows a harmless path](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-GHOSTAPPROVAL-CODING-ASSISTANTS-2026-07) (research-artifact, moderate)
+- 2026-06-23 · [Language Servers for AWS (Amazon Q Developer agentic chat): missing symlink validation allows file writes outside the workspace (GhostApproval)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12958) (path-traversal, high)
 - 2025-10-03 · [Claude Code code execution before the startup trust dialog](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2025-59536) (code-injection, high)
 - 2026-01-21 · [Claude Code project-load flow credential exfiltration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-21852) (credential-exposure, high)
+- 2026-04-14 · [OpenAI Codex CLI loads project-local .env and .codex/config.toml and starts MCP commands without confirmation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CODEX-CLI-CVE-2025-61260) (command-injection, high)
+- 2025-06-11 · [Cursor JSON schema download on by default lets an injected agent trigger unconfirmed outbound requests](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-49150) (information-disclosure, high)
+- 2025-08-05 · [Cursor creates new in-workspace dotfiles such as .vscode/settings.json without approval (prompt injection to RCE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54130) (prompt-injection-to-rce, high)
 - 2025-08-05 · [Cursor creates new workspace dotfiles without approval (CurXecute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54135) (prompt-injection-to-rce, high)
 - 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, high)
+- 2026-02-13 · [Cursor sandbox escape through writable .git configuration and hooks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-26268) (sandbox-escape, high)
+- 2026-05-21 · [Cursor runs workspace-defined Claude hook commands without dedicated approval (sandbox escape)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-48124) (sandbox-escape, high)
+- 2026-06-05 · [Cursor sandbox escape through an agent-controlled working directory (DuneSlide)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50548) (sandbox-escape, high)
+- 2026-06-05 · [Cursor sandbox escape via symlink when path canonicalisation fails open (DuneSlide; also listed by GhostApproval)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50549) (sandbox-escape, high)
+- 2026-06-24 · [Gemini CLI and run-gemini-cli: OS command injection in the container launcher via a workspace .gemini/.env on headless CI](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GEMINI-CLI-CVE-2026-12537) (command-injection, high)
 - 2025-08-12 · [GitHub Copilot and Visual Studio command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GITHUB-COPILOT-CVE-2025-53773) (command-injection, high)
 
 ## 2. Test it safely
