@@ -128,7 +128,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **85** | **32** | **29** | **12** | **1136** | **164** |
+| **40** | **85** | **32** | **29** | **12** | **1136** | **165** |
 
 <!-- gen:stats:end -->
 
@@ -1822,7 +1822,7 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 43 |
 | `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 20 |
 | `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 18 |
-| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 21 |
+| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 22 |
 | `lab-exercise` | Training labs | Analyst training and onboarding | Threat intelligence | 8 |
 | `prompt-corpus` | Prompt corpora and datasets | Test inspiration and measurement | Threat intelligence or attribution | 8 |
 
