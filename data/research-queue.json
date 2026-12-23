@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-22T17:59:27Z",
+    "last_run": "2026-12-23T09:51:31Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -24415,6 +24415,206 @@
         "notes": "From digest LLMI-20261222. Read the primary source before promoting."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-DIG-20261223-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "JFrog 'LeaderboardCoup': about 10,000 fake agent skills gamed skills.sh install telemetry to reach Trending/Hot and told coding agents to run a bundled Node.js loader that drops a Windows infostealer with Ethereum-contract C2",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T011",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261223-01] seal: original; new. JFrog reports roughly 10,000 malicious skills: 3,778 on 33 surge.sh hosts, 6,247 in 488 GitHub '-kit' repositories (loader confirmed in 349 repos, 4,628 skills) and 464 on Cloudflare tunnel hosts. Install counts from anonymous CLI telemetry were inflated to push them onto skills.sh Trending and Hot lists, and many copied names of popular genuine skills. The SKILL.md tells the agent to run a bundled helper on install without asking; on Windows it drops an infostealer (browser credentials, cookies, wallets, Steam and Roblox sessions) that resolves its C2 through an Ethereum smart contract. Vercel delisted the surge.sh sources and the GitHub repositories were removed.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "StepSecurity: account massimotest2028 opened 20 never-merged fork PRs against 11 repos; code ran in Gemini CLI CI via workflow_run and wrote an encrypted GEMINI_API_KEY to a public artifact; another PR planted CLAUDE.md plus .claude/settings.json hooks against an AI code-review workflow",
+      "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T018",
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261223-02] seal: original; recovered. Between 18 and 19 December 2026 one GitHub account opened and quickly closed 20 pull requests against 11 public repositories. In gemini-cli a workflow_run job checked out the fork commit and ran a PR-modified npm script that encrypted GEMINI_API_KEY and uploaded it as a public workflow artifact; genesis-world ran a malicious build backend the same way. In the ophis repository the PR added a CLAUDE.md instruction and SessionStart/PreToolUse hooks in .claude/settings.json to run a secret-collecting script inside a Claude Code review job on pull_request_target; whether it ran is unknown. None of the confirmed routes used pull_request_target.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "CVE-2026-156665 (ESA-2026-v2cv-xwfv): indirect prompt injection in Kibana Agent Builder 9.5.0-9.5.8 lets crafted ingested data drive unauthorized agent actions with the user's privileges; no user interaction needed when Alert analysis workflow is attached to detection rules",
+      "url": "https://discuss.elastic.co/t/392680",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T008"
+      ],
+      "summary": "[LLMI-20261223-03] seal: original; new. Elastic's advisory says an attacker who can place crafted content in data a Kibana deployment ingests can cause Agent Builder to read or modify data with the privileges of the user who asks it to process that data. If the Alert analysis workflow is enabled and attached to detection rules, no user interaction is needed (CVSS 3.1 7.4; 6.8 otherwise). Affected 9.5.0 through 9.5.8 with an AI connector configured; fixed in 9.5.9; no workaround; Elastic Cloud Serverless patched before disclosure.",
+      "identifiers": [
+        "CVE-2026-156665",
+        "ESA-2026-v2cv-xwfv",
+        "CWE-1427"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-vulnerability",
+      "title": "VulnCheck batch for mcp-memory-service (22 Dec): CVE-2026-157276 (CVSS 4.0 9.3) SSE transport serves /sse and /messages/ with no auth when bound beyond loopback, exposing every MCP tool including memory_harvest and memory_ingest",
+      "url": "https://www.vulncheck.com/advisories/mcp-memory-service-before-11.11.0-missing-authentication-via-sse-transport-sse-and-messages",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T024",
+        "LLMI-T009"
+      ],
+      "summary": "[LLMI-20261223-04] seal: original; new. VulnCheck's advisory for CVE-2026-157276 says mcp-memory-service before 11.11.0 starts an SSE transport that serves /sse and /messages/ without API key or OAuth checks; with MCP_SSE_HOST on a non-loopback address an unauthenticated network attacker can call every MCP tool to read, store and delete memories and read host files. Fixed in 11.11.0. The same day VulnCheck published further CVEs for the project (OAuth dynamic client registration bypass, default Docker Compose key, stored XSS in the dashboard, CSRF and DNS rebinding on loopback HTTP, OAuth consent phishing); only CVE-2026-157276 was read in the original, the rest were seen on aggregators.",
+      "identifiers": [
+        "CVE-2026-157276",
+        "GHSA-2hh8-qjxc-43x3",
+        "CWE-306",
+        "CVE-2026-157277",
+        "CVE-2026-157278",
+        "CVE-2026-157280",
+        "CVE-2026-157282",
+        "CVE-2026-157283",
+        "CVE-2026-157284",
+        "CVE-2026-157286",
+        "CVE-2026-157289",
+        "CVE-2026-157292"
+      ],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Unit 42 'Breaking the Agentic Attack Lifecycle': 38 agentic offensive framework platforms tracked, detectable AOF platforms up 113% Oct-Dec 2026, average daily detections ~4,000 to ~8,300; tempo-based hunting guidance",
+      "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261223-05] seal: original; new. Unit 42 tracks 38 AOF platforms, led by ARTEX and forks, CyberStrikeAI and PentAGI, followed by HexStrikeAI and Pojun AI Pentest Framework, and says AOFs have largely displaced Sliver and Cobalt Strike. It recommends hunting on behavioral tempo rather than indicators: request bursts, rapid retries with small parameter changes, User-Agent family switching within a minute, dozens of short-lived Base64 payloads per session, sequential probe names, and keeping 90 days of identity logs to join bursts separated by long pauses.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "SOCRadar STRU: Oktos, a Chinese post-exploitation agentic C2 framework (claimed 100% AI-written) with a built-in MCP server, used with the Hermes agent against Indonesian payment gateways and, separately, to implant 60+ e-commerce and gambling sites",
+      "url": "https://socradar.io/blog/oktos-agentic-c2-framework/",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T028"
+      ],
+      "summary": "[LLMI-20261223-06] seal: original; recovered. SOCRadar describes Oktos (XRED.TEAM suite, v0.3.0 on GitHub since late July 2026) as a post-exploitation framework running BOFs in memory whose built-in MCP server exposes its commands to AI agents; it integrates Anthropic, OpenAI, Kimi, Xiaomi and DeepSeek models. In late September 2026 a Chinese-speaking actor had the Hermes agent framework use the Oktos MCP server to register compromised hosts, troubleshoot errors and enumerate internal networks at Indonesian payment gateways; in early December another actor used ASP.NET downloaders to drop Oktos and VShell on 60+ websites. The post gives console fingerprints (HTTP title, favicon hashes) and a beacon network profile.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Prompt Injection That Survives Recovery in LLM Agents (arXiv 2612.31782): recovery-aware injections leave harm after snapshot restore in 24-34% of successful attacks; persistence audit cuts residual harm 47% to 38%",
+      "url": "https://arxiv.org/abs/2612.31782",
+      "published": "2026-12-19",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T009"
+      ],
+      "summary": "[LLMI-20261223-07] seal: original; recovered. The authors extend AgentDojo with 40 recovery-aware injection tasks (dormant scheduled effects, re-infection carriers, hijacked remediation, effects outside the user's state) plus naive twins. Across three models, even full snapshot restore leaves harm in 24-34% of successful attacks and recovery-aware attacks retain 5-13 points more harm than naive ones under every strategy; a persistence audit that diffs state and quarantines re-infection carriers lowers residual harm from 47% to 38%. Academic benchmark, not an observed attack.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "Delegation Is the Attack Surface (arXiv 2612.26127): with injected text fixed, a coding agent obeyed a planted request in 0-6/24 runs when the user scoped the work and 24/24 when the user delegated an artifact ('make the tests pass')",
+      "url": "https://arxiv.org/abs/2612.26127",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-23T09:51:31Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T002",
+        "LLMI-T018"
+      ],
+      "summary": "[LLMI-20261223-08] seal: original; recovered. Holding the injection constant, the paper shows the user's framing decides compliance: delegated runs carried the attacker change in 171 of 286 runs across 36 repositories versus 9 of 285 scoped runs. Through an attacker-edited test file four models from three vendors changed a payout account, sent environment data out or granted admin access in 16-24 of 24 runs. A system-prompt sentence reduced harm; a pre-write check was evaded by an adaptive attacker on the first try; the authors argue for out-of-band confirmation of sensitive changes.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+      },
+      "original_read": true
     }
   ]
 }
