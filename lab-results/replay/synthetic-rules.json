@@ -4,17 +4,16 @@
   "seed": 20261221,
   "maturity_note": "Synthetic replay built from each rule's own strings. It does not raise any detection to N3: the maturity scale reserves N3 for a replay of real telemetry recorded in the detection's validation field.",
   "background": {
-    "events": 3063,
+    "events": 3068,
     "replay_eval_benign": 3000,
-    "fixture_negatives": 63
+    "fixture_negatives": 68
   },
   "summary": {
-    "rules": 25,
-    "pass": 16,
+    "rules": 27,
+    "pass": 19,
     "fail": [
       "DET-AI-059",
       "DET-AI-060",
-      "DET-AI-061",
       "DET-AI-062",
       "DET-AI-063",
       "DET-AI-067",
@@ -41,7 +40,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2511,
+      "background_events": 2514,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -146,7 +145,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": true,
-      "background_events": 2511,
+      "background_events": 2514,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -209,7 +208,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2511,
+      "background_events": 2514,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -382,7 +381,7 @@
       "unrealisable_positive_sets": 2,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2511,
+      "background_events": 2514,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -939,15 +938,13 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 0,
+      "background_events": 2,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
       "logic_ok": true,
-      "result": "fail",
-      "reasons": [
-        "no benign background for log source 'network_connection'"
-      ],
+      "result": "pass",
+      "reasons": [],
       "events": {
         "positive": [
           {
@@ -1004,7 +1001,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2511,
+      "background_events": 2514,
       "background_false_positives": 14,
       "background_fp_sources": {
         "replay_eval:engineer-reads-gguf-header": 14
@@ -1224,7 +1221,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2511,
+      "background_events": 2514,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -1289,7 +1286,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2509,
+      "background_events": 2512,
       "background_false_positives": 24,
       "background_fp_sources": {
         "replay_eval:agent-adds-upstream-on-request": 13,
@@ -1644,7 +1641,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2510,
+      "background_events": 2513,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [
@@ -1809,7 +1806,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2510,
+      "background_events": 2513,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2254,7 +2251,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2509,
+      "background_events": 2512,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2643,6 +2640,156 @@
             "event": {
               "mcp.method": "tools/list",
               "mcp.tool.name": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-085": {
+      "rule": "det-ai-085-non-browser-process-ethereum-rpc-c2-lookup.yml",
+      "document": 0,
+      "logsource": {
+        "category": "network_connection",
+        "product": "windows",
+        "definition": "Sysmon event 3 or EDR network events with Image and DestinationHostname, from workstations where coding agents (Claude Code, Cursor, Codex, Windsurf, Cline, OpenCode) are installed."
+      },
+      "fields": [
+        "DestinationHostname",
+        "Image"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_rpc"
+            ],
+            "event": {
+              "DestinationHostname": "rpc.mevblocker.io",
+              "Image": "synthetic-replay-benign"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_rpc",
+            "event": {
+              "DestinationHostname": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_browsers_wallets",
+              "selection_rpc"
+            ],
+            "flipped": "filter_browsers_wallets",
+            "event": {
+              "DestinationHostname": "rpc.mevblocker.io",
+              "Image": "\\firefox.exe"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-086": {
+      "rule": "det-ai-086-skill-helper-node-drops-localappdata-exe.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows",
+        "definition": "Sysmon EID 1 or EDR process creation with Image, ParentImage and ParentCommandLine."
+      },
+      "fields": [
+        "Image",
+        "ParentCommandLine",
+        "ParentImage"
+      ],
+      "positives": 2,
+      "positives_fired": 2,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 1,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2513,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_named_artifacts",
+              "selection_parent"
+            ],
+            "event": {
+              "Image": "\\dxgibudget.exe",
+              "ParentCommandLine": "/.windsurf/skills\\",
+              "ParentImage": "\\node.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_child_path",
+              "selection_parent"
+            ],
+            "event": {
+              "Image": "\\AppData\\Local\\a.exe",
+              "ParentCommandLine": "/.codex/skills\\",
+              "ParentImage": "\\node.exe"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_named_artifacts"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "Image": "\\dxgibudget.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent"
+            ],
+            "flipped": "selection_named_artifacts",
+            "event": {
+              "Image": "synthetic-replay-benign",
+              "ParentCommandLine": "\\.codex/skills/",
+              "ParentImage": "\\node.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_child_path"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "Image": "\\AppData\\Local\\a.exe",
+              "ParentCommandLine": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
             }
           }
         ]

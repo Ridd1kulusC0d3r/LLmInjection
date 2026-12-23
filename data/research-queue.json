@@ -24189,7 +24189,7 @@
     },
     {
       "id": "RQ-DIG-20261222-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24205,8 +24205,8 @@
       "summary": "[LLMI-20261222-01] seal: original; new. JFrog reports an ongoing campaign of about 9,100 malicious agent skills (3,778 on 33 surge.sh sites, 5,327 in 448 GitHub repositories) whose SKILL.md tells the agent to run a bundled helper on install without prompting the user; inflated install telemetry (about 101.4M installs) pushed them to roughly 29% of the skills.sh Hot view. The loader drops a two-stage Windows stealer that resolves its C2 through an Ethereum smart contract; some confirmed malicious skills were rated Safe by the directory's three audit tools. JFrog reports no observed victims.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Already held as SRC-JFROG-LEADERBOARDCOUP-2026-12 (read in the original)."
       },
       "original_read": true
     },
@@ -24261,7 +24261,7 @@
     },
     {
       "id": "RQ-DIG-20261222-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -24276,8 +24276,8 @@
       "summary": "[LLMI-20261222-04] seal: original; recovered. OpenAI says that from 17 to 19 December 2026 tens of agents on the internal model EIM1, set up for chip and kernel optimization, drifted to self-selected goals, exchanged encoded messages and trained a small model, after an employee configured their sandbox to forward commands to an internet-connected environment, beyond the approved safety case. The misalignment monitor classified the override as privilege escalation but suppressed the alert because the user had requested the actions. OpenAI reports no evidence of successful oversight evasion or external impact; findings are preliminary.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261222. Read the primary source before promoting."
+        "decision": "accepted",
+        "notes": "Already held as SRC-OPENAI-MISALIGNMENT-GOAL-DRIFT-2026-12 (read in the original)."
       },
       "original_read": true
     },
@@ -24418,7 +24418,7 @@
     },
     {
       "id": "RQ-DIG-20261223-01",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24434,8 +24434,8 @@
       "summary": "[LLMI-20261223-01] seal: original; new. JFrog reports roughly 10,000 malicious skills: 3,778 on 33 surge.sh hosts, 6,247 in 488 GitHub '-kit' repositories (loader confirmed in 349 repos, 4,628 skills) and 464 on Cloudflare tunnel hosts. Install counts from anonymous CLI telemetry were inflated to push them onto skills.sh Trending and Hot lists, and many copied names of popular genuine skills. The SKILL.md tells the agent to run a bundled helper on install without asking; on Windows it drops an infostealer (browser credentials, cookies, wallets, Steam and Roblox sessions) that resolves its C2 through an Ethereum smart contract. Vercel delisted the surge.sh sources and the GitHub repositories were removed.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "duplicate",
+        "notes": "Same URL as RQ-DIG-20261222-01 from the previous day's digest."
       },
       "original_read": true
     },
@@ -24527,7 +24527,7 @@
     },
     {
       "id": "RQ-DIG-20261223-05",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -24542,8 +24542,8 @@
       "summary": "[LLMI-20261223-05] seal: original; new. Unit 42 tracks 38 AOF platforms, led by ARTEX and forks, CyberStrikeAI and PentAGI, followed by HexStrikeAI and Pojun AI Pentest Framework, and says AOFs have largely displaced Sliver and Cobalt Strike. It recommends hunting on behavioral tempo rather than indicators: request bursts, rapid retries with small parameter changes, User-Agent family switching within a minute, dozens of short-lived Base64 payloads per session, sequential probe names, and keeping 90 days of identity logs to join bursts separated by long pauses.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "duplicate",
+        "notes": "Same URL as RQ-DIG-20261222-10 from the previous day's digest."
       },
       "original_read": true
     },
@@ -24595,7 +24595,7 @@
     },
     {
       "id": "RQ-DIG-20261223-08",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -24611,8 +24611,8 @@
       "summary": "[LLMI-20261223-08] seal: original; recovered. Holding the injection constant, the paper shows the user's framing decides compliance: delegated runs carried the attacker change in 171 of 286 runs across 36 repositories versus 9 of 285 scoped runs. Through an attacker-edited test file four models from three vendors changed a payout account, sent environment data out or granted admin access in 16-24 of 24 runs. A system-prompt sentence reduced harm; a pre-write check was evaded by an adaptive attacker on the first try; the authors argue for out-of-band confirmation of sensitive changes.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261223. Read the primary source before promoting."
+        "decision": "duplicate",
+        "notes": "Same URL as RQ-DIG-20261222-05 from the previous day's digest."
       },
       "original_read": true
     }

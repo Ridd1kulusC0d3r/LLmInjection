@@ -77,9 +77,9 @@ Contagens de `data/stats.json` em 2026-12-23. Confiança na escala ICD 203; "obs
 | Atores | 92 | 4 | 88 | 0 | 69 | 82 |
 | Campanhas | 165 | 14 | 150 | 1 | 98 | 146 |
 | Incidentes | 193 | 26 | 162 | 5 | 72 | 161 |
-| Relações no grafo | 1105 | 55 | 1021 | 29 | 300 | 965 |
+| Relações no grafo | 1109 | 55 | 1025 | 29 | 300 | 969 |
 
-**Fontes:** 1042. Confiabilidade A 389, B 441, C 114, D 98; credibilidade 1 159, 2 705, 3 164, 4 1, 6 13. **Vulnerabilidades:** 276. **Detecções:** 83 (N0 54, N1 4, N2 25, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
+**Fontes:** 1042. Confiabilidade A 389, B 441, C 114, D 98; credibilidade 1 159, 2 705, 3 164, 4 1, 6 13. **Vulnerabilidades:** 276. **Detecções:** 85 (N0 54, N1 4, N2 27, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 186.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -120,7 +120,7 @@ Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliab
 
 O país saiu do texto livre e virou quatro campos: país em código ISO (ou vazio), tipo de nexo, base da atribuição e confiança da atribuição. A atribuição é a dos fornecedores citados, não nossa, e a contagem não é um ranking de países (seção 5).
 
-O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->25<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
+O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->27<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
 
 ### O que isso muda neste relatório
 
@@ -1199,26 +1199,26 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 54 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 26 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 27 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 84 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 85 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
-Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 16 de 25 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
+Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 19 de 27 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 29 | 19 | 18 |
-| Arquivos | 22 | 11 | 10 |
+| Processos (EDR, Sysmon, auditd) | 30 | 20 | 19 |
+| Arquivos | 23 | 12 | 11 |
 | Rede, DNS e proxy | 31 | 17 | 16 |
 | Web, WAF e CDN | 13 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
 | Gateway e logs de LLM | 12 | 6 | 6 |
-| Agentes e MCP (tool calls) | 43 | 19 | 19 |
+| Agentes e MCP (tool calls) | 44 | 20 | 20 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->

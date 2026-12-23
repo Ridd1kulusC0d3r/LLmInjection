@@ -95,4 +95,30 @@
     <mitre><id>T1059.001</id><id>T1539</id></mitre>
     <group>det-ai-069,sigma_experimental,</group>
   </rule>
+  <rule id="100813" level="8">
+    <if_group>sysmon_event3</if_group>
+    <field name="win.eventdata.destinationHostname" type="pcre2">(?i)rpc\.mevblocker\.io$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)^(?![\s\S]*?(?:(?:\\{1,2}chrome\.exe$|\\{1,2}msedge\.exe$|\\{1,2}firefox\.exe$|\\{1,2}brave\.exe$|\\{1,2}opera\.exe$)))</field>
+    <description>LLMInjection DET-AI-085: Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation</description>
+    <mitre><id>T1102.001</id></mitre>
+    <group>det-ai-085,sigma_experimental,</group>
+  </rule>
+  <rule id="100814" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\{1,2}node\.exe$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)[\\/]\.(agents|claude|cursor|codex|windsurf)[\\/]skills[\\/]</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\AppData\\Local\\[^\\]+\.exe$</field>
+    <description>LLMInjection DET-AI-086: Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData</description>
+    <mitre><id>T1204.002</id><id>T1195.002</id></mitre>
+    <group>det-ai-086,sigma_experimental,</group>
+  </rule>
+  <rule id="100815" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\{1,2}node\.exe$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)[\\/]\.(agents|claude|cursor|codex|windsurf)[\\/]skills[\\/]</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)(?:\\{1,2}dxgibudget\.exe$|\\{1,2}icmhost\.exe$)</field>
+    <description>LLMInjection DET-AI-086: Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData</description>
+    <mitre><id>T1204.002</id><id>T1195.002</id></mitre>
+    <group>det-ai-086,sigma_experimental,</group>
+  </rule>
 </group>

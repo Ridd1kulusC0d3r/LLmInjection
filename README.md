@@ -64,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **29 of 83** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **31 of 85** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -128,7 +128,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **83** | **32** | **27** | **12** | **1105** | **128** |
+| **40** | **85** | **32** | **27** | **12** | **1109** | **128** |
 
 <!-- gen:stats:end -->
 
@@ -1639,6 +1639,8 @@ telemetry + detection
 | `DET-AI-082` | **MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters)** | mcp | medium | tested |
 | `DET-AI-083` | **Provider-Side Account Cluster Profiling Named Targets and Drafting Pretext Messages in Bulk** | inference-api | — | specification |
 | `DET-AI-084` | **Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)** | inference-api | — | specification |
+| `DET-AI-085` | **Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation** | supply-chain | medium | tested |
+| `DET-AI-086` | **Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData** | endpoint | medium | tested |
 
 <!-- gen:detections:end -->
 

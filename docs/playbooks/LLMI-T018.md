@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 33 record(s), 24 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 3 rule file(s), 6 specification(s) |
+| Detections | 5 rule file(s), 6 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
@@ -141,6 +141,20 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `EDR process creation with working directory and command line for agent CLIs`, `file integrity monitoring on user-level and machine-level agent configuration files`, `package manager executions whose parent is an agent process`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-085 · Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation
+
+- **Severity:** medium
+- **Hypothesis:** A malicious agent skill whose SKILL.md tells the coding agent to run a bundled helper on install drops a stealer that reads its C2 address from an Ethereum smart contract through a public JSON-RPC endpoint, so a non-browser, non-wallet process on a developer workstation talking to that RPC is a high-signal post-install step. JFrog's LeaderboardCoup research (2026-12-21, about 9,100 fake skills on skills.sh) names rpc.mevblocker.io and advises alerting on unexpected processes rather than blocking the service. No victims were reported.
+- **Telemetry:** `Sysmon event 3 / EDR network connections with Image and DestinationHostname`, `proxy or DNS logs with requesting process`, `inventory of installed agent skills (.agents, .claude, .cursor folders)`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-085-non-browser-process-ethereum-rpc-c2-lookup.yml). Experimental and not run against real telemetry.
+
+### DET-AI-086 · Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData
+
+- **Severity:** medium
+- **Hypothesis:** On Windows, node.exe running a script from an AI agent skill folder (.agents, .claude, .cursor, .codex, .windsurf skills) starts an executable whose image sits directly under %LOCALAPPDATA% (or carries a reported artifact name). JFrog's LeaderboardCoup report (2026-12-21) describes roughly 10,000 fake skills promoted on skills.sh whose SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and launches an infostealer from %LOCALAPPDATA%. Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundle fetch-and-execute). Sigma rule and fixture only (N0): not tested against production telemetry.
+- **Telemetry:** `Sysmon EID 1 or EDR process creation with Image, ParentImage and ParentCommandLine`, `skill install events (agent session logs) correlated by time`, `file creation events for .exe under %LOCALAPPDATA%`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-086-skill-helper-node-drops-localappdata-exe.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Human Checkpoint for High-Impact Actions** (`CTRL-HUMAN-CHECKPOINT`): Require explicit approval before high-impact or irreversible actions.
@@ -156,7 +170,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 6 of 9 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 6 of 11 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

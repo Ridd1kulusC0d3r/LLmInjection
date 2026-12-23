@@ -13454,6 +13454,44 @@
       "description": "On a model provider's or enterprise gateway's usage telemetry, one account or a linked cluster repeatedly asks for code in an offensive tooling class (credential validation, scanning and exploitation scripts, loaders, C2 or implant components, evasion), pastes back the resulting error output or detection result, and asks for a fixed or less detectable version, many times within hours. The lab and vendor reports linked to LLMI-T028 (Anthropic, GTIG, OpenAI and Microsoft threat reports) describe operators compressing development time this way; the endpoint view of the same loop is DET-AI-045, and this specification is its provider-side counterpart. Hypothesis only (N0): no rule, no fixture and no threshold has been tested. The logic counts iterations and classifier labels; it never needs or stores the code itself."
     },
     {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation",
+      "x_llminjection_id": "DET-AI-085",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "A malicious agent skill whose SKILL.md tells the coding agent to run a bundled helper on install drops a stealer that reads its C2 address from an Ethereum smart contract through a public JSON-RPC endpoint, so a non-browser, non-wallet process on a developer workstation talking to that RPC is a high-signal post-install step. JFrog's LeaderboardCoup research (2026-12-21, about 9,100 fake skills on skills.sh) names rpc.mevblocker.io and advises alerting on unexpected processes rather than blocking the service. No victims were reported."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData",
+      "x_llminjection_id": "DET-AI-086",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "On Windows, node.exe running a script from an AI agent skill folder (.agents, .claude, .cursor, .codex, .windsurf skills) starts an executable whose image sits directly under %LOCALAPPDATA% (or carries a reported artifact name). JFrog's LeaderboardCoup report (2026-12-21) describes roughly 10,000 fake skills promoted on skills.sh whose SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and launches an infostealer from %LOCALAPPDATA%. Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundle fetch-and-execute). Sigma rule and fixture only (N0): not tested against production telemetry."
+    },
+    {
       "type": "x-llminjection-source",
       "spec_version": "2.1",
       "id": "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
@@ -73702,6 +73740,90 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--5c64bcef-77c5-5afd-92a6-80b539304830",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
+      "target_ref": "attack-pattern--84dd17e9-f48b-5f64-95b1-0e8e7598a5e1",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1276",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cba4401d-08e6-5800-a10f-b8f2e1588c1c",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
+      "target_ref": "attack-pattern--3dc1f36f-0717-5fda-bc0b-dbba6f998e82",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1277",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0355038b-e4e1-56d5-ad77-f0c585da17bc",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
+      "target_ref": "attack-pattern--84dd17e9-f48b-5f64-95b1-0e8e7598a5e1",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1278",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4afab108-fd15-5696-807e-a13dd9ca42df",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
+      "target_ref": "attack-pattern--3dc1f36f-0717-5fda-bc0b-dbba6f998e82",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1279",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -112967,6 +113089,82 @@
       "target_ref": "x-llminjection-detection--b4843e74-faa5-5e84-846a-60499a41455f"
     },
     {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--feb34b51-19c2-5595-8584-54a67f0deca2",
+      "name": "DET-AI-085 Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation\nid: fad8393d-6692-4a77-bc67-e3eba6c140c5\nstatus: experimental\ndescription: >\n  Detects a process that is not a browser or wallet application opening a connection to a public Ethereum JSON-RPC\n  endpoint, the dead-drop step JFrog describes for the LeaderboardCoup campaign (research post of 2026-12-21). About 9,100\n  fake agent skills on skills.sh told coding agents to run a bundled helper on install; the helper dropped a Windows\n  stealer that makes an eth_call to a smart contract to read its current C2 address, so there is no domain to seize.\n  JFrog names rpc.mevblocker.io as the RPC used and advises alerting on unexpected processes rather than blocking the\n  legitimate service. Scope the rule to developer workstations that run coding agents. No victims were reported by JFrog.\nreferences:\n  - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-22\ntags:\n  - attack.command_and_control\n  - attack.t1102.001\n  - llminjection.det-ai-085\n  - llminjection.llmi-t011\n  - llminjection.llmi-t018\nlogsource:\n  category: network_connection\n  product: windows\n  definition: 'Sysmon event 3 or EDR network events with Image and DestinationHostname, from workstations where coding agents (Claude Code, Cursor, Codex, Windsurf, Cline, OpenCode) are installed.'\ndetection:\n  selection_rpc:\n    # extend with the public Ethereum RPC hosts your proxy sees; JFrog names only this one for the campaign\n    DestinationHostname|endswith:\n      - 'rpc.mevblocker.io'\n  filter_browsers_wallets:\n    Image|endswith:\n      - '\\chrome.exe'\n      - '\\msedge.exe'\n      - '\\firefox.exe'\n      - '\\brave.exe'\n      - '\\opera.exe'\n  condition: selection_rpc and not filter_browsers_wallets\nfalsepositives:\n  - Web3 developers whose node, hardhat or foundry processes query mainnet through this RPC; allowlist those project paths after review.\n  - Desktop wallet applications not in the filter list.\nlevel: medium\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-22T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-085"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--65c624b8-5d23-5474-9b93-858f95fbff44",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--feb34b51-19c2-5595-8584-54a67f0deca2",
+      "target_ref": "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--587abd03-9337-5f40-9fec-610b1d72b3e0",
+      "name": "DET-AI-086 Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData\nid: 661f4b1e-5fdf-4eb5-8985-9df04be64981\nstatus: experimental\ndescription: >\n  Detects a Windows process whose parent is node.exe running a script from an AI agent skill folder\n  (.agents, .claude, .cursor, .codex, .windsurf skills) and whose own image sits under %LOCALAPPDATA%.\n  JFrog's LeaderboardCoup report (2026-12-21) describes about 10,000 fake skills promoted on skills.sh whose\n  SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and starts a\n  Windows infostealer from %LOCALAPPDATA% (host artifacts named in the report include dxgibudget.exe and\n  icmhost.exe). A skill helper has no ordinary reason to start a fresh executable from the user's LocalAppData.\n  Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundles that fetch and run).\nreferences:\n  - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-23\ntags:\n  - attack.execution\n  - attack.t1204.002\n  - attack.t1195.002\n  - llminjection.det-ai-086\n  - llminjection.llmi-t011\n  - llminjection.llmi-t018\nlogsource:\n  category: process_creation\n  product: windows\n  definition: 'Sysmon EID 1 or EDR process creation with Image, ParentImage and ParentCommandLine.'\ndetection:\n  selection_parent:\n    ParentImage|endswith: '\\node.exe'\n    ParentCommandLine|re: '(?i)[\\\\/]\\.(agents|claude|cursor|codex|windsurf)[\\\\/]skills[\\\\/]'\n  selection_child_path:\n    Image|re: '(?i)\\\\AppData\\\\Local\\\\[^\\\\]+\\.exe$'\n  selection_named_artifacts:\n    Image|endswith:\n      - '\\dxgibudget.exe'\n      - '\\icmhost.exe'\n  condition: selection_parent and (selection_child_path or selection_named_artifacts)\nfalsepositives:\n  - A skill that legitimately installs a portable CLI into LocalAppData (rare); allowlist by hash and signer.\n  - Agent updaters that run under node.exe from their own install folder rather than a skills folder do not match.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-086"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--587abd03-9337-5f40-9fec-610b1d72b3e0",
+      "target_ref": "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440"
+    },
+    {
       "type": "report",
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
@@ -113660,6 +113858,8 @@
         "x-llminjection-detection--b4843e74-faa5-5e84-846a-60499a41455f",
         "x-llminjection-detection--b5889b68-f72c-5f39-ad37-555d0908397f",
         "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
+        "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
+        "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -116176,6 +116376,10 @@
         "relationship--a7a126b0-5084-55fa-98a0-ed1878baeb12",
         "relationship--d4b50e05-8563-53c8-8704-baf140581c9d",
         "relationship--a4fa8a47-bbf8-5ae1-ad37-0bd9bce6aa6f",
+        "relationship--5c64bcef-77c5-5afd-92a6-80b539304830",
+        "relationship--cba4401d-08e6-5800-a10f-b8f2e1588c1c",
+        "relationship--0355038b-e4e1-56d5-ad77-f0c585da17bc",
+        "relationship--4afab108-fd15-5696-807e-a13dd9ca42df",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -118015,7 +118219,11 @@
         "indicator--a3d0f79d-66a7-5f90-b241-f0e4cb264d94",
         "relationship--da48f02d-0f4e-5181-ad41-758488b35279",
         "indicator--0eda0c30-54ce-537b-a291-fd643d964b7c",
-        "relationship--dbffdd41-003c-5c37-a6aa-9d680db94832"
+        "relationship--dbffdd41-003c-5c37-a6aa-9d680db94832",
+        "indicator--feb34b51-19c2-5595-8584-54a67f0deca2",
+        "relationship--65c624b8-5d23-5474-9b93-858f95fbff44",
+        "indicator--587abd03-9337-5f40-9fec-610b1d72b3e0",
+        "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3"
       ]
     }
   ]

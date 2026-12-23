@@ -4,7 +4,7 @@
 Digest 2026-12-23, LLMI-20261223-01 (JFrog LeaderboardCoup): fake skills on skills.sh told the coding agent to run a
 bundled Node.js helper at install, with fallback paths in .agents/.claude/.cursor skill folders, and shipped a hidden
 payload. This gate flags those shapes in a skill folder before it is installed. It does not replace code review,
-hash pinning (DET-AI-076) or runtime detection (DET-AI-PROV-20261223-01).
+hash pinning (DET-AI-076) or runtime detection (DET-AI-086).
 
     python3 examples/skill_install_gate.py path/to/skill      # JSON verdict, exit 2 when blocked
 """

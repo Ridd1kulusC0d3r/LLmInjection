@@ -2,6 +2,14 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-23 — Daily digest: skill-directory campaign detection, skill install gate, eight queued candidates
+
+- **Research queue**: `RQ-DIG-20261223-01` to `-08` (all grade A, read in the original): JFrog LeaderboardCoup on skills.sh, StepSecurity massimotest2028 fork-PR CI attack (Gemini CLI `GEMINI_API_KEY`), Kibana Agent Builder `CVE-2026-156665`, mcp-memory-service `CVE-2026-157276`, Unit 42 AOF defense guidance, SOCRadar Oktos, arXiv 2612.31782 and 2612.26127. Nothing promoted.
+- **Detection** `DET-AI-086` (N0, specification): Node.js helper started from an agent skill folder launches an executable directly under `%LOCALAPPDATA%` (or a reported artifact name). Sigma rule `status: experimental` with fixture; not tested in production. `REL-1278`/`-02` (detects `LLMI-T011`, `LLMI-T018`, assessed, moderate). Source `SRC-JFROG-LEADERBOARDCOUP-2026-12` (A).
+- **Defense example** `examples/skill_install_gate.py` with `tests/test_skill_install_gate.py`: heuristic pre-install scan of a skill folder (run-at-install order, helper script, skill-folder fallback paths, ephemeral hosts, bundled binaries or `node_modules`).
+- **Technique candidates**: `CAND-029` (agent skill directory ranking manipulation) and `CAND-030` (recovery-aware injection persistence). No `LLMI-T` number.
+- Proposals: `intake/proposals/2026-12-23.md`.
+
 ## 2026-12-23 — "Panorama de ameaças de IA — dezembro de 2026" memo: gaps ingested or queued
 
 - **Read in the original and promoted**: 18 sources, `ACTOR-CL-CRI-1331` (Inception, a Com-affiliated extortion brand per Unit 42; attribution confidence low), 3 incidents (`INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12`, `INCIDENT-PANW-ARTEX-EU-GOV-2026-10`, `INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08`), 1 campaign (`CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12`), 1 framework (`REGULATION-EU-AI-ACT-2024-1689`, dates from the European Parliament Legislative Train), 9 relationships (`REL-1267` to `REL-1275`) and 4 landscape metrics (CrowdStrike VAPOR PANDA targets, LLM calls and model cost; JFrog LeaderboardCoup skills).
@@ -25,8 +33,8 @@ This changelog records material changes to attribution, confidence, external map
 ## 2026-12-22 — Daily digest 2026-12-22
 
 - **Research queue**: 7 candidates from `intake/digests/2026-12-22.json` (`FEED-LLMI-DAILY-DIGEST`), all read in the original: JFrog LeaderboardCoup (skills.sh), SafeDep fork-PR CI secret theft (Gemini CLI), AWS Serverless MCP Server `CVE-2026-155803`, OpenAI EIM1 preliminary incident report, arXiv:2612.26127, Anthropic pretraining-misalignment Appendix B, HiddenLayer ChatGPT Sites CT-log exposure. `CVE-2026-155815` skipped as unconfirmed (aggregator only).
-- **Detection**: `DET-AI-PROV-20261222-01` (Sigma, experimental): non-browser process resolves C2 through a public Ethereum RPC on a coding-agent workstation, with fixtures; `REL-PROV-20261222-01/02` detects `LLMI-T011` and `LLMI-T018` (assessed, moderate); source `SRC-JFROG-LEADERBOARDCOUP-2026-12` (A).
-- **Candidate**: `CAND-PROV-20261222-01` (agent skill registry ranking manipulation through inflated install telemetry), single source.
+- **Detection**: `DET-AI-085` (Sigma, experimental): non-browser process resolves C2 through a public Ethereum RPC on a coding-agent workstation, with fixtures; `REL-1276/02` detects `LLMI-T011` and `LLMI-T018` (assessed, moderate); source `SRC-JFROG-LEADERBOARDCOUP-2026-12` (A).
+- **Candidate**: `CAND-028` (agent skill registry ranking manipulation through inflated install telemetry), single source.
 - **Defense**: `examples/skill_autorun_guard.py` with `tests/test_skill_autorun_guard.py` (heuristic, not tested in production).
 - Unified with the same day's agentic-offensive-framework round: 3 more candidates (Microsoft "Beyond ARTEX" update, Unit 42 38-AOF metric with a +113% vs about +108% caveat, Microsoft 12,551-host ARTEX count read only in secondary reports).
 - No actor, campaign, incident, vulnerability or technique promoted.
