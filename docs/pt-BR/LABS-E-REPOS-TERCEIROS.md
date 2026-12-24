@@ -103,7 +103,7 @@ Ordem: nível de ameaça do dossiê (A, B, C), depois hosts expostos. **Uso mali
 | Pentest Harness | [S1N6H/pentest-harness](https://github.com/S1N6H/pentest-harness) | MIT | – | B | não encontrado | – | `TOOL-PENTEST-HARNESS` · dossiê `pentest-harness` |
 | pentest-ai | [0xSteph/pentest-ai](https://github.com/0xSteph/pentest-ai) | MIT | – | B | não encontrado | – | `TOOL-PENTEST-AI` · dossiê `pentest-ai` |
 | PentestAgent | [GH05TCREW/pentestagent](https://github.com/GH05TCREW/pentestagent) | MIT | – | B | não encontrado | – | `TOOL-PENTESTAGENT` · dossiê `pentestagent` |
-| PentestCode | [s0ld13rr/pentestcode](https://github.com/s0ld13rr/pentestcode) | MIT | 2026-10-23 (última modificação do pacot… | B | não encontrado | – | `TOOL-PENTESTCODE` · dossiê `pentestcode` |
+| PentestCode | [s0ld13rr/pentestcode](https://github.com/s0ld13rr/pentestcode) | MIT | 2026-10-23 (última modificação do pacot… | B | fonte única | – | `TOOL-PENTESTCODE` · dossiê `pentestcode` |
 | PentesterFlow | [PentesterFlow/agent](https://github.com/PentesterFlow/agent) | Apache-2.0 | – | B | não encontrado | – | `TOOL-PENTESTERFLOW` · dossiê `pentesterflow` |
 | PentestGPT | [GreyDGL/PentestGPT](https://github.com/GreyDGL/PentestGPT) | MIT | – | B | fonte única | – | `TOOL-PENTESTGPT` · dossiê `pentestgpt` |
 | Pojun (破军) | [chu0119/Pojun](https://github.com/chu0119/Pojun) | AGPL-3.0 | – | B | não encontrado | – | `TOOL-POJUN` · dossiê `pojun` |

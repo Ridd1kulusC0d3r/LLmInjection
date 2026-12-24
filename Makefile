@@ -1,4 +1,4 @@
-.PHONY: cti-products tradecraft radar radar-agents radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief eras third-party
+.PHONY: cti-products tradecraft radar radar-agents radar-queue radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief eras third-party
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -142,6 +142,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_feedback_form.py --check
 	python3 scripts/build_cadence.py --check
 	python3 scripts/radar_pipeline.py --check
+	python3 scripts/radar_to_queue.py --check
 
 # activity cadence per actor and tool from incident, campaign and source dates: data/cadence.json and docs/CADENCE-HUNT.md
 cadence:
@@ -167,6 +168,10 @@ radar:
 # collector -> CTI evaluator -> explainer on data/radar.json: data/radar-pipeline.json, reports/radar/explained/, docs/FEED-CATALOG.md
 radar-agents:
 	python3 scripts/radar_pipeline.py
+
+# radar hits on agentic offensive tooling (AI pentest agents, offensive frameworks, exploitation models) -> research-queue candidates
+radar-queue:
+	python3 scripts/radar_to_queue.py
 
 # the same pipeline on canned responses, no network: writes dist/radar-demo.json and dist/radar-demo.md
 radar-demo:
