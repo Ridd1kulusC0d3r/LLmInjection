@@ -1,4 +1,4 @@
-.PHONY: cti-products tradecraft radar radar-agents radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief eras
+.PHONY: cti-products tradecraft radar radar-agents radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief eras third-party
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -91,6 +91,10 @@ executive-brief:
 eras:
 	python3 scripts/build_ai_eras.py
 
+# labs and third-party repositories page (pt-BR, English, site/third-party.json) from the ecosystem and the tool dossiers
+third-party:
+	python3 scripts/build_third_party.py
+
 # only the editable DOCX of the 2026 report (needs pandoc and Playwright)
 docx:
 	python3 scripts/build_report_exports.py --docx
@@ -105,6 +109,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_report_exports.py --check
 	python3 scripts/build_executive_brief.py --check
 	python3 scripts/build_ai_eras.py --check
+	python3 scripts/build_third_party.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/synthetic_replay.py --check
 	python3 scripts/ioc_lifecycle.py --check
