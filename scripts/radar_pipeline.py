@@ -30,12 +30,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import agent_collector  # noqa: E402
 import agent_cti_evaluator  # noqa: E402
 import agent_explainer  # noqa: E402
+import offensive_watch  # noqa: E402
 from source_radar import canonical_url, source_key  # noqa: E402
 
 DEFAULT_STATE = ROOT / "data" / "radar-pipeline.json"
 CATALOG = ROOT / "data" / "feed-catalog.json"
 EXPLAINED_DIR = ROOT / "reports" / "radar" / "explained"
 CATALOG_DOC = ROOT / "docs" / "FEED-CATALOG.md"
+WATCH_DOC = ROOT / "reports" / "radar" / "offensive-agent-watch.md"
 REPO = "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/"
 PATH_HOSTS = {"github.com", "medium.com", "dev.to", "huggingface.co", "gitlab.com"}
 CATALOG_STATUSES = {"verified", "corrected", "archived", "duplicate", "ambiguous", "not-found", "unverified"}
@@ -86,6 +88,13 @@ class Context:
         for it in rq.get("items", []):
             if it.get("url"):
                 self.queue_by_url.setdefault(canonical_url(it["url"]), []).append(it)
+        self.registry = load(d / "ai-source-registry.json").get("sources", []) if (d / "ai-source-registry.json").exists() else []
+        self.watch = offensive_watch.load_watch(root)
+        self.dossier_by_slug = {w["slug"]: w for w in self.watch}
+        self.watched_hosts = {host_of(f.get("url", "")) for f in cfg["feeds"] if f.get("enabled")} - {""}
+        self.watched_hosts |= {host_of(f.get("homepage", "")) for f in cfg["feeds"]} - {""}
+        self.known_hosts = ({host_of(e.get("url", "")) for e in cat["entries"]} | {host_of(r.get("url", "")) for r in self.registry}) - {""}
+        self.source_hosts = {host_of(s.get("url", "")) for s in load(d / "sources.json")} - {""}
         self.vuln_by_id: dict[str, list[str]] = {}
         for v in load(d / "vulnerabilities.json"):
             for i in [v["id"], *v.get("identifiers", [])]:
@@ -155,6 +164,89 @@ class Context:
         return str(self.records.get(rid, {}).get("maturity_level", "N0"))
 
 
+def host_of(url: str) -> str:
+    import urllib.parse  # noqa: PLC0415
+
+    try:
+        h = urllib.parse.urlsplit(url or "").netloc.lower().split("@")[-1].split(":")[0]
+    except ValueError:
+        return ""
+    return h[4:] if h.startswith("www.") else h
+
+
+# hosts that carry everyone's content and never become a "source" by themselves
+COMMON_HOSTS = {"github.com", "raw.githubusercontent.com", "x.com", "twitter.com", "linkedin.com", "youtube.com", "youtu.be", "t.co", "reddit.com",
+                "medium.com", "en.wikipedia.org", "news.ycombinator.com", "arxiv.org", "doi.org", "web.archive.org", "nvd.nist.gov", "cve.org",
+                "cveawg.mitre.org", "attack.mitre.org", "atlas.mitre.org", "docs.google.com", "drive.google.com", "storage.googleapis.com", "lnkd.in"}
+
+
+def offensive_agent_watch(radar_state: dict, ctx: Context) -> dict:
+    """Leads that name a framework with a dossier: which dossiers they make stale, and which hosts publish or cite them.
+
+    A dossier alert means a radar lead naming the framework is newer than the dossier's as_of: an analyst should
+    read it and update the dossier. A source candidate is a host that wrote about a watched framework and that the
+    radar does not read every day; the daily discovery job (scripts/source_discovery.py) looks for its feed."""
+    alerts: dict[str, dict] = {}
+    cands: dict[str, dict] = {}
+    read = set(ctx.watched_hosts)  # hosts an RSS feed already brings in, even when the feed lives elsewhere (cloudblog → cloud.google.com)
+    for it in radar_state.get("items", []):
+        if any(ctx.radar_feeds.get(s.get("feed_id"), {}).get("kind") == "rss" for s in it.get("sources", [])):
+            read.add(host_of(it.get("url", "")))
+    for it in radar_state.get("items", []):
+        text = " ".join([it.get("title", ""), it.get("summary", ""), " ".join(it.get("matched_terms", []))])
+        slugs = sorted(set(offensive_watch.hits(text, ctx.watch)) | {m[6:] for m in it.get("matched_terms", []) if m.startswith("watch:")})
+        slugs = [s for s in slugs if s in ctx.dossier_by_slug]
+        if not slugs:
+            continue
+        pub = str(it.get("published", ""))[:10]
+        lead = {"title": it.get("title", ""), "url": it.get("url", ""), "published": pub, "feeds": [s.get("feed_id") for s in it.get("sources", [])]}
+        for s in slugs:
+            w = ctx.dossier_by_slug[s]
+            if pub and pub > w.get("as_of", ""):
+                a = alerts.setdefault(s, {"slug": s, "name": w["name"], "dossier": w["file"], "dossier_as_of": w["as_of"],
+                                          "malicious_use_evidence": w["malicious_use_evidence"], "leads": []})
+                a["leads"].append(lead)
+        for url in [it.get("url", "")] + list(it.get("links", []))[:20]:
+            h = host_of(url)
+            if not h or h in COMMON_HOSTS or h in read or h.replace(".", "").isdigit():
+                continue
+            c = cands.setdefault(h, {"host": h, "mentions": 0, "frameworks": [], "example": lead, "in_catalog": h in ctx.known_hosts,
+                                     "in_sources": h in ctx.source_hosts})
+            c["mentions"] += 1
+            c["frameworks"] = sorted(set(c["frameworks"]) | set(slugs))
+            if pub > c["example"]["published"]:
+                c["example"] = lead
+    for a in alerts.values():
+        a["leads"].sort(key=lambda x: x["published"], reverse=True)
+        a["leads"] = a["leads"][:5]
+    return {"watched_frameworks": len(ctx.watch),
+            "dossier_alerts": sorted(alerts.values(), key=lambda a: a["leads"][0]["published"], reverse=True),
+            "source_candidates": sorted(cands.values(), key=lambda c: (-c["mentions"], c["host"]))[:40]}
+
+
+def md_watch(state: dict) -> str:
+    w = state.get("watch") or {}
+    m = state.get("meta", {})
+    out = ["# Vigia de agentes ofensivos", "",
+           f"Gerado por `scripts/radar_pipeline.py` a partir do radar de {m.get('radar_generated_at', '')[:10]}. Os nomes vêm dos "
+           f"{w.get('watched_frameworks', 0)} dossiês em `data/tool-dossiers/`; um nome só conta quando o texto também traz uma palavra de ataque. "
+           "Método: [docs/RADAR-AGENTS.md](../../docs/RADAR-AGENTS.md).", "",
+           "> Pistas, não fatos: cada linha pede leitura da fonte antes de mudar um dossiê.", "",
+           "## Dossiês com pista mais nova que o dossiê", "", "| Framework | Dossiê de | Uso malicioso no dossiê | Pista mais nova |", "|---|---|---|---|"]
+    for a in w.get("dossier_alerts", []):
+        ld = a["leads"][0]
+        out.append(f"| {a['name']} | {a['dossier_as_of']} | {a['malicious_use_evidence']} | {ld['published']}: [{ld['title'][:90].replace('|', '/')}]({ld['url']}) |")
+    if not w.get("dossier_alerts"):
+        out.append("| – | – | – | nenhuma |")
+    out += ["", "## Fontes que escreveram sobre esses frameworks e o radar não lê", "",
+            "A busca diária de fontes (`scripts/source_discovery.py`, 12h de Brasília) procura feed para estas e propõe as que tiverem.", "",
+            "| Fonte | Menções | Frameworks | No catálogo | Em sources.json |", "|---|---|---|---|---|"]
+    for c in w.get("source_candidates", []):
+        out.append(f"| [{c['host']}]({c['example']['url']}) | {c['mentions']} | {', '.join(c['frameworks'][:4])} | "
+                   f"{'sim' if c['in_catalog'] else 'não'} | {'sim' if c['in_sources'] else 'não'} |")
+    return "\n".join(out) + "\n"
+
+
 def _neg(s: str) -> str:
     """Sort key that puts later ISO dates first."""
     return "".join(chr(0x10FFFF - ord(c)) for c in s)
@@ -191,7 +283,7 @@ def run(radar_state: dict, ctx: Context, state: dict, *, now: dt.datetime, min_s
             "min_score": min_score, "limit": limit, "catalog_as_of": ctx.catalog_doc.get("as_of", ""), "counts": counts,
             "policy": ("Pistas do radar avaliadas e explicadas por três agentes determinísticos. Aprovado quer dizer apto a ser explicado e publicado "
                        "como pista contextualizada, não promovido a registro. A fonte primária não foi lida por humano.")}
-    return {"meta": meta, "cases": out}
+    return {"meta": meta, "cases": out, "watch": offensive_agent_watch(radar_state, ctx)}
 
 
 # ---------------------------------------------------------------------------- Markdown in the repository
@@ -282,7 +374,7 @@ def md_catalog(cat: dict) -> str:
 
 
 def renders(state: dict, cat: dict) -> dict[Path, str]:
-    files = {EXPLAINED_DIR / "README.md": md_index(state), CATALOG_DOC: md_catalog(cat)}
+    files = {EXPLAINED_DIR / "README.md": md_index(state), CATALOG_DOC: md_catalog(cat), WATCH_DOC: md_watch(state)}
     for c in state["cases"]:
         if c.get("explanation"):
             files[EXPLAINED_DIR / f"{c['case_id']}.md"] = md_case(c)
@@ -315,7 +407,7 @@ def public_json(state: dict) -> dict:
             ex = c["explanation"]
             r["explanation"] = {k: ex[k] for k in ("techniques", "sections", "graph", "tools", "detection_gaps")}
         rows.append(r)
-    return {"meta": state["meta"], "cases": rows}
+    return {"meta": state["meta"], "cases": rows, "watch": state.get("watch", {})}
 
 
 def html_body(state: dict, esc) -> str:
@@ -363,6 +455,20 @@ def catalog_html(cat: dict, esc) -> str:
             note = e.get("correction") or e["verification"].get("note") or "; ".join(cat["caveats"].get(c, c) for c in e.get("caveats", [])[:2])
             link = f'<a href="{esc(e["url"])}" rel="noopener noreferrer nofollow">{esc(e["name"])}</a>' if e["status"] not in {"not-found"} else esc(e["name"])
             out.append(f"<tr><td>{link}</td><td><code>{esc(e['status'])}</code></td><td>{esc(e['verification']['date'])} · {esc(e['verification']['method'])}</td><td>{esc(note)}</td></tr>")
+        out.append("</table></div>")
+    reg_path = ROOT / "data" / "ai-source-registry.json"
+    reg = load(reg_path).get("sources", []) if reg_path.exists() else []
+    cat_hosts = {host_of(e["url"]) for e in cat["entries"]}
+    extra = [r for r in reg if host_of(r.get("url", "")) not in cat_hosts]
+    if extra:
+        out.append(f"<h2>Também no registro de fontes de IA ({len(extra)})</h2>"
+                   f'<p class="mut">Fontes de <a href="{REPO}data/ai-source-registry.json">ai-source-registry.json</a> que não estão nas planilhas. '
+                   "O registro é a fonte de verdade delas; esta lista só as junta à consulta.</p>")
+        out.append('<div class="wrap"><table><tr><th>Fonte</th><th>Categoria</th><th>Grau</th><th>Coleta</th><th>Nota</th></tr>')
+        for r in extra:
+            mode = r.get("adapter", "") + (" (ligada)" if r.get("enabled") else "")
+            out.append(f'<tr><td><a href="{esc(r["url"])}" rel="noopener noreferrer nofollow">{esc(r["name"])}</a></td><td>{esc(r.get("category", ""))}</td>'
+                       f'<td>{esc(r.get("source_grade", ""))}</td><td>{esc(mode)}</td><td>{esc(str(r.get("notes", ""))[:220])}</td></tr>')
         out.append("</table></div>")
     return "\n".join(out)
 

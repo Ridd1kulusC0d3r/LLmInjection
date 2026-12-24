@@ -58,7 +58,22 @@
       "ai-generated",
       "ai coding",
       "openclaw",
-      "artificial intelligence"
+      "artificial intelligence",
+      "pentest agent",
+      "ai pentest",
+      "ai-powered pentest",
+      "penetration-testing agent",
+      "penetration testing agent",
+      "autonomous pentest",
+      "autonomous hacking",
+      "offensive ai",
+      "offensive framework",
+      "agentic offensive",
+      "ai hacking agent",
+      "hacking agent",
+      "red team agent",
+      "ai-driven attack",
+      "ai agent attack"
     ],
     "weak_terms": [
       "AI"
@@ -96,13 +111,18 @@
       "vulnerability research model",
       "offensive security llm",
       "security llm",
-      "red team mode"
+      "red team mode",
+      "offensive framework",
+      "hacking agent",
+      "red team agent"
     ],
     "offensive_agent_note": "Também contam os nomes dos frameworks em data/tools.json (kind agentic-offensive-framework), mas só quando o texto também fala de agente, pentest, IA ou LLM, para que nomes comuns (Viper, Nebula) não puxem notícia alheia.",
     "offensive_tool_name_ignore": [
       "Guardian",
       "Sage"
-    ]
+    ],
+    "offensive_watch": true,
+    "offensive_watch_note": "Nomes dos frameworks de pentest agêntico e ofensivos que têm dossiê em data/tool-dossiers (scripts/offensive_watch.py) contam como termo forte quando o texto também traz uma palavra de ataque (pentest, exploit, red team, C2...). A lista cresce sozinha a cada dossiê novo."
   },
   "taxonomy": {
     "prompt-injection": [
@@ -745,7 +765,10 @@
         "jailbreak LLM",
         "MCP security",
         "AI agent exploit",
-        "LLM vulnerability"
+        "LLM vulnerability",
+        "\"pentest agent\"",
+        "AI pentesting framework",
+        "autonomous hacking agent"
       ],
       "verified": {
         "date": "2026-12-21",
@@ -772,7 +795,10 @@
         "topic:mcp-security",
         "topic:ai-red-teaming",
         "topic:jailbreak",
-        "topic:ai-security"
+        "topic:ai-security",
+        "topic:ai-pentesting",
+        "topic:autonomous-pentesting",
+        "topic:pentest-agent"
       ],
       "verified": {
         "date": "2026-12-21",
@@ -1173,7 +1199,8 @@
       "verified": {
         "date": "2026-12-22",
         "result": "ok"
-      }
+      },
+      "notes": "O feed /feed/ estava parado em 18/12 (lastBuildDate) quando o Censys publicou, em 22/12, o caso do PentestCode (blog/agentic-offensive-framework-rom-game-mod-malware). Posts do Censys ARC podem não entrar no feed: a busca diária de fontes e o vigia de nomes de agentes ofensivos cobrem essa falha pelos sites que citam o post."
     },
     {
       "id": "RADAR-GREYNOISE",
@@ -1272,7 +1299,7 @@
         "date": "2026-12-22",
         "result": "ok"
       },
-      "notes": "Calibração de capacidade e custo de modelos. O site epoch.ai não tem feed; a newsletter no Substack tem."
+      "notes": "Calibração de capacidade e custo de modelos. O site epoch.ai não tem feed; a newsletter no Substack tem. Em 22/12 o feed respondeu 403 ao radar; epoch.ai/feed.xml também recusou o leitor em 23/12. Se repetir, trocar o endereço ou desligar."
     },
     {
       "id": "RADAR-CSA-LABS",
@@ -1510,6 +1537,316 @@
         "result": "client_error"
       },
       "notes": "Akamai responde 403 a clientes de nuvem (testado em 23/12). O boletim BL01/261123 foi lido pelo espelho do CSIRT Toscana, que não tem RSS. Ligar se o Actions conseguir ler; até lá, a cobertura vem do InfraTrust Pulse e da imprensa."
+    },
+    {
+      "id": "RADAR-ENDOR-LABS",
+      "name": "Endor Labs (pesquisa de cadeia de suprimento)",
+      "publisher": "Endor Labs",
+      "kind": "rss",
+      "url": "https://www.endorlabs.com/learn/rss.xml",
+      "source_grade": "B",
+      "category": "vendor-research",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Post mais novo lido em 23/12: 22/12 (pymilvus no PyPI). Citada em 3 fontes desde setembro."
+    },
+    {
+      "id": "RADAR-STEPSECURITY",
+      "name": "StepSecurity blog",
+      "publisher": "StepSecurity",
+      "kind": "rss",
+      "url": "https://www.stepsecurity.io/blog/rss.xml",
+      "source_grade": "B",
+      "category": "vendor-research",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Post mais novo lido em 23/12: 22/12 (skills falsas de agente no skills.sh). Feed não sai em ordem de data; o radar ordena."
+    },
+    {
+      "id": "RADAR-ELASTIC-SECLABS",
+      "name": "Elastic Security Labs",
+      "publisher": "Elastic",
+      "kind": "rss",
+      "url": "https://www.elastic.co/security-labs/rss/feed.xml",
+      "source_grade": "A",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Post mais novo lido em 23/12: 22/12 (caça a abuso de agentes de IA)."
+    },
+    {
+      "id": "RADAR-SOPHOS",
+      "name": "Sophos blog (X-Ops)",
+      "publisher": "Sophos",
+      "kind": "rss",
+      "url": "https://www.sophos.com/en-us/blog/feed",
+      "source_grade": "A",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "news.sophos.com/en-us/feed/ redireciona para este endereço. Mistura marketing; filtro por termos. Post mais novo lido: 22/12 (taxonomia de ameaças de IA)."
+    },
+    {
+      "id": "RADAR-AWS-SECURITY",
+      "name": "AWS Security Blog",
+      "publisher": "Amazon Web Services",
+      "kind": "rss",
+      "url": "https://aws.amazon.com/blogs/security/feed/",
+      "source_grade": "A",
+      "category": "vendor-research",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Muito post de conformidade; filtro por termos. Post de 19/12 sobre detecção do ARTEX na AWS."
+    },
+    {
+      "id": "RADAR-SOCRADAR",
+      "name": "SOCRadar blog",
+      "publisher": "SOCRadar",
+      "kind": "rss",
+      "url": "https://socradar.io/feed/",
+      "source_grade": "B",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Quase tudo resumo de vazamentos; filtro por termos. Post mais novo lido em 23/12: 22/12."
+    },
+    {
+      "id": "RADAR-FBI-IC3",
+      "name": "FBI IC3: alertas públicos (PSA)",
+      "publisher": "FBI Internet Crime Complaint Center",
+      "kind": "rss",
+      "url": "https://www.ic3.gov/PSA/RSS",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Feed sem description no canal e com data sem hora; o radar aceita as duas. Alerta de 05/12 sobre ataques automatizados com IA."
+    },
+    {
+      "id": "RADAR-MS-ON-THE-ISSUES",
+      "name": "Microsoft On the Issues (MTAC e DCU)",
+      "publisher": "Microsoft",
+      "kind": "rss",
+      "url": "https://blogs.microsoft.com/on-the-issues/feed/",
+      "source_grade": "A",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Operações de influência e crimes com IA (MTAC, Digital Crimes Unit). Post mais novo lido: 17/12."
+    },
+    {
+      "id": "RADAR-HUNTRESS",
+      "name": "Huntress blog",
+      "publisher": "Huntress",
+      "kind": "rss",
+      "url": "https://www.huntress.com/blog/rss.xml",
+      "source_grade": "B",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Datas em ISO 8601 em vez de RFC 822; o radar aceita."
+    },
+    {
+      "id": "RADAR-METR",
+      "name": "METR (avaliações de modelos e agentes)",
+      "publisher": "METR",
+      "kind": "rss",
+      "url": "https://metr.org/feed.xml",
+      "source_grade": "B",
+      "category": "calibration",
+      "enabled": true,
+      "relevance_mode": "all",
+      "max_items": 20,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Avaliações controladas, não incidentes. Post mais novo lido: 22/12 (avaliação dos controles de agente da Anthropic)."
+    },
+    {
+      "id": "RADAR-ZSCALER-THREATLABZ",
+      "name": "Zscaler ThreatLabz",
+      "publisher": "Zscaler",
+      "kind": "rss",
+      "url": "https://www.zscaler.com/blogs/feeds/security-research",
+      "source_grade": "A",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Post mais novo lido em 23/12: 30/11."
+    },
+    {
+      "id": "RADAR-CERT-EU",
+      "name": "CERT-EU: Cyber Briefs e inteligência de ameaças",
+      "publisher": "CERT-EU",
+      "kind": "rss",
+      "url": "https://cert.europa.eu/publications/threat-intelligence-rss",
+      "source_grade": "A",
+      "category": "government",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "method": "reader"
+      },
+      "notes": "Mensal (Cyber Brief). Datas com fuso CET/CEST por sigla; o radar lê como UTC, erro de até 2 h."
+    },
+    {
+      "id": "RADAR-CROWDSTRIKE",
+      "name": "CrowdStrike blog",
+      "publisher": "CrowdStrike",
+      "kind": "rss",
+      "url": "https://www.crowdstrike.com/en-us/blog/feed",
+      "source_grade": "A",
+      "category": "vendor-threat-intel",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 40,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok-stale-copy",
+        "method": "reader"
+      },
+      "notes": "O leitor só trouxe cópia de outubro; datas no formato 'Oct 23, 2026 00:00:00-0500', que o radar lê. Conferir a primeira coleta no resumo do Actions."
+    },
+    {
+      "id": "RADAR-SHADOWSERVER",
+      "name": "Shadowserver: notícias e relatórios",
+      "publisher": "The Shadowserver Foundation",
+      "kind": "rss",
+      "url": "https://www.shadowserver.org/news/",
+      "source_grade": "A",
+      "category": "exposure",
+      "enabled": false,
+      "relevance_mode": "keywords",
+      "max_items": 20,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "no-feed",
+        "method": "reader"
+      },
+      "notes": "O post de 25/11 sobre 15 frameworks agênticos expostos não aponta feed, e /feed/ recusou o leitor. Os painéis diários entram pelo offensive.agency (exposure-daily). Ligar quando houver feed conferido."
+    },
+    {
+      "id": "RADAR-INTAKE-RELEASES",
+      "name": "Lançamentos e commits de ATLAS, MCP, OWASP e ferramentas de teste (via intake)",
+      "publisher": "Vários (GitHub)",
+      "kind": "research-queue",
+      "url": "https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/research-queue.json",
+      "local_path": "data/research-queue.json",
+      "queue_feeds": [
+        "FEED-MITRE-ATLAS-RELEASES",
+        "FEED-MCP-RELEASES",
+        "FEED-OWASP-LLM-COMMITS",
+        "FEED-GARAK-RELEASES",
+        "FEED-PYRIT-RELEASES",
+        "FEED-AGENTDOJO-RELEASES",
+        "FEED-PURPLELLAMA-RELEASES",
+        "FEED-INSPECT-EVALS-RELEASES",
+        "FEED-PROMPTFOO-RELEASES",
+        "FEED-FEEDLY-SKILLS-COMMITS",
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+        "FEED-ATR-RULE-COMMITS"
+      ],
+      "source_grade": "B",
+      "category": "framework",
+      "enabled": true,
+      "relevance_mode": "all",
+      "max_items": 60,
+      "lookback_days": 30,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "notes": "Lido do arquivo local; a coleta continua só no intel_intake.py."
+      },
+      "notes": "Coletados todo dia pelo intel_intake.py, mas até aqui não chegavam ao radar nem aos três agentes."
+    },
+    {
+      "id": "RADAR-DIGEST-QUEUE",
+      "name": "Digests diários do projeto (via fila de pesquisa, só índice)",
+      "publisher": "LLMInjection",
+      "kind": "research-queue",
+      "url": "https://github.com/Ridd1kulusC0d3r/LLmInjection/tree/main/intake/digests",
+      "local_path": "data/research-queue.json",
+      "queue_feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "source_grade": "C",
+      "category": "index",
+      "enabled": true,
+      "relevance_mode": "keywords",
+      "max_items": 80,
+      "lookback_days": 14,
+      "score_weight": 0.5,
+      "verified": {
+        "date": "2026-12-23",
+        "result": "ok",
+        "notes": "Lido do arquivo local."
+      },
+      "notes": "Pistas que os digests já levantaram. Índice para chegar à fonte primária: nota pela metade até outra fonte confirmar."
     }
   ]
 }

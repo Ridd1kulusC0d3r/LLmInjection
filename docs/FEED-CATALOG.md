@@ -4,7 +4,7 @@ Base de consulta montada com os dossiês e planilhas enviados em 23/12/2026. Cad
 
 Dados: [data/feed-catalog.json](../data/feed-catalog.json). Gerado por `scripts/radar_pipeline.py --render`; edite o JSON, não esta página.
 
-**128 entradas** em 2026-12-23: 87 verified, 16 corrected, 13 unverified, 5 not-found, 4 archived, 2 ambiguous, 1 duplicate.
+**131 entradas** em 2026-12-23: 89 verified, 16 corrected, 14 unverified, 5 not-found, 4 archived, 2 ambiguous, 1 duplicate.
 
 | Status | Significado |
 |---|---|
@@ -25,6 +25,7 @@ Dados: [data/feed-catalog.json](../data/feed-catalog.json). Gerado por `scripts/
 - `ANALISE-FONTES`: Análise profunda de fontes e ferramentas para ameaças contra agentes de IA (23/12/2026)
 - `MAPA-PDF`: Mapa Estratégico de Segurança de IA (PDF)
 - `QA-SITE`: Dossiê de QA do site LLmInjection (21/12/2026)
+- `SWEEP-2026-12-23`: Varredura de 23/12 atrás de fontes sobre pentest agêntico usado em ataques (CSIRT Italia, Censys, Shadowserver, Eclypsium)
 
 ## Correções em relação às planilhas e dossiês
 
@@ -102,6 +103,9 @@ Entradas cujo endereço ou dado, como veio nos documentos, não se confirmou.
 | [OECD AI Incidents Monitor (AIM)](https://oecd.ai/en/incidents) | `unverified` | 2026-12-23 · none | – | – |
 | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | `verified` | 2026-12-23 · github-search, 2476★, push 2026-12-22 | – | – |
 | [UK AISI: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) | `corrected` | 2026-12-23 · repo-record | – | lab-evaluation-not-prevalence |
+| [CSIRT Italia (ACN): boletins e alertas](https://www.csirt.gov.it/) | `unverified` | 2026-12-23 · reader | disabled-in-radar (`RADAR-CSIRT-ITALIA`) | – |
+| [Shadowserver: notícias e relatórios](https://www.shadowserver.org/news/) | `verified` | 2026-12-23 · reader | disabled-in-radar (`RADAR-SHADOWSERVER`) | – |
+| [Eclypsium (firmware e equipamentos de rede)](https://eclypsium.com/blog/) | `verified` | 2026-12-23 · reader | in-radar (`RADAR-ECLYPSIUM`) | – |
 
 ## Inteligência de artefatos de agentes (prompts, skills, MCP)
 

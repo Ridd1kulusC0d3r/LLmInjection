@@ -91,6 +91,30 @@ and verified catalog entries to test or defend. It writes seven sections in Port
 evaluator read it, where it fits, what the repository has, what to test with, gaps and limits, the analyst's next
 step) and a graph rendered as Mermaid in `reports/radar/explained/` and as SVG on `static/radar-explained.html`.
 
+## Offensive-agent watch and daily source discovery
+
+Added on 2026-12-23, after the radar missed two items about agentic offensive tooling: the CSIRT Italia bulletin that
+CISA cited for 15 of the 22 KEV additions of 16 Dec, and the Censys ARC post of 22 Dec on an operator who used a
+"PentestCode" to swap downloads for malware.
+
+- **Why they were missed.** CSIRT Italia publishes no feed the radar can read (its site refused the reader on
+  2026-12-23). Censys's `/feed/` was last built on 18 Dec and never listed the 22 Dec post, so the enabled
+  `RADAR-CENSYS` feed could not see it. Neither gap is a filter problem.
+- **Watchlist (`scripts/offensive_watch.py`).** The names and aliases of every framework with a dossier in
+  `data/tool-dossiers/` (85 today). A name counts only when the same text also has an attack word (pentest, exploit,
+  red team, C2, malware...), because many names are ordinary words. The list grows with each new dossier.
+- **Radar.** With `relevance.offensive_watch` on, a named framework is a strong relevance term and adds the tag
+  `agentic-offensive`, so a post such as Censys's is kept even when it says none of the AI terms.
+- **Pipeline.** `radar_pipeline.py` writes `watch` into `data/radar-pipeline.json` and
+  `reports/radar/offensive-agent-watch.md`: dossiers with a lead newer than their `as_of`, and hosts that wrote about a
+  watched framework and are not read by the radar.
+- **Daily discovery (`scripts/source_discovery.py`, 12:00 in Brasília).** Takes those hosts, the radar's discovered
+  sources that name a watched framework, Hacker News stories on frameworks with reported or confirmed malicious use,
+  and new GitHub repositories on agentic pentest topics. For up to 25 hosts per run it honours `robots.txt`, reads the
+  home page's feed links, then tries a few usual feed paths. A feed counts only when it parses and has dated entries.
+  Results go to `data/source-candidates.json` and `reports/radar/source-candidates.md` in a review PR. It never edits
+  `data/radar-feeds.json`; mark a host `rejected` or `added` so it is not proposed again.
+
 ## What the agents cannot do
 
 They cannot create or change actors, campaigns, incidents, vulnerabilities, techniques, relationships or sources, and

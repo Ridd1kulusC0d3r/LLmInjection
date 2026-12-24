@@ -10,7 +10,8 @@
     "DOSSIE-REDTEAM": "Dossiê de red teaming para LLMs, agentes de código e RAG (23/12/2026)",
     "ANALISE-FONTES": "Análise profunda de fontes e ferramentas para ameaças contra agentes de IA (23/12/2026)",
     "MAPA-PDF": "Mapa Estratégico de Segurança de IA (PDF)",
-    "QA-SITE": "Dossiê de QA do site LLmInjection (21/12/2026)"
+    "QA-SITE": "Dossiê de QA do site LLmInjection (21/12/2026)",
+    "SWEEP-2026-12-23": "Varredura de 23/12 atrás de fontes sobre pentest agêntico usado em ataques (CSIRT Italia, Censys, Shadowserver, Eclypsium)"
   },
   "categories": {
     "taxonomy-standards": "Normas, taxonomias e pontuação de risco",
@@ -3714,6 +3715,83 @@
         }
       ],
       "id": "FCAT-OWASP-WWW-PROJECT-MCP-TOP-10"
+    },
+    {
+      "id": "FCAT-CSIRT-ITALIA",
+      "name": "CSIRT Italia (ACN): boletins e alertas",
+      "kind": "site",
+      "url": "https://www.csirt.gov.it/",
+      "status": "unverified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "client_error",
+        "note": "O site recusou o leitor; boletim BL01/261123 lido no espelho do CSIRT Toscana."
+      },
+      "category": "cti-incidents",
+      "role": "government-advisory",
+      "listed_as": [
+        {
+          "doc": "SWEEP-2026-12-23",
+          "url": "https://www.csirt.gov.it/"
+        }
+      ],
+      "feed": {
+        "radar_feed_id": "RADAR-CSIRT-ITALIA",
+        "status": "disabled-in-radar",
+        "note": "Sem feed conferido."
+      }
+    },
+    {
+      "id": "FCAT-SHADOWSERVER",
+      "name": "Shadowserver: notícias e relatórios",
+      "kind": "site",
+      "url": "https://www.shadowserver.org/news/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "page read; no feed link",
+        "note": "Post de 25/11 sobre 15 frameworks agênticos expostos."
+      },
+      "category": "cti-incidents",
+      "role": "exposure-tracker",
+      "listed_as": [
+        {
+          "doc": "SWEEP-2026-12-23",
+          "url": "https://www.shadowserver.org/news/"
+        }
+      ],
+      "feed": {
+        "radar_feed_id": "RADAR-SHADOWSERVER",
+        "status": "disabled-in-radar",
+        "note": "Sem feed; os painéis entram pelo offensive.agency."
+      }
+    },
+    {
+      "id": "FCAT-ECLYPSIUM",
+      "name": "Eclypsium (firmware e equipamentos de rede)",
+      "kind": "site",
+      "url": "https://eclypsium.com/blog/",
+      "status": "verified",
+      "verification": {
+        "date": "2026-12-23",
+        "method": "reader",
+        "result": "feed ok, lastBuildDate 2026-12-21"
+      },
+      "category": "cti-incidents",
+      "role": "vendor-research",
+      "listed_as": [
+        {
+          "doc": "SWEEP-2026-12-23",
+          "url": "https://eclypsium.com/blog/"
+        }
+      ],
+      "feed": {
+        "url": "https://eclypsium.com/feed/",
+        "radar_feed_id": "RADAR-ECLYPSIUM",
+        "status": "in-radar"
+      }
     }
   ]
 }
