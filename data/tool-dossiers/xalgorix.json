@@ -5,7 +5,7 @@
     "tool_id": "TOOL-XALGORIX",
     "hub_id": null,
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "B",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -315,6 +315,17 @@
       "source_ids": [
         "SRC-GH-XALGORIX"
       ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.xalgorix/data/**/scan.json (alvo), events.jsonl (diário da varredura), notes.json (notas do agente) e auth-profiles.json; XALGORIX_DATA_DIR muda o local",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-GH-XALGORIX"
+      ]
     }
   ],
   "exposure_notes": "Várias famílias (título, quatro favicons, strings de arquivo), então a maioria é confirmed. A porta padrão é 9137, mas o rastreador vê muitas portas (80, 443, 8080, 1337), sinal de deploy atrás de proxy ou em portas trocadas. Desde 4.6.232 o tráfego ao alvo perdeu marcadores; console exposto continua detectável. IP listado não diz quem opera.",
@@ -564,6 +575,7 @@
     "SRC-GH-XALGORIX",
     "SRC-GOPROXY-XALGORIX",
     "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
-    "SRC-OFFENSIVE-AGENCY-TRACKER"
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-ARTEFACTS-SH-AOF-2026-12"
   ]
 }

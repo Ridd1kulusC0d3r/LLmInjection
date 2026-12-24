@@ -5,7 +5,7 @@
   "tool_id": "TOOL-HERMES-AGENT",
   "hub_id": null,
   "diamond_id": null,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-24",
   "tier": "A",
   "classification": "outro: agente de uso geral (runtime agêntico) abusado como console ofensivo",
   "dual_use": true,
@@ -382,6 +382,28 @@
    "source_ids": [
     "SRC-GH-NOUSRESEARCH-HERMES-AGENT",
     "SRC-UNIT42-BUGSTER"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "~/.hermes/state.db e profiles/*/state.db (SQLite de sessões e mensagens); uso legítimo comum: achar a pasta não prova ataque, ler as sessões",
+   "where": "host do operador",
+   "use": "perícia",
+   "fp_risk": "alto",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-GH-NOUSRESEARCH-HERMES-AGENT"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "implante CARBONATO: /root/.hermes/SOUL.md com GH0ST, /root/.hermes/loot/ (chaves roubadas), watchdog /usr/local/bin/.docker-network-monitor, minerador em /usr/sbin/systemd-logind, contêiner systemd-resolved, entrada por API Docker aberta",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-THREATDOWN-CARBONATO"
    ]
   }
  ],
@@ -1012,6 +1034,7 @@
   "SRC-OKTA-AOF-2026-12",
   "SRC-FLARE-LOLA-STORM-3358-2026-12",
   "SRC-MITRE-ATLAS-2026-09",
-  "SRC-THREATDEFENCE-ARTEX-DETECTIONS"
+  "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
+  "SRC-ARTEFACTS-SH-AOF-2026-12"
  ]
 }

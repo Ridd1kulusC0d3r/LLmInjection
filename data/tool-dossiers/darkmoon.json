@@ -5,7 +5,7 @@
     "tool_id": "TOOL-DARKMOON",
     "hub_id": null,
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "B",
     "classification": "framework de pentest agêntico (toolkit de agentes)",
     "dual_use": true,
@@ -215,6 +215,28 @@
       "use": "detecção",
       "fp_risk": "baixo",
       "source_ids": [
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "reports/pentest_report_<host>_<hora>.md, darkmoon-settings/campaigns/camp_*.json, darkmoon-settings/opencode*.db (sessões), sessions/ e .opencode.env",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-GH-DARKMOON"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "/tmp/.dm_proof com a saída de id em servidor PostgreSQL, MySQL ou Redis; via Redis, cron em /var/spool/cron/root que o recria a cada minuto; os agentes são instruídos a limpar",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
         "SRC-GH-DARKMOON"
       ]
     }
@@ -440,6 +462,7 @@
     "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
     "SRC-GITGUARDIAN-BEYOND-ARTEX",
     "SRC-OPSWAT-AOF-2026-12",
-    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-ARTEFACTS-SH-AOF-2026-12"
   ]
 }

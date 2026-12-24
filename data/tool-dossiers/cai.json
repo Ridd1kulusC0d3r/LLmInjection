@@ -5,7 +5,7 @@
     "tool_id": "TOOL-CAI",
     "hub_id": null,
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "B",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -167,6 +167,28 @@
       "source_ids": [
         "SRC-GH-CAI"
       ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.cai/logs/cai_<sessão>_<data>_<usuário>_<sistema>_<IP público>.jsonl (hora em Europe/Madrid) e link last; gravação desligável com CAI_DISABLE_SESSION_RECORDING",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-GH-CAI"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.cai/usage.json (uso e custo acumulados), history.txt (comandos digitados), workspace/ e debug/*.log",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-GH-CAI"
+      ]
     }
   ],
   "exposure_notes": "CAI é CLI local sem console web; não há entrada em data/exposure.",
@@ -322,6 +344,7 @@
   "source_ids": [
     "SRC-GH-CAI",
     "SRC-OPSWAT-AOF-2026-12",
-    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-ARTEFACTS-SH-AOF-2026-12"
   ]
 }

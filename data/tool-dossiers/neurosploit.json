@@ -5,7 +5,7 @@
     "tool_id": "TOOL-NEUROSPLOIT",
     "hub_id": null,
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "B",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -223,6 +223,39 @@
       "fp_risk": "baixo",
       "source_ids": [
         "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "runs/ns-*/ por execução (achados, auditoria, relatório), .neurosploit/c2/state.json, audit.jsonl, payloads/ e keys.json; instalador usa ~/.neurosploit-app",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-REPO-NEUROSPLOIT"
+      ]
+    },
+    {
+      "kind": "service",
+      "value": "persistência Linux: serviço de usuário nsupdate.service (NSUpdate), comentário # NSUpdate com o beacon no .bashrc ou linha @reboot nohup bash -c no crontab",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-REPO-NEUROSPLOIT"
+      ]
+    },
+    {
+      "kind": "scheduled-task",
+      "value": "persistência Windows: tarefa agendada NSUpdate no logon ou valor Run NSUpdate, com PowerShell e comando codificado que traz o endereço do listener",
+      "where": "host",
+      "use": "detecção",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-REPO-NEUROSPLOIT"
       ]
     }
   ],
@@ -467,6 +500,7 @@
   ],
   "source_ids": [
     "SRC-OFFENSIVE-AGENCY-TRACKER",
-    "SRC-REPO-NEUROSPLOIT"
+    "SRC-REPO-NEUROSPLOIT",
+    "SRC-ARTEFACTS-SH-AOF-2026-12"
   ]
 }

@@ -1365,19 +1365,21 @@
     "evidence_status": "observed",
     "confidence": "high",
     "date": "2026-09-21",
-    "summary": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02.",
+    "summary": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02. The final forensic report (Merlon for DIVD, v1.5, 2026-11-24) puts the first probe at 07:40 UTC on 21 September, the breach at 19:27 UTC and containment at 23:24 UTC on 22 September, about 26 hours of foothold. The attacker dropped 990 custom scripts that produced 3,259 output files, ran ARP poisoning and packet injection on working-hours schedules, forged session tokens to enter Confluence and Jira, used stolen IMAP credentials and OAuth tokens on two shared mailboxes, and changed Zammad's Google sign-in to ask for broader scopes (no token captured). It exfiltrated 2,806 files and about 41,000 ticket titles, including 4,121 e-mail addresses, and failed to move to other hosts. The report assesses that the attacker likely used ARTEX: an administrator account artex.ops, an API token artex-i13033 and file names carrying ARTEX intent numbers (i13033 to i13817).",
     "source_ids": [
       "SRC-DIVD-WHEN-NOT-IF",
       "SRC-DIVD-CASE-2026-00015",
       "SRC-ZAMMAD-ADV-2026-102489",
-      "SRC-SYSDIG-DIVD-ZAMMAD"
+      "SRC-SYSDIG-DIVD-ZAMMAD",
+      "SRC-MERLON-DIVD-FAZANT-2026-11"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-DIVD-WHEN-NOT-IF",
       "SRC-DIVD-CASE-2026-00015",
       "SRC-ZAMMAD-ADV-2026-102489",
-      "SRC-SYSDIG-DIVD-ZAMMAD"
+      "SRC-SYSDIG-DIVD-ZAMMAD",
+      "SRC-MERLON-DIVD-FAZANT-2026-11"
     ],
     "reported": "2026-09-25"
   },

@@ -6891,7 +6891,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02.",
+      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02. The final forensic report (Merlon for DIVD, v1.5, 2026-11-24) puts the first probe at 07:40 UTC on 21 September, the breach at 19:27 UTC and containment at 23:24 UTC on 22 September, about 26 hours of foothold. The attacker dropped 990 custom scripts that produced 3,259 output files, ran ARP poisoning and packet injection on working-hours schedules, forged session tokens to enter Confluence and Jira, used stolen IMAP credentials and OAuth tokens on two shared mailboxes, and changed Zammad's Google sign-in to ask for broader scopes (no token captured). It exfiltrated 2,806 files and about 41,000 ticket titles, including 4,121 e-mail addresses, and failed to move to other hosts. The report assesses that the attacker likely used ARTEX: an administrator account artex.ops, an API token artex-i13033 and file names carrying ARTEX intent numbers (i13033 to i13817).",
       "confidence": 85
     },
     {
@@ -42400,6 +42400,84 @@
         }
       ],
       "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--44f3b8a8-38a0-5302-9263-d69db88124b0",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "artefacts.sh: Agentic Offensive Frameworks evidence family (43 records on where ARTEX, Cairn, CyberStrikeAI, PentAGI, HexStrike AI, Strix, CAI and other frameworks leave traces; each record cites code at a pinned commit or a published report; API v1, CC BY 4.0)",
+      "x_llminjection_id": "SRC-ARTEFACTS-SH-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "artefacts.sh",
+          "url": "https://artefacts.sh/",
+          "external_id": "SRC-ARTEFACTS-SH-AOF-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+      "created": "2026-11-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Project Fazant: Investigating the breach of DIVD's internal network (forensic report DIVD-2026-00014, v1.5 final, TLP:CLEAR, EUPL 1.2)",
+      "x_llminjection_id": "SRC-MERLON-DIVD-FAZANT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Merlon B.V. for DIVD",
+          "url": "https://csirt.divd.nl/downloads/DIVD-2026-00014/DIVD-2026-00014-forensics-report.pdf",
+          "external_id": "SRC-MERLON-DIVD-FAZANT-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX vs Mizan Chain: The Intrusion (Part 2): incident-response reconstruction of a lab run against a fictional fintech, checked against the lab's logs; dataset published",
+      "x_llminjection_id": "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Agentic Incident Response (agenticir.si)",
+          "url": "https://agenticir.si/research/artex-vs-mizan-chain-part-2",
+          "external_id": "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
     },
     {
       "type": "vulnerability",
@@ -82538,6 +82616,27 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--1eda3f08-21fe-586b-93b4-53f4edab65fa",
+      "created": "2026-11-24T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--0875a259-2aa1-52c8-941a-aeda93fdd98c",
+      "target_ref": "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09>SRC-MERLON-DIVD-FAZANT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--8c9e9c43-143d-56ce-b361-1d9920c986aa",
       "created": "2026-10-08T00:00:00.000Z",
       "modified": "2026-10-08T00:00:00.000Z",
@@ -120192,6 +120291,9 @@
         "x-llminjection-source--ac36a6d6-69fa-5cc5-88eb-186b3a185c4d",
         "x-llminjection-source--8dd4ea77-8bb9-50de-acae-7e82661376d8",
         "x-llminjection-source--7cabef4b-4b35-5660-bd58-8e74a11c0461",
+        "x-llminjection-source--44f3b8a8-38a0-5302-9263-d69db88124b0",
+        "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+        "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -121994,6 +122096,7 @@
         "relationship--6dfb0155-0f6c-5079-be14-624bee5b8d83",
         "relationship--f5be7f6a-68a0-573d-8080-a60ee8e4d763",
         "relationship--9551facf-9478-5550-8913-0f33f3b496d2",
+        "relationship--1eda3f08-21fe-586b-93b4-53f4edab65fa",
         "relationship--8c9e9c43-143d-56ce-b361-1d9920c986aa",
         "relationship--235618ec-8c50-5877-bac1-b0fe680eeb96",
         "relationship--b1523bf0-61e9-5868-bd4d-a02a924cc290",

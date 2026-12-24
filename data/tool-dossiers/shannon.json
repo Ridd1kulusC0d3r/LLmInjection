@@ -5,7 +5,7 @@
     "tool_id": "TOOL-SHANNON",
     "hub_id": null,
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "B",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -150,6 +150,17 @@
       "use": "detecção",
       "fp_risk": "baixo",
       "source_ids": [
+        "SRC-GH-SHANNON"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "~/.shannon/workspaces/<host atacado>/ com Security-Assessment-Report.md e .shannon/ (session.json, workflow.log, agents/*.log, prompts); ~/.shannon/config.toml guarda credenciais",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
         "SRC-GH-SHANNON"
       ]
     }
@@ -312,6 +323,7 @@
   "source_ids": [
     "SRC-GH-SHANNON",
     "SRC-OPSWAT-AOF-2026-12",
-    "SRC-SEKOIA-AI-THREAT-WATCH-AOF"
+    "SRC-SEKOIA-AI-THREAT-WATCH-AOF",
+    "SRC-ARTEFACTS-SH-AOF-2026-12"
   ]
 }

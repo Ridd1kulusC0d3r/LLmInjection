@@ -5,7 +5,7 @@
     "tool_id": "TOOL-HEXSTRIKE-AI",
     "hub_id": "HUB-OTHERS",
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "A",
     "classification": "outro: servidor MCP que expõe ferramentas ofensivas a clientes LLM",
     "dual_use": true,
@@ -305,6 +305,29 @@
       "use": "hunting",
       "fp_risk": "baixo",
       "source_ids": [
+        "SRC-HEXSTRIKE-AI-REPO"
+      ]
+    },
+    {
+      "kind": "log-file",
+      "value": "hexstrike.log na pasta de onde o servidor foi iniciado (hora local, nível e comandos pedidos pelo cliente de IA); Hunt.io achou esse log em diretórios abertos de operadores",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-HEXSTRIKE-AI-REPO",
+        "SRC-HUNTIO-FIELDGUIDE"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "/tmp/hexstrike_files (arquivos e payloads), /tmp/hexstrike_envs, /tmp/hexstrike_screenshot_<unix>.png, saídas de autorecon e prowler, /tmp/ghidra_projects; um reinício pode apagar /tmp",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
         "SRC-HEXSTRIKE-AI-REPO"
       ]
     }
@@ -685,6 +708,8 @@
     "SRC-GTIG-AI-TRACKER-2026-05",
     "SRC-GTIG-AGENTIC-THRESHOLD-2026-11",
     "SRC-GTIG-INTEGRATION",
-    "SRC-OFFENSIVE-AGENCY-TRACKER"
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-HUNTIO-FIELDGUIDE"
   ]
 }

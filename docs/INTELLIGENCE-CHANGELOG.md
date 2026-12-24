@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-24 — Forensic artefacts of 16 offensive agent frameworks (artefacts.sh), DIVD forensic report, ARTEX lab run
+
+- `SRC-ARTEFACTS-SH-AOF-2026-12`: the artefacts.sh DFIR knowledge base (4,826 records; Agentic Offensive Frameworks family of 43). Its records on what each framework leaves on the machine that runs it (databases, transcripts, run folders, C2 stores, key files) and on targets (persistence names, web shells, intent-numbered files) were translated, condensed and added to 16 tool dossiers with `where: host do operador` or `host`. Adapted from artefacts.sh under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); text shortened and translated to Portuguese, and second sources kept where the record cites an intrusion report.
+- `SRC-MERLON-DIVD-FAZANT-2026-11`: the final forensic report on the DIVD breach. `INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09` gains the timeline (about 26 hours of foothold), the scale of the work (990 custom scripts, 3,259 output files), the exfiltration (2,806 files, about 41,000 ticket titles, 4,121 e-mail addresses) and the ARTEX indicators (artex.ops account, artex-i13033 token, i<n> file names).
+- `SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12`: an incident responder's reconstruction of an ARTEX lab run (67 agent sessions, 6,680 files in 5 h 23 min, no published CVE exploited successfully). Lab emulation, used as hunting context only.
+- Queue: Huntress's ARTEX detection post left as a candidate (HTTP 403, not read).
+
 ## 2026-12-24 — Radar refresh: attacker AOF servers (Microsoft), AI-agent intrusions in finance (Group-IB), five ARTEX CVEs
 
 - Live radar run (54 feeds, 125 new items); `radar_to_queue.py` added 6 agentic-offensive candidates. 13 radar candidates triaged from the originals.
