@@ -54,12 +54,13 @@ class Radar(unittest.TestCase):
         raw = {"title": "Operator used PentestCode to swap downloads for malware", "url": "https://censys.com/blog/x/", "published": "2026-12-22"}
         item = sr.make_item(self.feed, self.cfg, raw, now)
         self.assertIsNotNone(item)
-        self.assertIn("offensive-agent", item["tags"])
+        self.assertIn("agentic-offensive", item["tags"])
         self.assertIn("watch:pentestcode", item["matched_terms"])
 
     def test_without_the_watch_flag_the_name_alone_is_not_enough(self):
         cfg = json.loads(json.dumps(self.cfg))
         cfg["relevance"]["offensive_watch"] = False
+        cfg["offensive_tool_names"] = ()  # isolate the dossier watch from the tools.json names in offensive_hits
         raw = {"title": "Operator used PentestCode to swap downloads for malware", "url": "https://censys.com/blog/x/"}
         self.assertIsNone(sr.make_item(self.feed, cfg, raw, dt.datetime(2026, 12, 23, tzinfo=dt.UTC)))
 

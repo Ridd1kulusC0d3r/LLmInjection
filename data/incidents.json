@@ -4165,5 +4165,51 @@
       "SRC-DRAGOS-TURNTAG-BRIEF"
     ],
     "reported": "2026-12"
+  },
+  {
+    "id": "INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11",
+    "type": "incident",
+    "name": "CSIRT Italia: mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in Red Team Mode; 15 of its 81 CVEs entered CISA KEV on 16 December",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-11",
+    "regions": [
+      "IT"
+    ],
+    "summary": "Italy's national CSIRT (ACN) reports, in national context, mass-compromise campaigns run by autonomous agents orchestrated with AI: the agents chained misconfigurations, low-impact flaws and stolen credentials, adapted their modules and wrote malicious code on the fly to evade endpoint defences. The bulletin names ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness with a 'Red Team Mode' plugin whose bundled system prompt frames the activity as authorised penetration testing to bypass the model's safeguards, lists 81 CVEs exploited in the campaigns and publishes MISP feeds for DeepSeek Harness and PentAGI infrastructure. It notes that single actions look like normal user activity and that the campaign shows only in context (origin, machine-like frequency, volume, sequence). Checked against CISA's KEV feed on 2026-12-23: 15 of the 22 CVEs added on 16 December 2026 are in the bulletin, among them F5 BIG-IP CVE-2026-41225 and Zyxel firewalls CVE-2022-0342, as Eclypsium's December InfraTrust report also states; CISA has not said it drew the batch from the bulletin. Victim count and sectors not given.",
+    "source_ids": [
+      "SRC-CSIRT-ITALIA-BL01-261123",
+      "SRC-ECLYPSIUM-INFRATRUST-2026-12",
+      "SRC-CISA-KEV-CATALOG"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-CSIRT-ITALIA-BL01-261123"
+    ],
+    "reported": "2026-11-23"
+  },
+  {
+    "id": "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12",
+    "type": "incident",
+    "name": "Russian-language operator uses the PentestCode agent to swap downloads on five ROM, game-mod and software sites for a Windows loader",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12-20",
+    "summary": "Censys reconstructed the campaign from 3,062 files left in an open directory on the operator's own server: agent activity logs, task records, per-target scripts and both payloads, covering 2026-12-20 20:38 to 2026-12-22 10:53 UTC. The operator ran the attacks through PentestCode, an open-source AI penetration-testing agent, giving it short instructions in Russian (for example to dig in quietly and set traps for the site admin). The agent's goal record lists 36 target domains and its records cover 604 hosts; it used a different flaw per site (SQL injection, an authorisation bypass, unrestricted file upload, an unauthenticated software-listing form, a WordPress plugin CVE) and placed PHP webshells. Download links were swapped on Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World (a script on all 129,444 Vimm's Lair game pages, 18,792 Ziperto posts, 13,442 Windows10Download listings), with database triggers on Vimm's Lair to restore the changes after cleanup; account data was also copied from MemuPlay and a SoftDeluxe employee application. The payload is a loader that adds Microsoft Defender exclusions and installs a remote-control bot; VirusTotal received it 525 times from 453 sources by 2026-12-22. Censys does not say which of the two projects named PentestCode was used.",
+    "source_ids": [
+      "SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12"
+    ],
+    "reported": "2026-12-23",
+    "regions": [
+      "GLOBAL"
+    ]
   }
 ]

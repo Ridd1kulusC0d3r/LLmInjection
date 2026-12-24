@@ -803,18 +803,19 @@
     "kind": "agentic-offensive-framework",
     "origin": "Project repository https://github.com/s0ld13rr/pentestcode; license: MIT; languages: TypeScript. Dossier: data/tool-dossiers/pentestcode.json (tier B).",
     "first_seen": "2026-07",
-    "summary": "PentestCode (s0ld13rr/pentestcode) is a hard fork of OpenCode with a lead agent and parallel specialists aimed at internal networks and Active Directory: its documented chain runs from a port scan to AS-REP roasting, spraying each credential over SMB, WinRM, LDAP and RDP, and dumping SAM/LSA/DPAPI. It has no network signature of its own; the signal is behavioural. Shadowserver's ~600-instance 'PentestCode' is a distinct homonymous project (Arpitpm23/pentestcode); do not add the counts. No evidence of malicious use.",
+    "summary": "PentestCode (s0ld13rr/pentestcode) is a hard fork of OpenCode with a lead agent and parallel specialists aimed at internal networks and Active Directory: its documented chain runs from a port scan to AS-REP roasting, spraying each credential over SMB, WinRM, LDAP and RDP, and dumping SAM/LSA/DPAPI. It has no network signature of its own; the signal is behavioural. Shadowserver's ~600-instance 'PentestCode' is a distinct homonymous project (Arpitpm23/pentestcode); do not add the counts. Malicious use reported by a single source: Censys (December 2026) describes a Russian-language operator who used 'PentestCode' to swap downloads on five sites for a Windows loader, without naming the repository.",
     "source_ids": [
       "SRC-NPM-PENTESTCODE-AI",
       "SRC-OFFENSIVE-AGENCY-TRACKER",
       "SRC-REPO-PENTESTCODE",
       "SRC-REPO-PENTESTCODE-ARPITPM23",
-      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+      "SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12"
     ],
     "dossier_slug": "pentestcode",
     "exposure_slug": "pentestcode",
     "tier": "B",
-    "malicious_use_evidence": "not-found"
+    "malicious_use_evidence": "single-source"
   },
   {
     "id": "TOOL-ARTEX-ARSENAL-KIT",

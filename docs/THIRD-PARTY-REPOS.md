@@ -103,7 +103,7 @@ Order: dossier threat tier (A, B, C), then exposed hosts. **Malicious use** come
 | Pentest Harness | [S1N6H/pentest-harness](https://github.com/S1N6H/pentest-harness) | MIT | – | B | not found | – | `TOOL-PENTEST-HARNESS` · dossier `pentest-harness` |
 | pentest-ai | [0xSteph/pentest-ai](https://github.com/0xSteph/pentest-ai) | MIT | – | B | not found | – | `TOOL-PENTEST-AI` · dossier `pentest-ai` |
 | PentestAgent | [GH05TCREW/pentestagent](https://github.com/GH05TCREW/pentestagent) | MIT | – | B | not found | – | `TOOL-PENTESTAGENT` · dossier `pentestagent` |
-| PentestCode | [s0ld13rr/pentestcode](https://github.com/s0ld13rr/pentestcode) | MIT | 2026-10-23 (última modificação do pacot… | B | not found | – | `TOOL-PENTESTCODE` · dossier `pentestcode` |
+| PentestCode | [s0ld13rr/pentestcode](https://github.com/s0ld13rr/pentestcode) | MIT | 2026-10-23 (última modificação do pacot… | B | single source | – | `TOOL-PENTESTCODE` · dossier `pentestcode` |
 | PentesterFlow | [PentesterFlow/agent](https://github.com/PentesterFlow/agent) | Apache-2.0 | – | B | not found | – | `TOOL-PENTESTERFLOW` · dossier `pentesterflow` |
 | PentestGPT | [GreyDGL/PentestGPT](https://github.com/GreyDGL/PentestGPT) | MIT | – | B | single source | – | `TOOL-PENTESTGPT` · dossier `pentestgpt` |
 | Pojun (破军) | [chu0119/Pojun](https://github.com/chu0119/Pojun) | AGPL-3.0 | – | B | not found | – | `TOOL-POJUN` · dossier `pojun` |

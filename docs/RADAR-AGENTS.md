@@ -104,7 +104,7 @@ CISA cited for 15 of the 22 KEV additions of 16 Dec, and the Censys ARC post of 
   `data/tool-dossiers/` (85 today). A name counts only when the same text also has an attack word (pentest, exploit,
   red team, C2, malware...), because many names are ordinary words. The list grows with each new dossier.
 - **Radar.** With `relevance.offensive_watch` on, a named framework is a strong relevance term and adds the tag
-  `offensive-agent`, so a post such as Censys's is kept even when it says none of the AI terms.
+  `agentic-offensive`, so a post such as Censys's is kept even when it says none of the AI terms.
 - **Pipeline.** `radar_pipeline.py` writes `watch` into `data/radar-pipeline.json` and
   `reports/radar/offensive-agent-watch.md`: dossiers with a lead newer than their `as_of`, and hosts that wrote about a
   watched framework and are not read by the radar.

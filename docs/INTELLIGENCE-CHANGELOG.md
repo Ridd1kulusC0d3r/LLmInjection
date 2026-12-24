@@ -2,6 +2,17 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-23 — Agentic pentest coverage: CSIRT Italia campaigns, PentestCode download hijack, radar gaps fixed
+
+- `INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11` from bulletin BL01/261123/CSIRT-ITA (`SRC-CSIRT-ITALIA-BL01-261123`, read via the CSIRT Toscana mirror). The bulletin covers mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in "Red Team Mode", and lists 81 CVEs. Checked against the CISA KEV feed: 15 of the 22 CVEs added on 2026-12-16 are in the bulletin, as Eclypsium's December InfraTrust report says (`SRC-ECLYPSIUM-INFRATRUST-2026-12`). CISA has not said it drew the batch from the bulletin. Queue item `RQ-DIG-20261130-04` accepted.
+- `INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12` from `SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12` (read in the original). A Russian-language operator drove a PentestCode agent against five ROM, game-mod and software download sites and swapped their downloads for a Windows loader. The PentestCode dossier now records malicious use as single-source; Censys does not say which of the two homonymous repositories was used.
+- Capability context, vendor figures only: OpenAI GPT-6.2 Cyber (`RQ-DIG-20261223-31`) and Tophant MopMonk on ExploitGym (`RQ-DIG-20261223-32`).
+- **Radar fixes**:
+  - New feeds: Censys threat-intelligence tag (the main Censys feed missed the 23/12 post), Eclypsium blog and InfraTrust Pulse. CSIRT Italia is registered but disabled because it returns 403 to cloud clients.
+  - New offensive-agent vocabulary, plus every offensive tool name in `data/tools.json`. A tool name counts only when an agent, pentest or AI word appears next to it.
+  - New tag `agentic-offensive`.
+  - New step `scripts/radar_to_queue.py` (`make radar-queue`, run by the radar workflow, `--check` in `make check`): it turns those radar hits into research-queue candidates with `original_read: false`. The first run added 23 candidates, including five ARTEX CVEs, Group-IB's 54-hour agent intrusion and VulnCheck's hunt for agentic offensive frameworks.
+
 ## 2026-12-23 — Labs and third-party repositories page; five agentic pentest repositories and a CyberStrikeAI fork read in the original
 
 - New page `docs/pt-BR/LABS-E-REPOS-TERCEIROS.md` (English: `docs/THIRD-PARTY-REPOS.md`; site page "Labs and third-party repos" next to the tool dossiers), built by `scripts/build_third_party.py` from the ecosystem, the tool dossiers and the exposure tracker: practice labs, agentic pentest and red-team frameworks with tier, evidence of malicious use and exposed hosts, and LLM red-team and evaluation tools. `make check` fails when it drifts.

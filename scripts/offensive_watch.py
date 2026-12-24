@@ -7,7 +7,7 @@ offensive-security context word (pentest, red team, exploit, hacking, C2, offens
 names are ordinary words (Strix, Viper, Shannon, Guardian, Nebula).
 
 Used by:
-  * scripts/source_radar.py: an item that names a watched framework is relevant and gets the tag offensive-agent;
+  * scripts/source_radar.py: an item that names a watched framework is relevant and gets the tag agentic-offensive;
   * scripts/radar_pipeline.py: dossier alerts (a lead newer than the dossier's as_of) and source candidates;
   * scripts/source_discovery.py: the daily search for new sources about offensive agents.
 
