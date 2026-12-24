@@ -25672,6 +25672,70 @@
       "original_read": true
     },
     {
+      "id": "RQ-INV-20261223-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "dossier-research",
+      "observed_at": "2026-12-23T18:00:00Z",
+      "relevance_score": 45,
+      "identifiers": [],
+      "original_read": true,
+      "title": "AdStrike: dossier candidate (MCP server drives 53 Active Directory attack tools from an existing MCP host)",
+      "url": "https://github.com/capture0x/AdStrike",
+      "published": "2026-10-17",
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-166). AD attack framework whose MCP server lets any MCP host and its model run the whole engagement without a dedicated console. No exposure tracker coverage and no report of use in an intrusion found yet.",
+      "review": {
+        "decision": null,
+        "notes": "Assess for a tool dossier: search vendor and CERT reporting for AdStrike use; decide which host-side detections apply (MCP host spawning Impacket/NetExec/Certipy chains). README says GPLv3, LICENSE file is MIT: record both."
+      }
+    },
+    {
+      "id": "RQ-INV-20261223-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "dossier-research",
+      "observed_at": "2026-12-23T18:00:00Z",
+      "relevance_score": 45,
+      "identifiers": [],
+      "original_read": true,
+      "title": "Halberd: dossier candidate (vendor-research multi-cloud attack emulation with an LLM attack agent)",
+      "url": "https://github.com/vectra-ai-research/Halberd",
+      "published": "2026-04-08",
+      "matched_terms": [],
+      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-169). Web console (default port 8050, public Docker image) with 120+ cloud and identity techniques and an LLM agent that proposes and runs attack paths.",
+      "review": {
+        "decision": null,
+        "notes": "Assess for a tool dossier and ask the exposure tracker whether the console is fingerprinted; map techniques to the cloud identity detections; look for reporting of use outside authorised tests."
+      }
+    },
+    {
+      "id": "RQ-INV-20261223-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "dossier-research",
+      "observed_at": "2026-12-23T18:00:00Z",
+      "relevance_score": 45,
+      "identifiers": [],
+      "original_read": true,
+      "title": "Vibe Pentest: dossier candidate (Chinese multi-agent web pentest packaged as a skill for a coding-agent host)",
+      "url": "https://github.com/ok-helloworld/vibe-pentest",
+      "published": "2026-09-21",
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-168). Seven role sub-agents including business-logic testing; conduct rules are prompt instructions, not enforced controls.",
+      "review": {
+        "decision": null,
+        "notes": "Assess for a tool dossier next to the other Chinese-language kits (ARTEX, AntiFox, CyberStrikeAI); check the skill marketplaces it is published to and whether the skill-supply-chain detections cover it."
+      }
+    },
+    {
       "id": "RQ-DIG-20261223-31",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "observed_at": "2026-12-23T20:00:00Z",

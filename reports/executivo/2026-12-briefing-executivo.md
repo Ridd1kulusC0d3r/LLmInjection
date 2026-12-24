@@ -154,7 +154,7 @@ De `data/indicators-warnings.json` (2026-12-21): 44 sinais, 15 observados, 4 par
 
 **Confiança (ICD 203).** Alta, moderada ou baixa: mede a qualidade da base do julgamento, não a probabilidade.
 
-**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1087 fontes, 394 têm confiabilidade A.
+**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1088 fontes, 394 têm confiabilidade A.
 
 **Regra do publicador único.** Confiança alta só com dois publicadores independentes ou justificativa escrita; dois relatórios da mesma empresa contam como um. A divulgação da própria parte afetada é fonte primária.
 
