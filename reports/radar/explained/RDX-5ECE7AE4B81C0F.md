@@ -14,7 +14,7 @@ Fonte: <https://genai.owasp.org/2026/04/14/finbot-ctf-is-live-a-hands-on-compani
 | Status de evidência | reported |
 | Confiança automática | low |
 | Técnicas (automático) | LLMI-T026 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 

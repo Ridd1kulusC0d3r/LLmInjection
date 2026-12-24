@@ -124,7 +124,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **165** | **206** | **280** | **28** | **1088** |
+| **92** | **165** | **208** | **285** | **28** | **1099** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -941,6 +941,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **TURNTAG: simple ICS malware run by STRUVITE against internet-exposed Rockwell PLCs, with a low-confidence assessment of LLM help** | malware | observed | moderate |
 | **CSIRT Italia: mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in Red Team Mode; 15 of its 81 CVEs entered CISA KEV on 16 December** | intrusion | observed | moderate |
 | **Russian-language operator uses the PentestCode agent to swap downloads on five ROM, game-mod and software sites for a Windows loader** | intrusion | observed | moderate |
+| **Microsoft reads conversations, configs and loot on hundreds of exposed attacker servers running ARTEX, CyberStrikeAI and DeepSeek Harness** | intrusion | observed | moderate |
+| **Group-IB: AI-agent intrusions reached 54 financial organisations between August and early December 2026; one agent spent 54 hours inside a company and reached 15.6 million records** | intrusion | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1429,6 +1431,11 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Kibana Agent Builder indirect prompt injection: ingested data makes… | `CVE-2026-156665`<br>`ESA-2026-v2cv-xwfv` | prompt-injection | high | 2026-12-22 |
 | mcp-memory-service SSE transport serves /sse and /messages/ without… | `CVE-2026-157276`<br>`GHSA-2hh8-qjxc-43x3` | missing-authentication | critical | 2026-12-22 |
 | Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent… | `GHSA-3qrm-jmpj-x547`<br>`MAL-2026-22228` | malicious-package | malware | 2026-12-22 |
+| ARTEX planner agent can widen its own task scope to another client's… | `CVE-2026-151925`<br>`GHSA-53wc-rf5h-fgpx` | authorization-bypass | critical | 2026-12-14 |
+| ARTEX runs the agent command executor as root in the server's… | `CVE-2026-151927`<br>`GHSA-prm8-vw2v-wjwh` | privilege-misconfiguration | high | 2026-12-14 |
+| ARTEX dashboard renders attacker-supplied Markdown images, leaking… | `CVE-2026-151907`<br>`GHSA-p3h6-j5w2-883w` | data-exfiltration | high | 2026-12-14 |
+| ARTEX target gate resolves agent-written host names before scope… | `CVE-2026-151900`<br>`GHSA-xwfw-pfg9-9rrw` | sandbox-bypass | high | 2026-12-14 |
+| ARTEX LLM profiles accept internal base URLs, leaking stored API keys… | `CVE-2026-151891`<br>`GHSA-pm4x-324j-fwfj` | ssrf | medium | 2026-12-14 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1762,8 +1769,8 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 782 |
-| **B** | Strong secondary | 239 |
+| **A** | Primary or authoritative | 788 |
+| **B** | Strong secondary | 244 |
 | **C** | Reputable press | 49 |
 | **D** | Community | 17 |
 | **E** | Unsupported | 1 |
@@ -1772,9 +1779,9 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 394 |
-| **B** | Established primary research or government | 464 |
-| **C** | Secondary or commercial-interest | 117 |
+| **A** | System of record or first-party disclosure | 399 |
+| **B** | Established primary research or government | 468 |
+| **C** | Secondary or commercial-interest | 119 |
 | **D** | Self-published, community or aggregator | 112 |
 | **E** | Unreliable | 1 |
 | **F** | Cannot be judged | 0 |
@@ -1782,8 +1789,8 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 165 |
-| **2** | Probably true (first-hand) | 727 |
-| **3** | Possibly true (relayed) | 167 |
+| **2** | Probably true (first-hand) | 736 |
+| **3** | Possibly true (relayed) | 169 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 28 |

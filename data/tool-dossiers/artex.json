@@ -5,7 +5,7 @@
     "tool_id": "TOOL-ARTEX",
     "hub_id": "HUB-ARTEX",
     "diamond_id": "DM-TOOL-ARTEX",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "tier": "A",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -1191,11 +1191,16 @@
       ]
     },
     "capability": {
-      "text": "Planejador e workers sobre o SDK norma, com dois grafos, pool de modelos e ferramentas comuns de recon e exploração. Nas versões 0.3.x o gate de aprovação era editável, a regra contra exfiltração vinha desligada e a aprovação delegada a LLM liberava a chamada em falha. A linha BaaRai acrescentou sandbox por tarefa com egress negado por padrão (0.7.1), callbacks DNSLog, Kubernetes e navegador compartilhado. O próprio agente é atacável pelo alvo: CVE-2026-151911 e ArtexPot.",
+      "text": "Planejador e workers sobre o SDK norma, com dois grafos, pool de modelos e ferramentas comuns de recon e exploração. Nas versões 0.3.x o gate de aprovação era editável, a regra contra exfiltração vinha desligada e a aprovação delegada a LLM liberava a chamada em falha. A linha BaaRai acrescentou sandbox por tarefa com egress negado por padrão (0.7.1), callbacks DNSLog, Kubernetes e navegador compartilhado. O próprio agente é atacável pelo alvo: CVE-2026-151911, ArtexPot e mais cinco CVEs de 14/12 na linha BaaRai (ampliação de escopo pelo planejador, executor como root, vazamento por imagem Markdown, exfiltração por DNS no gate de alvo e SSRF em perfis de LLM), corrigidas em 0.7.1 e 0.7.2.",
       "refs": [
         "TOOL-ARTEX",
         "TOOL-ANTIFOX",
         "VULN-ARTEX-GHSA-9FQX-7XV3-GJ58",
+        "VULN-ARTEX-CVE-2026-151891",
+        "VULN-ARTEX-CVE-2026-151900",
+        "VULN-ARTEX-CVE-2026-151907",
+        "VULN-ARTEX-CVE-2026-151927",
+        "VULN-ARTEX-CVE-2026-151925",
         "LLMI-T015",
         "LLMI-T016",
         "LLMI-T028"
@@ -1224,6 +1229,10 @@
         {
           "source_id": "SRC-NEBUSEC-ARTEXPOT-2026-11",
           "admiralty": "B2"
+        },
+        {
+          "source_id": "SRC-NVD-CVE-2026-151925",
+          "admiralty": "A2"
         }
       ]
     },
@@ -2030,6 +2039,10 @@
     "SRC-CROWDSTRIKE-VAPOR-PANDA-2026-12",
     "SRC-PANW-WEEKS-INTO-HOURS-2026-11",
     "SRC-UNIT42-INCEPTION-ARTEX-2026-12",
-    "SRC-MSFT-BEYOND-ARTEX-2026-12"
+    "SRC-MSFT-BEYOND-ARTEX-2026-12",
+    "SRC-MSFT-BEHIND-THE-PROMPTS-2026-12",
+    "SRC-GROUPIB-AI-FINANCIAL-2026-12",
+    "SRC-VULNCHECK-CANARY-AOF-2026-12",
+    "SRC-NVD-CVE-2026-151925"
   ]
 }

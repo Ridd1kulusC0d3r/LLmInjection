@@ -2,6 +2,14 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-24 — Radar refresh: attacker AOF servers (Microsoft), AI-agent intrusions in finance (Group-IB), five ARTEX CVEs
+
+- Live radar run (54 feeds, 125 new items); `radar_to_queue.py` added 6 agentic-offensive candidates. 13 radar candidates triaged from the originals.
+- `INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12` from `SRC-MSFT-BEHIND-THE-PROMPTS-2026-12`: conversations, configs and loot on hundreds of exposed attacker servers (CyberStrikeAI wallet theft and fake replica, a DeepSeek Harness coordinator with 14 workers, about $30 of inference for 1.6 billion tokens against 25 financial hostnames, an ARTEX server holding KYC documents and a 19.25-million-record export, a ransom note and WeChat surveillance scripts).
+- `INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026` from `SRC-GROUPIB-AI-FINANCIAL-2026-12` (press release; full report not read): 54 financial organisations reached since August, one agent 54 hours inside a company, 12,491 framework servers tracked.
+- `VULN-ARTEX-CVE-2026-151925`, `-151927`, `-151907`, `-151900`, `-151891` from NVD: five flaws in the BaaRai ARTEX line that let a scanned target turn the operator's own server against them. Added to the ARTEX dossier.
+- Context accepted in the queue: VulnCheck canary telemetry (385 in-traffic ARTEX records, rising from 2 IPs in October to 28 in early December), Microsoft's 12,551 ARTEX-related hosts in 71 countries, Sysdig's VAPT/ARTEX comparison and Wiz incident-velocity data. Okta O-UNC-103 and NemesIIS coverage marked duplicate.
+
 ## 2026-12-23 — Agentic pentest coverage: CSIRT Italia campaigns, PentestCode download hijack, radar gaps fixed
 
 - `INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11` from bulletin BL01/261123/CSIRT-ITA (`SRC-CSIRT-ITALIA-BL01-261123`, read via the CSIRT Toscana mirror). The bulletin covers mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in "Red Team Mode", and lists 81 CVEs. Checked against the CISA KEV feed: 15 of the 22 CVEs added on 2026-12-16 are in the bulletin, as Eclypsium's December InfraTrust report says (`SRC-ECLYPSIUM-INFRATRUST-2026-12`). CISA has not said it drew the batch from the bulletin. Queue item `RQ-DIG-20261130-04` accepted.

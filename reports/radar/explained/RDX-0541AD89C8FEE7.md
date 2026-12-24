@@ -14,7 +14,7 @@ Fonte: <https://unit42.paloaltonetworks.com/neurips-conference-ai-security-resea
 | Status de evidência | reported |
 | Confiança automática | low |
 | Técnicas (automático) | LLMI-T008 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 
