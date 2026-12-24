@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-24 — AOF quadrant: reporting breadth against confirmed hosts, checked against an outside chart and OpenAttacks
+
+- New generated view (`scripts/build_aof_quadrant.py`, exposure tab, `docs/pt-BR/QUADRANTE-AOF.md`): the 20 offensive frameworks with the widest public reporting among the 34 the exposure tracker follows. Reporting breadth is the number of distinct domains of the sources tied to each framework in this repository; hosts are the tracker's confirmed counts. Nothing is typed by hand.
+- `SRC-OPENATTACKS-CATALOG`: the OpenAttacks catalog (MagicSword, Apache-2.0; 390 entries at commit a1cb501), added as an aggregator source and used to cross-check reporting breadth (Spearman +0.90 on domains, 14 frameworks in common).
+- An independent quadrant chart dated 2026-12-22 (Admiralty C3; author not cited) is kept in `data/aof-quadrant-validation.json` as an outside view, not evidence: 15 of 20 frameworks in common, Spearman +0.96 on domains and +1.00 on hosts. Its derivative host counts (AntiFox 955, Pojun 195, ScopeWeaver 51) are lower than the tracker's clusters.
+- Queue: the LOLAOF catalog the chart cites was not found publicly (`RQ-AOF-20261224-05`, candidate, not read).
+
 ## 2026-12-24 — Forensic artefacts of 16 offensive agent frameworks (artefacts.sh), DIVD forensic report, ARTEX lab run
 
 - `SRC-ARTEFACTS-SH-AOF-2026-12`: the artefacts.sh DFIR knowledge base (4,826 records; Agentic Offensive Frameworks family of 43). Its records on what each framework leaves on the machine that runs it (databases, transcripts, run folders, C2 stores, key files) and on targets (persistence names, web shells, intent-numbered files) were translated, condensed and added to 16 tool dossiers with `where: host do operador` or `host`. Adapted from artefacts.sh under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); text shortened and translated to Portuguese, and second sources kept where the record cites an intrusion report.

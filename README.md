@@ -124,7 +124,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **165** | **208** | **285** | **28** | **1102** |
+| **92** | **165** | **208** | **285** | **28** | **1103** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1770,7 +1770,7 @@ Legacy single-letter grade (kept for compatibility):
 | Grade | Class | Sources |
 |---|---|---|
 | **A** | Primary or authoritative | 789 |
-| **B** | Strong secondary | 246 |
+| **B** | Strong secondary | 247 |
 | **C** | Reputable press | 49 |
 | **D** | Community | 17 |
 | **E** | Unsupported | 1 |
@@ -1782,7 +1782,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | **A** | System of record or first-party disclosure | 399 |
 | **B** | Established primary research or government | 471 |
 | **C** | Secondary or commercial-interest | 119 |
-| **D** | Self-published, community or aggregator | 112 |
+| **D** | Self-published, community or aggregator | 113 |
 | **E** | Unreliable | 1 |
 | **F** | Cannot be judged | 0 |
 
@@ -1793,7 +1793,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | **3** | Possibly true (relayed) | 169 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 28 |
+| **6** | Cannot be judged | 29 |
 
 <!-- gen:source-grades:end -->
 
