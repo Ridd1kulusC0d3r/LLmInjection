@@ -83,6 +83,8 @@ const LAZY={
   expb:["exposure-brief.json",d=>{SP.expb=d}],
   js_exp:["exposure.js",()=>{}],
   js_tools:["tools-page.js",()=>{}],
+  labs:["third-party.json",d=>{SP.labs=d}],
+  js_labs:["labs.js",()=>{}],
   js_src:["sources-panel.js",()=>{}],
   srcpanel:["sources-panel.json",d=>{state.srcPanel=d}],
   unv:["unverified-sources.json",d=>{state.unv=d}],
@@ -206,7 +208,7 @@ const stat=(v,k)=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`;
 /* eleven top-level tabs; a tab with several pages shows them in the sub-navigation. Every page keeps its own id, so old
    links such as #tab=trends or #tab=coverage still open the right page inside its group. */
 /* seven top-level groups; every older #tab= value is still a page and lands in its group */
-const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","iw","assumptions","gaps","victims","graph","compare"],ecosystem:["ecosystem","sources","quality","method","glossary","releases","languages"]};
+const TAB_GROUPS={news:["news","whatsnew","radar","timeline"],hub:["dossiers","labs","hub","exposure","landscape","trends","countries","latam"],ttps:["ttps","matrix","threatmodel"],hunting:["hunting","detection","coverage","integrations"],reports:["reports","pirs","ach","diamond","predictions","iw","assumptions","gaps","victims","graph","compare"],ecosystem:["ecosystem","sources","quality","method","glossary","releases","languages"]};
 const GROUP_LABEL={overview:"tab.overview",news:"tab.news",hub:"grp.threats",ttps:"grp.techniques",hunting:"grp.defend",reports:"grp.analysis",ecosystem:"tabgrp.reference"};
 /* phone: the tab row becomes a menu, so nothing scrolls sideways */
 function renderNavMenu(){
@@ -275,7 +277,7 @@ function applyHash(){
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],timeline:["js_tl"],detection:["reports","dm","js_dm"],trends:["reports"],
-  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp","expb","js_tools"],sources:["srcpanel","js_src"],news:["news"],languages:["translations"],
+  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp","expb","js_tools"],labs:["labs","js_labs"],sources:["srcpanel","js_src"],news:["news"],languages:["translations"],
   radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx","attrib","js_ent"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"],
   iw:["cti","js_ctic","js_iw"],assumptions:["cti","js_ctic","js_ka"],gaps:["cti","js_ctic","js_cg"],victims:["cti","vic","js_ctic","js_vic"]};
 VIEW_NEEDS.trends.push("trends"); // QA C-02: event-date series from trends.json (kept off the line above for merge safety)
@@ -283,7 +285,7 @@ const VIEW_RENDER={overview:()=>{renderDashboard();renderActors();renderDomains(
   graph:()=>{renderGraph();renderPick()},coverage:()=>renderCoverage(),timeline:()=>renderTimeline(),sources:()=>renderSources(),languages:()=>renderLanguages(),
   ecosystem:()=>renderEcosystem(),hub:()=>renderHub(),matrix:()=>renderMatrix(),reports:()=>renderReports(),trends:()=>renderTrends(),ttps:()=>renderTTPs(),
   hunting:()=>renderHunting(),detection:()=>{renderDetection();if(typeof renderDetMatrix==="function")renderDetMatrix()},exposure:()=>renderExposure(),threatmodel:()=>renderThreatModel(),latam:()=>renderLatam(),
-  news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
+  news:()=>renderNews(),integrations:()=>renderIntegrations(),dossiers:()=>renderDossiers(),labs:()=>renderLabs(),radar:()=>renderRadar(),pirs:()=>renderPirs(),ach:()=>renderAch(),
   diamond:()=>renderDiamonds(),countries:()=>renderCountries(),method:()=>renderMethod(),releases:()=>renderReleases(),
   entity:()=>renderEntity(state.entity),compare:()=>renderCompare(),quality:()=>renderQuality(),glossary:()=>renderGlossary(),predictions:()=>renderPredictions(),
   iw:()=>renderIw(),assumptions:()=>renderKa(),gaps:()=>renderGaps(),victims:()=>renderVictims()};

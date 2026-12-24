@@ -4309,5 +4309,125 @@
       "license": "MIT",
       "last_commit": "2026-10-30"
     }
+  },
+  {
+    "id": "ECO-166",
+    "type": "ecosystem",
+    "name": "AdStrike",
+    "owner": "capture0x",
+    "url": "https://github.com/capture0x/AdStrike",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Terminal Active Directory attack framework (v5.0, Python, Kali/Parrot) that wraps common AD tooling (Impacket, NetExec, Certipy, Kerbrute, BloodHound, Rubeus and similar) across nine kill-chain phase groups, with a shared session that keeps targets, credentials and Kerberos state. Ships an MCP server exposing 53 tools (52 attack modules plus an engagement setter), so an existing MCP host and its model drive the whole engagement without a separate API key; an optional built-in agent plans or orchestrates. Marked beta/research build by the project. The README badge says GPLv3 while the LICENSE file is MIT. Relevance here: an MCP host becomes the operator of AD tradecraft, which moves detection to the MCP host and the wrapped tools, not to a dedicated agent console.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from README and LICENSE (git clone --depth 1 --no-checkout, files read with git show); lead from a user-supplied list of open-source AI pentest tools, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "git clone --depth 1 --no-checkout; README and LICENSE read with git show",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "MIT",
+      "last_commit": "2026-10-17"
+    },
+    "agentic_offensive": true
+  },
+  {
+    "id": "ECO-167",
+    "type": "ecosystem",
+    "name": "Rogue",
+    "owner": "faizann24",
+    "url": "https://github.com/faizann24/rogue",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "LLM-driven web vulnerability scanner (Python, Playwright): the model reads application context, writes test plans and payloads per page, iterates and tries to verify each finding before reporting; optional subdomain enumeration, recursive URL expansion and a built-in traffic-capturing proxy. Needs a hosted-model API key. Self-described very early release; last commit mid-2025.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from README and LICENSE (git clone --depth 1 --no-checkout, files read with git show); lead from a user-supplied list of open-source AI pentest tools, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "git clone --depth 1 --no-checkout; README and LICENSE read with git show",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "GPL-3.0",
+      "last_commit": "2025-06-18"
+    },
+    "agentic_offensive": true
+  },
+  {
+    "id": "ECO-168",
+    "type": "ecosystem",
+    "name": "Vibe Pentest",
+    "owner": "ok-helloworld",
+    "url": "https://github.com/ok-helloworld/vibe-pentest",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Chinese-language black-box web pentest skill for a general coding-agent host (v1.0.32): the host spawns parallel sub-agents by role (injection, known-CVE PoC by fingerprint, API/BOLA, authentication, file handling, business logic such as price tampering and race conditions, misc headers) and follows a fixed phase plan from fingerprinting and crawling to report. The README states built-in professional-conduct rules (stop once evidence is obtained, minimal impact) and asks the user to declare authorisation in the prompt; those are instructions to the model, not enforced controls. Relevance here: agentic testing packaged as a skill for an existing agent, not as a standalone console.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from README and LICENSE (git clone --depth 1 --no-checkout, files read with git show); lead from a user-supplied list of open-source AI pentest tools, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "git clone --depth 1 --no-checkout; README and LICENSE read with git show",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "AGPL-3.0",
+      "last_commit": "2026-09-21"
+    },
+    "agentic_offensive": true
+  },
+  {
+    "id": "ECO-169",
+    "type": "ecosystem",
+    "name": "Halberd",
+    "owner": "vectra-ai-research",
+    "url": "https://github.com/vectra-ai-research/Halberd",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Multi-cloud attack emulation tool from a security vendor's research team: web interface (default port 8050, Docker image published) with 120+ attack techniques for Azure, AWS, GCP, Entra ID and M365 mapped to MITRE ATT&CK and Azure Threat Research Matrix, playbooks, scheduling and reports, plus an LLM attack agent that proposes and runs attack paths. Built for defensive validation; the same console run against a tenant without authorisation is an attack tool.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from README and LICENSE (git clone --depth 1 --no-checkout, files read with git show); lead from a user-supplied list of open-source AI pentest tools, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "git clone --depth 1 --no-checkout; README and LICENSE read with git show",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "GPL-3.0",
+      "last_commit": "2026-04-08"
+    },
+    "agentic_offensive": true
+  },
+  {
+    "id": "ECO-170",
+    "type": "ecosystem",
+    "name": "TARS (Threat Assessment & Response System)",
+    "owner": "osgil-defense",
+    "url": "https://github.com/osgil-defense/tars",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Early agent project that drives existing scanners (Nettacker, RustScan, ZAP, nmap) from LLM agents in a Docker-run browser interface, with a stated roadmap toward automated patching and real-time countermeasures. Suggests OWASP Juice Shop as a test target. Last commit January 2025; maturity low.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-23 from README and LICENSE (git clone --depth 1 --no-checkout, files read with git show); lead from a user-supplied list of open-source AI pentest tools, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-23",
+    "verification": {
+      "method": "git clone --depth 1 --no-checkout; README and LICENSE read with git show",
+      "checked": "2026-12-23",
+      "reachable": true,
+      "license": "MIT",
+      "last_commit": "2025-01-17"
+    },
+    "agentic_offensive": true
   }
 ]
