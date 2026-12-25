@@ -1,59 +1,60 @@
 # Agentes ofensivos de IA expostos na Internet (offensive.agency)
 
-> Gerado por `scripts/offensive_agency_sync.py` a partir do [offensive.agency](https://offensive.agency) (dados da ONYPHE). Dia de referência **2026-12-22**, janela ativa desde 2026-12-16. Atualizado todo dia pelo workflow `exposure-daily.yml`.
+> Gerado por `scripts/offensive_agency_sync.py` a partir do [offensive.agency](https://offensive.agency) (dados da ONYPHE). Dia de referência **2026-12-24**, janela ativa desde 2026-12-18. Atualizado todo dia pelo workflow `exposure-daily.yml`.
 
 ## Resumo
 
-- **7.541 IPs ativos** (vistos nos últimos 7 dias), 22.694 no histórico do rastreador; 3.403 novos na janela.
-- **601 IPs rodam mais de um agente**; **38 também hospedam um C2**.
-- Rede: hosting 6.976, cloud 382, cdn 183. 2.556 domínios, 145 atrás de CDN.
-- Brasil e América Latina: **39 IPs** (BR 32, MX 3, PA 2, AR 1, CL 1).
+- **7.307 IPs ativos** (vistos nos últimos 7 dias), 23.820 no histórico do rastreador; 3.030 novos na janela.
+- **581 IPs rodam mais de um agente**; **42 também hospedam um C2**.
+- Rede: hosting 6.738, cloud 361, cdn 208. 1.039 domínios, 180 atrás de CDN.
+- Brasil e América Latina: **36 IPs** (BR 29, MX 4, PA 1, AR 1, CL 1).
 
 ## Por agente
 
 | Agente | Registro no grafo | Ativos | Confirmados | Novos | Histórico | Porta mais vista |
 |---|---|--:|--:|--:|--:|--:|
-| [ARTEX](https://offensive.agency/agent/artex) | `TOOL-ARTEX` | 5.910 | 5.040 | 2.989 | 17.343 | 8787 |
-| [CyberStrikeAI](https://offensive.agency/agent/cyberstrikeai) | `TOOL-CYBERSTRIKEAI` | 776 | 714 | 256 | 2.661 | 8080 |
-| [HexStrike AI](https://offensive.agency/agent/hexstrike) | `TOOL-HEXSTRIKE-AI` | 533 | 0 | 132 | 941 | 8080 |
-| [Viper](https://offensive.agency/agent/viper) | `TOOL-VIPER` | 298 | 19 | 1 | 355 | 8080 |
-| [Hermes Agent](https://offensive.agency/agent/hermes-agent) | `TOOL-HERMES-AGENT` | 202 | 0 | 33 | 905 | 9119 |
-| [PentAGI](https://offensive.agency/agent/pentagi) | `TOOL-PENTAGI` | 191 | 178 | 36 | 1.189 | 8443 |
-| [Cairn](https://offensive.agency/agent/cairn) | `TOOL-CAIRN` | 65 | 62 | 28 | 174 | 8000 |
-| [DeepAudit](https://offensive.agency/agent/deepaudit) | `TOOL-DEEPAUDIT` | 48 | 44 | 3 | 105 | 3000 |
-| [VulnClaw](https://offensive.agency/agent/vulnclaw) | `TOOL-VULNCLAW` | 43 | 0 | 2 | 43 | 9977 |
-| [RedAmon](https://offensive.agency/agent/redamon) | `TOOL-REDAMON` | 31 | 26 | 11 | 123 | 3000 |
-| [AutoCVE](https://offensive.agency/agent/autocve) | `TOOL-AUTOCVE` | 30 | 30 | 0 | 258 | 3000 |
-| [Strix](https://offensive.agency/agent/strix) | `TOOL-STRIX` | 17 | 15 | 5 | 63 | 8080 |
-| [StrikeAgent AtkBrain-Flash](https://offensive.agency/agent/strikeagent-atkbrain) | `TOOL-STRIKEAGENT-ATKBRAIN` | 16 | 16 | 1 | 39 | 2334 |
-| [CyberStrike](https://offensive.agency/agent/cyberstrike) | `TOOL-CYBERSTRIKE` | 12 | 8 | 3 | 45 | 4096 |
-| [Xalgorix](https://offensive.agency/agent/xalgorix) | `TOOL-XALGORIX` | 11 | 7 | 1 | 41 | 443 |
-| [Decepticon](https://offensive.agency/agent/decepticon) | `TOOL-DECEPTICON` | 7 | 6 | 4 | 11 | 3000 |
+| [ARTEX](https://offensive.agency/agent/artex) | `TOOL-ARTEX` | 5.473 | 4.658 | 2.469 | 18.237 | 443 |
+| [CyberStrikeAI](https://offensive.agency/agent/cyberstrikeai) | `TOOL-CYBERSTRIKEAI` | 860 | 804 | 358 | 2.827 | 8080 |
+| [HexStrike AI](https://offensive.agency/agent/hexstrike) | `TOOL-HEXSTRIKE-AI` | 536 | 0 | 160 | 991 | 8080 |
+| [Viper](https://offensive.agency/agent/viper) | `TOOL-VIPER` | 299 | 20 | 1 | 356 | 8080 |
+| [Hermes Agent](https://offensive.agency/agent/hermes-agent) | `TOOL-HERMES-AGENT` | 209 | 0 | 43 | 924 | 9119 |
+| [PentAGI](https://offensive.agency/agent/pentagi) | `TOOL-PENTAGI` | 179 | 166 | 35 | 1.203 | 8443 |
+| [AutoCVE](https://offensive.agency/agent/autocve) | `TOOL-AUTOCVE` | 102 | 102 | 0 | 258 | 3000 |
+| [RedAmon](https://offensive.agency/agent/redamon) | `TOOL-REDAMON` | 59 | 54 | 37 | 151 | 3000 |
+| [Cairn](https://offensive.agency/agent/cairn) | `TOOL-CAIRN` | 58 | 56 | 22 | 176 | 8000 |
+| [DeepAudit](https://offensive.agency/agent/deepaudit) | `TOOL-DEEPAUDIT` | 45 | 41 | 3 | 106 | 3000 |
+| [VulnClaw](https://offensive.agency/agent/vulnclaw) | `TOOL-VULNCLAW` | 41 | 0 | 1 | 43 | 9977 |
+| [CyberStrike](https://offensive.agency/agent/cyberstrike) | `TOOL-CYBERSTRIKE` | 18 | 10 | 3 | 48 | 4096 |
+| [StrikeAgent AtkBrain-Flash](https://offensive.agency/agent/strikeagent-atkbrain) | `TOOL-STRIKEAGENT-ATKBRAIN` | 15 | 15 | 0 | 39 | 2334 |
+| [Strix](https://offensive.agency/agent/strix) | `TOOL-STRIX` | 15 | 13 | 5 | 64 | 8080 |
+| [Xalgorix](https://offensive.agency/agent/xalgorix) | `TOOL-XALGORIX` | 10 | 7 | 1 | 41 | 443 |
+| [Decepticon](https://offensive.agency/agent/decepticon) | `TOOL-DECEPTICON` | 9 | 7 | 6 | 13 | 3000 |
+| [OpenHack](https://offensive.agency/agent/openhack) | `TOOL-OPENHACK` | 6 | 0 | 5 | 6 | 6969 |
 | [AIDA](https://offensive.agency/agent/aida) | `TOOL-AIDA` | 5 | 5 | 0 | 12 | 31337 |
-| [BugTraceAI](https://offensive.agency/agent/bugtraceai) | `TOOL-BUGTRACEAI` | 5 | 4 | 2 | 11 | 8000 |
+| [ARTEX-CC](https://offensive.agency/agent/artex-cc) | `TOOL-ARTEX-CC` | 4 | 2 | 2 | 5 | 9400 |
+| [BugTraceAI](https://offensive.agency/agent/bugtraceai) | `TOOL-BUGTRACEAI` | 4 | 4 | 0 | 11 | 8000 |
 | [Pentest-Swarm-AI](https://offensive.agency/agent/pentestswarm) | `TOOL-PENTESTSWARM` | 4 | 0 | 1 | 5 | 443 |
 | [Z3r0](https://offensive.agency/agent/z3r0) | `TOOL-Z3R0` | 4 | 4 | 0 | 7 | 8000 |
-| [ARTEX-CC](https://offensive.agency/agent/artex-cc) | `TOOL-ARTEX-CC` | 3 | 1 | 2 | 5 | 9400 |
-| [Chufeng Agent Core](https://offensive.agency/agent/chufeng-agent-core) | `TOOL-CHUFENG-AGENT-CORE` | 3 | 3 | 0 | 4 | 8080 |
-| [OpenHack](https://offensive.agency/agent/openhack) | `TOOL-OPENHACK` | 3 | 0 | 2 | 3 | 443 |
+| [NeuroSploit](https://offensive.agency/agent/neurosploit) | `TOOL-NEUROSPLOIT` | 3 | 1 | 2 | 5 | 80 |
 | [Vulnerator AI](https://offensive.agency/agent/vulnerator-ai) | `TOOL-VULNERATOR-AI` | 3 | 2 | 1 | 113 | 9100 |
+| [Chufeng Agent Core](https://offensive.agency/agent/chufeng-agent-core) | `TOOL-CHUFENG-AGENT-CORE` | 2 | 2 | 0 | 4 | 8765 |
 | [Muteki](https://offensive.agency/agent/muteki) | `TOOL-MUTEKI` | 2 | 2 | 1 | 7 | 3001 |
 | [REDCELL](https://offensive.agency/agent/redcell) | `TOOL-REDCELL` | 2 | 2 | 0 | 5 | 80 |
 | [AIRecon](https://offensive.agency/agent/airecon) | `TOOL-AIRECON` | 1 | 0 | 0 | 2 | 8080 |
 | [AiScan-N](https://offensive.agency/agent/aiscan-n) | `TOOL-AISCAN-N` | 1 | 0 | 0 | 2 | 20000 |
 | [Heimdall](https://offensive.agency/agent/heimdall) | `TOOL-HEIMDALL` | 1 | 1 | 1 | 2 | 443 |
 | [LuaN1aoAgent](https://offensive.agency/agent/luan1aoagent) | `TOOL-LUAN1AOAGENT` | 1 | 0 | 0 | 3 | 8787 |
-| [NeuroSploit](https://offensive.agency/agent/neurosploit) | `TOOL-NEUROSPLOIT` | 1 | 1 | 1 | 4 | 443 |
 | [NyxStrike](https://offensive.agency/agent/nyxstrike) | `TOOL-NYXSTRIKE` | 1 | 0 | 0 | 1 | 80 |
 | [open-kritt](https://offensive.agency/agent/open-kritt) | `TOOL-OPEN-KRITT` | 1 | 0 | 0 | 4 | 443 |
-| [sapper-v2](https://offensive.agency/agent/sapper-v2) | `TOOL-SAPPER-V2` | 1 | 0 | 0 | 5 | 2333 |
 | [T3MP3ST](https://offensive.agency/agent/t3mp3st) | `TOOL-T3MP3ST` | 1 | 0 | 0 | 6 | 3333 |
 | [WormXGPT](https://offensive.agency/agent/wormxgpt) | `TOOL-WORMXGPT` | 1 | 1 | 0 | 4 | 3005 |
 | [AgenticPentest](https://offensive.agency/agent/agenticpentest) | `TOOL-AGENTICPENTEST` | 0 | 0 | 0 | 3 |  |
+| [Anonymous V2](https://offensive.agency/agent/anonymousv2) | `TOOL-ANONYMOUSV2` | 0 | 0 | 0 | 0 |  |
 | [Bug Bounty Platform](https://offensive.agency/agent/bug-bounty-platform) | `TOOL-BUG-BOUNTY-PLATFORM` | 0 | 0 | 0 | 1 |  |
 | [Jiutouniao](https://offensive.agency/agent/jiutouniao) | `TOOL-JIUTOUNIAO` | 0 | 0 | 0 | 0 |  |
 | [Ocellus](https://offensive.agency/agent/ocellus) | `TOOL-OCELLUS` | 0 | 0 | 0 | 0 |  |
 | [PentestCode](https://offensive.agency/agent/pentestcode) | `TOOL-PENTESTCODE` | 0 | 0 | 0 | 0 |  |
+| [sapper-v2](https://offensive.agency/agent/sapper-v2) | `TOOL-SAPPER-V2` | 0 | 0 | 0 | 5 |  |
 
 ## Como cada agente é reconhecido (consultas ONYPHE publicadas pelo rastreador)
 
@@ -113,6 +114,14 @@ Servem para caçar o console no seu próprio perímetro ou numa varredura autori
   - `favicon.data.md5:c7bf380529c43568d4bcad5e52c90c32`
   - `favicon.data.md5:d2fbb03231198e21b2e866363272a3d4`
   - `favicon.data.md5:bcfaddafe9133ff84ed893bb71d385a9`
+- **AutoCVE** · projeto: <https://github.com/larlarua/AutoCVE>
+  - `html.title.text:"AutoCVE"`
+  - `favicon.data.md5:f20edcc49f7b035d4ff0b7dd62d67eae`
+- **RedAmon** · projeto: <https://github.com/samugit83/redamon>
+  - `html.title.raw:"RedAmon"`
+  - `favicon.data.md5:620b55364a1b370943ceeab58e1f49a3`
+  - `favicon.data.md5:dca9c654ddce6aa63d1187c509a89345`
+  - `app.data.text:"Security reconnaissance and vulnerability assessment dashboard"`
 - **Cairn** · projeto: <https://github.com/oritera/Cairn>
   - `favicon.data.md5:46f7bbdd5796a334ba2f6999f0c6798a`
   - `app.data.text:"reasonBeaconPulse"`
@@ -128,27 +137,19 @@ Servem para caçar o console no seu próprio perímetro ou numa varredura autori
   - `favicon.data.md5:c0e1513d2d79dda98209cde3885b5f47`
 - **VulnClaw** · projeto: <https://github.com/Netw0rkNoob/VulnClaw>
   - `html.title.raw:"VulnClaw Web UI"`
-- **RedAmon** · projeto: <https://github.com/samugit83/redamon>
-  - `html.title.raw:"RedAmon"`
-  - `favicon.data.md5:620b55364a1b370943ceeab58e1f49a3`
-  - `favicon.data.md5:dca9c654ddce6aa63d1187c509a89345`
-  - `app.data.text:"Security reconnaissance and vulnerability assessment dashboard"`
-- **AutoCVE** · projeto: <https://github.com/larlarua/AutoCVE>
-  - `html.title.text:"AutoCVE"`
-  - `favicon.data.md5:f20edcc49f7b035d4ff0b7dd62d67eae`
-- **Strix** · projeto: <https://github.com/usestrix/strix>
-  - `html.title.raw:"Strix Results"`
-  - `favicon.data.md5:c25fd702de374ec0f0c95d737f50c277`
-  - `app.data.text:"StrixViewer"`
-- **StrikeAgent AtkBrain-Flash** · projeto: <https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash>
-  - `favicon.data.md5:e013d6a12f6a25ee1a41e100676ff393`
-  - `html.title.raw:"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台"`
 - **CyberStrike** · projeto: <https://github.com/CyberStrikeus/cyberstrike>
   - `html.title.raw:"CyberStrike"`
   - `favicon.data.md5:dd4b4494c75b328270a4e63e592c400b`
   - `app.data.text:"x-cyberstrike-directory"`
   - `app.data.text:"cyberstrike-capture"`
   - `app.data.text:"Autonomous offensive security agent"`
+- **StrikeAgent AtkBrain-Flash** · projeto: <https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash>
+  - `favicon.data.md5:e013d6a12f6a25ee1a41e100676ff393`
+  - `html.title.raw:"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台"`
+- **Strix** · projeto: <https://github.com/usestrix/strix>
+  - `html.title.raw:"Strix Results"`
+  - `favicon.data.md5:c25fd702de374ec0f0c95d737f50c277`
+  - `app.data.text:"StrixViewer"`
 - **Xalgorix** · projeto: <https://github.com/xalgorix/xalgorix>
   - `html.title.text:"Xalgorix"`
   - `favicon.data.md5:7ce3d0eeae5c13ad1cf02ed0062c99b9`
@@ -161,11 +162,19 @@ Servem para caçar o console no seu próprio perímetro ou numa varredura autori
   - `html.title.text:"Decepticon"`
   - `html.title.text:"Autonomous Red Team Platform"`
   - `favicon.data.md5:0d9eb87ab032844a4bed864085981964`
+- **OpenHack** · projeto: <https://github.com/openhackai/OpenHack>
+  - `html.title.raw:"OpenHack · Local"`
 - **AIDA** · projeto: <https://github.com/Vasco0x4/AIDA>
   - `html.title.text:"AIDA - AI-Driven Security Assessment"`
   - `favicon.data.md5:d4be6f9e5330cbc5606bd101256e94fa`
   - `app.data.text:"AIDA API"`
   - `app.data.text:"tagline"`
+- **ARTEX-CC** · projeto: <https://github.com/SREsAreHumanToo/ARTEX-CC>
+  - `html.title.text:"ARTEX-CC"`
+  - `favicon.data.md5:eddd4f1af798717d69460adc5084a8f9`
+  - `favicon.data.md5:317c4c1d070cd9aa15ff7723fb7631eb`
+  - `cert.issuer.cn:"artex CA"`
+  - `cert.subject.cn:"artex CA"`
 - **BugTraceAI** · projeto: <https://github.com/BugTraceAI/BugTraceAI>
   - `app.data.text:"BugTraceAI API"`
   - `html.title.raw:"BugTraceAI"`
@@ -175,21 +184,16 @@ Servem para caçar o console no seu próprio perímetro ou numa varredura autori
 - **Z3r0** · projeto: <https://github.com/yv1ing/Z3r0>
   - `html.title.text:"Z3r0 Console"`
   - `favicon.data.md5:0f2b5d1d65422072b373cbc3e720dd80`
-- **ARTEX-CC** · projeto: <https://github.com/SREsAreHumanToo/ARTEX-CC>
-  - `html.title.text:"ARTEX-CC"`
-  - `favicon.data.md5:eddd4f1af798717d69460adc5084a8f9`
-  - `favicon.data.md5:317c4c1d070cd9aa15ff7723fb7631eb`
-  - `cert.issuer.cn:"artex CA"`
-  - `cert.subject.cn:"artex CA"`
-- **Chufeng Agent Core**
-  - `html.title.raw:"登录 · 楚锋 Agent Core"`
-  - `html.title.raw:"登录 · SecForge Agent Core"`
-  - `favicon.data.md5:e950708bd28c548ca2ed251cb9780175`
-- **OpenHack** · projeto: <https://github.com/openhackai/OpenHack>
-  - `html.title.raw:"OpenHack · Local"`
+- **NeuroSploit** · projeto: <https://github.com/JoasASantos/NeuroSploit>
+  - `html.title.text:"NeuroSploit"`
+  - `favicon.data.md5:f8fb482e183c10bb03aaf940dde7b18c`
 - **Vulnerator AI** · projeto: <https://github.com/irraz/vulnerator-ai>
   - `html.title.text:"Vulnerator Console"`
   - `favicon.data.md5:f27e45fa2a7d35d46111f1ca15f27c43`
+- **Chufeng Agent Core** · projeto: <https://github.com/RansomLook/OffensiveAgency>
+  - `html.title.raw:"登录 · 楚锋 Agent Core"`
+  - `html.title.raw:"登录 · SecForge Agent Core"`
+  - `favicon.data.md5:e950708bd28c548ca2ed251cb9780175`
 - **Muteki** · projeto: <https://github.com/FishCodeTech/muteki>
   - `html.title.raw:"Project Muteki — Command Deck"`
   - `html.title.raw:"Muteki — Agent 安全工作台"`
@@ -213,17 +217,11 @@ Servem para caçar o console no seu próprio perímetro ou numa varredura autori
   - `html.title.text:"AI自动化渗透测试智能体"`
   - `app.data.text:"引入 dagre 用于计算 DAG 布局"`
   - `favicon.data.md5:eeb493c80431bc69045d54efbbc43024`
-- **NeuroSploit** · projeto: <https://github.com/JoasASantos/NeuroSploit>
-  - `html.title.text:"NeuroSploit"`
-  - `favicon.data.md5:f8fb482e183c10bb03aaf940dde7b18c`
 - **NyxStrike** · projeto: <https://github.com/CommonHuman-Lab/nyxstrike>
   - `html.title.text:"NyxStrike"`
 - **open-kritt** · projeto: <https://github.com/Kritt-ai/open-kritt>
   - `favicon.data.md5:2df232e29387b904996ae39123f79362`
   - `html.title.text:"kritt"`
-- **sapper-v2** · projeto: <https://github.com/N1nEmAn/sapper-v2>
-  - `html.title.text:"sapper"`
-  - `html.title.text:"engagement graph"`
 - **T3MP3ST** · projeto: <https://github.com/elder-plinius/T3MP3ST>
   - `html.title.text:"T3MP3ST"`
   - `html.title.text:"Dashboard"`
@@ -233,6 +231,11 @@ Servem para caçar o console no seu próprio perímetro ou numa varredura autori
   - `favicon.data.md5:5be0a3173f6fc54a7862dda9fe1d223f`
 - **AgenticPentest** · projeto: <https://github.com/AaronCaiii/AgenticPentest>
   - `html.title.raw:"AgenticPentest · 团队作战工作台"`
+- **Anonymous V2** · projeto: <https://github.com/OneNessQBAI/AnonymousV2>
+  - `html.title.text:"Anonymous V2"`
+  - `favicon.data.md5:d991378b5ab394329e73e8f4b1fc55d0`
+  - `html.title.text:"Anonymous V1.5"`
+  - `favicon.data.md5:617355fed52830c681b7b751c8873eac`
 - **Bug Bounty Platform** · projeto: <https://github.com/AlexHash847/bug-bounty-platform>
   - `favicon.data.md5:a1be3bcdd4d7ac8b7a264ce6403f18ec`
   - `html.title.raw:"Sign in · Bug Bounty Platform"`
@@ -246,72 +249,77 @@ Servem para caçar o console no seu próprio perímetro ou numa varredura autori
   - `app.data.text:"Basic realm=\"`
 - **PentestCode** · projeto: <https://github.com/s0ld13rr/pentestcode>
   - `html.title.raw:"PentestCode"`
+- **sapper-v2** · projeto: <https://github.com/N1nEmAn/sapper-v2>
+  - `html.title.text:"sapper"`
+  - `html.title.text:"engagement graph"`
 
 ## C2 no mesmo IP
 
 | Framework | IPs |
 |---|--:|
-| Vshell | 19 |
-| Sliver | 8 |
-| Cobalt Strike | 5 |
+| Vshell | 18 |
+| Sliver | 9 |
+| Cobalt Strike | 6 |
 | AdaptixC2 | 3 |
+| Mythic | 2 |
 | Supershell | 1 |
-| Hak5 Cloud | 1 |
 | Havoc | 1 |
-| Mythic | 1 |
+| Metasploit | 1 |
+| Hak5 Cloud | 1 |
+| Meterpreter | 1 |
 
 ## Agentes no mesmo IP
 
 | Par | IPs |
 |---|--:|
-| CyberStrikeAI + HexStrike AI | 472 |
-| ARTEX + CyberStrikeAI | 115 |
-| ARTEX + HexStrike AI | 72 |
-| ARTEX + PentAGI | 28 |
-| ARTEX + Cairn | 11 |
-| CyberStrike + CyberStrikeAI | 10 |
-| ARTEX + Strix | 8 |
-| ARTEX + DeepAudit | 7 |
-| Cairn + CyberStrikeAI | 5 |
+| CyberStrikeAI + HexStrike AI | 460 |
+| ARTEX + CyberStrikeAI | 108 |
+| ARTEX + HexStrike AI | 69 |
+| ARTEX + PentAGI | 20 |
+| CyberStrike + CyberStrikeAI | 14 |
+| ARTEX + Strix | 9 |
+| ARTEX + Cairn | 8 |
+| ARTEX + CyberStrike | 6 |
 | ARTEX + StrikeAgent AtkBrain-Flash | 5 |
+| ARTEX + DeepAudit | 5 |
 
 ## Clusters (detalhe de build compartilhado, não atribuição)
 
 | Cluster | Hosts | Registro |
 |---|--:|---|
-| [antifox](https://offensive.agency/cluster/antifox) | 3143 | `TOOL-ANTIFOX` |
-| [artex-ruoji6-basic](https://offensive.agency/cluster/artex-ruoji6-basic) | 1269 | `TOOL-ARTEX` |
+| [antifox](https://offensive.agency/cluster/antifox) | 3394 | `TOOL-ANTIFOX` |
+| [artex-ruoji6-basic](https://offensive.agency/cluster/artex-ruoji6-basic) | 1329 | `TOOL-ARTEX` |
 | [artifex](https://offensive.agency/cluster/artifex) | 5 | – |
-| [bob-research-labs](https://offensive.agency/cluster/bob-research-labs) | 192 | – |
+| [bob-research-labs](https://offensive.agency/cluster/bob-research-labs) | 205 | – |
 | [forang](https://offensive.agency/cluster/forang) | 6 | `TOOL-ARTEX` |
-| [pojun](https://offensive.agency/cluster/pojun) | 389 | `TOOL-ARTEX` |
-| [scopeweaver](https://offensive.agency/cluster/scopeweaver) | 303 | `TOOL-ARTEX` |
+| [pojun](https://offensive.agency/cluster/pojun) | 408 | `TOOL-ARTEX` |
+| [scopeweaver](https://offensive.agency/cluster/scopeweaver) | 305 | `TOOL-ARTEX` |
 | [yueluo](https://offensive.agency/cluster/yueluo) | 9 | `TOOL-ARTEX` |
 
 ## Países
 
 | País | IPs |
 |---|--:|
-| US | 1521 |
-| HK | 1516 |
-| CN | 1037 |
-| SG | 507 |
-| KR | 381 |
-| JP | 366 |
-| DE | 365 |
-| FR | 323 |
-| NL | 268 |
-| ID | 192 |
-| MY | 192 |
-| TH | 167 |
-| GB | 165 |
-| CA | 58 |
-| IN | 41 |
-| RS | 39 |
-| FI | 33 |
-| BR | 32 |
-| AU | 29 |
-| CH | 26 |
+| US | 1659 |
+| HK | 1504 |
+| CN | 1034 |
+| SG | 475 |
+| JP | 355 |
+| KR | 339 |
+| DE | 334 |
+| FR | 243 |
+| ID | 198 |
+| NL | 167 |
+| GB | 164 |
+| MY | 164 |
+| TH | 140 |
+| CA | 49 |
+| IN | 45 |
+| RS | 45 |
+| IT | 38 |
+| FI | 34 |
+| BR | 29 |
+| PL | 28 |
 
 ## Como usar na detecção
 
