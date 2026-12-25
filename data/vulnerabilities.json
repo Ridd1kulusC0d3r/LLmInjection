@@ -7600,5 +7600,135 @@
       "SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS"
     ],
     "ai_relation": "ai-software"
+  },
+  {
+    "id": "VULN-ARTEX-CVE-2026-151925",
+    "type": "vulnerability",
+    "name": "ARTEX planner agent can widen its own task scope to another client's assets",
+    "kind": "authorization-bypass",
+    "package": "github.com/baarai/artex (BaaRai fork)",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-151925",
+      "GHSA-53wc-rf5h-fgpx"
+    ],
+    "severity": "critical",
+    "affected": [
+      "< 0.7.1"
+    ],
+    "patched": [
+      "0.7.1"
+    ],
+    "published": "2026-12-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-863; NVD lists CVSS 3.1 9.8 and CVSS 4.0 9.3. Through add_task_scope the planner agent can insert company rows into its own task scope. A prompt injection from a scanned target can make it add another client, exposing that client's assets through list_assets and, with lesson injection on, its lessons across engagements. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-NVD-CVE-2026-151925"
+    ]
+  },
+  {
+    "id": "VULN-ARTEX-CVE-2026-151927",
+    "type": "vulnerability",
+    "name": "ARTEX runs the agent command executor as root in the server's namespace, exposing server secrets",
+    "kind": "privilege-misconfiguration",
+    "package": "github.com/baarai/artex (BaaRai fork)",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-151927",
+      "GHSA-prm8-vw2v-wjwh"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 0.7.1"
+    ],
+    "patched": [
+      "0.7.1"
+    ],
+    "published": "2026-12-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-250; CVSS 3.1 7.5, CVSS 4.0 8.7. The agent shell runs as root in the server's container and PID namespace. Shell code obtained by prompt injection can read the server process environment and key directory, recovering database credentials, LLM API keys and the JWT signing key used to forge console sessions. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-NVD-CVE-2026-151927"
+    ]
+  },
+  {
+    "id": "VULN-ARTEX-CVE-2026-151907",
+    "type": "vulnerability",
+    "name": "ARTEX dashboard renders attacker-supplied Markdown images, leaking operator session data",
+    "kind": "data-exfiltration",
+    "package": "github.com/baarai/artex (BaaRai fork)",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-151907",
+      "GHSA-p3h6-j5w2-883w"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 0.7.2"
+    ],
+    "patched": [
+      "0.7.2"
+    ],
+    "published": "2026-12-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-79; CVSS 3.1 7.5, CVSS 4.0 8.7. Finding reports, task reports and agent transcripts render untrusted Markdown without URL restrictions and the CSP lacks img-src. A target website can plant external image syntax, via prompt injection or captured evidence, so that an operator viewing the report leaks credentials or session context to an attacker domain. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-NVD-CVE-2026-151907"
+    ]
+  },
+  {
+    "id": "VULN-ARTEX-CVE-2026-151900",
+    "type": "vulnerability",
+    "name": "ARTEX target gate resolves agent-written host names before scope checks, enabling DNS exfiltration",
+    "kind": "sandbox-bypass",
+    "package": "github.com/baarai/artex (BaaRai fork)",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-151900",
+      "GHSA-xwfw-pfg9-9rrw"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 0.7.2"
+    ],
+    "patched": [
+      "0.7.2"
+    ],
+    "published": "2026-12-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-200; CVSS 3.1 6.8, CVSS 4.0 8.2; affects 0.6.0 up to 0.7.2. The panel target gate resolves every host name the agent writes before any scope, pin or approval check, so a prompt injection can make the agent encode workspace credentials and tokens into DNS queries to an attacker-controlled server. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-NVD-CVE-2026-151900"
+    ]
+  },
+  {
+    "id": "VULN-ARTEX-CVE-2026-151891",
+    "type": "vulnerability",
+    "name": "ARTEX LLM profiles accept internal base URLs, leaking stored API keys (SSRF)",
+    "kind": "ssrf",
+    "package": "github.com/baarai/artex (BaaRai fork)",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-151891",
+      "GHSA-pm4x-324j-fwfj"
+    ],
+    "severity": "medium",
+    "affected": [
+      "< 0.7.2"
+    ],
+    "patched": [
+      "0.7.2"
+    ],
+    "published": "2026-12-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-918; CVSS 3.1 4.3, CVSS 4.0 5.3. An authenticated operator can save an LLM profile with an internal base_url; agent task completions then POST to it with the stored API key, leaking the key and reaching loopback, private-range or cloud-metadata hosts. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-NVD-CVE-2026-151891"
+    ]
   }
 ]

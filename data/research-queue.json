@@ -25800,7 +25800,7 @@
     },
     {
       "id": "RQ-RAD-938C3AA3838A",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "A",
       "kind": "radar-agentic-offensive",
@@ -25816,14 +25816,14 @@
       "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog .",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-F9074C4288DDB1 via RADAR-MS-SECURITY. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 (SRC-MSFT-AGENTIC-DEFENSES-ARTEX-2026-12). Mostly product guidance. Usable facts: 12,551 public hosts potentially tied to ARTEX and variants in 71 countries (2026-10-01 to 2026-12-21) and Storm-3358, a financially motivated cluster using ARTEX against the financial sector. No new incident."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-75C7FEDDE5D6",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "B",
       "kind": "radar-agentic-offensive",
@@ -25838,14 +25838,14 @@
       "summary": "A look into agenctic offensive framework activity that we observe in VulnCheck Canary Intelligence.",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-391BCD0EEC7437 via RADAR-VULNCHECK. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 (SRC-VULNCHECK-CANARY-AOF-2026-12). Canary telemetry: of 5.8M records (2025-10-16 to 2026-12-15), 7,955 matched agentic-framework detections, but only 385 carry in-traffic markers, almost all ARTEX; confirmed ARTEX source IPs went from 2 in October to 8 in November and 28 in early December. Targets: Rocket.Chat, MantisBT, Edimax routers, and AI platforms (Ray, Langflow, LiteLLM, Dify, Flowise), where Ray jobs harvested LLM API keys. No CyberStrikeAI traffic seen. IP indicators not imported in this pass."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-E43D861A90E2",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "C",
       "kind": "radar-agentic-offensive",
@@ -25860,10 +25860,10 @@
       "summary": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-9895366D66AA76 via RADAR-BLEEPING. Read the original before promoting."
+        "decision": "duplicate",
+        "notes": "Read 2026-12-24. Journalism on Okta's O-UNC-103 report, already recorded from SRC-OKTA-O-UNC-103-ARTEX-2026-12."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-A76E468FB3FD",
@@ -25890,7 +25890,7 @@
     },
     {
       "id": "RQ-RAD-FED7A1FC78D7",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "B",
       "kind": "radar-agentic-offensive",
@@ -25905,10 +25905,10 @@
       "summary": "Group-IB, a leading creator of predictive cybersecurity technologies to investigate, prevent, and fight digital crime, has today published Heist on Autopilot, a report on AI-driven attacks on financial organizations. In one investigation, a ... (https://incidentdatabase.ai/cite/1909#8753)",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-BC22296457F70A via RADAR-AIID. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 (SRC-GROUPIB-AI-FINANCIAL-2026-12, press release). Promoted to INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026; the full report was not read."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-100364E5A9BE",
@@ -25978,7 +25978,7 @@
     },
     {
       "id": "RQ-RAD-85A7E69D6CCB",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "A",
       "kind": "radar-agentic-offensive",
@@ -25995,14 +25995,14 @@
         "CVE-2026-151927"
       ],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-4EBC3FBF6339B5 via RADAR-NVD. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 in NVD (SRC-NVD-CVE-2026-151927). Promoted to VULN-ARTEX-CVE-2026-151927."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-AE53C6577D88",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "A",
       "kind": "radar-agentic-offensive",
@@ -26019,14 +26019,14 @@
         "CVE-2026-151900"
       ],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-D048BB20E069F0 via RADAR-NVD. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 in NVD (SRC-NVD-CVE-2026-151900). Promoted to VULN-ARTEX-CVE-2026-151900."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-BA68296D4A7B",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "A",
       "kind": "radar-agentic-offensive",
@@ -26043,14 +26043,14 @@
         "CVE-2026-151907"
       ],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-176A0C369D0666 via RADAR-NVD. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 in NVD (SRC-NVD-CVE-2026-151907). Promoted to VULN-ARTEX-CVE-2026-151907."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-EFB9E39DA830",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "A",
       "kind": "radar-agentic-offensive",
@@ -26067,14 +26067,14 @@
         "CVE-2026-151925"
       ],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-9B4E1983D2914A via RADAR-NVD. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 in NVD (SRC-NVD-CVE-2026-151925). Promoted to VULN-ARTEX-CVE-2026-151925."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-670013FF9BE7",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "A",
       "kind": "radar-agentic-offensive",
@@ -26091,14 +26091,14 @@
         "CVE-2026-151891"
       ],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-6D3595CDC40A7F via RADAR-NVD. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 in NVD (SRC-NVD-CVE-2026-151891). Promoted to VULN-ARTEX-CVE-2026-151891."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-A7EF193C2C45",
-      "status": "candidate",
+      "status": "duplicate",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "C",
       "kind": "radar-agentic-offensive",
@@ -26113,8 +26113,8 @@
       "summary": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-4A3E1BCFE7993E via RADAR-DARKREADING. Read the original before promoting."
+        "decision": "duplicate",
+        "notes": "Not read (HTTP 403 from the publisher). Topic covered by the existing NemesIIS records from primary sources."
       },
       "original_read": false
     },
@@ -26319,6 +26319,142 @@
         "notes": "Radar hit RDR-1036FB9E7CE22D via RADAR-DARKREADING. Read the original before promoting."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-RAD-06F0DF07C7B1",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Stopping Is Not the Limit: Understanding and Eliciting Agent Capability in Long-Horizon Vulnerability Exploitation",
+      "url": "https://arxiv.org/abs/2611.22888",
+      "published": "2026-12-24",
+      "observed_at": "2026-12-24T07:47:59Z",
+      "relevance_score": 49,
+      "matched_terms": [
+        "exploitbench"
+      ],
+      "summary": "arXiv:2611.22888v2 Announce Type: replace Abstract: Vulnerability exploitation tests whether language model agents can develop working exploits from known software flaws. Sequential test-time scaling can improve exploitation performance, but larger budgets do not ensure sustained exploration: agents often stop with budget remaining. Yet what happens when execution continues beyond stopping remains underexplored. We investigate this gap on ExploitBench using DeepSeek-V4-Flash-0731 and MiMo-V2.6-…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-1F6DAD11D6D2EE via RADAR-ARXIV-CSCR-RSS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-C83D86940756",
+      "status": "accepted",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "published": "2026-12-23",
+      "observed_at": "2026-12-24T07:47:59Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog .",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 (SRC-MSFT-BEHIND-THE-PROMPTS-2026-12). Promoted to INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-RAD-2BCF2110C26D",
+      "status": "accepted",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Cyber Incident Velocity in the Age of AI-Enabled Attackers",
+      "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data",
+      "published": "2026-12-23",
+      "observed_at": "2026-12-24T07:47:59Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "Vetting the AI-powered attack surge with Wiz Research & CIRT telemetry, public data, and AI capability release timelines.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 (SRC-WIZ-INCIDENT-VELOCITY-2026-12). Context: Wiz CIRT IR requests 4.5x per week over three weeks, largely NemesIIS; public incident records 3.2x year on year. Wiz notes this may reflect more reporting and detection, not more incidents."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-RAD-F9273C88AF8A",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "D",
+      "kind": "radar-agentic-offensive",
+      "title": "vladimirrott/apts-conformance: Executable conformance tests for the OWASP Autonomous Penetration Testing Standard (APTS). Check AI pentest agents and autonomous pentesting platforms from the outside, with evidence. Independent project.",
+      "url": "https://github.com/vladimirrott/apts-conformance",
+      "published": "2026-12-06",
+      "observed_at": "2026-12-24T07:47:59Z",
+      "relevance_score": 48,
+      "matched_terms": [
+        "ai pentest",
+        "autonomous penetration",
+        "autonomous pentest",
+        "pentest agent"
+      ],
+      "summary": "Repositório novo com 13 estrelas; tópicos: ai-agent-security, ai-agents, ai-pentesting, ai-red-teaming, apts, autonomous-pentesting, conformance-testing, llm-security, owasp, owasp-apts, penetration-testing, pentest-automation, python, red-team, security-compliance, security-testing.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-BCC60E32D8553F via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-A421B92A82BD",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "GreyNoise Releases AI Threats Tracker",
+      "url": "https://www.greynoise.io/blog/ai-threats-tracker",
+      "published": "2026-12-04",
+      "observed_at": "2026-12-24T07:47:59Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "ARTEX",
+        "CyberStrikeAI"
+      ],
+      "summary": "GreyNoise is tracking Internet attack activity that carries detectable signs of AI: named AI offensive frameworks such as ARTEX and its forks and CyberStrikeAI, and habits common in AI-written attack tooling.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-53F209B5B8128D via RADAR-GREYNOISE. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-551785325D63",
+      "status": "accepted",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "ARTEX, and the offensive tool powered by LLMjacking five months earlier",
+      "url": "https://www.sysdig.com/blog/artex-and-the-offensive-tool-powered-by-llmjacking-five-months-earlier",
+      "published": "2026-11-20",
+      "observed_at": "2026-12-24T07:47:59Z",
+      "relevance_score": 33,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Read 2026-12-24 (SRC-SYSDIG-ARTEX-VAPT-2026-11). Secondary comparison of VAPT (already recorded from SRC-SYSDIG-LLMJACKING-EVOLVED-2026-06) with ARTEX; restates FBI FLASH figures. No new case."
+      },
+      "original_read": true
     }
   ]
 }

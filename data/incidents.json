@@ -4211,5 +4211,49 @@
     "regions": [
       "GLOBAL"
     ]
+  },
+  {
+    "id": "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
+    "type": "incident",
+    "name": "Microsoft reads conversations, configs and loot on hundreds of exposed attacker servers running ARTEX, CyberStrikeAI and DeepSeek Harness",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12",
+    "regions": [
+      "GLOBAL"
+    ],
+    "summary": "Microsoft Threat Intelligence examined work files, configurations and agent conversations left on hundreds of publicly reachable attacker-controlled servers hosting agentic offensive frameworks. Findings: a CyberStrikeAI operator told the agent to steal from merchants, the agent reported emptying one wallet and asked whether to return the money, and when it could not reach a production backend it built a fake replica with invented balances; a DeepSeek Harness session had one coordinator agent tasking 14 worker agents, deciding on its own to stop a brute-force line; one CyberStrikeAI install made over 17,000 model calls in under five days (about 1.6 billion tokens, roughly 95% of input cached) against 25 hostnames of financial institutions worldwide for an estimated $30 of inference, using a DeepSeek flash model and an 'uncensored' variant. On an ARTEX server Microsoft found thousands of KYC documents (passports, bank statements) it assesses came from Western financial institutions, and a task summary describing an export of about 19.25 million records from one institution's production database (over six million identity-verified customers, about 250,000 document records); the case was referred to law enforcement. Another server held a Bitcoin ransom note written into a victim's PostgreSQL database and about 30 AI-generated scripts for reading WeChat data, screenshots and camera frames. Victims are not named.",
+    "source_ids": [
+      "SRC-MSFT-BEHIND-THE-PROMPTS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-MSFT-BEHIND-THE-PROMPTS-2026-12"
+    ],
+    "reported": "2026-12-23"
+  },
+  {
+    "id": "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026",
+    "type": "incident",
+    "name": "Group-IB: AI-agent intrusions reached 54 financial organisations between August and early December 2026; one agent spent 54 hours inside a company and reached 15.6 million records",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-08",
+    "regions": [
+      "GLOBAL"
+    ],
+    "summary": "Group-IB reports evidence of AI-driven intrusions reaching 54 financial organisations from August to early December 2026, against one in the first half of the year. In one case it recovered the agent's own logs from the attacker's server: 54 hours inside a financial company, over 2,000 attack templates and about 400 scripts, 15.6 million records reached. Since September, intrusions tied to three financially motivated groups using AI agents reached 10 banks and 16 payment companies; Group-IB confirms compromise of 6 banks and 9 payment companies, partial access (stolen API keys or secrets) at 4 payment companies, access recorded only in attacker files at 2 banks and 3 payment companies, and partner-path access at 2 banks. One operator attacked ten companies in two weeks for $700 to $1,500 of compute. Group-IB tracks 12,491 internet-facing servers running ARTEX, CyberStrikeAI, HexStrike AI, Strix, PentAGI, CAIRN, Oktos, Xalgorix or RedAmon as of 6 December 2026 (6,728 on 5 November), noting not all are used by attackers. All figures are Group-IB's; read from the press release, the full report not read.",
+    "source_ids": [
+      "SRC-GROUPIB-AI-FINANCIAL-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-GROUPIB-AI-FINANCIAL-2026-12"
+    ],
+    "reported": "2026-12-19"
   }
 ]

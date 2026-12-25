@@ -1,6 +1,6 @@
 # Vigia de agentes ofensivos
 
-Gerado por `scripts/radar_pipeline.py` a partir do radar de 2026-12-23. Os nomes vêm dos 85 dossiês em `data/tool-dossiers/`; um nome só conta quando o texto também traz uma palavra de ataque. Método: [docs/RADAR-AGENTS.md](../../docs/RADAR-AGENTS.md).
+Gerado por `scripts/radar_pipeline.py` a partir do radar de 2026-12-24. Os nomes vêm dos 85 dossiês em `data/tool-dossiers/`; um nome só conta quando o texto também traz uma palavra de ataque. Método: [docs/RADAR-AGENTS.md](../../docs/RADAR-AGENTS.md).
 
 > Pistas, não fatos: cada linha pede leitura da fonte antes de mudar um dossiê.
 

@@ -14,7 +14,7 @@ Fonte: <https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-sec
 | Status de evidência | reported |
 | Confiança automática | low |
 | Técnicas (automático) | LLMI-T008 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 
