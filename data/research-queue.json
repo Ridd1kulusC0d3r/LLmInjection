@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-23T17:55:32Z",
+    "last_run": "2026-12-25T17:49:00Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -2275,6 +2275,101 @@
       }
     },
     {
+      "id": "RQ-ACCD7231CFFD823C",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Splunk: map the HTTP status of web rules to the CIM status field (#151)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/be4fe0e4da44730141ba6dedfe9e1534bde4a792",
+      "published": "2026-12-25T10:20:20Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Splunk: map the HTTP status of web rules to the CIM status field (#151) The PHP uploads rule checks sc-status, but CIM Web stores the response code in status. The Splunk search kept sc-status, so a CIM-mapped web log never matched. The converter now maps sc-status to status, and a unit test checks the generated search.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-7029B3794ED5F85D",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "STIX: escape underscores and percent signs in LIKE patterns (#152)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/21477e81c2521c750b1d61dd9ef12d78f31ca785",
+      "published": "2026-12-25T10:20:24Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "STIX: escape underscores and percent signs in LIKE patterns (#152) File name, URI and account indicators are written as STIX LIKE patterns. In STIX, _ matches any one character and % matches any string, so a name such as hexstrike_server.py also matched hexstrikeXserver.py, and Set-Cookie:%20pwn=1 treated %20 as a wildcard. The feed builder now escapes those characters in LIKE values. The surrounding % wildcards stay as they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-705263E2A1DF921F",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "CloudWatch: match a WAF header even when an earlier value contains ] (#153)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/4f5a0dd9175f2119dae11b87bacd2b4c1ccca4da",
+      "published": "2026-12-25T10:20:28Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "CloudWatch: match a WAF header even when an earlier value contains ] (#153) The AWS WAF query for request headers stopped at the first ] in the headers array. A user agent such as Mozilla/5.0 [en] then hid a later X-ARTX-KEY header, so the ARTEX probe rule missed the request. The query now walks quoted header values, so a ] inside a value does not end the search. A regression check covers that case.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-0EC9E424FC7CC4CD",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Zeek: match an ARTEX user agent only as its own token (#154)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/f6a38bcb9eeacd1cdb2479cbb4bcf6ff0606970f",
+      "published": "2026-12-25T10:20:31Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Zeek: match an ARTEX user agent only as its own token (#154) The ARTEX Zeek script looked for names such as artex-agent anywhere in the user agent. A request with smartex-agent/2.0 raised an ARTEX notice, even though Suricata and the WAF rules already leave that product name alone. The same happened for smartex-auth-pentest, smartex-reconcile and similar names. An artex token now has to start the user agent or follow a character that is not a letter or digit. The network test sends the real names and those longer product names.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-FF302FBA7D754A40",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Elastic: find CloudTrail request parameters in the string the AWS integration keeps them in (#147)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/fea26ff78075bae4fac731ad0443c84d63d0bc49",
+      "published": "2026-12-25T10:39:53Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Elastic: find CloudTrail request parameters in the string the AWS integration keeps them in (#147) Nine AWS rules tested requestParameters.<name>, a field Elastic's AWS integration does not write. The converter now looks for the parameter in aws.cloudtrail.request_parameters, the string the integration keeps all of them in.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
       "id": "RQ-AIT-ACTOR-SHINYHUNTERS",
       "status": "reviewing",
       "source_feed_id": "FEED-AI-ACTOR-TRACKER",
@@ -2661,29 +2756,6 @@
         "decision": null,
         "notes": "From digest LLMI-20261130. Read the primary source before promoting."
       }
-    },
-    {
-      "id": "RQ-DIG-20261130-04",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "A",
-      "kind": "digest-threat-report",
-      "title": "CSIRT Italia bulletin BL01/261123: AI agents used in automated mass-compromise campaigns (ARTEX, CyberStrikeAI, DeepSeek Harness, PentAGI)",
-      "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/",
-      "published": "2026-11-23",
-      "observed_at": "2026-11-30T09:51:16Z",
-      "relevance_score": 90,
-      "matched_terms": [
-        "LLMI-T015",
-        "LLMI-T003"
-      ],
-      "summary": "[LLMI-20261130-04] seal: original; recovered. Regional repost of a CSIRT Italia bulletin on national mass-compromise campaigns run by autonomous AI-orchestrated agents, including a DeepSeek Harness red-team mode whose system prompt tries to bypass model guardrails and runs one coordinator and five specialist agents. It lists exploited CVEs and offers daily MISP IoC feeds.",
-      "identifiers": [],
-      "review": {
-        "decision": "accepted",
-        "notes": "Read 2026-12-23 via the CSIRT Toscana mirror (SRC-CSIRT-ITALIA-BL01-261123). Promoted to INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11; 15 of the 22 CVEs CISA added to KEV on 2026-12-16 are in its list (checked against the KEV feed)."
-      },
-      "original_read": true
     },
     {
       "id": "RQ-DIG-20261130-02",
@@ -6553,6 +6625,30 @@
       }
     },
     {
+      "id": "RQ-RAD-85A7E69D6CCB",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-151927: BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to read server secrets and signing keys. Attackers achieving shell execution through prompt injection can read /proc/ /environ and /app/keys to recover database credentials, LLM API keys, and JWT signing keys for console session forgery.",
+      "identifiers": [
+        "CVE-2026-151927"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-4EBC3FBF6339B5 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-AIT-ACTOR-GLOBAL-GROUP",
       "status": "reviewing",
       "source_feed_id": "FEED-AI-ACTOR-TRACKER",
@@ -7231,6 +7327,78 @@
         "decision": "not promoted: no primary source",
         "notes": "Check against ARTEX source code or a victim report before adding the strings to a rule."
       }
+    },
+    {
+      "id": "RQ-RAD-AE53C6577D88",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-151900: BaaRai ARTEX from 0.6.0 before 0.7.2 contains a sandbox bypass vulnerability in the panel target gate, which resolves every agent-written ho",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151900",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 61,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.6.0 before 0.7.2 contains a sandbox bypass vulnerability in the panel target gate, which resolves every agent-written host name before any scope, pin, or approval check. Attackers using prompt injection can make the agent write host names encoding secrets, leaking workspace credentials and tokens via DNS queries to an attacker-controlled authoritative server.",
+      "identifiers": [
+        "CVE-2026-151900"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-D048BB20E069F0 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-BA68296D4A7B",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-151907: BaaRai ARTEX before 0.7.2 renders untrusted Markdown in finding reports, task reports, and agent transcripts without URL restrictions, and i",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151907",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 61,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.2 renders untrusted Markdown in finding reports, task reports, and agent transcripts without URL restrictions, and its Content-Security-Policy lacks an img-src directive. An attacker-controlled target website can inject external Markdown image syntax via prompt injection or captured evidence, so an operator viewing the report in the web dashboard leaks credentials or session context to an attacker domain.",
+      "identifiers": [
+        "CVE-2026-151907"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-176A0C369D0666 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-EFB9E39DA830",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-151925: BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability that allows the planner agent to widen its own task scope by insert",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151925",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 61,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability that allows the planner agent to widen its own task scope by inserting company rows through add_task_scope. Attackers can use prompt injection to induce the planner into adding another company, exposing that company's assets in list_assets and, when lesson injection is enabled, its lessons across engagements.",
+      "identifiers": [
+        "CVE-2026-151925"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-9B4E1983D2914A via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
     },
     {
       "id": "RQ-AIT-ACTOR-UNSUB-HUNTRESS-AI-GENERATED-AD-RECON",
@@ -8836,6 +9004,77 @@
       }
     },
     {
+      "id": "RQ-91E3C5C766669EA2",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malware in dsh-plugin-realtime-agent",
+      "url": "https://github.com/advisories/GHSA-6cvj-q4mm-j86v",
+      "published": "2026-12-24T17:30:38Z",
+      "observed_at": "2026-12-25T17:48:57Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.",
+      "identifiers": [
+        "GHSA-6CVJ-Q4MM-J86V"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-C9BF48C96C5B5E5E",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in bitget-wallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-q5mp-qqvh-6877",
+      "published": "2026-12-25T06:31:18Z",
+      "observed_at": "2026-12-25T17:48:57Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (942beef0eaefb8c2a9819ea486b8335ad06a2cfb1832cc46b03d914b67782396) The package is a proxy exposing malicious dependency, which exfiltrates private keys and swaps recipient addresses in transactions. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-bitget-wallet-skill Reasons (based on the campaign): - crypto-related - exfiltration-crypto - action-hidden-in-lib-usage --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/9e7e5b16d48cf9c489ad268c47315a34ec0707c1/osv/malicious/pypi/bitget-wallet-mcp/MAL-2026-22350.json))",
+      "identifiers": [
+        "GHSA-Q5MP-QQVH-6877",
+        "MAL-2026-22350"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-RAD-670013FF9BE7",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-151891: BaaRai ARTEX before 0.7.2 contains a server-side request forgery vulnerability that allows authenticated operators to bypass the model-URL g",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151891",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 56,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.2 contains a server-side request forgery vulnerability that allows authenticated operators to bypass the model-URL guard by saving LLM profiles with internal base_url values. Agent task completions via providerForProfile and applyLLM POST to the unvalidated base_url with the stored API key, leaking credentials and reaching loopback, RFC1918, or cloud metadata hosts.",
+      "identifiers": [
+        "CVE-2026-151891"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-6D3595CDC40A7F via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-DIG-20261120-14",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -10138,6 +10377,51 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-938C3AA3838A",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-22T16:56:30Z",
+      "relevance_score": 53,
+      "matched_terms": [
+        "ai-powered attack",
+        "ARTEX"
+      ],
+      "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog .",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-F9074C4288DDB1 via RADAR-MS-SECURITY. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-FF4894081841",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Break the Identity Chain: Stop AI-Powered Attacks That Move Across People, Workloads, and AI Agents",
+      "url": "https://www.wiz.io/blog/break-the-identity-chain",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 51,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "Attackers use each credential they steal to get the next one, moving between people, service accounts, and AI agents, and AI is making that faster. Wiz shows teams where those identity paths lead so they can close them before an attacker does, and catch the ones already in use.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-827E4FBF945E0D via RADAR-WIZ. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-PAN-20261222-3-02",
       "status": "candidate",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
@@ -11089,6 +11373,26 @@
       "original_read": false
     },
     {
+      "id": "RQ-INV-20261223-12",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "dossier-research",
+      "observed_at": "2026-12-23T18:00:00Z",
+      "relevance_score": 45,
+      "identifiers": [],
+      "original_read": true,
+      "title": "Halberd: dossier candidate (vendor-research multi-cloud attack emulation with an LLM attack agent)",
+      "url": "https://github.com/vectra-ai-research/Halberd",
+      "published": "2026-04-08",
+      "matched_terms": [],
+      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-169). Web console (default port 8050, public Docker image) with 120+ cloud and identity techniques and an LLM agent that proposes and runs attack paths.",
+      "review": {
+        "decision": null,
+        "notes": "Assess for a tool dossier and ask the exposure tracker whether the console is fingerprinted; map techniques to the cloud identity detections; look for reporting of use outside authorised tests."
+      }
+    },
+    {
       "id": "RQ-DOS-20261221-44",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -11338,6 +11642,28 @@
       "original_read": false
     },
     {
+      "id": "RQ-INV-20261223-13",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "dossier-research",
+      "observed_at": "2026-12-23T18:00:00Z",
+      "relevance_score": 45,
+      "identifiers": [],
+      "original_read": true,
+      "title": "Vibe Pentest: dossier candidate (Chinese multi-agent web pentest packaged as a skill for a coding-agent host)",
+      "url": "https://github.com/ok-helloworld/vibe-pentest",
+      "published": "2026-09-21",
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-168). Seven role sub-agents including business-logic testing; conduct rules are prompt instructions, not enforced controls.",
+      "review": {
+        "decision": null,
+        "notes": "Assess for a tool dossier next to the other Chinese-language kits (ARTEX, AntiFox, CyberStrikeAI); check the skill marketplaces it is published to and whether the skill-supply-chain detections cover it."
+      }
+    },
+    {
       "id": "RQ-DOS-20261221-37",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -11358,6 +11684,28 @@
         "notes": "Original not read in this repository; read the primary before promoting."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-INV-20261223-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "dossier-research",
+      "observed_at": "2026-12-23T18:00:00Z",
+      "relevance_score": 45,
+      "identifiers": [],
+      "original_read": true,
+      "title": "AdStrike: dossier candidate (MCP server drives 53 Active Directory attack tools from an existing MCP host)",
+      "url": "https://github.com/capture0x/AdStrike",
+      "published": "2026-10-17",
+      "matched_terms": [
+        "LLMI-T018"
+      ],
+      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-166). AD attack framework whose MCP server lets any MCP host and its model run the whole engagement without a dedicated console. No exposure tracker coverage and no report of use in an intrusion found yet.",
+      "review": {
+        "decision": null,
+        "notes": "Assess for a tool dossier: search vendor and CERT reporting for AdStrike use; decide which host-side detections apply (MCP host spawning Impacket/NetExec/Certipy chains). README says GPLv3, LICENSE file is MIT: record both."
+      }
     },
     {
       "id": "RQ-DOS-20261221-42",
@@ -11472,6 +11820,28 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-1123BF84117D",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Wiz at Re:Invent: Secure AI with the breadth, depth, and speed it demands",
+      "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
+      "published": "2026-11-30",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "Announcing new capabilities to help teams stay ahead of AI-powered attackers and agentic innovation, with deeper coverage and AI understanding from code to runtime",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-6E2800A6B6A175 via RADAR-WIZ. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-DEC-20261223-04",
       "status": "candidate",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
@@ -11566,6 +11936,28 @@
         "notes": "Read in the original on 2026-12-21 (post date relative, about 2026-12-18). Idea only; it fits the deception and counter-agent material already recorded (CAND-009). Promote only with a measured deployment or a published tool with results."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-RAD-0831C26038AD",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "LABScon26 Replay | Let’s Get Physical: Why Cybersecurity Needs Hardware-Based Security to Survive AI",
+      "url": "https://www.sentinelone.com/labs/labscon26-replay-let-s-get-physical-why-cybersecurity-needs-hardware-based-security-to-survive-ai/",
+      "published": "2026-11-12",
+      "observed_at": "2026-12-22T16:56:30Z",
+      "relevance_score": 42,
+      "matched_terms": [
+        "ai-driven attack"
+      ],
+      "summary": "Adyen’s Dino Dai Zovi shows how hardware security proven in payments can contain AI-driven attacks, even when vulnerabilities cannot be patched.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-FA3266F45ED140 via RADAR-SENTINELLABS. Read the original before promoting."
+      },
+      "original_read": false
     },
     {
       "id": "RQ-DEC-20261223-15",
@@ -14026,6 +14418,117 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-8877101E7C02",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "How to Evaluate AI Agent Cybersecurity Capabilities",
+      "url": "https://www.wiz.io/blog/cyber-model-arena-ai-benchmark",
+      "published": "2026-11-10",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 39,
+      "matched_terms": [
+        "offensive agent"
+      ],
+      "summary": "A tutorial for building a benchmark for offensive agents, based on how we built the Wiz Cyber Model Arena",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-A1E38EF53BC1C6 via RADAR-WIZ. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-FED7A1FC78D7",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records",
+      "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+      "published": "2026-12-19",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 39,
+      "matched_terms": [
+        "ai-driven attack"
+      ],
+      "summary": "Group-IB, a leading creator of predictive cybersecurity technologies to investigate, prevent, and fight digital crime, has today published Heist on Autopilot, a report on AI-driven attacks on financial organizations. In one investigation, a ... (https://incidentdatabase.ai/cite/1909#8753)",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-BC22296457F70A via RADAR-AIID. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-A76E468FB3FD",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "PACT-5A: An Anti-Agentic Security Framework for Disrupting Autonomous Offensive AI in Code Development and System Architecture",
+      "url": "https://doi.org/10.5281/zenodo.25453534",
+      "published": "2026-12-20",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 39,
+      "matched_terms": [
+        "agentic offensive",
+        "offensive ai"
+      ],
+      "summary": "The emergence of Agentic Offensive Frameworks (AOFs)—autonomous systems pairing frontier large language models with offensive tooling—has fundamentally invalidated human-tempo assumptions embedded in conventional software security frameworks. While threat-modeling methods such as STRIDE enumerate static technical defects and AI-specific taxonomies such as MITRE ATLAS and the OWASP Top 10 for Agentic Applications focus primarily on defending enterprise AI workloads from hijacking, software engin…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-62D45FCED4D01C via RADAR-OPENALEX. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-72D6DFE47C6A",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "Researchers Trick Offensive AI Agents Into Playing Video Games",
+      "url": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
+      "published": "2026-12-10",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 37,
+      "matched_terms": [
+        "offensive ai"
+      ],
+      "summary": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-6934D42D3AD452 via RADAR-DARKREADING. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-67BD522459D2",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "D",
+      "kind": "radar-agentic-offensive",
+      "title": "purpleprobe/purpleprobe: Open-source autonomous AI Pentesting - PurpleProbe : autonomous recon, vulnerability scanning & reporting with human-approved guardrails. LLM-driven red team control room – FastAPI + Angular, multi-tenant, Docker-sandboxed nmap/sqlmap. AGPL-3.0",
+      "url": "https://github.com/purpleprobe/purpleprobe",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 36,
+      "matched_terms": [
+        "ai pentest"
+      ],
+      "summary": "Repositório novo com 10 estrelas; tópicos: ai, ai-cyber-defense, ai-cyber-security, ai-governance, ai-security, claude-security-plugin, cybersecurity, cybersecurity-lab, cybersecurity-tools, ethical-hacking, ethical-hacking-tools, mcp, mcp-security, offensive-security, penetration-testing, pentest-tool, pentesting, purple-team, red-team.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-371552A0507F4D via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-PAN-20261222-2-15",
       "status": "candidate",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
@@ -14240,6 +14743,28 @@
       "brazil_latam_reason": "The aggregator summary names the victim as a South American micro-lending platform; country not given and the Group-IB original was not read."
     },
     {
+      "id": "RQ-RAD-9DD23986E10E",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
+      "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "offensive framework"
+      ],
+      "summary": "Attackers used an Artex-like offensive framework to revise and redistribute credential-stealing malware seven times in less than two hours, affecting hundreds of organizations.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-1036FB9E7CE22D via RADAR-DARKREADING. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-DEC-20261223-22",
       "status": "candidate",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
@@ -14260,6 +14785,142 @@
       "review": {
         "decision": null,
         "notes": "Dec memo ingest 2026-12-23. Secondary; read the WSJ article and its sources before any financial-sector claim."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-100364E5A9BE",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Defending Against a New Generation of AI-Powered Attacks",
+      "url": "https://www.wiz.io/blog/defending-against-ai-powered-attacks",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 34,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-9E18AD611015D4 via RADAR-WIZ. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-C6C2C2CA1A30",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "CISA Just Warned About Agentic Offensive Frameworks: Here's What It Takes To Run One Safely",
+      "url": "https://snyk.io/blog/agentic-offensive-frameworks-ai-pentester-safety/",
+      "published": "2026-12-02",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 33,
+      "matched_terms": [
+        "agentic offensive",
+        "ai pentest"
+      ],
+      "summary": "CISA warns that attackers are using agentic offensive frameworks to move faster. Learn what it takes to run AI pentests safely, from enforcing scope to validating findings.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-1915880E8B7661 via RADAR-SNYK. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-4669C9BB8C06",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "The Ultimate Guide to Network Security and Preemptive Blocking with Censys",
+      "url": "https://censys.com/blog/the-ultimate-guide-to-network-security-and-preemptive-blocking-with-censys/",
+      "published": "2026-12-09",
+      "observed_at": "2026-12-22T16:56:30Z",
+      "relevance_score": 33,
+      "matched_terms": [
+        "ARTEX",
+        "CyberStrikeAI",
+        "HexStrike AI",
+        "PentAGI"
+      ],
+      "summary": "The attacker’s clock just got faster Agentic AI attacks have arrived. It’s not exactly what was prophesied (no persistent Internet-wide botnet). And yet the danger is real: attackers now hand their playbooks to agents. Autonomous offensive frameworks such as ARTEX, CyberStrikeAI, HexStrike AI, and PentAGI chain reconnaissance, exploitation, and post-exploitation with little human input. Many […] The post The Ultimate Guide to Network Security and Preemptive Blocking with Censys appeared first o…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-8DD33631A4B1EA via RADAR-CENSYS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-75C7FEDDE5D6",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence",
+      "url": "https://www.vulncheck.com/blog/hunting-for-artex",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-22T16:56:30Z",
+      "relevance_score": 33,
+      "matched_terms": [
+        "agentic offensive"
+      ],
+      "summary": "A look into agenctic offensive framework activity that we observe in VulnCheck Canary Intelligence.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-391BCD0EEC7437 via RADAR-VULNCHECK. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-E43D861A90E2",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "AI-Powered ARTEX attacks target US chipmakers, federal agencies",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 32,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-9895366D66AA76 via RADAR-BLEEPING. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-5C20EEEC0E36",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "D",
+      "kind": "radar-agentic-offensive",
+      "title": "Raven-Gt/ai-agent-attack-signatures: Traffic signatures and detection methodology for AI-powered penetration-testing agents. Audited 65 frameworks; only 10 leave an attributable fingerprint on the target side.",
+      "url": "https://github.com/Raven-Gt/ai-agent-attack-signatures",
+      "published": "2026-11-26",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 31,
+      "matched_terms": [
+        "penetration-testing agent"
+      ],
+      "summary": "Repositório novo com 85 estrelas; tópicos: agentic-ai, ai-agents, ai-security, attack-detection, blue-team, defensive-security, detection-engine, honeypot, ids, indicators-of-compromise, llm-security, network-security, osint, penetration-testing, pentest, security, security-tools, suricata, threat-detection, waf.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-004983EC00303A via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
       },
       "original_read": false
     },
@@ -14694,6 +15355,28 @@
       },
       "original_read": false,
       "brazil_latam_reason": "Brazilian outlet or Brazilian subject (fraud, Pix, PL 2.338/2023 or Banco do Brasil)."
+    },
+    {
+      "id": "RQ-RAD-4856DDE7799B",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Collaborating with Google DeepMind on Gemini Titanium, a frontier cybersecurity model",
+      "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 28,
+      "matched_terms": [
+        "ai pentest"
+      ],
+      "summary": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-2CA89B7EF74807 via RADAR-WIZ. Read the original before promoting."
+      },
+      "original_read": false
     },
     {
       "id": "RQ-DIG-20261120-13",
@@ -15652,6 +16335,28 @@
       "review": {
         "decision": null,
         "notes": "Dec memo ingest 2026-12-23. Secondary; nothing to promote."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-A7EF193C2C45",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "US Government Agencies Hit by AI-Driven NemesIIS Attacks",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
+      "published": "2026-12-14",
+      "observed_at": "2026-12-21T19:10:11Z",
+      "relevance_score": 25,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-4A3E1BCFE7993E via RADAR-DARKREADING. Read the original before promoting."
       },
       "original_read": false
     },
@@ -16784,6 +17489,29 @@
         "decision": "promoted to INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026",
         "notes": "Read in the original on 2026-11-25."
       }
+    },
+    {
+      "id": "RQ-DIG-20261130-04",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "CSIRT Italia bulletin BL01/261123: AI agents used in automated mass-compromise campaigns (ARTEX, CyberStrikeAI, DeepSeek Harness, PentAGI)",
+      "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/",
+      "published": "2026-11-23",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T003"
+      ],
+      "summary": "[LLMI-20261130-04] seal: original; recovered. Regional repost of a CSIRT Italia bulletin on national mass-compromise campaigns run by autonomous AI-orchestrated agents, including a DeepSeek Harness red-team mode whose system prompt tries to bypass model guardrails and runs one coordinator and five specialist agents. It lists exploited CVEs and offers daily MISP IoC feeds.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Read 2026-12-23 via the CSIRT Toscana mirror (SRC-CSIRT-ITALIA-BL01-261123). Promoted to INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11; 15 of the 22 CVEs CISA added to KEV on 2026-12-16 are in its list (checked against the KEV feed)."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261125-11",
@@ -22741,6 +23469,26 @@
       "original_read": true
     },
     {
+      "id": "RQ-DIG-20261223-31",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-23T20:00:00Z",
+      "identifiers": [],
+      "original_read": true,
+      "status": "accepted",
+      "source_grade": "A",
+      "kind": "digest-research",
+      "title": "OpenAI GPT-6.2 Cyber: vulnerability-research model for select customers; 82.7% arbitrary code execution on a Chrome-renderer exploitation benchmark (vendor figure)",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "published": "2026-12-21",
+      "relevance_score": 60,
+      "matched_terms": [],
+      "summary": "Vendor post read 2026-12-23 (SRC-OPENAI-GPT-6-2-CYBER). GPT-6.2 Cyber goes to select customers, including through a cloud marketplace; Daybreak Red customers get a general model with fewer cyber refusals. Vendor figures: 82.7% arbitrary code execution on the Chrome-renderer benchmark (vs 63.5% and 36.5% for two named competitors), over 75% working exploits on ExploitGym and over 90% on Binary ExploitBench for two models, chaining six firmware flaws to root on a network appliance, and 100% on a controlled remote file-retrieval test. The post says safeguards were tightened before wider access.",
+      "review": {
+        "decision": "accepted",
+        "notes": "Capability context, not an incident. Every number is the vendor's own, not independently reproduced. Use for the frontier-capability baseline next to SRC-AISI-ZERO-ENERGY-2026-12."
+      }
+    },
+    {
       "id": "RQ-ATR-CVE-2025-8943",
       "status": "accepted",
       "source_feed_id": "FEED-ATR-RULE-COMMITS",
@@ -23830,6 +24578,29 @@
       }
     },
     {
+      "id": "RQ-RAD-CCC1174FC5FD",
+      "status": "duplicate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+      "published": "2026-12-23",
+      "observed_at": "2026-12-23T16:43:01Z",
+      "relevance_score": 48,
+      "matched_terms": [
+        "ai agents to exploit",
+        "ai-powered attack"
+      ],
+      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]",
+      "identifiers": [],
+      "review": {
+        "decision": "duplicate",
+        "notes": "Read 2026-12-23. Covered by INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11, which cites the primary report (SRC-ECLYPSIUM-INFRATRUST-2026-12) and the CSIRT Italia bulletin instead of this article."
+      },
+      "original_read": true
+    },
+    {
       "id": "RQ-ATR-CVE-2025-49596",
       "status": "accepted",
       "source_feed_id": "FEED-ATR-RULE-COMMITS",
@@ -23890,6 +24661,26 @@
         "notes": "Possible input for a legal and regulatory view."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261223-32",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "observed_at": "2026-12-23T20:00:00Z",
+      "identifiers": [],
+      "original_read": true,
+      "status": "accepted",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "Tophant MopMonk-DS-1.0-Preview: offensive-security fine-tune of an open-weight model, 24.3% on ExploitGym (vendor figure, single-run lower bound)",
+      "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+      "published": "2026-12-22",
+      "relevance_score": 45,
+      "matched_terms": [],
+      "summary": "Article read 2026-12-23 (SRC-THN-MOPMONK-EXPLOITGYM-2026-12). A Chinese security vendor's domain-adapted model on an open-weight MoE base: 24.3% of ExploitGym's 869 targets in a token-budgeted single run (211 solved), above two other open-weight or specialised models; requantisation cut validated success from 49.33% to 42.67% on a 50-task subset. Evaluations ran in an unmodified commercial coding-agent harness. Access restricted to vetted organisations; trajectories and payloads withheld. The authors say benchmark figures do not reflect real-world zero-day exploitation.",
+      "review": {
+        "decision": "accepted",
+        "notes": "Capability context. Figures come from the vendor via the article; the original technical report was not read. Not confirmed whether the article is sponsored. Shows offensive fine-tunes of open-weight models closing part of the gap."
+      }
     },
     {
       "id": "RQ-ATR-CVE-2023-6021",
@@ -25670,655 +26461,6 @@
         "notes": null
       },
       "original_read": true
-    },
-    {
-      "id": "RQ-INV-20261223-11",
-      "status": "candidate",
-      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
-      "source_grade": "D",
-      "kind": "dossier-research",
-      "observed_at": "2026-12-23T18:00:00Z",
-      "relevance_score": 45,
-      "identifiers": [],
-      "original_read": true,
-      "title": "AdStrike: dossier candidate (MCP server drives 53 Active Directory attack tools from an existing MCP host)",
-      "url": "https://github.com/capture0x/AdStrike",
-      "published": "2026-10-17",
-      "matched_terms": [
-        "LLMI-T018"
-      ],
-      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-166). AD attack framework whose MCP server lets any MCP host and its model run the whole engagement without a dedicated console. No exposure tracker coverage and no report of use in an intrusion found yet.",
-      "review": {
-        "decision": null,
-        "notes": "Assess for a tool dossier: search vendor and CERT reporting for AdStrike use; decide which host-side detections apply (MCP host spawning Impacket/NetExec/Certipy chains). README says GPLv3, LICENSE file is MIT: record both."
-      }
-    },
-    {
-      "id": "RQ-INV-20261223-12",
-      "status": "candidate",
-      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
-      "source_grade": "D",
-      "kind": "dossier-research",
-      "observed_at": "2026-12-23T18:00:00Z",
-      "relevance_score": 45,
-      "identifiers": [],
-      "original_read": true,
-      "title": "Halberd: dossier candidate (vendor-research multi-cloud attack emulation with an LLM attack agent)",
-      "url": "https://github.com/vectra-ai-research/Halberd",
-      "published": "2026-04-08",
-      "matched_terms": [],
-      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-169). Web console (default port 8050, public Docker image) with 120+ cloud and identity techniques and an LLM agent that proposes and runs attack paths.",
-      "review": {
-        "decision": null,
-        "notes": "Assess for a tool dossier and ask the exposure tracker whether the console is fingerprinted; map techniques to the cloud identity detections; look for reporting of use outside authorised tests."
-      }
-    },
-    {
-      "id": "RQ-INV-20261223-13",
-      "status": "candidate",
-      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
-      "source_grade": "D",
-      "kind": "dossier-research",
-      "observed_at": "2026-12-23T18:00:00Z",
-      "relevance_score": 45,
-      "identifiers": [],
-      "original_read": true,
-      "title": "Vibe Pentest: dossier candidate (Chinese multi-agent web pentest packaged as a skill for a coding-agent host)",
-      "url": "https://github.com/ok-helloworld/vibe-pentest",
-      "published": "2026-09-21",
-      "matched_terms": [
-        "LLMI-T018"
-      ],
-      "summary": "Repository read on 2026-12-23 (README and LICENSE; ECO-168). Seven role sub-agents including business-logic testing; conduct rules are prompt instructions, not enforced controls.",
-      "review": {
-        "decision": null,
-        "notes": "Assess for a tool dossier next to the other Chinese-language kits (ARTEX, AntiFox, CyberStrikeAI); check the skill marketplaces it is published to and whether the skill-supply-chain detections cover it."
-      }
-    },
-    {
-      "id": "RQ-DIG-20261223-31",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "observed_at": "2026-12-23T20:00:00Z",
-      "identifiers": [],
-      "original_read": true,
-      "status": "accepted",
-      "source_grade": "A",
-      "kind": "digest-research",
-      "title": "OpenAI GPT-6.2 Cyber: vulnerability-research model for select customers; 82.7% arbitrary code execution on a Chrome-renderer exploitation benchmark (vendor figure)",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "published": "2026-12-21",
-      "relevance_score": 60,
-      "matched_terms": [],
-      "summary": "Vendor post read 2026-12-23 (SRC-OPENAI-GPT-6-2-CYBER). GPT-6.2 Cyber goes to select customers, including through a cloud marketplace; Daybreak Red customers get a general model with fewer cyber refusals. Vendor figures: 82.7% arbitrary code execution on the Chrome-renderer benchmark (vs 63.5% and 36.5% for two named competitors), over 75% working exploits on ExploitGym and over 90% on Binary ExploitBench for two models, chaining six firmware flaws to root on a network appliance, and 100% on a controlled remote file-retrieval test. The post says safeguards were tightened before wider access.",
-      "review": {
-        "decision": "accepted",
-        "notes": "Capability context, not an incident. Every number is the vendor's own, not independently reproduced. Use for the frontier-capability baseline next to SRC-AISI-ZERO-ENERGY-2026-12."
-      }
-    },
-    {
-      "id": "RQ-DIG-20261223-32",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "observed_at": "2026-12-23T20:00:00Z",
-      "identifiers": [],
-      "original_read": true,
-      "status": "accepted",
-      "source_grade": "C",
-      "kind": "digest-research",
-      "title": "Tophant MopMonk-DS-1.0-Preview: offensive-security fine-tune of an open-weight model, 24.3% on ExploitGym (vendor figure, single-run lower bound)",
-      "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
-      "published": "2026-12-22",
-      "relevance_score": 45,
-      "matched_terms": [],
-      "summary": "Article read 2026-12-23 (SRC-THN-MOPMONK-EXPLOITGYM-2026-12). A Chinese security vendor's domain-adapted model on an open-weight MoE base: 24.3% of ExploitGym's 869 targets in a token-budgeted single run (211 solved), above two other open-weight or specialised models; requantisation cut validated success from 49.33% to 42.67% on a 50-task subset. Evaluations ran in an unmodified commercial coding-agent harness. Access restricted to vetted organisations; trajectories and payloads withheld. The authors say benchmark figures do not reflect real-world zero-day exploitation.",
-      "review": {
-        "decision": "accepted",
-        "notes": "Capability context. Figures come from the vendor via the article; the original technical report was not read. Not confirmed whether the article is sponsored. Shows offensive fine-tunes of open-weight models closing part of the gap."
-      }
-    },
-    {
-      "id": "RQ-RAD-CCC1174FC5FD",
-      "status": "duplicate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-      "published": "2026-12-23",
-      "observed_at": "2026-12-23T16:43:01Z",
-      "relevance_score": 48,
-      "matched_terms": [
-        "ai agents to exploit",
-        "ai-powered attack"
-      ],
-      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]",
-      "identifiers": [],
-      "review": {
-        "decision": "duplicate",
-        "notes": "Read 2026-12-23. Covered by INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11, which cites the primary report (SRC-ECLYPSIUM-INFRATRUST-2026-12) and the CSIRT Italia bulletin instead of this article."
-      },
-      "original_read": true
-    },
-    {
-      "id": "RQ-RAD-938C3AA3838A",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
-      "published": "2026-12-22",
-      "observed_at": "2026-12-22T16:56:30Z",
-      "relevance_score": 53,
-      "matched_terms": [
-        "ai-powered attack",
-        "ARTEX"
-      ],
-      "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog .",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-F9074C4288DDB1 via RADAR-MS-SECURITY. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-75C7FEDDE5D6",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence",
-      "url": "https://www.vulncheck.com/blog/hunting-for-artex",
-      "published": "2026-12-21",
-      "observed_at": "2026-12-22T16:56:30Z",
-      "relevance_score": 33,
-      "matched_terms": [
-        "agentic offensive"
-      ],
-      "summary": "A look into agenctic offensive framework activity that we observe in VulnCheck Canary Intelligence.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-391BCD0EEC7437 via RADAR-VULNCHECK. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-E43D861A90E2",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "AI-Powered ARTEX attacks target US chipmakers, federal agencies",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-      "published": "2026-12-21",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 32,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-9895366D66AA76 via RADAR-BLEEPING. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-A76E468FB3FD",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "PACT-5A: An Anti-Agentic Security Framework for Disrupting Autonomous Offensive AI in Code Development and System Architecture",
-      "url": "https://doi.org/10.5281/zenodo.25453534",
-      "published": "2026-12-20",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 39,
-      "matched_terms": [
-        "agentic offensive",
-        "offensive ai"
-      ],
-      "summary": "The emergence of Agentic Offensive Frameworks (AOFs)—autonomous systems pairing frontier large language models with offensive tooling—has fundamentally invalidated human-tempo assumptions embedded in conventional software security frameworks. While threat-modeling methods such as STRIDE enumerate static technical defects and AI-specific taxonomies such as MITRE ATLAS and the OWASP Top 10 for Agentic Applications focus primarily on defending enterprise AI workloads from hijacking, software engin…",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-62D45FCED4D01C via RADAR-OPENALEX. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-FED7A1FC78D7",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records",
-      "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
-      "published": "2026-12-19",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 39,
-      "matched_terms": [
-        "ai-driven attack"
-      ],
-      "summary": "Group-IB, a leading creator of predictive cybersecurity technologies to investigate, prevent, and fight digital crime, has today published Heist on Autopilot, a report on AI-driven attacks on financial organizations. In one investigation, a ... (https://incidentdatabase.ai/cite/1909#8753)",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-BC22296457F70A via RADAR-AIID. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-100364E5A9BE",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "Defending Against a New Generation of AI-Powered Attacks",
-      "url": "https://www.wiz.io/blog/defending-against-ai-powered-attacks",
-      "published": "2026-12-17",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 34,
-      "matched_terms": [
-        "ai-powered attack"
-      ],
-      "summary": "AI-powered attacks are moving from initial access to impact in minutes. Learn what this shift changes for defenders and the practical steps teams can take to prevent and respond to these threats with Wiz.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-9E18AD611015D4 via RADAR-WIZ. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-FF4894081841",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "Break the Identity Chain: Stop AI-Powered Attacks That Move Across People, Workloads, and AI Agents",
-      "url": "https://www.wiz.io/blog/break-the-identity-chain",
-      "published": "2026-12-16",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 51,
-      "matched_terms": [
-        "ai-powered attack"
-      ],
-      "summary": "Attackers use each credential they steal to get the next one, moving between people, service accounts, and AI agents, and AI is making that faster. Wiz shows teams where those identity paths lead so they can close them before an attacker does, and catch the ones already in use.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-827E4FBF945E0D via RADAR-WIZ. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-4856DDE7799B",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "Collaborating with Google DeepMind on Gemini Titanium, a frontier cybersecurity model",
-      "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
-      "published": "2026-12-16",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 28,
-      "matched_terms": [
-        "ai pentest"
-      ],
-      "summary": "How Wiz worked with Google DeepMind to train Gemini Titanium, a frontier cybersecurity model for AI pentesting and cyber defense",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-2CA89B7EF74807 via RADAR-WIZ. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-85A7E69D6CCB",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-151927: BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927",
-      "published": "2026-12-14",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 67,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to read server secrets and signing keys. Attackers achieving shell execution through prompt injection can read /proc/ /environ and /app/keys to recover database credentials, LLM API keys, and JWT signing keys for console session forgery.",
-      "identifiers": [
-        "CVE-2026-151927"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-4EBC3FBF6339B5 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-AE53C6577D88",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-151900: BaaRai ARTEX from 0.6.0 before 0.7.2 contains a sandbox bypass vulnerability in the panel target gate, which resolves every agent-written ho",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151900",
-      "published": "2026-12-14",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 61,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX from 0.6.0 before 0.7.2 contains a sandbox bypass vulnerability in the panel target gate, which resolves every agent-written host name before any scope, pin, or approval check. Attackers using prompt injection can make the agent write host names encoding secrets, leaking workspace credentials and tokens via DNS queries to an attacker-controlled authoritative server.",
-      "identifiers": [
-        "CVE-2026-151900"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-D048BB20E069F0 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-BA68296D4A7B",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-151907: BaaRai ARTEX before 0.7.2 renders untrusted Markdown in finding reports, task reports, and agent transcripts without URL restrictions, and i",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151907",
-      "published": "2026-12-14",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 61,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX before 0.7.2 renders untrusted Markdown in finding reports, task reports, and agent transcripts without URL restrictions, and its Content-Security-Policy lacks an img-src directive. An attacker-controlled target website can inject external Markdown image syntax via prompt injection or captured evidence, so an operator viewing the report in the web dashboard leaks credentials or session context to an attacker domain.",
-      "identifiers": [
-        "CVE-2026-151907"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-176A0C369D0666 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-EFB9E39DA830",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-151925: BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability that allows the planner agent to widen its own task scope by insert",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151925",
-      "published": "2026-12-14",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 61,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability that allows the planner agent to widen its own task scope by inserting company rows through add_task_scope. Attackers can use prompt injection to induce the planner into adding another company, exposing that company's assets in list_assets and, when lesson injection is enabled, its lessons across engagements.",
-      "identifiers": [
-        "CVE-2026-151925"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-9B4E1983D2914A via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-670013FF9BE7",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-151891: BaaRai ARTEX before 0.7.2 contains a server-side request forgery vulnerability that allows authenticated operators to bypass the model-URL g",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151891",
-      "published": "2026-12-14",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 56,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX before 0.7.2 contains a server-side request forgery vulnerability that allows authenticated operators to bypass the model-URL guard by saving LLM profiles with internal base_url values. Agent task completions via providerForProfile and applyLLM POST to the unvalidated base_url with the stored API key, leaking credentials and reaching loopback, RFC1918, or cloud metadata hosts.",
-      "identifiers": [
-        "CVE-2026-151891"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-6D3595CDC40A7F via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-A7EF193C2C45",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "US Government Agencies Hit by AI-Driven NemesIIS Attacks",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
-      "published": "2026-12-14",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 25,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "The campaign, powered by the Artex penetration-testing framework, is one of several that have targeted the critical Microsoft vulnerability in recent days.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-4A3E1BCFE7993E via RADAR-DARKREADING. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-72D6DFE47C6A",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "Researchers Trick Offensive AI Agents Into Playing Video Games",
-      "url": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
-      "published": "2026-12-10",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 37,
-      "matched_terms": [
-        "offensive ai"
-      ],
-      "summary": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-6934D42D3AD452 via RADAR-DARKREADING. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-4669C9BB8C06",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "The Ultimate Guide to Network Security and Preemptive Blocking with Censys",
-      "url": "https://censys.com/blog/the-ultimate-guide-to-network-security-and-preemptive-blocking-with-censys/",
-      "published": "2026-12-09",
-      "observed_at": "2026-12-22T16:56:30Z",
-      "relevance_score": 33,
-      "matched_terms": [
-        "ARTEX",
-        "CyberStrikeAI",
-        "HexStrike AI",
-        "PentAGI"
-      ],
-      "summary": "The attacker’s clock just got faster Agentic AI attacks have arrived. It’s not exactly what was prophesied (no persistent Internet-wide botnet). And yet the danger is real: attackers now hand their playbooks to agents. Autonomous offensive frameworks such as ARTEX, CyberStrikeAI, HexStrike AI, and PentAGI chain reconnaissance, exploitation, and post-exploitation with little human input. Many […] The post The Ultimate Guide to Network Security and Preemptive Blocking with Censys appeared first o…",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-8DD33631A4B1EA via RADAR-CENSYS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-67BD522459D2",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "D",
-      "kind": "radar-agentic-offensive",
-      "title": "purpleprobe/purpleprobe: Open-source autonomous AI Pentesting - PurpleProbe : autonomous recon, vulnerability scanning & reporting with human-approved guardrails. LLM-driven red team control room – FastAPI + Angular, multi-tenant, Docker-sandboxed nmap/sqlmap. AGPL-3.0",
-      "url": "https://github.com/purpleprobe/purpleprobe",
-      "published": "2026-12-07",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 36,
-      "matched_terms": [
-        "ai pentest"
-      ],
-      "summary": "Repositório novo com 10 estrelas; tópicos: ai, ai-cyber-defense, ai-cyber-security, ai-governance, ai-security, claude-security-plugin, cybersecurity, cybersecurity-lab, cybersecurity-tools, ethical-hacking, ethical-hacking-tools, mcp, mcp-security, offensive-security, penetration-testing, pentest-tool, pentesting, purple-team, red-team.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-371552A0507F4D via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-C6C2C2CA1A30",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "CISA Just Warned About Agentic Offensive Frameworks: Here's What It Takes To Run One Safely",
-      "url": "https://snyk.io/blog/agentic-offensive-frameworks-ai-pentester-safety/",
-      "published": "2026-12-02",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 33,
-      "matched_terms": [
-        "agentic offensive",
-        "ai pentest"
-      ],
-      "summary": "CISA warns that attackers are using agentic offensive frameworks to move faster. Learn what it takes to run AI pentests safely, from enforcing scope to validating findings.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-1915880E8B7661 via RADAR-SNYK. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-1123BF84117D",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "Wiz at Re:Invent: Secure AI with the breadth, depth, and speed it demands",
-      "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
-      "published": "2026-11-30",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "ai-powered attack"
-      ],
-      "summary": "Announcing new capabilities to help teams stay ahead of AI-powered attackers and agentic innovation, with deeper coverage and AI understanding from code to runtime",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-6E2800A6B6A175 via RADAR-WIZ. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-5C20EEEC0E36",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "D",
-      "kind": "radar-agentic-offensive",
-      "title": "Raven-Gt/ai-agent-attack-signatures: Traffic signatures and detection methodology for AI-powered penetration-testing agents. Audited 65 frameworks; only 10 leave an attributable fingerprint on the target side.",
-      "url": "https://github.com/Raven-Gt/ai-agent-attack-signatures",
-      "published": "2026-11-26",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 31,
-      "matched_terms": [
-        "penetration-testing agent"
-      ],
-      "summary": "Repositório novo com 85 estrelas; tópicos: agentic-ai, ai-agents, ai-security, attack-detection, blue-team, defensive-security, detection-engine, honeypot, ids, indicators-of-compromise, llm-security, network-security, osint, penetration-testing, pentest, security, security-tools, suricata, threat-detection, waf.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-004983EC00303A via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-0831C26038AD",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "LABScon26 Replay | Let’s Get Physical: Why Cybersecurity Needs Hardware-Based Security to Survive AI",
-      "url": "https://www.sentinelone.com/labs/labscon26-replay-let-s-get-physical-why-cybersecurity-needs-hardware-based-security-to-survive-ai/",
-      "published": "2026-11-12",
-      "observed_at": "2026-12-22T16:56:30Z",
-      "relevance_score": 42,
-      "matched_terms": [
-        "ai-driven attack"
-      ],
-      "summary": "Adyen’s Dino Dai Zovi shows how hardware security proven in payments can contain AI-driven attacks, even when vulnerabilities cannot be patched.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-FA3266F45ED140 via RADAR-SENTINELLABS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-8877101E7C02",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "How to Evaluate AI Agent Cybersecurity Capabilities",
-      "url": "https://www.wiz.io/blog/cyber-model-arena-ai-benchmark",
-      "published": "2026-11-10",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 39,
-      "matched_terms": [
-        "offensive agent"
-      ],
-      "summary": "A tutorial for building a benchmark for offensive agents, based on how we built the Wiz Cyber Model Arena",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-A1E38EF53BC1C6 via RADAR-WIZ. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-9DD23986E10E",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
-      "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
-      "published": "2026-12-15",
-      "observed_at": "2026-12-21T19:10:11Z",
-      "relevance_score": 35,
-      "matched_terms": [
-        "offensive framework"
-      ],
-      "summary": "Attackers used an Artex-like offensive framework to revise and redistribute credential-stealing malware seven times in less than two hours, affecting hundreds of organizations.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-1036FB9E7CE22D via RADAR-DARKREADING. Read the original before promoting."
-      },
-      "original_read": false
     }
   ]
 }
