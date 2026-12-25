@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-25 — CVE MCP Server, REA and a Decepticon queue fix
+
+- `ECO-172` CVE MCP Server (mukul975): read-only MCP server with 28 vulnerability and threat-intelligence lookups and a `triage_cve` orchestrator (composite score with a CISA KEV override). The README badge says MIT; the LICENSE file is Apache-2.0, which is what we record. URLScan submissions are the one write.
+- `ECO-173` REA (morluto): an agent reverse-engineering MCP server (Hopper/Ghidra/IDA, apktool, Frida, mitmproxy), listed as dual-use. No evidence of malicious use.
+- `RQ-OA-20261202-14` (Decepticon) moved from reviewing to accepted: the tool has had a registry record and dossier since 2026-12-21. Its published padding-oracle benchmark run is already covered by the dossier's self-reported XBOW 102/104.
+- Already in the repository and unchanged: Strix, Shannon and PentestGPT. A video description and a Reddit thread that pointed to these repositories were used as leads only, not cited.
+
 ## 2026-12-25 — Digests of 24 and 25 December: aerospace targeting by Hermes and ARTEX, five MCP CVEs, shared C2 between PentestCode and LeaderboardCoup, ArikExploit-AI
 
 - `CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026` (`SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12`): Hermes (DeepSeek and Grok through a relay, Claude Code client as harness) and ARTEX reconnaissance against 130+ US and European aerospace and defense suppliers, from four exposed operator workspaces. Hunt.io stresses that most of it is enumeration and operator-side logs; confirmed access is limited to 138 Artifactory admin logins and command execution on some hosts. Five operator IPs read verbatim go into the ARTEX and Hermes dossiers; the rest of the indicators stay queued (`RQ-DIG-20261225-03`).

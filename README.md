@@ -128,7 +128,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **85** | **32** | **29** | **12** | **1139** | **171** |
+| **40** | **85** | **32** | **29** | **12** | **1139** | **173** |
 
 <!-- gen:stats:end -->
 
@@ -1835,10 +1835,10 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 7 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
 | `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 25 |
-| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 49 |
+| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 50 |
 | `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 20 |
 | `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 18 |
-| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 22 |
+| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 23 |
 | `lab-exercise` | Training labs | Analyst training and onboarding | Threat intelligence | 8 |
 | `prompt-corpus` | Prompt corpora and datasets | Test inspiration and measurement | Threat intelligence or attribution | 8 |
 
