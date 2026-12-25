@@ -70,16 +70,16 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 ### A base em números
 
 <!-- BEGIN cti:report-base -->
-Contagens de `data/stats.json` em 2026-12-24. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
+Contagens de `data/stats.json` em 2026-12-25. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 92 | 4 | 88 | 0 | 69 | 82 |
-| Campanhas | 165 | 14 | 150 | 1 | 98 | 146 |
+| Campanhas | 166 | 14 | 151 | 1 | 99 | 146 |
 | Incidentes | 208 | 27 | 176 | 5 | 84 | 172 |
-| Relações no grafo | 1136 | 58 | 1048 | 30 | 317 | 994 |
+| Relações no grafo | 1139 | 58 | 1051 | 30 | 319 | 996 |
 
-**Fontes:** 1103. Confiabilidade A 399, B 471, C 119, D 113; credibilidade 1 166, 2 738, 3 169, 4 1, 6 29. **Vulnerabilidades:** 285. **Detecções:** 85 (N0 54, N1 4, N2 27, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1111. Confiabilidade A 401, B 474, C 119, D 113; credibilidade 1 166, 2 743, 3 169, 4 1, 6 32. **Vulnerabilidades:** 290. **Detecções:** 85 (N0 54, N1 4, N2 27, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -523,7 +523,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 56 |
+| 1 | ARTEX | 57 |
 | 2 | CAIRN | 10 |
 | 3 | CyberStrikeAI | 9 |
 

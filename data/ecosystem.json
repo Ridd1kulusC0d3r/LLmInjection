@@ -4429,5 +4429,29 @@
       "last_commit": "2025-01-17"
     },
     "agentic_offensive": true
+  },
+  {
+    "id": "ECO-171",
+    "type": "ecosystem",
+    "name": "ArikExploit-AI",
+    "owner": "Bushido-Arik",
+    "url": "https://github.com/Bushido-Arik/arikexploit-ai",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Self-hosted AI security testing platform (MIT) with a 17-agent swarm (supervisor, planner, pentest, recon, DAST, SAST/SBOM, cloud/infra, auth/BOLA, post-quantum audit, retester, teacher, reporting) on a pgvector attack-pattern knowledge base, an isolated tool-runner container for nmap, sqlmap, nuclei and similar CLI tools, voice control and 25+ local or cloud model providers. Dual-use signals stated in the README: a teacher agent that keeps learning attack techniques around the clock with no active mission, payload variants with WAF-bypass corrections, an optional red-team mode, and an automatic fallback to a local model whenever an external provider refuses or times out. Repository created 2026-12-23 (50 commits by 2026-12-24); no evidence of malicious use and no exposed instances in the tracker.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-25 from README and LICENSE (git clone --depth 50); lead from a user-shared post, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-25",
+    "verification": {
+      "method": "git clone --depth 50; README and LICENSE read with python3 -I",
+      "checked": "2026-12-25",
+      "reachable": true,
+      "license": "MIT",
+      "last_commit": "2026-12-23"
+    },
+    "agentic_offensive": true
   }
 ]

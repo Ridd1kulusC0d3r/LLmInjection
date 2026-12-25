@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "generated_by": "scripts/data_quality.py",
     "datasets": [
       "actors",
@@ -13,13 +13,13 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 844,
-    "single_source_share": 0.627,
-    "single_publisher_share": 0.643,
+    "records": 850,
+    "single_source_share": 0.628,
+    "single_publisher_share": 0.645,
     "top5_publisher_share": 0.192,
-    "orphan_share": 0.315,
+    "orphan_share": 0.318,
     "missing_evidence": 2,
-    "sources_median_verification_age_days": 3,
+    "sources_median_verification_age_days": 4,
     "iocs_past_valid_until": 24
   },
   "datasets": {
@@ -71,11 +71,11 @@
       "missing_evidence_records": []
     },
     "campaigns": {
-      "records": 165,
+      "records": 166,
       "single_source": 143,
-      "single_source_share": 0.867,
+      "single_source_share": 0.861,
       "single_publisher": 146,
-      "single_publisher_share": 0.885,
+      "single_publisher_share": 0.88,
       "orphans": 1,
       "orphan_share": 0.006,
       "missing_evidence": 0,
@@ -122,8 +122,8 @@
       "single_source_share": 0.803,
       "single_publisher": 172,
       "single_publisher_share": 0.827,
-      "orphans": 17,
-      "orphan_share": 0.082,
+      "orphans": 16,
+      "orphan_share": 0.077,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "evidence_status",
@@ -172,7 +172,6 @@
         "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026",
         "INCIDENT-DRAGOS-TURNTAG-STRUVITE-2026-07",
         "INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11",
-        "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12",
         "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
         "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026"
       ],
@@ -242,13 +241,13 @@
       ]
     },
     "vulnerabilities": {
-      "records": 285,
-      "single_source": 135,
-      "single_source_share": 0.474,
-      "single_publisher": 136,
-      "single_publisher_share": 0.477,
-      "orphans": 174,
-      "orphan_share": 0.611,
+      "records": 290,
+      "single_source": 140,
+      "single_source_share": 0.483,
+      "single_publisher": 141,
+      "single_publisher_share": 0.486,
+      "orphans": 179,
+      "orphan_share": 0.617,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "confidence"
@@ -311,14 +310,14 @@
     }
   },
   "publisher_concentration": {
-    "citations": 1417,
-    "publishers": 427,
+    "citations": 1424,
+    "publishers": 429,
     "hhi": 0.0143,
     "top": [
       {
         "publisher": "Google Threat Intelligence Group",
         "citations": 86,
-        "share": 0.061
+        "share": 0.06
       },
       {
         "publisher": "offensive.agency / ONYPHE",
@@ -327,8 +326,8 @@
       },
       {
         "publisher": "GitHub Advisory Database",
-        "citations": 47,
-        "share": 0.033
+        "citations": 49,
+        "share": 0.034
       },
       {
         "publisher": "CVE Program (CNA: GitHub_M)",
@@ -344,11 +343,11 @@
   },
   "verification_age": {
     "sources": {
-      "records": 1103,
-      "median_days": 3,
-      "max_days": 85,
+      "records": 1111,
+      "median_days": 4,
+      "max_days": 86,
       "buckets": {
-        "0-90": 1103,
+        "0-90": 1111,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,
@@ -357,8 +356,8 @@
     },
     "actors": {
       "records": 92,
-      "median_days": 44,
-      "max_days": 85,
+      "median_days": 45,
+      "max_days": 86,
       "buckets": {
         "0-90": 92,
         "91-180": 0,
