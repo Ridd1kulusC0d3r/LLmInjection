@@ -49,7 +49,7 @@
 | [T3MP3ST](https://offensive.agency/agent/t3mp3st) | `TOOL-T3MP3ST` | 1 | 0 | 0 | 6 | 3333 |
 | [WormXGPT](https://offensive.agency/agent/wormxgpt) | `TOOL-WORMXGPT` | 1 | 1 | 0 | 4 | 3005 |
 | [AgenticPentest](https://offensive.agency/agent/agenticpentest) | `TOOL-AGENTICPENTEST` | 0 | 0 | 0 | 3 |  |
-| [Anonymous V2](https://offensive.agency/agent/anonymousv2) | sem registro | 0 | 0 | 0 | 0 |  |
+| [Anonymous V2](https://offensive.agency/agent/anonymousv2) | `TOOL-ANONYMOUSV2` | 0 | 0 | 0 | 0 |  |
 | [Bug Bounty Platform](https://offensive.agency/agent/bug-bounty-platform) | `TOOL-BUG-BOUNTY-PLATFORM` | 0 | 0 | 0 | 1 |  |
 | [Jiutouniao](https://offensive.agency/agent/jiutouniao) | `TOOL-JIUTOUNIAO` | 0 | 0 | 0 | 0 |  |
 | [Ocellus](https://offensive.agency/agent/ocellus) | `TOOL-OCELLUS` | 0 | 0 | 0 | 0 |  |
