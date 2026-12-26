@@ -3203,13 +3203,36 @@
     "first_seen": "2026-12",
     "last_seen": "2026-12",
     "reported": "2026-12-21",
-    "summary": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Impacto regional não demonstrado nas fontes consultadas.",
+    "summary": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Update #3 (2026-12-23): a GitHub skill kit added a Windows-only backdoor that hides as RuntimeBroker.exe and takes commands over WebSocket on TCP 406; update #4 (2026-12-24): no new malicious skills seen and the contract's C2 domain no longer resolves. Shared infrastructure (this repository's assessment, moderate confidence; neither vendor links the two): the backdoor JFrog added on 2026-12-23 and the bot Censys found in the PentestCode download-swap campaign try the same four C2 domains (moooooooooooops[.]cv, mops[.]to, intelij[.]cv, msicenterservice[.]com), use a plain WebSocket on TCP 406 with 408 also configured, install to C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe with the mutex Global\\RuntimeBrokerAds and add Defender exclusions; 192[.]162[.]199[.]167 appears in both. The file hashes differ, so this is one bot family and C2 set, not the same sample; a shared operator or a shared bot supplier are both open. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+      "SRC-JFROG-LEADERBOARDCOUP-2026-12",
+      "SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-JFROG-LEADERBOARDCOUP-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026",
+    "type": "campaign",
+    "name": "Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-07",
+    "last_seen": "2026-11",
+    "reported": "2026-12-21",
+    "summary": "Hunt.io reconstructs the work from four exposed operator workspaces (open directories on ports 18080, 9999, 8080 and 18788, seen mid-October to late November 2026, nearly 30,000 files), linked by operational overlap rather than a shared file. A Hermes pipeline, driven by DeepSeek and Grok models through a third-party relay with the Claude Code client as the harness (no evidence that Claude models ran the operations), did a full 85-minute run against one test-and-measurement company on 2026-08-04: 433 subdomains, 457 live web assets, 120 nuclei findings and 1,000 employee e-mails from breach aggregators. Target lists name 130 defense and aerospace suppliers, 1,588 hostnames spanning a US aerospace supplier and DOE NNSA infrastructure, and a scanner dataset of 4,629 records against US policy institutions and think tanks. A JFrog Artifactory sweep on 2026-07-30/31 tested about 320 targets and reached admin access on 138, one of them a European aerospace manufacturer; an AI-platform sweep of about 3,500 hosts found two real Open WebUI installs at one US national laboratory. Hunt.io stresses that most of this is enumeration and operator-side logs, not confirmed compromise; the exceptions are the Artifactory admin access and command execution on some hosts. The operator seeded the targets and overrode model refusals by asserting blanket authorization. No named actor; Simplified Chinese artifacts across the nodes. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
+    ],
+    "regions": [
+      "US",
+      "EUROPE"
     ]
   }
 ]

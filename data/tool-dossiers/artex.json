@@ -5,7 +5,7 @@
     "tool_id": "TOOL-ARTEX",
     "hub_id": "HUB-ARTEX",
     "diamond_id": "DM-TOOL-ARTEX",
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "tier": "A",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -907,6 +907,26 @@
       "source_ids": [
         "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12",
         "SRC-ARTEFACTS-SH-AOF-2026-12"
+      ]
+    },
+    {
+      "kind": "ip",
+      "value": "96[.]44[.]157[.]145: host do ARTEX e do ledger cve-ops, diretório aberto na TCP 18788 (meados de out. a fim de nov. 2026)",
+      "where": "host do operador",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
+      ]
+    },
+    {
+      "kind": "ip",
+      "value": "130[.]94[.]114[.]30 (TCP 18080, nó que sondou assistente de IA), 64[.]94[.]85[.]174 (TCP 9999, varredura de plataformas de IA) e 82[.]26[.]171[.]177 (proxy residencial na 9999): outros nós do mesmo operador segundo a Hunt.io",
+      "where": "host do operador",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
       ]
     }
   ],
@@ -2112,6 +2132,7 @@
     "SRC-NVD-CVE-2026-151925",
     "SRC-ARTEFACTS-SH-AOF-2026-12",
     "SRC-MERLON-DIVD-FAZANT-2026-11",
-    "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12"
+    "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12",
+    "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
   ]
 }

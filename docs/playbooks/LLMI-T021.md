@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 11 record(s), 9 publisher(s), best grade A, newest 2026 |
+| Evidence | 11 record(s), 10 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 3 specification(s) |
 | Controls | 3 |

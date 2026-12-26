@@ -2,6 +2,23 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-25 — CVE MCP Server, REA and a Decepticon queue fix
+
+- `ECO-172` CVE MCP Server (mukul975): read-only MCP server with 28 vulnerability and threat-intelligence lookups and a `triage_cve` orchestrator (composite score with a CISA KEV override). The README badge says MIT; the LICENSE file is Apache-2.0, which is what we record. URLScan submissions are the one write.
+- `ECO-173` REA (morluto): an agent reverse-engineering MCP server (Hopper/Ghidra/IDA, apktool, Frida, mitmproxy), listed as dual-use. No evidence of malicious use.
+- `RQ-OA-20261202-14` (Decepticon) moved from reviewing to accepted: the tool has had a registry record and dossier since 2026-12-21. Its published padding-oracle benchmark run is already covered by the dossier's self-reported XBOW 102/104.
+- Already in the repository and unchanged: Strix, Shannon and PentestGPT. A video description and a Reddit thread that pointed to these repositories were used as leads only, not cited.
+
+## 2026-12-25 — Digests of 24 and 25 December: aerospace targeting by Hermes and ARTEX, five MCP CVEs, shared C2 between PentestCode and LeaderboardCoup, ArikExploit-AI
+
+- `CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026` (`SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12`): Hermes (DeepSeek and Grok through a relay, Claude Code client as harness) and ARTEX reconnaissance against 130+ US and European aerospace and defense suppliers, from four exposed operator workspaces. Hunt.io stresses that most of it is enumeration and operator-side logs; confirmed access is limited to 138 Artifactory admin logins and command execution on some hosts. Five operator IPs read verbatim go into the ARTEX and Hermes dossiers; the rest of the indicators stay queued (`RQ-DIG-20261225-03`).
+- Five MCP vulnerabilities: IBM ContextForge cross-team token (CVE-2026-128883), Quarkus MCP predictable notification IDs (CVE-2026-157950) and forged sampling answers (CVE-2026-157949), fetch-mcp SSRF on literal-IP redirect hops (CVE-2026-159632, two GHSA entries for one flaw) and one-mcp credential exposure (CVE-2026-159135). The MongoDB MCP Server CVE stays queued (aggregator only).
+- Assessment, moderate confidence: the backdoor in JFrog's LeaderboardCoup update #3 and the bot in Censys's PentestCode download-swap campaign share four C2 domains, TCP 406/408, install path, mutex and one IP, with different hashes. Recorded as `shares-infrastructure-with`; neither vendor makes the link. The PentestCode dossier gains the Censys indicators (defanged, with roles and validity) and its victim and infrastructure facets.
+- Defensive context: `SRC-ANTHROPIC-OSS-SCANNER-2026-12` (self-reported figures) and `SRC-DEEPMIND-SECURITY-OVERSIGHT-2026-12` (rules first, model as judge only when needed).
+- Defenses: `examples/redirect_hop_guard.py` (each redirect hop checked, literal and IPv4-mapped IPv6 targets included) and `examples/agent_file_voice_guard.py` (agent files written in the customer's voice or ordering agents to skip other sellers), with tests.
+- Ecosystem: `ECO-171` ArikExploit-AI, a self-hosted 17-agent AI security testing platform (MIT, created 2026-12-23), flagged agentic_offensive for its round-the-clock attack-technique learning, WAF-bypass payload corrections and automatic fallback to a local model when a provider refuses. No evidence of malicious use.
+- Queue: AWS ARTEX detection guidance (body not retrieved), MongoDB MCP CVE, DeepMind white paper, METR control assessment and a related Censys post (`RQ-DIG-20261225-01..06`).
+
 ## 2026-12-24 — AOF quadrant: reporting breadth against confirmed hosts, checked against an outside chart and OpenAttacks
 
 - New generated view (`scripts/build_aof_quadrant.py`, exposure tab, `docs/pt-BR/QUADRANTE-AOF.md`): the 20 offensive frameworks with the widest public reporting among the 35 the exposure tracker follows. Reporting breadth is the number of distinct domains of the sources tied to each framework in this repository; hosts are the tracker's confirmed counts. Nothing is typed by hand.
