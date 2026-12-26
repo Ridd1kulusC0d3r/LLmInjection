@@ -8,7 +8,7 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
-| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 141 | 18 | 13 | 9 | 8 | 38 |
+| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 141 | 18 | 13 | 9 | 8 | 39 |
 | [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 8 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 9 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 3 |
@@ -279,6 +279,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 - `CAMPAIGN-ONYX-SLEET-AI-LURES` (2026-08, moderate): Onyx Sleet AI-generated lures against South Korea
 - `CAMPAIGN-ARTEX-MULTI-MODEL-OPERATOR` (2026-08, high): Chinese-speaking ARTEX multi-model operator targeting 19 markets
 - `CAMPAIGN-ARTEX-EXTORTION-AND-PRC-CLUSTERS` (2026-08, high): ARTEX agentic offensive framework use by extortion groups and suspected PRC-nexus clusters
+- `CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026` (2026-07, moderate): Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers
 - `INCIDENT-OKTA-ARTEX-ENTERTAINMENT-42MIN` (2026, moderate): ARTEX agent plants a web shell and dumps an entertainment company's customer database in 42 minutes (Okta)
 - `CAMPAIGN-O-UNC-103-ARTEX-IDENTITY` (2026, moderate): O-UNC-103: ARTEX and other agentic frameworks against identity tenants of US semiconductor, media and policy organisations (Okta)
 

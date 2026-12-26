@@ -5451,7 +5451,27 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Impacto regional não demonstrado nas fontes consultadas.",
+      "description": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Update #3 (2026-12-23): a GitHub skill kit added a Windows-only backdoor that hides as RuntimeBroker.exe and takes commands over WebSocket on TCP 406; update #4 (2026-12-24): no new malicious skills seen and the contract's C2 domain no longer resolves. Shared infrastructure (this repository's assessment, moderate confidence; neither vendor links the two): the backdoor JFrog added on 2026-12-23 and the bot Censys found in the PentestCode download-swap campaign try the same four C2 domains (moooooooooooops[.]cv, mops[.]to, intelij[.]cv, msicenterservice[.]com), use a plain WebSocket on TCP 406 with 408 also configured, install to C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe with the mutex Global\\RuntimeBrokerAds and add Defender exclusions; 192[.]162[.]199[.]167 appears in both. The file hashes differ, so this is one bot family and C2 set, not the same sample; a shared operator or a shared bot supplier are both open. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--e5c65143-c3f2-5461-b338-9989eb6c21b2",
+      "created": "2026-07-01T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers",
+      "x_llminjection_id": "CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Hunt.io reconstructs the work from four exposed operator workspaces (open directories on ports 18080, 9999, 8080 and 18788, seen mid-October to late November 2026, nearly 30,000 files), linked by operational overlap rather than a shared file. A Hermes pipeline, driven by DeepSeek and Grok models through a third-party relay with the Claude Code client as the harness (no evidence that Claude models ran the operations), did a full 85-minute run against one test-and-measurement company on 2026-08-04: 433 subdomains, 457 live web assets, 120 nuclei findings and 1,000 employee e-mails from breach aggregators. Target lists name 130 defense and aerospace suppliers, 1,588 hostnames spanning a US aerospace supplier and DOE NNSA infrastructure, and a scanner dataset of 4,629 records against US policy institutions and think tanks. A JFrog Artifactory sweep on 2026-07-30/31 tested about 320 targets and reached admin access on 138, one of them a European aerospace manufacturer; an AI-platform sweep of about 3,500 hosts found two real Open WebUI installs at one US national laboratory. Hunt.io stresses that most of this is enumeration and operator-side logs, not confirmed compromise; the exceptions are the Artifactory admin access and command execution on some hosts. The operator seeded the targets and overrode model refusals by asserting blanket authorization. No named actor; Simplified Chinese artifacts across the nodes. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -9571,7 +9591,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Censys reconstructed the campaign from 3,062 files left in an open directory on the operator's own server: agent activity logs, task records, per-target scripts and both payloads, covering 2026-12-20 20:38 to 2026-12-22 10:53 UTC. The operator ran the attacks through PentestCode, an open-source AI penetration-testing agent, giving it short instructions in Russian (for example to dig in quietly and set traps for the site admin). The agent's goal record lists 36 target domains and its records cover 604 hosts; it used a different flaw per site (SQL injection, an authorisation bypass, unrestricted file upload, an unauthenticated software-listing form, a WordPress plugin CVE) and placed PHP webshells. Download links were swapped on Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World (a script on all 129,444 Vimm's Lair game pages, 18,792 Ziperto posts, 13,442 Windows10Download listings), with database triggers on Vimm's Lair to restore the changes after cleanup; account data was also copied from MemuPlay and a SoftDeluxe employee application. The payload is a loader that adds Microsoft Defender exclusions and installs a remote-control bot; VirusTotal received it 525 times from 453 sources by 2026-12-22. Censys does not say which of the two projects named PentestCode was used.",
+      "description": "Censys reconstructed the campaign from 3,062 files left in an open directory on the operator's own server: agent activity logs, task records, per-target scripts and both payloads, covering 2026-12-20 20:38 to 2026-12-22 10:53 UTC. The operator ran the attacks through PentestCode, an open-source AI penetration-testing agent, giving it short instructions in Russian (for example to dig in quietly and set traps for the site admin). The agent's goal record lists 36 target domains and its records cover 604 hosts; it used a different flaw per site (SQL injection, an authorisation bypass, unrestricted file upload, an unauthenticated software-listing form, a WordPress plugin CVE) and placed PHP webshells. Download links were swapped on Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World (a script on all 129,444 Vimm's Lair game pages, 18,792 Ziperto posts, 13,442 Windows10Download listings), with database triggers on Vimm's Lair to restore the changes after cleanup; account data was also copied from MemuPlay and a SoftDeluxe employee application. The payload is a loader that adds Microsoft Defender exclusions and installs a remote-control bot; VirusTotal received it 525 times from 453 sources by 2026-12-22. Censys does not say which of the two projects named PentestCode was used. Shared infrastructure with the LeaderboardCoup campaign (see its record and the shares-infrastructure-with relationship; this repository's assessment, moderate confidence; neither vendor links the two): the backdoor JFrog added on 2026-12-23 and the bot Censys found in the PentestCode download-swap campaign try the same four C2 domains (moooooooooooops[.]cv, mops[.]to, intelij[.]cv, msicenterservice[.]com), use a plain WebSocket on TCP 406 with 408 also configured, install to C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe with the mutex Global\\RuntimeBrokerAds and add Defender exclusions; 192[.]162[.]199[.]167 appears in both. The file hashes differ, so this is one bot family and C2 set, not the same sample; a shared operator or a shared bot supplier are both open.",
       "confidence": 60
     },
     {
@@ -42508,6 +42528,214 @@
     {
       "type": "x-llminjection-source",
       "spec_version": "2.1",
+      "id": "x-llminjection-source--aa8543eb-b839-5440-83cd-76cfc0c34c7f",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Autonomous AI agents targeted 130+ US and European aerospace and defense suppliers",
+      "x_llminjection_id": "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Hunt.io",
+          "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+          "external_id": "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--9648be30-7326-5af0-9999-4fd1da8f5476",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "IBM security bulletin: ContextForge MCP Gateway cross-team access (CVE-2026-128883)",
+      "x_llminjection_id": "SRC-IBM-CONTEXTFORGE-CVE-2026-128883",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "IBM",
+          "url": "https://www.ibm.com/support/pages/node/7300252",
+          "external_id": "SRC-IBM-CONTEXTFORGE-CVE-2026-128883"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--be5fd3b2-d5a2-592f-a194-8454b9b7e899",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "GHSA-fx5w-wpqg-ghcj: Quarkus MCP predictable notification stream IDs (CVE-2026-157950)",
+      "x_llminjection_id": "SRC-GHSA-QUARKUS-MCP-CVE-2026-157950",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-fx5w-wpqg-ghcj",
+          "external_id": "SRC-GHSA-QUARKUS-MCP-CVE-2026-157950"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--13e40178-96dc-5f24-a5b6-df92dc76fabf",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Red Hat CVE page: Quarkus MCP server forged responses to server-initiated requests (CVE-2026-157949)",
+      "x_llminjection_id": "SRC-REDHAT-CVE-2026-157949",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Red Hat",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-157949",
+          "external_id": "SRC-REDHAT-CVE-2026-157949"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--90677082-d43e-5416-a6dd-b470bc81247c",
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "fetch-mcp advisories GHSA-5rr2-84x3-mw4g and GHSA-g73w-v5cm-jjpf: SSRF check skipped on literal-IP redirect hops (CVE-2026-159632)",
+      "x_llminjection_id": "SRC-GHSA-FETCH-MCP-REDIRECT-SSRF-2026",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "YawLabs / GitHub Advisory Database",
+          "url": "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g",
+          "external_id": "SRC-GHSA-FETCH-MCP-REDIRECT-SSRF-2026"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--1b7503be-49c5-5c31-8bc9-847903d2d35f",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "GHSA-v45f-f96r-pmq4: one-mcp exposes stored MCP service credentials to non-admin users (CVE-2026-159135)",
+      "x_llminjection_id": "SRC-GHSA-ONE-MCP-CVE-2026-159135",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-v45f-f96r-pmq4",
+          "external_id": "SRC-GHSA-ONE-MCP-CVE-2026-159135"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e616982d-1587-5dfa-bd95-5f2725720f3f",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "OSS Scanner: early results and updates",
+      "x_llminjection_id": "SRC-ANTHROPIC-OSS-SCANNER-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Anthropic",
+          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+          "external_id": "SRC-ANTHROPIC-OSS-SCANNER-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--1097813e-614b-5966-bee4-2840192a0481",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Bringing real-time security oversight to AI agents",
+      "x_llminjection_id": "SRC-DEEPMIND-SECURITY-OVERSIGHT-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "external_id": "SRC-DEEPMIND-SECURITY-OVERSIGHT-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
       "id": "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
       "created": "2026-09-30T00:00:00.000Z",
       "modified": "2026-12-25T00:00:00.000Z",
@@ -50993,6 +51221,161 @@
           "source_name": "ghsa",
           "external_id": "GHSA-pm4x-324j-fwfj",
           "url": "https://github.com/advisories/GHSA-pm4x-324j-fwfj"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--c8c6e6c6-51e3-5d21-b5a3-97ac2fff470d",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "IBM ContextForge MCP Gateway: a team-scoped API token reads and changes other teams",
+      "x_llminjection_id": "VULN-CONTEXTFORGE-CVE-2026-128883",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-639; CVSS 3.1 8.1 (IBM). Single-team management endpoints skip the token's team restriction, so an API token limited to one team can read another team's details, members and pending invitations and, if its owner holds extra permissions, change that team's membership. Fixed in 1.1.2; exploitation in the wild not mentioned. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-128883",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128883"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--37418d9b-9427-5e98-8272-772944554fba",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Quarkus MCP extension: predictable notification stream IDs let one user hijack another's stream",
+      "x_llminjection_id": "VULN-QUARKUS-MCP-CVE-2026-157950",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-340; CVSS 3.1 8.8. Transient notification connections use sequential identifiers with no ownership check, so an authenticated user can intercept, alter or close other users' notification streams. The GitHub entry is unreviewed and lists no affected or fixed versions. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-157950",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157950"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-fx5w-wpqg-ghcj",
+          "url": "https://github.com/advisories/GHSA-fx5w-wpqg-ghcj"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--8592b067-2ce7-5ce1-b595-6a9521170e52",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Quarkus MCP server: another client can forge the answer to a sampling or elicitation request",
+      "x_llminjection_id": "VULN-QUARKUS-MCP-CVE-2026-157949",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-346; CVSS 3.1 6.5 (Red Hat, Moderate). Server-initiated requests are tracked in a shared tracker with predictable IDs and no check of the answering connection, so a different client can reply to a request meant for another and feed forged results into tool runs or sampling output. The publication date is the day the item reached the digest; Red Hat's page does not show one. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-157949",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-157949"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--6755cd7d-1fdc-5a69-bed3-2029af632752",
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-09-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses",
+      "x_llminjection_id": "VULN-FETCH-MCP-CVE-2026-159632",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-918; CVSS 3.1 7.4 (repository advisory), CVSS 4.0 8.3 (GitHub entry with the CVE, published 2026-12-25). The SSRF check ran only on the first URL, so a public URL could redirect to loopback, private, link-local or cloud-metadata addresses and the response went back to the model; an indirect prompt injection is enough to trigger the fetch. The fix re-checks every hop and needs an operator opt-in before a tool call can turn the guard off. The two GHSA entries describe the same flaw. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-159632",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159632"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-5rr2-84x3-mw4g",
+          "url": "https://github.com/advisories/GHSA-5rr2-84x3-mw4g"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-g73w-v5cm-jjpf",
+          "url": "https://github.com/advisories/GHSA-g73w-v5cm-jjpf"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--39604844-80fa-526b-a1f7-f0520867427d",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "one-mcp: non-admin users read stored MCP service credentials",
+      "x_llminjection_id": "VULN-ONE-MCP-CVE-2026-159135",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-200; CVSS 4.0 7.1. A marketplace read endpoint lacks the admin check, so any signed-in non-admin user can read the API keys, bearer tokens and passwords stored for the MCP services the gateway fronts. Unreviewed GitHub entry; EPSS 0.46%. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-159135",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159135"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-v45f-f96r-pmq4",
+          "url": "https://github.com/advisories/GHSA-v45f-f96r-pmq4"
         }
       ]
     },
@@ -76660,6 +77043,69 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--c94c804f-1492-5000-985c-0a2709efaffe",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "campaign--e5c65143-c3f2-5461-b338-9989eb6c21b2",
+      "target_ref": "tool--0e0c73b5-6cf8-58d1-a452-0284940928ed",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1307",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2998a03c-e79e-5fcd-9267-36c5c26a6f81",
+      "created": "2026-07-01T00:00:00.000Z",
+      "modified": "2026-07-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "uses",
+      "source_ref": "campaign--e5c65143-c3f2-5461-b338-9989eb6c21b2",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1308",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2b6ddf0c-6149-5812-9df6-3a6eff4baec8",
+      "created": "2026-12-20T00:00:00.000Z",
+      "modified": "2026-12-20T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "shares-infrastructure-with",
+      "source_ref": "incident--c9bd9843-41ae-59de-b287-20f2663f06fe",
+      "target_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1309",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -80830,6 +81276,48 @@
       "target_ref": "x-llminjection-source--c829e46c-7084-5a96-aac0-bbb0d5c120a0",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12>SRC-JFROG-LEADERBOARDCOUP-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7c7a1a69-e59f-572a-94be-c8f6229da4e7",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
+      "target_ref": "x-llminjection-source--5e39bd9d-5b67-597c-af5a-d216aed1aea5",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12>SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fe872da3-dc74-56cc-8151-bb24dabf036e",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--e5c65143-c3f2-5461-b338-9989eb6c21b2",
+      "target_ref": "x-llminjection-source--aa8543eb-b839-5440-83cd-76cfc0c34c7f",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026>SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -98260,6 +98748,111 @@
       "target_ref": "x-llminjection-source--90181684-395c-5d49-a9b8-2eabe7e9c9c6",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:VULN-ARTEX-CVE-2026-151891>SRC-NVD-CVE-2026-151891",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--725dac3f-d971-55c0-b38e-0334b12e4a34",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--c8c6e6c6-51e3-5d21-b5a3-97ac2fff470d",
+      "target_ref": "x-llminjection-source--9648be30-7326-5af0-9999-4fd1da8f5476",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-CONTEXTFORGE-CVE-2026-128883>SRC-IBM-CONTEXTFORGE-CVE-2026-128883",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--13fcd0d4-265f-5a6f-8451-fcb41071a3f1",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--37418d9b-9427-5e98-8272-772944554fba",
+      "target_ref": "x-llminjection-source--be5fd3b2-d5a2-592f-a194-8454b9b7e899",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-QUARKUS-MCP-CVE-2026-157950>SRC-GHSA-QUARKUS-MCP-CVE-2026-157950",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--34d9f90f-06d3-5f2f-b1d2-077ae5719e00",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--8592b067-2ce7-5ce1-b595-6a9521170e52",
+      "target_ref": "x-llminjection-source--13e40178-96dc-5f24-a5b6-df92dc76fabf",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-QUARKUS-MCP-CVE-2026-157949>SRC-REDHAT-CVE-2026-157949",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ce3d0803-3419-58fe-b3f3-b53fdc8cd2ed",
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-09-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--6755cd7d-1fdc-5a69-bed3-2029af632752",
+      "target_ref": "x-llminjection-source--90677082-d43e-5416-a6dd-b470bc81247c",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-FETCH-MCP-CVE-2026-159632>SRC-GHSA-FETCH-MCP-REDIRECT-SSRF-2026",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--31487223-caee-504d-a3ba-8a36efac069e",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--39604844-80fa-526b-a1f7-f0520867427d",
+      "target_ref": "x-llminjection-source--1b7503be-49c5-5c31-8bc9-847903d2d35f",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-ONE-MCP-CVE-2026-159135>SRC-GHSA-ONE-MCP-CVE-2026-159135",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -118871,6 +119464,7 @@
         "campaign--fd217aaf-8a50-5a27-af9e-7f63ed8fd4f1",
         "campaign--abdb2332-fcf2-5e9e-8cff-bac4642e263d",
         "campaign--783a8521-954b-527b-958f-aa246150d973",
+        "campaign--e5c65143-c3f2-5461-b338-9989eb6c21b2",
         "incident--4e8ffef2-e905-5fc3-8db1-c4558db1afda",
         "incident--d8840ed5-53ff-5922-9a05-593b29207fdb",
         "incident--2a94f021-455e-5648-84f4-e796f0aaa428",
@@ -120408,6 +121002,14 @@
         "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
         "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
         "x-llminjection-source--733f26c1-392d-59e3-8e75-5fcf002f296d",
+        "x-llminjection-source--aa8543eb-b839-5440-83cd-76cfc0c34c7f",
+        "x-llminjection-source--9648be30-7326-5af0-9999-4fd1da8f5476",
+        "x-llminjection-source--be5fd3b2-d5a2-592f-a194-8454b9b7e899",
+        "x-llminjection-source--13e40178-96dc-5f24-a5b6-df92dc76fabf",
+        "x-llminjection-source--90677082-d43e-5416-a6dd-b470bc81247c",
+        "x-llminjection-source--1b7503be-49c5-5c31-8bc9-847903d2d35f",
+        "x-llminjection-source--e616982d-1587-5dfa-bd95-5f2725720f3f",
+        "x-llminjection-source--1097813e-614b-5966-bee4-2840192a0481",
         "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
@@ -120694,6 +121296,11 @@
         "vulnerability--7dafd922-f65b-5e2c-8a5c-939f05be61f5",
         "vulnerability--24c3bfcc-4574-543c-b9b7-7adac1dba107",
         "vulnerability--eec1d9c8-d3d5-5641-a1f9-c9f0b6923c23",
+        "vulnerability--c8c6e6c6-51e3-5d21-b5a3-97ac2fff470d",
+        "vulnerability--37418d9b-9427-5e98-8272-772944554fba",
+        "vulnerability--8592b067-2ce7-5ce1-b595-6a9521170e52",
+        "vulnerability--6755cd7d-1fdc-5a69-bed3-2029af632752",
+        "vulnerability--39604844-80fa-526b-a1f7-f0520867427d",
         "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
         "tool--6e5b0813-8e45-5ca9-9452-75bf54e35821",
         "tool--7d339828-1353-5e5c-9dc5-914f3c8d79cf",
@@ -121925,6 +122532,9 @@
         "relationship--14f65c20-bcbb-56de-96dd-97bfbed1ad49",
         "relationship--00a6c31e-bd3f-593f-92a1-febc7e58b75f",
         "relationship--98d9f6cc-41a3-5bd7-8fa1-c77c23e04e53",
+        "relationship--c94c804f-1492-5000-985c-0a2709efaffe",
+        "relationship--2998a03c-e79e-5fcd-9267-36c5c26a6f81",
+        "relationship--2b6ddf0c-6149-5812-9df6-3a6eff4baec8",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -122124,6 +122734,8 @@
         "relationship--e9239f5e-87cc-588d-856d-ca41a47c90ff",
         "relationship--7202379e-ef90-5beb-8bce-a9501b786a58",
         "relationship--f4af0fc1-e8ae-5c83-8490-e402acac5ea7",
+        "relationship--7c7a1a69-e59f-572a-94be-c8f6229da4e7",
+        "relationship--fe872da3-dc74-56cc-8151-bb24dabf036e",
         "relationship--6726a952-b3a6-5609-86af-fecc2421ea90",
         "relationship--d49559a2-a5a4-5e76-b264-189a001de074",
         "relationship--f84e48a1-8503-5020-960f-afae89e1a8e5",
@@ -122954,6 +123566,11 @@
         "relationship--d5ce9cd0-33e2-551e-b5e0-b48f2a372a4c",
         "relationship--d9acd7df-6ee3-50fb-aeec-206a044b9ebb",
         "relationship--5e14a37d-47bd-5476-8cc1-353ff3fbb82d",
+        "relationship--725dac3f-d971-55c0-b38e-0334b12e4a34",
+        "relationship--13fcd0d4-265f-5a6f-8451-fcb41071a3f1",
+        "relationship--34d9f90f-06d3-5f2f-b1d2-077ae5719e00",
+        "relationship--ce3d0803-3419-58fe-b3f3-b53fdc8cd2ed",
+        "relationship--31487223-caee-504d-a3ba-8a36efac069e",
         "relationship--0343f4c4-d621-54ad-a521-73e6b9da64f2",
         "relationship--fc3a73c6-5f87-5789-92e5-af5b0dddac0e",
         "relationship--faf03a0e-ee4c-5f08-98cc-029cfed84229",

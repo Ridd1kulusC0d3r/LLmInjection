@@ -7730,5 +7730,134 @@
     "source_ids": [
       "SRC-NVD-CVE-2026-151891"
     ]
+  },
+  {
+    "id": "VULN-CONTEXTFORGE-CVE-2026-128883",
+    "type": "vulnerability",
+    "name": "IBM ContextForge MCP Gateway: a team-scoped API token reads and changes other teams",
+    "kind": "authorization-bypass",
+    "package": "IBM ContextForge MCP Gateway (IBM/mcp-context-forge)",
+    "ecosystem": "other",
+    "identifiers": [
+      "CVE-2026-128883"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 1.0.0, <= 1.1.1"
+    ],
+    "patched": [
+      "1.1.2"
+    ],
+    "published": "2026-12-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-639; CVSS 3.1 8.1 (IBM). Single-team management endpoints skip the token's team restriction, so an API token limited to one team can read another team's details, members and pending invitations and, if its owner holds extra permissions, change that team's membership. Fixed in 1.1.2; exploitation in the wild not mentioned. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-IBM-CONTEXTFORGE-CVE-2026-128883"
+    ]
+  },
+  {
+    "id": "VULN-QUARKUS-MCP-CVE-2026-157950",
+    "type": "vulnerability",
+    "name": "Quarkus MCP extension: predictable notification stream IDs let one user hijack another's stream",
+    "kind": "authorization-bypass",
+    "package": "Quarkus MCP server extension",
+    "ecosystem": "Maven",
+    "identifiers": [
+      "CVE-2026-157950",
+      "GHSA-fx5w-wpqg-ghcj"
+    ],
+    "severity": "high",
+    "affected": [
+      "unknown (unreviewed advisory)"
+    ],
+    "patched": [
+      "unknown"
+    ],
+    "published": "2026-12-24",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-340; CVSS 3.1 8.8. Transient notification connections use sequential identifiers with no ownership check, so an authenticated user can intercept, alter or close other users' notification streams. The GitHub entry is unreviewed and lists no affected or fixed versions. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-QUARKUS-MCP-CVE-2026-157950"
+    ]
+  },
+  {
+    "id": "VULN-QUARKUS-MCP-CVE-2026-157949",
+    "type": "vulnerability",
+    "name": "Quarkus MCP server: another client can forge the answer to a sampling or elicitation request",
+    "kind": "origin-validation",
+    "package": "quarkus-mcp-server-core",
+    "ecosystem": "Maven",
+    "identifiers": [
+      "CVE-2026-157949"
+    ],
+    "severity": "medium",
+    "affected": [
+      "not stated by Red Hat"
+    ],
+    "patched": [
+      "not stated by Red Hat"
+    ],
+    "published": "2026-12-24",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-346; CVSS 3.1 6.5 (Red Hat, Moderate). Server-initiated requests are tracked in a shared tracker with predictable IDs and no check of the answering connection, so a different client can reply to a request meant for another and feed forged results into tool runs or sampling output. The publication date is the day the item reached the digest; Red Hat's page does not show one. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-REDHAT-CVE-2026-157949"
+    ]
+  },
+  {
+    "id": "VULN-FETCH-MCP-CVE-2026-159632",
+    "type": "vulnerability",
+    "name": "fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses",
+    "kind": "ssrf",
+    "package": "@yawlabs/fetch-mcp",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-159632",
+      "GHSA-5rr2-84x3-mw4g",
+      "GHSA-g73w-v5cm-jjpf"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 0.3.0, < 0.7.1"
+    ],
+    "patched": [
+      "0.7.1"
+    ],
+    "published": "2026-09-24",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-918; CVSS 3.1 7.4 (repository advisory), CVSS 4.0 8.3 (GitHub entry with the CVE, published 2026-12-25). The SSRF check ran only on the first URL, so a public URL could redirect to loopback, private, link-local or cloud-metadata addresses and the response went back to the model; an indirect prompt injection is enough to trigger the fetch. The fix re-checks every hop and needs an operator opt-in before a tool call can turn the guard off. The two GHSA entries describe the same flaw. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-FETCH-MCP-REDIRECT-SSRF-2026"
+    ]
+  },
+  {
+    "id": "VULN-ONE-MCP-CVE-2026-159135",
+    "type": "vulnerability",
+    "name": "one-mcp: non-admin users read stored MCP service credentials",
+    "kind": "information-disclosure",
+    "package": "one-mcp (burugo/one-mcp)",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-159135",
+      "GHSA-v45f-f96r-pmq4"
+    ],
+    "severity": "high",
+    "affected": [
+      "<= 1.0.13"
+    ],
+    "patched": [
+      "fix commit referenced; no release named"
+    ],
+    "published": "2026-12-24",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-200; CVSS 4.0 7.1. A marketplace read endpoint lacks the admin check, so any signed-in non-admin user can read the API keys, bearer tokens and passwords stored for the MCP services the gateway fronts. Unreviewed GitHub entry; EPSS 0.46%. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-ONE-MCP-CVE-2026-159135"
+    ]
   }
 ]
