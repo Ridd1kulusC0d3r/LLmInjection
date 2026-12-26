@@ -1,17 +1,17 @@
 {
  "meta": {
-  "generated_at": "2026-12-25T20:23:14Z",
+  "generated_at": "2026-12-26T19:15:32Z",
   "offline": false,
   "watched_frameworks": 85,
-  "probed": 21,
+  "probed": 25,
   "policy": "Descoberta automática de fontes sobre agentes ofensivos. Uma fonte proposta não entra no radar sozinha: um analista lê, dá o grau (docs/SOURCE-GRADING.md) e liga o feed em data/radar-feeds.json numa mudança separada. Marque status rejected ou added para a fonte não voltar."
  },
  "candidates": [
   {
    "host": "blog.thinkst.com",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
-   "mentions": 2,
+   "last_seen": "2026-12-26",
+   "mentions": 1,
    "via": [
     "hacker-news"
    ],
@@ -24,10 +24,32 @@
     "published": "2026-12-17"
    },
    "status": "proposed",
+   "checked": "2026-12-26",
    "feed_url": "https://blog.thinkst.com/feed",
    "entries": 10,
-   "newest": "2026-12-16",
-   "checked": "2026-12-25"
+   "newest": "2026-12-16"
+  },
+  {
+   "host": "cyberscoop.com",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Exposed servers reveal how AI agents are going after the US government",
+    "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
+    "published": "2026-12-25"
+   },
+   "status": "proposed",
+   "feed_url": "https://cyberscoop.com/feed/",
+   "entries": 10,
+   "newest": "2026-12-24",
+   "checked": "2026-12-26"
   },
   {
    "host": "cybersixt.com",
@@ -47,10 +69,36 @@
    },
    "status": "proposed",
    "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "checked": "2026-12-26",
    "feed_url": "https://cybersixt.com/rss.xml",
-   "entries": 59,
-   "newest": "2026-12-25",
-   "checked": "2026-12-25"
+   "entries": 54,
+   "newest": "2026-12-26"
+  },
+  {
+   "host": "flare.io",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "radar-watch"
+   ],
+   "frameworks": [
+    "artex",
+    "hermes-agent"
+   ],
+   "example": {
+    "title": "Flare: 'LOLA', Storm-3358's Hermes Agent (DeepSeek, then Grok for planning) ran ARTEX-driven intrusions at lenders and payment firms; 71 recovered sessions, 15,000+ tool calls; Brazilian and Mexican victims",
+    "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions",
+    "published": "2026-12-17",
+    "feeds": [
+     "RADAR-DIGEST-QUEUE"
+    ]
+   },
+   "status": "proposed",
+   "feed_url": "https://flare.io/feed",
+   "entries": 10,
+   "newest": "2026-12-17",
+   "checked": "2026-12-26"
   },
   {
    "host": "forethreat.com",
@@ -70,15 +118,15 @@
    },
    "status": "proposed",
    "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "checked": "2026-12-26",
    "feed_url": "https://forethreat.com/rss.xml",
    "entries": 30,
-   "newest": "2026-12-25",
-   "checked": "2026-12-25"
+   "newest": "2026-12-26"
   },
   {
    "host": "hermesradar.io",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -92,10 +140,10 @@
     "published": "2026-12-22"
    },
    "status": "proposed",
+   "checked": "2026-12-26",
    "feed_url": "https://hermesradar.io/rss.xml",
    "entries": 60,
-   "newest": "2026-12-25",
-   "checked": "2026-12-25"
+   "newest": "2026-12-26"
   },
   {
    "host": "hol.org",
@@ -115,10 +163,59 @@
    },
    "status": "proposed",
    "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "checked": "2026-12-26",
    "feed_url": "https://hol.org/rss.xml",
    "entries": 50,
+   "newest": "2026-12-26"
+  },
+  {
+   "host": "ibtimes.sg",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "South Korean Banks breached by 26 year old using Claude Code and Artex",
+    "url": "https://www.ibtimes.sg/26-year-old-hacker-uses-claude-code-artex-breach-9-south-korean-banks-exposing-68000-peoples-98076",
+    "published": "2026-12-26"
+   },
+   "status": "proposed",
+   "feed_url": "https://ibtimes.sg/rss.xml",
+   "entries": 25,
+   "newest": "2026-12-26",
+   "checked": "2026-12-26"
+  },
+  {
+   "host": "infostealers.com",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "radar-watch"
+   ],
+   "frameworks": [
+    "artex",
+    "cyberstrikeai",
+    "pentagi"
+   ],
+   "example": {
+    "title": "Hudson Rock Cavalier adds an Offensive AI Frameworks feed: 2,990 active ARTEX, CyberStrikeAI, PentAGI and HexStrikeAI hosts across 56 countries in the week to 20 Dec",
+    "url": "https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/",
+    "published": "2026-12-20",
+    "feeds": [
+     "RADAR-DIGEST-QUEUE"
+    ]
+   },
+   "status": "proposed",
+   "feed_url": "https://www.infostealers.com/feed/",
+   "entries": 10,
    "newest": "2026-12-25",
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   {
    "host": "intel.threadlinqs.com",
@@ -138,10 +235,43 @@
    },
    "status": "proposed",
    "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "checked": "2026-12-26",
    "feed_url": "https://intel.threadlinqs.com/feed.xml",
    "entries": 50,
-   "newest": "2026-12-25",
-   "checked": "2026-12-25"
+   "newest": "2026-12-26"
+  },
+  {
+   "host": "offensive.agency",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "radar-watch"
+   ],
+   "frameworks": [
+    "artex",
+    "artex-cc",
+    "bugtraceai",
+    "deepaudit",
+    "nyxstrike",
+    "openhack",
+    "redamon",
+    "vulnclaw",
+    "xalgorix"
+   ],
+   "example": {
+    "title": "Offensive Agency 'Agents': dynamic tracker of offensive-agent console fingerprints (Viper, DeepAudit, VulnClaw, RedAmon, Xalgorix, BugTraceAI, ARTEX-CC, OpenHack, NyxStrike)",
+    "url": "https://www.offensive.agency/agents",
+    "published": "2026-12-21",
+    "feeds": [
+     "RADAR-DIGEST-QUEUE"
+    ]
+   },
+   "status": "proposed",
+   "feed_url": "https://offensive.agency/api/v1/feeds/new.atom",
+   "entries": 500,
+   "newest": "2026-12-26",
+   "checked": "2026-12-26"
   },
   {
    "host": "openattacks.ai",
@@ -163,10 +293,10 @@
    },
    "status": "proposed",
    "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "checked": "2026-12-26",
    "feed_url": "https://openattacks.ai/rss.xml",
    "entries": 390,
-   "newest": "2026-12-22",
-   "checked": "2026-12-25"
+   "newest": "2026-12-22"
   },
   {
    "host": "redtigersecurity.com",
@@ -187,16 +317,16 @@
     "published": "2026-12-23"
    },
    "status": "proposed",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
    "feed_url": "https://redtigersecurity.com/feed/",
    "entries": 100,
    "newest": "2026-12-25",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
    "checked": "2026-12-25"
   },
   {
    "host": "safedep.io",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -218,7 +348,7 @@
   {
    "host": "sdarchitect.blog",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -240,7 +370,7 @@
   {
    "host": "strix.ai",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -262,7 +392,7 @@
   {
    "host": "wired.com",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -300,11 +430,50 @@
     "published": "2026-12-23"
    },
    "status": "proposed",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
    "feed_url": "https://wpnews.pro/feed/rss",
    "entries": 20,
    "newest": "2026-12-25",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
    "checked": "2026-12-25"
+  },
+  {
+   "host": "security.com",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "radar-watch"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Symantec 'Mooncrack': 267 requests against a LiteLLM gateway and MCP honeypot seeking cloud metadata secrets and MCP tool code injection; no payload executed",
+    "url": "https://www.security.com/blog-post/mooncrack-ai-gateway-credential-theft",
+    "published": "2026-12-17",
+    "feeds": [
+     "RADAR-DIGEST-QUEUE"
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "host": "unresolved.io",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Orlando Health is fighting Artex, the AI break-in tool the FBI warned about",
+    "url": "https://unresolved.io/stories/artex-ai-hacking-tool-orlando-health/",
+    "published": "2026-12-26"
+   },
+   "status": "pending"
   },
   {
    "host": "dragos.com",
@@ -322,18 +491,76 @@
    },
    "status": "no-feed",
    "note": "Entrou no main depois da varredura da manhã (PR #153). /feed/ recusou o leitor em 23/12; a busca diária tenta de novo.",
+   "checked": "2026-12-26",
    "tried": [
     "https://www.dragos.com/index.rss",
     "https://dragos.com/feed/",
     "https://dragos.com/rss.xml",
     "https://dragos.com/feed.xml"
+   ]
+  },
+  {
+   "host": "fofa.info",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 2,
+   "via": [
+    "radar-discovered",
+    "radar-watch"
    ],
-   "checked": "2026-12-25"
+   "frameworks": [
+    "cairn"
+   ],
+   "example": {
+    "title": "China-Nexus Threat Actor Weaponizes Cairn In Large-Scale AI-Assisted Attack",
+    "url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
+    "published": "2026-12-09",
+    "feeds": [
+     "RADAR-ZSCALER-THREATLABZ"
+    ]
+   },
+   "status": "no-feed",
+   "tried": [
+    "https://fofa.info/feed/",
+    "https://fofa.info/rss.xml",
+    "https://fofa.info/feed.xml",
+    "https://fofa.info/atom.xml"
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "host": "hackersec.com",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 2,
+   "via": [
+    "radar-discovered",
+    "radar-watch"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "HackerSec internal benchmark of its commercial agent YAGA 3 against ARTEX (98.73% vs 35.67% coverage)",
+    "url": "https://hackersec.com/blog/benchmark-yaga-vs-artex-en",
+    "published": "2026-12-16",
+    "feeds": [
+     "RADAR-DIGEST-QUEUE"
+    ]
+   },
+   "status": "no-feed",
+   "tried": [
+    "https://hackersec.com/feed/",
+    "https://hackersec.com/rss.xml",
+    "https://hackersec.com/feed.xml",
+    "https://hackersec.com/atom.xml"
+   ],
+   "checked": "2026-12-26"
   },
   {
    "host": "7ai.com",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -347,13 +574,38 @@
     "published": "2026-12-20"
    },
    "status": "no-feed",
+   "checked": "2026-12-26",
    "tried": [
     "https://7ai.com/feed/",
     "https://7ai.com/rss.xml",
     "https://7ai.com/feed.xml",
     "https://7ai.com/atom.xml"
+   ]
+  },
+  {
+   "host": "artex.lol",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
    ],
-   "checked": "2026-12-25"
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "ARTEX: AI Penetration Testing",
+    "url": "https://artex.lol/ai-penetration-testing",
+    "published": "2026-12-26"
+   },
+   "status": "no-feed",
+   "tried": [
+    "https://artex.lol/feed/",
+    "https://artex.lol/rss.xml",
+    "https://artex.lol/feed.xml",
+    "https://artex.lol/atom.xml"
+   ],
+   "checked": "2026-12-26"
   },
   {
    "host": "csirt.gov.it",
@@ -375,7 +627,7 @@
    },
    "status": "no-feed",
    "note": "Site recusou o leitor em 23/12; sem feed achado. Feed parado em RADAR-CSIRT-ITALIA.",
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "tried": [
     "https://csirt.gov.it/feed/",
     "https://csirt.gov.it/rss.xml",
@@ -386,7 +638,7 @@
   {
    "host": "eventbrite.co.uk",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -400,13 +652,41 @@
     "published": "2026-12-16"
    },
    "status": "no-feed",
+   "checked": "2026-12-26",
    "tried": [
     "https://eventbrite.co.uk/feed/",
     "https://eventbrite.co.uk/rss.xml",
     "https://eventbrite.co.uk/feed.xml",
     "https://eventbrite.co.uk/atom.xml"
+   ]
+  },
+  {
+   "host": "okta.com",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "radar-watch"
    ],
-   "checked": "2026-12-25"
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Okta Threat Intelligence O-UNC-103: likely PRC-aligned cluster uses ARTEX and other agentic offensive frameworks against US chipmakers, media and identity tenants",
+    "url": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/",
+    "published": "2026-12-17",
+    "feeds": [
+     "RADAR-DIGEST-QUEUE"
+    ]
+   },
+   "status": "no-feed",
+   "tried": [
+    "https://okta.com/feed/",
+    "https://okta.com/rss.xml",
+    "https://okta.com/feed.xml",
+    "https://okta.com/atom.xml"
+   ],
+   "checked": "2026-12-26"
   },
   {
    "host": "shadowserver.org",
@@ -441,7 +721,7 @@
   {
    "host": "tactwell.amplify.app",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 1,
    "via": [
     "hacker-news"
@@ -455,19 +735,75 @@
     "published": "2026-12-22"
    },
    "status": "no-feed",
+   "checked": "2026-12-25",
    "tried": [
     "https://tactwell.amplify.app/feed/",
     "https://tactwell.amplify.app/rss.xml",
     "https://tactwell.amplify.app/feed.xml",
     "https://tactwell.amplify.app/atom.xml"
-   ],
-   "checked": "2026-12-25"
+   ]
   },
   {
-   "host": "altchan.org",
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
-   "mentions": 3,
+   "host": "xcai.pro",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 2,
+   "via": [
+    "radar-watch"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Inside a Global AI-Assisted Hacking Campaign",
+    "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign",
+    "published": "2026-10-21",
+    "feeds": [
+     "RADAR-ZSCALER-THREATLABZ"
+    ]
+   },
+   "status": "unreachable",
+   "tried": [
+    "https://xcai.pro/feed/",
+    "https://xcai.pro/rss.xml",
+    "https://xcai.pro/feed.xml",
+    "https://xcai.pro/atom.xml"
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "host": "api.deepseek.com",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "radar-watch"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Inside a Global AI-Assisted Hacking Campaign",
+    "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign",
+    "published": "2026-10-21",
+    "feeds": [
+     "RADAR-ZSCALER-THREATLABZ"
+    ]
+   },
+   "status": "unreachable",
+   "tried": [
+    "https://api.deepseek.com/feed/",
+    "https://api.deepseek.com/rss.xml",
+    "https://api.deepseek.com/feed.xml",
+    "https://api.deepseek.com/atom.xml"
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "host": "nytimes.com",
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
    "via": [
     "hacker-news"
    ],
@@ -475,17 +811,23 @@
     "artex"
    ],
    "example": {
-    "title": "ARTEX is not a new class of attack",
-    "url": "https://altchan.org/hh/67",
-    "published": "2026-12-19"
+    "title": "Cyberattacks on government agencies&businesses globally linked to AItool Artex",
+    "url": "https://www.nytimes.com/article/ai-cyberattacks-hackers-artex.html",
+    "published": "2026-12-25"
    },
-   "status": "robots-disallowed",
-   "checked": "2026-12-25"
+   "status": "unreachable",
+   "tried": [
+    "https://nytimes.com/feed/",
+    "https://nytimes.com/rss.xml",
+    "https://nytimes.com/feed.xml",
+    "https://nytimes.com/atom.xml"
+   ],
+   "checked": "2026-12-26"
   },
   {
    "host": "wsj.com",
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "mentions": 3,
    "via": [
     "hacker-news"
@@ -499,7 +841,26 @@
     "published": "2026-12-25"
    },
    "status": "robots-disallowed",
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
+  },
+  {
+   "host": "altchan.org",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "ARTEX is not a new class of attack",
+    "url": "https://altchan.org/hh/67",
+    "published": "2026-12-19"
+   },
+   "status": "robots-disallowed",
+   "checked": "2026-12-26"
   },
   {
    "host": "eclypsium.com",
@@ -525,7 +886,7 @@
   {
    "repo": "Limbo0x01/osm",
    "url": "https://github.com/Limbo0x01/osm",
-   "stars": 118,
+   "stars": 138,
    "created": "2026-12-21",
    "description": "AI bug bounty agent for your terminal (bugbounty, pentesting, CTF). Does recon, hunts for bugs and proves IDOR, XSS and SSRF with real evidence. Sandboxed, stays in scope, any model: Claude, GPT, Gem…",
    "query": "topic:ai-pentesting"
@@ -533,7 +894,7 @@
   {
    "repo": "Escape-Technologies/clewless",
    "url": "https://github.com/Escape-Technologies/clewless",
-   "stars": 27,
+   "stars": 35,
    "created": "2026-12-20",
    "description": "An open-source deception layer that sends autonomous pentest agents chasing a version of your app that does not exist.",
    "query": "\"pentest agent\" in:description"
@@ -541,7 +902,7 @@
   {
    "repo": "b44x/mir4ge-nginx",
    "url": "https://github.com/b44x/mir4ge-nginx",
-   "stars": 21,
+   "stars": 24,
    "created": "2026-12-16",
    "description": "nginx module that sets honeypot traps for web scanners and AI pentest agents: believable decoy files, 404-burst detection, payload signatures and silent tarpit bans.",
    "query": "\"pentest agent\" in:description"
