@@ -5,7 +5,7 @@
     "tool_id": "TOOL-STRIX",
     "hub_id": "HUB-OTHERS",
     "diamond_id": null,
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "tier": "A",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -280,6 +280,40 @@
       "source_ids": [
         "SRC-ELASTIC-AGENTIC-FRAMEWORKS",
         "SRC-OFFENSIVE-AGENCY-TRACKER"
+      ]
+    },
+    {
+      "kind": "directory",
+      "value": "strix_runs/<run>/: run.json, strix.log, penetration_test_report.md, vulnerabilities/*.md, vulnerabilities.json e findings.sarif",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-STRIX-REPO"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "strix_runs/<run>/.state/agents.db (SQLite com a sessão completa de cada agente), agents.json, notes.json e todos.json; Hunt.io achou essa pasta num servidor exposto com execução contra provedor de pagamento",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-STRIX-REPO",
+        "SRC-HUNTIO-FIELDGUIDE"
+      ]
+    },
+    {
+      "kind": "file",
+      "value": "~/.strix/approval-history/*.jsonl: comandos e requisições que o operador aprovou, com hora (rastro de decisão humana); platform-auth.json e subscription-auth.json",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-STRIX-REPO"
       ]
     }
   ],
@@ -622,6 +656,8 @@
     "SRC-OFFENSIVE-AGENCY-TRACKER",
     "SRC-SOCRADAR-STRIX-PAYMENT-PROCESSORS-2026-11",
     "SRC-JPCERT-AI-AGENTS-NEMESIIS-2026-12",
-    "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06"
+    "SRC-ZENITY-BYOA-HIJACKED-BACKENDS-2026-06",
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-HUNTIO-FIELDGUIDE"
   ]
 }

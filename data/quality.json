@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-25",
     "generated_by": "scripts/data_quality.py",
     "datasets": [
       "actors",
@@ -13,13 +13,13 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 837,
-    "single_source_share": 0.624,
-    "single_publisher_share": 0.64,
-    "top5_publisher_share": 0.193,
-    "orphan_share": 0.309,
+    "records": 845,
+    "single_source_share": 0.626,
+    "single_publisher_share": 0.643,
+    "top5_publisher_share": 0.192,
+    "orphan_share": 0.316,
     "missing_evidence": 2,
-    "sources_median_verification_age_days": 2,
+    "sources_median_verification_age_days": 4,
     "iocs_past_valid_until": 24
   },
   "datasets": {
@@ -117,13 +117,13 @@
       "missing_evidence_records": []
     },
     "incidents": {
-      "records": 206,
-      "single_source": 165,
-      "single_source_share": 0.801,
-      "single_publisher": 170,
-      "single_publisher_share": 0.825,
-      "orphans": 15,
-      "orphan_share": 0.073,
+      "records": 208,
+      "single_source": 167,
+      "single_source_share": 0.803,
+      "single_publisher": 172,
+      "single_publisher_share": 0.827,
+      "orphans": 17,
+      "orphan_share": 0.082,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "evidence_status",
@@ -172,18 +172,20 @@
         "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026",
         "INCIDENT-DRAGOS-TURNTAG-STRUVITE-2026-07",
         "INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11",
-        "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12"
+        "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12",
+        "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
+        "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026"
       ],
       "missing_evidence_records": []
     },
     "tools": {
-      "records": 94,
+      "records": 95,
       "single_source": 7,
       "single_source_share": 0.074,
       "single_publisher": 7,
       "single_publisher_share": 0.074,
-      "orphans": 73,
-      "orphan_share": 0.777,
+      "orphans": 74,
+      "orphan_share": 0.779,
       "missing_evidence": 2,
       "required_evidence_fields": [
         "malicious_use_evidence"
@@ -240,13 +242,13 @@
       ]
     },
     "vulnerabilities": {
-      "records": 280,
-      "single_source": 130,
-      "single_source_share": 0.464,
-      "single_publisher": 131,
-      "single_publisher_share": 0.468,
-      "orphans": 169,
-      "orphan_share": 0.604,
+      "records": 285,
+      "single_source": 135,
+      "single_source_share": 0.474,
+      "single_publisher": 136,
+      "single_publisher_share": 0.477,
+      "orphans": 174,
+      "orphan_share": 0.611,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "confidence"
@@ -309,9 +311,9 @@
     }
   },
   "publisher_concentration": {
-    "citations": 1409,
-    "publishers": 425,
-    "hhi": 0.0144,
+    "citations": 1419,
+    "publishers": 428,
+    "hhi": 0.0143,
     "top": [
       {
         "publisher": "Google Threat Intelligence Group",
@@ -320,8 +322,8 @@
       },
       {
         "publisher": "offensive.agency / ONYPHE",
-        "citations": 51,
-        "share": 0.036
+        "citations": 52,
+        "share": 0.037
       },
       {
         "publisher": "GitHub Advisory Database",
@@ -336,17 +338,17 @@
       {
         "publisher": "Anthropic Threat Intelligence",
         "citations": 43,
-        "share": 0.031
+        "share": 0.03
       }
     ]
   },
   "verification_age": {
     "sources": {
-      "records": 1088,
-      "median_days": 2,
-      "max_days": 84,
+      "records": 1104,
+      "median_days": 4,
+      "max_days": 86,
       "buckets": {
-        "0-90": 1088,
+        "0-90": 1104,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,
@@ -355,8 +357,8 @@
     },
     "actors": {
       "records": 92,
-      "median_days": 43,
-      "max_days": 84,
+      "median_days": 45,
+      "max_days": 86,
       "buckets": {
         "0-90": 92,
         "91-180": 0,

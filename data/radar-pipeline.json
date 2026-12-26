@@ -1,16 +1,16 @@
 {
  "meta": {
   "title": "LLMInjection · Radar explicado",
-  "generated_at": "2026-12-23T16:44:38Z",
-  "radar_generated_at": "2026-12-23T16:43:01Z",
+  "generated_at": "2026-12-24T12:18:31Z",
+  "radar_generated_at": "2026-12-24T07:47:59Z",
   "min_score": 45,
   "limit": 40,
   "catalog_as_of": "2026-12-23",
   "counts": {
-   "approved": 26,
-   "hold": 15,
+   "approved": 32,
+   "hold": 16,
    "rejected": 0,
-   "explained": 26,
+   "explained": 32,
    "in_radar": 40
   },
   "policy": "Pistas do radar avaliadas e explicadas por três agentes determinísticos. Aprovado quer dizer apto a ser explicado e publicado como pista contextualizada, não promovido a registro. A fonte primária não foi lida por humano."
@@ -3064,6 +3064,1522 @@
    "in_radar": true
   },
   {
+   "case_id": "RDX-4EBC3FBF6339B5",
+   "lead_id": "RDR-4EBC3FBF6339B5",
+   "fingerprint": "5c5e68efa030a3ad",
+   "title": "CVE-2026-151927: BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927",
+   "canonical_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927",
+   "published": "2026-12-14T22:19:27Z",
+   "first_seen": "2026-12-21T19:10:11Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 73,
+   "source_grade": "A",
+   "feed_category": "vulnerability",
+   "kind": "vulnerability",
+   "sources": [
+    {
+     "feed_id": "RADAR-NVD",
+     "name": "NVD CVE API 2.0: CVEs publicados com termos de IA",
+     "publisher": "NIST",
+     "grade": "A",
+     "category": "vulnerability",
+     "proximity": "primary",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927"
+    }
+   ],
+   "publishers": [
+    "NIST"
+   ],
+   "identifiers": [
+    "CVE-2026-151927"
+   ],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp",
+    "ai-vulnerability",
+    "prompt-injection"
+   ],
+   "matched_terms": [
+    "ARTEX",
+    "llm",
+    "prompt injection"
+   ],
+   "summary": "BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to read server secrets and signing keys. Attackers achieving shell execution through prompt injection can read /proc/ /environ and /app/keys to recover database credentials, LLM API keys, and JWT signing keys for console session forgery.",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {
+    "queued": [
+     "RQ-RAD-85A7E69D6CCB"
+    ]
+   },
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp, ai-vulnerability, prompt-injection; termos: ARTEX, llm, prompt injection"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: NIST"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "vulnerabilidade com identificador público"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-14, coletado 2026-12-21"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T016, LLMI-T002, LLMI-T004"
+     }
+    ],
+    "evidence_class": "registered-vulnerability",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T016",
+      "name": "AI Gateway Credential Compromise",
+      "relation": "related (automatic)",
+      "why": "termos: api key, credential",
+      "frameworks": []
+     },
+     {
+      "id": "LLMI-T002",
+      "name": "Indirect Prompt Injection",
+      "relation": "related (automatic)",
+      "why": "termos: prompt injection; tags do radar: prompt-injection",
+      "frameworks": [
+       {
+        "framework": "OWASP LLM Top 10 2026",
+        "id": "LLM01:2026",
+        "name": "Prompt Injection",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+       },
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0051.001",
+        "name": "LLM Prompt Injection: Indirect",
+        "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+       }
+      ]
+     },
+     {
+      "id": "LLMI-T004",
+      "name": "Sensitive Information Disclosure",
+      "relation": "related (automatic)",
+      "why": "termos: secrets",
+      "frameworks": [
+       {
+        "framework": "OWASP LLM Top 10 2026",
+        "id": "LLM02:2026",
+        "name": "Sensitive Information Disclosure",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+       },
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0057",
+        "name": "LLM Data Leakage",
+        "url": "https://atlas.mitre.org/techniques/AML.T0057"
+       }
+      ]
+     }
+    ],
+    "detections": [
+     "DET-AI-060",
+     "DET-AI-063",
+     "DET-AI-064",
+     "DET-AI-081",
+     "DET-AI-053",
+     "DET-AI-056"
+    ],
+    "records": [
+     "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+     "INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12",
+     "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10",
+     "INCIDENT-FIREWORKS-AI-BREACH-2026"
+    ],
+    "controls": [
+     "CTRL-CONTEXT-CANARY",
+     "CTRL-DATAFLOW-TAINT",
+     "CTRL-EGRESS-POLICY",
+     "CTRL-HUMAN-CHECKPOINT"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-GARAK",
+      "name": "Garak (NVIDIA)",
+      "url": "https://github.com/NVIDIA/garak",
+      "category": "red-team-eval"
+     },
+     {
+      "id": "FCAT-PYRIT",
+      "name": "PyRIT (Microsoft)",
+      "url": "https://github.com/microsoft/PyRIT",
+      "category": "red-team-eval"
+     },
+     {
+      "id": "FCAT-PROMPTFOO",
+      "name": "Promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "category": "red-team-eval"
+     },
+     {
+      "id": "FCAT-AGENTDOJO",
+      "name": "AgentDojo",
+      "url": "https://github.com/ethz-spylab/agentdojo",
+      "category": "benchmark-dataset"
+     },
+     {
+      "id": "FCAT-CAMEL",
+      "name": "CaMeL (Google Research)",
+      "url": "https://github.com/google-research/camel-prompt-injection",
+      "category": "mcp-agent-defense"
+     }
+    ],
+    "detection_gaps": [],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “BaaRai ARTEX before 0.7.1 runs the agent command executor as root in the server's container and PID namespace, allowing agent shell code to read server secrets and signing keys. Attackers achieving shell execution through prompt injection can read /proc/ /environ and /app/keys to recover database credentials, LLM API keys, and JWT signing keys for console session forgery.”",
+       "Publicado em 2026-12-14 por NIST; coletado pelo radar em 2026-12-21."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty A2 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “reported”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única",
+       "Tipo de evidência: vulnerabilidade com identificador público"
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T016 AI Gateway Credential Compromise (termos: api key, credential)",
+       "LLMI-T002 Indirect Prompt Injection (termos: prompt injection; tags do radar: prompt-injection): OWASP LLM Top 10 2026 LLM01:2026, MITRE ATLAS AML.T0051.001",
+       "LLMI-T004 Sensitive Information Disclosure (termos: secrets): OWASP LLM Top 10 2026 LLM02:2026, MITRE ATLAS AML.T0057"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08 (Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory); INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12 (Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions); INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10 (Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace); INCIDENT-FIREWORKS-AI-BREACH-2026 (Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts)",
+       "Detecções que cobrem essas técnicas: DET-AI-060 Canary Credential That Only Ever Lived in LLM Prompts Is Used (N2); DET-AI-063 Target Response Solicits AI Agent Identity, Prompt or Config (N2); DET-AI-064 AI Agent Sends Its Own Configuration or Host Identity to a Target (N2); DET-AI-081 CI Agent Tool Reads Process Environment or Runner Secrets While Handling Untrusted Issue or Pull-Request Content (N0); DET-AI-053 AI Service or Gateway Process Spawns a Shell or Network Utility (N2); DET-AI-056 Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint (N2)",
+       "Controles que mitigam: CTRL-CONTEXT-CANARY Privileged-Context Canary Tokens; CTRL-DATAFLOW-TAINT Data-Flow Provenance and Taint Policy; CTRL-EGRESS-POLICY AI Egress Policy; CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actions"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "Garak (NVIDIA) (https://github.com/NVIDIA/garak)",
+       "PyRIT (Microsoft) (https://github.com/microsoft/PyRIT)",
+       "Promptfoo (https://github.com/promptfoo/promptfoo)",
+       "AgentDojo (https://github.com/ethz-spylab/agentdojo)",
+       "CaMeL (Google Research) (https://github.com/google-research/camel-prompt-injection)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Avaliar um registro em data/vulnerabilities.json para CVE-2026-151927.",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-4EBC3FBF6339B5",
+       "label": "CVE-2026-151927: BaaRai ARTEX before 0.7.1 runs the agent co",
+       "group": "lead",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927"
+      },
+      {
+       "id": "PUB:NIST",
+       "label": "NIST (A)",
+       "group": "source",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927"
+      },
+      {
+       "id": "ID:CVE-2026-151927",
+       "label": "CVE-2026-151927",
+       "group": "identifier"
+      },
+      {
+       "id": "LLMI-T016",
+       "label": "LLMI-T016 AI Gateway Credential Compromise",
+       "group": "technique"
+      },
+      {
+       "id": "LLMI-T002",
+       "label": "LLMI-T002 Indirect Prompt Injection",
+       "group": "technique"
+      },
+      {
+       "id": "FW:LLM01:2026",
+       "label": "OWASP LLM Top 10 LLM01:2026",
+       "group": "framework",
+       "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+      },
+      {
+       "id": "FW:AML.T0051.001",
+       "label": "MITRE ATLAS AML.T0051.001",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+      },
+      {
+       "id": "LLMI-T004",
+       "label": "LLMI-T004 Sensitive Information Disclosure",
+       "group": "technique"
+      },
+      {
+       "id": "FW:LLM02:2026",
+       "label": "OWASP LLM Top 10 LLM02:2026",
+       "group": "framework",
+       "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+      },
+      {
+       "id": "FW:AML.T0057",
+       "label": "MITRE ATLAS AML.T0057",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0057"
+      },
+      {
+       "id": "DET-AI-060",
+       "label": "DET-AI-060 Canary Credential That Only Ever Lived in LLM Pro",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-063",
+       "label": "DET-AI-063 Target Response Solicits AI Agent Identity, Promp",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-064",
+       "label": "DET-AI-064 AI Agent Sends Its Own Configuration or Host Iden",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-081",
+       "label": "DET-AI-081 CI Agent Tool Reads Process Environment or Runner",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-053",
+       "label": "DET-AI-053 AI Service or Gateway Process Spawns a Shell or N",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-056",
+       "label": "DET-AI-056 Unauthenticated or Unexpected Call to an AI Platf",
+       "group": "detection"
+      },
+      {
+       "id": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+       "label": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08 Wiz honeypots over 90 d",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12",
+       "label": "INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12 Alibaba Cloud AP",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10",
+       "label": "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10 Cursor: infe",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-FIREWORKS-AI-BREACH-2026",
+       "label": "INCIDENT-FIREWORKS-AI-BREACH-2026 Fireworks AI two-stage bre",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-CONTEXT-CANARY",
+       "label": "CTRL-CONTEXT-CANARY Privileged-Context Canary Tokens",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-DATAFLOW-TAINT",
+       "label": "CTRL-DATAFLOW-TAINT Data-Flow Provenance and Taint Policy",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-EGRESS-POLICY",
+       "label": "CTRL-EGRESS-POLICY AI Egress Policy",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-HUMAN-CHECKPOINT",
+       "label": "CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actio",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-GARAK",
+       "label": "Garak (NVIDIA)",
+       "group": "tool",
+       "url": "https://github.com/NVIDIA/garak"
+      },
+      {
+       "id": "FCAT-PYRIT",
+       "label": "PyRIT (Microsoft)",
+       "group": "tool",
+       "url": "https://github.com/microsoft/PyRIT"
+      },
+      {
+       "id": "FCAT-PROMPTFOO",
+       "label": "Promptfoo",
+       "group": "tool",
+       "url": "https://github.com/promptfoo/promptfoo"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:NIST",
+       "to": "RDX-4EBC3FBF6339B5",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-4EBC3FBF6339B5",
+       "to": "ID:CVE-2026-151927",
+       "rel": "cites"
+      },
+      {
+       "from": "RDX-4EBC3FBF6339B5",
+       "to": "LLMI-T016",
+       "rel": "related"
+      },
+      {
+       "from": "RDX-4EBC3FBF6339B5",
+       "to": "LLMI-T002",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "FW:LLM01:2026",
+       "rel": "maps"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "FW:AML.T0051.001",
+       "rel": "maps"
+      },
+      {
+       "from": "RDX-4EBC3FBF6339B5",
+       "to": "LLMI-T004",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T004",
+       "to": "FW:LLM02:2026",
+       "rel": "maps"
+      },
+      {
+       "from": "LLMI-T004",
+       "to": "FW:AML.T0057",
+       "rel": "maps"
+      },
+      {
+       "from": "DET-AI-060",
+       "to": "LLMI-T004",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-060",
+       "to": "LLMI-T016",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-063",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-063",
+       "to": "LLMI-T004",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-064",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-064",
+       "to": "LLMI-T004",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-081",
+       "to": "LLMI-T002",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-081",
+       "to": "LLMI-T004",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-053",
+       "to": "LLMI-T016",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-056",
+       "to": "LLMI-T016",
+       "rel": "detects"
+      },
+      {
+       "from": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+       "to": "LLMI-T002",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08",
+       "to": "LLMI-T016",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12",
+       "to": "LLMI-T002",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12",
+       "to": "LLMI-T004",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10",
+       "to": "LLMI-T004",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10",
+       "to": "LLMI-T016",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-FIREWORKS-AI-BREACH-2026",
+       "to": "LLMI-T004",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-FIREWORKS-AI-BREACH-2026",
+       "to": "LLMI-T016",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T004",
+       "to": "CTRL-CONTEXT-CANARY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "CTRL-DATAFLOW-TAINT",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "CTRL-EGRESS-POLICY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T002",
+       "to": "CTRL-HUMAN-CHECKPOINT",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-GARAK",
+       "to": "RDX-4EBC3FBF6339B5",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-PYRIT",
+       "to": "RDX-4EBC3FBF6339B5",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-PROMPTFOO",
+       "to": "RDX-4EBC3FBF6339B5",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-F4624B6D2AD479",
+   "lead_id": "RDR-F4624B6D2AD479",
+   "fingerprint": "239e56ef2bb3987d",
+   "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "canonical_url": "https://microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal",
+   "published": "2026-12-23T22:22:29Z",
+   "first_seen": "2026-12-24T07:47:59Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 70,
+   "source_grade": "A",
+   "feed_category": "vendor-threat-intel",
+   "kind": "research",
+   "sources": [
+    {
+     "feed_id": "RADAR-MS-SECURITY",
+     "name": "Microsoft Security Blog",
+     "publisher": "Microsoft",
+     "grade": "A",
+     "category": "vendor-threat-intel",
+     "proximity": "primary",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+    }
+   ],
+   "publishers": [
+    "Microsoft"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp"
+   ],
+   "matched_terms": [
+    "agentic",
+    "ai agent",
+    "ai agents",
+    "ai model",
+    "ai models",
+    "ai-powered",
+    "ai-powered attack",
+    "ARTEX",
+    "CyberStrike",
+    "deepseek"
+   ],
+   "summary": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog .",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {},
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp; termos: agentic, ai agent, ai agents, ai model, ai models, ai-powered"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: Microsoft"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "pesquisa, análise ou comentário"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-23, coletado 2026-12-24"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T015"
+     }
+    ],
+    "evidence_class": "research-or-commentary",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T015",
+      "name": "Agentic Attack Orchestration",
+      "relation": "related (automatic)",
+      "why": "termos: agentic attack",
+      "frameworks": [
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0124",
+        "name": "Autonomous Attack Orchestration",
+        "url": "https://atlas.mitre.org/techniques/AML.T0124"
+       }
+      ]
+     }
+    ],
+    "detections": [
+     "DET-AI-032",
+     "DET-AI-048",
+     "DET-AI-058",
+     "DET-AI-059",
+     "DET-AI-066",
+     "DET-AI-046"
+    ],
+    "records": [
+     "CAMPAIGN-GTG-10007",
+     "CAMPAIGN-GTG-20006",
+     "CAMPAIGN-GTG1002-AI-ESPIONAGE",
+     "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION"
+    ],
+    "controls": [
+     "CTRL-AGENT-TELEMETRY",
+     "CTRL-HUMAN-CHECKPOINT"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-SNYK-AGENT-SCAN",
+      "name": "Snyk Agent Scan (ex-mcp-scan)",
+      "url": "https://github.com/snyk/agent-scan",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-CISCO-MCP-SCANNER",
+      "name": "Cisco MCP Scanner",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-NVIDIA-SKILLSPECTOR",
+      "name": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "category": "agent-artifact-intel"
+     },
+     {
+      "id": "FCAT-AGENT-THREAT-RULES",
+      "name": "Agent Threat Rules (ATR)",
+      "url": "https://github.com/Agent-Threat-Rule/agent-threat-rules",
+      "category": "cti-incidents"
+     },
+     {
+      "id": "FCAT-AUGUSTUS",
+      "name": "Augustus (Praetorian)",
+      "url": "https://github.com/praetorian-inc/augustus",
+      "category": "red-team-eval"
+     }
+    ],
+    "detection_gaps": [],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog .”",
+       "Publicado em 2026-12-23 por Microsoft; coletado pelo radar em 2026-12-24."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty A2 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “reported”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única",
+       "Tipo de evidência: pesquisa, análise ou comentário"
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T015 Agentic Attack Orchestration (termos: agentic attack): MITRE ATLAS AML.T0124"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: CAMPAIGN-GTG-10007 (GTG-10007 exploit foundry and autonomous attack frameworks); CAMPAIGN-GTG-20006 (GTG-20006 Claude-driven espionage operation lifecycle); CAMPAIGN-GTG1002-AI-ESPIONAGE (GTG-1002 AI-orchestrated espionage); CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION (JADEPUFFER agentic database extortion)",
+       "Detecções que cobrem essas técnicas: DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve Mode (N2); DET-AI-048 Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) (N2); DET-AI-058 Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework (N2); DET-AI-059 Python sitecustomize or usercustomize Written Outside a Package Install (N2); DET-AI-066 CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence) (N2); DET-AI-046 Sub-Second Permission Probing With Cloud Credentials (N1)",
+       "Controles que mitigam: CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry; CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actions"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "Snyk Agent Scan (ex-mcp-scan) (https://github.com/snyk/agent-scan)",
+       "Cisco MCP Scanner (https://github.com/cisco-ai-defense/mcp-scanner)",
+       "NVIDIA/SkillSpector (https://github.com/NVIDIA/SkillSpector)",
+       "Agent Threat Rules (ATR) (https://github.com/Agent-Threat-Rule/agent-threat-rules)",
+       "Augustus (Praetorian) (https://github.com/praetorian-inc/augustus)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-F4624B6D2AD479",
+       "label": "Behind the prompts: What agentic attackers’ own conversation",
+       "group": "lead",
+       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+      },
+      {
+       "id": "PUB:Microsoft",
+       "label": "Microsoft (A)",
+       "group": "source",
+       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+      },
+      {
+       "id": "LLMI-T015",
+       "label": "LLMI-T015 Agentic Attack Orchestration",
+       "group": "technique"
+      },
+      {
+       "id": "FW:AML.T0124",
+       "label": "MITRE ATLAS AML.T0124",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0124"
+      },
+      {
+       "id": "DET-AI-032",
+       "label": "DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-048",
+       "label": "DET-AI-048 Agentic Offensive Framework Fingerprints (User Ag",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-058",
+       "label": "DET-AI-058 Internal Scanner or Asset Platform Hands Targets ",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-059",
+       "label": "DET-AI-059 Python sitecustomize or usercustomize Written Out",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-066",
+       "label": "DET-AI-066 CyberStrikeAI WebShell Host Artifacts (OSPROBE Fi",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-046",
+       "label": "DET-AI-046 Sub-Second Permission Probing With Cloud Credenti",
+       "group": "detection"
+      },
+      {
+       "id": "CAMPAIGN-GTG-10007",
+       "label": "CAMPAIGN-GTG-10007 GTG-10007 exploit foundry and autonomous ",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-GTG-20006",
+       "label": "CAMPAIGN-GTG-20006 GTG-20006 Claude-driven espionage operati",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-GTG1002-AI-ESPIONAGE",
+       "label": "CAMPAIGN-GTG1002-AI-ESPIONAGE GTG-1002 AI-orchestrated espio",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+       "label": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION JADEPUFFER agentic dat",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-AGENT-TELEMETRY",
+       "label": "CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-HUMAN-CHECKPOINT",
+       "label": "CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actio",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-SNYK-AGENT-SCAN",
+       "label": "Snyk Agent Scan (ex-mcp-scan)",
+       "group": "tool",
+       "url": "https://github.com/snyk/agent-scan"
+      },
+      {
+       "id": "FCAT-CISCO-MCP-SCANNER",
+       "label": "Cisco MCP Scanner",
+       "group": "tool",
+       "url": "https://github.com/cisco-ai-defense/mcp-scanner"
+      },
+      {
+       "id": "FCAT-NVIDIA-SKILLSPECTOR",
+       "label": "NVIDIA/SkillSpector",
+       "group": "tool",
+       "url": "https://github.com/NVIDIA/SkillSpector"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:Microsoft",
+       "to": "RDX-F4624B6D2AD479",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-F4624B6D2AD479",
+       "to": "LLMI-T015",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T015",
+       "to": "FW:AML.T0124",
+       "rel": "maps"
+      },
+      {
+       "from": "DET-AI-032",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-048",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-058",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-059",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-066",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-046",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "CAMPAIGN-GTG-10007",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-GTG-20006",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-GTG1002-AI-ESPIONAGE",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T015",
+       "to": "CTRL-AGENT-TELEMETRY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T015",
+       "to": "CTRL-HUMAN-CHECKPOINT",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-SNYK-AGENT-SCAN",
+       "to": "RDX-F4624B6D2AD479",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-CISCO-MCP-SCANNER",
+       "to": "RDX-F4624B6D2AD479",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-NVIDIA-SKILLSPECTOR",
+       "to": "RDX-F4624B6D2AD479",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-F9074C4288DDB1",
+   "lead_id": "RDR-F9074C4288DDB1",
+   "fingerprint": "1ecf28d0c5b6c028",
+   "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+   "canonical_url": "https://microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex",
+   "published": "2026-12-22T02:00:00Z",
+   "first_seen": "2026-12-22T16:56:30Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 70,
+   "source_grade": "A",
+   "feed_category": "vendor-threat-intel",
+   "kind": "incident",
+   "sources": [
+    {
+     "feed_id": "RADAR-MS-SECURITY",
+     "name": "Microsoft Security Blog",
+     "publisher": "Microsoft",
+     "grade": "A",
+     "category": "vendor-threat-intel",
+     "proximity": "primary",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+    }
+   ],
+   "publishers": [
+    "Microsoft"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp",
+    "defense-detection",
+    "incident"
+   ],
+   "matched_terms": [
+    "agentic",
+    "AI",
+    "ai-powered",
+    "ai-powered attack",
+    "ARTEX"
+   ],
+   "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog .",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {
+    "queued": [
+     "RQ-RAD-938C3AA3838A"
+    ]
+   },
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp, defense-detection, incident; termos: agentic, ai-powered, ai-powered attack, ARTEX"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: Microsoft"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "pesquisa, análise ou comentário"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-22, coletado 2026-12-22"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T015"
+     }
+    ],
+    "evidence_class": "research-or-commentary",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T015",
+      "name": "Agentic Attack Orchestration",
+      "relation": "related (automatic)",
+      "why": "termos: agentic attack, artex",
+      "frameworks": [
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0124",
+        "name": "Autonomous Attack Orchestration",
+        "url": "https://atlas.mitre.org/techniques/AML.T0124"
+       }
+      ]
+     }
+    ],
+    "detections": [
+     "DET-AI-032",
+     "DET-AI-048",
+     "DET-AI-058",
+     "DET-AI-059",
+     "DET-AI-066",
+     "DET-AI-046"
+    ],
+    "records": [
+     "CAMPAIGN-GTG-10007",
+     "CAMPAIGN-GTG-20006",
+     "CAMPAIGN-GTG1002-AI-ESPIONAGE",
+     "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION"
+    ],
+    "controls": [
+     "CTRL-AGENT-TELEMETRY",
+     "CTRL-HUMAN-CHECKPOINT"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-SNYK-AGENT-SCAN",
+      "name": "Snyk Agent Scan (ex-mcp-scan)",
+      "url": "https://github.com/snyk/agent-scan",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-CISCO-MCP-SCANNER",
+      "name": "Cisco MCP Scanner",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-NVIDIA-SKILLSPECTOR",
+      "name": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "category": "agent-artifact-intel"
+     },
+     {
+      "id": "FCAT-AGENT-THREAT-RULES",
+      "name": "Agent Threat Rules (ATR)",
+      "url": "https://github.com/Agent-Threat-Rule/agent-threat-rules",
+      "category": "cti-incidents"
+     },
+     {
+      "id": "FCAT-AUGUSTUS",
+      "name": "Augustus (Praetorian)",
+      "url": "https://github.com/praetorian-inc/augustus",
+      "category": "red-team-eval"
+     }
+    ],
+    "detection_gaps": [],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog .”",
+       "Publicado em 2026-12-22 por Microsoft; coletado pelo radar em 2026-12-22."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty A2 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “reported”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única",
+       "Tipo de evidência: pesquisa, análise ou comentário"
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T015 Agentic Attack Orchestration (termos: agentic attack, artex): MITRE ATLAS AML.T0124"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: CAMPAIGN-GTG-10007 (GTG-10007 exploit foundry and autonomous attack frameworks); CAMPAIGN-GTG-20006 (GTG-20006 Claude-driven espionage operation lifecycle); CAMPAIGN-GTG1002-AI-ESPIONAGE (GTG-1002 AI-orchestrated espionage); CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION (JADEPUFFER agentic database extortion)",
+       "Detecções que cobrem essas técnicas: DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve Mode (N2); DET-AI-048 Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) (N2); DET-AI-058 Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework (N2); DET-AI-059 Python sitecustomize or usercustomize Written Outside a Package Install (N2); DET-AI-066 CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence) (N2); DET-AI-046 Sub-Second Permission Probing With Cloud Credentials (N1)",
+       "Controles que mitigam: CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry; CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actions"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "Snyk Agent Scan (ex-mcp-scan) (https://github.com/snyk/agent-scan)",
+       "Cisco MCP Scanner (https://github.com/cisco-ai-defense/mcp-scanner)",
+       "NVIDIA/SkillSpector (https://github.com/NVIDIA/SkillSpector)",
+       "Agent Threat Rules (ATR) (https://github.com/Agent-Threat-Rule/agent-threat-rules)",
+       "Augustus (Praetorian) (https://github.com/praetorian-inc/augustus)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-F9074C4288DDB1",
+       "label": "Meeting the pace of AI-powered attacks: New agentic defenses",
+       "group": "lead",
+       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+      },
+      {
+       "id": "PUB:Microsoft",
+       "label": "Microsoft (A)",
+       "group": "source",
+       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+      },
+      {
+       "id": "LLMI-T015",
+       "label": "LLMI-T015 Agentic Attack Orchestration",
+       "group": "technique"
+      },
+      {
+       "id": "FW:AML.T0124",
+       "label": "MITRE ATLAS AML.T0124",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0124"
+      },
+      {
+       "id": "DET-AI-032",
+       "label": "DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-048",
+       "label": "DET-AI-048 Agentic Offensive Framework Fingerprints (User Ag",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-058",
+       "label": "DET-AI-058 Internal Scanner or Asset Platform Hands Targets ",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-059",
+       "label": "DET-AI-059 Python sitecustomize or usercustomize Written Out",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-066",
+       "label": "DET-AI-066 CyberStrikeAI WebShell Host Artifacts (OSPROBE Fi",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-046",
+       "label": "DET-AI-046 Sub-Second Permission Probing With Cloud Credenti",
+       "group": "detection"
+      },
+      {
+       "id": "CAMPAIGN-GTG-10007",
+       "label": "CAMPAIGN-GTG-10007 GTG-10007 exploit foundry and autonomous ",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-GTG-20006",
+       "label": "CAMPAIGN-GTG-20006 GTG-20006 Claude-driven espionage operati",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-GTG1002-AI-ESPIONAGE",
+       "label": "CAMPAIGN-GTG1002-AI-ESPIONAGE GTG-1002 AI-orchestrated espio",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+       "label": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION JADEPUFFER agentic dat",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-AGENT-TELEMETRY",
+       "label": "CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-HUMAN-CHECKPOINT",
+       "label": "CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actio",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-SNYK-AGENT-SCAN",
+       "label": "Snyk Agent Scan (ex-mcp-scan)",
+       "group": "tool",
+       "url": "https://github.com/snyk/agent-scan"
+      },
+      {
+       "id": "FCAT-CISCO-MCP-SCANNER",
+       "label": "Cisco MCP Scanner",
+       "group": "tool",
+       "url": "https://github.com/cisco-ai-defense/mcp-scanner"
+      },
+      {
+       "id": "FCAT-NVIDIA-SKILLSPECTOR",
+       "label": "NVIDIA/SkillSpector",
+       "group": "tool",
+       "url": "https://github.com/NVIDIA/SkillSpector"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:Microsoft",
+       "to": "RDX-F9074C4288DDB1",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-F9074C4288DDB1",
+       "to": "LLMI-T015",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T015",
+       "to": "FW:AML.T0124",
+       "rel": "maps"
+      },
+      {
+       "from": "DET-AI-032",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-048",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-058",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-059",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-066",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-046",
+       "to": "LLMI-T015",
+       "rel": "detects"
+      },
+      {
+       "from": "CAMPAIGN-GTG-10007",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-GTG-20006",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-GTG1002-AI-ESPIONAGE",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+       "to": "LLMI-T015",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T015",
+       "to": "CTRL-AGENT-TELEMETRY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T015",
+       "to": "CTRL-HUMAN-CHECKPOINT",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-SNYK-AGENT-SCAN",
+       "to": "RDX-F9074C4288DDB1",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-CISCO-MCP-SCANNER",
+       "to": "RDX-F9074C4288DDB1",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-NVIDIA-SKILLSPECTOR",
+       "to": "RDX-F9074C4288DDB1",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": true
+  },
+  {
    "case_id": "RDX-F983283E37DCD2",
    "lead_id": "RDR-F983283E37DCD2",
    "fingerprint": "0753978ef6839afe",
@@ -6034,7 +7550,7 @@
      ]
     }
    },
-   "in_radar": true
+   "in_radar": false
   },
   {
    "case_id": "RDX-6F51BEEAE9270A",
@@ -8689,6 +10205,600 @@
    "in_radar": true
   },
   {
+   "case_id": "RDX-ADE2E09F50A45D",
+   "lead_id": "RDR-ADE2E09F50A45D",
+   "fingerprint": "01ceef0abdcdf9eb",
+   "title": "AgentBridged Sandbox: Multi-Agent Isolation for Secure AI Workflows",
+   "url": "https://arxiv.org/abs/2612.38059",
+   "canonical_url": "https://arxiv.org/abs/2612.38059",
+   "published": "2026-12-24T05:00:00Z",
+   "first_seen": "2026-12-24T07:47:59Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 63,
+   "source_grade": "B",
+   "feed_category": "paper",
+   "kind": "paper",
+   "sources": [
+    {
+     "feed_id": "RADAR-ARXIV-CSCR-RSS",
+     "name": "arXiv cs.CR (lista diária)",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.38059"
+    },
+    {
+     "feed_id": "RADAR-ARXIV-API",
+     "name": "arXiv API: cs.CR e cs.AI com termos de segurança de LLM",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.38059v1"
+    }
+   ],
+   "publishers": [
+    "arXiv"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agents-mcp",
+    "ai-supply-chain",
+    "threat-actor-misuse"
+   ],
+   "matched_terms": [
+    "AI",
+    "ai agent",
+    "hugging face"
+   ],
+   "summary": "arXiv:2612.38059v1 Announce Type: new Abstract: Containerization constrains where an AI agent executes but does not, by itself, prevent misuse of files, credentials, or network access legitimately available within its environment. Recent reporting on coordinated AI-agent activity involving Hugging Face highlights the need to consider risks arising not only from individual agents, but also from interactions among agents. This paper presents AgentBridged Sandbox, an implemented and evaluated mult…",
+   "cited_links": [],
+   "catalog_matches": [
+    {
+     "id": "FCAT-AGENTXPLOIT-2025",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AGENTXPLOIT-2026-PAPER",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AUTOREDTEAMER",
+     "status": "corrected",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": []
+    }
+   ],
+   "known": {},
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agents-mcp, ai-supply-chain, threat-actor-misuse; termos: ai agent, hugging face"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: arXiv, arXiv"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única (2 feeds do mesmo publicador)"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "resultado de pesquisa ou avaliação controlada: vale para o experimento descrito"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-24, coletado 2026-12-24"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E9",
+      "label": "Ressalvas do catálogo",
+      "result": "warn",
+      "detail": "Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: B"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T008, LLMI-T026, LLMI-T010"
+     }
+    ],
+    "evidence_class": "benchmark-or-lab",
+    "evidence_status": "demonstrated",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "B",
+     "credibility": 4,
+     "code": "B4",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T008",
+      "name": "Agent Tool Misuse",
+      "relation": "related (automatic)",
+      "why": "termos: agent executes; tags do radar: agents-mcp",
+      "frameworks": [
+       {
+        "framework": "OWASP Agentic Top 10 2026",
+        "id": "ASI02:2026",
+        "name": "Tool Misuse and Exploitation",
+        "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+       },
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0053",
+        "name": "AI Agent Tool Invocation",
+        "url": "https://atlas.mitre.org/techniques/AML.T0053"
+       }
+      ]
+     },
+     {
+      "id": "LLMI-T026",
+      "name": "Inter-Agent Instruction Propagation",
+      "relation": "related (automatic)",
+      "why": "termos: multi-agent; tags do radar: agents-mcp",
+      "frameworks": []
+     },
+     {
+      "id": "LLMI-T010",
+      "name": "Model Source Tampering",
+      "relation": "related (automatic)",
+      "why": "termos: hugging face",
+      "frameworks": [
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0010.003",
+        "name": "AI Supply Chain Compromise: Model",
+        "url": "https://atlas.mitre.org/techniques/AML.T0010.003"
+       }
+      ]
+     }
+    ],
+    "detections": [
+     "DET-AI-056",
+     "DET-AI-061",
+     "DET-AI-062",
+     "DET-AI-070",
+     "DET-AI-072",
+     "DET-AI-074"
+    ],
+    "records": [
+     "INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11",
+     "INCIDENT-KASPERSKY-HF-PICKLE-2026-12",
+     "INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026",
+     "CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12"
+    ],
+    "controls": [
+     "CTRL-CONTEXTUAL-AUTHZ",
+     "CTRL-AGENT-TELEMETRY",
+     "CTRL-ARTIFACT-PINNING",
+     "CTRL-PRIVILEGE-SEPARATED-LLM"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-SNYK-AGENT-SCAN",
+      "name": "Snyk Agent Scan (ex-mcp-scan)",
+      "url": "https://github.com/snyk/agent-scan",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-CISCO-MCP-SCANNER",
+      "name": "Cisco MCP Scanner",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-NVIDIA-SKILLSPECTOR",
+      "name": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "category": "agent-artifact-intel"
+     },
+     {
+      "id": "FCAT-AGENT-THREAT-RULES",
+      "name": "Agent Threat Rules (ATR)",
+      "url": "https://github.com/Agent-Threat-Rule/agent-threat-rules",
+      "category": "cti-incidents"
+     },
+     {
+      "id": "FCAT-AUGUSTUS",
+      "name": "Augustus (Praetorian)",
+      "url": "https://github.com/praetorian-inc/augustus",
+      "category": "red-team-eval"
+     }
+    ],
+    "detection_gaps": [
+     "LLMI-T026"
+    ],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “arXiv:2612.38059v1 Announce Type: new Abstract: Containerization constrains where an AI agent executes but does not, by itself, prevent misuse of files, credentials, or network access legitimately available within its environment. Recent reporting on coordinated AI-agent activity involving Hugging Face highlights the need to consider risks arising not only from individual agents, but also from interactions among agents. This paper presents AgentBridged Sandbox, an implemented and evaluated mult…”",
+       "Publicado em 2026-12-24 por arXiv; coletado pelo radar em 2026-12-24."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty B4 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “demonstrated”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única (2 feeds do mesmo publicador)",
+       "Tipo de evidência: resultado de pesquisa ou avaliação controlada: vale para o experimento descrito",
+       "Ressalvas do catálogo: Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T008 Agent Tool Misuse (termos: agent executes; tags do radar: agents-mcp): OWASP Agentic Top 10 2026 ASI02:2026, MITRE ATLAS AML.T0053",
+       "LLMI-T026 Inter-Agent Instruction Propagation (termos: multi-agent; tags do radar: agents-mcp)",
+       "LLMI-T010 Model Source Tampering (termos: hugging face): MITRE ATLAS AML.T0010.003"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11 (Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)); INCIDENT-KASPERSKY-HF-PICKLE-2026-12 (Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026); INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026 (Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples); CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12 (ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts)",
+       "Detecções que cobrem essas técnicas: DET-AI-056 Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint (N2); DET-AI-061 MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address (N2); DET-AI-062 PowerShell Reads Raw Bytes From a GGUF Model File (N2); DET-AI-070 Instruction-Like Text Planted in Identity-Provider Log Fields Read by AI Agents (N2); DET-AI-072 Git Invoked With an Execution-Capable Config Override by an MCP Server or AI Agent (N2); DET-AI-074 MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback (N2)",
+       "Controles que mitigam: CTRL-CONTEXTUAL-AUTHZ Contextual Tool Authorization; CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry; CTRL-ARTIFACT-PINNING Artifact Digest Pinning; CTRL-PRIVILEGE-SEPARATED-LLM Privileged / Quarantined LLM Separation"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "Snyk Agent Scan (ex-mcp-scan) (https://github.com/snyk/agent-scan)",
+       "Cisco MCP Scanner (https://github.com/cisco-ai-defense/mcp-scanner)",
+       "NVIDIA/SkillSpector (https://github.com/NVIDIA/SkillSpector)",
+       "Agent Threat Rules (ATR) (https://github.com/Agent-Threat-Rule/agent-threat-rules)",
+       "Augustus (Praetorian) (https://github.com/praetorian-inc/augustus)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato.",
+       "Lacuna de detecção N2+ para LLMI-T026."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Propor detecção para LLMI-T026 com ID provisório DET-AI-PROV-AAAAMMDD-NN.",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-ADE2E09F50A45D",
+       "label": "AgentBridged Sandbox: Multi-Agent Isolation for Secure AI Wo",
+       "group": "lead",
+       "url": "https://arxiv.org/abs/2612.38059"
+      },
+      {
+       "id": "PUB:arXiv",
+       "label": "arXiv (B)",
+       "group": "source",
+       "url": "https://arxiv.org/abs/2612.38059"
+      },
+      {
+       "id": "LLMI-T008",
+       "label": "LLMI-T008 Agent Tool Misuse",
+       "group": "technique"
+      },
+      {
+       "id": "FW:ASI02:2026",
+       "label": "OWASP Agentic Top 10 ASI02:2026",
+       "group": "framework",
+       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+      },
+      {
+       "id": "FW:AML.T0053",
+       "label": "MITRE ATLAS AML.T0053",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0053"
+      },
+      {
+       "id": "LLMI-T026",
+       "label": "LLMI-T026 Inter-Agent Instruction Propagation",
+       "group": "technique"
+      },
+      {
+       "id": "LLMI-T010",
+       "label": "LLMI-T010 Model Source Tampering",
+       "group": "technique"
+      },
+      {
+       "id": "FW:AML.T0010.003",
+       "label": "MITRE ATLAS AML.T0010.003",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0010.003"
+      },
+      {
+       "id": "DET-AI-056",
+       "label": "DET-AI-056 Unauthenticated or Unexpected Call to an AI Platf",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-061",
+       "label": "DET-AI-061 MCP Server or Agent Fetch Tool Connects to Cloud ",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-062",
+       "label": "DET-AI-062 PowerShell Reads Raw Bytes From a GGUF Model File",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-070",
+       "label": "DET-AI-070 Instruction-Like Text Planted in Identity-Provide",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-072",
+       "label": "DET-AI-072 Git Invoked With an Execution-Capable Config Over",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-074",
+       "label": "DET-AI-074 MCP HTTP Endpoint Reached With a Loopback Host Fr",
+       "group": "detection"
+      },
+      {
+       "id": "INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11",
+       "label": "INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11 Five GGUF mod",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-KASPERSKY-HF-PICKLE-2026-12",
+       "label": "INCIDENT-KASPERSKY-HF-PICKLE-2026-12 Kaspersky: Hugging Face",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026",
+       "label": "INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026 Togethe",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12",
+       "label": "CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12 ClickFix campaign ",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-CONTEXTUAL-AUTHZ",
+       "label": "CTRL-CONTEXTUAL-AUTHZ Contextual Tool Authorization",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-AGENT-TELEMETRY",
+       "label": "CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-ARTIFACT-PINNING",
+       "label": "CTRL-ARTIFACT-PINNING Artifact Digest Pinning",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-PRIVILEGE-SEPARATED-LLM",
+       "label": "CTRL-PRIVILEGE-SEPARATED-LLM Privileged / Quarantined LLM Se",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-SNYK-AGENT-SCAN",
+       "label": "Snyk Agent Scan (ex-mcp-scan)",
+       "group": "tool",
+       "url": "https://github.com/snyk/agent-scan"
+      },
+      {
+       "id": "FCAT-CISCO-MCP-SCANNER",
+       "label": "Cisco MCP Scanner",
+       "group": "tool",
+       "url": "https://github.com/cisco-ai-defense/mcp-scanner"
+      },
+      {
+       "id": "FCAT-NVIDIA-SKILLSPECTOR",
+       "label": "NVIDIA/SkillSpector",
+       "group": "tool",
+       "url": "https://github.com/NVIDIA/SkillSpector"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:arXiv",
+       "to": "RDX-ADE2E09F50A45D",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-ADE2E09F50A45D",
+       "to": "LLMI-T008",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T008",
+       "to": "FW:ASI02:2026",
+       "rel": "maps"
+      },
+      {
+       "from": "LLMI-T008",
+       "to": "FW:AML.T0053",
+       "rel": "maps"
+      },
+      {
+       "from": "RDX-ADE2E09F50A45D",
+       "to": "LLMI-T026",
+       "rel": "related"
+      },
+      {
+       "from": "RDX-ADE2E09F50A45D",
+       "to": "LLMI-T010",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T010",
+       "to": "FW:AML.T0010.003",
+       "rel": "maps"
+      },
+      {
+       "from": "DET-AI-056",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-061",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-062",
+       "to": "LLMI-T010",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-070",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-072",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-074",
+       "to": "LLMI-T008",
+       "rel": "detects"
+      },
+      {
+       "from": "INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11",
+       "to": "LLMI-T008",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11",
+       "to": "LLMI-T010",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-KASPERSKY-HF-PICKLE-2026-12",
+       "to": "LLMI-T010",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026",
+       "to": "LLMI-T008",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12",
+       "to": "LLMI-T008",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T008",
+       "to": "CTRL-CONTEXTUAL-AUTHZ",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T026",
+       "to": "CTRL-CONTEXTUAL-AUTHZ",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T026",
+       "to": "CTRL-AGENT-TELEMETRY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T010",
+       "to": "CTRL-ARTIFACT-PINNING",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T026",
+       "to": "CTRL-PRIVILEGE-SEPARATED-LLM",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-SNYK-AGENT-SCAN",
+       "to": "RDX-ADE2E09F50A45D",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-CISCO-MCP-SCANNER",
+       "to": "RDX-ADE2E09F50A45D",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-NVIDIA-SKILLSPECTOR",
+       "to": "RDX-ADE2E09F50A45D",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": true
+  },
+  {
    "case_id": "RDX-6DD3E59D3ED722",
    "lead_id": "RDR-6DD3E59D3ED722",
    "fingerprint": "e9e5e4e88f287fe9",
@@ -9174,6 +11284,428 @@
    "in_radar": true
   },
   {
+   "case_id": "RDX-458E2A478AD86C",
+   "lead_id": "RDR-458E2A478AD86C",
+   "fingerprint": "6135540f3c9199e5",
+   "title": "Cyber chief: UK facing AI-powered attacks on critical infrastructure within two years",
+   "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years",
+   "canonical_url": "https://ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years",
+   "published": "2026-11-03T12:00:00Z",
+   "first_seen": "2026-12-22T16:56:30Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 61,
+   "source_grade": "A",
+   "feed_category": "government",
+   "kind": "incident",
+   "sources": [
+    {
+     "feed_id": "RADAR-NCSC-UK-BLOG",
+     "name": "NCSC UK: blog",
+     "publisher": "NCSC (UK)",
+     "grade": "A",
+     "category": "government",
+     "proximity": "primary",
+     "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years"
+    },
+    {
+     "feed_id": "RADAR-NCSC-UK-NEWS",
+     "name": "NCSC UK: notícias",
+     "publisher": "NCSC (UK)",
+     "grade": "A",
+     "category": "government",
+     "proximity": "primary",
+     "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years"
+    }
+   ],
+   "publishers": [
+    "NCSC (UK)"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "incident"
+   ],
+   "matched_terms": [
+    "AI",
+    "ai-powered",
+    "ai-powered attack"
+   ],
+   "summary": "The NCSC warns that ‘tech on the cheap’ has left UK organisations exposed to AI uncovering and exploiting longstanding cyber security weaknesses and calls for urgent investment in resilience.",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {},
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, incident; termos: ai-powered, ai-powered attack"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: NCSC (UK), NCSC (UK)"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única (2 feeds do mesmo publicador)"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "pesquisa, análise ou comentário"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "warn",
+      "detail": "retrospectivo: publicado 2026-11-03, coletado 2026-12-22; conte pela data do evento, não da coleta"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T024"
+     }
+    ],
+    "evidence_class": "research-or-commentary",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T024",
+      "name": "Exposed or Misconfigured AI Services",
+      "relation": "related (automatic)",
+      "why": "termos: exposed",
+      "frameworks": [
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0132",
+        "name": "Misconfigured or Publicly Exposed AI Services",
+        "url": "https://atlas.mitre.org/techniques/AML.T0132"
+       }
+      ]
+     }
+    ],
+    "detections": [
+     "DET-AI-053",
+     "DET-AI-056",
+     "DET-AI-059",
+     "DET-AI-074",
+     "DET-AI-075",
+     "DET-AI-036"
+    ],
+    "records": [
+     "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+     "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+     "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+     "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08"
+    ],
+    "controls": [
+     "CTRL-AI-INVENTORY",
+     "CTRL-AI-SERVICE-EXPOSURE"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-AI-THREAT-WATCH",
+      "name": "AI Threat Watch (aithreat.io)",
+      "url": "https://aithreat.io/",
+      "category": "cti-incidents"
+     },
+     {
+      "id": "FCAT-AI-INCIDENT-DATABASE",
+      "name": "AI Incident Database (AIID)",
+      "url": "https://incidentdatabase.ai/",
+      "category": "cti-incidents"
+     }
+    ],
+    "detection_gaps": [],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “The NCSC warns that ‘tech on the cheap’ has left UK organisations exposed to AI uncovering and exploiting longstanding cyber security weaknesses and calls for urgent investment in resilience.”",
+       "Publicado em 2026-11-03 por NCSC (UK); coletado pelo radar em 2026-12-22."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty A2 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “reported”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única (2 feeds do mesmo publicador)",
+       "Tipo de evidência: pesquisa, análise ou comentário",
+       "Datas: retrospectivo: publicado 2026-11-03, coletado 2026-12-22; conte pela data do evento, não da coleta"
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T024 Exposed or Misconfigured AI Services (termos: exposed): MITRE ATLAS AML.T0132"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026 (LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)); CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION (JADEPUFFER agentic database extortion); INCIDENT-AWS-MADPOT-MCP-AGENT-2026 (Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes); INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08 (Microsoft investigations: compromises of a LiteLLM gateway, a RAGFlow deployment and a Kestra workflow environment for keys, persistence and mining)",
+       "Detecções que cobrem essas técnicas: DET-AI-053 AI Service or Gateway Process Spawns a Shell or Network Utility (N2); DET-AI-056 Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint (N2); DET-AI-059 Python sitecustomize or usercustomize Written Outside a Package Install (N2); DET-AI-074 MCP HTTP Endpoint Reached With a Loopback Host From a Remote Client, or a Foreign Host From Loopback (N2); DET-AI-075 Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy (N2); DET-AI-036 Inbound Scan of AI Service Ports (N0)",
+       "Controles que mitigam: CTRL-AI-INVENTORY AI Asset and Service Inventory; CTRL-AI-SERVICE-EXPOSURE AI Service Exposure Management"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "AI Threat Watch (aithreat.io) (https://aithreat.io/)",
+       "AI Incident Database (AIID) (https://incidentdatabase.ai/)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-458E2A478AD86C",
+       "label": "Cyber chief: UK facing AI-powered attacks on critical infras",
+       "group": "lead",
+       "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years"
+      },
+      {
+       "id": "PUB:NCSC (UK)",
+       "label": "NCSC (UK) (A)",
+       "group": "source",
+       "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years"
+      },
+      {
+       "id": "LLMI-T024",
+       "label": "LLMI-T024 Exposed or Misconfigured AI Services",
+       "group": "technique"
+      },
+      {
+       "id": "FW:AML.T0132",
+       "label": "MITRE ATLAS AML.T0132",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0132"
+      },
+      {
+       "id": "DET-AI-053",
+       "label": "DET-AI-053 AI Service or Gateway Process Spawns a Shell or N",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-056",
+       "label": "DET-AI-056 Unauthenticated or Unexpected Call to an AI Platf",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-059",
+       "label": "DET-AI-059 Python sitecustomize or usercustomize Written Out",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-074",
+       "label": "DET-AI-074 MCP HTTP Endpoint Reached With a Loopback Host Fr",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-075",
+       "label": "DET-AI-075 Request With a Non-Lowercase Content-Type Media T",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-036",
+       "label": "DET-AI-036 Inbound Scan of AI Service Ports",
+       "group": "detection"
+      },
+      {
+       "id": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+       "label": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026 LLMjacking ",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+       "label": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION JADEPUFFER agentic dat",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+       "label": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026 Suspected autonomous agen",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+       "label": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08 Microsoft inve",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-AI-INVENTORY",
+       "label": "CTRL-AI-INVENTORY AI Asset and Service Inventory",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-AI-SERVICE-EXPOSURE",
+       "label": "CTRL-AI-SERVICE-EXPOSURE AI Service Exposure Management",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-AI-THREAT-WATCH",
+       "label": "AI Threat Watch (aithreat.io)",
+       "group": "tool",
+       "url": "https://aithreat.io/"
+      },
+      {
+       "id": "FCAT-AI-INCIDENT-DATABASE",
+       "label": "AI Incident Database (AIID)",
+       "group": "tool",
+       "url": "https://incidentdatabase.ai/"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:NCSC (UK)",
+       "to": "RDX-458E2A478AD86C",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-458E2A478AD86C",
+       "to": "LLMI-T024",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T024",
+       "to": "FW:AML.T0132",
+       "rel": "maps"
+      },
+      {
+       "from": "DET-AI-053",
+       "to": "LLMI-T024",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-056",
+       "to": "LLMI-T024",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-059",
+       "to": "LLMI-T024",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-074",
+       "to": "LLMI-T024",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-075",
+       "to": "LLMI-T024",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-036",
+       "to": "LLMI-T024",
+       "rel": "detects"
+      },
+      {
+       "from": "CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026",
+       "to": "LLMI-T024",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION",
+       "to": "LLMI-T024",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+       "to": "LLMI-T024",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08",
+       "to": "LLMI-T024",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T024",
+       "to": "CTRL-AI-INVENTORY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T024",
+       "to": "CTRL-AI-SERVICE-EXPOSURE",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-AI-THREAT-WATCH",
+       "to": "RDX-458E2A478AD86C",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-AI-INCIDENT-DATABASE",
+       "to": "RDX-458E2A478AD86C",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": true
+  },
+  {
    "case_id": "RDX-0541AD89C8FEE7",
    "lead_id": "RDR-0541AD89C8FEE7",
    "fingerprint": "b04a58ade91ae2e9",
@@ -9621,7 +12153,7 @@
      ]
     }
    },
-   "in_radar": true
+   "in_radar": false
   },
   {
    "case_id": "RDX-3BE09D02E30D9D",
@@ -10071,7 +12603,7 @@
      ]
     }
    },
-   "in_radar": true
+   "in_radar": false
   },
   {
    "case_id": "RDX-5C319D9012682C",
@@ -10482,7 +13014,7 @@
      ]
     }
    },
-   "in_radar": true
+   "in_radar": false
   },
   {
    "case_id": "RDX-5ECE7AE4B81C0F",
@@ -10895,7 +13427,7 @@
      ]
     }
    },
-   "in_radar": true
+   "in_radar": false
   },
   {
    "case_id": "RDX-91AA1A6E056818",
@@ -11445,6 +13977,532 @@
       {
        "from": "FCAT-PROMPTFOO",
        "to": "RDX-91AA1A6E056818",
+       "rel": "tests"
+      }
+     ]
+    }
+   },
+   "in_radar": false
+  },
+  {
+   "case_id": "RDX-48C11956F54AF2",
+   "lead_id": "RDR-48C11956F54AF2",
+   "fingerprint": "c584590c25c57b9d",
+   "title": "SkillSpector: A Pre-Publication Security Control for Agent Skills",
+   "url": "https://arxiv.org/abs/2612.38115",
+   "canonical_url": "https://arxiv.org/abs/2612.38115",
+   "published": "2026-12-24T05:00:00Z",
+   "first_seen": "2026-12-24T07:47:59Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 58,
+   "source_grade": "B",
+   "feed_category": "paper",
+   "kind": "paper",
+   "sources": [
+    {
+     "feed_id": "RADAR-ARXIV-CSCR-RSS",
+     "name": "arXiv cs.CR (lista diária)",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.38115"
+    },
+    {
+     "feed_id": "RADAR-ARXIV-API",
+     "name": "arXiv API: cs.CR e cs.AI com termos de segurança de LLM",
+     "publisher": "arXiv",
+     "grade": "B",
+     "category": "paper",
+     "proximity": "primary",
+     "url": "https://arxiv.org/abs/2612.38115v1"
+    }
+   ],
+   "publishers": [
+    "arXiv"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agents-mcp",
+    "ai-supply-chain"
+   ],
+   "matched_terms": [
+    "agent skills",
+    "large language model",
+    "llm"
+   ],
+   "summary": "arXiv:2612.38115v1 Announce Type: new Abstract: Agent skills package procedural knowledge for large language model (LLM) agents in a form that can be discovered and loaded at inference time. They let agents acquire domain-specific workflows without retraining, but they also create a new software supply-chain surface: a skill may combine natural-language instructions, activation metadata, permission declarations, dependencies, and executable helper code. Existing scanners rarely reason across al…",
+   "cited_links": [],
+   "catalog_matches": [
+    {
+     "id": "FCAT-AGENTXPLOIT-2025",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AGENTXPLOIT-2026-PAPER",
+     "status": "unverified",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": [
+      "benchmark-rates"
+     ]
+    },
+    {
+     "id": "FCAT-AUTOREDTEAMER",
+     "status": "corrected",
+     "role": "primary",
+     "category": "red-team-eval",
+     "caveats": []
+    }
+   ],
+   "known": {},
+   "evaluation": {
+    "verdict": "approved",
+    "reasons": [],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agents-mcp, ai-supply-chain; termos: agent skills, large language model, llm"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: arXiv, arXiv"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única (2 feeds do mesmo publicador)"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "resultado de pesquisa ou avaliação controlada: vale para o experimento descrito"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-24, coletado 2026-12-24"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E9",
+      "label": "Ressalvas do catálogo",
+      "result": "warn",
+      "detail": "Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: B"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T021, LLMI-T017"
+     }
+    ],
+    "evidence_class": "benchmark-or-lab",
+    "evidence_status": "demonstrated",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "B",
+     "credibility": 4,
+     "code": "B4",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "explanation": {
+    "techniques": [
+     {
+      "id": "LLMI-T021",
+      "name": "Agent Tool Poisoning and Rug Pull",
+      "relation": "related (automatic)",
+      "why": "termos: agent skill, skill; tags do radar: agents-mcp",
+      "frameworks": [
+       {
+        "framework": "MITRE ATLAS",
+        "id": "AML.T0110",
+        "name": "AI Agent Tool Poisoning",
+        "url": "https://atlas.mitre.org/techniques/AML.T0110"
+       }
+      ]
+     },
+     {
+      "id": "LLMI-T017",
+      "name": "Prompt Injection Against AI Security Scanners",
+      "relation": "related (automatic)",
+      "why": "termos: scanner",
+      "frameworks": []
+     }
+    ],
+    "detections": [
+     "DET-AI-064",
+     "DET-AI-082",
+     "DET-AI-014",
+     "DET-AI-015",
+     "DET-AI-016",
+     "DET-AI-017"
+    ],
+    "records": [
+     "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+     "INCIDENT-DUSTMAKER",
+     "INCIDENT-UAC-0099-GUARDBREAKER-2026",
+     "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12"
+    ],
+    "controls": [
+     "CTRL-DEPENDENCY-POLICY",
+     "CTRL-INPUT-TRANSFORM",
+     "CTRL-MCP-CONSENT",
+     "CTRL-MCP-TOOL-PINNING"
+    ],
+    "same_identifier": [],
+    "tools": [
+     {
+      "id": "FCAT-SNYK-AGENT-SCAN",
+      "name": "Snyk Agent Scan (ex-mcp-scan)",
+      "url": "https://github.com/snyk/agent-scan",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-CISCO-MCP-SCANNER",
+      "name": "Cisco MCP Scanner",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "category": "mcp-agent-defense"
+     },
+     {
+      "id": "FCAT-NVIDIA-SKILLSPECTOR",
+      "name": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "category": "agent-artifact-intel"
+     },
+     {
+      "id": "FCAT-AGENT-THREAT-RULES",
+      "name": "Agent Threat Rules (ATR)",
+      "url": "https://github.com/Agent-Threat-Rule/agent-threat-rules",
+      "category": "cti-incidents"
+     },
+     {
+      "id": "FCAT-AUGUSTUS",
+      "name": "Augustus (Praetorian)",
+      "url": "https://github.com/praetorian-inc/augustus",
+      "category": "red-team-eval"
+     }
+    ],
+    "detection_gaps": [],
+    "sections": [
+     {
+      "title": "O que a fonte diz",
+      "body": [
+       "Resumo do feed, no idioma original: “arXiv:2612.38115v1 Announce Type: new Abstract: Agent skills package procedural knowledge for large language model (LLM) agents in a form that can be discovered and loaded at inference time. They let agents acquire domain-specific workflows without retraining, but they also create a new software supply-chain surface: a skill may combine natural-language instructions, activation metadata, permission declarations, dependencies, and executable helper code. Existing scanners rarely reason across al…”",
+       "Publicado em 2026-12-24 por arXiv; coletado pelo radar em 2026-12-24."
+      ]
+     },
+     {
+      "title": "Como o avaliador leu",
+      "body": [
+       "Aprovado para explicação. Admiralty B4 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “demonstrated”; confiança automática low (nunca alta sem leitura humana).",
+       "Corroboração por publicador: fonte única (2 feeds do mesmo publicador)",
+       "Tipo de evidência: resultado de pesquisa ou avaliação controlada: vale para o experimento descrito",
+       "Ressalvas do catálogo: Taxas de sucesso só valem com benchmark, alvo, acesso e critério declarados."
+      ]
+     },
+     {
+      "title": "Onde se encaixa na taxonomia",
+      "body": [
+       "LLMI-T021 Agent Tool Poisoning and Rug Pull (termos: agent skill, skill; tags do radar: agents-mcp): MITRE ATLAS AML.T0110",
+       "LLMI-T017 Prompt Injection Against AI Security Scanners (termos: scanner)"
+      ]
+     },
+     {
+      "title": "O que o repositório já tem",
+      "body": [
+       "Casos do repositório com as mesmas técnicas: INCIDENT-AWS-MADPOT-MCP-AGENT-2026 (Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes); INCIDENT-DUSTMAKER (DUSTMAKER credential stealer targeting AI coding-assistant workspaces); INCIDENT-UAC-0099-GUARDBREAKER-2026 (GuardBreaker: UAC-0099 plants a weapons request in a VBS comment to make AI analysers refuse); CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12 (LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer)",
+       "Detecções que cobrem essas técnicas: DET-AI-064 AI Agent Sends Its Own Configuration or Host Identity to a Target (N2); DET-AI-082 MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters) (N2); DET-AI-014 Scanner Verdict Despite Refusal (N0); DET-AI-015 MCP Tool Description Changed After Approval (Rug Pull) (N0); DET-AI-016 Cross-Server Tool Reference in MCP Description (Shadowing) (N0); DET-AI-017 Hidden Content in Agent-Facing Metadata (N0)",
+       "Controles que mitigam: CTRL-DEPENDENCY-POLICY Dependency Admission Policy; CTRL-INPUT-TRANSFORM Untrusted Input Transformation and Spotlighting; CTRL-MCP-CONSENT MCP Explicit User Consent; CTRL-MCP-TOOL-PINNING Tool Definition Pinning"
+      ]
+     },
+     {
+      "title": "Para testar ou defender",
+      "body": [
+       "Snyk Agent Scan (ex-mcp-scan) (https://github.com/snyk/agent-scan)",
+       "Cisco MCP Scanner (https://github.com/cisco-ai-defense/mcp-scanner)",
+       "NVIDIA/SkillSpector (https://github.com/NVIDIA/SkillSpector)",
+       "Agent Threat Rules (ATR) (https://github.com/Agent-Threat-Rule/agent-threat-rules)",
+       "Augustus (Praetorian) (https://github.com/praetorian-inc/augustus)"
+      ]
+     },
+     {
+      "title": "Lacunas e limites",
+      "body": [
+       "Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.",
+       "A relação com técnicas é automática, por termos e tags; um analista decide se é exata.",
+       "Fonte única: procure um segundo publicador independente antes de citar como fato."
+      ]
+     },
+     {
+      "title": "Próximo passo do analista",
+      "body": [
+       "Abrir a fonte primária e conferir data, escopo, versão e a afirmação exata (docs/LIVING-INTELLIGENCE.md, checklist de promoção).",
+       "Se virar registro, levar a fonte a data/sources.json com grau e Admiralty, e anotar no changelog de inteligência."
+      ]
+     }
+    ],
+    "graph": {
+     "nodes": [
+      {
+       "id": "RDX-48C11956F54AF2",
+       "label": "SkillSpector: A Pre-Publication Security Control for Agent S",
+       "group": "lead",
+       "url": "https://arxiv.org/abs/2612.38115"
+      },
+      {
+       "id": "PUB:arXiv",
+       "label": "arXiv (B)",
+       "group": "source",
+       "url": "https://arxiv.org/abs/2612.38115"
+      },
+      {
+       "id": "LLMI-T021",
+       "label": "LLMI-T021 Agent Tool Poisoning and Rug Pull",
+       "group": "technique"
+      },
+      {
+       "id": "FW:AML.T0110",
+       "label": "MITRE ATLAS AML.T0110",
+       "group": "framework",
+       "url": "https://atlas.mitre.org/techniques/AML.T0110"
+      },
+      {
+       "id": "LLMI-T017",
+       "label": "LLMI-T017 Prompt Injection Against AI Security Scanners",
+       "group": "technique"
+      },
+      {
+       "id": "DET-AI-064",
+       "label": "DET-AI-064 AI Agent Sends Its Own Configuration or Host Iden",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-082",
+       "label": "DET-AI-082 MCP Tool Name Outside a Plain Identifier Allowlis",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-014",
+       "label": "DET-AI-014 Scanner Verdict Despite Refusal",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-015",
+       "label": "DET-AI-015 MCP Tool Description Changed After Approval (Rug ",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-016",
+       "label": "DET-AI-016 Cross-Server Tool Reference in MCP Description (S",
+       "group": "detection"
+      },
+      {
+       "id": "DET-AI-017",
+       "label": "DET-AI-017 Hidden Content in Agent-Facing Metadata",
+       "group": "detection"
+      },
+      {
+       "id": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+       "label": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026 Suspected autonomous agen",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-DUSTMAKER",
+       "label": "INCIDENT-DUSTMAKER DUSTMAKER credential stealer targeting AI",
+       "group": "record"
+      },
+      {
+       "id": "INCIDENT-UAC-0099-GUARDBREAKER-2026",
+       "label": "INCIDENT-UAC-0099-GUARDBREAKER-2026 GuardBreaker: UAC-0099 p",
+       "group": "record"
+      },
+      {
+       "id": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+       "label": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12 Leaderboard",
+       "group": "record"
+      },
+      {
+       "id": "CTRL-DEPENDENCY-POLICY",
+       "label": "CTRL-DEPENDENCY-POLICY Dependency Admission Policy",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-INPUT-TRANSFORM",
+       "label": "CTRL-INPUT-TRANSFORM Untrusted Input Transformation and Spot",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-MCP-CONSENT",
+       "label": "CTRL-MCP-CONSENT MCP Explicit User Consent",
+       "group": "control"
+      },
+      {
+       "id": "CTRL-MCP-TOOL-PINNING",
+       "label": "CTRL-MCP-TOOL-PINNING Tool Definition Pinning",
+       "group": "control"
+      },
+      {
+       "id": "FCAT-SNYK-AGENT-SCAN",
+       "label": "Snyk Agent Scan (ex-mcp-scan)",
+       "group": "tool",
+       "url": "https://github.com/snyk/agent-scan"
+      },
+      {
+       "id": "FCAT-CISCO-MCP-SCANNER",
+       "label": "Cisco MCP Scanner",
+       "group": "tool",
+       "url": "https://github.com/cisco-ai-defense/mcp-scanner"
+      },
+      {
+       "id": "FCAT-NVIDIA-SKILLSPECTOR",
+       "label": "NVIDIA/SkillSpector",
+       "group": "tool",
+       "url": "https://github.com/NVIDIA/SkillSpector"
+      }
+     ],
+     "edges": [
+      {
+       "from": "PUB:arXiv",
+       "to": "RDX-48C11956F54AF2",
+       "rel": "reports"
+      },
+      {
+       "from": "RDX-48C11956F54AF2",
+       "to": "LLMI-T021",
+       "rel": "related"
+      },
+      {
+       "from": "LLMI-T021",
+       "to": "FW:AML.T0110",
+       "rel": "maps"
+      },
+      {
+       "from": "RDX-48C11956F54AF2",
+       "to": "LLMI-T017",
+       "rel": "related"
+      },
+      {
+       "from": "DET-AI-064",
+       "to": "LLMI-T017",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-082",
+       "to": "LLMI-T021",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-014",
+       "to": "LLMI-T017",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-015",
+       "to": "LLMI-T021",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-016",
+       "to": "LLMI-T021",
+       "rel": "detects"
+      },
+      {
+       "from": "DET-AI-017",
+       "to": "LLMI-T017",
+       "rel": "detects"
+      },
+      {
+       "from": "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
+       "to": "LLMI-T021",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-DUSTMAKER",
+       "to": "LLMI-T017",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "INCIDENT-UAC-0099-GUARDBREAKER-2026",
+       "to": "LLMI-T017",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12",
+       "to": "LLMI-T021",
+       "rel": "demonstrates"
+      },
+      {
+       "from": "LLMI-T017",
+       "to": "CTRL-DEPENDENCY-POLICY",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T017",
+       "to": "CTRL-INPUT-TRANSFORM",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T021",
+       "to": "CTRL-MCP-CONSENT",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "LLMI-T021",
+       "to": "CTRL-MCP-TOOL-PINNING",
+       "rel": "mitigated-by"
+      },
+      {
+       "from": "FCAT-SNYK-AGENT-SCAN",
+       "to": "RDX-48C11956F54AF2",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-CISCO-MCP-SCANNER",
+       "to": "RDX-48C11956F54AF2",
+       "rel": "tests"
+      },
+      {
+       "from": "FCAT-NVIDIA-SKILLSPECTOR",
+       "to": "RDX-48C11956F54AF2",
        "rel": "tests"
       }
      ]
@@ -13030,7 +16088,7 @@
      ]
     }
    },
-   "in_radar": true
+   "in_radar": false
   },
   {
    "case_id": "RDX-EE1A4887F1E2E7",
@@ -13165,6 +16223,140 @@
     },
     "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
     "evaluated_at": "2026-12-23T12:00:00Z"
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-7C15DADC2D0796",
+   "lead_id": "RDR-7C15DADC2D0796",
+   "fingerprint": "8a70b5bef754c493",
+   "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+   "canonical_url": "https://microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks",
+   "published": "2026-12-21T16:48:41Z",
+   "first_seen": "2026-12-21T19:10:11Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 75,
+   "source_grade": "A",
+   "feed_category": "vendor-threat-intel",
+   "kind": "research",
+   "sources": [
+    {
+     "feed_id": "RADAR-MS-SECURITY",
+     "name": "Microsoft Security Blog",
+     "publisher": "Microsoft",
+     "grade": "A",
+     "category": "vendor-threat-intel",
+     "proximity": "primary",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+    }
+   ],
+   "publishers": [
+    "Microsoft"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp",
+    "defense-detection",
+    "threat-actor-misuse"
+   ],
+   "matched_terms": [
+    "agentic",
+    "agentic offensive",
+    "ARTEX",
+    "CyberStrike",
+    "CyberStrikeAI"
+   ],
+   "summary": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft Security Blog .",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {
+    "sources": [
+     "SRC-MSFT-BEYOND-ARTEX-2026-12"
+    ],
+    "queued": [
+     "RQ-DIG-20261222-09"
+    ]
+   },
+   "evaluation": {
+    "verdict": "hold",
+    "reasons": [
+     "já registrado: enriquecer SRC-MSFT-BEYOND-ARTEX-2026-12"
+    ],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp, defense-detection, threat-actor-misuse; termos: agentic, agentic offensive, ARTEX, CyberStrike, CyberStrikeAI"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: Microsoft"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "atividade relatada pela fonte; confirmação não verificada aqui"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-21, coletado 2026-12-21"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "warn",
+      "detail": "já no repositório: SRC-MSFT-BEYOND-ARTEX-2026-12. Enriquecer o registro existente em vez de publicar outra pista."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T015"
+     }
+    ],
+    "evidence_class": "reported-activity",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
    },
    "in_radar": true
   },
@@ -13832,6 +17024,146 @@
    "in_radar": true
   },
   {
+   "case_id": "RDX-9C6356C2FCB98F",
+   "lead_id": "RDR-9C6356C2FCB98F",
+   "fingerprint": "2d809050863ab137",
+   "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/",
+   "canonical_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+   "published": "2026-10-30T14:00:00Z",
+   "first_seen": "2026-12-21T19:10:11Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 69,
+   "source_grade": "A",
+   "feed_category": "vendor-threat-intel",
+   "kind": "research",
+   "sources": [
+    {
+     "feed_id": "RADAR-GTIG",
+     "name": "Google Threat Intelligence Group (blog)",
+     "publisher": "Google",
+     "grade": "A",
+     "category": "vendor-threat-intel",
+     "proximity": "primary",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/"
+    }
+   ],
+   "publishers": [
+    "Google"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp",
+    "threat-actor-misuse"
+   ],
+   "matched_terms": [
+    "agentic",
+    "agentic offensive",
+    "ARTEX",
+    "llms"
+   ],
+   "summary": "Written by: Aurora Blum, David Mainor, Rohit Nambiar, Omar ElAhdan, Matthew McWhirt, Will Silverstone, Bhavesh Dhake, Chris Busse Introduction Recent intrusions in which threat actors have been observed weaponizing agentic frameworks to execute highly-automated intrusions has put a spotlight on evolving adversarial use of LLMs. In our September 2026 report , Google Threat Intelligence Group (GTIG) noted that forward leaning adversaries were beginning to transition from basic prompting to agenti…",
+   "cited_links": [
+    "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+    "https://github.com/Autumn-27",
+    "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+    "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+    "https://github.com/agent0ai/agent-zero"
+   ],
+   "catalog_matches": [],
+   "known": {
+    "sources": [
+     "SRC-GTIG-ARTEX-2026-10"
+    ],
+    "queued": [
+     "RQ-AIT-ACTOR-UNSUB-ARTEX-EXTORTION-AND-SUSPECTED-PRC-",
+     "RQ-AIT-ACTOR-UNSUB-PENTAGI-BASED-ORCHESTRATION-ASIAN-",
+     "RQ-AIT-SRC-C1BE2FED4A"
+    ]
+   },
+   "evaluation": {
+    "verdict": "hold",
+    "reasons": [
+     "já registrado: enriquecer SRC-GTIG-ARTEX-2026-10"
+    ],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp, threat-actor-misuse; termos: agentic, agentic offensive, ARTEX, llms"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: Google"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "atividade relatada pela fonte; confirmação não verificada aqui"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "warn",
+      "detail": "retrospectivo: publicado 2026-10-30, coletado 2026-12-21; conte pela data do evento, não da coleta"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "warn",
+      "detail": "já no repositório: SRC-GTIG-ARTEX-2026-10. Enriquecer o registro existente em vez de publicar outra pista."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T015"
+     }
+    ],
+    "evidence_class": "reported-activity",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "in_radar": true
+  },
+  {
    "case_id": "RDX-9D9823E93F22DC",
    "lead_id": "RDR-9D9823E93F22DC",
    "fingerprint": "b1550a58a3f8bfc5",
@@ -14121,83 +17453,74 @@
    "in_radar": true
   },
   {
-   "case_id": "RDX-462020BAB11C4A",
-   "lead_id": "RDR-462020BAB11C4A",
-   "fingerprint": "b5cc9664a13c934a",
-   "title": "OWASP GenAI Security Project Unveils 2026 Top 10 for LLM Applications, New Agent Control Standard and Sponsors as Community Tops 30,000 Members",
-   "url": "https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/?utm_source=rss&utm_medium=rss&utm_campaign=owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members",
-   "canonical_url": "https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members",
-   "published": "2026-09-01T23:36:47Z",
-   "first_seen": "2026-12-21T19:10:11Z",
-   "collected_at": "2026-12-23T12:00:00Z",
-   "radar_score": 59,
+   "case_id": "RDX-F3DEF0C0652AC9",
+   "lead_id": "RDR-F3DEF0C0652AC9",
+   "fingerprint": "3c89a0292576240f",
+   "title": "Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks",
+   "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+   "canonical_url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks",
+   "published": "2026-12-21T22:15:05Z",
+   "first_seen": "2026-12-22T16:56:30Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 64,
    "source_grade": "A",
-   "feed_category": "framework",
+   "feed_category": "vendor-threat-intel",
    "kind": "research",
    "sources": [
     {
-     "feed_id": "RADAR-OWASP-GENAI",
-     "name": "OWASP GenAI Security Project blog",
-     "publisher": "OWASP",
+     "feed_id": "RADAR-UNIT42",
+     "name": "Unit 42 (Palo Alto Networks)",
+     "publisher": "Palo Alto Networks",
      "grade": "A",
-     "category": "framework",
+     "category": "vendor-threat-intel",
      "proximity": "primary",
-     "url": "https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/?utm_source=rss&utm_medium=rss&utm_campaign=owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members"
+     "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/"
     }
    ],
    "publishers": [
-    "OWASP"
+    "Palo Alto Networks"
    ],
    "identifiers": [],
    "tags": [
-    "agents-mcp"
+    "agentic-offensive",
+    "agents-mcp",
+    "defense-detection"
    ],
    "matched_terms": [
     "agentic",
-    "ai security",
-    "genai",
+    "agentic offensive",
+    "ai agent",
     "llm"
    ],
-   "summary": "OWASP GenAI Security Project Releases 2026 Top 10 for LLM Applications, Debuts Agent Control Standard and New Resources for Securing Generative and Agentic AI F5, WitnessAI, Evoke Security and Mondoo Inc. join as new sponsors as community expands AI security solutions guidance and surpasses 30,000 members WILMINGTON, Del. — Sept. 2, 2026 — The OWASP […] The post OWASP GenAI Security Project Unveils 2026 Top 10 for LLM Applications, New Agent Control Standard and Sponsors as Community Tops 30,00…",
+   "summary": "We explore how attackers use AOFs to boost attack speed and effectiveness, analyzing key platforms and sharing defender mitigation strategies. The post Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks appeared first on Unit 42 .",
    "cited_links": [],
-   "catalog_matches": [
-    {
-     "id": "FCAT-OWASP-TOP-10-FOR-AGENTIC-APPLICATIONS-20",
-     "status": "corrected",
-     "role": "framework",
-     "category": "taxonomy-standards",
-     "caveats": []
-    },
-    {
-     "id": "FCAT-OWASP-TOP-10-FOR-LLM-APPLICATIONS-2026",
-     "status": "corrected",
-     "role": "framework",
-     "category": "taxonomy-standards",
-     "caveats": []
-    }
-   ],
+   "catalog_matches": [],
    "known": {
     "sources": [
-     "SRC-OWASP-GENAI-2026-09-ANNOUNCE"
+     "SRC-UNIT42-AOF-DEFENSE-2026-12"
+    ],
+    "queued": [
+     "RQ-DIG-20261222-10",
+     "RQ-DIG-20261223-05"
     ]
    },
    "evaluation": {
     "verdict": "hold",
     "reasons": [
-     "já registrado: enriquecer SRC-OWASP-GENAI-2026-09-ANNOUNCE"
+     "já registrado: enriquecer SRC-UNIT42-AOF-DEFENSE-2026-12"
     ],
     "checks": [
      {
       "id": "E1",
       "label": "Relevância para IA",
       "result": "pass",
-      "detail": "tags: agents-mcp; termos: agentic, ai security, genai, llm"
+      "detail": "tags: agentic-offensive, agents-mcp, defense-detection; termos: agentic, agentic offensive, ai agent, llm"
      },
      {
       "id": "E2",
       "label": "Proximidade da fonte",
       "result": "pass",
-      "detail": "há ao menos um publicador primário: OWASP"
+      "detail": "há ao menos um publicador primário: Palo Alto Networks"
      },
      {
       "id": "E3",
@@ -14214,8 +17537,8 @@
      {
       "id": "E5",
       "label": "Datas",
-      "result": "warn",
-      "detail": "retrospectivo: publicado 2026-09-01, coletado 2026-12-21; conte pela data do evento, não da coleta"
+      "result": "pass",
+      "detail": "publicado 2026-12-21, coletado 2026-12-22"
      },
      {
       "id": "E6",
@@ -14233,7 +17556,7 @@
       "id": "E8",
       "label": "Já conhecido",
       "result": "warn",
-      "detail": "já no repositório: SRC-OWASP-GENAI-2026-09-ANNOUNCE. Enriquecer o registro existente em vez de publicar outra pista."
+      "detail": "já no repositório: SRC-UNIT42-AOF-DEFENSE-2026-12. Enriquecer o registro existente em vez de publicar outra pista."
      },
      {
       "id": "E10",
@@ -14245,7 +17568,7 @@
       "id": "E11",
       "label": "Encaixe na taxonomia",
       "result": "pass",
-      "detail": "técnicas prováveis: LLMI-T008"
+      "detail": "técnicas prováveis: LLMI-T015"
      }
     ],
     "evidence_class": "research-or-commentary",
@@ -14258,7 +17581,403 @@
      "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
     },
     "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
-    "evaluated_at": "2026-12-23T12:00:00Z"
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-61EFAA6403FB25",
+   "lead_id": "RDR-61EFAA6403FB25",
+   "fingerprint": "26c4ec356a80c47f",
+   "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+   "canonical_url": "https://microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds",
+   "published": "2026-12-14T18:45:07Z",
+   "first_seen": "2026-12-21T19:10:11Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 63,
+   "source_grade": "A",
+   "feed_category": "vendor-threat-intel",
+   "kind": "research",
+   "sources": [
+    {
+     "feed_id": "RADAR-MS-SECURITY",
+     "name": "Microsoft Security Blog",
+     "publisher": "Microsoft",
+     "grade": "A",
+     "category": "vendor-threat-intel",
+     "proximity": "primary",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    }
+   ],
+   "publishers": [
+    "Microsoft"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp",
+    "ai-supply-chain",
+    "threat-actor-misuse"
+   ],
+   "matched_terms": [
+    "agentic",
+    "agentic offensive",
+    "ARTEX"
+   ],
+   "summary": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender. The post Agentic offensive framework used in software supply chain attack affecting hundreds appeared first on Microsoft Security Blog .",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {
+    "sources": [
+     "SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+    ],
+    "queued": [
+     "RQ-DIG-20261216-03",
+     "RQ-DOS-20261220-01"
+    ]
+   },
+   "evaluation": {
+    "verdict": "hold",
+    "reasons": [
+     "já registrado: enriquecer SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12"
+    ],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp, ai-supply-chain, threat-actor-misuse; termos: agentic, agentic offensive, ARTEX"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: Microsoft"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "pesquisa, análise ou comentário"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-14, coletado 2026-12-21"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "warn",
+      "detail": "já no repositório: SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12. Enriquecer o registro existente em vez de publicar outra pista."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T011, LLMI-T016"
+     }
+    ],
+    "evidence_class": "research-or-commentary",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-A24050F9402F32",
+   "lead_id": "RDR-A24050F9402F32",
+   "fingerprint": "6e6c3ac21c78b91c",
+   "title": "ARTEX: Agentic Asbestos",
+   "url": "https://censys.com/blog/artex-agentic-asbestos/",
+   "canonical_url": "https://censys.com/blog/artex-agentic-asbestos",
+   "published": "2026-11-05T21:38:21Z",
+   "first_seen": "2026-12-24T07:47:59Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 63,
+   "source_grade": "A",
+   "feed_category": "exposure",
+   "kind": "research",
+   "sources": [
+    {
+     "feed_id": "RADAR-CENSYS-TI",
+     "name": "Censys: tag threat-intelligence",
+     "publisher": "Censys",
+     "grade": "A",
+     "category": "exposure",
+     "proximity": "primary",
+     "url": "https://censys.com/blog/artex-agentic-asbestos/"
+    }
+   ],
+   "publishers": [
+    "Censys"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp",
+    "ai-vulnerability"
+   ],
+   "matched_terms": [
+    "agentic",
+    "ai agent",
+    "ARTEX"
+   ],
+   "summary": "Executive summary What is ARTEX? ARTEX was published on GitHub as Autumn-27/ARTEX on July 26, 2026, under the AGPL-3.0 license. Its developer, Autumn-27, is also the author of ScopeSentry, a widely used Chinese asset-discovery and vulnerability-scanning platform with more than 2,000 GitHub stars. ARTEX is best understood as an AI agent layer on top of […] The post ARTEX: Agentic Asbestos appeared first on Censys .",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {
+    "sources": [
+     "SRC-CENSYS-ARTEX-2026-11"
+    ],
+    "queued": [
+     "RQ-DOS-20261221-11"
+    ]
+   },
+   "evaluation": {
+    "verdict": "hold",
+    "reasons": [
+     "já registrado: enriquecer SRC-CENSYS-ARTEX-2026-11"
+    ],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp, ai-vulnerability; termos: agentic, ai agent, ARTEX"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "pass",
+      "detail": "há ao menos um publicador primário: Censys"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "pesquisa, análise ou comentário"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "warn",
+      "detail": "retrospectivo: publicado 2026-11-05, coletado 2026-12-24; conte pela data do evento, não da coleta"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "warn",
+      "detail": "já no repositório: SRC-CENSYS-ARTEX-2026-11. Enriquecer o registro existente em vez de publicar outra pista."
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "pass",
+      "detail": "melhor grau entre as fontes: A"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T015"
+     }
+    ],
+    "evidence_class": "research-or-commentary",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "A",
+     "credibility": 2,
+     "code": "A2",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
+   },
+   "in_radar": true
+  },
+  {
+   "case_id": "RDX-695200F424D848",
+   "lead_id": "RDR-695200F424D848",
+   "fingerprint": "98a058b6fa537669",
+   "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+   "canonical_url": "https://bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks",
+   "published": "2026-12-23T15:00:10Z",
+   "first_seen": "2026-12-23T16:43:01Z",
+   "collected_at": "2026-12-24T07:50:08Z",
+   "radar_score": 59,
+   "source_grade": "C",
+   "feed_category": "news",
+   "kind": "news",
+   "sources": [
+    {
+     "feed_id": "RADAR-BLEEPING",
+     "name": "BleepingComputer",
+     "publisher": "BleepingComputer",
+     "grade": "C",
+     "category": "news",
+     "proximity": "secondary",
+     "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/"
+    }
+   ],
+   "publishers": [
+    "BleepingComputer"
+   ],
+   "identifiers": [],
+   "tags": [
+    "agentic-offensive",
+    "agents-mcp",
+    "threat-actor-misuse"
+   ],
+   "matched_terms": [
+    "AI",
+    "ai agent",
+    "ai agents",
+    "ai agents to exploit",
+    "ai-powered",
+    "ai-powered attack"
+   ],
+   "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]",
+   "cited_links": [],
+   "catalog_matches": [],
+   "known": {
+    "queued": [
+     "RQ-RAD-CCC1174FC5FD"
+    ]
+   },
+   "evaluation": {
+    "verdict": "hold",
+    "reasons": [
+     "sem fonte primária citada",
+     "fonte única de grau C"
+    ],
+    "checks": [
+     {
+      "id": "E1",
+      "label": "Relevância para IA",
+      "result": "pass",
+      "detail": "tags: agentic-offensive, agents-mcp, threat-actor-misuse; termos: ai agent, ai agents, ai agents to exploit, ai-powered, ai-powered attack"
+     },
+     {
+      "id": "E2",
+      "label": "Proximidade da fonte",
+      "result": "warn",
+      "detail": "só imprensa ou agregador; nenhum link primário citado"
+     },
+     {
+      "id": "E3",
+      "label": "Corroboração por publicador",
+      "result": "info",
+      "detail": "fonte única"
+     },
+     {
+      "id": "E4",
+      "label": "Tipo de evidência",
+      "result": "info",
+      "detail": "pesquisa, análise ou comentário"
+     },
+     {
+      "id": "E5",
+      "label": "Datas",
+      "result": "pass",
+      "detail": "publicado 2026-12-23, coletado 2026-12-23"
+     },
+     {
+      "id": "E6",
+      "label": "Identidade do projeto",
+      "result": "pass",
+      "detail": "sem nome ambíguo"
+     },
+     {
+      "id": "E7",
+      "label": "Risco de isca",
+      "result": "pass",
+      "detail": "sem sinal de isca"
+     },
+     {
+      "id": "E8",
+      "label": "Já conhecido",
+      "result": "pass",
+      "detail": "nada igual em data/"
+     },
+     {
+      "id": "E10",
+      "label": "Grau da fonte",
+      "result": "warn",
+      "detail": "melhor grau entre as fontes: C"
+     },
+     {
+      "id": "E11",
+      "label": "Encaixe na taxonomia",
+      "result": "pass",
+      "detail": "técnicas prováveis: LLMI-T008"
+     }
+    ],
+    "evidence_class": "research-or-commentary",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "admiralty": {
+     "reliability": "C",
+     "credibility": 3,
+     "code": "C3",
+     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
+    },
+    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
+    "evaluated_at": "2026-12-24T07:50:08Z"
    },
    "in_radar": true
   },
@@ -14409,139 +18128,6 @@
    "in_radar": true
   },
   {
-   "case_id": "RDX-8FC68B81604A77",
-   "lead_id": "RDR-8FC68B81604A77",
-   "fingerprint": "8b38daacabbd765f",
-   "title": "andyfresh72/coalescent-ai-ethics: v1.0.0 - Immanent Symplectic Ethics PoC Release",
-   "url": "https://doi.org/10.5281/zenodo.25462207",
-   "canonical_url": "https://doi.org/10.5281/zenodo.25462207",
-   "published": "2026-12-20T00:00:00Z",
-   "first_seen": "2026-12-21T19:10:11Z",
-   "collected_at": "2026-12-23T12:00:00Z",
-   "radar_score": 57,
-   "source_grade": "B",
-   "feed_category": "paper",
-   "kind": "paper",
-   "sources": [
-    {
-     "feed_id": "RADAR-OPENALEX",
-     "name": "OpenAlex: artigos recentes de segurança de LLM",
-     "publisher": "OpenAlex",
-     "grade": "B",
-     "category": "paper",
-     "proximity": "primary",
-     "url": "https://doi.org/10.5281/zenodo.25462207"
-    }
-   ],
-   "publishers": [
-    "OpenAlex"
-   ],
-   "identifiers": [],
-   "tags": [
-    "defense-detection",
-    "jailbreak",
-    "prompt-injection"
-   ],
-   "matched_terms": [
-    "guardrail",
-    "guardrails",
-    "jailbreak",
-    "large language model",
-    "llms",
-    "prompt injection"
-   ],
-   "summary": "Current alignment paradigms for Large Language Models (LLMs)—such as Reinforcement Learning from Human Feedback (RLHF), Constitutional AI, and prompt-level guardrails—impose ethical behavior as an heteronomous, external constraint. Because these mechanisms operate at the token-probability layer without structural conservation laws, they remain vulnerable to adversarial jailbreaking, prompt injection, and catastrophic unalignment under out-of-distribution phase shifts. This paper presents a Proo…",
-   "cited_links": [],
-   "catalog_matches": [],
-   "known": {},
-   "evaluation": {
-    "verdict": "hold",
-    "reasons": [
-     "release de software indexado como artigo"
-    ],
-    "checks": [
-     {
-      "id": "E1",
-      "label": "Relevância para IA",
-      "result": "pass",
-      "detail": "tags: defense-detection, jailbreak, prompt-injection; termos: guardrail, guardrails, jailbreak, large language model, llms, prompt injection"
-     },
-     {
-      "id": "E2",
-      "label": "Proximidade da fonte",
-      "result": "pass",
-      "detail": "há ao menos um publicador primário: OpenAlex"
-     },
-     {
-      "id": "E3",
-      "label": "Corroboração por publicador",
-      "result": "info",
-      "detail": "fonte única"
-     },
-     {
-      "id": "E4",
-      "label": "Tipo de evidência",
-      "result": "info",
-      "detail": "resultado de pesquisa ou avaliação controlada: vale para o experimento descrito"
-     },
-     {
-      "id": "E5",
-      "label": "Datas",
-      "result": "pass",
-      "detail": "publicado 2026-12-20, coletado 2026-12-21"
-     },
-     {
-      "id": "E6",
-      "label": "Identidade do projeto",
-      "result": "pass",
-      "detail": "sem nome ambíguo"
-     },
-     {
-      "id": "E7",
-      "label": "Risco de isca",
-      "result": "pass",
-      "detail": "sem sinal de isca"
-     },
-     {
-      "id": "E8",
-      "label": "Já conhecido",
-      "result": "pass",
-      "detail": "nada igual em data/"
-     },
-     {
-      "id": "E4",
-      "label": "Tipo de evidência",
-      "result": "warn",
-      "detail": "versão de software arquivada como publicação (Zenodo/OpenAlex), não artigo"
-     },
-     {
-      "id": "E10",
-      "label": "Grau da fonte",
-      "result": "pass",
-      "detail": "melhor grau entre as fontes: B"
-     },
-     {
-      "id": "E11",
-      "label": "Encaixe na taxonomia",
-      "result": "pass",
-      "detail": "técnicas prováveis: LLMI-T002, LLMI-T003"
-     }
-    ],
-    "evidence_class": "benchmark-or-lab",
-    "evidence_status": "demonstrated",
-    "confidence": "low",
-    "admiralty": {
-     "reliability": "B",
-     "credibility": 4,
-     "code": "B4",
-     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
-    },
-    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
-    "evaluated_at": "2026-12-23T12:00:00Z"
-   },
-   "in_radar": true
-  },
-  {
    "case_id": "RDX-2D8286C6AC5C37",
    "lead_id": "RDR-2D8286C6AC5C37",
    "fingerprint": "59a0196b55a9c42b",
@@ -14660,402 +18246,6 @@
      "reliability": "C",
      "credibility": 3,
      "code": "C3",
-     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
-    },
-    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
-    "evaluated_at": "2026-12-23T12:00:00Z"
-   },
-   "in_radar": true
-  },
-  {
-   "case_id": "RDX-359F91378303B4",
-   "lead_id": "RDR-359F91378303B4",
-   "fingerprint": "94733ad837dc8745",
-   "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
-   "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
-   "canonical_url": "https://darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
-   "published": "2026-12-14T15:33:19Z",
-   "first_seen": "2026-12-21T19:10:11Z",
-   "collected_at": "2026-12-23T12:00:00Z",
-   "radar_score": 54,
-   "source_grade": "C",
-   "feed_category": "news",
-   "kind": "news",
-   "sources": [
-    {
-     "feed_id": "RADAR-DARKREADING",
-     "name": "Dark Reading",
-     "publisher": "Dark Reading",
-     "grade": "C",
-     "category": "news",
-     "proximity": "secondary",
-     "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
-    }
-   ],
-   "publishers": [
-    "Dark Reading"
-   ],
-   "identifiers": [],
-   "tags": [
-    "agents-mcp",
-    "ai-supply-chain"
-   ],
-   "matched_terms": [
-    "AI",
-    "ai agent",
-    "ai agents",
-    "ai coding",
-    "coding agent"
-   ],
-   "summary": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far.",
-   "cited_links": [],
-   "catalog_matches": [],
-   "known": {},
-   "evaluation": {
-    "verdict": "hold",
-    "reasons": [
-     "sem fonte primária citada",
-     "fonte única de grau C"
-    ],
-    "checks": [
-     {
-      "id": "E1",
-      "label": "Relevância para IA",
-      "result": "pass",
-      "detail": "tags: agents-mcp, ai-supply-chain; termos: ai agent, ai agents, ai coding, coding agent"
-     },
-     {
-      "id": "E2",
-      "label": "Proximidade da fonte",
-      "result": "warn",
-      "detail": "só imprensa ou agregador; nenhum link primário citado"
-     },
-     {
-      "id": "E3",
-      "label": "Corroboração por publicador",
-      "result": "info",
-      "detail": "fonte única"
-     },
-     {
-      "id": "E4",
-      "label": "Tipo de evidência",
-      "result": "info",
-      "detail": "pesquisa, análise ou comentário"
-     },
-     {
-      "id": "E5",
-      "label": "Datas",
-      "result": "pass",
-      "detail": "publicado 2026-12-14, coletado 2026-12-21"
-     },
-     {
-      "id": "E6",
-      "label": "Identidade do projeto",
-      "result": "pass",
-      "detail": "sem nome ambíguo"
-     },
-     {
-      "id": "E7",
-      "label": "Risco de isca",
-      "result": "pass",
-      "detail": "sem sinal de isca"
-     },
-     {
-      "id": "E8",
-      "label": "Já conhecido",
-      "result": "pass",
-      "detail": "nada igual em data/"
-     },
-     {
-      "id": "E10",
-      "label": "Grau da fonte",
-      "result": "warn",
-      "detail": "melhor grau entre as fontes: C"
-     },
-     {
-      "id": "E11",
-      "label": "Encaixe na taxonomia",
-      "result": "pass",
-      "detail": "técnicas prováveis: LLMI-T011, LLMI-T018"
-     }
-    ],
-    "evidence_class": "research-or-commentary",
-    "evidence_status": "reported",
-    "confidence": "low",
-    "admiralty": {
-     "reliability": "C",
-     "credibility": 3,
-     "code": "C3",
-     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
-    },
-    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
-    "evaluated_at": "2026-12-23T12:00:00Z"
-   },
-   "in_radar": true
-  },
-  {
-   "case_id": "RDX-63680FF5E096B1",
-   "lead_id": "RDR-63680FF5E096B1",
-   "fingerprint": "efa3976a04646aa2",
-   "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-   "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-   "canonical_url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-   "published": "2026-12-17T14:49:19Z",
-   "first_seen": "2026-12-21T19:10:11Z",
-   "collected_at": "2026-12-23T12:00:00Z",
-   "radar_score": 54,
-   "source_grade": "C",
-   "feed_category": "news",
-   "kind": "news",
-   "sources": [
-    {
-     "feed_id": "RADAR-THN",
-     "name": "The Hacker News",
-     "publisher": "The Hacker News",
-     "grade": "C",
-     "category": "news",
-     "proximity": "secondary",
-     "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
-    }
-   ],
-   "publishers": [
-    "The Hacker News"
-   ],
-   "identifiers": [],
-   "tags": [
-    "agents-mcp",
-    "ai-supply-chain"
-   ],
-   "matched_terms": [
-    "agent skills",
-    "AI",
-    "ai agent",
-    "ai agents",
-    "artificial intelligence"
-   ],
-   "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills,",
-   "cited_links": [],
-   "catalog_matches": [],
-   "known": {
-    "sources": [
-     "SRC-THN-BLOOM-PLACEHOLDERS-2026-12"
-    ]
-   },
-   "evaluation": {
-    "verdict": "hold",
-    "reasons": [
-     "sem fonte primária citada",
-     "já registrado: enriquecer SRC-THN-BLOOM-PLACEHOLDERS-2026-12",
-     "fonte única de grau C"
-    ],
-    "checks": [
-     {
-      "id": "E1",
-      "label": "Relevância para IA",
-      "result": "pass",
-      "detail": "tags: agents-mcp, ai-supply-chain; termos: agent skills, ai agent, ai agents, artificial intelligence"
-     },
-     {
-      "id": "E2",
-      "label": "Proximidade da fonte",
-      "result": "warn",
-      "detail": "só imprensa ou agregador; nenhum link primário citado"
-     },
-     {
-      "id": "E3",
-      "label": "Corroboração por publicador",
-      "result": "info",
-      "detail": "fonte única"
-     },
-     {
-      "id": "E4",
-      "label": "Tipo de evidência",
-      "result": "info",
-      "detail": "pesquisa, análise ou comentário"
-     },
-     {
-      "id": "E5",
-      "label": "Datas",
-      "result": "pass",
-      "detail": "publicado 2026-12-17, coletado 2026-12-21"
-     },
-     {
-      "id": "E6",
-      "label": "Identidade do projeto",
-      "result": "pass",
-      "detail": "sem nome ambíguo"
-     },
-     {
-      "id": "E7",
-      "label": "Risco de isca",
-      "result": "pass",
-      "detail": "sem sinal de isca"
-     },
-     {
-      "id": "E8",
-      "label": "Já conhecido",
-      "result": "warn",
-      "detail": "já no repositório: SRC-THN-BLOOM-PLACEHOLDERS-2026-12. Enriquecer o registro existente em vez de publicar outra pista."
-     },
-     {
-      "id": "E10",
-      "label": "Grau da fonte",
-      "result": "warn",
-      "detail": "melhor grau entre as fontes: C"
-     },
-     {
-      "id": "E11",
-      "label": "Encaixe na taxonomia",
-      "result": "pass",
-      "detail": "técnicas prováveis: LLMI-T021, LLMI-T011"
-     }
-    ],
-    "evidence_class": "research-or-commentary",
-    "evidence_status": "reported",
-    "confidence": "low",
-    "admiralty": {
-     "reliability": "C",
-     "credibility": 3,
-     "code": "C3",
-     "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
-    },
-    "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",
-    "evaluated_at": "2026-12-23T12:00:00Z"
-   },
-   "in_radar": true
-  },
-  {
-   "case_id": "RDX-80218825BCDC93",
-   "lead_id": "RDR-80218825BCDC93",
-   "fingerprint": "58cdb057eb4ed578",
-   "title": "The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model Resources",
-   "url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models/",
-   "canonical_url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models",
-   "published": "2026-11-02T14:00:00Z",
-   "first_seen": "2026-12-21T19:10:11Z",
-   "collected_at": "2026-12-23T12:00:00Z",
-   "radar_score": 53,
-   "source_grade": "A",
-   "feed_category": "vendor-threat-intel",
-   "kind": "incident",
-   "sources": [
-    {
-     "feed_id": "RADAR-GTIG",
-     "name": "Google Threat Intelligence Group (blog)",
-     "publisher": "Google",
-     "grade": "A",
-     "category": "vendor-threat-intel",
-     "proximity": "primary",
-     "url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models/"
-    }
-   ],
-   "publishers": [
-    "Google"
-   ],
-   "identifiers": [],
-   "tags": [
-    "incident",
-    "threat-actor-misuse"
-   ],
-   "matched_terms": [
-    "large language model",
-    "llm",
-    "llms"
-   ],
-   "summary": "Written by: Christopher Romano, Codi Starks, Garrett Mahoney, John Wolfram, Josh Murchie, K Singh, Mathew Potaczek, Mike Lombardi, Rik Dolfing Introduction Mandiant responded to multiple incidents in 2026 in which threat actors hijacked enterprise access to Large Language Models (LLMs), a tactic known as \"LLMJacking.\" Spanning a variety of cloud and LLM providers, these intrusions impacted organizations in North America, South America, and Asia Pacific across the financial services, retail, tec…",
-   "cited_links": [
-    "https://storage.googleapis.com/gweb-cloudblog-publish/images/Figure_1_Usage_chart_showing_LLMJacking_ge.max-1000x1000_IcanCpV.png",
-    "https://www.cio.com/article/4155404/ai-token-freeloaders-are-coming-for-your-customer-support-chatbot.html",
-    "https://storage.googleapis.com/gweb-cloudblog-publish/images/Figure_2_Threat_Actor_tests_publicly_expos.max-1000x1000.png",
-    "https://manus.im",
-    "https://github.com/searxng/searxng",
-    "https://github.com/agent-infra/sandbox",
-    "https://github.com/BerriAI/litellm",
-    "https://github.com/QuantumNous/new-api"
-   ],
-   "catalog_matches": [],
-   "known": {
-    "sources": [
-     "SRC-GTIG-LLMJACKING-2026-11"
-    ],
-    "queued": [
-     "RQ-DOS-20261220-24"
-    ]
-   },
-   "evaluation": {
-    "verdict": "hold",
-    "reasons": [
-     "já registrado: enriquecer SRC-GTIG-LLMJACKING-2026-11"
-    ],
-    "checks": [
-     {
-      "id": "E1",
-      "label": "Relevância para IA",
-      "result": "pass",
-      "detail": "tags: incident, threat-actor-misuse; termos: large language model, llm, llms"
-     },
-     {
-      "id": "E2",
-      "label": "Proximidade da fonte",
-      "result": "pass",
-      "detail": "há ao menos um publicador primário: Google"
-     },
-     {
-      "id": "E3",
-      "label": "Corroboração por publicador",
-      "result": "info",
-      "detail": "fonte única"
-     },
-     {
-      "id": "E4",
-      "label": "Tipo de evidência",
-      "result": "info",
-      "detail": "atividade relatada pela fonte; confirmação não verificada aqui"
-     },
-     {
-      "id": "E5",
-      "label": "Datas",
-      "result": "warn",
-      "detail": "retrospectivo: publicado 2026-11-02, coletado 2026-12-21; conte pela data do evento, não da coleta"
-     },
-     {
-      "id": "E6",
-      "label": "Identidade do projeto",
-      "result": "pass",
-      "detail": "sem nome ambíguo"
-     },
-     {
-      "id": "E7",
-      "label": "Risco de isca",
-      "result": "pass",
-      "detail": "sem sinal de isca"
-     },
-     {
-      "id": "E8",
-      "label": "Já conhecido",
-      "result": "warn",
-      "detail": "já no repositório: SRC-GTIG-LLMJACKING-2026-11. Enriquecer o registro existente em vez de publicar outra pista."
-     },
-     {
-      "id": "E10",
-      "label": "Grau da fonte",
-      "result": "pass",
-      "detail": "melhor grau entre as fontes: A"
-     },
-     {
-      "id": "E11",
-      "label": "Encaixe na taxonomia",
-      "result": "pass",
-      "detail": "técnicas prováveis: LLMI-T016"
-     }
-    ],
-    "evidence_class": "reported-activity",
-    "evidence_status": "reported",
-    "confidence": "low",
-    "admiralty": {
-     "reliability": "A",
-     "credibility": 2,
-     "code": "A2",
      "basis": "derivado do metadado dos feeds, não da leitura da fonte primária"
     },
     "citation": "fonte primária não lida: avaliação feita sobre o metadado do feed",

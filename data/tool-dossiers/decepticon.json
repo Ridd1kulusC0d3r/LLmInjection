@@ -5,7 +5,7 @@
     "tool_id": "TOOL-DECEPTICON",
     "hub_id": null,
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "B",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -254,6 +254,17 @@
       "source_ids": [
         "SRC-OFFENSIVE-AGENCY-DECEPTICON"
       ]
+    },
+    {
+      "kind": "directory",
+      "value": "~/.decepticon/workspace/<engagement>/: plan/roe.json e conops.json (alvos e regras do operador), findings/FIND-*.md, timeline.jsonl; dados do C2 Sliver no volume *_sliver_data",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-DECEPTICON-REPO"
+      ]
     }
   ],
   "exposure_notes": "Poucos hosts e quase todos na porta 3000, que é o painel antigo. O código atual não publica nada fora de loopback, então um host listado indica instalação velha ou exposta de propósito. O rastreador confirma por duas famílias (título e favicon). Contagem baixa não prova pouco uso: a pilha atual não aparece em varredura. Um IP listado não diz quem o opera.",
@@ -454,6 +465,7 @@
     "SRC-OFFENSIVE-AGENCY-DECEPTICON",
     "SRC-OFFENSIVE-AGENCY-TRACKER",
     "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
-    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+    "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+    "SRC-ARTEFACTS-SH-AOF-2026-12"
   ]
 }

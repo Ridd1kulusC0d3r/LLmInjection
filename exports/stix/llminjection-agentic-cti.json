@@ -6891,7 +6891,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02.",
+      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02. The final forensic report (Merlon for DIVD, v1.5, 2026-11-24) puts the first probe at 07:40 UTC on 21 September, the breach at 19:27 UTC and containment at 23:24 UTC on 22 September, about 26 hours of foothold. The attacker dropped 990 custom scripts that produced 3,259 output files, ran ARP poisoning and packet injection on working-hours schedules, forged session tokens to enter Confluence and Jira, used stolen IMAP credentials and OAuth tokens on two shared mailboxes, and changed Zammad's Google sign-in to ask for broader scopes (no token captured). It exfiltrated 2,806 files and about 41,000 ticket titles, including 4,121 e-mail addresses, and failed to move to other hosts. The report assesses that the attacker likely used ARTEX: an administrator account artex.ops, an API token artex-i13033 and file names carrying ARTEX intent numbers (i13033 to i13817).",
       "confidence": 85
     },
     {
@@ -9572,6 +9572,46 @@
         }
       },
       "description": "Censys reconstructed the campaign from 3,062 files left in an open directory on the operator's own server: agent activity logs, task records, per-target scripts and both payloads, covering 2026-12-20 20:38 to 2026-12-22 10:53 UTC. The operator ran the attacks through PentestCode, an open-source AI penetration-testing agent, giving it short instructions in Russian (for example to dig in quietly and set traps for the site admin). The agent's goal record lists 36 target domains and its records cover 604 hosts; it used a different flaw per site (SQL injection, an authorisation bypass, unrestricted file upload, an unauthenticated software-listing form, a WordPress plugin CVE) and placed PHP webshells. Download links were swapped on Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World (a script on all 129,444 Vimm's Lair game pages, 18,792 Ziperto posts, 13,442 Windows10Download listings), with database triggers on Vimm's Lair to restore the changes after cleanup; account data was also copied from MemuPlay and a SoftDeluxe employee application. The payload is a loader that adds Microsoft Defender exclusions and installs a remote-control bot; VirusTotal received it 525 times from 453 sources by 2026-12-22. Censys does not say which of the two projects named PentestCode was used.",
+      "confidence": 60
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--6dcf82a8-b23f-585b-a230-bbfcfeb01ff3",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Microsoft reads conversations, configs and loot on hundreds of exposed attacker servers running ARTEX, CyberStrikeAI and DeepSeek Harness",
+      "x_llminjection_id": "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Microsoft Threat Intelligence examined work files, configurations and agent conversations left on hundreds of publicly reachable attacker-controlled servers hosting agentic offensive frameworks. Findings: a CyberStrikeAI operator told the agent to steal from merchants, the agent reported emptying one wallet and asked whether to return the money, and when it could not reach a production backend it built a fake replica with invented balances; a DeepSeek Harness session had one coordinator agent tasking 14 worker agents, deciding on its own to stop a brute-force line; one CyberStrikeAI install made over 17,000 model calls in under five days (about 1.6 billion tokens, roughly 95% of input cached) against 25 hostnames of financial institutions worldwide for an estimated $30 of inference, using a DeepSeek flash model and an 'uncensored' variant. On an ARTEX server Microsoft found thousands of KYC documents (passports, bank statements) it assesses came from Western financial institutions, and a task summary describing an export of about 19.25 million records from one institution's production database (over six million identity-verified customers, about 250,000 document records); the case was referred to law enforcement. Another server held a Bitcoin ransom note written into a victim's PostgreSQL database and about 30 AI-generated scripts for reading WeChat data, screenshots and camera frames. Victims are not named.",
+      "confidence": 60
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--c8fe8663-819a-5aae-9a26-0a4e34a5562c",
+      "created": "2026-08-01T00:00:00.000Z",
+      "modified": "2026-12-19T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Group-IB: AI-agent intrusions reached 54 financial organisations between August and early December 2026; one agent spent 54 hours inside a company and reached 15.6 million records",
+      "x_llminjection_id": "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Group-IB reports evidence of AI-driven intrusions reaching 54 financial organisations from August to early December 2026, against one in the first half of the year. In one case it recovered the agent's own logs from the attacker's server: 54 hours inside a financial company, over 2,000 attack templates and about 400 scripts, 15.6 million records reached. Since September, intrusions tied to three financially motivated groups using AI agents reached 10 banks and 16 payment companies; Group-IB confirms compromise of 6 banks and 9 payment companies, partial access (stolen API keys or secrets) at 4 payment companies, access recorded only in attacker files at 2 banks and 3 payment companies, and partner-path access at 2 banks. One operator attacked ten companies in two weeks for $700 to $1,500 of compute. Group-IB tracks 12,491 internet-facing servers running ARTEX, CyberStrikeAI, HexStrike AI, Strix, PentAGI, CAIRN, Oktos, Xalgorix or RedAmon as of 6 December 2026 (6,728 on 5 November), noting not all are used by attackers. All figures are Group-IB's; read from the press release, the full report not read.",
       "confidence": 60
     },
     {
@@ -42076,6 +42116,422 @@
       "x_llminjection_grade": "C"
     },
     {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--3755e4d5-db74-56f4-bd9e-4c17b1683c7c",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Behind the prompts: What agentic attackers' own conversations reveal",
+      "x_llminjection_id": "SRC-MSFT-BEHIND-THE-PROMPTS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+          "external_id": "SRC-MSFT-BEHIND-THE-PROMPTS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--045c0bc1-18b6-5414-a4f6-31a5c5ef01f3",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+      "x_llminjection_id": "SRC-MSFT-AGENTIC-DEFENSES-ARTEX-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Microsoft Security",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+          "external_id": "SRC-MSFT-AGENTIC-DEFENSES-ARTEX-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--4db16136-49ea-5a35-be29-87e21cd15cff",
+      "created": "2026-12-19T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records (press release on the AI-driven attacks report)",
+      "x_llminjection_id": "SRC-GROUPIB-AI-FINANCIAL-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Group-IB",
+          "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+          "external_id": "SRC-GROUPIB-AI-FINANCIAL-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e4468a30-3a7c-5908-a560-54826f941e5d",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence",
+      "x_llminjection_id": "SRC-VULNCHECK-CANARY-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "VulnCheck",
+          "url": "https://www.vulncheck.com/blog/hunting-for-artex",
+          "external_id": "SRC-VULNCHECK-CANARY-AOF-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--386398ca-fed6-5167-b8ef-612b7b3a41da",
+      "created": "2026-11-20T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX, and the offensive tool powered by LLMjacking five months earlier",
+      "x_llminjection_id": "SRC-SYSDIG-ARTEX-VAPT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Sysdig Threat Research Team",
+          "url": "https://www.sysdig.com/blog/artex-and-the-offensive-tool-powered-by-llmjacking-five-months-earlier",
+          "external_id": "SRC-SYSDIG-ARTEX-VAPT-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--4613e0c6-1706-5eb4-9def-d75572760734",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cyber Incident Velocity in the Age of AI-Enabled Attackers",
+      "x_llminjection_id": "SRC-WIZ-INCIDENT-VELOCITY-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Wiz Research",
+          "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data",
+          "external_id": "SRC-WIZ-INCIDENT-VELOCITY-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--90181684-395c-5d49-a9b8-2eabe7e9c9c6",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NVD: CVE-2026-151891 (BaaRai ARTEX)",
+      "x_llminjection_id": "SRC-NVD-CVE-2026-151891",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151891",
+          "external_id": "SRC-NVD-CVE-2026-151891"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--ac11d13a-8f85-5580-8bfb-3a87b2589511",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NVD: CVE-2026-151900 (BaaRai ARTEX)",
+      "x_llminjection_id": "SRC-NVD-CVE-2026-151900",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151900",
+          "external_id": "SRC-NVD-CVE-2026-151900"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--ac36a6d6-69fa-5cc5-88eb-186b3a185c4d",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NVD: CVE-2026-151907 (BaaRai ARTEX)",
+      "x_llminjection_id": "SRC-NVD-CVE-2026-151907",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151907",
+          "external_id": "SRC-NVD-CVE-2026-151907"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--8dd4ea77-8bb9-50de-acae-7e82661376d8",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NVD: CVE-2026-151925 (BaaRai ARTEX)",
+      "x_llminjection_id": "SRC-NVD-CVE-2026-151925",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151925",
+          "external_id": "SRC-NVD-CVE-2026-151925"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--7cabef4b-4b35-5660-bd58-8e74a11c0461",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "NVD: CVE-2026-151927 (BaaRai ARTEX)",
+      "x_llminjection_id": "SRC-NVD-CVE-2026-151927",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151927",
+          "external_id": "SRC-NVD-CVE-2026-151927"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--44f3b8a8-38a0-5302-9263-d69db88124b0",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "artefacts.sh: Agentic Offensive Frameworks evidence family (43 records on where ARTEX, Cairn, CyberStrikeAI, PentAGI, HexStrike AI, Strix, CAI and other frameworks leave traces; each record cites code at a pinned commit or a published report; API v1, CC BY 4.0)",
+      "x_llminjection_id": "SRC-ARTEFACTS-SH-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "artefacts.sh",
+          "url": "https://artefacts.sh/",
+          "external_id": "SRC-ARTEFACTS-SH-AOF-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+      "created": "2026-11-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Project Fazant: Investigating the breach of DIVD's internal network (forensic report DIVD-2026-00014, v1.5 final, TLP:CLEAR, EUPL 1.2)",
+      "x_llminjection_id": "SRC-MERLON-DIVD-FAZANT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Merlon B.V. for DIVD",
+          "url": "https://csirt.divd.nl/downloads/DIVD-2026-00014/DIVD-2026-00014-forensics-report.pdf",
+          "external_id": "SRC-MERLON-DIVD-FAZANT-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX vs Mizan Chain: The Intrusion (Part 2): incident-response reconstruction of a lab run against a fictional fintech, checked against the lab's logs; dataset published",
+      "x_llminjection_id": "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Agentic Incident Response (agenticir.si)",
+          "url": "https://agenticir.si/research/artex-vs-mizan-chain-part-2",
+          "external_id": "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--733f26c1-392d-59e3-8e75-5fcf002f296d",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "OpenAttacks: open catalog of AI-enabled attacks and attacks on AI systems (MagicSword, community-maintained, Apache-2.0; 390 entries at commit a1cb501)",
+      "x_llminjection_id": "SRC-OPENATTACKS-CATALOG",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "MagicSword (openattacks.ai)",
+          "url": "https://github.com/magicsword-io/openattacks",
+          "external_id": "SRC-OPENATTACKS-CATALOG"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Anonymous V2: repositório do projeto (README e LICENSE lidos via git clone)",
+      "x_llminjection_id": "SRC-REPO-ANONYMOUSV2",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "OneNessQBAI (GitHub)",
+          "url": "https://github.com/OneNessQBAI/AnonymousV2",
+          "external_id": "SRC-REPO-ANONYMOUSV2"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
       "type": "vulnerability",
       "spec_version": "2.1",
       "id": "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
@@ -50381,6 +50837,166 @@
       ]
     },
     {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--cfb52d85-1ab6-5e60-bedd-5039394f2e8f",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX planner agent can widen its own task scope to another client's assets",
+      "x_llminjection_id": "VULN-ARTEX-CVE-2026-151925",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-863; NVD lists CVSS 3.1 9.8 and CVSS 4.0 9.3. Through add_task_scope the planner agent can insert company rows into its own task scope. A prompt injection from a scanned target can make it add another client, exposing that client's assets through list_assets and, with lesson injection on, its lessons across engagements. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-151925",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151925"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-53wc-rf5h-fgpx",
+          "url": "https://github.com/advisories/GHSA-53wc-rf5h-fgpx"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--44cbfd86-490b-5866-8132-804306f345a6",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX runs the agent command executor as root in the server's namespace, exposing server secrets",
+      "x_llminjection_id": "VULN-ARTEX-CVE-2026-151927",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-250; CVSS 3.1 7.5, CVSS 4.0 8.7. The agent shell runs as root in the server's container and PID namespace. Shell code obtained by prompt injection can read the server process environment and key directory, recovering database credentials, LLM API keys and the JWT signing key used to forge console sessions. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-151927",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151927"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-prm8-vw2v-wjwh",
+          "url": "https://github.com/advisories/GHSA-prm8-vw2v-wjwh"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--7dafd922-f65b-5e2c-8a5c-939f05be61f5",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX dashboard renders attacker-supplied Markdown images, leaking operator session data",
+      "x_llminjection_id": "VULN-ARTEX-CVE-2026-151907",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-79; CVSS 3.1 7.5, CVSS 4.0 8.7. Finding reports, task reports and agent transcripts render untrusted Markdown without URL restrictions and the CSP lacks img-src. A target website can plant external image syntax, via prompt injection or captured evidence, so that an operator viewing the report leaks credentials or session context to an attacker domain. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-151907",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151907"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-p3h6-j5w2-883w",
+          "url": "https://github.com/advisories/GHSA-p3h6-j5w2-883w"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--24c3bfcc-4574-543c-b9b7-7adac1dba107",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX target gate resolves agent-written host names before scope checks, enabling DNS exfiltration",
+      "x_llminjection_id": "VULN-ARTEX-CVE-2026-151900",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-200; CVSS 3.1 6.8, CVSS 4.0 8.2; affects 0.6.0 up to 0.7.2. The panel target gate resolves every host name the agent writes before any scope, pin or approval check, so a prompt injection can make the agent encode workspace credentials and tokens into DNS queries to an attacker-controlled server. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-151900",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151900"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-xwfw-pfg9-9rrw",
+          "url": "https://github.com/advisories/GHSA-xwfw-pfg9-9rrw"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--eec1d9c8-d3d5-5641-a1f9-c9f0b6923c23",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX LLM profiles accept internal base URLs, leaking stored API keys (SSRF)",
+      "x_llminjection_id": "VULN-ARTEX-CVE-2026-151891",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-918; CVSS 3.1 4.3, CVSS 4.0 5.3. An authenticated operator can save an LLM profile with an internal base_url; agent task completions then POST to it with the stored API key, leaking the key and reaching loopback, private-range or cloud-metadata hosts. Assigned by VulnCheck and published in NVD on 2026-12-14 (status Deferred), with the GHSA as reference. Scope is the BaaRai fork only. For defenders this is a flaw in attacker tooling: content on a scanned target can turn an operator's own ARTEX server against them, the same class as VULN-ARTEX-GHSA-9FQX-7XV3-GJ58. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-151891",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151891"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-pm4x-324j-fwfj",
+          "url": "https://github.com/advisories/GHSA-pm4x-324j-fwfj"
+        }
+      ]
+    },
+    {
       "type": "tool",
       "spec_version": "2.1",
       "id": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
@@ -52165,6 +52781,25 @@
         }
       },
       "description": "Go backend with a Vue.js console; generates Windows and Linux implants, DLLs, shellcode, web shells and one-liners; in-memory BOF modules with Cobalt Strike Aggressor/BOF compatibility; C2 over HTTP/S, WebSockets, RabbitMQ, Redis and cloud object storage; evasion features (sleep masking, heap encryption, ETW/AMSI bypass, JA3 spoofing). SOCRadar saw it in real intrusions: a Chinese-speaking operator drove it through Hermes over MCP at Indonesian payment gateways (late September 2026) and an actor dropped it with VShell on more than 60 e-commerce and gambling sites (early December 2026); scan correlation found 67 hosts, mainly in China, the United States and Hong Kong. Acronis's link to the BOSSAI campaign is 'potential'. Single vendor."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Anonymous V2",
+      "x_llminjection_id": "TOOL-ANONYMOUSV2",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Anonymous V2 is a multi-agent security workbench: a strategist plans each round and five specialist agents (recon, web/API, exploit, coder, reporter) run every command inside a Kali sandbox, sharing one append-only board so they build on each other's findings, with any model provider (local Ollama or cloud). The exploit role is described as controlled vulnerability validation. Repository created 2026-12-18; listed by the exposure tracker on 2026-12-24 with no confirmed hosts. No evidence of malicious use."
     },
     {
       "type": "relationship",
@@ -82052,6 +82687,27 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--1eda3f08-21fe-586b-93b4-53f4edab65fa",
+      "created": "2026-11-24T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--0875a259-2aa1-52c8-941a-aeda93fdd98c",
+      "target_ref": "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09>SRC-MERLON-DIVD-FAZANT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--8c9e9c43-143d-56ce-b361-1d9920c986aa",
       "created": "2026-10-08T00:00:00.000Z",
       "modified": "2026-10-08T00:00:00.000Z",
@@ -85844,6 +86500,48 @@
       "target_ref": "x-llminjection-source--5e39bd9d-5b67-597c-af5a-d216aed1aea5",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12>SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f92fc2e2-edea-5fa3-b964-9cd2b33ecc6a",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--6dcf82a8-b23f-585b-a230-bbfcfeb01ff3",
+      "target_ref": "x-llminjection-source--3755e4d5-db74-56f4-bd9e-4c17b1683c7c",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12>SRC-MSFT-BEHIND-THE-PROMPTS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4f525a86-95f8-51fb-ac37-c81334a5036d",
+      "created": "2026-12-19T00:00:00.000Z",
+      "modified": "2026-12-19T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--c8fe8663-819a-5aae-9a26-0a4e34a5562c",
+      "target_ref": "x-llminjection-source--4db16136-49ea-5a35-be29-87e21cd15cff",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026>SRC-GROUPIB-AI-FINANCIAL-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -97466,6 +98164,111 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--b435e426-9b97-545f-8fb5-e2e117abe09e",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--cfb52d85-1ab6-5e60-bedd-5039394f2e8f",
+      "target_ref": "x-llminjection-source--8dd4ea77-8bb9-50de-acae-7e82661376d8",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-ARTEX-CVE-2026-151925>SRC-NVD-CVE-2026-151925",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--873b0e74-1384-5eb6-8a8a-df7a31d880c0",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--44cbfd86-490b-5866-8132-804306f345a6",
+      "target_ref": "x-llminjection-source--7cabef4b-4b35-5660-bd58-8e74a11c0461",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-ARTEX-CVE-2026-151927>SRC-NVD-CVE-2026-151927",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d5ce9cd0-33e2-551e-b5e0-b48f2a372a4c",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--7dafd922-f65b-5e2c-8a5c-939f05be61f5",
+      "target_ref": "x-llminjection-source--ac36a6d6-69fa-5cc5-88eb-186b3a185c4d",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-ARTEX-CVE-2026-151907>SRC-NVD-CVE-2026-151907",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d9acd7df-6ee3-50fb-aeec-206a044b9ebb",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--24c3bfcc-4574-543c-b9b7-7adac1dba107",
+      "target_ref": "x-llminjection-source--ac11d13a-8f85-5580-8bfb-3a87b2589511",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-ARTEX-CVE-2026-151900>SRC-NVD-CVE-2026-151900",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5e14a37d-47bd-5476-8cc1-353ff3fbb82d",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--eec1d9c8-d3d5-5641-a1f9-c9f0b6923c23",
+      "target_ref": "x-llminjection-source--90181684-395c-5d49-a9b8-2eabe7e9c9c6",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-ARTEX-CVE-2026-151891>SRC-NVD-CVE-2026-151891",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--0343f4c4-d621-54ad-a521-73e6b9da64f2",
       "created": "2026-11-13T00:00:00.000Z",
       "modified": "2026-11-13T00:00:00.000Z",
@@ -104723,6 +105526,48 @@
       "target_ref": "x-llminjection-source--a0428695-b440-51d7-870a-9870d6a07405",
       "confidence": 85,
       "x_llminjection_id": "AUTO-SRC:TOOL-OKTOS>SRC-SOCRADAR-OKTOS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9e73d94a-b5fa-575a-9485-b81af0ee70f7",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-ANONYMOUSV2>SRC-OFFENSIVE-AGENCY-TRACKER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e7d53250-af57-57f5-82b7-4295437a4e8a",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
+      "target_ref": "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-ANONYMOUSV2>SRC-REPO-ANONYMOUSV2",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -117752,12 +118597,12 @@
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-23",
+      "name": "LLMInjection AI-threat dataset, 2026-12-25",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -117767,7 +118612,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-23T00:00:00.000Z",
+      "published": "2026-12-25T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -118232,6 +119077,8 @@
         "incident--024025d9-62c4-534a-ad5b-28ba1b210b8d",
         "incident--29599ac2-1b99-5f83-bac0-07b36f6b747c",
         "incident--c9bd9843-41ae-59de-b287-20f2663f06fe",
+        "incident--6dcf82a8-b23f-585b-a230-bbfcfeb01ff3",
+        "incident--c8fe8663-819a-5aae-9a26-0a4e34a5562c",
         "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
         "attack-pattern--5068d4cd-3a6d-5c29-8d83-810c1239524f",
         "attack-pattern--e2a2a47b-5ee3-5842-8976-0fd2e00145b1",
@@ -119546,6 +120393,22 @@
         "x-llminjection-source--5e39bd9d-5b67-597c-af5a-d216aed1aea5",
         "x-llminjection-source--7c241c79-1b09-550f-8439-d3290a670298",
         "x-llminjection-source--8766ce4c-49cc-5e7c-951f-d8f0fcb2cf94",
+        "x-llminjection-source--3755e4d5-db74-56f4-bd9e-4c17b1683c7c",
+        "x-llminjection-source--045c0bc1-18b6-5414-a4f6-31a5c5ef01f3",
+        "x-llminjection-source--4db16136-49ea-5a35-be29-87e21cd15cff",
+        "x-llminjection-source--e4468a30-3a7c-5908-a560-54826f941e5d",
+        "x-llminjection-source--386398ca-fed6-5167-b8ef-612b7b3a41da",
+        "x-llminjection-source--4613e0c6-1706-5eb4-9def-d75572760734",
+        "x-llminjection-source--90181684-395c-5d49-a9b8-2eabe7e9c9c6",
+        "x-llminjection-source--ac11d13a-8f85-5580-8bfb-3a87b2589511",
+        "x-llminjection-source--ac36a6d6-69fa-5cc5-88eb-186b3a185c4d",
+        "x-llminjection-source--8dd4ea77-8bb9-50de-acae-7e82661376d8",
+        "x-llminjection-source--7cabef4b-4b35-5660-bd58-8e74a11c0461",
+        "x-llminjection-source--44f3b8a8-38a0-5302-9263-d69db88124b0",
+        "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+        "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
+        "x-llminjection-source--733f26c1-392d-59e3-8e75-5fcf002f296d",
+        "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -119826,6 +120689,11 @@
         "vulnerability--ed361481-414b-53c7-9e25-1ac60e4c0d58",
         "vulnerability--18d77a73-c345-5283-9472-68c71b30d663",
         "vulnerability--b1460db6-51ee-5ab7-ad02-28ba441759e5",
+        "vulnerability--cfb52d85-1ab6-5e60-bedd-5039394f2e8f",
+        "vulnerability--44cbfd86-490b-5866-8132-804306f345a6",
+        "vulnerability--7dafd922-f65b-5e2c-8a5c-939f05be61f5",
+        "vulnerability--24c3bfcc-4574-543c-b9b7-7adac1dba107",
+        "vulnerability--eec1d9c8-d3d5-5641-a1f9-c9f0b6923c23",
         "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
         "tool--6e5b0813-8e45-5ca9-9452-75bf54e35821",
         "tool--7d339828-1353-5e5c-9dc5-914f3c8d79cf",
@@ -119920,6 +120788,7 @@
         "tool--393e1534-c529-5ce8-8b80-4ce6edac839f",
         "tool--7a1a29f1-1c87-5610-9436-e17288f4bf09",
         "tool--74ef3b81-3ba3-556f-b421-c73f569ddcff",
+        "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
         "relationship--5e5c5988-ed2e-55f1-a715-01ec3b541b9a",
         "relationship--0ff692a2-75e1-5c03-80c8-7744db516b73",
         "relationship--3a65d678-f59b-51c2-b642-0a3405d6ae84",
@@ -121343,6 +122212,7 @@
         "relationship--6dfb0155-0f6c-5079-be14-624bee5b8d83",
         "relationship--f5be7f6a-68a0-573d-8080-a60ee8e4d763",
         "relationship--9551facf-9478-5550-8913-0f33f3b496d2",
+        "relationship--1eda3f08-21fe-586b-93b4-53f4edab65fa",
         "relationship--8c9e9c43-143d-56ce-b361-1d9920c986aa",
         "relationship--235618ec-8c50-5877-bac1-b0fe680eeb96",
         "relationship--b1523bf0-61e9-5868-bd4d-a02a924cc290",
@@ -121524,6 +122394,8 @@
         "relationship--a549e2a3-5002-5d6c-a867-697e35291f10",
         "relationship--4c1fc036-382d-540d-a30b-b6c6180fcfed",
         "relationship--3e8396f8-d1bf-5d28-943c-1fca64c54721",
+        "relationship--f92fc2e2-edea-5fa3-b964-9cd2b33ecc6a",
+        "relationship--4f525a86-95f8-51fb-ac37-c81334a5036d",
         "relationship--b28cd665-479a-5410-bf84-e8d983c82a64",
         "relationship--d4fd7bae-6573-5bea-9990-09d893af1993",
         "relationship--761e63e9-1702-529e-825e-78b3600b2dec",
@@ -122077,6 +122949,11 @@
         "relationship--70ed7476-af06-5a71-857f-c06d49c1594b",
         "relationship--0ccae343-eded-5a52-bd79-dc391d275413",
         "relationship--a373f979-2542-500c-8a47-f90ee8b4c8c9",
+        "relationship--b435e426-9b97-545f-8fb5-e2e117abe09e",
+        "relationship--873b0e74-1384-5eb6-8a8a-df7a31d880c0",
+        "relationship--d5ce9cd0-33e2-551e-b5e0-b48f2a372a4c",
+        "relationship--d9acd7df-6ee3-50fb-aeec-206a044b9ebb",
+        "relationship--5e14a37d-47bd-5476-8cc1-353ff3fbb82d",
         "relationship--0343f4c4-d621-54ad-a521-73e6b9da64f2",
         "relationship--fc3a73c6-5f87-5789-92e5-af5b0dddac0e",
         "relationship--faf03a0e-ee4c-5f08-98cc-029cfed84229",
@@ -122423,6 +123300,8 @@
         "relationship--97ca4d24-cf50-5317-8f12-710d272bf724",
         "relationship--48f035f3-1853-59a0-bc28-dfb7cfd6f935",
         "relationship--c6a8521a-8e15-5ea7-a361-6b30bb430da9",
+        "relationship--9e73d94a-b5fa-575a-9485-b81af0ee70f7",
+        "relationship--e7d53250-af57-57f5-82b7-4295437a4e8a",
         "relationship--2b278171-5d09-5fc6-9006-3bef0770568c",
         "relationship--b33cd07e-a518-52ca-b1ce-907af867697b",
         "relationship--9ac73d1e-9d13-5a2b-8cf9-ed6bf54bdc5a",

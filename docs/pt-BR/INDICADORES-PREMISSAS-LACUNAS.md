@@ -516,7 +516,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-374 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 368; região não informada: 264. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
+376 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 370; região não informada: 264. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -535,7 +535,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | Região | Registros |
 | --- | --- |
 | não informado | 280 |
-| GLOBAL | 33 |
+| GLOBAL | 35 |
 | BR | 21 |
 | US | 17 |
 | JP | 10 |
