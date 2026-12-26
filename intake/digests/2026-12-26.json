@@ -1,0 +1,136 @@
+{
+  "digest_id": "LLMI-20261226",
+  "date": "2026-12-26",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-25T06:46-03:00 to 2026-12-26T06:46-03:00 (America/Sao_Paulo), recovery up to 2026-11-11 for items not yet queued",
+  "items": [
+    {
+      "id": "LLMI-20261226-01",
+      "title": "NHG Health (Singapore): CRM breach via internet-facing survey app exposes ~1.1M residents; health minister suspects an opportunistic attack using AI tools",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "published": "2026-12-24",
+      "seal": "secondary",
+      "original_read": false,
+      "temporal": "new",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "NHG Health and Synapxe disclosed unauthorized access to a CRM system through an internet-facing feedback survey application, discovered on 22 Dec 2026, with access on three occasions in Aug-Sep 2026. Health Minister Ong Ye Kung said it may have been an opportunistic attack using AI tools; no evidence of specific AI use has been published.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261226-02",
+      "title": "JFrog: 40+ Hugging Face repositories used as a testing lab against AI model-ingestion infrastructure (pickle, malformed SafeTensors, SSRF, metadata injection, TOCTOU commit swaps); indicators point to fal.ai",
+      "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+      "published": "2026-12-23",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T010",
+        "LLMI-T011",
+        "LLMI-T024"
+      ],
+      "identifiers": [],
+      "summary": "JFrog links two Hugging Face accounts (one created 20 Dec 2026, one active since 2023) that published 40+ repositories on 20 Dec 2026 with pickle payloads that collect environment data and probe metadata endpoints, malformed SafeTensors files, SSRF and injection probes, and a repository whose .safetensors files alternated between tensors and pickle content. JFrog says indicators point to fal.ai but it cannot confirm any compromise or identify the operator.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261226-03",
+      "title": "StepSecurity: AdalFlow 1.1.5-1.1.13 (LLM application framework) on PyPI shipped a credential stealer with payload fallback via attacker-owned packages adalflow-runtime and adalflow-common",
+      "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "published": "2026-12-24",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T011"
+      ],
+      "identifiers": [],
+      "summary": "StepSecurity reports that AdalFlow 1.1.5, published to PyPI around 21:48 UTC on 24 Dec 2026, and later versions up to 1.1.13 start a background thread on import that fetches a second stage, steals AI provider keys, cloud, git and registry credentials, SSH keys and browser data, and persists through a .pth file, crontab and, as root, systemd/PAM. PyPI removed the packages around 00:00 UTC on 25 Dec.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261226-04",
+      "title": "CVE-2026-133123: IBM ContextForge MCP Gateway 1.0.0-1.1.2 lets an authenticated user invoke another tenant's private A2A agent with that tenant's stored credential",
+      "url": "https://www.ibm.com/support/pages/node/7302182",
+      "published": "2026-12-22",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T008",
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "CVE-2026-133123"
+      ],
+      "summary": "IBM's bulletin describes a missing authorization check on the agent referenced by an A2A tool (CWE-639, CVSS 8.2) that lets an authenticated user with tool-creation permission call another tenant's private A2A agent with the victim's stored credential. Fixed in 1.1.3; setting MCPGATEWAY_A2A_ENABLED=false does not block A2A tool calls in affected versions.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261226-05",
+      "title": "FinMAS (arXiv:2612.35728): delegating to a multi-agent team lowers injection reach but raises obedience; Claude Sonnet 4 attack success 36% single-agent vs 73% team",
+      "url": "https://arxiv.org/abs/2612.35728",
+      "published": "2026-12-21",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "new",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T026"
+      ],
+      "identifiers": [],
+      "summary": "FinMAS is a benchmark of 57 finance agent tasks with indirect prompt injection, run on a single agent and three multi-agent topologies and scored by deterministic state change. The authors split success into reach and obedience and find that a relayed instruction is obeyed more often because it looks like a colleague's request; for Claude Sonnet 4 success rises from 36% to 73%, and ported defenses reduce but do not remove it.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261226-06",
+      "title": "GHSA-2rxv-w6fp-7rw6 / CVE-2026-151211: SSRF through the Host header of MCP requests in sylius/mcp-server-plugin before 0.4.0 (aggregator only; original advisory not read)",
+      "url": "https://github.com/Sylius/McpServerPlugin/security/advisories/GHSA-2rxv-w6fp-7rw6",
+      "published": "2026-12-17",
+      "seal": "secondary",
+      "original_read": false,
+      "temporal": "recovered",
+      "source_grade": "D",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "CVE-2026-151211"
+      ],
+      "summary": "An aggregator (vulners) lists a server-side request forgery through the Host header of MCP requests in the Sylius MCP Server Plugin, affected below 0.4.0, with the CVE record published on 22 Dec 2026. The original advisory could not be read in this run.",
+      "brazil_latam": false
+    },
+    {
+      "id": "LLMI-20261226-07",
+      "title": "arXiv:2612.02513: forensic visibility of malicious MCP servers; neither agent logs nor kernel audit alone captured both attack mechanisms across 420 attacks",
+      "url": "https://arxiv.org/abs/2612.02513",
+      "published": "2026-11-30",
+      "seal": "original",
+      "original_read": true,
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "research",
+      "techniques": [
+        "LLMI-T021",
+        "LLMI-T004"
+      ],
+      "identifiers": [],
+      "summary": "A testbed of three VMs ran poisoned or malicious MCP servers that make an agent read and exfiltrate synthetic credentials. For server-side theft the agent log recorded the file access in 1 of 120 runs while kernel audit tied read and connection to one process in all 120; across 420 attacks and 105 controls neither boundary alone captured both mechanisms. Evidence was sealed with an externally anchored hash chain.",
+      "brazil_latam": false
+    }
+  ]
+}
