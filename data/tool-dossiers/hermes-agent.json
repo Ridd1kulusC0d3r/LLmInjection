@@ -5,7 +5,7 @@
   "tool_id": "TOOL-HERMES-AGENT",
   "hub_id": null,
   "diamond_id": null,
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "tier": "A",
   "classification": "outro: agente de uso geral (runtime agêntico) abusado como console ofensivo",
   "dual_use": true,
@@ -404,6 +404,16 @@
    "source_ids": [
     "SRC-ARTEFACTS-SH-AOF-2026-12",
     "SRC-THREATDOWN-CARBONATO"
+   ]
+  },
+  {
+   "kind": "ip",
+   "value": "203[.]25[.]119[.]71: host do pipeline Hermes e de reconhecimento, diretório aberto na TCP 8080 (meados de out. a fim de nov. 2026)",
+   "where": "host do operador",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
    ]
   }
  ],
@@ -1035,6 +1045,7 @@
   "SRC-FLARE-LOLA-STORM-3358-2026-12",
   "SRC-MITRE-ATLAS-2026-09",
   "SRC-THREATDEFENCE-ARTEX-DETECTIONS",
-  "SRC-ARTEFACTS-SH-AOF-2026-12"
+  "SRC-ARTEFACTS-SH-AOF-2026-12",
+  "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
  ]
 }

@@ -10,7 +10,7 @@ The 20 frameworks with the widest public reporting among the 35 the exposure tra
 
 | # | Framework | First seen | Domains | Hosts | Quadrant | OpenAttacks (entries / domains) | External chart (domains / hosts) |
 |---:|---|---|---:|---:|---|---|---|
-| 1 | [ARTEX](../data/tool-dossiers/artex.json) | 2026-07 | 52 | 4,405 | Widely reported, widely exposed | 58 / 92 | 84 / 5,200 |
+| 1 | [ARTEX](../data/tool-dossiers/artex.json) | 2026-07 | 53 | 4,405 | Widely reported, widely exposed | 58 / 92 | 84 / 5,200 |
 | 2 | [CyberStrikeAI](../data/tool-dossiers/cyberstrikeai.json) | 2025-11 | 17 | 851 | Widely reported, widely exposed | 23 / 37 | 41 / 661 |
 | 3 | [CAIRN](../data/tool-dossiers/cairn.json) | 2026-04 | 17 | 52 | Widely reported, widely exposed | 15 / 31 | 43 / 48 |
 | 4 | [Strix](../data/tool-dossiers/strix.json) | 2025-08-08 | 11 | 11 | Widely reported, widely exposed | 4 / 9 | 10 / 13 |

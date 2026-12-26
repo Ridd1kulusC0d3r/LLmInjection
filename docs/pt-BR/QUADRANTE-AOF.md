@@ -10,7 +10,7 @@ Os 20 frameworks com reporte público mais amplo, entre os 35 que o rastreador d
 
 | # | Framework | Primeiro registro | Domínios | Hosts | Quadrante | OpenAttacks (entradas / domínios) | Gráfico externo (domínios / hosts) |
 |---:|---|---|---:|---:|---|---|---|
-| 1 | [ARTEX](../../data/tool-dossiers/artex.json) | 2026-07 | 52 | 4.405 | Muito reportados e muito expostos | 58 / 92 | 84 / 5.200 |
+| 1 | [ARTEX](../../data/tool-dossiers/artex.json) | 2026-07 | 53 | 4.405 | Muito reportados e muito expostos | 58 / 92 | 84 / 5.200 |
 | 2 | [CyberStrikeAI](../../data/tool-dossiers/cyberstrikeai.json) | 2025-11 | 17 | 851 | Muito reportados e muito expostos | 23 / 37 | 41 / 661 |
 | 3 | [CAIRN](../../data/tool-dossiers/cairn.json) | 2026-04 | 17 | 52 | Muito reportados e muito expostos | 15 / 31 | 43 / 48 |
 | 4 | [Strix](../../data/tool-dossiers/strix.json) | 2025-08-08 | 11 | 11 | Muito reportados e muito expostos | 4 / 9 | 10 / 13 |
