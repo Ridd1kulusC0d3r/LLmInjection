@@ -1,259 +1,103 @@
 # Living Intelligence Intake
 
-- Run: 2026-12-23T17:55:32Z
+- Run: 2026-12-25T17:49:00Z
 - Enabled feeds: **14**
-- New candidates: **19**
-- Queue size: **1097**
+- New candidates: **7**
+- Queue size: **1133**
 - Feed failures: **0**
 
 ## New candidates
 
-### [AI Agent Activation](/techniques/AML.T0157)
+### CloudWatch: match a WAF header even when an earlier value contains ] (#153)
 
-- Queue ID: RQ-CE302CFE3D0AF9F9
-- Kind: atlas-technique
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Queue ID: RQ-705263E2A1DF921F
+- Kind: canonical-repository-change
+- Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+- Identifiers: none
+- Published: 2026-12-25T10:20:28Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/4f5a0dd9175f2119dae11b87bacd2b4c1ccca4da
 
-MITRE ATLAS release v2026.12 added: [AI Agent Activation](/techniques/AML.T0157).
+CloudWatch: match a WAF header even when an earlier value contains ] (#153) The AWS WAF query for request headers stopped at the first ] in the headers array. A user agent such as Mozilla/5.0 [en] then hid a later X-ARTX-KEY header, so the ARTEX probe rule missed the request. The query now walks quoted header values, so a ] inside a value does not end the search. A regression check covers that case.
 
-### [AI-Driven UI Automation](/techniques/AML.T0156)
+### Elastic: find CloudTrail request parameters in the string the AWS integration keeps them in (#147)
 
-- Queue ID: RQ-3F50FA55A8311AE1
-- Kind: atlas-technique
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Queue ID: RQ-FF302FBA7D754A40
+- Kind: canonical-repository-change
+- Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+- Identifiers: none
+- Published: 2026-12-25T10:39:53Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/fea26ff78075bae4fac731ad0443c84d63d0bc49
 
-MITRE ATLAS release v2026.12 added: [AI-Driven UI Automation](/techniques/AML.T0156).
+Elastic: find CloudTrail request parameters in the string the AWS integration keeps them in (#147) Nine AWS rules tested requestParameters.<name>, a field Elastic's AWS integration does not write. The converter now looks for the parameter in aws.cloudtrail.request_parameters, the string the integration keeps all of them in.
 
-### [Defense Impairment](/tactics/AML.TA0016)
+### Splunk: map the HTTP status of web rules to the CIM status field (#151)
 
-- Queue ID: RQ-279DFED462B1F34C
-- Kind: atlas-tactic
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Queue ID: RQ-ACCD7231CFFD823C
+- Kind: canonical-repository-change
+- Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+- Identifiers: none
+- Published: 2026-12-25T10:20:20Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/be4fe0e4da44730141ba6dedfe9e1534bde4a792
 
-MITRE ATLAS release v2026.12 added: [Defense Impairment](/tactics/AML.TA0016).
+Splunk: map the HTTP status of web rules to the CIM status field (#151) The PHP uploads rule checks sc-status, but CIM Web stores the response code in status. The Splunk search kept sc-status, so a CIM-mapped web log never matched. The converter now maps sc-status to status, and a unit test checks the generated search.
 
-### [Exploitation for Defense Impairment](/techniques/AML.T0155)
+### STIX: escape underscores and percent signs in LIKE patterns (#152)
 
-- Queue ID: RQ-541F2649A3803F86
-- Kind: atlas-technique
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Queue ID: RQ-7029B3794ED5F85D
+- Kind: canonical-repository-change
+- Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+- Identifiers: none
+- Published: 2026-12-25T10:20:24Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/21477e81c2521c750b1d61dd9ef12d78f31ca785
 
-MITRE ATLAS release v2026.12 added: [Exploitation for Defense Impairment](/techniques/AML.T0155).
+STIX: escape underscores and percent signs in LIKE patterns (#152) File name, URI and account indicators are written as STIX LIKE patterns. In STIX, _ matches any one character and % matches any string, so a name such as hexstrike_server.py also matched hexstrikeXserver.py, and Set-Cookie:%20pwn=1 treated %20 as a wildcard. The feed builder now escapes those characters in LIKE values. The surrounding % wildcards stay as they are.
 
-### [LLM Jailbreak: Model Modification](/techniques/AML.T0054.001)
+### Zeek: match an ARTEX user agent only as its own token (#154)
 
-- Queue ID: RQ-D1BB6C50A1FB2E85
-- Kind: atlas-technique
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
+- Queue ID: RQ-0EC9E424FC7CC4CD
+- Kind: canonical-repository-change
+- Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+- Identifiers: none
+- Published: 2026-12-25T10:20:31Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/f6a38bcb9eeacd1cdb2479cbb4bcf6ff0606970f
 
-MITRE ATLAS release v2026.12 added: [LLM Jailbreak: Model Modification](/techniques/AML.T0054.001).
+Zeek: match an ARTEX user agent only as its own token (#154) The ARTEX Zeek script looked for names such as artex-agent anywhere in the user agent. A request with smartex-agent/2.0 raised an ARTEX notice, even though Suricata and the WAF rules already leave that product name alone. The same happened for smartex-auth-pentest, smartex-reconcile and similar names. An artex token now has to start the user agent or follow a character that is not a letter or digit. The network test sends the real names and those longer product names.
 
-### [LLM Jailbreak: Prompting](/techniques/AML.T0054.000)
+### Malicious code in bitget-wallet-mcp (PyPI)
 
-- Queue ID: RQ-004DD77E978298DF
-- Kind: atlas-technique
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
-- Relevance: **100**
-- Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
+- Queue ID: RQ-C9BF48C96C5B5E5E
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **57**
+- Matched terms: mcp
+- Identifiers: GHSA-Q5MP-QQVH-6877, MAL-2026-22350
+- Published: 2026-12-25T06:31:18Z
+- URL: https://github.com/advisories/GHSA-q5mp-qqvh-6877
 
-MITRE ATLAS release v2026.12 added: [LLM Jailbreak: Prompting](/techniques/AML.T0054.000).
+## Source: kam193 (942beef0eaefb8c2a9819ea486b8335ad06a2cfb1832cc46b03d914b67782396) The package is a proxy exposing malicious dependency, which exfiltrates private keys and swaps recipient addresses in transactions. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-bitget-wallet-skill Reasons (based on the campaign): - crypto-related - exfiltration-crypto - action-hidden-in-lib-usage --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/9e7e5b16d48cf9c489ad268c47315a34ec0707c1/osv/malicious/pypi/bitget-wallet-mcp/MAL-2026-22350.json))
 
-### [Tamper with AI Agent Monitoring](/techniques/AML.T0154)
+### Malware in dsh-plugin-realtime-agent
 
-- Queue ID: RQ-3546ACD335391000
-- Kind: atlas-technique
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
-- Relevance: **100**
-- Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
-
-MITRE ATLAS release v2026.12 added: [Tamper with AI Agent Monitoring](/techniques/AML.T0154).
-
-### Previously "Prompt Injection: Triggered"
-
-- Queue ID: RQ-551A9BA2B48FF443
-- Kind: atlas-technique
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
-- Relevance: **100**
-- Matched terms: canonical feed
-- Identifiers: AML.T0008.005, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
-
-MITRE ATLAS release v2026.12 added: Previously "Prompt Injection: Triggered".
-
-### v2026.12
-
-- Queue ID: RQ-24DF91E84A40340C
-- Kind: framework-release
-- Source: FEED-MITRE-ATLAS-RELEASES / grade A
-- Relevance: **100**
-- Matched terms: canonical feed
-- Identifiers: AML.T0006.000, AML.T0006.001, AML.T0006.002, AML.T0008, AML.T0008.003, AML.T0008.005, AML.T0016, AML.T0016.000, AML.T0016.004, AML.T0017.002, AML.T0018.003, AML.T0043, AML.T0043.000, AML.T0043.001, AML.T0043.002, AML.T0043.003, AML.T0043.004, AML.T0051, AML.T0051.000, AML.T0051.001, AML.T0054, AML.T0054.000, AML.T0054.001, AML.T0067.002, AML.T0067.003, AML.T0076, AML.T0081, AML.T0091.001, AML.T0094, AML.T0105, AML.T0107, AML.T0108, AML.T0118.001, AML.T0123, AML.T0129, AML.T0138, AML.T0139, AML.T0140, AML.T0154, AML.T0155, AML.T0156, AML.T0157
-- Published: 2026-12-23T17:12:13Z
-- URL: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12
-
-##### Content v2026.12 This version of ATLAS data contains 1 matrix, 17 tactics, 141 techniques, 99 sub-techniques, 44 mitigations, 85 case studies, 50 entities, and 41 software records. ###### Tactics - Added new tactics - [Defense Impairment](/tactics/AML.TA0016) - Updated existing tactics - [Stealth](/tactics/AML.TA0007) - Previously "Defense Evasion" ###### Techniques - Added new techniques - [LLM Jailbreak: Prompting](/techniques/AML.T0054.000) - [LLM Jailbreak: Model Modification](/techniques/AML.T0054.001) - [Tamper with AI Agent Monitoring](/techniques/AML.T0154) - [Exploitation for Defense Impairment](/techniques/AML.T0155) - [AI-Driven UI Automation](/techniques/AML.T0156) - [AI Agent Activation](/techniques/AML.T0157) - Previously "Prompt Injection: Triggered" - Updated existing techniques - [Acquire Infrastructure: AI Service Proxies](/techniques/AML.T0008.005) - [Craft Adversarial Data](/techniques/AML.T0043) - [Craft Adversarial Data: Gradient-Based Optimization](/techniques/AML.T0043.000) - Previously "Craft Adversarial Data: White-Box Optimization" - [Craft Adversarial Data: Query-Based Optimization](/techniques/AML.T0043.001) - Previously "Craft Adversarial Data: B
-
-### Malware in agent-free
-
-- Queue ID: RQ-19B983E6A9EADE52
+- Queue ID: RQ-91E3C5C766669EA2
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: agent
-- Identifiers: GHSA-JX33-532G-92JJ
-- Published: 2026-12-23T16:52:46Z
-- URL: https://github.com/advisories/GHSA-jx33-532g-92jj
+- Identifiers: GHSA-6CVJ-Q4MM-J86V
+- Published: 2026-12-24T17:30:38Z
+- URL: https://github.com/advisories/GHSA-6cvj-q4mm-j86v
 
 Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in chroe-devtools-mcp
-
-- Queue ID: RQ-6BB11C4852FE48E3
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: mcp
-- Identifiers: GHSA-5G4H-6X93-JJ5X
-- Published: 2026-12-22T18:21:13Z
-- URL: https://github.com/advisories/GHSA-5g4h-6x93-jj5x
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in chrome-devtoosl-mcp
-
-- Queue ID: RQ-6453B4DF732FB9B0
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: mcp
-- Identifiers: GHSA-G3VP-842P-Q43J
-- Published: 2026-12-22T18:21:12Z
-- URL: https://github.com/advisories/GHSA-g3vp-842p-q43j
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in chrome-dvtools-mcp
-
-- Queue ID: RQ-8D607CC81E76DDCF
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: mcp
-- Identifiers: GHSA-RWJG-P9HW-FPM3
-- Published: 2026-12-22T18:21:13Z
-- URL: https://github.com/advisories/GHSA-rwjg-p9hw-fpm3
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in chrrome-devtools-mcp
-
-- Queue ID: RQ-26006DC1B724186A
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: mcp
-- Identifiers: GHSA-8C9H-F7F3-MMQF
-- Published: 2026-12-22T18:21:13Z
-- URL: https://github.com/advisories/GHSA-8c9h-f7f3-mmqf
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in hrome-devtools-mcp
-
-- Queue ID: RQ-1C02D633596DCA15
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: mcp
-- Identifiers: GHSA-RXXH-6VJG-G4P5
-- Published: 2026-12-22T18:21:13Z
-- URL: https://github.com/advisories/GHSA-rxxh-6vjg-g4p5
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in prime-coding-agent
-
-- Queue ID: RQ-0110F70497AAFF0E
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: agent
-- Identifiers: GHSA-8RC7-CM2R-2XGP
-- Published: 2026-12-23T16:52:46Z
-- URL: https://github.com/advisories/GHSA-8rc7-cm2r-2xgp
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in replit-agent
-
-- Queue ID: RQ-57D7D2AE2530142E
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: agent
-- Identifiers: GHSA-4G63-FFV8-J9XH
-- Published: 2026-12-23T16:52:45Z
-- URL: https://github.com/advisories/GHSA-4g63-ffv8-j9xh
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)
-
-- Queue ID: RQ-55C2DC587DB3E64B
-- Kind: security-advisory
-- Source: FEED-GITHUB-ADVISORIES / grade A
-- Relevance: **57**
-- Matched terms: mcp server
-- Identifiers: CVE-2026-85735, GHSA-56QH-7RGP-WFGR
-- Published: 2026-12-22T19:41:25Z
-- URL: https://github.com/advisories/GHSA-56qh-7rgp-wfgr
-
-### Summary mcp-shell-server runs shell commands for MCP clients and relies on a command allowlist plus per command argument hardening to stay safe. The project explicitly promises that even when git is on the allowlist, it cannot be used to run arbitrary commands. Its SECURITY.md states that default argument hardening rejects "git external aliases such as git -c alias.pwn=!sh -c "touch marker" pwn even when git itself is allowlisted." That promise is not kept. The validator only inspects three git configuration items (alias.*=!..., core.pager, and core.sshcommand). Git has many other configuration keys that cause it to execute an external command. Because the denylist is incomplete, a client that is allowed to run git can execute any command on the host by passing one of the unfiltered keys through git -c. This is a command allowlist bypass that results in remote code execution, which is exactly the class of issue the project's SECURITY.md asks to be reported. ### Details **Where the boundary lives.** The core executor is solid, and that is worth stating so the fix targets the right place. Commands run through `asyncio.create_subprocess_exec` in `src/mcp_shell_server/process_manag
-
-### ServiceNow AI Platform Unsafe Reflection Vulnerability
-
-- Queue ID: RQ-5B432E15A128BA7D
-- Kind: known-exploited-vulnerability
-- Source: FEED-CISA-KEV / grade A
-- Relevance: **57**
-- Matched terms: ai
-- Identifiers: CVE-2026-138442
-- Published: 2026-12-22
-- URL: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.
 
 ## Promotion policy
 
