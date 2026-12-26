@@ -504,6 +504,23 @@
       "evidence_sources": [],
       "notes": "Proposed by the 2026-12-23 digest from arXiv:2612.31782 (19 Dec 2026, abstract page read; https://arxiv.org/abs/2612.31782): snapshot restore leaves harm in 24-34% of successful attacks. Research only, no observed use; no source record added yet (queue item RQ-DIG-20261223-07). Fold into LLMI-T009 unless field evidence appears.",
       "promoted_to": null
+    },
+    {
+      "id": "CAND-PROV-20261226-01",
+      "name": "Model-Ingestion Pipeline Probing Through Uploaded Model Artifacts",
+      "status": "candidate",
+      "promoted_to": null,
+      "aliases": [],
+      "evidence_sources": [
+        "SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12"
+      ],
+      "overlaps": [
+        "LLMI-T010",
+        "LLMI-T011",
+        "LLMI-T024"
+      ],
+      "summary": "An adversary publishes model repositories built as test cases against the service that downloads and processes them (pickle payloads that report the worker's environment, malformed SafeTensors for parser behaviour, SSRF to metadata and localhost services, injection in model-card and config fields, and file swaps between the safety check and the load), turning a public model hub into a reconnaissance channel against a specific ingestion backend.",
+      "notes": "Proposed by the 2026-12-26 digest from JFrog's 23 Dec 2026 report (read in the original): 40+ repositories from two accounts on 20 Dec 2026, indicators pointing to fal.ai, no confirmed compromise. Differs from LLMI-T010 (tampering a model users will run) in that the victim is the platform's ingestion worker, not the model's user. Keep as candidate until a second, independent case appears."
     }
   ]
 }
