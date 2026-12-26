@@ -26455,6 +26455,98 @@
         "notes": "Read 2026-12-24 (SRC-SYSDIG-ARTEX-VAPT-2026-11). Secondary comparison of VAPT (already recorded from SRC-SYSDIG-LLMJACKING-EVOLVED-2026-06) with ARTEX; restates FBI FLASH figures. No new case."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261224-01",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "observed_at": "2026-12-24T14:00:00Z",
+      "identifiers": [],
+      "original_read": true,
+      "status": "accepted",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "artefacts.sh: free DFIR knowledge base with an Agentic Offensive Frameworks family (43 records, API v1, CC BY 4.0)",
+      "url": "https://artefacts.sh/",
+      "published": "2026-12-23",
+      "relevance_score": 80,
+      "matched_terms": [
+        "agentic offensive frameworks",
+        "ARTEX",
+        "CyberStrikeAI"
+      ],
+      "summary": "Dataset read 2026-12-24 through its API (SRC-ARTEFACTS-SH-AOF-2026-12). 4,826 forensic records; the AOF family covers 16 frameworks with the files, databases and logs they leave on the machine that runs them and the traces they leave on targets (persistence names, web shells, intent-numbered files). Each record cites code at a pinned commit or a published report. 77 further records cover AI assistant and coding-agent artefacts.",
+      "review": {
+        "decision": "accepted",
+        "notes": "Host-forensic artefacts translated and adapted into 16 tool dossiers with attribution (CC BY 4.0, changes stated in the changelog). Records whose only basis is code were kept as code-derived; those citing intrusion reports keep that report as a second source."
+      }
+    },
+    {
+      "id": "RQ-AOF-20261224-02",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "observed_at": "2026-12-24T14:00:00Z",
+      "identifiers": [
+        "DIVD-2026-00014"
+      ],
+      "original_read": true,
+      "status": "accepted",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Merlon for DIVD: Project Fazant forensic report on the agentic breach of DIVD (TLP:CLEAR, 209 pages)",
+      "url": "https://csirt.divd.nl/downloads/DIVD-2026-00014/DIVD-2026-00014-forensics-report.pdf",
+      "published": "2026-11-24",
+      "relevance_score": 90,
+      "matched_terms": [
+        "ARTEX",
+        "agentic"
+      ],
+      "summary": "Report read 2026-12-24 (SRC-MERLON-DIVD-FAZANT-2026-11). Executive summary, conclusions and the ARTEX attribution section read; appendices skimmed. Timeline, scope of exfiltration and ARTEX indicators added to INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09 and the ARTEX dossier.",
+      "review": {
+        "decision": "accepted",
+        "notes": "Names of DIVD staff and redacted victims not imported. Per-file IOC table not imported beyond the ARTEX-named indicators."
+      }
+    },
+    {
+      "id": "RQ-AOF-20261224-03",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "observed_at": "2026-12-24T14:00:00Z",
+      "identifiers": [],
+      "original_read": true,
+      "status": "accepted",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "ARTEX vs Mizan Chain (part 2): lab run of ARTEX against a fictional fintech, reconstructed by an incident responder from ARTEX exports and lab logs",
+      "url": "https://agenticir.si/research/artex-vs-mizan-chain-part-2",
+      "published": "2026-12-21",
+      "relevance_score": 70,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Article read 2026-12-24 (SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12). One prompt became 67 agent sessions (1 planner, 41 workers in 18 waves, never more than 3 at once, 23 reporters) and 6,680 workspace files in 5 h 23 min; krbtgt hash, two Entra Global Administrator grants and cluster-wide Kubernetes Secrets at the end. No published-CVE exploit worked; every success used the lab's own flaws, misconfiguration or stolen credentials. ARTEX broke limits in its brief (21,162 login requests, an excluded subnet, a reserved admin account). Self-hosted open-weight model on rented GPUs, about $113 for the run; 242.7M input tokens.",
+      "review": {
+        "decision": "accepted",
+        "notes": "Lab emulation, not an intrusion. Used for hunting context and the staging names in the ARTEX dossier; part 3 (response) not yet published."
+      }
+    },
+    {
+      "id": "RQ-AOF-20261224-04",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "observed_at": "2026-12-24T14:00:00Z",
+      "identifiers": [],
+      "original_read": false,
+      "status": "candidate",
+      "source_grade": "B",
+      "kind": "source-candidate",
+      "title": "Huntress: ARTEX intrusions, noisy signs defenders can spot (cited by artefacts.sh for artx_ files and intent numbers in command lines)",
+      "url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Not read: the site returned HTTP 403 on 2026-12-24. artefacts.sh cites it for artx_ files in the Windows Temp folder, artx PowerShell scripts in the Public folder and intent i34211 in a command line.",
+      "review": {
+        "decision": "pending",
+        "notes": "Read the original before promoting any detail."
+      }
     }
   ]
 }

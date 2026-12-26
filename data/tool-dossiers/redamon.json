@@ -5,7 +5,7 @@
     "tool_id": "TOOL-REDAMON",
     "hub_id": null,
     "diamond_id": null,
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-24",
     "tier": "B",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -332,6 +332,17 @@
       "source_ids": [
         "SRC-GH-REDAMON"
       ]
+    },
+    {
+      "kind": "directory",
+      "value": "recon/output, scanners/*/output e /tmp/redamon; volumes *_postgres_data e *_neo4j_data (grafo dos alvos)",
+      "where": "host do operador",
+      "use": "perícia",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-ARTEFACTS-SH-AOF-2026-12",
+        "SRC-GH-REDAMON"
+      ]
     }
   ],
   "exposure_notes": "Três famílias de fingerprint (título, favicon, texto), então a maioria dos hosts é confirmed. A porta padrão é 3000; 80/443 aparecem em deploys com nginx. Parte dos IPs são fronts de CDN compartilhados, que não são do operador. Co-localização com ARTEX em alguns IPs é sinal de operador que testa várias ferramentas, não prova de intrusão. Contagem diária não mede uso hostil.",
@@ -584,6 +595,7 @@
     "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12",
     "SRC-GH-REDAMON",
     "SRC-NCSC-AGENTIC-WEAKNESSES-2026-11",
-    "SRC-OFFENSIVE-AGENCY-TRACKER"
+    "SRC-OFFENSIVE-AGENCY-TRACKER",
+    "SRC-ARTEFACTS-SH-AOF-2026-12"
   ]
 }

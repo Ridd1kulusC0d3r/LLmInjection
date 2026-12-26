@@ -6891,7 +6891,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02.",
+      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02. The final forensic report (Merlon for DIVD, v1.5, 2026-11-24) puts the first probe at 07:40 UTC on 21 September, the breach at 19:27 UTC and containment at 23:24 UTC on 22 September, about 26 hours of foothold. The attacker dropped 990 custom scripts that produced 3,259 output files, ran ARP poisoning and packet injection on working-hours schedules, forged session tokens to enter Confluence and Jira, used stolen IMAP credentials and OAuth tokens on two shared mailboxes, and changed Zammad's Google sign-in to ask for broader scopes (no token captured). It exfiltrated 2,806 files and about 41,000 ticket titles, including 4,121 e-mail addresses, and failed to move to other hosts. The report assesses that the attacker likely used ARTEX: an administrator account artex.ops, an API token artex-i13033 and file names carrying ARTEX intent numbers (i13033 to i13817).",
       "confidence": 85
     },
     {
@@ -42402,6 +42402,110 @@
       "x_llminjection_grade": "A"
     },
     {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--44f3b8a8-38a0-5302-9263-d69db88124b0",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "artefacts.sh: Agentic Offensive Frameworks evidence family (43 records on where ARTEX, Cairn, CyberStrikeAI, PentAGI, HexStrike AI, Strix, CAI and other frameworks leave traces; each record cites code at a pinned commit or a published report; API v1, CC BY 4.0)",
+      "x_llminjection_id": "SRC-ARTEFACTS-SH-AOF-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "artefacts.sh",
+          "url": "https://artefacts.sh/",
+          "external_id": "SRC-ARTEFACTS-SH-AOF-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+      "created": "2026-11-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Project Fazant: Investigating the breach of DIVD's internal network (forensic report DIVD-2026-00014, v1.5 final, TLP:CLEAR, EUPL 1.2)",
+      "x_llminjection_id": "SRC-MERLON-DIVD-FAZANT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Merlon B.V. for DIVD",
+          "url": "https://csirt.divd.nl/downloads/DIVD-2026-00014/DIVD-2026-00014-forensics-report.pdf",
+          "external_id": "SRC-MERLON-DIVD-FAZANT-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ARTEX vs Mizan Chain: The Intrusion (Part 2): incident-response reconstruction of a lab run against a fictional fintech, checked against the lab's logs; dataset published",
+      "x_llminjection_id": "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Agentic Incident Response (agenticir.si)",
+          "url": "https://agenticir.si/research/artex-vs-mizan-chain-part-2",
+          "external_id": "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Anonymous V2: repositório do projeto (README e LICENSE lidos via git clone)",
+      "x_llminjection_id": "SRC-REPO-ANONYMOUSV2",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "OneNessQBAI (GitHub)",
+          "url": "https://github.com/OneNessQBAI/AnonymousV2",
+          "external_id": "SRC-REPO-ANONYMOUSV2"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
       "type": "vulnerability",
       "spec_version": "2.1",
       "id": "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
@@ -52651,6 +52755,25 @@
         }
       },
       "description": "Go backend with a Vue.js console; generates Windows and Linux implants, DLLs, shellcode, web shells and one-liners; in-memory BOF modules with Cobalt Strike Aggressor/BOF compatibility; C2 over HTTP/S, WebSockets, RabbitMQ, Redis and cloud object storage; evasion features (sleep masking, heap encryption, ETW/AMSI bypass, JA3 spoofing). SOCRadar saw it in real intrusions: a Chinese-speaking operator drove it through Hermes over MCP at Indonesian payment gateways (late September 2026) and an actor dropped it with VShell on more than 60 e-commerce and gambling sites (early December 2026); scan correlation found 67 hosts, mainly in China, the United States and Hong Kong. Acronis's link to the BOSSAI campaign is 'potential'. Single vendor."
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Anonymous V2",
+      "x_llminjection_id": "TOOL-ANONYMOUSV2",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Anonymous V2 is a multi-agent security workbench: a strategist plans each round and five specialist agents (recon, web/API, exploit, coder, reporter) run every command inside a Kali sandbox, sharing one append-only board so they build on each other's findings, with any model provider (local Ollama or cloud). The exploit role is described as controlled vulnerability validation. Repository created 2026-12-18; listed by the exposure tracker on 2026-12-24 with no confirmed hosts. No evidence of malicious use."
     },
     {
       "type": "relationship",
@@ -82538,6 +82661,27 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--1eda3f08-21fe-586b-93b4-53f4edab65fa",
+      "created": "2026-11-24T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--0875a259-2aa1-52c8-941a-aeda93fdd98c",
+      "target_ref": "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09>SRC-MERLON-DIVD-FAZANT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--8c9e9c43-143d-56ce-b361-1d9920c986aa",
       "created": "2026-10-08T00:00:00.000Z",
       "modified": "2026-10-08T00:00:00.000Z",
@@ -105363,6 +105507,48 @@
       }
     },
     {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9e73d94a-b5fa-575a-9485-b81af0ee70f7",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
+      "target_ref": "x-llminjection-source--43857a92-ca0b-50ff-ae0b-85ff111d3567",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-ANONYMOUSV2>SRC-OFFENSIVE-AGENCY-TRACKER",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e7d53250-af57-57f5-82b7-4295437a4e8a",
+      "created": "2026-12-01T00:00:00.000Z",
+      "modified": "2026-12-01T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
+      "target_ref": "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-ANONYMOUSV2>SRC-REPO-ANONYMOUSV2",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
       "spec_version": "2.1",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
@@ -118385,12 +118571,12 @@
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-25T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-24",
+      "name": "LLMInjection AI-threat dataset, 2026-12-25",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -118400,7 +118586,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-24T00:00:00.000Z",
+      "published": "2026-12-25T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -120192,6 +120378,10 @@
         "x-llminjection-source--ac36a6d6-69fa-5cc5-88eb-186b3a185c4d",
         "x-llminjection-source--8dd4ea77-8bb9-50de-acae-7e82661376d8",
         "x-llminjection-source--7cabef4b-4b35-5660-bd58-8e74a11c0461",
+        "x-llminjection-source--44f3b8a8-38a0-5302-9263-d69db88124b0",
+        "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
+        "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
+        "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -120571,6 +120761,7 @@
         "tool--393e1534-c529-5ce8-8b80-4ce6edac839f",
         "tool--7a1a29f1-1c87-5610-9436-e17288f4bf09",
         "tool--74ef3b81-3ba3-556f-b421-c73f569ddcff",
+        "tool--db61bd5a-d947-58ec-ac8f-18c7f1b6acd3",
         "relationship--5e5c5988-ed2e-55f1-a715-01ec3b541b9a",
         "relationship--0ff692a2-75e1-5c03-80c8-7744db516b73",
         "relationship--3a65d678-f59b-51c2-b642-0a3405d6ae84",
@@ -121994,6 +122185,7 @@
         "relationship--6dfb0155-0f6c-5079-be14-624bee5b8d83",
         "relationship--f5be7f6a-68a0-573d-8080-a60ee8e4d763",
         "relationship--9551facf-9478-5550-8913-0f33f3b496d2",
+        "relationship--1eda3f08-21fe-586b-93b4-53f4edab65fa",
         "relationship--8c9e9c43-143d-56ce-b361-1d9920c986aa",
         "relationship--235618ec-8c50-5877-bac1-b0fe680eeb96",
         "relationship--b1523bf0-61e9-5868-bd4d-a02a924cc290",
@@ -123081,6 +123273,8 @@
         "relationship--97ca4d24-cf50-5317-8f12-710d272bf724",
         "relationship--48f035f3-1853-59a0-bc28-dfb7cfd6f935",
         "relationship--c6a8521a-8e15-5ea7-a361-6b30bb430da9",
+        "relationship--9e73d94a-b5fa-575a-9485-b81af0ee70f7",
+        "relationship--e7d53250-af57-57f5-82b7-4295437a4e8a",
         "relationship--2b278171-5d09-5fc6-9006-3bef0770568c",
         "relationship--b33cd07e-a518-52ca-b1ce-907af867697b",
         "relationship--9ac73d1e-9d13-5a2b-8cf9-ed6bf54bdc5a",

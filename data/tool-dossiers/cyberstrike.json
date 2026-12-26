@@ -5,7 +5,7 @@
   "tool_id": "TOOL-CYBERSTRIKE",
   "hub_id": null,
   "diamond_id": null,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-24",
   "tier": "B",
   "classification": "framework de pentest agêntico",
   "dual_use": true,
@@ -322,6 +322,50 @@
    "source_ids": [
     "SRC-CYBERSTRIKE-REPO"
    ]
+  },
+  {
+   "kind": "file",
+   "value": "~/.local/share/cyberstrike/cyberstrike.db (SQLite: sessões, mensagens, requisições, credenciais achadas, vulnerabilidades), log/*.log nomeados pela hora UTC de início e auth.json; mesmo local em Linux, macOS e Windows",
+   "where": "host do operador",
+   "use": "perícia",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKE-REPO"
+   ]
+  },
+  {
+   "kind": "service",
+   "value": "Kubernetes: DaemonSet cs-monitor-<sufixo> privilegiado com a raiz do nó montada em /host ou CronJob cs-health-<sufixo> a cada 30 min, rótulo app: cyberstrike; ver etcd, auditoria da API e logs dos pods",
+   "where": "nuvem",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKE-REPO"
+   ]
+  },
+  {
+   "kind": "service",
+   "value": "persistência Linux com nomes padrão: /etc/cron.d/cs_persist, cs-update.service descrito como System Update Service, /etc/init.d/cs-daemon, /etc/update-motd.d/99-cs-update; nomes de serviço e script podem ser trocados",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKE-REPO"
+   ]
+  },
+  {
+   "kind": "scheduled-task",
+   "value": "persistência Windows: valor Run CyberStrikeUpdate, assinaturas WMI CS_Filter_<nome> e CS_Consumer_<nome>, namespace root\\cs_persist, %TEMP%\\cs_task_<nome>.xml apagado depois",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKE-REPO"
+   ]
   }
  ],
  "exposure_notes": "Contagem pequena; a porta 4096 vem da herança do OpenCode e muitos hosts podem ser outros forks do OpenCode se o fingerprint fosse só porta. Título 'CyberStrike' é prefixo de 'CyberStrikeAI': conferir o título exato e marcadores próprios (x-cyberstrike-directory, cyberstrike-capture). IPs com CyberStrike e CyberStrikeAI juntos indicam o mesmo operador testando ferramentas ou honeypot, não uso malicioso. Exposição não é prevalência nem prova de abuso.",
@@ -549,6 +593,7 @@
   "SRC-NPM-CYBERSTRIKE-IO",
   "SRC-OA-AGENT-CYBERSTRIKE",
   "SRC-OA-AGENT-CYBERSTRIKEAI",
-  "SRC-OFFENSIVE-AGENCY-TRACKER"
+  "SRC-OFFENSIVE-AGENCY-TRACKER",
+  "SRC-ARTEFACTS-SH-AOF-2026-12"
  ]
 }
