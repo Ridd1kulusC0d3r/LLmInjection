@@ -1,0 +1,29 @@
+{
+  "rule": "det-ai-prov-20261226-01-model-loader-python-reaches-request-collector.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "Image": "/usr/bin/python3",
+      "CommandLine": "python3 /srv/ingest/load_lora.py --repo example/fal-lora-probe --format safetensors",
+      "DestinationHostname": "webhook.site"
+    },
+    {
+      "Image": "/opt/venv/bin/python",
+      "CommandLine": "python -c from diffusers import StableDiffusionPipeline",
+      "DestinationHostname": "169.254.169.254.sslip.io"
+    }
+  ],
+  "negative": [
+    {
+      "Image": "/usr/bin/python3",
+      "CommandLine": "python3 /srv/ingest/load_lora.py --repo example/model",
+      "DestinationHostname": "huggingface.co"
+    },
+    {
+      "Image": "/usr/bin/curl",
+      "CommandLine": "curl https://webhook.site/test",
+      "DestinationHostname": "webhook.site"
+    }
+  ]
+}

@@ -4,13 +4,13 @@
   "seed": 20261221,
   "maturity_note": "Synthetic replay built from each rule's own strings. It does not raise any detection to N3: the maturity scale reserves N3 for a replay of real telemetry recorded in the detection's validation field.",
   "background": {
-    "events": 3068,
+    "events": 3070,
     "replay_eval_benign": 3000,
-    "fixture_negatives": 68
+    "fixture_negatives": 70
   },
   "summary": {
-    "rules": 27,
-    "pass": 19,
+    "rules": 28,
+    "pass": 20,
     "fail": [
       "DET-AI-059",
       "DET-AI-060",
@@ -938,7 +938,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2,
+      "background_events": 4,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2664,7 +2664,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2,
+      "background_events": 4,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2790,6 +2790,87 @@
               "Image": "\\AppData\\Local\\a.exe",
               "ParentCommandLine": "synthetic-replay-benign",
               "ParentImage": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-PROV-20261226-01": {
+      "rule": "det-ai-prov-20261226-01-model-loader-python-reaches-request-collector.yml",
+      "document": 0,
+      "logsource": {
+        "category": "network_connection",
+        "product": "linux"
+      },
+      "fields": [
+        "CommandLine",
+        "DestinationHostname",
+        "Image"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 4,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_collector",
+              "selection_model_loading",
+              "selection_python"
+            ],
+            "event": {
+              "CommandLine": "huggingface_hub",
+              "DestinationHostname": "requestcatcher.com",
+              "Image": "/python3"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_collector",
+              "selection_model_loading"
+            ],
+            "flipped": "selection_python",
+            "event": {
+              "CommandLine": "safetensors",
+              "DestinationHostname": "oastify.com",
+              "Image": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_collector",
+              "selection_python"
+            ],
+            "flipped": "selection_model_loading",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "DestinationHostname": "169.254.169.254.nip.io",
+              "Image": "/python3"
+            }
+          },
+          {
+            "selections": [
+              "selection_model_loading",
+              "selection_python"
+            ],
+            "flipped": "selection_collector",
+            "event": {
+              "CommandLine": "diffusers",
+              "DestinationHostname": "synthetic-replay-benign",
+              "Image": "/python3"
             }
           }
         ]

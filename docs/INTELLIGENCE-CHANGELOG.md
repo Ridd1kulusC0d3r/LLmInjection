@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-26 — Digest of 26 December: Hugging Face model-ingestion testing lab, AdalFlow PyPI stealer, ContextForge A2A cross-tenant
+
+- Digest `intake/digests/2026-12-26.json`: 7 candidates queued (`RQ-DIG-20261226-01..07`), nothing promoted. NHG Health (Singapore) is queued as a ministerial suspicion of AI-tool use with no published evidence, from secondary reporting only.
+- `SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12`: JFrog's report on 40+ Hugging Face repositories (two accounts, 20 Dec 2026) testing pickle, malformed SafeTensors, SSRF, metadata injection and TOCTOU commit swaps against model ingestion; JFrog cannot confirm a compromise of the suspected target (fal.ai).
+- Detection `DET-AI-PROV-20261226-01` (specification, N0, Sigma experimental): a Python model-loading process connecting to a public request collector or a wildcard-DNS metadata alias. Relationships `REL-PROV-20261226-01..02` (detects LLMI-T010, LLMI-T011, moderate).
+- Defense: `examples/model_file_magic_guard.py` (extension vs content, hash checked on the same bytes that are loaded), with tests.
+
 ## 2026-12-25 — CVE MCP Server, REA and a Decepticon queue fix
 
 - `ECO-172` CVE MCP Server (mukul975): read-only MCP server with 28 vulnerability and threat-intelligence lookups and a `triage_cve` orchestrator (composite score with a CISA KEV override). The README badge says MIT; the LICENSE file is Apache-2.0, which is what we record. URLScan submissions are the one write.

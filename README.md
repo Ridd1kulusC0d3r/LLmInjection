@@ -64,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **31 of 85** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **31 of 86** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **166** | **208** | **290** | **28** | **1112** |
+| **92** | **166** | **208** | **290** | **28** | **1113** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **85** | **32** | **29** | **12** | **1139** | **173** |
+| **40** | **86** | **32** | **29** | **12** | **1141** | **173** |
 
 <!-- gen:stats:end -->
 
@@ -1673,6 +1673,7 @@ telemetry + detection
 | `DET-AI-084` | **Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)** | inference-api | — | specification |
 | `DET-AI-085` | **Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation** | supply-chain | medium | tested |
 | `DET-AI-086` | **Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData** | endpoint | medium | tested |
+| `DET-AI-PROV-20261226-01` | **Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias** | network | high | tested |
 
 <!-- gen:detections:end -->
 
@@ -1775,7 +1776,7 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 795 |
+| **A** | Primary or authoritative | 796 |
 | **B** | Strong secondary | 250 |
 | **C** | Reputable press | 49 |
 | **D** | Community | 17 |
@@ -1786,7 +1787,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Reliability | Class | Sources |
 |---|---|---|
 | **A** | System of record or first-party disclosure | 401 |
-| **B** | Established primary research or government | 474 |
+| **B** | Established primary research or government | 475 |
 | **C** | Secondary or commercial-interest | 119 |
 | **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
@@ -1795,7 +1796,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 166 |
-| **2** | Probably true (first-hand) | 743 |
+| **2** | Probably true (first-hand) | 744 |
 | **3** | Possibly true (relayed) | 170 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |

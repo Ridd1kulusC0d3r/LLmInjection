@@ -13848,6 +13848,25 @@
       "description": "On Windows, node.exe running a script from an AI agent skill folder (.agents, .claude, .cursor, .codex, .windsurf skills) starts an executable whose image sits directly under %LOCALAPPDATA% (or carries a reported artifact name). JFrog's LeaderboardCoup report (2026-12-21) describes roughly 10,000 fake skills promoted on skills.sh whose SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and launches an infostealer from %LOCALAPPDATA%. Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundle fetch-and-execute). Sigma rule and fixture only (N0): not tested against production telemetry."
     },
     {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias",
+      "x_llminjection_id": "DET-AI-PROV-20261226-01",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "A Python process that loads or ingests model artifacts (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) opens a connection to a public request-inspection collector such as webhook.site, or to a wildcard-DNS alias of the cloud metadata address (169.254.169.254.sslip.io). JFrog's 2026-12-23 report on 40+ Hugging Face repositories aimed at model-ingestion infrastructure describes pickle payloads that collected environment data and metadata probes and posted them to a webhook.site collector, and SSRF probes through sslip.io. Complements DET-AI-061 and DET-AI-057. Sigma rule with a synthetic fixture (tests/sigma), replayed by scripts/synthetic_replay.py, which set the status from that replay; not tested against production telemetry."
+    },
+    {
       "type": "x-llminjection-source",
       "spec_version": "2.1",
       "id": "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
@@ -42758,6 +42777,32 @@
         }
       ],
       "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--c9ff8071-7e52-5a3f-a707-3246acf737c4",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "JFrog Security Research: Hugging Face commit history exposed an attacker's AI infrastructure testing lab (40+ repositories, indicators pointing to fal.ai)",
+      "x_llminjection_id": "SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+          "external_id": "SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
     },
     {
       "type": "vulnerability",
@@ -77097,6 +77142,48 @@
       "target_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
       "confidence": 60,
       "x_llminjection_id": "REL-1309",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3700362a-3fa7-5e73-932f-58a6b4f294a0",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "target_ref": "attack-pattern--8861f9bb-b1b1-5766-91e9-1dfcd7167a56",
+      "confidence": 60,
+      "x_llminjection_id": "REL-PROV-20261226-01",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ead21c0c-cb4a-5158-b863-9b9507833032",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "target_ref": "attack-pattern--84dd17e9-f48b-5f64-95b1-0e8e7598a5e1",
+      "confidence": 60,
+      "x_llminjection_id": "REL-PROV-20261226-02",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -119186,16 +119273,40 @@
       "target_ref": "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440"
     },
     {
-      "type": "report",
       "spec_version": "2.1",
-      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
-      "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-25T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-25",
+      "created": "2026-12-26T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--39864c79-d3ae-5d51-a7e6-fe326115b04c",
+      "name": "DET-AI-pro",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias\nid: 665bb089-a6fb-4821-9864-fe381e92203a\nstatus: experimental\ndescription: >\n  Detects an outbound connection from a Python process whose command line points to model loading or ingestion\n  (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) to a public request-inspection\n  collector (webhook.site and similar) or to a wildcard-DNS alias that resolves to cloud metadata (sslip.io, nip.io).\n  JFrog (2026-12-23) describes 40+ Hugging Face repositories whose pickle payloads collected environment variables,\n  probed localhost services and cloud metadata, and posted the results to a webhook.site collector, plus SSRF probes\n  through 169.254.169.254.sslip.io, aimed at a service that downloads and processes uploaded LoRA models. A model file\n  should never need to talk to a request collector. Complements DET-AI-061 (MCP fetch tools to metadata) and\n  DET-AI-057 (MLflow webhook to metadata). Not tested against production telemetry.\nreferences:\n  - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-26\ntags:\n  - attack.exfiltration\n  - attack.t1567\n  - attack.credential-access\n  - attack.t1552.005\n  - llminjection.det-ai-prov-20261226-01\n  - llminjection.llmi-t010\n  - llminjection.llmi-t011\nlogsource:\n  category: network_connection\n  product: linux\ndetection:\n  selection_python:\n    Image|endswith:\n      - '/python'\n      - '/python3'\n  selection_model_loading:\n    CommandLine|contains:\n      - 'transformers'\n      - 'diffusers'\n      - 'safetensors'\n      - 'huggingface_hub'\n      - 'hf_hub_download'\n      - 'lora'\n      - 'torch.load'\n  selection_collector:\n    - DestinationHostname|endswith:\n        - 'webhook.site'\n        - 'requestcatcher.com'\n        - 'pipedream.net'\n        - 'requestbin.net'\n        - 'oastify.com'\n        - 'interact.sh'\n    - DestinationHostname|contains:\n        - '169.254.169.254.sslip.io'\n        - '169.254.169.254.nip.io'\n        - '.sslip.io'\n  condition: selection_python and selection_model_loading and selection_collector\nfalsepositives:\n  - Developers deliberately testing webhooks from a notebook that also imports transformers; scope the rule to ingestion, training and inference workers.\n  - Internal tooling that uses sslip.io or nip.io for local routing; allowlist the exact hostnames.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-26T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-pro"
+        }
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "LLMInjection AI-threat dataset, 2026-12-26",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -119205,7 +119316,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-25T00:00:00.000Z",
+      "published": "2026-12-26T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -119899,6 +120010,7 @@
         "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
         "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
         "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
+        "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -121011,6 +121123,7 @@
         "x-llminjection-source--e616982d-1587-5dfa-bd95-5f2725720f3f",
         "x-llminjection-source--1097813e-614b-5966-bee4-2840192a0481",
         "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+        "x-llminjection-source--c9ff8071-7e52-5a3f-a707-3246acf737c4",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -122535,6 +122648,8 @@
         "relationship--c94c804f-1492-5000-985c-0a2709efaffe",
         "relationship--2998a03c-e79e-5fcd-9267-36c5c26a6f81",
         "relationship--2b6ddf0c-6149-5812-9df6-3a6eff4baec8",
+        "relationship--3700362a-3fa7-5e73-932f-58a6b4f294a0",
+        "relationship--ead21c0c-cb4a-5158-b863-9b9507833032",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -124478,7 +124593,8 @@
         "indicator--feb34b51-19c2-5595-8584-54a67f0deca2",
         "relationship--65c624b8-5d23-5474-9b93-858f95fbff44",
         "indicator--587abd03-9337-5f40-9fec-610b1d72b3e0",
-        "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3"
+        "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3",
+        "indicator--39864c79-d3ae-5d51-a7e6-fe326115b04c"
       ]
     }
   ]

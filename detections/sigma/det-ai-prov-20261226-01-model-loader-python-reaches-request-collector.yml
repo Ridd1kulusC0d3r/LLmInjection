@@ -1,0 +1,59 @@
+title: Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias
+id: 665bb089-a6fb-4821-9864-fe381e92203a
+status: experimental
+description: >
+  Detects an outbound connection from a Python process whose command line points to model loading or ingestion
+  (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) to a public request-inspection
+  collector (webhook.site and similar) or to a wildcard-DNS alias that resolves to cloud metadata (sslip.io, nip.io).
+  JFrog (2026-12-23) describes 40+ Hugging Face repositories whose pickle payloads collected environment variables,
+  probed localhost services and cloud metadata, and posted the results to a webhook.site collector, plus SSRF probes
+  through 169.254.169.254.sslip.io, aimed at a service that downloads and processes uploaded LoRA models. A model file
+  should never need to talk to a request collector. Complements DET-AI-061 (MCP fetch tools to metadata) and
+  DET-AI-057 (MLflow webhook to metadata). Not tested against production telemetry.
+references:
+  - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-26
+tags:
+  - attack.exfiltration
+  - attack.t1567
+  - attack.credential-access
+  - attack.t1552.005
+  - llminjection.det-ai-prov-20261226-01
+  - llminjection.llmi-t010
+  - llminjection.llmi-t011
+logsource:
+  category: network_connection
+  product: linux
+detection:
+  selection_python:
+    Image|endswith:
+      - '/python'
+      - '/python3'
+  selection_model_loading:
+    CommandLine|contains:
+      - 'transformers'
+      - 'diffusers'
+      - 'safetensors'
+      - 'huggingface_hub'
+      - 'hf_hub_download'
+      - 'lora'
+      - 'torch.load'
+  selection_collector:
+    - DestinationHostname|endswith:
+        - 'webhook.site'
+        - 'requestcatcher.com'
+        - 'pipedream.net'
+        - 'requestbin.net'
+        - 'oastify.com'
+        - 'interact.sh'
+    - DestinationHostname|contains:
+        - '169.254.169.254.sslip.io'
+        - '169.254.169.254.nip.io'
+        - '.sslip.io'
+  condition: selection_python and selection_model_loading and selection_collector
+falsepositives:
+  - Developers deliberately testing webhooks from a notebook that also imports transformers; scope the rule to ingestion, training and inference workers.
+  - Internal tooling that uses sslip.io or nip.io for local routing; allowlist the exact hostnames.
+level: high
