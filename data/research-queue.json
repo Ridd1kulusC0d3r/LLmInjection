@@ -27010,7 +27010,7 @@
     },
     {
       "id": "RQ-DIG-20261226-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -27027,14 +27027,14 @@
       "summary": "[LLMI-20261226-02] seal: original; new. JFrog links two Hugging Face accounts (one created 20 Dec 2026, one active since 2023) that published 40+ repositories on 20 Dec 2026 with pickle payloads that collect environment data and probe metadata endpoints, malformed SafeTensors files, SSRF and injection probes, and a repository whose .safetensors files alternated between tensors and pickle content. JFrog says indicators point to fal.ai but it cannot confirm any compromise or identify the operator.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "promoted: CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12 (original read 2026-12-26)",
         "notes": "From digest LLMI-20261226. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261226-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -27049,14 +27049,14 @@
       "summary": "[LLMI-20261226-03] seal: original; new. StepSecurity reports that AdalFlow 1.1.5, published to PyPI around 21:48 UTC on 24 Dec 2026, and later versions up to 1.1.13 start a background thread on import that fetches a second stage, steals AI provider keys, cloud, git and registry credentials, SSH keys and browser data, and persists through a .pth file, crontab and, as root, systemd/PAM. PyPI removed the packages around 00:00 UTC on 25 Dec.",
       "identifiers": [],
       "review": {
-        "decision": null,
+        "decision": "promoted: INCIDENT-ADALFLOW-PYPI-STEALER-2026-12 (original read 2026-12-26)",
         "notes": "From digest LLMI-20261226. Read the primary source before promoting."
       },
       "original_read": true
     },
     {
       "id": "RQ-DIG-20261226-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -27074,7 +27074,7 @@
         "CVE-2026-133123"
       ],
       "review": {
-        "decision": null,
+        "decision": "promoted: VULN-CONTEXTFORGE-CVE-2026-133123 (IBM bulletin read 2026-12-26)",
         "notes": "From digest LLMI-20261226. Read the primary source before promoting."
       },
       "original_read": true

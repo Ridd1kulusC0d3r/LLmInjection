@@ -4,10 +4,11 @@ This changelog records material changes to attribution, confidence, external map
 
 ## 2026-12-26 — Digest of 26 December: Hugging Face model-ingestion testing lab, AdalFlow PyPI stealer, ContextForge A2A cross-tenant
 
-- Digest `intake/digests/2026-12-26.json`: 7 candidates queued (`RQ-DIG-20261226-01..07`), nothing promoted. NHG Health (Singapore) is queued as a ministerial suspicion of AI-tool use with no published evidence, from secondary reporting only.
+- Digest `intake/digests/2026-12-26.json`: 7 candidates queued (`RQ-DIG-20261226-01..07`), three promoted after the originals were read again on 2026-12-26 (below). NHG Health (Singapore) is queued as a ministerial suspicion of AI-tool use with no published evidence, from secondary reporting only.
 - `SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12`: JFrog's report on 40+ Hugging Face repositories (two accounts, 20 Dec 2026) testing pickle, malformed SafeTensors, SSRF, metadata injection and TOCTOU commit swaps against model ingestion; JFrog cannot confirm a compromise of the suspected target (fal.ai).
-- Detection `DET-AI-PROV-20261226-01` (specification, N0, Sigma experimental): a Python model-loading process connecting to a public request collector or a wildcard-DNS metadata alias. Relationships `REL-PROV-20261226-01..02` (detects LLMI-T010, LLMI-T011, moderate).
+- Detection `DET-AI-PROV-20261226-01` (Sigma experimental; status tested, N2, from synthetic replay only, not production telemetry): a Python model-loading process connecting to a public request collector or a wildcard-DNS metadata alias. Relationships `REL-PROV-20261226-01..02` (detects LLMI-T010, LLMI-T011, moderate).
 - Defense: `examples/model_file_magic_guard.py` (extension vs content, hash checked on the same bytes that are loaded), with tests.
+- Promoted from originals: `CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12` (label-only, no confirmed compromise), `INCIDENT-ADALFLOW-PYPI-STEALER-2026-12` (`SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12`) and `VULN-CONTEXTFORGE-CVE-2026-133123` (`SRC-IBM-CONTEXTFORGE-CVE-2026-133123`). NHG Health, FinMAS, the Sylius advisory and the MCP forensics paper stay queued.
 
 ## 2026-12-25 — CVE MCP Server, REA and a Decepticon queue fix
 

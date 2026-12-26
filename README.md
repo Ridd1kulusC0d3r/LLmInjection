@@ -124,7 +124,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **166** | **208** | **290** | **28** | **1113** |
+| **92** | **167** | **209** | **291** | **28** | **1115** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -727,6 +727,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that Salmon Typhoon's LLM interactions throughout 2023 were exploratory, testing LLMs for sourcing information on… |
 | **LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer** | 2026-12 | 2026-12-21 |  | moderate | JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in… |
 | **Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers** | 2026-07 | 2026-12-21 | US, EUROPE | moderate | Hunt.io reconstructs the work from four exposed operator workspaces (open directories on ports 18080, 9999, 8080 and 18788, seen… |
+| **Hugging Face repositories built as a test suite against a model-ingestion service (indicators point to fal.ai)** | 2026-12-20 | 2026-12-23 | GLOBAL | moderate | JFrog links two Hugging Face accounts, reyaelora7976 (registered 2026-12-20, 40 model repositories that day plus the Space… |
 
 <!-- gen:campaigns:end -->
 
@@ -944,6 +945,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Russian-language operator uses the PentestCode agent to swap downloads on five ROM, game-mod and software sites for a Windows loader** | intrusion | observed | moderate |
 | **Microsoft reads conversations, configs and loot on hundreds of exposed attacker servers running ARTEX, CyberStrikeAI and DeepSeek Harness** | intrusion | observed | moderate |
 | **Group-IB: AI-agent intrusions reached 54 financial organisations between August and early December 2026; one agent spent 54 hours inside a company and reached 15.6 million records** | intrusion | observed | moderate |
+| **AdalFlow LLM framework releases 1.1.5 to 1.1.13 on PyPI carry a credential stealer aimed at AI provider keys and cloud secrets** | supply-chain | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1442,6 +1444,7 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Quarkus MCP server: another client can forge the answer to a sampling… | `CVE-2026-157949` | origin-validation | medium | 2026-12-24 |
 | fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses | `CVE-2026-159632`<br>`GHSA-5rr2-84x3-mw4g`<br>`GHSA-g73w-v5cm-jjpf` | ssrf | high | 2026-09-24 |
 | one-mcp: non-admin users read stored MCP service credentials | `CVE-2026-159135`<br>`GHSA-v45f-f96r-pmq4` | information-disclosure | high | 2026-12-24 |
+| IBM ContextForge MCP Gateway: a user calls another tenant's private… | `CVE-2026-133123` | authorization-bypass | high | 2026-12-22 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1776,7 +1779,7 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 796 |
+| **A** | Primary or authoritative | 798 |
 | **B** | Strong secondary | 250 |
 | **C** | Reputable press | 49 |
 | **D** | Community | 17 |
@@ -1787,20 +1790,20 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Reliability | Class | Sources |
 |---|---|---|
 | **A** | System of record or first-party disclosure | 401 |
-| **B** | Established primary research or government | 475 |
+| **B** | Established primary research or government | 476 |
 | **C** | Secondary or commercial-interest | 119 |
 | **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
-| **F** | Cannot be judged | 3 |
+| **F** | Cannot be judged | 4 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 166 |
-| **2** | Probably true (first-hand) | 744 |
+| **2** | Probably true (first-hand) | 745 |
 | **3** | Possibly true (relayed) | 170 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 32 |
+| **6** | Cannot be judged | 33 |
 
 <!-- gen:source-grades:end -->
 

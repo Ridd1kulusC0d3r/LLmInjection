@@ -3234,5 +3234,26 @@
       "US",
       "EUROPE"
     ]
+  },
+  {
+    "id": "CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12",
+    "type": "campaign",
+    "name": "Hugging Face repositories built as a test suite against a model-ingestion service (indicators point to fal.ai)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-12-20",
+    "last_seen": "2026-12-20",
+    "reported": "2026-12-23",
+    "summary": "JFrog links two Hugging Face accounts, reyaelora7976 (registered 2026-12-20, 40 model repositories that day plus the Space reyaelora7976/brandkit-site) and introvoyz041 (registered 2023 with earlier legitimate ML content, 5 campaign repositories added on 2026-12-20), through a shared webhook[.]site collector, model cards with the same SHA-256 published 164 seconds apart, and marker strings. The repositories read as a test suite against the backend that ingests uploaded models and LoRAs: pickle payloads that report environment variables and probe cloud metadata (169.254.169.254, 169.254.170.2, metadata.google.internal) and local services (ports 3000, 6379, 8500, 9090, 4646, 8188), malformed SafeTensors files, SSRF probes through wildcard-DNS aliases (169.254.169.254.sslip[.]io, 0affff01.sslip[.]io), SQL-like, template and CRLF injection in metadata, and a repository whose .safetensors files alternated between tensors and pickle in its Git LFS history (a check-then-use swap test). JFrog says several indicators point to fal.ai as the intended target but cannot confirm a compromise, the operator's identity or whether one person controls both accounts. Treated as a probing campaign, not an intrusion. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12"
+    ],
+    "regions": [
+      "GLOBAL"
+    ]
   }
 ]

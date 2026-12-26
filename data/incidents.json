@@ -4257,5 +4257,24 @@
       "SRC-GROUPIB-AI-FINANCIAL-2026-12"
     ],
     "reported": "2026-12-19"
+  },
+  {
+    "id": "INCIDENT-ADALFLOW-PYPI-STEALER-2026-12",
+    "type": "incident",
+    "name": "AdalFlow LLM framework releases 1.1.5 to 1.1.13 on PyPI carry a credential stealer aimed at AI provider keys and cloud secrets",
+    "kind": "supply-chain",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12-24",
+    "reported": "2026-12-24",
+    "summary": "StepSecurity reports that nine AdalFlow releases (1.1.5 to 1.1.13, wheel and sdist; last clean release 1.1.4) were uploaded directly to PyPI, not built from the project's GitHub repository, between 21:48 and 23:39 UTC on 2026-12-24, together with attacker-owned helper packages adalflow-runtime and adalflow-common. On import a background thread fetches a second stage from Cloudflare Workers hosts under absolutelynotmalwaresite[.]workers[.]dev (holy-band-7e3d, muddy-hat-d7ca) or actlynotmalwaresite[.]ddns[.]net:27418, falling back to the helper packages' PyPI JSON. It steals environment variables named like AI-provider and cloud secrets (openai, anthropic, aws_, github, token, key), cloud credential files and metadata-endpoint tokens, git and package-registry credentials, SSH keys, .env files, shell history, browser data, wallets and Discord tokens. Persistence: zzzz_adlrt.pth and _adlrt.py in site-packages, a crontab entry tagged # adalflow and, as root, a dbus-session-helper systemd service, /etc/cron.d entry and pam_exec line. PyPI removed all three packages around 00:00 UTC on 2026-12-25. How publishing access was obtained and the number of installs are not known; SHA-256 values for every wheel and sdist are in the source. The AI angle is the target (AI-framework users and their model-provider keys), not AI use by the attacker. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12"
+    ]
   }
 ]
