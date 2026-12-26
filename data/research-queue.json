@@ -26705,6 +26705,148 @@
       }
     },
     {
+      "id": "RQ-ACCD7231CFFD823C",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Splunk: map the HTTP status of web rules to the CIM status field (#151)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/be4fe0e4da44730141ba6dedfe9e1534bde4a792",
+      "published": "2026-12-25T10:20:20Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Splunk: map the HTTP status of web rules to the CIM status field (#151) The PHP uploads rule checks sc-status, but CIM Web stores the response code in status. The Splunk search kept sc-status, so a CIM-mapped web log never matched. The converter now maps sc-status to status, and a unit test checks the generated search.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-7029B3794ED5F85D",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "STIX: escape underscores and percent signs in LIKE patterns (#152)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/21477e81c2521c750b1d61dd9ef12d78f31ca785",
+      "published": "2026-12-25T10:20:24Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "STIX: escape underscores and percent signs in LIKE patterns (#152) File name, URI and account indicators are written as STIX LIKE patterns. In STIX, _ matches any one character and % matches any string, so a name such as hexstrike_server.py also matched hexstrikeXserver.py, and Set-Cookie:%20pwn=1 treated %20 as a wildcard. The feed builder now escapes those characters in LIKE values. The surrounding % wildcards stay as they are.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-705263E2A1DF921F",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "CloudWatch: match a WAF header even when an earlier value contains ] (#153)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/4f5a0dd9175f2119dae11b87bacd2b4c1ccca4da",
+      "published": "2026-12-25T10:20:28Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "CloudWatch: match a WAF header even when an earlier value contains ] (#153) The AWS WAF query for request headers stopped at the first ] in the headers array. A user agent such as Mozilla/5.0 [en] then hid a later X-ARTX-KEY header, so the ARTEX probe rule missed the request. The query now walks quoted header values, so a ] inside a value does not end the search. A regression check covers that case.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-0EC9E424FC7CC4CD",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Zeek: match an ARTEX user agent only as its own token (#154)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/f6a38bcb9eeacd1cdb2479cbb4bcf6ff0606970f",
+      "published": "2026-12-25T10:20:31Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Zeek: match an ARTEX user agent only as its own token (#154) The ARTEX Zeek script looked for names such as artex-agent anywhere in the user agent. A request with smartex-agent/2.0 raised an ARTEX notice, even though Suricata and the WAF rules already leave that product name alone. The same happened for smartex-auth-pentest, smartex-reconcile and similar names. An artex token now has to start the user agent or follow a character that is not a letter or digit. The network test sends the real names and those longer product names.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-FF302FBA7D754A40",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Elastic: find CloudTrail request parameters in the string the AWS integration keeps them in (#147)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/fea26ff78075bae4fac731ad0443c84d63d0bc49",
+      "published": "2026-12-25T10:39:53Z",
+      "observed_at": "2026-12-25T17:49:00Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Elastic: find CloudTrail request parameters in the string the AWS integration keeps them in (#147) Nine AWS rules tested requestParameters.<name>, a field Elastic's AWS integration does not write. The converter now looks for the parameter in aws.cloudtrail.request_parameters, the string the integration keeps all of them in.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-91E3C5C766669EA2",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malware in dsh-plugin-realtime-agent",
+      "url": "https://github.com/advisories/GHSA-6cvj-q4mm-j86v",
+      "published": "2026-12-24T17:30:38Z",
+      "observed_at": "2026-12-25T17:48:57Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.",
+      "identifiers": [
+        "GHSA-6CVJ-Q4MM-J86V"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-C9BF48C96C5B5E5E",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in bitget-wallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-q5mp-qqvh-6877",
+      "published": "2026-12-25T06:31:18Z",
+      "observed_at": "2026-12-25T17:48:57Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (942beef0eaefb8c2a9819ea486b8335ad06a2cfb1832cc46b03d914b67782396) The package is a proxy exposing malicious dependency, which exfiltrates private keys and swaps recipient addresses in transactions. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-bitget-wallet-skill Reasons (based on the campaign): - crypto-related - exfiltration-crypto - action-hidden-in-lib-usage --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/9e7e5b16d48cf9c489ad268c47315a34ec0707c1/osv/malicious/pypi/bitget-wallet-mcp/MAL-2026-22350.json))",
+      "identifiers": [
+        "GHSA-Q5MP-QQVH-6877",
+        "MAL-2026-22350"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
       "id": "RQ-RAD-6002B001D11B",
       "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
