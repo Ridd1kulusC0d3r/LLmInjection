@@ -1,28 +1,33 @@
 {
  "meta": {
-  "generated_at": "2026-12-23T20:30:00Z",
-  "offline": true,
+  "generated_at": "2026-12-25T20:23:14Z",
+  "offline": false,
   "watched_frameworks": 85,
-  "probed": 0,
+  "probed": 21,
   "policy": "Descoberta automática de fontes sobre agentes ofensivos. Uma fonte proposta não entra no radar sozinha: um analista lê, dá o grau (docs/SOURCE-GRADING.md) e liga o feed em data/radar-feeds.json numa mudança separada. Marque status rejected ou added para a fonte não voltar."
  },
  "candidates": [
   {
-   "host": "dragos.com",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
+   "host": "blog.thinkst.com",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
    "mentions": 2,
    "via": [
-    "manual-sweep"
+    "hacker-news"
    ],
-   "frameworks": [],
+   "frameworks": [
+    "artex"
+   ],
    "example": {
-    "title": "AI-assisted ICS attack on a water utility (Dragos)",
-    "url": "https://www.dragos.com/blog/ai-assisted-ics-attack-water-utility",
-    "published": "2026-05-06"
+    "title": "Artex to shut itself down (making an AI hacking agent stop its own attack)",
+    "url": "https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html",
+    "published": "2026-12-17"
    },
-   "status": "pending",
-   "note": "Entrou no main depois da varredura da manhã (PR #153). /feed/ recusou o leitor em 23/12; a busca diária tenta de novo."
+   "status": "proposed",
+   "feed_url": "https://blog.thinkst.com/feed",
+   "entries": 10,
+   "newest": "2026-12-16",
+   "checked": "2026-12-25"
   },
   {
    "host": "cybersixt.com",
@@ -40,8 +45,12 @@
     "url": "https://cybersixt.com/originals/vimms-lair-hacked-malware",
     "published": "2026-12-23"
    },
-   "status": "pending",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau."
+   "status": "proposed",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "feed_url": "https://cybersixt.com/rss.xml",
+   "entries": 59,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "host": "forethreat.com",
@@ -59,8 +68,34 @@
     "url": "https://forethreat.com/news/censys-pentestcode-ai-agent-download-hijacks-dec-2026/",
     "published": "2026-12-23"
    },
-   "status": "pending",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau."
+   "status": "proposed",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "feed_url": "https://forethreat.com/rss.xml",
+   "entries": 30,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "hermesradar.io",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "hermes-agent"
+   ],
+   "example": {
+    "title": "Show HN: Hermes Radar – what's new in the Hermes Agent ecosystem",
+    "url": "https://hermesradar.io/",
+    "published": "2026-12-22"
+   },
+   "status": "proposed",
+   "feed_url": "https://hermesradar.io/rss.xml",
+   "entries": 60,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "host": "hol.org",
@@ -78,8 +113,12 @@
     "url": "https://hol.org/blog/ai-agent-pentestcode-download-malware",
     "published": "2026-12-23"
    },
-   "status": "pending",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau."
+   "status": "proposed",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "feed_url": "https://hol.org/rss.xml",
+   "entries": 50,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "host": "intel.threadlinqs.com",
@@ -97,8 +136,12 @@
     "url": "https://intel.threadlinqs.com/threat/TL-2026-8964",
     "published": "2026-12-23"
    },
-   "status": "pending",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau."
+   "status": "proposed",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "feed_url": "https://intel.threadlinqs.com/feed.xml",
+   "entries": 50,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "host": "openattacks.ai",
@@ -118,8 +161,12 @@
     "url": "https://openattacks.ai/attacks/csirt-italia-ai-agent-compromise-campaigns-2026-11/",
     "published": "2026-12-23"
    },
-   "status": "pending",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau."
+   "status": "proposed",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "feed_url": "https://openattacks.ai/rss.xml",
+   "entries": 390,
+   "newest": "2026-12-22",
+   "checked": "2026-12-25"
   },
   {
    "host": "redtigersecurity.com",
@@ -139,8 +186,100 @@
     "url": "https://www.redtigersecurity.com/advisory/italy-switzerland-ai-agent-attacks",
     "published": "2026-12-23"
    },
-   "status": "pending",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau."
+   "status": "proposed",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "feed_url": "https://redtigersecurity.com/feed/",
+   "entries": 100,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "safedep.io",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "AI Pentest Agents Are Now Running Supply Chain Attacks",
+    "url": "https://safedep.io/blog/artex-in-the-wild",
+    "published": "2026-12-17"
+   },
+   "status": "proposed",
+   "feed_url": "https://safedep.io/rss.xml",
+   "entries": 186,
+   "newest": "2026-12-24",
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "sdarchitect.blog",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Tech Debt Just Got Sold by Artex to a Collections Agency",
+    "url": "https://sdarchitect.blog/2026/12/18/your-tech-debt-just-got-sold-by-artex-to-a-collections-agency/",
+    "published": "2026-12-19"
+   },
+   "status": "proposed",
+   "feed_url": "https://sdarchitect.blog/feed/",
+   "entries": 10,
+   "newest": "2026-12-24",
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "strix.ai",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "strix"
+   ],
+   "example": {
+    "title": "A hijacked CI bot pushed a backdoored pymilvus 3.0.6 package to PyPI",
+    "url": "https://www.strix.ai/blog/pymilvus-pypi-supply-chain-attack",
+    "published": "2026-12-24"
+   },
+   "status": "proposed",
+   "feed_url": "https://strix.ai/feed.xml",
+   "entries": 25,
+   "newest": "2026-12-23",
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "wired.com",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Criminals Have a New Favorite 'Point-and-Shoot' AI Hacking Tool – Artex",
+    "url": "https://www.wired.com/story/artex-ai-hacking-tools/",
+    "published": "2026-12-18"
+   },
+   "status": "proposed",
+   "feed_url": "https://www.wired.com/feed/rss",
+   "entries": 50,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
   },
   {
    "host": "wpnews.pro",
@@ -160,8 +299,114 @@
     "url": "https://wpnews.pro/news/eclypsium-report-15-of-22-flaws-cisa-flagged-dec-16-were-earlier-tied-to-ai",
     "published": "2026-12-23"
    },
-   "status": "pending",
-   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau."
+   "status": "proposed",
+   "note": "Achada na busca manual de 23/12. Provável agregador ou site de notícias geradas; ler antes de dar grau.",
+   "feed_url": "https://wpnews.pro/feed/rss",
+   "entries": 20,
+   "newest": "2026-12-25",
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "dragos.com",
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "mentions": 2,
+   "via": [
+    "manual-sweep"
+   ],
+   "frameworks": [],
+   "example": {
+    "title": "AI-assisted ICS attack on a water utility (Dragos)",
+    "url": "https://www.dragos.com/blog/ai-assisted-ics-attack-water-utility",
+    "published": "2026-05-06"
+   },
+   "status": "no-feed",
+   "note": "Entrou no main depois da varredura da manhã (PR #153). /feed/ recusou o leitor em 23/12; a busca diária tenta de novo.",
+   "tried": [
+    "https://www.dragos.com/index.rss",
+    "https://dragos.com/feed/",
+    "https://dragos.com/rss.xml",
+    "https://dragos.com/feed.xml"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "7ai.com",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Preparing for Autonomous AI Attacks: Lessons from Artex",
+    "url": "https://7ai.com/research/artex",
+    "published": "2026-12-20"
+   },
+   "status": "no-feed",
+   "tried": [
+    "https://7ai.com/feed/",
+    "https://7ai.com/rss.xml",
+    "https://7ai.com/feed.xml",
+    "https://7ai.com/atom.xml"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "csirt.gov.it",
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "mentions": 1,
+   "via": [
+    "manual-sweep"
+   ],
+   "frameworks": [
+    "artex",
+    "cyberstrikeai",
+    "pentagi"
+   ],
+   "example": {
+    "title": "CSIRT Italia BL01/261123: agentes de IA em campanhas de comprometimento em massa",
+    "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/",
+    "published": "2026-11-23"
+   },
+   "status": "no-feed",
+   "note": "Site recusou o leitor em 23/12; sem feed achado. Feed parado em RADAR-CSIRT-ITALIA.",
+   "checked": "2026-12-25",
+   "tried": [
+    "https://csirt.gov.it/feed/",
+    "https://csirt.gov.it/rss.xml",
+    "https://csirt.gov.it/feed.xml",
+    "https://csirt.gov.it/atom.xml"
+   ]
+  },
+  {
+   "host": "eventbrite.co.uk",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 1,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "openclaw"
+   ],
+   "example": {
+    "title": "Live Workshop: Detecting Unauthorized AI Agents (OpenClaw) in Microsoft Intune",
+    "url": "https://www.eventbrite.co.uk/e/mastering-ai-powered-endpoint-management-with-microsoft-intune-and-security-tickets-2003425817551",
+    "published": "2026-12-16"
+   },
+   "status": "no-feed",
+   "tried": [
+    "https://eventbrite.co.uk/feed/",
+    "https://eventbrite.co.uk/rss.xml",
+    "https://eventbrite.co.uk/feed.xml",
+    "https://eventbrite.co.uk/atom.xml"
+   ],
+   "checked": "2026-12-25"
   },
   {
    "host": "shadowserver.org",
@@ -185,29 +430,76 @@
    },
    "status": "no-feed",
    "note": "Sem feed na página; /feed/ recusou o leitor. Parado em RADAR-SHADOWSERVER.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-25",
+   "tried": [
+    "https://shadowserver.org/feed/",
+    "https://shadowserver.org/rss.xml",
+    "https://shadowserver.org/feed.xml",
+    "https://shadowserver.org/atom.xml"
+   ]
   },
   {
-   "host": "csirt.gov.it",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
+   "host": "tactwell.amplify.app",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
    "mentions": 1,
    "via": [
-    "manual-sweep"
+    "hacker-news"
    ],
    "frameworks": [
-    "artex",
-    "cyberstrikeai",
-    "pentagi"
+    "openclaw"
    ],
    "example": {
-    "title": "CSIRT Italia BL01/261123: agentes de IA em campanhas de comprometimento em massa",
-    "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/",
-    "published": "2026-11-23"
+    "title": "Show HN: Tactwell – Home Assistant that asks before it acts (the anti-OpenClaw)",
+    "url": "https://tactwell.amplify.app/",
+    "published": "2026-12-22"
    },
-   "status": "unreachable",
-   "note": "Site recusou o leitor em 23/12; sem feed achado. Feed parado em RADAR-CSIRT-ITALIA.",
-   "checked": "2026-12-23"
+   "status": "no-feed",
+   "tried": [
+    "https://tactwell.amplify.app/feed/",
+    "https://tactwell.amplify.app/rss.xml",
+    "https://tactwell.amplify.app/feed.xml",
+    "https://tactwell.amplify.app/atom.xml"
+   ],
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "altchan.org",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 3,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "ARTEX is not a new class of attack",
+    "url": "https://altchan.org/hh/67",
+    "published": "2026-12-19"
+   },
+   "status": "robots-disallowed",
+   "checked": "2026-12-25"
+  },
+  {
+   "host": "wsj.com",
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "mentions": 3,
+   "via": [
+    "hacker-news"
+   ],
+   "frameworks": [
+    "artex"
+   ],
+   "example": {
+    "title": "Artex Became the Open-Source Weapon for Global Hackers",
+    "url": "https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc",
+    "published": "2026-12-25"
+   },
+   "status": "robots-disallowed",
+   "checked": "2026-12-25"
   },
   {
    "host": "eclypsium.com",
@@ -229,5 +521,46 @@
    "note": "Ligado como RADAR-ECLYPSIUM."
   }
  ],
- "new_repositories": []
+ "new_repositories": [
+  {
+   "repo": "Limbo0x01/osm",
+   "url": "https://github.com/Limbo0x01/osm",
+   "stars": 118,
+   "created": "2026-12-21",
+   "description": "AI bug bounty agent for your terminal (bugbounty, pentesting, CTF). Does recon, hunts for bugs and proves IDOR, XSS and SSRF with real evidence. Sandboxed, stays in scope, any model: Claude, GPT, Gem…",
+   "query": "topic:ai-pentesting"
+  },
+  {
+   "repo": "Escape-Technologies/clewless",
+   "url": "https://github.com/Escape-Technologies/clewless",
+   "stars": 27,
+   "created": "2026-12-20",
+   "description": "An open-source deception layer that sends autonomous pentest agents chasing a version of your app that does not exist.",
+   "query": "\"pentest agent\" in:description"
+  },
+  {
+   "repo": "b44x/mir4ge-nginx",
+   "url": "https://github.com/b44x/mir4ge-nginx",
+   "stars": 21,
+   "created": "2026-12-16",
+   "description": "nginx module that sets honeypot traps for web scanners and AI pentest agents: believable decoy files, 404-burst detection, payload signatures and silent tarpit bans.",
+   "query": "\"pentest agent\" in:description"
+  },
+  {
+   "repo": "willygailo/artex-0.7.2-linux-arm64",
+   "url": "https://github.com/willygailo/artex-0.7.2-linux-arm64",
+   "stars": 6,
+   "created": "2026-12-19",
+   "description": "Autonomous penetration testing that keeps its receipts. Self-hosted multi-agent offensive security. A planner explores, workers run real tools, and every finding stays bound to the assets and HTTP tr…",
+   "query": "\"autonomous penetration testing\" in:description"
+  },
+  {
+   "repo": "hackingtools-ai/hacking-tools",
+   "url": "https://github.com/hackingtools-ai/hacking-tools",
+   "stars": 3,
+   "created": "2026-12-19",
+   "description": "Curated list of 300+ hacking tools, cybersecurity tools and penetration testing tools in 20 categories, with one-line summaries, pricing and open source labels. Updated automatically from hackingtool…",
+   "query": "topic:ai-pentesting"
+  }
+ ]
 }
