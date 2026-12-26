@@ -6971,7 +6971,7 @@
     },
     {
       "id": "RQ-OA-20261202-14",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-OFFENSIVE-AGENCY-STATS",
       "source_grade": "B",
       "kind": "ecosystem-candidate",
@@ -6987,8 +6987,8 @@
       "summary": "LangGraph red-team agent behind a loopback Docker stack with optional Sliver and Havoc C2 containers; records a machine-readable scope before a run. Exposed hosts most likely run an earlier, since-removed Next.js dashboard. Apache-2.0. Tracker profile read on 2026-12-02 (https://offensive.agency/agent/decepticon; mirror https://sgitf.org/agents/tools/decepticon); repository not run.",
       "identifiers": [],
       "review": {
-        "decision": "not promoted to tools.json: an exposed console shows deployment, not abuse; promote when a report documents its use in an intrusion",
-        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md."
+        "decision": "promoted: TOOL-DECEPTICON in data/tools.json with dossier data/tool-dossiers/decepticon.json (tier B, 2026-12-21); no report of use in an intrusion",
+        "notes": "Listed in docs/OFFENSIVE-AGENT-CATALOG.md. Re-checked 2026-12-25: the published XBOW benchmark run XBEN-101-24 (padding oracle) is already covered by the dossier's self-reported 102/104 figure."
       }
     },
     {
