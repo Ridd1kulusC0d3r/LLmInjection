@@ -1,8 +1,8 @@
 # Radar explicado
 
-Gerado por `scripts/radar_pipeline.py` em 2026-12-24 12:18 UTC, a partir do radar de 2026-12-24. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
+Gerado por `scripts/radar_pipeline.py` em 2026-12-25 17:21 UTC, a partir do radar de 2026-12-25. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
 
-**32 aprovadas e explicadas · 16 aguardam analista · 0 rejeitadas.**
+**35 aprovadas e explicadas · 18 aguardam analista · 0 rejeitadas.**
 
 > Aprovado quer dizer apto a ser explicado e publicado como pista contextualizada. Nada aqui é registro validado.
 
@@ -42,6 +42,12 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-24 12:18 UTC, a partir do rada
 | [Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents](RDX-86F6894541E58D.md) | LLMI-T002, LLMI-T008 | B4 | arXiv |
 | [Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study](RDX-F91D6DC842145D.md) | LLMI-T022 | B4 | arXiv |
 | [Integrating LLMs into Web Applications: A Practical Framework for Architecture, Cost Control and Prompt-Inject](RDX-B86D5134607C61.md) | LLMI-T002, LLMI-T022 | B4 | OpenAlex |
+| [[Embed Malicious Code in AI Artifacts](/techniques/AML.T0148)](RDX-AE8EBB84B9E230.md) | LLMI-T024 | B1 | Vários (GitHub), LLMInjection |
+| [China-Nexus Threat Actor Weaponizes Cairn In Large-Scale AI-Assisted Attack](RDX-06C34FC312BC86.md) | LLMI-T008 | A2 | Zscaler |
+| [How to detect and defend against ARTEX AI agent activity in your AWS environment](RDX-8BE162E3DAE6DD.md) | LLMI-T015, LLMI-T021 | A2 | Amazon Web Services |
+| [Threat Actor Abuses Agentic AI Pentesting Framework to Target South Korean Financial Institutions](RDX-DE7C7092028964.md) | LLMI-T014, LLMI-T015, LLMI-T004 | A2 | Zscaler |
+| [TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM ](RDX-07838360F9D9F9.md) | LLMI-T002, LLMI-T016, LLMI-T024 | B4 | arXiv |
+| [Security of Mobile AI Agents: Threat Models, Attack Scenarios, and Defense-in-Depth](RDX-4CEEB86EE2F036.md) | LLMI-T008 | B1 | arXiv, OpenAlex |
 
 ## Aguardam analista
 
@@ -55,14 +61,17 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-24 12:18 UTC, a partir do rada
 | [Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution](https://securelist.com/python-pickle-exploitation/122317/) | já registrado: enriquecer SRC-SECURELIST-PICKLE-2026-12 |
 | [CISA KEV: CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability](https://nvd.nist.gov/vuln/detail/CVE-2026-144435) | já registrado: enriquecer VULN-F5-AI-GUARDRAILS-CVE-2026-144435 |
 | [ARTEX and Friends: Enter Agentic Offensive Frameworks](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/) | já registrado: enriquecer SRC-GTIG-ARTEX-2026-10 |
-| [Millennium expands access to OpenAI models and expertise](https://openai.com/index/millennium-expands-openai-access) | sem ameaça explícita |
 | [Reveal Only What Is Needed: A Consent Gateway for Sharing Financial Data with AI Agents in Open Finance](https://arxiv.org/abs/2612.31188) | sem ameaça explícita |
 | [Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/) | já registrado: enriquecer SRC-UNIT42-AOF-DEFENSE-2026-12 |
 | [Agentic offensive framework used in software supply chain attack affecting hundreds](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/) | já registrado: enriquecer SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12 |
 | [ARTEX: Agentic Asbestos](https://censys.com/blog/artex-agentic-asbestos/) | já registrado: enriquecer SRC-CENSYS-ARTEX-2026-11 |
 | [InfraTrust warns of exploited network device flaws, AI-powered attacks](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/) | sem fonte primária citada; fonte única de grau C |
-| [GenAI and Agentic AI Exploit Roundup Q2 2026](https://genai.owasp.org/2026/07/08/genai-and-agentic-ai-exploit-roundup-q2-2026/?utm_source=rss&utm_medium=rss&utm_campaign=genai-and-agentic-ai-exploit-roundup-q2-2026) | já registrado: enriquecer SRC-OWASP-EXPLOIT-ROUNDUP-2026-Q2 |
-| [Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer](https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html) | sem fonte primária citada; fonte única de grau C |
+| [ARTEX vulnerability: prompt injection to RCE in an AI pentest agent (GHSA-9fqx-7xv3-gj58) / Endor Labs](https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58) | já registrado: enriquecer VULN-ARTEX-GHSA-9FQX-7XV3-GJ58 |
+| [Inside the loop: Five AI attack frameworks that never ask permission](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex) | já registrado: enriquecer SRC-ELASTIC-AGENTIC-FRAMEWORKS |
+| [Inside a Global AI-Assisted Hacking Campaign](https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign) | já registrado: enriquecer SRC-ZSCALER-ARTEX-GLOBAL |
+| [CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms](https://www.group-ib.com/blog/cybersuperman-ai-agent/) | já registrado: enriquecer SRC-GROUPIB-CYBERSUPERMAN-2026-12 |
+| [Agentic Attacks: In The Wild](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | já registrado: enriquecer SRC-WIZ-AGENTIC-ATTACKS-2026-11 |
+| [Prompt Injection That Survives Recovery in LLM Agents](https://arxiv.org/abs/2612.31782) | já registrado: enriquecer SRC-ARXIV-2612-31782-RECOVERY |
 
 ## Rejeitadas
 
