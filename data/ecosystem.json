@@ -4429,5 +4429,75 @@
       "last_commit": "2025-01-17"
     },
     "agentic_offensive": true
+  },
+  {
+    "id": "ECO-171",
+    "type": "ecosystem",
+    "name": "ArikExploit-AI",
+    "owner": "Bushido-Arik",
+    "url": "https://github.com/Bushido-Arik/arikexploit-ai",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Self-hosted AI security testing platform (MIT) with a 17-agent swarm (supervisor, planner, pentest, recon, DAST, SAST/SBOM, cloud/infra, auth/BOLA, post-quantum audit, retester, teacher, reporting) on a pgvector attack-pattern knowledge base, an isolated tool-runner container for nmap, sqlmap, nuclei and similar CLI tools, voice control and 25+ local or cloud model providers. Dual-use signals stated in the README: a teacher agent that keeps learning attack techniques around the clock with no active mission, payload variants with WAF-bypass corrections, an optional red-team mode, and an automatic fallback to a local model whenever an external provider refuses or times out. Repository created 2026-12-23 (50 commits by 2026-12-24); no evidence of malicious use and no exposed instances in the tracker.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-25 from README and LICENSE (git clone --depth 50); lead from a user-shared post, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-25",
+    "verification": {
+      "method": "git clone --depth 50; README and LICENSE read with python3 -I",
+      "checked": "2026-12-25",
+      "reachable": true,
+      "license": "MIT",
+      "last_commit": "2026-12-23"
+    },
+    "agentic_offensive": true
+  },
+  {
+    "id": "ECO-172",
+    "type": "ecosystem",
+    "name": "CVE MCP Server",
+    "owner": "mukul975",
+    "url": "https://github.com/mukul975/cve-mcp-server",
+    "section": "defence",
+    "evidence_class": "defence-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Read-only MCP server (Python, FastMCP) that gives an AI agent 28 vulnerability and threat-intelligence lookups (NVD, EPSS, CISA KEV, OSV.dev, GitHub advisories, MITRE ATT&CK, Shodan, VirusTotal, AbuseIPDB, GreyNoise and others) plus a one-call triage_cve orchestrator that computes a composite risk score with a hard override when a CVE is in CISA KEV. Free sources work without keys; optional keys stay in local environment variables, and lookup tools reject private, loopback and link-local addresses after DNS resolution. Not purely passive: URLScan submissions are writes. The README badge says MIT but the LICENSE file is Apache-2.0. Useful as a triage aid; its risk scores and patch advice need independent verification.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-25 from README, LICENSE and src (git clone --depth 50; 28 @mcp.tool functions counted); lead from a user-shared post, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-25",
+    "verification": {
+      "method": "git clone --depth 50; README, LICENSE and source read with python3 -I",
+      "checked": "2026-12-25",
+      "reachable": true,
+      "license": "Apache-2.0",
+      "last_commit": "2026-06-22"
+    }
+  },
+  {
+    "id": "ECO-173",
+    "type": "ecosystem",
+    "name": "REA (Reverse Engineer Anything)",
+    "owner": "morluto",
+    "url": "https://github.com/morluto/rea",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "MCP server and CLI (MIT, npm rea-agents 7.1.0, also listed on skills.sh) that lets a coding agent reverse-engineer local software: native binaries through Hopper, Ghidra, IDA or Kuna, Android APKs through adb and apktool, Electron, .NET and EVM targets, runtime instrumentation with Frida and traffic capture with mitmproxy, returning evidence such as functions, module relationships and network requests. Dual-use: the same capability that serves malware analysis and interoperability also shortens agent-driven analysis of protections; the project's disclaimer refuses help with DRM, anti-cheat or license-check circumvention, cheats and AI-provider policy evasion. No evidence of malicious use.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-25 from README, DISCLAIMER, LICENSE and package.json (git clone --depth 50); lead from a user-shared video description, not cited; nothing executed; archive flag not visible to git",
+    "added": "2026-12-25",
+    "verification": {
+      "method": "git clone --depth 50; README, DISCLAIMER, LICENSE and package.json read with python3 -I",
+      "checked": "2026-12-25",
+      "reachable": true,
+      "license": "MIT",
+      "last_commit": "2026-12-25"
+    }
   }
 ]

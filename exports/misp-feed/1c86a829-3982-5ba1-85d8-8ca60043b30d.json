@@ -2,12 +2,12 @@
  "Event": {
   "uuid": "1c86a829-3982-5ba1-85d8-8ca60043b30d",
   "info": "LLMInjection: vulnerabilities in AI software, exploited by AI agents or discovered by AI",
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "analysis": "2",
   "threat_level_id": "3",
   "published": true,
-  "timestamp": "1797897600",
-  "publish_timestamp": "1797897600",
+  "timestamp": "1798070400",
+  "publish_timestamp": "1798070400",
   "Orgc": {
    "name": "LLMInjection",
    "uuid": "c20a3582-d31a-5cc5-8900-242674ada3d3"
@@ -3597,6 +3597,54 @@
     ]
    },
    {
+    "uuid": "fc2f3e48-c443-5065-a243-0f7b668147bd",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-159632",
+    "to_ids": false,
+    "comment": "fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses | @yawlabs/fetch-mcp (npm) | severity high | ai-software | VULN-FETCH-MCP-CVE-2026-159632 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790208000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5ea218f6-11a3-5492-b933-3bdc24bf50c8",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-5rr2-84x3-mw4g",
+    "to_ids": false,
+    "comment": "fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses | @yawlabs/fetch-mcp (npm) | severity high | ai-software | VULN-FETCH-MCP-CVE-2026-159632 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790208000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0f021fc1-be80-5078-9036-fa41ceba1fe0",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-g73w-v5cm-jjpf",
+    "to_ids": false,
+    "comment": "fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses | @yawlabs/fetch-mcp (npm) | severity high | ai-software | VULN-FETCH-MCP-CVE-2026-159632 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1790208000",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
     "uuid": "c064a2c7-548e-50fc-9dff-83eda9d50597",
     "type": "vulnerability",
     "category": "External analysis",
@@ -6509,6 +6557,182 @@
     ]
    },
    {
+    "uuid": "b7cb5838-de8c-51a9-abb8-d8801e26d49a",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-151891",
+    "to_ids": false,
+    "comment": "ARTEX LLM profiles accept internal base URLs, leaking stored API keys (SSRF) | github.com/baarai/artex (BaaRai fork) (Go) | severity medium | ai-software | VULN-ARTEX-CVE-2026-151891 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a95aac38-b378-5ee1-9a6d-514bb43b81fe",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-pm4x-324j-fwfj",
+    "to_ids": false,
+    "comment": "ARTEX LLM profiles accept internal base URLs, leaking stored API keys (SSRF) | github.com/baarai/artex (BaaRai fork) (Go) | severity medium | ai-software | VULN-ARTEX-CVE-2026-151891 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7d08010c-48da-5bac-b1e5-56c65f6518a2",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-151900",
+    "to_ids": false,
+    "comment": "ARTEX target gate resolves agent-written host names before scope checks, enabling DNS exfiltration | github.com/baarai/artex (BaaRai fork) (Go) | severity high | ai-software | VULN-ARTEX-CVE-2026-151900 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ea9624c4-3033-532d-add7-e6f8fcd7eef7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-xwfw-pfg9-9rrw",
+    "to_ids": false,
+    "comment": "ARTEX target gate resolves agent-written host names before scope checks, enabling DNS exfiltration | github.com/baarai/artex (BaaRai fork) (Go) | severity high | ai-software | VULN-ARTEX-CVE-2026-151900 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4e6d7779-8782-5dbf-a310-016b7250986f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-151907",
+    "to_ids": false,
+    "comment": "ARTEX dashboard renders attacker-supplied Markdown images, leaking operator session data | github.com/baarai/artex (BaaRai fork) (Go) | severity high | ai-software | VULN-ARTEX-CVE-2026-151907 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f965d943-4457-5115-af25-54cfeb1f42e1",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-p3h6-j5w2-883w",
+    "to_ids": false,
+    "comment": "ARTEX dashboard renders attacker-supplied Markdown images, leaking operator session data | github.com/baarai/artex (BaaRai fork) (Go) | severity high | ai-software | VULN-ARTEX-CVE-2026-151907 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ff648b9b-46b9-5f9d-8a30-4125531fdaf7",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-151925",
+    "to_ids": false,
+    "comment": "ARTEX planner agent can widen its own task scope to another client's assets | github.com/baarai/artex (BaaRai fork) (Go) | severity critical | ai-software | VULN-ARTEX-CVE-2026-151925 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f48c8fa7-be83-5649-a45f-c55df63f5b53",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-53wc-rf5h-fgpx",
+    "to_ids": false,
+    "comment": "ARTEX planner agent can widen its own task scope to another client's assets | github.com/baarai/artex (BaaRai fork) (Go) | severity critical | ai-software | VULN-ARTEX-CVE-2026-151925 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "e2e902b5-6214-5666-9213-a8a25bbe5b3f",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-151927",
+    "to_ids": false,
+    "comment": "ARTEX runs the agent command executor as root in the server's namespace, exposing server secrets | github.com/baarai/artex (BaaRai fork) (Go) | severity high | ai-software | VULN-ARTEX-CVE-2026-151927 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "0a0c0651-f29d-59ab-a301-2d98a81c6297",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-prm8-vw2v-wjwh",
+    "to_ids": false,
+    "comment": "ARTEX runs the agent command executor as root in the server's namespace, exposing server secrets | github.com/baarai/artex (BaaRai fork) (Go) | severity high | ai-software | VULN-ARTEX-CVE-2026-151927 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "a883ae02-cb5c-53f9-930a-72e28b6c2a9b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-128883",
+    "to_ids": false,
+    "comment": "IBM ContextForge MCP Gateway: a team-scoped API token reads and changes other teams | IBM ContextForge MCP Gateway (IBM/mcp-context-forge) (other) | severity high | ai-software | VULN-CONTEXTFORGE-CVE-2026-128883 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1797206400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
     "uuid": "0e8b7b62-018c-51fc-b859-0bc5a62277cc",
     "type": "vulnerability",
     "category": "External analysis",
@@ -7029,6 +7253,86 @@
     "comment": "Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent auth file stealer) | pymilvus (PyPI) | severity malware | ai-software | VULN-PYMILVUS-MALWARE-2026-12 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
     "disable_correlation": false,
     "timestamp": "1797897600",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f625c8dd-8a11-5c5a-bb89-f57829489813",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-159135",
+    "to_ids": false,
+    "comment": "one-mcp: non-admin users read stored MCP service credentials | one-mcp (burugo/one-mcp) (Go) | severity high | ai-software | VULN-ONE-MCP-CVE-2026-159135 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1798070400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f08f43dd-bad6-554c-9a67-285cc948020b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-v45f-f96r-pmq4",
+    "to_ids": false,
+    "comment": "one-mcp: non-admin users read stored MCP service credentials | one-mcp (burugo/one-mcp) (Go) | severity high | ai-software | VULN-ONE-MCP-CVE-2026-159135 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1798070400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "57d3f68e-d62f-5a1c-90eb-2c9da3a6f253",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-157949",
+    "to_ids": false,
+    "comment": "Quarkus MCP server: another client can forge the answer to a sampling or elicitation request | quarkus-mcp-server-core (Maven) | severity medium | ai-software | VULN-QUARKUS-MCP-CVE-2026-157949 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1798070400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b70b87b0-ed2a-54a6-b920-88b2b196257b",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "CVE-2026-157950",
+    "to_ids": false,
+    "comment": "Quarkus MCP extension: predictable notification stream IDs let one user hijack another's stream | Quarkus MCP server extension (Maven) | severity high | ai-software | VULN-QUARKUS-MCP-CVE-2026-157950 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1798070400",
+    "Tag": [
+     {
+      "name": "llminjection:ai-relation=\"ai-software\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ed8a5c3d-ad22-55dc-bada-2af192a2e389",
+    "type": "vulnerability",
+    "category": "External analysis",
+    "value": "GHSA-fx5w-wpqg-ghcj",
+    "to_ids": false,
+    "comment": "Quarkus MCP extension: predictable notification stream IDs let one user hijack another's stream | Quarkus MCP server extension (Maven) | severity high | ai-software | VULN-QUARKUS-MCP-CVE-2026-157950 | https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/data/vulnerabilities.json",
+    "disable_correlation": false,
+    "timestamp": "1798070400",
     "Tag": [
      {
       "name": "llminjection:ai-relation=\"ai-software\"",

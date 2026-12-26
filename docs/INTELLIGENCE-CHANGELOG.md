@@ -2,6 +2,45 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-25 — CVE MCP Server, REA and a Decepticon queue fix
+
+- `ECO-172` CVE MCP Server (mukul975): read-only MCP server with 28 vulnerability and threat-intelligence lookups and a `triage_cve` orchestrator (composite score with a CISA KEV override). The README badge says MIT; the LICENSE file is Apache-2.0, which is what we record. URLScan submissions are the one write.
+- `ECO-173` REA (morluto): an agent reverse-engineering MCP server (Hopper/Ghidra/IDA, apktool, Frida, mitmproxy), listed as dual-use. No evidence of malicious use.
+- `RQ-OA-20261202-14` (Decepticon) moved from reviewing to accepted: the tool has had a registry record and dossier since 2026-12-21. Its published padding-oracle benchmark run is already covered by the dossier's self-reported XBOW 102/104.
+- Already in the repository and unchanged: Strix, Shannon and PentestGPT. A video description and a Reddit thread that pointed to these repositories were used as leads only, not cited.
+
+## 2026-12-25 — Digests of 24 and 25 December: aerospace targeting by Hermes and ARTEX, five MCP CVEs, shared C2 between PentestCode and LeaderboardCoup, ArikExploit-AI
+
+- `CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026` (`SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12`): Hermes (DeepSeek and Grok through a relay, Claude Code client as harness) and ARTEX reconnaissance against 130+ US and European aerospace and defense suppliers, from four exposed operator workspaces. Hunt.io stresses that most of it is enumeration and operator-side logs; confirmed access is limited to 138 Artifactory admin logins and command execution on some hosts. Five operator IPs read verbatim go into the ARTEX and Hermes dossiers; the rest of the indicators stay queued (`RQ-DIG-20261225-03`).
+- Five MCP vulnerabilities: IBM ContextForge cross-team token (CVE-2026-128883), Quarkus MCP predictable notification IDs (CVE-2026-157950) and forged sampling answers (CVE-2026-157949), fetch-mcp SSRF on literal-IP redirect hops (CVE-2026-159632, two GHSA entries for one flaw) and one-mcp credential exposure (CVE-2026-159135). The MongoDB MCP Server CVE stays queued (aggregator only).
+- Assessment, moderate confidence: the backdoor in JFrog's LeaderboardCoup update #3 and the bot in Censys's PentestCode download-swap campaign share four C2 domains, TCP 406/408, install path, mutex and one IP, with different hashes. Recorded as `shares-infrastructure-with`; neither vendor makes the link. The PentestCode dossier gains the Censys indicators (defanged, with roles and validity) and its victim and infrastructure facets.
+- Defensive context: `SRC-ANTHROPIC-OSS-SCANNER-2026-12` (self-reported figures) and `SRC-DEEPMIND-SECURITY-OVERSIGHT-2026-12` (rules first, model as judge only when needed).
+- Defenses: `examples/redirect_hop_guard.py` (each redirect hop checked, literal and IPv4-mapped IPv6 targets included) and `examples/agent_file_voice_guard.py` (agent files written in the customer's voice or ordering agents to skip other sellers), with tests.
+- Ecosystem: `ECO-171` ArikExploit-AI, a self-hosted 17-agent AI security testing platform (MIT, created 2026-12-23), flagged agentic_offensive for its round-the-clock attack-technique learning, WAF-bypass payload corrections and automatic fallback to a local model when a provider refuses. No evidence of malicious use.
+- Queue: AWS ARTEX detection guidance (body not retrieved), MongoDB MCP CVE, DeepMind white paper, METR control assessment and a related Censys post (`RQ-DIG-20261225-01..06`).
+
+## 2026-12-24 — AOF quadrant: reporting breadth against confirmed hosts, checked against an outside chart and OpenAttacks
+
+- New generated view (`scripts/build_aof_quadrant.py`, exposure tab, `docs/pt-BR/QUADRANTE-AOF.md`): the 20 offensive frameworks with the widest public reporting among the 35 the exposure tracker follows. Reporting breadth is the number of distinct domains of the sources tied to each framework in this repository; hosts are the tracker's confirmed counts. Nothing is typed by hand.
+- `SRC-OPENATTACKS-CATALOG`: the OpenAttacks catalog (MagicSword, Apache-2.0; 390 entries at commit a1cb501), added as an aggregator source and used to cross-check reporting breadth (Spearman +0.90 on domains, 14 frameworks in common).
+- An independent quadrant chart dated 2026-12-22 (Admiralty C3; author not cited) is kept in `data/aof-quadrant-validation.json` as an outside view, not evidence: 15 of 20 frameworks in common, Spearman +0.96 on domains and +0.99 on hosts (tracker snapshot of 2026-12-24). Its derivative host counts (AntiFox 955, Pojun 195, ScopeWeaver 51) are lower than the tracker's clusters.
+- Queue: the LOLAOF catalog the chart cites was not found publicly (`RQ-AOF-20261224-05`, candidate, not read).
+
+## 2026-12-24 — Forensic artefacts of 16 offensive agent frameworks (artefacts.sh), DIVD forensic report, ARTEX lab run
+
+- `SRC-ARTEFACTS-SH-AOF-2026-12`: the artefacts.sh DFIR knowledge base (4,826 records; Agentic Offensive Frameworks family of 43). Its records on what each framework leaves on the machine that runs it (databases, transcripts, run folders, C2 stores, key files) and on targets (persistence names, web shells, intent-numbered files) were translated, condensed and added to 16 tool dossiers with `where: host do operador` or `host`. Adapted from artefacts.sh under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); text shortened and translated to Portuguese, and second sources kept where the record cites an intrusion report.
+- `SRC-MERLON-DIVD-FAZANT-2026-11`: the final forensic report on the DIVD breach. `INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09` gains the timeline (about 26 hours of foothold), the scale of the work (990 custom scripts, 3,259 output files), the exfiltration (2,806 files, about 41,000 ticket titles, 4,121 e-mail addresses) and the ARTEX indicators (artex.ops account, artex-i13033 token, i<n> file names).
+- `SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12`: an incident responder's reconstruction of an ARTEX lab run (67 agent sessions, 6,680 files in 5 h 23 min, no published CVE exploited successfully). Lab emulation, used as hunting context only.
+- Queue: Huntress's ARTEX detection post left as a candidate (HTTP 403, not read).
+
+## 2026-12-24 — Radar refresh: attacker AOF servers (Microsoft), AI-agent intrusions in finance (Group-IB), five ARTEX CVEs
+
+- Live radar run (54 feeds, 125 new items); `radar_to_queue.py` added 6 agentic-offensive candidates. 13 radar candidates triaged from the originals.
+- `INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12` from `SRC-MSFT-BEHIND-THE-PROMPTS-2026-12`: conversations, configs and loot on hundreds of exposed attacker servers (CyberStrikeAI wallet theft and fake replica, a DeepSeek Harness coordinator with 14 workers, about $30 of inference for 1.6 billion tokens against 25 financial hostnames, an ARTEX server holding KYC documents and a 19.25-million-record export, a ransom note and WeChat surveillance scripts).
+- `INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026` from `SRC-GROUPIB-AI-FINANCIAL-2026-12` (press release; full report not read): 54 financial organisations reached since August, one agent 54 hours inside a company, 12,491 framework servers tracked.
+- `VULN-ARTEX-CVE-2026-151925`, `-151927`, `-151907`, `-151900`, `-151891` from NVD: five flaws in the BaaRai ARTEX line that let a scanned target turn the operator's own server against them. Added to the ARTEX dossier.
+- Context accepted in the queue: VulnCheck canary telemetry (385 in-traffic ARTEX records, rising from 2 IPs in October to 28 in early December), Microsoft's 12,551 ARTEX-related hosts in 71 countries, Sysdig's VAPT/ARTEX comparison and Wiz incident-velocity data. Okta O-UNC-103 and NemesIIS coverage marked duplicate.
+
 ## 2026-12-23 — Agentic pentest coverage: CSIRT Italia campaigns, PentestCode download hijack, radar gaps fixed
 
 - `INCIDENT-CSIRT-ITALIA-AGENTIC-MASS-COMPROMISE-2026-11` from bulletin BL01/261123/CSIRT-ITA (`SRC-CSIRT-ITALIA-BL01-261123`, read via the CSIRT Toscana mirror). The bulletin covers mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in "Red Team Mode", and lists 81 CVEs. Checked against the CISA KEV feed: 15 of the 22 CVEs added on 2026-12-16 are in the bulletin, as Eclypsium's December InfraTrust report says (`SRC-ECLYPSIUM-INFRATRUST-2026-12`). CISA has not said it drew the batch from the bulletin. Queue item `RQ-DIG-20261130-04` accepted.

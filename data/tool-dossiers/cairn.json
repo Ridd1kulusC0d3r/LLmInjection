@@ -5,7 +5,7 @@
   "tool_id": "TOOL-CAIRN",
   "hub_id": "HUB-CAIRN",
   "diamond_id": "DM-TOOL-CAIRN",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-24",
   "tier": "A",
   "classification": "framework de pentest agêntico",
   "dual_use": true,
@@ -437,6 +437,28 @@
    "fp_risk": "médio",
    "source_ids": [
     "SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "~/.local/share/cairn/cairn.db ou <cairn>/datas/cairn/cairn.db (SQLite: projetos, fatos sobre o alvo, intents com o worker e horários de início e fim, dicas do operador)",
+   "where": "host do operador",
+   "use": "perícia",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CAIRN-REPO"
+   ]
+  },
+  {
+   "kind": "container",
+   "value": "contêineres cairn-dispatch-<projeto> ficam parados e não removidos no exemplo de configuração: o sistema de arquivos guarda ferramentas, downloads e sessões dos agentes; dispatch.yaml nomeia imagem e workers",
+   "where": "host do operador",
+   "use": "perícia",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CAIRN-REPO"
    ]
   }
  ],
@@ -972,6 +994,7 @@
   "SRC-RECORD-CISA-AOF-2026-12",
   "SRC-SILENTPUSH-CAIRN-CREDENTIAL-CAMPAIGN-2026-12",
   "SRC-UNIT42-CAIRN-CL-STA-1238-2026-11",
-  "SRC-WIZ-INTENT-IDS"
+  "SRC-WIZ-INTENT-IDS",
+  "SRC-ARTEFACTS-SH-AOF-2026-12"
  ]
 }

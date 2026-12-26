@@ -57,6 +57,18 @@ function expRows(slugs,B,raw,focus){
   return`<div class="table-wrap" tabindex="0"><table class="tbl xrows"><thead><tr><th scope="col">${esc(t("exp.agent"))}</th><th scope="col">${esc(t("exp.ev"))}</th><th scope="col">${esc(t("exp.active"))}</th><th scope="col">${esc(t("exp.d.7"))}</th><th scope="col">${esc(t("exp.trend"))}</th><th scope="col">${esc(t("exp.hunt.det"))}</th></tr></thead><tbody>${slugs.map(s=>{const a=B.agents[s],r=raw[s];
     return`<tr id="exp-${esc(s)}" class="${focus===s?"exp-focus":""}" tabindex="-1"><th scope="row">${expName(a,s)}${r?`<br><a class="out id" href="${esc(r.tracker_url)}" rel="noopener">offensive.agency</a>`:""}${focus===s?`<br><a class="id" href="#tab=reports&report=${encodeURIComponent("reports/dossiers/"+s+".md")}" data-nav>${esc(t("exp.focus.report"))} →</a>`:""}</th><td><span class="xev xev-${esc(a.evidence||"none")}">${esc(expEvid(a.evidence))}</span></td><td class="num">${nf(a.active)}</td><td>${expDelta(a.d7," ")||"–"}</td><td>${r?spark(r.series,96,22):""}</td><td>${expDets(a.detections,3)||"–"}</td></tr>`}).join("")}</tbody></table></div>`;
 }
+/* AOF quadrant: reporting breadth x confirmed hosts, built by scripts/build_aof_quadrant.py from data/ (site/aof-quadrant.json) */
+function expQuadrant(Q){
+  if(!Q?.rows?.length)return"";const lang=I18N.lang==="pt"?"pt":"en",A=Q.agreement,rho=v=>v==null?"–":(v>0?"+":"")+nf(v,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const rows=Q.rows.map(r=>`<tr><td>${r.rank}</td><td>${r.slug&&SP.dos?.has(r.slug)?`<a href="${esc(dosHref(r.slug))}" data-nav>${esc(r.name)}</a>`:esc(r.name)}</td><td>${nf(r.domains)}</td><td>${nf(r.hosts)}${r.host_basis==="cluster"?"*":""}</td><td>${esc(Q.quadrants[r.quadrant][lang])}</td><td>${r.oa_entries==null?"–":nf(r.oa_entries)+" / "+nf(r.oa_domains)}</td><td>${r.ext_domains==null?"–":nf(r.ext_domains)+" / "+nf(r.ext_hosts)}</td></tr>`).join("");
+  return`<section class="xgrp" aria-labelledby="exp-q-h"><h3 class="sect" id="exp-q-h">${esc(t("exp.q.h"))}</h3>
+    <p class="note">${esc(t("exp.q.sub",{n:nf(Q.meta.top),u:nf(Q.meta.universe),day:Q.meta.hosts_snapshot}))}</p>
+    <div class="xquad" style="overflow-x:auto">${Q.svg[lang]}</div>
+    <p class="note">${esc(t("exp.q.read"))}</p>
+    <details class="xtail"><summary>${esc(t("exp.q.table"))}</summary><div class="table-wrap" tabindex="0"><table class="tbl"><thead><tr><th>#</th><th>${esc(t("exp.q.c.fw"))}</th><th>${esc(t("exp.q.c.dom"))}</th><th>${esc(t("exp.q.c.hosts"))}</th><th>${esc(t("exp.q.c.quad"))}</th><th>OpenAttacks</th><th>${esc(t("exp.q.c.ext"))}</th></tr></thead><tbody>${rows}</tbody></table></div></details>
+    <p class="note">${esc(t("exp.q.val",{k:nf(A.external_overlap),n:nf(Q.meta.top),rd:rho(A.rho_domains_external),rh:rho(A.rho_hosts_external),ko:nf(A.openattacks_overlap),ro:rho(A.rho_domains_openattacks)}))}</p>
+    <p class="links"><a class="hl" href="${esc((state.translations?.base||"https://github.com/Ridd1kulusC0d3r/LLmInjection/blob/main/")+"docs/"+(lang==="pt"?"pt-BR/QUADRANTE-AOF.md":"AOF-QUADRANT.md"))}" rel="noopener">${esc(t("exp.q.doc"))} →</a></p></section>`;
+}
 function renderExposureTI(){
   const box=$("#expBody");if(!box)return;const d=SP.exp,B=SP.expb;
   if(!d){box.innerHTML=`<p class="note">${esc(t("exp.none"))}</p>`;return}
@@ -91,6 +103,7 @@ function renderExposureTI(){
       <div class="xcards">${G.confirmed.map(s=>expCard(s,B.agents[s],raw[s],focus===s)).join("")}</div></section>
     <section class="xgrp" aria-labelledby="exp-g2"><h3 class="xg-h" id="exp-g2">${esc(t("exp.g.documented"))} <span>${nf(G.documented.length)}</span></h3><p class="note">${esc(t("exp.g.documented.sub",{n:nf(B.meta.tail_max)}))}</p>${expRows(G.documented,B,raw,focus)}</section>
     <section class="xgrp" aria-labelledby="exp-g3"><details class="xtail"${fg==="tail"?" open":""}><summary><h3 class="xg-h" id="exp-g3">${esc(t("exp.g.tail"))} <span>${nf(G.tail.length)}</span></h3> <span class="note">${esc(t("exp.g.tail.sub",{n:nf(B.meta.tail_max),ips:nf(G.tail.reduce((s,x)=>s+B.agents[x].active,0))}))}</span></summary>${expRows(G.tail,B,raw,focus)}</details></section>
+    ${expQuadrant(SP.aofq)}
     <h3 class="sect">${esc(t("exp.infra"))}</h3>
     <div class="dash two"><div class="dp"><h3>${esc(t("exp.countries"))}</h3>${bars(d.countries.slice(0,15),cm,k=>lt.has(k)?`<b>${esc(k)}</b> · LATAM`:esc(k))}<p class="note" style="margin-top:12px">${esc(t("exp.latam.line",{list:d.latam.countries.map(([c,n])=>c+" "+n).join(", ")||"–"}))}</p></div>
     <div class="dp"><h3>${esc(t("exp.c2same"))}</h3>${bars(d.c2_same_ip,Math.max(1,...d.c2_same_ip.map(x=>x[1])))}<h3 style="margin-top:18px">${esc(t("exp.pairs"))}</h3>${bars(d.agent_pairs.slice(0,8),Math.max(1,...d.agent_pairs.map(x=>x[1])))}</div></div>

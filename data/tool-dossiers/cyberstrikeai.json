@@ -5,7 +5,7 @@
   "tool_id": "TOOL-CYBERSTRIKEAI",
   "hub_id": "HUB-CYBERSTRIKEAI",
   "diamond_id": "DM-TOOL-CYBERSTRIKEAI",
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "tier": "A",
   "classification": "plataforma C2 com IA",
   "dual_use": true,
@@ -511,6 +511,61 @@
    "source_ids": [
     "SRC-ELASTIC-CYBERSTRIKEAI-AWS",
     "SRC-MSFT-CYBERSTRIKE-ISP-2026-12"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "data/conversations.db (SQLite: conversas, execuções de ferramentas, vulnerabilidades, conexões de web shell, listeners, sessões e tarefas de C2, auditoria; execuções guardadas 90 dias e auditoria 15 por padrão) e data/knowledge.db",
+   "where": "host do operador",
+   "use": "perícia",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "directory",
+   "value": "tmp/c2/results, tmp/c2/uploads e tmp/c2/downstream: o que cada beacon devolveu, arquivos a enviar e payloads gerados; limpeza automática desligada por padrão (30 dias quando ligada)",
+   "where": "host do operador",
+   "use": "perícia",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "directory",
+   "value": "tmp/workspace, tmp/reduction, data/conversation_artifacts, chat_uploads (por data e conversa), log/diagnostic-*.log (14 dias) e config.yaml com os canais de IA",
+   "where": "host do operador",
+   "use": "perícia",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "persistência do beacon no Linux: linha @reboot <beacon> & no crontab do usuário ou, se falhar, (nohup <beacon> &>/dev/null &) # cs no .bashrc",
+   "where": "host",
+   "use": "detecção",
+   "fp_risk": "baixo",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-CYBERSTRIKEAI-SRC-V181"
+   ]
+  },
+  {
+   "kind": "file",
+   "value": "arquivos de intrusões reais: C:\\Windows\\Temp\\svchosts.exe e svcmon32.exe (beacon), wdiag2.exe (Mimikatz), C:\\ProgramData\\p1.ps1 (shell reverso) e dsn_line.txt (conexão copiada do SSRS); nomes escolhidos pelo atacante",
+   "where": "host",
+   "use": "hunting",
+   "fp_risk": "médio",
+   "source_ids": [
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-KASPERSKY-CYBERSTRIKEAI-2026-11"
    ]
   }
  ],
@@ -1096,6 +1151,7 @@
   "SRC-TEAMCYMRU-CYBERSTRIKEAI-2026-03",
   "SRC-THN-THREATBOOK-CYBERSTRIKEAI-2026-11",
   "SRC-WIZ-AGENTIC-ATTACKS-2026-11",
-  "SRC-MSFT-BEYOND-ARTEX-2026-12"
+  "SRC-MSFT-BEYOND-ARTEX-2026-12",
+  "SRC-ARTEFACTS-SH-AOF-2026-12"
  ]
 }

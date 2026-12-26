@@ -47,9 +47,9 @@
       "VE"
     ],
     "counts": {
-      "entries": 374,
+      "entries": 377,
       "with_sector_and_region": 5,
-      "sector_not_stated": 368,
+      "sector_not_stated": 371,
       "region_not_stated": 264,
       "latam": 35,
       "brazil": 21
@@ -466,11 +466,12 @@
     {
       "sector": "não informado",
       "region": "EUROPE",
-      "count": 6,
+      "count": 7,
       "records": [
         "CAMPAIGN-ANTHROPIC-IO-CASES-2026-09",
         "CAMPAIGN-BURKE-INSTITUTE-FAKE-THINK-TANK-2026",
         "CAMPAIGN-GTIG-AI-INFLUENCE-AS-A-SERVICE-2026",
+        "CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026",
         "INCIDENT-PANW-ARTEX-EU-GOV-2026-10",
         "INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11",
         "DM-TOOL-ARTEX"
@@ -511,7 +512,7 @@
     {
       "sector": "não informado",
       "region": "GLOBAL",
-      "count": 30,
+      "count": 32,
       "records": [
         "CAMPAIGN-VAPOR-PANDA-ARTEX",
         "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
@@ -541,6 +542,8 @@
         "INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11",
         "INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12",
         "INCIDENT-CENSYS-PENTESTCODE-DOWNLOAD-SWAP-2026-12",
+        "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
+        "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026",
         "DM-TOOL-ARTEX",
         "DM-TOOL-CYBERSTRIKEAI"
       ]
@@ -816,7 +819,7 @@
     {
       "sector": "não informado",
       "region": "US",
-      "count": 17,
+      "count": 18,
       "records": [
         "CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS",
         "CAMPAIGN-NORFORGE-AIA0001-CAIRN",
@@ -826,6 +829,7 @@
         "CAMPAIGN-MTAC-STORM-3260-AI-ENGAGEMENT-FARMING",
         "CAMPAIGN-OPENAI-SILVER-LINING-PLAYBOOK-2026",
         "CAMPAIGN-O-UNC-103-ARTEX-IDENTITY",
+        "CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026",
         "INCIDENT-IC3-PSA-260917-AI-OFFICIAL-VIDEO",
         "INCIDENT-META-AI-SUPPORT-INSTAGRAM-TAKEOVER-2026",
         "INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026",
@@ -4888,6 +4892,33 @@
         {
           "sector": "não informado",
           "region": "não informado"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026",
+      "record": "CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026",
+      "kind": "campaign",
+      "name": "Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers",
+      "date": "2026-07",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "US",
+        "EUROPE"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "US"
+        },
+        {
+          "sector": "não informado",
+          "region": "EUROPE"
         }
       ]
     },
@@ -9199,6 +9230,50 @@
       "kind": "incident",
       "name": "Russian-language operator uses the PentestCode agent to swap downloads on five ROM, game-mod and software sites for a Windows loader",
       "date": "2026-12-20",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "GLOBAL"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "GLOBAL"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
+      "record": "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
+      "kind": "incident",
+      "name": "Microsoft reads conversations, configs and loot on hundreds of exposed attacker servers running ARTEX, CyberStrikeAI and DeepSeek Harness",
+      "date": "2026-12",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "GLOBAL"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "GLOBAL"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026",
+      "record": "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026",
+      "kind": "incident",
+      "name": "Group-IB: AI-agent intrusions reached 54 financial organisations between August and early December 2026; one agent spent 54 hours inside a company and reached 15.6 million records",
+      "date": "2026-08",
       "confidence": "moderate",
       "evidence_status": "observed",
       "sectors": [],

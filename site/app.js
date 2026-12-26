@@ -81,6 +81,7 @@ const LAZY={
   hub:["hub.json",d=>{SP.hub=d}],
   exp:["exposure.json",d=>{SP.exp=d}],
   expb:["exposure-brief.json",d=>{SP.expb=d}],
+  aofq:["aof-quadrant.json",d=>{SP.aofq=d}],
   js_exp:["exposure.js",()=>{}],
   js_tools:["tools-page.js",()=>{}],
   labs:["third-party.json",d=>{SP.labs=d}],
@@ -277,7 +278,7 @@ function applyHash(){
 function nodeTab(id){const n=state.graph.nodes.find(x=>x.id===id);return{technique:"coverage",source:"sources",actor:"overview",campaign:"timeline",incident:"timeline",vulnerability:"timeline"}[n?.type]||null}
 /* ---------- pages render when they are shown, not all at once; a filter change marks every page stale */
 const VIEW_NEEDS={overview:[],ecosystem:["eco"],coverage:["cov","eco"],matrix:["cov","eco","vault"],hunting:["cov"],ttps:["cov"],timeline:["js_tl"],detection:["reports","dm","js_dm"],trends:["reports"],
-  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp","expb","js_tools"],labs:["labs","js_labs"],sources:["srcpanel","js_src"],news:["news"],languages:["translations"],
+  reports:["reports","sub","js_rep"],graph:["js_graph"],hub:["hub","dosidx"],exposure:["exp","expb","aofq","js_exp","hub","dosidx"],dossiers:["dosidx","hub","exp","expb","js_tools"],labs:["labs","js_labs"],sources:["srcpanel","js_src"],news:["news"],languages:["translations"],
   radar:["radar"],pirs:["analysis"],ach:["analysis"],diamond:["analysis"],countries:["countries"],releases:["releases"],whatsnew:["whatsnew"],threatmodel:["cov"],latam:[],entity:["js_p1","xref","dosidx","attrib","js_ent"],compare:["js_p1"],quality:["js_p1","quality"],glossary:["js_p1"],predictions:["js_p1","preds","calib"],
   iw:["cti","js_ctic","js_iw"],assumptions:["cti","js_ctic","js_ka"],gaps:["cti","js_ctic","js_cg"],victims:["cti","vic","js_ctic","js_vic"]};
 VIEW_NEEDS.trends.push("trends"); // QA C-02: event-date series from trends.json (kept off the line above for merge safety)

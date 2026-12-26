@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **165** | **206** | **280** | **28** | **1088** |
+| **92** | **166** | **208** | **290** | **28** | **1112** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **85** | **32** | **29** | **12** | **1136** | **170** |
+| **40** | **85** | **32** | **29** | **12** | **1139** | **173** |
 
 <!-- gen:stats:end -->
 
@@ -726,6 +726,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Charcoal Typhoon LLM use for tooling, scripting and social-engineering content (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that the Chinese state-affiliated Charcoal Typhoon made limited exploratory use of LLMs to support tooling development… |
 | **Salmon Typhoon exploratory LLM use for information sourcing (Microsoft/OpenAI 2024)** | 2023 | 2024-02-14 |  | moderate | Microsoft reports that Salmon Typhoon's LLM interactions throughout 2023 were exploratory, testing LLMs for sourcing information on… |
 | **LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer** | 2026-12 | 2026-12-21 |  | moderate | JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in… |
+| **Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers** | 2026-07 | 2026-12-21 | US, EUROPE | moderate | Hunt.io reconstructs the work from four exposed operator workspaces (open directories on ports 18080, 9999, 8080 and 18788, seen… |
 
 <!-- gen:campaigns:end -->
 
@@ -941,6 +942,8 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **TURNTAG: simple ICS malware run by STRUVITE against internet-exposed Rockwell PLCs, with a low-confidence assessment of LLM help** | malware | observed | moderate |
 | **CSIRT Italia: mass-compromise campaigns in Italy run with ARTEX, CyberStrikeAI, PentAGI and DeepSeek Harness in Red Team Mode; 15 of its 81 CVEs entered CISA KEV on 16 December** | intrusion | observed | moderate |
 | **Russian-language operator uses the PentestCode agent to swap downloads on five ROM, game-mod and software sites for a Windows loader** | intrusion | observed | moderate |
+| **Microsoft reads conversations, configs and loot on hundreds of exposed attacker servers running ARTEX, CyberStrikeAI and DeepSeek Harness** | intrusion | observed | moderate |
+| **Group-IB: AI-agent intrusions reached 54 financial organisations between August and early December 2026; one agent spent 54 hours inside a company and reached 15.6 million records** | intrusion | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1429,6 +1432,16 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Kibana Agent Builder indirect prompt injection: ingested data makes… | `CVE-2026-156665`<br>`ESA-2026-v2cv-xwfv` | prompt-injection | high | 2026-12-22 |
 | mcp-memory-service SSE transport serves /sse and /messages/ without… | `CVE-2026-157276`<br>`GHSA-2hh8-qjxc-43x3` | missing-authentication | critical | 2026-12-22 |
 | Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent… | `GHSA-3qrm-jmpj-x547`<br>`MAL-2026-22228` | malicious-package | malware | 2026-12-22 |
+| ARTEX planner agent can widen its own task scope to another client's… | `CVE-2026-151925`<br>`GHSA-53wc-rf5h-fgpx` | authorization-bypass | critical | 2026-12-14 |
+| ARTEX runs the agent command executor as root in the server's… | `CVE-2026-151927`<br>`GHSA-prm8-vw2v-wjwh` | privilege-misconfiguration | high | 2026-12-14 |
+| ARTEX dashboard renders attacker-supplied Markdown images, leaking… | `CVE-2026-151907`<br>`GHSA-p3h6-j5w2-883w` | data-exfiltration | high | 2026-12-14 |
+| ARTEX target gate resolves agent-written host names before scope… | `CVE-2026-151900`<br>`GHSA-xwfw-pfg9-9rrw` | sandbox-bypass | high | 2026-12-14 |
+| ARTEX LLM profiles accept internal base URLs, leaking stored API keys… | `CVE-2026-151891`<br>`GHSA-pm4x-324j-fwfj` | ssrf | medium | 2026-12-14 |
+| IBM ContextForge MCP Gateway: a team-scoped API token reads and… | `CVE-2026-128883` | authorization-bypass | high | 2026-12-14 |
+| Quarkus MCP extension: predictable notification stream IDs let one… | `CVE-2026-157950`<br>`GHSA-fx5w-wpqg-ghcj` | authorization-bypass | high | 2026-12-24 |
+| Quarkus MCP server: another client can forge the answer to a sampling… | `CVE-2026-157949` | origin-validation | medium | 2026-12-24 |
+| fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses | `CVE-2026-159632`<br>`GHSA-5rr2-84x3-mw4g`<br>`GHSA-g73w-v5cm-jjpf` | ssrf | high | 2026-09-24 |
+| one-mcp: non-admin users read stored MCP service credentials | `CVE-2026-159135`<br>`GHSA-v45f-f96r-pmq4` | information-disclosure | high | 2026-12-24 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1762,8 +1775,8 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 782 |
-| **B** | Strong secondary | 239 |
+| **A** | Primary or authoritative | 795 |
+| **B** | Strong secondary | 250 |
 | **C** | Reputable press | 49 |
 | **D** | Community | 17 |
 | **E** | Unsupported | 1 |
@@ -1772,21 +1785,21 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 394 |
-| **B** | Established primary research or government | 464 |
-| **C** | Secondary or commercial-interest | 117 |
-| **D** | Self-published, community or aggregator | 112 |
+| **A** | System of record or first-party disclosure | 401 |
+| **B** | Established primary research or government | 474 |
+| **C** | Secondary or commercial-interest | 119 |
+| **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
-| **F** | Cannot be judged | 0 |
+| **F** | Cannot be judged | 3 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 165 |
-| **2** | Probably true (first-hand) | 727 |
-| **3** | Possibly true (relayed) | 167 |
+| **1** | Confirmed by another publisher wherever cited | 166 |
+| **2** | Probably true (first-hand) | 743 |
+| **3** | Possibly true (relayed) | 170 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 28 |
+| **6** | Cannot be judged | 32 |
 
 <!-- gen:source-grades:end -->
 
@@ -1822,10 +1835,10 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 7 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
 | `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 25 |
-| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 48 |
+| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 50 |
 | `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 20 |
 | `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 18 |
-| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 22 |
+| `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 23 |
 | `lab-exercise` | Training labs | Analyst training and onboarding | Threat intelligence | 8 |
 | `prompt-corpus` | Prompt corpora and datasets | Test inspiration and measurement | Threat intelligence or attribution | 8 |
 
