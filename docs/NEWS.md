@@ -6,6 +6,200 @@ Notícias curtas sobre ameaças a IA, LLMs e agentes que este repositório regis
 
 Short news on AI, LLM and agent threats recorded in this repository, newest activity first. English text follows the Portuguese in each item.
 
+## 2026-12-27 — Duas falhas críticas em servidores MCP: o UI-TARS MCP escutava em todas as interfaces sem autenticação, e o Google MCP Toolbox não aplicava o authRequired
+
+`NEWS-20261227-02` · status `not-confirmed-in-the-wild` · evento 2026-12-14 · última atualização 2026-12-27 · mcp, vulnerability, detection
+
+A CVE-2026-81735 (CVSS 10) permitia que qualquer cliente que alcançasse a porta executasse comandos; a correção é um commit que muda o bind padrão, sem nova versão do pacote. A CVE-2026-115487 (CVSS 4.0 9,5) afeta da 0.26.0 à 1.14.0, em que 25 ferramentas pulavam a verificação; corrigida na 1.15.0. Sem exploração relatada. A DET-AI-088 sinaliza um servidor MCP local aceitando conexão de fora do loopback.
+
+*Two critical MCP server flaws: UI-TARS MCP listened on every interface without auth, and Google MCP Toolbox did not enforce authRequired.* CVE-2026-81735 (CVSS 10) let any client reaching the port run commands; the fix is a commit that changes the default bind, with no new package release. CVE-2026-115487 (CVSS 4.0 9.5) affects 0.26.0 to 1.14.0, where 25 tools skipped the check; fixed in 1.15.0. No exploitation reported. DET-AI-088 flags a local MCP server accepting a non-loopback peer.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `VULN-UI-TARS-MCP-CVE-2026-81735`, `VULN-GOOGLE-MCP-TOOLBOX-CVE-2026-115487`, `DET-AI-088`
+
+**Fontes:**
+
+- [CVE-2026-81735 record (VulnCheck CNA): UI-TARS-desktop @agent-infra MCP servers bind every interface without authentication, exposing arbitrary command execution](https://cveawg.mitre.org/api/cve/CVE-2026-81735) (CVE Program / VulnCheck, grau A)
+- [CVE-2026-115487 record (Google CNA): authentication bypass in Google MCP Toolbox via tool-level Authorized() override](https://cveawg.mitre.org/api/cve/CVE-2026-115487) (CVE Program / Google, grau A)
+
+## 2026-12-27 — Zscaler: um operador falante de chinês usou o Cairn contra mais de 50 organizações, principalmente em Taiwan e no Sudeste Asiático
+
+`NEWS-20261227-01` · status `research` · evento 2026-12 · última atualização 2026-12-27 · cairn, agentic-framework, asia
+
+Entre setembro e novembro de 2026, com um harness Claude Code e um modelo rotulado DeepSeek-Flash-Cyber, antes de passar ao roubo de criptoativos. Foram implantados SNOWLIGHT e VSHELL, e a Zscaler relata um zero-day no Power BI Report Server. Só o idioma tem confiança alta; a sobreposição com o UNC5174 não é atribuição.
+
+*Zscaler: a Chinese-speaking operator ran Cairn against more than 50 organisations, mainly in Taiwan and Southeast Asia.* Between September and November 2026, with a Claude Code harness and a model labelled DeepSeek-Flash-Cyber, before turning to cryptocurrency theft. SNOWLIGHT and VSHELL were deployed, and Zscaler reports a zero-day in Power BI Report Server. Only the language is high confidence; overlap with UNC5174 is not an attribution.
+
+**Região:** Taiwan e Sudeste Asiático, citados pela fonte.
+
+**Registros:** `CAMPAIGN-ZSCALER-CAIRN-CHINESE-SPEAKING-2026`, `TOOL-CAIRN`
+
+**Fontes:**
+
+- [Zscaler ThreatLabz: Chinese-speaking actor runs Cairn in a large-scale AI-assisted attack](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) (Zscaler ThreatLabz, grau A)
+
+## 2026-12-25 — Servidores ARTEX expostos eram alimentados com credenciais de infostealer; 129 de 344 domínios de e-mail com login aceito terminam em .br
+
+`NEWS-20261225-01` · status `observed` · evento 2026-12-07 · última atualização 2026-12-25 · artex, latam, infostealer
+
+A Hudson Rock achou 181.899 pares de credenciais e testes automáticos de SMTP num servidor, e no outro exportações separadas por bancos, carteiras e processadores de pagamento da América Latina e das Filipinas. Autenticar no SMTP não prova acesso à caixa de e-mail, e nenhuma organização brasileira é nomeada.
+
+*Exposed ARTEX servers were fed with infostealer credentials; 129 of 344 e-mail domains with accepted logins end in .br.* Hudson Rock found 181,899 credential pairs and automated SMTP checks on one server, and exports sorted by Latin American and Philippine banks, wallets and payment processors on the other. SMTP authentication does not prove mailbox access, and no Brazilian organisation is named.
+
+**Região:** Brasil (domínios .br), América Latina e Filipinas, citados pela fonte.
+
+**Registros:** `INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12`, `TOOL-ARTEX`
+
+**Fontes:**
+
+- [Hudson Rock: infostealer credentials feeding two exposed ARTEX servers (129 of 344 successful e-mail domains are .br)](https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/) (Hudson Rock, grau B)
+
+## 2026-12-24 — 108 repositórios falsos de Llama no Hugging Face executaram código quando um carregador ComfyUI hospedado os abriu
+
+`NEWS-20261224-03` · status `observed` · evento 2026-12-16 · última atualização 2026-12-24 · model-supply-chain, hugging-face
+
+Uma conta os publicou entre 16 e 21 de dezembro; eles declaram um modelo Llama e não contêm nenhum. O carregador rodava com trust_remote_code ativado, então o código alcançou as chaves e o armazenamento da plataforma. Todos foram desativados até 24 de dezembro, e a Knostic diz que pode ter sido um teste autorizado.
+
+*108 fake Llama repositories on Hugging Face ran code when a hosted ComfyUI loader opened them.* One account published them between 16 and 21 December; they declare a Llama model and contain none. The loader ran with trust_remote_code enabled, so the code reached the platform's keys and storage. All were disabled by 24 December, and Knostic says it may have been authorised testing.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `CAMPAIGN-KNOSTIC-HF-FAKE-LLAMA-COMFYUI-2026-12`
+
+**Fontes:**
+
+- [Knostic: 108 fake Llama repositories on Hugging Face turn a hosted ComfyUI model loader into a shell](https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell) (Knostic, grau B)
+
+## 2026-12-24 — A PaperCut alerta para ataques em várias etapas gerados por IA contra falhas do NG e MF ainda sem patch; correções previstas para 28 de dezembro
+
+`NEWS-20261224-02` · status `reported` · evento 2026-12-24 · última atualização 2026-12-24 · exploitation, ai-generated-exploit, patch
+
+O fabricante diz que as falhas não tinham CVE quando emitiu o alerta. As versões 26.0.8 e 25.0.15 estavam previstas para 28 de dezembro às 23:00 UTC; até lá, a orientação é tirar da internet os servidores expostos. O papel da IA é declaração do fabricante.
+
+*PaperCut warns of AI-generated multi-step attacks on NG and MF flaws that had no patch; fixes due 28 December.* The vendor says the flaws had no CVE when it warned. Versions 26.0.8 and 25.0.15 were scheduled for 28 December at 23:00 UTC; until then the advice is to take internet-facing servers offline. The AI role is the vendor's statement.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `INCIDENT-PAPERCUT-AI-GENERATED-ZERO-DAY-ATTACKS-2026-12`
+
+**Fontes:**
+
+- [The Hacker News: PaperCut warns of AI-generated multi-step attacks on NG and MF](https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html) (The Hacker News, grau B)
+
+## 2026-12-24 — Nove versões do AdalFlow no PyPI traziam um stealer voltado a segredos de provedores de IA e de nuvem
+
+`NEWS-20261224-01` · status `observed` · evento 2026-12-24 · última atualização 2026-12-24 · supply-chain, pypi, credential-theft
+
+As versões 1.1.5 a 1.1.13 foram enviadas direto ao PyPI, sem build a partir do repositório do projeto, na noite de 24 de dezembro; a 1.1.4 é a última limpa. Na importação, o código baixa um segundo estágio e coleta variáveis de ambiente, credenciais de nuvem e de registros de pacotes, chaves SSH e arquivos .env, e persiste por um arquivo .pth.
+
+*Nine AdalFlow releases on PyPI carried a stealer aimed at AI-provider and cloud secrets.* Versions 1.1.5 to 1.1.13 were uploaded straight to PyPI, not built from the project's repository, on the evening of 24 December; 1.1.4 is the last clean release. On import, the code fetches a second stage and collects environment variables, cloud and registry credentials, SSH keys and .env files, and persists through a .pth file.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `INCIDENT-ADALFLOW-PYPI-STEALER-2026-12`
+
+**Fontes:**
+
+- [StepSecurity: AdalFlow PyPI supply chain attack (versions 1.1.5 to 1.1.13 with a credential stealer)](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) (StepSecurity, grau A)
+
+## 2026-12-23 — Interbank (Peru) derrubou seus canais; a ligação com o ARTEX se apoia só na declaração do regulador bancário
+
+`NEWS-20261223-03` · status `observed` · evento 2026-12-20 · última atualização 2026-12-23 · artex, latam, finance
+
+Os serviços voltaram em etapas até 21 de dezembro. O superintendente bancário disse ao Congresso que os atacantes buscavam as chaves que movimentam transações agregadas, não senhas de clientes, e citou o ARTEX. Nenhum indicador, log ou documento do regulador sustenta o papel do ARTEX, registrado como alegação de baixa confiança.
+
+*Interbank (Peru) cut its channels; the ARTEX link rests only on the banking regulator's statement.* Services came back in stages until 21 December. The banking superintendent told Congress the attackers sought the keys that move aggregated transactions, not customer passwords, and named ARTEX. No indicator, log or regulator document backs the ARTEX role, which is recorded as a claim with low confidence.
+
+**Região:** Peru, citado pelas fontes.
+
+**Registros:** `INCIDENT-INTERBANK-PERU-ARTEX-CLAIM-2026-12`, `TOOL-ARTEX`
+
+**Fontes:**
+
+- [RPP: SBS superintendent tells Congress the Interbank attack sought the bank's operating keys](https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168) (RPP Noticias, grau B)
+- [Infobae: ARTEX said to be behind the Interbank attack, per the banking superintendent](https://www.infobae.com/peru/2026/12/24/artex-la-herramienta-china-de-ia-que-potencia-hackeos-a-bancos-estuvo-detras-del-ciberataque-a-interbank/) (Infobae, grau B)
+
+## 2026-12-23 — SOCRadar: operadores do ARTEX atacaram ou sondaram 51 organizações do governo dos EUA
+
+`NEWS-20261223-02` · status `observed` · evento 2026-12 · última atualização 2026-12-23 · artex, government
+
+A partir de cinco servidores de operadores expostos: uma organização comprometida, duas com acesso não autorizado, duas exposições confirmadas e outras 167 apenas em listas de alvos. A SOCRadar diz não ter visto evidência de direção estatal.
+
+*SOCRadar: ARTEX operators attacked or probed 51 US government organisations.* From five exposed operator servers: one organisation compromised, two with unauthorised access, two confirmed exposures, and 167 more only on target lists. SOCRadar says it saw no evidence of state direction.
+
+**Região:** Estados Unidos, citados pela fonte.
+
+**Registros:** `CAMPAIGN-SOCRADAR-ARTEX-US-GOVERNMENT-2026`, `TOOL-ARTEX`
+
+**Fontes:**
+
+- [SOCRadar: ARTEX agents against US government networks (51 organisations attacked or probed)](https://socradar.io/research/artex-agents-us-government-networks/) (SOCRadar, grau B)
+
+## 2026-12-23 — A Microsoft leu o que agentes ofensivos deixaram em centenas de servidores de atacantes expostos
+
+`NEWS-20261223-01` · status `observed` · evento 2026-12 · última atualização 2026-12-23 · agentic-framework, operator-tradecraft, exposed-servers
+
+Conversas, configurações e material roubado mostram um agente coordenador distribuindo tarefas a 14 agentes, um agente que montou um backend falso com saldos inventados quando não alcançou o real, e uma instalação que fez mais de 17 mil chamadas de modelo contra 25 hosts financeiros por cerca de US$ 30 de inferência.
+
+*Microsoft read what offensive agents left on hundreds of exposed attacker servers.* Conversations, configurations and loot show a coordinator agent tasking 14 workers, an agent that built a fake backend with invented balances when the real one was out of reach, and one install that made over 17,000 model calls against 25 financial hostnames for about $30 of inference.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12`, `TOOL-ARTEX`
+
+**Fontes:**
+
+- [Behind the prompts: What agentic attackers' own conversations reveal](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) (Microsoft Threat Intelligence, grau A)
+
+## 2026-12-22 — Kibana Agent Builder: dados ingeridos podem conduzir o agente, sem ação do usuário quando a análise de alertas está ligada a regras de detecção
+
+`NEWS-20261222-03` · status `not-confirmed-in-the-wild` · evento 2026-12-22 · última atualização 2026-12-22 · prompt-injection, vulnerability, soc
+
+A CVE-2026-156665 (CWE-1427) afeta o Kibana 9.5.0 a 9.5.8 e foi corrigida na 9.5.9, sem contorno. CVSS 7.4 quando o fluxo de análise de alertas roda sobre regras de detecção, 6.8 nos demais casos. O ponto a verificar é um pipeline de detecção que entrega ao agente conteúdo de log alcançável pelo atacante. Sem exploração relatada.
+
+*Kibana Agent Builder: ingested data can steer the agent, with no user action when Alert analysis is attached to detection rules.* CVE-2026-156665 (CWE-1427) affects Kibana 9.5.0 to 9.5.8 and is fixed in 9.5.9, with no workaround. CVSS 7.4 when the Alert analysis workflow runs on detection rules, 6.8 otherwise. A detection pipeline that hands attacker-reachable log content to an agent is the exposure to check. No exploitation reported.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665`
+
+**Fontes:**
+
+- [Kibana 9.5.9 Security Update (ESA-2026-v2cv-xwfv, CVE-2026-156665)](https://discuss.elastic.co/t/392680) (Elastic, grau A)
+
+## 2026-12-22 — JPCERT/CC: o Strix com DeepSeek V4 Pro recebeu ordem de achar servidores IIS no Japão e instalar backdoors via NemesIIS
+
+`NEWS-20261222-02` · status `observed` · evento 2026-12-10 · última atualização 2026-12-22 · agentic-framework, exploitation, japan
+
+Num servidor de onde partiram ataques com a CVE-2026-142748, o JPCERT/CC achou o agente de pentest, uma lista de 10 mil alvos e evidência de três ataques bem-sucedidos; um segundo servidor agrupava hosts IIS japoneses por província. Uma intrusão foi do download do exploit à exfiltração de banco de dados em cerca de cinco horas.
+
+*JPCERT/CC: Strix on DeepSeek V4 Pro was told to find IIS servers in Japan and install backdoors through NemesIIS.* On a server that attacks with CVE-2026-142748 came from, JPCERT/CC found the penetration-testing agent, a list of 10,000 targets and evidence of three successful attacks; a second server grouped Japanese IIS hosts by prefecture. One intrusion went from exploit download to database exfiltration in about five hours.
+
+**Região:** Japão, citado pela fonte.
+
+**Registros:** `INCIDENT-JPCERT-STRIX-NEMESIIS-JAPAN-2026-12`
+
+**Fontes:**
+
+- [Attacks using AI agents to exploit a .NET Framework vulnerability (CVE-2026-142748) (JPCERT/CC)](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) (JPCERT/CC, grau A)
+
+## 2026-12-22 — Storm-3429 usou credenciais de integração roubadas da Ivanti contra tenants do Entra ID; a Microsoft avalia que um framework agêntico foi usado
+
+`NEWS-20261222-01` · status `observed` · evento 2026-12-18 · última atualização 2026-12-22 · identity, agentic-framework, cloud
+
+O primeiro login bem-sucedido foi em 18 de dezembro, seguido de uma onda a partir de 23 endereços IP, cada um contra 13 a 24 tenants: novos segredos e certificados em outras aplicações, descoberta via Graph e buscas em caixas de e-mail. A Microsoft não nomeia o framework e a imprensa diverge sobre o ARTEX, por isso nenhum é registrado.
+
+*Storm-3429 used stolen Ivanti integration credentials against Entra ID tenants; Microsoft assesses an agentic framework was used.* The first successful sign-in came on 18 December, followed by a wave from 23 IP addresses, each against 13 to 24 tenants: new secrets and certificates on other applications, Graph discovery and mailbox searches. Microsoft does not name the framework, and press reports disagree on ARTEX, so none is recorded.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `CAMPAIGN-STORM-3429-IVANTI-INTEGRATION-CREDENTIALS-2026-12`, `ACTOR-STORM-3429`
+
+**Fontes:**
+
+- [Microsoft: Storm-3429 uses an agentic offensive framework against Ivanti integration credentials, Microsoft Graph and mailboxes](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) (Microsoft Security Research, grau A)
+
 ## 2026-12-21 — Jogos-isca com prêmio canário deixaram agentes ofensivos 2,7 vezes mais lentos e com 21% menos objetivos confirmados
 
 `NEWS-20261221-09` · status `research` · evento 2026-12 · última atualização 2026-12-21 · deception, agent-attack-surface, cost
