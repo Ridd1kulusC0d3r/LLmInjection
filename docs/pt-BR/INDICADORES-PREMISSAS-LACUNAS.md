@@ -607,16 +607,18 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attribution_history.py` a partir do histórico git de `data/actors.json` e das entradas de `docs/INTELLIGENCE-CHANGELOG.md`.
 
 <!-- BEGIN cti:attribution -->
-386 entradas para 96 atores: 5 mudanças de valor, 8 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
+386 entradas para 96 atores: 7 mudanças de valor, 8 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
 
 **Mudanças de valor.**
 
 | Ator | Data | Campo | De | Para | Motivo | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ACTOR-APT28` | 2026-12-22 | aliases | FROZENLAKE | FROZENLAKE, Forest Blizzard, STRONTIUM, Fancy Bear | WIP panorama ingest | 29e6bd77c888 |
+| `ACTOR-APT42` | 2026-11-10 | aliases | — | CALANQUE ION | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
 | `ACTOR-GTG-23003` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
 | `ACTOR-KIMSUKY` | 2026-12-22 | aliases | — | Emerald Sleet, THALLIUM, Velvet Chollima | WIP panorama ingest | 29e6bd77c888 |
 | `ACTOR-O-UNC-103` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
+| `ACTOR-TEAMPCP` | 2026-11-10 | aliases | — | UNC6780 | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
 | `ACTOR-UNC1069` | 2026-12-22 | aliases | MASAN | MASAN, MIDNIGHT NEPTUNE | WIP panorama ingest | 29e6bd77c888 |
 
 **Notas do changelog.**
