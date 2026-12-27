@@ -1,0 +1,139 @@
+{
+  "digest_id": "LLMI-20261227",
+  "date": "2026-12-27",
+  "producer": "scheduled task: LLmInjection Threat Landscape IA (daily)",
+  "window": "2026-12-26T06:46-03:00 to 2026-12-27T06:46-03:00 (America/Sao_Paulo); recovery up to 7 days for B, 45 days for B2",
+  "items": [
+    {
+      "id": "LLMI-20261227-01",
+      "title": "WSJ: North Korean FaceStealer operators used Gemini, Claude, ChatGPT and Grok at nearly every step of the $400M crypto-theft scheme (FBI FLASH 2026-11-12 for the base facts)",
+      "url": "https://www.tovima.com/wsj/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto",
+      "published": "2026-12-26",
+      "seal": "original",
+      "temporal": "new",
+      "source_grade": "C",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T014",
+        "LLMI-T028"
+      ],
+      "identifiers": [],
+      "summary": "A Wall Street Journal investigation (licensed reprint read) reviewed servers tied to the FBI-named FaceStealer operation: files from 1,400+ victims, a year of web history and AI chat titles showing chatbot use for credential and keystroke capture, wallet-extension database access and antivirus-evasion questions. Anthropic and OpenAI said they had closed linked accounts earlier in 2026. The FBI FLASH (12 Nov 2026) attributes FaceStealer to DPRK actors and says deepfake video of crypto figures supplements stolen webcam recordings.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261227-02",
+      "title": "PaperCut advance notice: 'complex AI generated multi-step attacks' exploiting internet-facing NG/MF servers, reported by Anthropic's security research lab; fix 26.0.8/25.0.15 at 23:00 UTC on 28 Dec 2026",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+      "published": "2026-12-24",
+      "seal": "original",
+      "temporal": "update",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T028",
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "PaperCut says confidential briefings from security intelligence groups and Anthropic's security research lab report AI-generated multi-step exploit chains in targeted exploitation of internet-reachable NG/MF servers, the second AI-assisted wave in a few months. CVEs are withheld until the 28 Dec 23:00 UTC release; 26.0.7/25.0.14 are not enough. Interim advice: block inbound internet access, hunt IoCs (unknown admin accounts, lib-ext plugins, edited server.log, outbound connections).",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261227-03",
+      "title": "CVE-2026-81735 (CVSS 10): UI-TARS-desktop @agent-infra MCP commands/filesystem servers bind every interface without authentication; npm 'latest' still predates the fix",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-81735",
+      "published": "2026-08-27",
+      "seal": "original",
+      "temporal": "retrospective",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T024",
+        "LLMI-T008"
+      ],
+      "identifiers": [
+        "CVE-2026-81735"
+      ],
+      "summary": "The CVE record (VulnCheck CNA) says mcp-http-server defaulted to listening on all interfaces and the commands and filesystem MCP servers applied no authentication, so any client reaching the port could run shell commands or read and write files. The fix (commit c2ad42e3) only changes the default bind to 127.0.0.1. A Rescana analysis of 26 Dec 2026 says npm latest for both servers still predates that commit; no exploitation is recorded.",
+      "brazil_latam": false,
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261227-04",
+      "title": "ENISA Technical Advisory on Defending against AI-Powered Threats (draft 4.1) open for consultation until 21 Jan 2027 (via CSA research note; ENISA page blocked by robots)",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-ai-powered-threats-advisory-consulta/",
+      "published": "2026-12-20",
+      "seal": "secondary",
+      "temporal": "recovered",
+      "source_grade": "B",
+      "kind": "regulation",
+      "techniques": [
+        "LLMI-T015"
+      ],
+      "identifiers": [],
+      "summary": "CSA's AI Safety Initiative summarises ENISA's draft technical advisory for NIS2 entities: 13 controls including same-day decisions on emergency exposures, human approval for actions with availability or safety impact, supply-chain controls on provider accounts and OAuth grants, and deception (canary URLs, decoy accounts). Comments are due 21 January 2027. The ENISA original was not read.",
+      "brazil_latam": false,
+      "original_read": false
+    },
+    {
+      "id": "LLMI-20261227-05",
+      "title": "Brazil: Chamber of Deputies postpones the vote on PL 2338/2023 (AI framework bill) to February 2027 after urgency was approved on 16 Dec",
+      "url": "https://www.brasildefato.com.br/2026/12/21/sob-pressao-de-setores-empresariais-camara-adia-votacao-de-marco-regulatorio-da-inteligencia-artificial-para-2027/",
+      "published": "2026-12-21",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "C",
+      "kind": "regulation",
+      "techniques": [],
+      "identifiers": [],
+      "summary": "Chamber president Hugo Motta announced on 21 Dec 2026 that the vote on PL 2338/23 moves to the first week of February 2027, citing requests from economic sectors and more time for the rapporteur. Copyright in AI training is the contested point the article names. Urgency had been approved on 16 Dec (298-154), per other outlets.",
+      "brazil_latam": true,
+      "brazil_latam_reason": "Brazilian federal AI bill (PL 2338/2023) in the Chamber of Deputies",
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261227-06",
+      "title": "Zscaler ThreatLabz 2026 Mobile Report: BTMOB queries an attacker MCP service for LLMs and device-control skills; AI-built APK lure pages carry hidden prompt injections aimed at AI scrapers and agents",
+      "url": "https://www.zscaler.com/br/blogs/security-research/threatlabz-2026-mobile-report-how-ai-reshaping-android-malware",
+      "published": "2026-12-17",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "threat-report",
+      "techniques": [
+        "LLMI-T002",
+        "LLMI-T023",
+        "LLMI-T013",
+        "LLMI-T028"
+      ],
+      "identifiers": [],
+      "summary": "ThreatLabz says the BTMOB Android RAT gets from its C2 the address of a custom MCP service and queries it for available models (DeepSeek, Grok, Kimi, GLM) and Android control skills; Gangsta RAT shows AI-assisted development; hundreds of AI-built pages (Lovable, Manus, Zyro artifacts) serve malicious APKs and some hide instructions telling AI tools to promote an investment site.",
+      "brazil_latam": true,
+      "brazil_latam_reason": "Gangsta RAT spread through fake banking and fraud-protection apps targeting Latin America (Ecuador lure page); Mexico 3rd and Brazil 7th in observed activity",
+      "original_read": true
+    },
+    {
+      "id": "LLMI-20261227-07",
+      "title": "CVE-2026-115487 (CVSS 4.0 9.5): Google MCP Toolbox (genai-toolbox) 0.26.0-1.14.0 ran auth-required tools without authentication when tools overrode Authorized(); fixed in 1.15.0",
+      "url": "https://github.com/googleapis/mcp-toolbox/pull/4254",
+      "published": "2026-12-14",
+      "seal": "original",
+      "temporal": "recovered",
+      "source_grade": "A",
+      "kind": "vulnerability",
+      "techniques": [
+        "LLMI-T008",
+        "LLMI-T024"
+      ],
+      "identifiers": [
+        "CVE-2026-115487",
+        "GHSA-9fp9-43mj-jp2w"
+      ],
+      "summary": "The fixing pull request says 25 tools overrode Authorized() to always return true, so a configured authRequired appeared in the manifest but was not enforced; the PR centralises the check and shipped in 1.15.0 (Oct 2026). The CVE, published 14 Dec 2026, says unauthenticated callers could run privileged tools and change downstream Google Cloud resources when UseClientOAuth is disabled.",
+      "brazil_latam": false,
+      "original_read": true
+    }
+  ]
+}
