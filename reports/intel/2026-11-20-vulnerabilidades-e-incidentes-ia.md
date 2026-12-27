@@ -70,16 +70,16 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 ### A base em números
 
 <!-- BEGIN cti:report-base -->
-Contagens de `data/stats.json` em 2026-12-25. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
+Contagens de `data/stats.json` em 2026-12-27. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 92 | 4 | 88 | 0 | 69 | 82 |
 | Campanhas | 166 | 14 | 151 | 1 | 99 | 146 |
 | Incidentes | 208 | 27 | 176 | 5 | 84 | 172 |
-| Relações no grafo | 1139 | 58 | 1051 | 30 | 319 | 996 |
+| Relações no grafo | 1141 | 58 | 1053 | 30 | 319 | 998 |
 
-**Fontes:** 1112. Confiabilidade A 401, B 474, C 119, D 114; credibilidade 1 166, 2 743, 3 170, 4 1, 6 32. **Vulnerabilidades:** 290. **Detecções:** 85 (N0 54, N1 4, N2 27, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1113. Confiabilidade A 402, B 474, C 119, D 114; credibilidade 1 166, 2 744, 3 170, 4 1, 6 32. **Vulnerabilidades:** 290. **Detecções:** 86 (N0 54, N1 4, N2 28, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -109,7 +109,7 @@ Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.sing
 
 ### Notas das fontes: Admiralty em duas dimensões
 
-Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->71%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
+Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->72%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
 
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.
@@ -120,7 +120,7 @@ Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliab
 
 O país saiu do texto livre e virou quatro campos: país em código ISO (ou vazio), tipo de nexo, base da atribuição e confiança da atribuição. A atribuição é a dos fornecedores citados, não nossa, e a contagem não é um ranking de países (seção 5).
 
-O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->27<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
+O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->28<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
 
 ### O que isso muda neste relatório
 

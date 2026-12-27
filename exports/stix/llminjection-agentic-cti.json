@@ -13848,6 +13848,25 @@
       "description": "On Windows, node.exe running a script from an AI agent skill folder (.agents, .claude, .cursor, .codex, .windsurf skills) starts an executable whose image sits directly under %LOCALAPPDATA% (or carries a reported artifact name). JFrog's LeaderboardCoup report (2026-12-21) describes roughly 10,000 fake skills promoted on skills.sh whose SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and launches an infostealer from %LOCALAPPDATA%. Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundle fetch-and-execute). Sigma rule and fixture only (N0): not tested against production telemetry."
     },
     {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--cca78584-fa4f-5f88-a69f-aa42f64bfb7e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address",
+      "x_llminjection_id": "DET-AI-PROV-20261227-01",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "A local MCP server (mcp-http-server, @agent-infra/mcp-server-commands or -filesystem, fastmcp or a generic mcp-server package) accepts a connection from a peer that is not loopback. CVE-2026-81735 (UI-TARS-desktop, VulnCheck CNA, CVSS 10) records MCP commands and filesystem servers that listened on every interface with no authentication, letting any reachable client run shell commands or read and write files; the fix only moves the default bind to 127.0.0.1. Complements DET-AI-074. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. No exploitation in the wild is reported by the sources."
+    },
+    {
       "type": "x-llminjection-source",
       "spec_version": "2.1",
       "id": "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
@@ -42758,6 +42777,32 @@
         }
       ],
       "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--ad6f210e-0a68-5319-a678-4ab4b5eca680",
+      "created": "2026-08-27T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CVE-2026-81735 record (VulnCheck CNA): UI-TARS-desktop @agent-infra MCP servers bind every interface without authentication, exposing arbitrary command execution",
+      "x_llminjection_id": "SRC-CVE-2026-81735-UI-TARS-MCP-BIND",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CVE Program / VulnCheck",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-81735",
+          "external_id": "SRC-CVE-2026-81735-UI-TARS-MCP-BIND"
+        }
+      ],
+      "x_llminjection_grade": "A"
     },
     {
       "type": "vulnerability",
@@ -77097,6 +77142,48 @@
       "target_ref": "campaign--783a8521-954b-527b-958f-aa246150d973",
       "confidence": 60,
       "x_llminjection_id": "REL-1309",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ef73d3bc-3b03-582c-8707-ca12a9bbfb49",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--cca78584-fa4f-5f88-a69f-aa42f64bfb7e",
+      "target_ref": "attack-pattern--d592c03b-4f3b-5536-b076-d58b1e38b851",
+      "confidence": 60,
+      "x_llminjection_id": "REL-PROV-20261227-01",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ca0b1e25-e28a-58a1-a4c4-ea5bc35dc0e8",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--cca78584-fa4f-5f88-a69f-aa42f64bfb7e",
+      "target_ref": "attack-pattern--15a4def0-bb39-5a6a-b374-ca0febde9e8a",
+      "confidence": 60,
+      "x_llminjection_id": "REL-PROV-20261227-02",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -119186,16 +119273,40 @@
       "target_ref": "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440"
     },
     {
-      "type": "report",
       "spec_version": "2.1",
-      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
-      "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-25T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-25",
+      "created": "2026-12-27T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--c8de5b69-539d-5583-9acd-4a7ea8988b47",
+      "name": "DET-AI-pro",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address\nid: a657d304-2dc0-48cd-801c-903e01dd409e\nstatus: experimental\ndescription: >\n  Detects an inbound (accepted) network connection to a process whose command line identifies a local Model Context\n  Protocol server (mcp-http-server, @agent-infra/mcp-server-commands or mcp-server-filesystem, fastmcp, generic\n  mcp-server packages) from a peer that is not loopback. CVE-2026-81735 (UI-TARS-desktop, CVSS 10) records MCP\n  commands and filesystem servers that listened on every interface with no authentication, so any client able to\n  reach the port could run shell commands or read and write files as the server user; the fix only changes the\n  default bind to 127.0.0.1 and npm releases still predated it on 2026-12-26. A desktop MCP server that answers a\n  remote peer is either exposed by mistake or deliberately remote and should then sit behind authentication.\n  Complements DET-AI-074 (Host/Origin mismatch on MCP HTTP endpoints). Not tested against production telemetry.\nreferences:\n  - https://cveawg.mitre.org/api/cve/CVE-2026-81735\n  - https://github.com/bytedance/UI-TARS-desktop/pull/1918\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-27\ntags:\n  - attack.initial-access\n  - attack.t1190\n  - attack.execution\n  - attack.t1059\n  - llminjection.det-ai-prov-20261227-01\n  - llminjection.llmi-t024\n  - llminjection.llmi-t008\nlogsource:\n  category: network_connection\n  product: linux\ndetection:\n  selection_inbound:\n    Initiated: 'false'\n  selection_mcp:\n    CommandLine|contains:\n      - 'mcp-http-server'\n      - '@agent-infra/mcp-server'\n      - 'mcp-server-commands'\n      - 'mcp-server-filesystem'\n      - 'fastmcp'\n      - 'mcp-server-'\n  filter_loopback:\n    SourceIp|cidr:\n      - '127.0.0.0/8'\n      - '::1/128'\n  condition: selection_inbound and selection_mcp and not filter_loopback\nfalsepositives:\n  - MCP servers intentionally published to a team behind an authenticating reverse proxy; scope the rule to developer desktops or allowlist the proxy address.\n  - Container port forwarding that rewrites the peer to a bridge address (172.17.0.1); allowlist the bridge only where the port is not published to the host network.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-27T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-pro"
+        }
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "LLMInjection AI-threat dataset, 2026-12-27",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -119205,7 +119316,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-25T00:00:00.000Z",
+      "published": "2026-12-27T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -119899,6 +120010,7 @@
         "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
         "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
         "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
+        "x-llminjection-detection--cca78584-fa4f-5f88-a69f-aa42f64bfb7e",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -121011,6 +121123,7 @@
         "x-llminjection-source--e616982d-1587-5dfa-bd95-5f2725720f3f",
         "x-llminjection-source--1097813e-614b-5966-bee4-2840192a0481",
         "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+        "x-llminjection-source--ad6f210e-0a68-5319-a678-4ab4b5eca680",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -122535,6 +122648,8 @@
         "relationship--c94c804f-1492-5000-985c-0a2709efaffe",
         "relationship--2998a03c-e79e-5fcd-9267-36c5c26a6f81",
         "relationship--2b6ddf0c-6149-5812-9df6-3a6eff4baec8",
+        "relationship--ef73d3bc-3b03-582c-8707-ca12a9bbfb49",
+        "relationship--ca0b1e25-e28a-58a1-a4c4-ea5bc35dc0e8",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -124478,7 +124593,8 @@
         "indicator--feb34b51-19c2-5595-8584-54a67f0deca2",
         "relationship--65c624b8-5d23-5474-9b93-858f95fbff44",
         "indicator--587abd03-9337-5f40-9fec-610b1d72b3e0",
-        "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3"
+        "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3",
+        "indicator--c8de5b69-539d-5583-9acd-4a7ea8988b47"
       ]
     }
   ]
