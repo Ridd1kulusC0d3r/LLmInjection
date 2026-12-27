@@ -210,6 +210,25 @@ def add_update(news: dict, nid: str, date: str, srcs: list[str], en: str, pt: st
     item["updates"].sort(key=lambda u: u["date"])
 
 
+LAG_DAYS = 3
+
+
+def lag_warning(news: dict) -> str:
+    """A warning when recorded cases are newer than the newest news item by more than LAG_DAYS (never fails)."""
+    from datetime import date
+
+    def day(v: str) -> date | None:
+        return date.fromisoformat(v) if isinstance(v, str) and len(v) == 10 else None
+
+    newest = max((day(last_activity(i)) for i in news.get("items", [])), default=None, key=lambda d: d or date.min)
+    recs = [day(r.get("reported", "")) for f in ("incidents", "campaigns") for r in load_data(f)]
+    latest = max((d for d in recs if d), default=None)
+    if newest and latest and (latest - newest).days > LAG_DAYS:
+        return (f"build_news: WARNING newest news item is {newest}, but cases were reported up to {latest}; "
+                "add news items for what changed (see docs/NEWS.md)")
+    return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
@@ -248,6 +267,9 @@ def main() -> int:
         if not OUT.is_file() or OUT.read_text(encoding="utf-8") != text:
             print("build_news: docs/NEWS.md is stale; run python3 scripts/build_news.py")
             return 1
+        warn = lag_warning(news)
+        if warn:
+            print(warn)
         print(f"build_news: OK ({len(news['items'])} items)")
         return 0
     OUT.write_text(text, encoding="utf-8")

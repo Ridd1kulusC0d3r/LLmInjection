@@ -27,6 +27,13 @@ class NewsTests(unittest.TestCase):
         text = build_news.render_md(self.news, self.sources)
         self.assertEqual((ROOT / "docs" / "NEWS.md").read_text(encoding="utf-8"), text)
 
+    def test_lag_warning_fires_only_when_news_falls_behind_cases(self):
+        self.assertEqual(build_news.lag_warning(self.news), "")
+        old = copy.deepcopy(self.news)
+        for item in old["items"]:
+            item["date"], item["updates"] = "2026-01-01", []
+        self.assertIn("WARNING", build_news.lag_warning(old))
+
     def test_unknown_source_and_record_are_rejected(self):
         bad = copy.deepcopy(self.news)
         bad["items"][0]["sources"] = ["SRC-DOES-NOT-EXIST"]
