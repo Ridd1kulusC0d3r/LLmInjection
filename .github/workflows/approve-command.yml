@@ -1,0 +1,95 @@
+# "/aprovar" on a pull request merges it, so the owner can approve from a phone or from the site.
+#
+# GitHub does not let an author approve their own pull request, and every PR here is opened under the
+# owner's account. This workflow is the owner's approval instead: it runs only for a comment by the
+# repository owner, only on a PR from this repository (never a fork), and only when every check on the
+# PR's current head passed and GitHub reports no conflict. It merges exactly the head it checked, so a
+# push made after the comment is never merged by it. Anything else gets a comment saying why not.
+name: approve-command
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  actions: write
+
+concurrency:
+  group: approve-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == github.repository_owner &&
+      github.event.comment.author_association == 'OWNER' &&
+      startsWith(github.event.comment.body, '/aprovar')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.issue.number }}
+      BODY: ${{ github.event.comment.body }}
+      WHO: ${{ github.event.comment.user.login }}
+    steps:
+      - name: Acknowledge
+        id: cmd
+        run: |
+          # The first line must be exactly /aprovar (so "/aprovarX" or prose that starts with it does nothing).
+          first=$(printf '%s\n' "$BODY" | head -n1 | tr -d '\r' | sed 's/[[:space:]]*$//')
+          if [ "$first" != "/aprovar" ]; then echo "not a command"; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          gh api -X POST "repos/$REPO/issues/comments/${{ github.event.comment.id }}/reactions" -f content=eyes >/dev/null
+
+      - name: Check and merge
+        if: steps.cmd.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          say() { gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="$1" >/dev/null; }
+
+          pr=$(gh api "repos/$REPO/pulls/$PR")
+          state=$(jq -r .state <<<"$pr")
+          head_repo=$(jq -r .head.repo.full_name <<<"$pr")
+          sha=$(jq -r .head.sha <<<"$pr")
+          draft=$(jq -r .draft <<<"$pr")
+          if [ "$state" != open ]; then say "/aprovar: o PR não está aberto."; exit 0; fi
+          if [ "$head_repo" != "$REPO" ]; then say "/aprovar: só PRs de branches deste repositório (não de forks)."; exit 0; fi
+          if [ "$draft" = true ]; then say "/aprovar: o PR está como rascunho."; exit 0; fi
+
+          # GitHub computes mergeability in the background; ask a few times.
+          mergeable=null
+          for _ in 1 2 3 4 5 6; do
+            mergeable=$(gh api "repos/$REPO/pulls/$PR" --jq .mergeable)
+            [ "$mergeable" != null ] && break
+            sleep 5
+          done
+          if [ "$mergeable" != true ]; then say "/aprovar: o GitHub não confirma que o PR mescla sem conflito (mergeable=$mergeable)."; exit 0; fi
+
+          # Every check run on the head must have finished with success, neutral or skipped; this job's own
+          # run is on the default branch, not on the PR head, so it is not counted.
+          runs=$(gh api --paginate "repos/$REPO/commits/$sha/check-runs?per_page=100" --jq '.check_runs[] | [.name, .status, (.conclusion // "")] | @tsv')
+          if [ -z "$runs" ]; then say "/aprovar: nenhum check rodou no commit \`${sha:0:7}\`."; exit 0; fi
+          bad=$(awk -F'\t' '$2 != "completed" || ($3 != "success" && $3 != "neutral" && $3 != "skipped")' <<<"$runs")
+          if [ -n "$bad" ]; then
+            say "/aprovar: não mesclado, há checks pendentes ou com falha no commit \`${sha:0:7}\`:
+          \`\`\`
+          $bad
+          \`\`\`"
+            exit 0
+          fi
+
+          if ! out=$(gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=merge -f sha="$sha" 2>&1); then
+            say "/aprovar: o GitHub recusou o merge: $out"
+            exit 0
+          fi
+          say "/aprovar: mesclado (commit \`${sha:0:7}\`) a pedido de $WHO."
+
+          # A merge made with this workflow's token does not start push-triggered workflows, so start the
+          # site deploy explicitly.
+          gh workflow run pages.yml --repo "$REPO" --ref main || say "/aprovar: mesclado, mas não consegui disparar o deploy do site; rode o workflow pages manualmente."
