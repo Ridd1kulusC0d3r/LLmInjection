@@ -1,0 +1,44 @@
+{
+  "rule": "det-ai-prov-20261227-01-mcp-server-inbound-from-non-loopback.yml",
+  "document": 0,
+  "behaviour": "positives reproduce the behaviour in the rule description; negatives reproduce its documented false positives or near misses",
+  "positive": [
+    {
+      "Initiated": "false",
+      "Image": "/usr/bin/node",
+      "CommandLine": "node /usr/lib/node_modules/@agent-infra/mcp-server-commands/dist/index.js --port 8089",
+      "SourceIp": "203.0.113.45",
+      "DestinationPort": 8089
+    },
+    {
+      "Initiated": "false",
+      "Image": "/usr/bin/python3",
+      "CommandLine": "python3 -m fastmcp run server.py --transport http --host 0.0.0.0",
+      "SourceIp": "192.168.1.77",
+      "DestinationPort": 8000
+    }
+  ],
+  "negative": [
+    {
+      "Initiated": "false",
+      "Image": "/usr/bin/node",
+      "CommandLine": "node /usr/lib/node_modules/@agent-infra/mcp-server-filesystem/dist/index.js --port 8090",
+      "SourceIp": "127.0.0.1",
+      "DestinationPort": 8090
+    },
+    {
+      "Initiated": "true",
+      "Image": "/usr/bin/node",
+      "CommandLine": "node /usr/lib/node_modules/@agent-infra/mcp-server-browser/dist/index.js",
+      "SourceIp": "10.0.0.5",
+      "DestinationPort": 443
+    },
+    {
+      "Initiated": "false",
+      "Image": "/usr/sbin/sshd",
+      "CommandLine": "/usr/sbin/sshd -D",
+      "SourceIp": "203.0.113.45",
+      "DestinationPort": 22
+    }
+  ]
+}

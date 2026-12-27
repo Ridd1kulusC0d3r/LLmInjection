@@ -4,13 +4,13 @@
   "seed": 20261221,
   "maturity_note": "Synthetic replay built from each rule's own strings. It does not raise any detection to N3: the maturity scale reserves N3 for a replay of real telemetry recorded in the detection's validation field.",
   "background": {
-    "events": 3068,
+    "events": 3071,
     "replay_eval_benign": 3000,
-    "fixture_negatives": 68
+    "fixture_negatives": 71
   },
   "summary": {
-    "rules": 27,
-    "pass": 19,
+    "rules": 28,
+    "pass": 20,
     "fail": [
       "DET-AI-059",
       "DET-AI-060",
@@ -938,7 +938,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2,
+      "background_events": 5,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2664,7 +2664,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2,
+      "background_events": 5,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2790,6 +2790,85 @@
               "Image": "\\AppData\\Local\\a.exe",
               "ParentCommandLine": "synthetic-replay-benign",
               "ParentImage": "synthetic-replay-benign"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-PROV-20261227-01": {
+      "rule": "det-ai-prov-20261227-01-mcp-server-inbound-from-non-loopback.yml",
+      "document": 0,
+      "logsource": {
+        "category": "network_connection",
+        "product": "linux"
+      },
+      "fields": [
+        "CommandLine",
+        "Initiated",
+        "SourceIp"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 4,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_inbound",
+              "selection_mcp"
+            ],
+            "event": {
+              "CommandLine": "mcp-server-commands",
+              "Initiated": "false",
+              "SourceIp": "192.0.2.10"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_mcp"
+            ],
+            "flipped": "selection_inbound",
+            "event": {
+              "CommandLine": "@agent-infra/mcp-server",
+              "Initiated": "synthetic-replay-benign",
+              "SourceIp": "192.0.2.10"
+            }
+          },
+          {
+            "selections": [
+              "selection_inbound"
+            ],
+            "flipped": "selection_mcp",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Initiated": "false",
+              "SourceIp": "192.0.2.10"
+            }
+          },
+          {
+            "selections": [
+              "filter_loopback",
+              "selection_inbound",
+              "selection_mcp"
+            ],
+            "flipped": "filter_loopback",
+            "event": {
+              "CommandLine": "mcp-server-filesystem",
+              "Initiated": "false",
+              "SourceIp": "127.0.0.1"
             }
           }
         ]
