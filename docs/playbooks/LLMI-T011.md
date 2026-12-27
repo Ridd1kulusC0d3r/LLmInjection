@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 45 record(s), 54 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
-| Detections | 7 rule file(s), 8 specification(s) |
+| Detections | 8 rule file(s), 7 specification(s) |
 | Controls | 1 |
 | Benchmarks | 1 |
 
@@ -198,12 +198,12 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `Sysmon EID 1 or EDR process creation with Image, ParentImage and ParentCommandLine`, `skill install events (agent session logs) correlated by time`, `file creation events for .exe under %LOCALAPPDATA%`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-086-skill-helper-node-drops-localappdata-exe.yml). Experimental and not run against real telemetry.
 
-### DET-AI-PROV-20261226-01 · Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias
+### DET-AI-087 · Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias
 
 - **Severity:** high
 - **Hypothesis:** A Python process that loads or ingests model artifacts (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) opens a connection to a public request-inspection collector such as webhook.site, or to a wildcard-DNS alias of the cloud metadata address (169.254.169.254.sslip.io). JFrog's 2026-12-23 report on 40+ Hugging Face repositories aimed at model-ingestion infrastructure describes pickle payloads that collected environment data and metadata probes and posted them to a webhook.site collector, and SSRF probes through sslip.io. Complements DET-AI-061 and DET-AI-057. Sigma rule with a synthetic fixture (tests/sigma), replayed by scripts/synthetic_replay.py, which set the status from that replay; not tested against production telemetry.
 - **Telemetry:** `Linux network connection events (Sysmon for Linux EID 3, auditd connect, eBPF/EDR) with Image, CommandLine and DestinationHostname`, `DNS logs from model ingestion, training and inference workers`, `proxy logs for egress from ML workers`
-- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-087-model-loader-python-reaches-request-collector.yml). Experimental and not run against real telemetry.
 
 ## 4. Prevent it
 
@@ -219,7 +219,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 8 of 15 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 7 of 15 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

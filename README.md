@@ -64,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **31 of 86** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **33 of 87** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **167** | **209** | **291** | **28** | **1115** |
+| **92** | **167** | **209** | **293** | **28** | **1117** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **86** | **32** | **29** | **12** | **1141** | **173** |
+| **40** | **87** | **32** | **29** | **12** | **1143** | **173** |
 
 <!-- gen:stats:end -->
 
@@ -1445,6 +1445,8 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | fetch-mcp: SSRF guard skipped on redirect hops to literal IP addresses | `CVE-2026-159632`<br>`GHSA-5rr2-84x3-mw4g`<br>`GHSA-g73w-v5cm-jjpf` | ssrf | high | 2026-09-24 |
 | one-mcp: non-admin users read stored MCP service credentials | `CVE-2026-159135`<br>`GHSA-v45f-f96r-pmq4` | information-disclosure | high | 2026-12-24 |
 | IBM ContextForge MCP Gateway: a user calls another tenant's private… | `CVE-2026-133123` | authorization-bypass | high | 2026-12-22 |
+| UI-TARS-desktop @agent-infra MCP commands and filesystem servers… | `CVE-2026-81735` | missing-authentication | critical | 2026-08-27 |
+| Google MCP Toolbox: tools that overrode Authorized() ran without the… | `CVE-2026-115487`<br>`GHSA-9fp9-43mj-jp2w` | authorization-bypass | critical | 2026-12-14 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1676,7 +1678,8 @@ telemetry + detection
 | `DET-AI-084` | **Provider-Side Iterative Offensive Tool Development Loop (Generate, Report Error, Regenerate)** | inference-api | — | specification |
 | `DET-AI-085` | **Non-Browser Process Resolves C2 Through a Public Ethereum RPC (EtherHiding) on a Coding-Agent Workstation** | supply-chain | medium | tested |
 | `DET-AI-086` | **Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData** | endpoint | medium | tested |
-| `DET-AI-PROV-20261226-01` | **Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias** | network | high | tested |
+| `DET-AI-088` | **Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address** | mcp | high | tested |
+| `DET-AI-087` | **Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias** | network | high | tested |
 
 <!-- gen:detections:end -->
 
@@ -1779,7 +1782,7 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 798 |
+| **A** | Primary or authoritative | 800 |
 | **B** | Strong secondary | 250 |
 | **C** | Reputable press | 49 |
 | **D** | Community | 17 |
@@ -1789,7 +1792,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 401 |
+| **A** | System of record or first-party disclosure | 403 |
 | **B** | Established primary research or government | 476 |
 | **C** | Secondary or commercial-interest | 119 |
 | **D** | Self-published, community or aggregator | 114 |
@@ -1799,7 +1802,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 166 |
-| **2** | Probably true (first-hand) | 745 |
+| **2** | Probably true (first-hand) | 747 |
 | **3** | Possibly true (relayed) | 170 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |

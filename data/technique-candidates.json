@@ -506,7 +506,22 @@
       "promoted_to": null
     },
     {
-      "id": "CAND-PROV-20261226-01",
+      "id": "CAND-032",
+      "name": "Implant-Side Model and Skill Brokering Through an Attacker-Run MCP Service",
+      "status": "candidate",
+      "summary": "Malware on a victim device receives from its C2 the address of an attacker-operated MCP service and queries it at runtime for the models and the skill catalog (device-control tools) it may use, so the operator can swap providers and capabilities without shipping a new implant.",
+      "aliases": [],
+      "overlaps": [
+        "LLMI-T013",
+        "LLMI-T015",
+        "LLMI-T028"
+      ],
+      "evidence_sources": [],
+      "notes": "Proposed by the 2026-12-27 digest from Zscaler ThreatLabz 2026 Mobile Report (17 Dec 2026, read; https://www.zscaler.com/br/blogs/security-research/threatlabz-2026-mobile-report-how-ai-reshaping-android-malware): the BTMOB Android RAT queries a custom MCP service for DeepSeek, Grok, Kimi and GLM models and Android debugging/control skills. One sample, vendor-reported; no source record added yet (queue item RQ-DIG-20261227-06). Fold into LLMI-T013 unless a second family shows the pattern.",
+      "promoted_to": null
+    },
+    {
+      "id": "CAND-031",
       "name": "Model-Ingestion Pipeline Probing Through Uploaded Model Artifacts",
       "status": "candidate",
       "promoted_to": null,

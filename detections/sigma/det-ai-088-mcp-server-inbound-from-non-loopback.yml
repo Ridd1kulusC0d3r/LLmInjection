@@ -1,0 +1,49 @@
+title: Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address
+id: a657d304-2dc0-48cd-801c-903e01dd409e
+status: experimental
+description: >
+  Detects an inbound (accepted) network connection to a process whose command line identifies a local Model Context
+  Protocol server (mcp-http-server, @agent-infra/mcp-server-commands or mcp-server-filesystem, fastmcp, generic
+  mcp-server packages) from a peer that is not loopback. CVE-2026-81735 (UI-TARS-desktop, CVSS 10) records MCP
+  commands and filesystem servers that listened on every interface with no authentication, so any client able to
+  reach the port could run shell commands or read and write files as the server user; the fix only changes the
+  default bind to 127.0.0.1 and npm releases still predated it on 2026-12-26. A desktop MCP server that answers a
+  remote peer is either exposed by mistake or deliberately remote and should then sit behind authentication.
+  Complements DET-AI-074 (Host/Origin mismatch on MCP HTTP endpoints). Not tested against production telemetry.
+references:
+  - https://cveawg.mitre.org/api/cve/CVE-2026-81735
+  - https://github.com/bytedance/UI-TARS-desktop/pull/1918
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-27
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - attack.execution
+  - attack.t1059
+  - llminjection.det-ai-088
+  - llminjection.llmi-t024
+  - llminjection.llmi-t008
+logsource:
+  category: network_connection
+  product: linux
+detection:
+  selection_inbound:
+    Initiated: 'false'
+  selection_mcp:
+    CommandLine|contains:
+      - 'mcp-http-server'
+      - '@agent-infra/mcp-server'
+      - 'mcp-server-commands'
+      - 'mcp-server-filesystem'
+      - 'fastmcp'
+      - 'mcp-server-'
+  filter_loopback:
+    SourceIp|cidr:
+      - '127.0.0.0/8'
+      - '::1/128'
+  condition: selection_inbound and selection_mcp and not filter_loopback
+falsepositives:
+  - MCP servers intentionally published to a team behind an authenticating reverse proxy; scope the rule to developer desktops or allowlist the proxy address.
+  - Container port forwarding that rewrites the peer to a bridge address (172.17.0.1); allowlist the bridge only where the port is not published to the host network.
+level: high

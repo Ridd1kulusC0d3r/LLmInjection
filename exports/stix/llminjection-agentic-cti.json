@@ -13890,7 +13890,26 @@
     {
       "type": "x-llminjection-detection",
       "spec_version": "2.1",
-      "id": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "id": "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address",
+      "x_llminjection_id": "DET-AI-088",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "A local MCP server (mcp-http-server, @agent-infra/mcp-server-commands or -filesystem, fastmcp or a generic mcp-server package) accepts a connection from a peer that is not loopback. CVE-2026-81735 (UI-TARS-desktop, VulnCheck CNA, CVSS 10) records MCP commands and filesystem servers that listened on every interface with no authentication, letting any reachable client run shell commands or read and write files; the fix only moves the default bind to 127.0.0.1. Complements DET-AI-074. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. No exploitation in the wild is reported by the sources."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--871bdaac-ad71-55d3-88c3-ec19a974260b",
       "created": "2026-09-30T00:00:00.000Z",
       "modified": "2026-09-30T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
@@ -13898,7 +13917,7 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "name": "Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias",
-      "x_llminjection_id": "DET-AI-PROV-20261226-01",
+      "x_llminjection_id": "DET-AI-087",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "new-sdo"
@@ -42821,6 +42840,32 @@
     {
       "type": "x-llminjection-source",
       "spec_version": "2.1",
+      "id": "x-llminjection-source--ad6f210e-0a68-5319-a678-4ab4b5eca680",
+      "created": "2026-08-27T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CVE-2026-81735 record (VulnCheck CNA): UI-TARS-desktop @agent-infra MCP servers bind every interface without authentication, exposing arbitrary command execution",
+      "x_llminjection_id": "SRC-CVE-2026-81735-UI-TARS-MCP-BIND",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CVE Program / VulnCheck",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-81735",
+          "external_id": "SRC-CVE-2026-81735-UI-TARS-MCP-BIND"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
       "id": "x-llminjection-source--c9ff8071-7e52-5a3f-a707-3246acf737c4",
       "created": "2026-12-23T00:00:00.000Z",
       "modified": "2026-12-26T00:00:00.000Z",
@@ -42892,6 +42937,32 @@
           "source_name": "StepSecurity",
           "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
           "external_id": "SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--e6ff4b29-d5df-5677-835d-91ca40da106f",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CVE-2026-115487 record (Google CNA): authentication bypass in Google MCP Toolbox via tool-level Authorized() override",
+      "x_llminjection_id": "SRC-CVE-2026-115487-GOOGLE-MCP-TOOLBOX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CVE Program / Google",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-115487",
+          "external_id": "SRC-CVE-2026-115487-GOOGLE-MCP-TOOLBOX"
         }
       ],
       "x_llminjection_grade": "A"
@@ -51540,6 +51611,65 @@
           "source_name": "cve",
           "external_id": "CVE-2026-133123",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-133123"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--1a727946-45f0-53b4-8e3a-bf427a8b672f",
+      "created": "2026-08-27T00:00:00.000Z",
+      "modified": "2026-08-27T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "UI-TARS-desktop @agent-infra MCP commands and filesystem servers listen on every interface without authentication",
+      "x_llminjection_id": "VULN-UI-TARS-MCP-CVE-2026-81735",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-306; CVSS 4.0 and 3.1 10.0 (VulnCheck). mcp-http-server defaulted to listening on :: so the Streamable HTTP and SSE transports bound every interface, and the commands and filesystem entry points passed no auth middleware: any client reaching the port could call run_command (passed to child_process.exec) or read and write files as the server user. The fix only changes the default bind to 127.0.0.1 and the package version did not change, so the boundary is the commit, not a release; a 2026-12-26 analysis (not a recorded source here) says npm latest still predated it. CISA ADP SSVC: exploitation none, automatable yes. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-81735",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-81735"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--fb907315-767a-5022-9e1d-c1728158dc54",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Google MCP Toolbox: tools that overrode Authorized() ran without the configured authRequired check",
+      "x_llminjection_id": "VULN-GOOGLE-MCP-TOOLBOX-CVE-2026-115487",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-306 and CWE-862; CVSS 4.0 9.5 (Google), CVSS 3.1 9.1 (CISA ADP). The fixing pull request (merged 2026-10-12, released in 1.15.0 on 2026-10-22) says 25 tools overrode Authorized() to always return true, so authRequired showed in the tool manifest but was not enforced; the CVE says unauthenticated remote callers could run privileged tools and change downstream Google Cloud resources when UseClientOAuth is disabled. CISA ADP SSVC: exploitation none. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-115487",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-115487"
+        },
+        {
+          "source_name": "ghsa",
+          "external_id": "GHSA-9fp9-43mj-jp2w",
+          "url": "https://github.com/advisories/GHSA-9fp9-43mj-jp2w"
         }
       ]
     },
@@ -77270,7 +77400,7 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--3700362a-3fa7-5e73-932f-58a6b4f294a0",
+      "id": "relationship--7c1d7d49-01cd-51c6-ad26-cf29e21df242",
       "created": "2026-09-30T00:00:00.000Z",
       "modified": "2026-09-30T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
@@ -77278,10 +77408,10 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "relationship_type": "detects",
-      "source_ref": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
-      "target_ref": "attack-pattern--8861f9bb-b1b1-5766-91e9-1dfcd7167a56",
+      "source_ref": "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9",
+      "target_ref": "attack-pattern--d592c03b-4f3b-5536-b076-d58b1e38b851",
       "confidence": 60,
-      "x_llminjection_id": "REL-PROV-20261226-01",
+      "x_llminjection_id": "REL-1312",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -77291,7 +77421,7 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--ead21c0c-cb4a-5158-b863-9b9507833032",
+      "id": "relationship--23ba8052-b99b-505e-b729-edbb538ebd88",
       "created": "2026-09-30T00:00:00.000Z",
       "modified": "2026-09-30T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
@@ -77299,10 +77429,52 @@
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
       "relationship_type": "detects",
-      "source_ref": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "source_ref": "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9",
+      "target_ref": "attack-pattern--15a4def0-bb39-5a6a-b374-ca0febde9e8a",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1313",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6c37c78a-6121-505b-b24c-14b474442979",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--871bdaac-ad71-55d3-88c3-ec19a974260b",
+      "target_ref": "attack-pattern--8861f9bb-b1b1-5766-91e9-1dfcd7167a56",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1310",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0636d580-e5b8-5315-9203-da13398d34f6",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--871bdaac-ad71-55d3-88c3-ec19a974260b",
       "target_ref": "attack-pattern--84dd17e9-f48b-5f64-95b1-0e8e7598a5e1",
       "confidence": 60,
-      "x_llminjection_id": "REL-PROV-20261226-02",
+      "x_llminjection_id": "REL-1311",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -99131,6 +99303,48 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--6370288a-c489-50a0-b21a-5a56d6242f35",
+      "created": "2026-08-27T00:00:00.000Z",
+      "modified": "2026-08-27T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--1a727946-45f0-53b4-8e3a-bf427a8b672f",
+      "target_ref": "x-llminjection-source--ad6f210e-0a68-5319-a678-4ab4b5eca680",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-UI-TARS-MCP-CVE-2026-81735>SRC-CVE-2026-81735-UI-TARS-MCP-BIND",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--53064bbb-60af-5b0f-85fa-f18a9d17776d",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--fb907315-767a-5022-9e1d-c1728158dc54",
+      "target_ref": "x-llminjection-source--e6ff4b29-d5df-5677-835d-91ca40da106f",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-GOOGLE-MCP-TOOLBOX-CVE-2026-115487>SRC-CVE-2026-115487-GOOGLE-MCP-TOOLBOX",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--0343f4c4-d621-54ad-a521-73e6b9da64f2",
       "created": "2026-11-13T00:00:00.000Z",
       "modified": "2026-11-13T00:00:00.000Z",
@@ -119463,32 +119677,84 @@
       "created": "2026-12-26T00:00:00.000Z",
       "modified": "2026-12-26T00:00:00.000Z",
       "type": "indicator",
-      "id": "indicator--39864c79-d3ae-5d51-a7e6-fe326115b04c",
-      "name": "DET-AI-pro",
+      "id": "indicator--fc886ed0-69d4-5fa1-9c7f-8a14490a3bec",
+      "name": "DET-AI-087 Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias",
       "indicator_types": [
         "malicious-activity"
       ],
-      "pattern": "title: Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias\nid: 665bb089-a6fb-4821-9864-fe381e92203a\nstatus: experimental\ndescription: >\n  Detects an outbound connection from a Python process whose command line points to model loading or ingestion\n  (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) to a public request-inspection\n  collector (webhook.site and similar) or to a wildcard-DNS alias that resolves to cloud metadata (sslip.io, nip.io).\n  JFrog (2026-12-23) describes 40+ Hugging Face repositories whose pickle payloads collected environment variables,\n  probed localhost services and cloud metadata, and posted the results to a webhook.site collector, plus SSRF probes\n  through 169.254.169.254.sslip.io, aimed at a service that downloads and processes uploaded LoRA models. A model file\n  should never need to talk to a request collector. Complements DET-AI-061 (MCP fetch tools to metadata) and\n  DET-AI-057 (MLflow webhook to metadata). Not tested against production telemetry.\nreferences:\n  - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-26\ntags:\n  - attack.exfiltration\n  - attack.t1567\n  - attack.credential-access\n  - attack.t1552.005\n  - llminjection.det-ai-prov-20261226-01\n  - llminjection.llmi-t010\n  - llminjection.llmi-t011\nlogsource:\n  category: network_connection\n  product: linux\ndetection:\n  selection_python:\n    Image|endswith:\n      - '/python'\n      - '/python3'\n  selection_model_loading:\n    CommandLine|contains:\n      - 'transformers'\n      - 'diffusers'\n      - 'safetensors'\n      - 'huggingface_hub'\n      - 'hf_hub_download'\n      - 'lora'\n      - 'torch.load'\n  selection_collector:\n    - DestinationHostname|endswith:\n        - 'webhook.site'\n        - 'requestcatcher.com'\n        - 'pipedream.net'\n        - 'requestbin.net'\n        - 'oastify.com'\n        - 'interact.sh'\n    - DestinationHostname|contains:\n        - '169.254.169.254.sslip.io'\n        - '169.254.169.254.nip.io'\n        - '.sslip.io'\n  condition: selection_python and selection_model_loading and selection_collector\nfalsepositives:\n  - Developers deliberately testing webhooks from a notebook that also imports transformers; scope the rule to ingestion, training and inference workers.\n  - Internal tooling that uses sslip.io or nip.io for local routing; allowlist the exact hostnames.\nlevel: high\n",
+      "pattern": "title: Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias\nid: 665bb089-a6fb-4821-9864-fe381e92203a\nstatus: experimental\ndescription: >\n  Detects an outbound connection from a Python process whose command line points to model loading or ingestion\n  (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) to a public request-inspection\n  collector (webhook.site and similar) or to a wildcard-DNS alias that resolves to cloud metadata (sslip.io, nip.io).\n  JFrog (2026-12-23) describes 40+ Hugging Face repositories whose pickle payloads collected environment variables,\n  probed localhost services and cloud metadata, and posted the results to a webhook.site collector, plus SSRF probes\n  through 169.254.169.254.sslip.io, aimed at a service that downloads and processes uploaded LoRA models. A model file\n  should never need to talk to a request collector. Complements DET-AI-061 (MCP fetch tools to metadata) and\n  DET-AI-057 (MLflow webhook to metadata). Not tested against production telemetry.\nreferences:\n  - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-26\ntags:\n  - attack.exfiltration\n  - attack.t1567\n  - attack.credential-access\n  - attack.t1552.005\n  - llminjection.det-ai-087\n  - llminjection.llmi-t010\n  - llminjection.llmi-t011\nlogsource:\n  category: network_connection\n  product: linux\ndetection:\n  selection_python:\n    Image|endswith:\n      - '/python'\n      - '/python3'\n  selection_model_loading:\n    CommandLine|contains:\n      - 'transformers'\n      - 'diffusers'\n      - 'safetensors'\n      - 'huggingface_hub'\n      - 'hf_hub_download'\n      - 'lora'\n      - 'torch.load'\n  selection_collector:\n    - DestinationHostname|endswith:\n        - 'webhook.site'\n        - 'requestcatcher.com'\n        - 'pipedream.net'\n        - 'requestbin.net'\n        - 'oastify.com'\n        - 'interact.sh'\n    - DestinationHostname|contains:\n        - '169.254.169.254.sslip.io'\n        - '169.254.169.254.nip.io'\n        - '.sslip.io'\n  condition: selection_python and selection_model_loading and selection_collector\nfalsepositives:\n  - Developers deliberately testing webhooks from a notebook that also imports transformers; scope the rule to ingestion, training and inference workers.\n  - Internal tooling that uses sslip.io or nip.io for local routing; allowlist the exact hostnames.\nlevel: high\n",
       "pattern_type": "sigma",
       "valid_from": "2026-12-26T00:00:00.000Z",
       "external_references": [
         {
           "source_name": "llminjection",
-          "external_id": "DET-AI-pro"
+          "external_id": "DET-AI-087"
         }
       ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-26T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--a8e1261e-9cdd-53bd-af75-6bf8272b35fa",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--fc886ed0-69d4-5fa1-9c7f-8a14490a3bec",
+      "target_ref": "x-llminjection-detection--871bdaac-ad71-55d3-88c3-ec19a974260b"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-27T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--512899f7-af68-5a8d-8dcd-e47d7646aebf",
+      "name": "DET-AI-088 Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address\nid: a657d304-2dc0-48cd-801c-903e01dd409e\nstatus: experimental\ndescription: >\n  Detects an inbound (accepted) network connection to a process whose command line identifies a local Model Context\n  Protocol server (mcp-http-server, @agent-infra/mcp-server-commands or mcp-server-filesystem, fastmcp, generic\n  mcp-server packages) from a peer that is not loopback. CVE-2026-81735 (UI-TARS-desktop, CVSS 10) records MCP\n  commands and filesystem servers that listened on every interface with no authentication, so any client able to\n  reach the port could run shell commands or read and write files as the server user; the fix only changes the\n  default bind to 127.0.0.1 and npm releases still predated it on 2026-12-26. A desktop MCP server that answers a\n  remote peer is either exposed by mistake or deliberately remote and should then sit behind authentication.\n  Complements DET-AI-074 (Host/Origin mismatch on MCP HTTP endpoints). Not tested against production telemetry.\nreferences:\n  - https://cveawg.mitre.org/api/cve/CVE-2026-81735\n  - https://github.com/bytedance/UI-TARS-desktop/pull/1918\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-27\ntags:\n  - attack.initial-access\n  - attack.t1190\n  - attack.execution\n  - attack.t1059\n  - llminjection.det-ai-088\n  - llminjection.llmi-t024\n  - llminjection.llmi-t008\nlogsource:\n  category: network_connection\n  product: linux\ndetection:\n  selection_inbound:\n    Initiated: 'false'\n  selection_mcp:\n    CommandLine|contains:\n      - 'mcp-http-server'\n      - '@agent-infra/mcp-server'\n      - 'mcp-server-commands'\n      - 'mcp-server-filesystem'\n      - 'fastmcp'\n      - 'mcp-server-'\n  filter_loopback:\n    SourceIp|cidr:\n      - '127.0.0.0/8'\n      - '::1/128'\n  condition: selection_inbound and selection_mcp and not filter_loopback\nfalsepositives:\n  - MCP servers intentionally published to a team behind an authenticating reverse proxy; scope the rule to developer desktops or allowlist the proxy address.\n  - Container port forwarding that rewrites the peer to a bridge address (172.17.0.1); allowlist the bridge only where the port is not published to the host network.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-27T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-088"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-27T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--6a1c9286-7c18-55c9-a3e0-89fccb5aca78",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--512899f7-af68-5a8d-8dcd-e47d7646aebf",
+      "target_ref": "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9"
     },
     {
       "type": "report",
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-26T00:00:00.000Z",
+      "modified": "2026-12-27T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-26",
+      "name": "LLMInjection AI-threat dataset, 2026-12-27",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -119498,7 +119764,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-26T00:00:00.000Z",
+      "published": "2026-12-27T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -120194,7 +120460,8 @@
         "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
         "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
         "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
-        "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+        "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9",
+        "x-llminjection-detection--871bdaac-ad71-55d3-88c3-ec19a974260b",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -121307,9 +121574,11 @@
         "x-llminjection-source--e616982d-1587-5dfa-bd95-5f2725720f3f",
         "x-llminjection-source--1097813e-614b-5966-bee4-2840192a0481",
         "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+        "x-llminjection-source--ad6f210e-0a68-5319-a678-4ab4b5eca680",
         "x-llminjection-source--c9ff8071-7e52-5a3f-a707-3246acf737c4",
         "x-llminjection-source--f8065052-58ac-56fa-b942-ac763460a8bf",
         "x-llminjection-source--b909bce5-7388-553f-ae16-0d1f47c22e13",
+        "x-llminjection-source--e6ff4b29-d5df-5677-835d-91ca40da106f",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -121601,6 +121870,8 @@
         "vulnerability--6755cd7d-1fdc-5a69-bed3-2029af632752",
         "vulnerability--39604844-80fa-526b-a1f7-f0520867427d",
         "vulnerability--41d99902-254e-5a79-a50a-02d2f6f66758",
+        "vulnerability--1a727946-45f0-53b4-8e3a-bf427a8b672f",
+        "vulnerability--fb907315-767a-5022-9e1d-c1728158dc54",
         "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
         "tool--6e5b0813-8e45-5ca9-9452-75bf54e35821",
         "tool--7d339828-1353-5e5c-9dc5-914f3c8d79cf",
@@ -122835,8 +123106,10 @@
         "relationship--c94c804f-1492-5000-985c-0a2709efaffe",
         "relationship--2998a03c-e79e-5fcd-9267-36c5c26a6f81",
         "relationship--2b6ddf0c-6149-5812-9df6-3a6eff4baec8",
-        "relationship--3700362a-3fa7-5e73-932f-58a6b4f294a0",
-        "relationship--ead21c0c-cb4a-5158-b863-9b9507833032",
+        "relationship--7c1d7d49-01cd-51c6-ad26-cf29e21df242",
+        "relationship--23ba8052-b99b-505e-b729-edbb538ebd88",
+        "relationship--6c37c78a-6121-505b-b24c-14b474442979",
+        "relationship--0636d580-e5b8-5315-9203-da13398d34f6",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -123876,6 +124149,8 @@
         "relationship--ce3d0803-3419-58fe-b3f3-b53fdc8cd2ed",
         "relationship--31487223-caee-504d-a3ba-8a36efac069e",
         "relationship--b8a6e579-e7c1-5fdd-86c1-95a7e6b3ac1d",
+        "relationship--6370288a-c489-50a0-b21a-5a56d6242f35",
+        "relationship--53064bbb-60af-5b0f-85fa-f18a9d17776d",
         "relationship--0343f4c4-d621-54ad-a521-73e6b9da64f2",
         "relationship--fc3a73c6-5f87-5789-92e5-af5b0dddac0e",
         "relationship--faf03a0e-ee4c-5f08-98cc-029cfed84229",
@@ -124784,7 +125059,10 @@
         "relationship--65c624b8-5d23-5474-9b93-858f95fbff44",
         "indicator--587abd03-9337-5f40-9fec-610b1d72b3e0",
         "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3",
-        "indicator--39864c79-d3ae-5d51-a7e6-fe326115b04c"
+        "indicator--fc886ed0-69d4-5fa1-9c7f-8a14490a3bec",
+        "relationship--a8e1261e-9cdd-53bd-af75-6bf8272b35fa",
+        "indicator--512899f7-af68-5a8d-8dcd-e47d7646aebf",
+        "relationship--6a1c9286-7c18-55c9-a3e0-89fccb5aca78"
       ]
     }
   ]
