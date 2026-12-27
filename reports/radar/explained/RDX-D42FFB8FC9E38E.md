@@ -14,7 +14,7 @@ Fonte: <https://arxiv.org/abs/2612.29683>
 | Status de evidência | demonstrated |
 | Confiança automática | low |
 | Técnicas (automático) | LLMI-T002 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 
