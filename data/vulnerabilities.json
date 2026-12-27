@@ -7933,7 +7933,432 @@
     "ai_relation": "ai-software",
     "summary": "CWE-306 and CWE-862; CVSS 4.0 9.5 (Google), CVSS 3.1 9.1 (CISA ADP). The fixing pull request (merged 2026-10-12, released in 1.15.0 on 2026-10-22) says 25 tools overrode Authorized() to always return true, so authRequired showed in the tool manifest but was not enforced; the CVE says unauthenticated remote callers could run privileged tools and change downstream Google Cloud resources when UseClientOAuth is disabled. CISA ADP SSVC: exploitation none. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-CVE-2026-115487-GOOGLE-MCP-TOOLBOX"
+      "SRC-CVE-2026-115487-GOOGLE-MCP-TOOLBOX",
+      "SRC-OSTORLAB-MCP-TOOLBOX-115487"
+    ]
+  },
+  {
+    "id": "VULN-MCP-TS-SDK-CVE-2026-111767",
+    "type": "vulnerability",
+    "name": "MCP TypeScript SDK: the task store ignores the session, so one client reads another's tasks",
+    "kind": "authorization-bypass",
+    "package": "@modelcontextprotocol/sdk",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-111767"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 1.24.0, <= 1.31.0"
+    ],
+    "patched": [
+      "1.32.0"
+    ],
+    "published": "2026-10-20",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 8.6. Task lookups are not tied to the session that created them. Fixed in 1.32.0. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CORGEA-MCP-TS-SDK-2026-10"
+    ]
+  },
+  {
+    "id": "VULN-MCP-TS-SDK-CVE-2026-111770",
+    "type": "vulnerability",
+    "name": "MCP TypeScript SDK: one server instance shared by several clients leaks responses between them",
+    "kind": "information-disclosure",
+    "package": "@modelcontextprotocol/server",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-111770"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 2.0.0, <= 2.2.0"
+    ],
+    "patched": [
+      "2.3.0"
+    ],
+    "published": "2026-10-20",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 7.7. A shared server instance can deliver one client's response to another; the pattern appeared in the project's own README examples. Create one server instance per client. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CORGEA-MCP-TS-SDK-2026-10"
+    ]
+  },
+  {
+    "id": "VULN-MCP-TS-SDK-CVE-2026-111768",
+    "type": "vulnerability",
+    "name": "MCP TypeScript SDK: input-driven memory exhaustion",
+    "kind": "denial-of-service",
+    "package": "@modelcontextprotocol/sdk, @modelcontextprotocol/server",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-111768"
+    ],
+    "severity": "high",
+    "affected": [
+      "sdk >= 1.3.0, <= 1.31.0",
+      "server >= 2.0.0, <= 2.2.0"
+    ],
+    "patched": [
+      "sdk 1.32.0",
+      "server 2.3.0"
+    ],
+    "published": "2026-10-20",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 7.5. Remote input can exhaust the server's memory. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CORGEA-MCP-TS-SDK-2026-10"
+    ]
+  },
+  {
+    "id": "VULN-MCP-TS-SDK-CVE-2026-111771",
+    "type": "vulnerability",
+    "name": "MCP TypeScript SDK: bearer tokens issued for another service are accepted",
+    "kind": "authentication-bypass",
+    "package": "@modelcontextprotocol/sdk",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-111771"
+    ],
+    "severity": "moderate",
+    "affected": [
+      ">= 1.6.0, <= 1.31.0"
+    ],
+    "patched": [
+      "1.32.0"
+    ],
+    "published": "2026-10-20",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 6.8. The token audience is not checked. Upgrading alone does not close it: the maintainers say expectedResource must be set in the code. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CORGEA-MCP-TS-SDK-2026-10"
+    ]
+  },
+  {
+    "id": "VULN-MCP-TS-SDK-CVE-2026-111769",
+    "type": "vulnerability",
+    "name": "MCP TypeScript SDK: secrets follow cross-origin redirects",
+    "kind": "credential-exposure",
+    "package": "@modelcontextprotocol/sdk, @modelcontextprotocol/client",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-111769"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "sdk <= 1.31.0"
+    ],
+    "patched": [
+      "sdk 1.32.0",
+      "client 2.3.0"
+    ],
+    "published": "2026-10-20",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 6.5. Authentication data is sent on to another origin when a server redirects the client. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CORGEA-MCP-TS-SDK-2026-10"
+    ]
+  },
+  {
+    "id": "VULN-MCP-TS-SDK-GHSA-F897-62HF-6GXQ",
+    "type": "vulnerability",
+    "name": "MCP TypeScript SDK: advisory without a CVE, fixed in 1.30.1",
+    "kind": "denial-of-service",
+    "package": "@modelcontextprotocol/sdk",
+    "ecosystem": "npm",
+    "identifiers": [
+      "GHSA-f897-62hf-6gxq"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 1.30.1"
+    ],
+    "patched": [
+      "1.30.1"
+    ],
+    "published": "2026-10-20",
+    "confidence": "low",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 7.5, listed in Corgea's advisory set with no CVE. Read only in that set. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CORGEA-MCP-TS-SDK-2026-10"
+    ]
+  },
+  {
+    "id": "VULN-MCP-TS-SDK-CVE-2026-104850",
+    "type": "vulnerability",
+    "name": "MCP TypeScript SDK OAuth client: the server can choose who receives stored credentials",
+    "kind": "credential-exposure",
+    "package": "@modelcontextprotocol/sdk",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-104850"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 1.31.0"
+    ],
+    "patched": [
+      "1.31.0"
+    ],
+    "published": "2026-10-20",
+    "confidence": "low",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 7.5. A malicious server can direct the OAuth client's stored credentials to a destination it picks. Fixed in 1.31.0. Read once, in the advisory database entry; the date is that of the advisory set. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GITLAB-MCP-TS-SDK-104850"
+    ]
+  },
+  {
+    "id": "VULN-LM-STUDIO-CVE-2026-133995",
+    "type": "vulnerability",
+    "name": "LM Studio: unauthenticated remote code execution through an MCP tool schema",
+    "kind": "code-injection",
+    "package": "LM Studio",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-133995",
+      "ZDI-26-1121"
+    ],
+    "severity": "critical",
+    "affected": [
+      "< 0.4.16"
+    ],
+    "patched": [
+      "0.4.16"
+    ],
+    "published": "2026-11-24",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 9.8. LM Studio generated code from a supplied MCP tool schema without validating it, which gave code execution without authentication. Fixed in 0.4.16. No exploitation reported in the advisory. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ZDI-26-1121-LM-STUDIO"
+    ]
+  },
+  {
+    "id": "VULN-FLOWISE-CVE-2026-158234",
+    "type": "vulnerability",
+    "name": "Flowise: public chatflow data exposes MCP bearer tokens without login",
+    "kind": "information-disclosure",
+    "package": "flowise",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-158234"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 3.1.0, <= 3.1.4"
+    ],
+    "patched": [],
+    "published": "2026-12-22",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 4.0 8.7, CWE-212. The function that should strip secrets from a public chatflow leaves MCP tokens, custom MCP configuration and authentication headers readable. No fixed version is named in the advisory (as of 2026-12-27): make public chatflows private and rotate the keys. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-VULNCHECK-FLOWISE-158234"
+    ]
+  },
+  {
+    "id": "VULN-PORTKEY-CVE-2026-156320",
+    "type": "vulnerability",
+    "name": "Portkey AI Gateway: log stream without authentication exposes provider keys, prompts and responses",
+    "kind": "missing-authentication",
+    "package": "@portkey-ai/gateway",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-156320"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 1.8.3, <= 1.15.2"
+    ],
+    "patched": [],
+    "published": "2026-12-20",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 4.0 8.7, CVSS 3.1 7.5, CWE-306. The /log/stream route needs no login in default mode. The fix status conflicts: the entry read lists no fixed version, while Portkey's own discussion says versions above 1.16.0 require an admin token. Block the route at the proxy and upgrade. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OPENADVISORIES-PORTKEY-156320"
+    ]
+  },
+  {
+    "id": "VULN-LLAMACPP-RPC-CVE-2026-155920",
+    "type": "vulnerability",
+    "name": "llama.cpp RPC server: unauthenticated out-of-bounds read and write (zero-stride tensor)",
+    "kind": "memory-corruption",
+    "package": "ggml-org/llama.cpp",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-155920"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">= b12658, <= b13656"
+    ],
+    "patched": [],
+    "published": "2026-12-18",
+    "confidence": "high",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 4.0 9.3, CVSS 3.1 9.8. A crafted tensor passes the bounds checks of ggml-rpc-server. No fixed build as of 2026-12-23. The upper bound varies between sources (b13467, b13638, b13656). The server listens on 127.0.0.1:50052 by default, so exposure depends on configuration. No exploitation known. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-VULNCHECK-LLAMACPP-155920",
+      "SRC-OSTORLAB-LLAMACPP-RPC-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-LLAMACPP-RPC-CVE-2026-158483",
+    "type": "vulnerability",
+    "name": "llama.cpp RPC server: second memory flaw, also without a fixed build",
+    "kind": "memory-corruption",
+    "package": "ggml-org/llama.cpp",
+    "ecosystem": "Application",
+    "identifiers": [
+      "CVE-2026-158483"
+    ],
+    "severity": "high",
+    "affected": [
+      "<= b13638"
+    ],
+    "patched": [],
+    "published": "2026-12-23",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 8.8. Second flaw in the same RPC server. No fixed build as of 2026-12-23 and no exploitation known: keep the RPC port off the network. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-OSTORLAB-LLAMACPP-RPC-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-ODYSSEUS-GHSA-HGM4-3PG8-WF52",
+    "type": "vulnerability",
+    "name": "Odysseus AI workspace: outside text in the scheduled check-in can trigger commands",
+    "kind": "prompt-injection-to-rce",
+    "package": "Odysseus",
+    "ecosystem": "Application",
+    "identifiers": [
+      "GHSA-hgm4-3pg8-wf52"
+    ],
+    "severity": "critical",
+    "affected": [
+      "<= 1.0.3"
+    ],
+    "patched": [
+      "1.0.4-dev.s1"
+    ],
+    "published": "2026-12-16",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "The scheduled check-in joins news feeds, calendar, notes and tool output in one prompt, so outside text can lead to shell, file or e-mail actions with no click. The only fix on 2026-12-16 was an interim build; no CVE. Turn scheduled tasks off until a stable release. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ENDOR-ODYSSEUS-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-ODYSSEUS-GHSA-FHQP-JWRR-Q4P5",
+    "type": "vulnerability",
+    "name": "Odysseus AI workspace: script injection in document titles",
+    "kind": "cross-site-scripting",
+    "package": "Odysseus",
+    "ecosystem": "Application",
+    "identifiers": [
+      "GHSA-fhqp-jwrr-q4p5"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "<= 1.0.3"
+    ],
+    "patched": [
+      "1.0.4-dev.s1"
+    ],
+    "published": "2026-12-16",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "Moderate cross-site scripting in document titles, reported with GHSA-hgm4-3pg8-wf52. No CVE. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ENDOR-ODYSSEUS-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-KIRO-WEB-CVE-2026-136267",
+    "type": "vulnerability",
+    "name": "Kiro Web: tool-call markup in a file or page executed without consent",
+    "kind": "prompt-injection",
+    "package": "Kiro Web",
+    "ecosystem": "SaaS",
+    "identifiers": [
+      "CVE-2026-136267"
+    ],
+    "severity": "high",
+    "affected": [
+      "service, 2026-05-18 to 2026-10-30"
+    ],
+    "patched": [
+      "service-side fix 2026-10-30"
+    ],
+    "published": "2026-11-25",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "Five listed models could repeat tool-call markup found in content, which the service then executed without asking. Fixed on the service side on 2026-10-30; no customer action. The bulletin states no exploitation. Severity here is this repository's reading, since the text read gives no score. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AWS-2026-202-KIRO-WEB"
+    ]
+  },
+  {
+    "id": "VULN-VSCODE-CVE-2026-102230",
+    "type": "vulnerability",
+    "name": "VS Code: the integrated browser could upload local files without path approval",
+    "kind": "missing-authorization",
+    "package": "microsoft/vscode",
+    "ecosystem": "Microsoft",
+    "identifiers": [
+      "CVE-2026-102230",
+      "GHSA-f56j-7499-5hch"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 1.145.3"
+    ],
+    "patched": [
+      "1.145.3"
+    ],
+    "published": "2026-11-10",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "An agent driving the integrated browser could upload local files without the user approving the path. Fixed in 1.145.3. No exploitation stated. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-VSCODE-102230"
+    ]
+  },
+  {
+    "id": "VULN-VSCODE-CVE-2026-120782",
+    "type": "vulnerability",
+    "name": "VS Code: local-command syntax in an agent message runs as if the user typed it",
+    "kind": "command-execution",
+    "package": "microsoft/vscode",
+    "ecosystem": "Microsoft",
+    "identifiers": [
+      "CVE-2026-120782",
+      "GHSA-w9fm-7vcm-cvq4"
+    ],
+    "severity": "moderate",
+    "affected": [
+      "< 1.145.3"
+    ],
+    "patched": [
+      "1.145.3"
+    ],
+    "published": "2026-11-10",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 6.8. Command syntax in an agent's message could be treated as user input. Fixed in 1.145.3. No exploitation stated. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-VSCODE-120782"
     ]
   }
 ]

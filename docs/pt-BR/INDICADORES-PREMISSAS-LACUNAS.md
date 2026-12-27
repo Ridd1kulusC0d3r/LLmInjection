@@ -9,7 +9,7 @@ Escalas usadas aqui: confiança alta, média ou baixa (qualidade da base do sina
 Fonte: `data/indicators-warnings.json`. Builder: `python3 scripts/build_indicators_warnings.py`. Um sinal só aparece como observado ou parcial quando um registro já o mostra; esse registro está na coluna Evidência.
 
 <!-- BEGIN cti:iw -->
-44 sinais em 2026-12-21: 15 observados, 4 parciais, 25 não observados; 15 com confiança baixa. Revisão: 2027-03-01.
+44 sinais em 2026-12-21: 15 observados, 5 parciais, 24 não observados; 15 com confiança baixa. Revisão: 2027-03-01.
 
 ### KJ1: O plano de controle de IA (gateways, construtores de agentes, MLOps) continuará sendo o alvo preferido de exploração em massa.
 
@@ -155,7 +155,7 @@ Fonte: `data/indicators-warnings.json`. Builder: `python3 scripts/build_indicato
 | --- | --- | --- | --- | --- | --- |
 | **IW-038** Um trimestre de coleta pelos feeds regionais sem caso novo de framework agêntico contra o setor financeiro brasileiro ou latino-americano. Ausência só conta depois que os feeds de CERTs nacionais em fila (RQ-LATAM-FEED) estiverem em coleta. | diminui | não observado (2026-12-21) | FEED-LLMI-DAILY-DIGEST; Feeds do radar com palavras-chave em português e espanhol (CERT.br, Banco Central) | — | baixa |
 | **IW-043** Vítima brasileira de caso com IA citada em fonte primária. A Atos nomeia vítimas no Brasil, Paraguai e Argentina; o caso de Goiás é fraude com imagens geradas por IA. | aumenta | observado (2026-12-21) | FEED-LLMI-DAILY-DIGEST; Registros com região BR (data/victimology.json) | `INCIDENT-ATOS-ARTEX-LATAM-2026-12`, `INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12`, `CAMPAIGN-SHADOW-AETHER-064` | média |
-| **IW-044** Aviso do CERT.br, do CTIR Gov ou de regulador brasileiro sobre caso com IA. Impacto regional não demonstrado nas fontes consultadas. | aumenta | não observado (2026-12-21) | FEED-LLMI-DAILY-DIGEST; Feeds do CERT.br e do Banco Central no radar; CTIR Gov em fila (RQ-LATAM-FEED) | — | baixa |
+| **IW-044** Aviso do CERT.br, do CTIR Gov ou de regulador brasileiro sobre caso com IA. O Banco Central tratou do tema: a ata do 67º Comef cita IA em ataques, sem nomear caso. O caso do prestador de criptoativos vem só da imprensa. CERT.br e CTIR Gov ainda sem aviso. | aumenta | parcial (2026-12-27) | FEED-LLMI-DAILY-DIGEST; Feeds do CERT.br e do Banco Central no radar; CTIR Gov em fila (RQ-LATAM-FEED) | `SRC-BCB-COMEF-67-2026-11`, `INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026` | baixa |
 <!-- END cti:iw -->
 
 ## 2. Checagem de premissas-chave
@@ -208,7 +208,7 @@ Fonte: `data/key-assumptions.json`. Builder: `python3 scripts/build_key_assumpti
 Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_gaps.py`. Consolida as lacunas dos diamantes (`data/diamond-model.json`), das ACH (`data/ach.json`), dos dossiês de ferramenta (`data/tool-dossiers/*.json`) e as que `scripts/cti_model.py` desenha como lacuna (fases da kill chain sem descrição, vértice vazio, caçada e IOA sem detecção). Cada lacuna existente aparece como origem de exatamente uma entrada; o `--check` falha se alguma ficar de fora.
 
 <!-- BEGIN cti:cg -->
-270 lacunas consolidadas de 274 origens em 2026-12-21; PIR-01 7, PIR-02 18, PIR-03 16, PIR-04 208, PIR-05 12, PIR-06 9. 252 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
+273 lacunas consolidadas de 277 origens em 2026-12-21; PIR-01 7, PIR-02 18, PIR-03 17, PIR-04 210, PIR-05 12, PIR-06 9. 255 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
 
 ### PIR-01: Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina?
 
@@ -265,6 +265,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 | **CG-184** | Autenticação da API. | Limita o dossiê H-Pentest e a resposta da PIR-03 (Segredos e chaves de IA da organização estão expostos de forma que um agente ofensivo os encontre antes de nós?). Pergunta do dossiê: A API na porta 8000 aceita comandos sem credencial? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | h-pentest.json `gaps` |
 | **CG-269** | A alegação de 300 GB de credenciais e parceria com o LAPSUS$ vem da SANS como relato não identificado e não confirmado. | Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-03. | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | diamante `DM-CAMP-TEAMPCP-LITELLM.gaps` |
 | **CG-270** | Divergências: Endor Labs dá a publicação da 1.82.7 às 10:39 UTC e a Wiz por volta de 08:30 UTC; a origem do token de PyPI é o Trivy no CI do projeto para SANS e Wiz (via aviso do PyPI), mas não confirmada para a Endor Labs. | Limita os julgamentos do diamante TeamPCP: versões trojanizadas do LiteLLM no PyPI; afeta a PIR-03. | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | alta | aberta (revisão pendente) | diamante `DM-CAMP-TEAMPCP-LITELLM.gaps` |
+| **CG-279** | Fases da kill chain sem descrição nas fontes (Cinnabar Starling (política dos EUA)): Acesso inicial, Execução, Persistência, Escalada, Evasão, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração, Impacto. | Sem essas fases não há como montar detecção e caça para toda a cadeia de Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA; afeta a PIR-03. | parceiro: Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs). | alta | aberta (revisão pendente) | modelo CTI `killchain.DM-CAMP-CINNABAR-STARLING` |
 
 ### PIR-04: Quem opera as campanhas com frameworks agênticos, e com que intenção?
 
@@ -478,6 +479,8 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 | **CG-263** | Exposição real da porta 7861 com assinatura VulnBot. | Limita o dossiê VulnBot e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Há APIs da base de conhecimento do VulnBot abertas na internet? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | vulnbot.json `gaps` |
 | **CG-264** | Código no repositório: só 3 commits, o README fala de pacotes zip de release. | Limita o dossiê ycode (月落 YUELuo) e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Onde o binário YUELuo é distribuído e quem o baixa? | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | ycode.json `gaps` |
 | **CG-276** | Qual PentestCode a Censys observou | Limita o dossiê PentestCode e a resposta da PIR-04 (Quem opera as campanhas com frameworks agênticos, e com que intenção?). Pergunta do dossiê: Os registros de tarefas do operador apontam para s0ld13rr/pentestcode ou Arpitpm23/pentestcode? | varredura: Varredura passiva de exposição (rastreador offensive.agency e ONYPHE, Censys). | média | aberta (revisão pendente) | pentestcode.json `gaps` |
+| **CG-277** | Fonte única (Acronis). | Limita os julgamentos do diamante Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA; afeta a PIR-04. | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | diamante `DM-CAMP-CINNABAR-STARLING.gaps` |
+| **CG-278** | Sem confirmação de acesso a nenhum alvo e sem relato das organizações citadas. | Limita os julgamentos do diamante Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA; afeta a PIR-04. | feed: Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover. | média | aberta (revisão pendente) | diamante `DM-CAMP-CINNABAR-STARLING.gaps` |
 
 ### PIR-05: Há técnica nova contra agentes e assistentes de IA da própria organização (injeção, ferramentas MCP, memória)?
 
@@ -516,7 +519,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-379 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 5; setor não informado: 373; região não informada: 265. Com região no Brasil: 21; no foco Brasil e América Latina: 35.
+408 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 6; setor não informado: 401; região não informada: 274. Com região no Brasil: 24; no foco Brasil e América Latina: 40.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -527,6 +530,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | cripto | IN | 1: `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` |
 | fintech | IN | 1: `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` |
 | fornecedores de TI | GLOBAL | 1: `CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE` |
+| organizações de política pública | US | 1: `CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026` |
 | pagamentos | IN | 1: `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` |
 | provedores de serviço gerenciado e backup | GLOBAL | 1: `CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE` |
 
@@ -534,27 +538,29 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 
 | Região | Registros |
 | --- | --- |
-| não informado | 281 |
-| GLOBAL | 36 |
-| BR | 21 |
-| US | 18 |
-| JP | 10 |
+| não informado | 290 |
+| GLOBAL | 38 |
+| US | 25 |
+| BR | 24 |
+| JP | 11 |
+| LATAM | 9 |
 | EUROPE | 7 |
 | IN | 7 |
-| LATAM | 7 |
+| CN | 6 |
+| MX | 6 |
 | AFRICA | 5 |
 | AR | 5 |
-| CN | 5 |
 | FR | 5 |
 | GB | 5 |
-| MX | 4 |
+| KR | 4 |
+| SOUTHEAST-ASIA | 4 |
+| TW | 4 |
 | AU | 3 |
 | ES | 3 |
 | IR | 3 |
-| KR | 3 |
 | MY | 3 |
-| TW | 3 |
 | AM | 2 |
+| CA | 2 |
 | DE | 2 |
 | EC | 2 |
 | HK | 2 |
@@ -562,8 +568,9 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | KE | 2 |
 | MD | 2 |
 | MIDDLE-EAST | 2 |
+| NG | 2 |
+| PE | 2 |
 | SOUTH-AMERICA | 2 |
-| SOUTHEAST-ASIA | 2 |
 | TH | 2 |
 | WEST-AFRICA | 2 |
 | AO | 1 |
@@ -572,19 +579,19 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | BF | 1 |
 | BO | 1 |
 | BW | 1 |
-| CA | 1 |
 | CD | 1 |
 | CF | 1 |
 | CO | 1 |
 | EAST-ASIA | 1 |
+| EE | 1 |
 | GH | 1 |
 | HU | 1 |
 | ID | 1 |
 | IQ | 1 |
-| NG | 1 |
 | NL | 1 |
 | NORTH-AMERICA | 1 |
-| PE | 1 |
+| PH | 1 |
+| PL | 1 |
 | PY | 1 |
 | SE | 1 |
 | SG | 1 |
@@ -600,7 +607,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attribution_history.py` a partir do histórico git de `data/actors.json` e das entradas de `docs/INTELLIGENCE-CHANGELOG.md`.
 
 <!-- BEGIN cti:attribution -->
-373 entradas para 92 atores: 7 mudanças de valor, 8 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
+386 entradas para 96 atores: 7 mudanças de valor, 8 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
 
 **Mudanças de valor.**
 

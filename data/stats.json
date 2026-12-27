@@ -2,86 +2,90 @@
   "as_of": "2026-12-27",
   "generated_by": "scripts/build_stats.py",
   "counts": {
-    "actors": 92,
-    "campaigns": 167,
-    "incidents": 209,
-    "vulnerabilities": 293,
+    "actors": 96,
+    "campaigns": 177,
+    "incidents": 228,
+    "vulnerabilities": 310,
     "techniques": 28,
-    "sources": 1117,
+    "sources": 1184,
     "test-cases": 40,
     "detections": 87,
     "controls": 32,
-    "frameworks": 29,
+    "frameworks": 33,
     "models": 12,
-    "relationships": 1143,
+    "relationships": 1202,
     "ecosystem": 173,
     "tools": 95
   },
   "confidence": {
     "actors": {
       "high": 4,
-      "moderate": 88
+      "low": 2,
+      "moderate": 90
     },
     "campaigns": {
       "high": 14,
-      "low": 1,
-      "moderate": 152
+      "low": 3,
+      "moderate": 160
     },
     "incidents": {
       "high": 27,
-      "low": 5,
-      "moderate": 177
+      "low": 16,
+      "moderate": 185
     },
     "relationships": {
       "high": 58,
-      "low": 30,
-      "moderate": 1055
+      "low": 55,
+      "moderate": 1089
     },
     "vulnerabilities": {
-      "high": 257,
-      "moderate": 36
+      "high": 258,
+      "low": 2,
+      "moderate": 50
     }
   },
   "evidence_status": {
     "actors": {
-      "assessed": 23,
-      "observed": 69
+      "assessed": 24,
+      "observed": 71,
+      "reported": 1
     },
     "campaigns": {
-      "assessed": 66,
-      "observed": 100,
-      "reported": 1
+      "assessed": 67,
+      "claimed": 1,
+      "observed": 107,
+      "reported": 2
     },
     "incidents": {
       "assessed": 57,
-      "claimed": 1,
-      "demonstrated": 50,
-      "observed": 85,
-      "reported": 16
+      "claimed": 5,
+      "demonstrated": 56,
+      "observed": 88,
+      "reported": 22
     },
     "relationships": {
-      "assessed": 718,
-      "claimed": 1,
-      "demonstrated": 80,
-      "observed": 319,
-      "reported": 25
+      "assessed": 720,
+      "claimed": 6,
+      "demonstrated": 90,
+      "observed": 348,
+      "reported": 38
     }
   },
   "single_publisher": {
-    "actors": 82,
-    "campaigns": 147,
-    "incidents": 173,
-    "relationships": 1000
+    "actors": 85,
+    "campaigns": 157,
+    "incidents": 187,
+    "relationships": 1055
   },
   "ai_role_basis": {
     "campaigns": {
-      "label-only": 109,
+      "label-only": 119,
       "not-shown": 4,
       "runtime-observed": 22,
       "source-stated": 32
     },
     "incidents": {
-      "label-only": 127,
+      "label-only": 146,
       "not-shown": 10,
       "runtime-observed": 34,
       "source-stated": 38
@@ -89,24 +93,24 @@
   },
   "sources": {
     "grade": {
-      "A": 800,
-      "B": 250,
-      "C": 49,
+      "A": 824,
+      "B": 291,
+      "C": 51,
       "D": 17,
       "E": 1
     },
     "reliability": {
-      "A": 403,
-      "B": 476,
-      "C": 119,
+      "A": 416,
+      "B": 522,
+      "C": 127,
       "D": 114,
       "E": 1,
       "F": 4
     },
     "credibility": {
-      "1": 166,
-      "2": 747,
-      "3": 170,
+      "1": 176,
+      "2": 800,
+      "3": 174,
       "4": 1,
       "6": 33
     }
@@ -120,19 +124,19 @@
   },
   "actors": {
     "nexus_type": {
-      "criminal": 22,
+      "criminal": 24,
       "hacktivist": 1,
       "other": 5,
       "state-aligned": 43,
       "state-benefiting": 2,
       "state-sponsored": 9,
-      "unattributed": 10
+      "unattributed": 12
     },
     "attribution_confidence": {
-      "low": 42,
+      "low": 46,
       "moderate": 50
     },
     "countries": 6,
-    "unattributed": 33
+    "unattributed": 37
   }
 }

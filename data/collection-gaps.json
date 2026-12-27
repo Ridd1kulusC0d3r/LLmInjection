@@ -6494,6 +6494,78 @@
           "text": "Qual PentestCode a Censys observou"
         }
       ]
+    },
+    {
+      "id": "CG-277",
+      "pir": "PIR-04",
+      "unknown": "Fonte única (Acronis).",
+      "why": "Limita os julgamentos do diamante Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA; afeta a PIR-04.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-CINNABAR-STARLING.gaps",
+          "text": "Fonte única (Acronis)."
+        }
+      ]
+    },
+    {
+      "id": "CG-278",
+      "pir": "PIR-04",
+      "unknown": "Sem confirmação de acesso a nenhum alvo e sem relato das organizações citadas.",
+      "why": "Limita os julgamentos do diamante Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA; afeta a PIR-04.",
+      "collection_type": "feed",
+      "collection_source": "Feeds de coleta do repositório (digest diário e radar), com leitura do original antes de promover.",
+      "feeds": [
+        "FEED-LLMI-DAILY-DIGEST"
+      ],
+      "priority": "média",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026"
+      ],
+      "origin": [
+        {
+          "file": "data/diamond-model.json",
+          "pointer": "DM-CAMP-CINNABAR-STARLING.gaps",
+          "text": "Sem confirmação de acesso a nenhum alvo e sem relato das organizações citadas."
+        }
+      ]
+    },
+    {
+      "id": "CG-279",
+      "pir": "PIR-03",
+      "unknown": "Fases da kill chain sem descrição nas fontes (Cinnabar Starling (política dos EUA)): Acesso inicial, Execução, Persistência, Escalada, Evasão, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração, Impacto.",
+      "why": "Sem essas fases não há como montar detecção e caça para toda a cadeia de Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA; afeta a PIR-03.",
+      "collection_type": "parceiro",
+      "collection_source": "Compartilhamento com CERT ou fornecedor que publicou o caso (IOCs, infraestrutura, TTPs).",
+      "feeds": [
+        "FEED-AI-ACTOR-TRACKER"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "killchain.DM-CAMP-CINNABAR-STARLING",
+          "text": "Fases da kill chain sem descrição nas fontes (Cinnabar Starling (política dos EUA)): Acesso inicial, Execução, Persistência, Escalada, Evasão, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração, Impacto."
+        }
+      ]
     }
   ]
 }

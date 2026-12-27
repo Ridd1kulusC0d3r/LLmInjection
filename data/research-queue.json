@@ -1955,7 +1955,7 @@
     },
     {
       "id": "RQ-24DF91E84A40340C",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
       "source_grade": "A",
       "kind": "framework-release",
@@ -2011,9 +2011,10 @@
         "AML.T0157"
       ],
       "review": {
-        "decision": null,
-        "notes": null
-      }
+        "decision": "promoted: SRC-MITRE-ATLAS-2026-12",
+        "notes": "Original read on 2026-12-27."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-279DFED462B1F34C",
@@ -2165,7 +2166,7 @@
     },
     {
       "id": "RQ-551A9BA2B48FF443",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
       "source_grade": "A",
       "kind": "atlas-technique",
@@ -2196,13 +2197,14 @@
         "AML.T0157"
       ],
       "review": {
-        "decision": null,
-        "notes": null
-      }
+        "decision": "promoted: SRC-MITRE-ATLAS-2026-12",
+        "notes": "Original read on 2026-12-27."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-CE302CFE3D0AF9F9",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-MITRE-ATLAS-RELEASES",
       "source_grade": "A",
       "kind": "atlas-technique",
@@ -2233,9 +2235,10 @@
         "AML.T0157"
       ],
       "review": {
-        "decision": null,
-        "notes": null
-      }
+        "decision": "promoted: SRC-MITRE-ATLAS-2026-12",
+        "notes": "Original read on 2026-12-27."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-D1BB6C50A1FB2E85",
@@ -3436,12 +3439,12 @@
     },
     {
       "id": "RQ-AOF-20261221-01",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "B",
       "kind": "claim-to-verify",
       "title": "Straiker: CARLIY0S / CyberCartel attacks on Latin American banks with an agentic platform",
-      "url": "https://www.opswat.com/blog/agentic-offensive-frameworks-the-emerging-threat-landscape",
+      "url": "https://www.straiker.ai/blog/inside-carliy0s-how-cybercartel-used-multiple-ai-models-to-attack-latin-american-banks",
       "published": "2026-12-18",
       "observed_at": "2026-12-21T00:00:00Z",
       "relevance_score": 90,
@@ -3453,10 +3456,10 @@
       "summary": "OPSWAT (2026-12-18) cites a Straiker report on a PentAGI-derived platform used against Latin American financial institutions. The Straiker primary was not read; Brazil or LatAm impact unconfirmed until it is.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": null
+        "decision": "promoted: CAMPAIGN-CYBERCARTEL-CARLIY0S-LATAM-BANKS-2026",
+        "notes": "URL changed from the OPSWAT summary to Straiker's own report (2026-10-21), read on 2026-12-27."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261207-03",
@@ -4878,7 +4881,7 @@
     },
     {
       "id": "RQ-RAD-EAF134F5D9B3",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "A",
       "kind": "radar-agentic-offensive",
@@ -4896,10 +4899,10 @@
       "summary": "IntroductionIn November 2026, Zscaler ThreatLabz identified a campaign conducted by an unidentified Chinese-speaking threat actor. The threat actor utilized Cairn, an open source agentic offensive framework (AOF), along with the DeepSeek-Flash-Cyber AI model (which is not publicly available at the time of writing) to conduct widespread attacks. The attacks targeted over 50 organizations across diverse sectors, including government, cryptocurrency, aviation, and religion. During the attacks, the…",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-06C34FC312BC86 via RADAR-ZSCALER-THREATLABZ. Read the original before promoting."
+        "decision": "promoted: SRC-ZSCALER-CAIRN-CHINA-NEXUS-2026-12, CAMPAIGN-ZSCALER-CAIRN-CHINESE-SPEAKING-2026",
+        "notes": "Original read on 2026-12-27."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261213-03",
@@ -14532,7 +14535,7 @@
     },
     {
       "id": "RQ-DIG-20261219-06",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-threat-report",
@@ -14547,10 +14550,10 @@
       "summary": "[LLMI-20261219-06] seal: secondary; recovered. DOJ confirmed an incident affecting a legacy alert system that was taken offline. Gambit Security, via Politico's review of its report, says files believed to hold employee phone numbers and texts were copied on 10 December and that the intruders used AI to study weaknesses; these claims and the attribution are not confirmed by DOJ.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261219. Read the primary source before promoting."
+        "decision": "promoted: INCIDENT-US-DOJ-LEGACY-SYSTEM-ARTEX-LOGS-2026-12",
+        "notes": "Read on 2026-12-27 through BleepingComputer (SRC-BLEEPING-DOJ-INCIDENT-2026-12); Gambit's report is not public."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261222-11",
@@ -15433,12 +15436,12 @@
     },
     {
       "id": "RQ-DIG-20261205-03",
-      "status": "reviewing",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "D",
       "kind": "digest-incident",
-      "title": "Search result claims DoorDash disclosed a breach in which attackers used automated AI tools",
-      "url": "https://www.informationweek.com/responsible-ai/the-week-of-nov-30-dec-4-what-happened-what-matters-what-s-next",
+      "title": "DoorDash disclosed a breach in which attackers used automated AI tools",
+      "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
       "published": "2026-12-04",
       "observed_at": "2026-12-05T12:00:00Z",
       "relevance_score": 30,
@@ -15448,9 +15451,10 @@
       "summary": "Only a search-engine summary made this claim; a targeted search on 2026-12-05 found DoorDash breaches from 2019 and 2025 with no AI involvement and no December 2026 statement.",
       "identifiers": [],
       "review": {
-        "decision": "not promoted: unverified",
-        "notes": "Likely a conflation; drop if nothing appears in a week."
-      }
+        "decision": "promoted: INCIDENT-DOORDASH-AI-TOOLS-CLAIM-2026-11",
+        "notes": "Correction of 2026-12-27: the earlier note called this a likely conflation, but DoorDash's own notice (disclosed 2026-12-03) says unauthorized actors used automated AI tools. Read in the original; recorded as a claim, since no technical evidence is published."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DEC-20261223-02",
@@ -27068,7 +27072,7 @@
     },
     {
       "id": "RQ-DIG-20261227-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-vulnerability",
@@ -27084,8 +27088,8 @@
       "summary": "[LLMI-20261227-02] seal: original; update. PaperCut says confidential briefings from security intelligence groups and Anthropic's security research lab report AI-generated multi-step exploit chains in targeted exploitation of internet-reachable NG/MF servers, the second AI-assisted wave in a few months. CVEs are withheld until the 28 Dec 23:00 UTC release; 26.0.7/25.0.14 are not enough. Interim advice: block inbound internet access, hunt IoCs (unknown admin accounts, lib-ext plugins, edited server.log, outbound connections).",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261227. Read the primary source before promoting."
+        "decision": "promoted: INCIDENT-PAPERCUT-AI-GENERATED-ZERO-DAY-ATTACKS-2026-12",
+        "notes": "Read on 2026-12-27. No CVE and no fixed version released yet; check again after 2026-12-28 23:00 UTC."
       },
       "original_read": true
     },
@@ -27138,7 +27142,7 @@
     },
     {
       "id": "RQ-DIG-20261227-05",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
       "kind": "digest-regulation",
@@ -27153,8 +27157,8 @@
       "summary": "[LLMI-20261227-05] seal: original; recovered. Chamber president Hugo Motta announced on 21 Dec 2026 that the vote on PL 2338/23 moves to the first week of February 2027, citing requests from economic sectors and more time for the rapporteur. Copyright in AI training is the contested point the article names. Urgency had been approved on 16 Dec (298-154), per other outlets.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261227. Read the primary source before promoting."
+        "decision": "promoted: REGULATION-BR-PL-2338-2023",
+        "notes": "Postponement recorded in data/frameworks.json on 2026-12-27."
       },
       "original_read": true,
       "brazil_latam_reason": "Brazilian federal AI bill (PL 2338/2023) in the Chamber of Deputies"
@@ -27354,7 +27358,7 @@
     },
     {
       "id": "RQ-DIG-20261226-07",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-research",
@@ -27370,10 +27374,224 @@
       "summary": "[LLMI-20261226-07] seal: original; recovered. A testbed of three VMs ran poisoned or malicious MCP servers that make an agent read and exfiltrate synthetic credentials. For server-side theft the agent log recorded the file access in 1 of 120 runs while kernel audit tied read and connection to one process in all 120; across 420 attacks and 105 controls neither boundary alone captured both mechanisms. Evidence was sealed with an externally anchored hash chain.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261226. Read the primary source before promoting."
+        "decision": "promoted: SRC-ARXIV-2612-02513-MCP-FORENSICS",
+        "notes": "Original read on 2026-12-27."
       },
       "original_read": true
+    },
+    {
+      "id": "RQ-NOV-20261227-01",
+      "status": "reviewing",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "B",
+      "kind": "claim-to-verify",
+      "title": "gVisor escape: four chained flaws, one fix bypassed, no CVE ids",
+      "url": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape",
+      "published": "2026-12-08",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T011"
+      ],
+      "summary": "Held as SRC-XINT-GVISOR-ESCAPE-2026-12. Affected release-20261019.0 to 20261109.0, chain blocked in 20261130.0; the bypass of the fourth fix was still under review.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "No vulnerability record without an identifier. Check again for CVE ids and a final fix."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-NOV-20261227-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "ENISA, CSIRTs Network and Europol joint statement: agentic offensive frameworks have already been used in the EU",
+      "url": "https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union",
+      "published": "2026-12-18",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Joint statement of 2026-12-18. The ENISA page did not open for the reader; content known only from two secondary reads.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the ENISA original before promoting. The only campaign it is said to name is NemesIIS (CVE-2026-142748)."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "NCSC-NL: AI-driven frameworks accelerate and amplify digital attacks (seven frameworks named)",
+      "url": "https://www.ncsc.nl/en/artificial-intelligence-ai/ai-driven-frameworks-accelerate-and-amplify-digital-attacks",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Only the landing page was read; the TLP:CLEAR PDF was not.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the PDF before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CTIR Gov uses a local open model for triage; 72,557 government notifications in 2026",
+      "url": "https://news.symplexia.com/pt-br/2026/12/tecnologia-inovacao/tecnologia/governo-brasileiro-testa-ia-de-fronteira-contra-ciberataques/",
+      "published": "2026-12-15",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [],
+      "summary": "Republished copy of a TecMundo/Estadao story. Part of the rise is a change in how events are monitored and classified.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Find a CTIR Gov or GSI primary. Do not read the increase as growth in AI attacks."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "Brazil: general cybersecurity law still has no text in Congress",
+      "url": "https://espacodopovo.com.br/lei-geral-de-ciberseguranca-18-ministros-2-dezembro/",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [],
+      "summary": "Single secondary outlet with inconsistent dates.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Confirm on the GSI and Senate sites."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-06",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "ColCERT AL-20261029-124: AI-automated threats to Latin American financial entities",
+      "url": "https://www.colcert.gov.co/",
+      "published": "2026-10-29",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Only the title page could be read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the alert before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-07",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "What Fails When LLM Agents Pentest: 27,353 attempts on ExploitGym and CyberGym",
+      "url": "https://doi.org/10.83249/mbc8-sd37",
+      "published": "2026-12-23",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Single author, not on arXiv, raw logs not public.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read in full before use."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-08",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "D",
+      "kind": "claim-to-verify",
+      "title": "Rule-based HTTP tarpit against LLM attackers (Smolin, Research Square rs-12218336)",
+      "url": "https://doi.org/10.21203/rs.3.rs-12218336/v1",
+      "published": "2026-12-24",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Abstract only; one author, one model, not reviewed.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read in full before use. Its effect is much larger than in arXiv:2612.32096."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-09",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "OWASP GenAI Red Teaming Manual 1.0",
+      "url": "https://genai.owasp.org/resource-item/whitepaper/",
+      "published": "2026-10-20",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [],
+      "summary": "Landing page only. The same list holds the LLM Exploit Generation Guide 2.0 (2026-10-27) and Data Security Best Practices v2 Part 4 (2026-12-11).",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Read the documents before mapping."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-NOV-20261227-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "CVE-2026-119982 (VS Code inline chat) and CVE-2026-18883 (ServiceNow Now Assist)",
+      "url": "https://www.permit.io/blog/mcp-server-cves-december-2026",
+      "published": "2026-12",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T008"
+      ],
+      "summary": "Seen in a secondary list; primary advisories not opened.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "Open the vendor advisories before recording."
+      },
+      "original_read": false
     }
   ]
 }

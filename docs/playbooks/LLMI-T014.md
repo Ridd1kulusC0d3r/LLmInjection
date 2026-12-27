@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 87 record(s), 48 publisher(s), best grade A, newest 2026 |
+| Evidence | 90 record(s), 51 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -35,6 +35,7 @@ What the repository links to it:
 - 2026 · [BUGSTER Hermes Agent/DeepSeek multi-domain cybercrime](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BUGSTER-HERMES-DEEPSEEK-CYBERCRIME) (campaign, moderate)
 - 2026-05 · [International Burke Institute: Russia-origin fake think tank with ChatGPT-written promotion and AI-generated analyst personas (OpenAI and Meta)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BURKE-INSTITUTE-FAKE-THINK-TANK-2026) (campaign, high)
 - 2026-09 · [CaptiveCrunch](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CAPTIVECRUNCH) (campaign, moderate)
+- 2026-10-26 · [Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026) (campaign, moderate)
 - 2026 · [Unnamed DPRK clusters using Gemini for recon and pretexting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DPRK-CLUSTERS-GEMINI-MISUSE-2026) (campaign, moderate)
 - 2026 · [DragonForce suspected AI-generated extortion analysis](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DRAGONFORCE-AI-EXTORTION-REPORT) (campaign, moderate)
 - 2026-06-10 · [Russian state-aligned FIMI against Armenia's June 2026 election (Storm-1516, Operation Overload, Portal Kombat), much of it likely AI-generated (G7 RRM)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-G7RRM-ARMENIA-FIMI-2026) (campaign, moderate)
@@ -82,6 +83,7 @@ What the repository links to it:
 - 2026-01 · [RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01) (campaign, moderate)
 - 2026 · [SANDWORM RELIC Gemini-assisted operations against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SANDWORM-RELIC-UKRAINE-GEMINI-2026) (campaign, moderate)
 - 2026-08 · [SilkParasite espionage against Central Asian governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SILKPARASITE-CENTRAL-ASIA) (campaign, moderate)
+- 2026-12 · [Silver Fox reaches Brazil and Mexico; Kaspersky says AI translates and adapts the phishing](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SILVER-FOX-LATAM-AI-PHISHING-2026) (campaign, low)
 - 2025 · [Temp.HEX Gemini-assisted research on Pakistan targets and separatist organizations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEMP-HEX-GEMINI-TARGET-RESEARCH) (campaign, moderate)
 - 2025 · [UNC1069 Gemini-assisted cryptocurrency theft and deepfake lures](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC1069-GEMINI-CRYPTO-THEFT) (campaign, moderate)
 - 2026 · [UNC2970 Gemini-enabled target profiling](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC2970-GEMINI) (campaign, moderate)
@@ -111,11 +113,12 @@ What the repository links to it:
 - 2025-12 · [Single operator uses Claude Code and GPT-4.1 to breach nine Mexican government organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH) (intrusion, moderate)
 - 2026-10-06 · [Mexico: network that used AI voice imitation of justices, governors and officials to extort is dismantled in Metepec (SSPC and Edomex prosecutors)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10) (fraud, moderate)
 - 2026-05 · [Singapore: deepfake Zoom 'meeting' with the Prime Minister and other officials used to take at least SGD 4.9 million from a businessman](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SG-DEEPFAKE-ZOOM-PM-MEETING-2026-05) (fraud, moderate)
+- 2026-12 · [AI offensive frameworks on 72 open servers name 203 organisations, many in Southeast Asian payments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SILENTPUSH-SEA-PAYMENTS-AOF-2026-12) (intrusion, low)
 - 2024 · [SweetSpecter spear-phishing of OpenAI employees](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SWEETSPECTER-OPENAI-PHISHING) (intrusion, moderate)
 - 2026-03 · [TheMailer: self-hosted phishing platform that has LLMs rewrite lures until they reach the inbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-THEMAILER-AI-PHISHING-KIT-2026) (fraud, moderate)
 - 2026-09 · [WaterPlum (Contagious Interview) use of AI face-swapping in online interviews](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WATERPLUM-AI-FACE-SWAP-INTERVIEWS) (fraud, high)
 
-Actors whose campaigns use it: APT15, APT31, APT42, APT5, BUGSTER, Charcoal Typhoon, Crimson Sandstorm, DragonForce, Famous Chollima, GREYVIBE, GTG-10007, GTG-14010, GTG-14020, GTG-14021, GTG-14022, GTG-15001, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-34001, GTG-34007, GTG-50029, Jade Sleet, Jasper Sleet, Onyx Sleet, RAVINE CASTLE, Salmon Typhoon, SANDWORM RELIC, SilkParasite, STORM-2035, Storm-2945, Temp.HEX, UNC1069, UNC2970, UNC5792, UNC6418, UTA0388. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: APT15, APT31, APT42, APT5, BUGSTER, Charcoal Typhoon, Cinnabar Starling, Crimson Sandstorm, DragonForce, Famous Chollima, GREYVIBE, GTG-10007, GTG-14010, GTG-14020, GTG-14021, GTG-14022, GTG-15001, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-34001, GTG-34007, GTG-50029, Jade Sleet, Jasper Sleet, Onyx Sleet, RAVINE CASTLE, Salmon Typhoon, SANDWORM RELIC, SilkParasite, STORM-2035, Storm-2945, Temp.HEX, UNC1069, UNC2970, UNC5792, UNC6418, UTA0388. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

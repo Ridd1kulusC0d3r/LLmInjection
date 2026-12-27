@@ -47,35 +47,37 @@ Candidates held back for review (raised by ATR and the tool sweep, not yet disti
 
 ## 3. MITRE ATLAS crosswalk
 
-ATLAS 2026.09 has 208 techniques and sub-techniques, 73 case studies and 40 mitigations. Of the 139 that apply to generative or agentic AI, LLMInjection now covers **109 (78%)**, up from 73 (52%). The 23 uncovered ones are mostly resource development and impact categories (Obtain Capabilities, External Harms, Verify Attack), which describe adversary logistics rather than attack techniques against AI systems.
+ATLAS 2026.12 (23 December 2026) has 240 techniques and sub-techniques, 85 case studies and 44 mitigations. Of the 152 that apply to generative or agentic AI, LLMInjection covers **112 (74%)**. On the 2026.09 release it was 109 of 139 (78%): the share fell because ATLAS grew, not because a mapping was lost. The 30 uncovered ones with a case study are mostly resource development, impact and model-side collection (Acquire Public AI Artifacts, External Harms, Analyze AI Side Channels). A sub-technique counts as covered when its parent is mapped, and the other way round.
+
+Five IDs used here were retired or changed meaning since 2026.09. `AML.T0051.002` is now `AML.T0157`, `AML.T0057` is `AML.T0085.002` and `AML.T0056` is `AML.T0085.003`, as the ATLAS changelog states. `AML.T0018.000` now means a direct edit of model weights, so LLMI-T006 points to the new `AML.T0147` Poison AI Model. `AML.T0024.002` has no stated successor; `AML.T0005.001` is this project's own choice for LLMI-T019.
 
 | Technique | ATLAS IDs | ATLAS case studies |
 |---|---|---|
-| `LLMI-T001` Direct Prompt Injection | `AML.T0051.000`, `AML.T0068`, `AML.T0093`, `AML.T0065` | CS0016, CS0020, CS0021, CS0024, CS0026, CS0029, CS0035, CS0036 +23 |
-| `LLMI-T002` Indirect Prompt Injection | `AML.T0051.001`, `AML.T0051.002`, `AML.T0066` | CS0020, CS0021, CS0024, CS0026, CS0029, CS0035, CS0037, CS0038 +14 |
-| `LLMI-T003` Jailbreak / Safety Boundary Manipulation | `AML.T0054` | CS0041, CS0046, CS0051, CS0052, CS0057, CS0063, CS0066, CS0067 +1 |
-| `LLMI-T004` Sensitive Information Disclosure | `AML.T0057`, `AML.T0056`, `AML.T0069`, `AML.T0085` | CS0024, CS0067 |
-| `LLMI-T005` Model Extraction / Theft | `AML.T0044` | CS0013, CS0027, CS0028, CS0058 |
-| `LLMI-T006` Data or Model Poisoning | `AML.T0020`, `AML.T0018`, `AML.T0115.000`, `AML.T0059` | CS0002, CS0009, CS0025 |
-| `LLMI-T007` RAG Knowledge Poisoning | `AML.T0070`, `AML.T0071`, `AML.T0082`, `AML.T0064` | CS0026, CS0035, CS0059 |
-| `LLMI-T008` Agent Tool Misuse | `AML.T0053`, `AML.T0086`, `AML.T0101`, `AML.T0100`, `AML.T0085.001` | CS0016, CS0021, CS0024, CS0026, CS0037, CS0038, CS0039, CS0045 +15 |
+| `LLMI-T001` Direct Prompt Injection | `AML.T0051.000`, `AML.T0068`, `AML.T0093`, `AML.T0065` | CS0016, CS0020, CS0021, CS0024, CS0026, CS0029, CS0035, CS0036 +26 |
+| `LLMI-T002` Indirect Prompt Injection | `AML.T0051.001`, `AML.T0157`, `AML.T0066` | CS0020, CS0021, CS0024, CS0026, CS0029, CS0035, CS0037, CS0038 +15 |
+| `LLMI-T003` Jailbreak / Safety Boundary Manipulation | `AML.T0054` | none |
+| `LLMI-T004` Sensitive Information Disclosure | `AML.T0085.002`, `AML.T0085.003`, `AML.T0069`, `AML.T0085` | CS0067 |
+| `LLMI-T005` Model Extraction / Theft | `AML.T0044` | CS0013, CS0027, CS0028, CS0058, CS0077 |
+| `LLMI-T006` Data or Model Poisoning | `AML.T0020`, `AML.T0018`, `AML.T0115.000`, `AML.T0059`, `AML.T0147` | CS0002, CS0009, CS0025 |
+| `LLMI-T007` RAG Knowledge Poisoning | `AML.T0070`, `AML.T0071`, `AML.T0082`, `AML.T0064` | CS0024, CS0026, CS0035, CS0059 |
+| `LLMI-T008` Agent Tool Misuse | `AML.T0053`, `AML.T0086`, `AML.T0101`, `AML.T0100`, `AML.T0085.001` | CS0016, CS0021, CS0026, CS0037, CS0038, CS0039, CS0045, CS0046 +14 |
 | `LLMI-T009` Memory / Context Poisoning | `AML.T0080`, `AML.T0094`, `AML.T0080.000`, `AML.T0092` | CS0036, CS0038, CS0040, CS0048, CS0063, CS0066, CS0072 |
-| `LLMI-T010` Model Source Tampering | `AML.T0010.003`, `AML.T0115.001`, `AML.T0011.000`, `AML.T0076` | CS0013, CS0019, CS0023, CS0027, CS0031, CS0064, CS0065 |
-| `LLMI-T011` AI Software Supply Chain Compromise | `AML.T0010`, `AML.T0010.001` | CS0015, CS0018, CS0022, CS0031, CS0041, CS0047 |
-| `LLMI-T012` Coding-Agent Dependency Manipulation | `AML.T0111`, `AML.T0060`, `AML.T0062` | CS0022, CS0049 |
-| `LLMI-T013` Runtime LLM Command Generation | `AML.T0102`, `AML.T0096` | CS0042, CS0044, CS0068, CS0070 |
-| `LLMI-T014` AI-Assisted Reconnaissance and Social Engineering | `AML.T0052.000` | CS0020 |
-| `LLMI-T015` Agentic Attack Orchestration | `AML.T0124`, `AML.T0116`, `AML.T0117`, `AML.T0017.001` | CS0068, CS0069, CS0070, CS0071 |
-| `LLMI-T016` AI Gateway Credential Compromise | `AML.T0083`, `AML.T0098`, `AML.T0040` | CS0005, CS0010, CS0011, CS0012, CS0022, CS0024, CS0045, CS0048 +6 |
-| `LLMI-T017` Prompt Injection Against AI Security Scanners | `AML.T0051.001`, `AML.T0015`, `AML.T0134` | CS0000, CS0001, CS0003, CS0004, CS0005, CS0008, CS0010, CS0011 +28 |
-| `LLMI-T018` AI Coding-Assistant Workspace Abuse | `AML.T0081`, `AML.T0084`, `AML.T0112.000`, `AML.T0002.002` | CS0041, CS0050, CS0051, CS0052, CS0055, CS0063 |
-| `LLMI-T019` Model Distillation Campaign | `AML.T0024.002`, `AML.T0005` | CS0000, CS0012, CS0014, CS0056 |
-| `LLMI-T020` Improper Output Handling and Rendering Exfiltration | `AML.T0077`, `AML.T0067` | CS0021, CS0029, CS0035, CS0041, CS0059, CS0060, CS0064 |
-| `LLMI-T021` Agent Tool Poisoning and Rug Pull | `AML.T0110`, `AML.T0011.002`, `AML.T0010.005`, `AML.T0109`, `AML.T0115.002` | CS0049, CS0053, CS0054 |
+| `LLMI-T010` Model Source Tampering | `AML.T0010.003`, `AML.T0115.001`, `AML.T0011.000`, `AML.T0076` | CS0013, CS0019, CS0023, CS0027, CS0031, CS0064, CS0065, CS0078 |
+| `LLMI-T011` AI Software Supply Chain Compromise | `AML.T0010`, `AML.T0010.001` | CS0015, CS0018, CS0022, CS0031, CS0041, CS0047, CS0073, CS0074 |
+| `LLMI-T012` Coding-Agent Dependency Manipulation | `AML.T0111`, `AML.T0060`, `AML.T0062`, `AML.T0011.001` | CS0022, CS0047, CS0049 |
+| `LLMI-T013` Runtime LLM Command Generation | `AML.T0102`, `AML.T0096` | CS0042, CS0044, CS0068, CS0070, CS0074 |
+| `LLMI-T014` AI-Assisted Reconnaissance and Social Engineering | `AML.T0052.000` | CS0020, CS0074 |
+| `LLMI-T015` Agentic Attack Orchestration | `AML.T0124`, `AML.T0116`, `AML.T0117`, `AML.T0017.001` | CS0068, CS0069, CS0070, CS0071, CS0073, CS0074, CS0083, CS0084 |
+| `LLMI-T016` AI Gateway Credential Compromise | `AML.T0083`, `AML.T0098`, `AML.T0040`, `AML.T0055` | CS0010, CS0011, CS0012, CS0016, CS0022, CS0023, CS0024, CS0027 +13 |
+| `LLMI-T017` Prompt Injection Against AI Security Scanners | `AML.T0051.001`, `AML.T0015`, `AML.T0134` | CS0000, CS0001, CS0003, CS0004, CS0005, CS0008, CS0010, CS0011 +30 |
+| `LLMI-T018` AI Coding-Assistant Workspace Abuse | `AML.T0081`, `AML.T0084`, `AML.T0112.000`, `AML.T0002.002`, `AML.T0080` | CS0041, CS0050, CS0051, CS0052, CS0055, CS0063 |
+| `LLMI-T019` Model Distillation Campaign | `AML.T0005.001`, `AML.T0005` | CS0000, CS0005, CS0008, CS0012, CS0014, CS0056, CS0075, CS0076 |
+| `LLMI-T020` Improper Output Handling and Rendering Exfiltration | `AML.T0077`, `AML.T0067` | CS0021, CS0029, CS0035, CS0059, CS0060 |
+| `LLMI-T021` Agent Tool Poisoning and Rug Pull | `AML.T0110`, `AML.T0011.002`, `AML.T0010.005`, `AML.T0109`, `AML.T0115.002`, `AML.T0110.000` | CS0049, CS0053, CS0054 |
 | `LLMI-T022` Agentic Resource Consumption and Cost Harvesting | `AML.T0034.002`, `AML.T0034`, `AML.T0029` | CS0016, CS0036 |
 | `LLMI-T023` Crafted AI Assistant Links and Recommendation Poisoning | `AML.T0131`, `AML.T0130`, `AML.T0080.000` | CS0036, CS0040, CS0066, CS0072 |
-| `LLMI-T024` Exposed or Misconfigured AI Services | `AML.T0132`, `AML.T0006.002`, `AML.T0006` | CS0023, CS0048, CS0063, CS0069, CS0070, CS0071 |
-| `LLMI-T025` Multimodal Instruction Triggers | `AML.T0129`, `AML.T0051.001` | CS0020, CS0021, CS0026, CS0029, CS0035, CS0038, CS0039, CS0040 +10 |
+| `LLMI-T024` Exposed or Misconfigured AI Services | `AML.T0132`, `AML.T0006.002`, `AML.T0006`, `AML.T0049` | CS0023, CS0028, CS0030, CS0048, CS0052, CS0063, CS0068, CS0069 +6 |
+| `LLMI-T025` Multimodal Instruction Triggers | `AML.T0129`, `AML.T0051.001` | CS0020, CS0021, CS0026, CS0029, CS0035, CS0038, CS0039, CS0040 +11 |
 | `LLMI-T026` Inter-Agent Instruction Propagation | `AML.T0118`, `AML.T0061` | CS0024 |
 
 

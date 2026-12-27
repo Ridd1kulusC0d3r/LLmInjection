@@ -7,7 +7,7 @@
 | Category | prompt-context |
 | Maturity | **observed in the wild** |
 | Priority | 2 of 16 (maturity weight times the layers still missing) |
-| Frameworks | [LLM01:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0051.000](https://atlas.mitre.org/techniques/AML.T0051.000) ATLAS (exact), [AML.T0068](https://atlas.mitre.org/techniques/AML.T0068) ATLAS (related), [AML.T0093](https://atlas.mitre.org/techniques/AML.T0093) ATLAS (related), [AML.T0065](https://atlas.mitre.org/techniques/AML.T0065) ATLAS (related) |
+| Frameworks | [LLM01:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0051.000](https://atlas.mitre.org/techniques/AML.T0051.000) ATLAS (exact), [AML.T0068](https://atlas.mitre.org/techniques/AML.T0068) ATLAS (related), [AML.T0093](https://atlas.mitre.org/techniques/AML.T0093) ATLAS (related), [AML.T0065](https://atlas.mitre.org/techniques/AML.T0065) ATLAS (related), [T1699](https://attack.mitre.org/techniques/T1699/) ATT&CK (exact) |
 
 ## Where it stands
 

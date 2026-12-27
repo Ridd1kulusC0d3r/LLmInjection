@@ -42,6 +42,13 @@ class Helpers(unittest.TestCase):
         self.assertIsNone(radar.safe_url("javascript:alert(1)"))
         self.assertEqual(radar.safe_url(" https://a.example/x "), "https://a.example/x")
 
+    def test_defanged_links_are_skipped_not_fatal(self):
+        # RADAR-ZSCALER-THREATLABZ failed on 2026-12-25 and 2026-12-26: one defanged indicator broke the whole feed.
+        self.assertIsNone(radar.safe_url("https://evil[.]com/a"))
+        self.assertEqual(radar.safe_url("https://[2001:db8::1]/a"), "https://[2001:db8::1]/a")
+        body = '<a href="https://evil[.]com/a">IOC</a> <a href="https://vendor.example/report">report</a>'
+        self.assertEqual(radar.extract_links(body, "https://blog.example/post"), ["https://vendor.example/report"])
+
     def test_feed_xml_refuses_entities(self):
         evil = '<?xml version="1.0"?><!DOCTYPE r [<!ENTITY x "y">]><rss><channel><item><title>&x;</title></item></channel></rss>'
         with self.assertRaises(ValueError):

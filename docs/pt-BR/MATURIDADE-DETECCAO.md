@@ -39,7 +39,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DET-AI-001 | Unexpected LLM Provider Egress | network | medium | **N1** | KQL, SPL | não | — | — | — | — |
 | DET-AI-002 | Unauthorized Local LLM Runtime | endpoint | medium | **N2** | Sigma, ESQL, YARA-L | sim | passou | LLMInjection | 2026-09-30 | — |
-| DET-AI-003 | Agent Privilege Boundary Crossing | agent-runtime | — | **N0** | — | não | — | — | — | — |
+| DET-AI-003 | Agent Privilege Boundary Crossing | agent-runtime | — | **N0** | — | não | — | — | — | DM-CAMP-CINNABAR-STARLING |
 | DET-AI-004 | RAG or Memory Integrity Drift | rag-memory | — | **N0** | — | não | — | — | — | — |
 | DET-AI-005 | Model Artifact Provenance Drift | supply-chain | — | **N0** | — | não | — | — | — | — |
 | DET-AI-006 | AI Gateway Credential Anomaly | identity | — | **N0** | — | não | — | — | — | DM-CAMP-TEAMPCP-LITELLM |
@@ -85,7 +85,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-046 | Sub-Second Permission Probing With Cloud Credentials | cloud-identity | high | **N1** | KQL | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
 | DET-AI-047 | Denied-Call Burst Across Services Followed by a Success | cloud-identity | high | **N1** | KQL, SPL | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
 | DET-AI-048 | Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) | web-network | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-12-02 | DM-TOOL-ARTEX, HUNT-006, HUNT-008 |
-| DET-AI-049 | Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst) | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
+| DET-AI-049 | Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst) | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-CINNABAR-STARLING, DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
 | DET-AI-050 | Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out) | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
 | DET-AI-051 | Self-Service Sign-Up Abuse Followed by Discovery | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940 |
 | DET-AI-052 | Offensive Agent Console or Backdoored Agent Image Inside the Network | endpoint | — | **N0** | — | não | — | — | — | DM-TOOL-ARTEX, HUNT-006 |

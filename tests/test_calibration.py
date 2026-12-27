@@ -26,7 +26,8 @@ class CalibrationTest(unittest.TestCase):
         sources, subjects = cal.known_ids()
         self.assertEqual(cal.validate(doc, sources, subjects), [])
         self.assertEqual(cal.main(["--check"]), 0)
-        self.assertTrue(all(p["status"] == "open" for p in doc["predictions"]))
+        closed = {p["id"]: p["status"] for p in doc["predictions"] if p["status"] != "open"}
+        self.assertEqual(closed, {"PRED-2026-014": "void"})  # voided on 2026-12-27: the event predates the forecast
 
     def test_band_must_match_term(self):
         p = pred()

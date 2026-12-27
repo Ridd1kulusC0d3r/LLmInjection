@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 27 record(s), 28 publisher(s), best grade A, newest 2026 |
+| Evidence | 28 record(s), 29 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 6 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -47,6 +47,7 @@ What the repository links to it:
 - 2026-04-15 · [Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LITELLM-GUARDRAIL-TESTER-EXPLOITATION) (exploitation, moderate)
 - 2026 · [Microsoft investigations: compromises of a LiteLLM gateway, a RAGFlow deployment and a Kestra workflow environment for keys, persistence and mining](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08) (intrusion, moderate)
 - 2026-10-24 · [Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11) (intrusion, moderate)
+- 2026-12-01 · [One-click account takeover through open client registration in the MCP servers of three unnamed services](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SALT-MCP-OAUTH-ACCOUNT-TAKEOVER-2026-12) (research-artifact, moderate)
 - 2026-10-10 · [Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10) (defensive-research, moderate)
 - 2026 · [Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08) (exploitation, moderate)
 - 2026-10 · [Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10) (intrusion, moderate)

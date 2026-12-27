@@ -148,7 +148,13 @@ def safe_url(url: Any) -> str | None:
     if not url:
         return None
     u = str(url).strip()
-    return u if re.match(r"^https?://[^\s/]+", u, re.IGNORECASE) else None
+    if not re.match(r"^https?://[^\s/]+", u, re.IGNORECASE):
+        return None
+    try:
+        host = urllib.parse.urlsplit(u).hostname
+    except ValueError:  # defanged indicator such as https://evil[.]com/a, which urlsplit reads as a broken IPv6 host
+        return None
+    return u if host else None
 
 
 def canonical_url(url: str) -> str:

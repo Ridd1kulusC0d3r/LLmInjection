@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 5 record(s), 6 publisher(s), best grade A, newest 2026 |
+| Evidence | 7 record(s), 7 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 2 rule file(s), 3 specification(s) |
 | Controls | 2 |
@@ -27,6 +27,8 @@ Model code, weights or serving artifacts are replaced or modified without author
 
 What the repository links to it:
 
+- 2026-12-21 · [108 fake Llama repositories on Hugging Face run code when a hosted ComfyUI loader opens them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNOSTIC-HF-FAKE-LLAMA-COMFYUI-2026-12) (campaign, moderate)
+- 2026-12-16 · [19 fake Qwen repositories on ModelScope install a backdoor that takes commands over MQTT](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNOSTIC-MODELSCOPE-FAKE-QWEN-MQTT-2026-12) (campaign, moderate)
 - 2025-02-25 · [Malicious Models on Hugging Face (AML.CS0031)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0031) (atlas-incident, moderate)
 - 2026-11 · [Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11) (supply-chain, moderate)
 - 2026 · [Kaspersky: Hugging Face models and PyInstaller bundles carrying malicious pickle payloads; 7,587 pickle detections in 2026](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-KASPERSKY-HF-PICKLE-2026-12) (supply-chain, high)

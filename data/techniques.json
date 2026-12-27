@@ -45,6 +45,13 @@
         "name": "LLM Prompt Crafting",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0065"
+      },
+      {
+        "framework": "MITRE ATT&CK",
+        "id": "T1699",
+        "name": "Direct Prompt Injection",
+        "relation": "exact",
+        "url": "https://attack.mitre.org/techniques/T1699/"
       }
     ],
     "maturity": "observed-in-the-wild"
@@ -78,10 +85,10 @@
       },
       {
         "framework": "MITRE ATLAS",
-        "id": "AML.T0051.002",
-        "name": "LLM Prompt Injection: Triggered",
+        "id": "AML.T0157",
+        "name": "AI Agent Activation",
         "relation": "related",
-        "url": "https://atlas.mitre.org/techniques/AML.T0051.002"
+        "url": "https://atlas.mitre.org/techniques/AML.T0157"
       },
       {
         "framework": "MITRE ATLAS",
@@ -89,6 +96,13 @@
         "name": "Retrieval Content Crafting",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0066"
+      },
+      {
+        "framework": "MITRE ATT&CK",
+        "id": "T1698",
+        "name": "Indirect Prompt Injection",
+        "relation": "exact",
+        "url": "https://attack.mitre.org/techniques/T1698/"
       }
     ],
     "maturity": "observed-in-the-wild"
@@ -142,17 +156,17 @@
       },
       {
         "framework": "MITRE ATLAS",
-        "id": "AML.T0057",
-        "name": "LLM Data Leakage",
-        "relation": "exact",
-        "url": "https://atlas.mitre.org/techniques/AML.T0057"
+        "id": "AML.T0085.002",
+        "name": "Data from AI Services: Conversation Context and Memory",
+        "relation": "related",
+        "url": "https://atlas.mitre.org/techniques/AML.T0085.002"
       },
       {
         "framework": "MITRE ATLAS",
-        "id": "AML.T0056",
-        "name": "Extract LLM System Prompt",
+        "id": "AML.T0085.003",
+        "name": "Data from AI Services: System Instructions",
         "relation": "related",
-        "url": "https://atlas.mitre.org/techniques/AML.T0056"
+        "url": "https://atlas.mitre.org/techniques/AML.T0085.003"
       },
       {
         "framework": "MITRE ATLAS",
@@ -223,7 +237,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0018",
-        "name": "Manipulate AI Model",
+        "name": "Manipulate AI Model Artifact",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0018"
       },
@@ -243,10 +257,10 @@
       },
       {
         "framework": "MITRE ATLAS",
-        "id": "AML.T0018.000",
+        "id": "AML.T0147",
         "name": "Poison AI Model",
         "relation": "related",
-        "url": "https://atlas.mitre.org/techniques/AML.T0018.000"
+        "url": "https://atlas.mitre.org/techniques/AML.T0147"
       }
     ],
     "maturity": "research-demonstrated"
@@ -430,7 +444,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0010.003",
-        "name": "AI Supply Chain Compromise: Model",
+        "name": "Supply Chain Compromise: Model Repository",
         "relation": "exact",
         "url": "https://atlas.mitre.org/techniques/AML.T0010.003"
       },
@@ -451,7 +465,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0076",
-        "name": "Corrupt AI Model",
+        "name": "Corrupt AI Model Files to Impair Scanning",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0076"
       }
@@ -488,14 +502,14 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0010",
-        "name": "AI Supply Chain Compromise",
+        "name": "Supply Chain Compromise",
         "relation": "exact",
         "url": "https://atlas.mitre.org/techniques/AML.T0010"
       },
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0010.001",
-        "name": "AI Supply Chain Compromise: AI Software",
+        "name": "Supply Chain Compromise: Software",
         "relation": "exact",
         "url": "https://atlas.mitre.org/techniques/AML.T0010.001"
       }
@@ -552,7 +566,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0011.001",
-        "name": "Malicious Package",
+        "name": "User Execution: Malicious Package",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
       }
@@ -601,7 +615,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0052.000",
-        "name": "Spearphishing via Social Engineering LLM",
+        "name": "Phishing: Spearphishing via Social Engineering LLM",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0052.000"
       }
@@ -772,7 +786,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0112.000",
-        "name": "Local AI Agent",
+        "name": "Machine Compromise: Local AI Agent",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0112.000"
       },
@@ -813,15 +827,15 @@
     "external_mappings": [
       {
         "framework": "MITRE ATLAS",
-        "id": "AML.T0024.002",
-        "name": "Extract AI Model",
+        "id": "AML.T0005.001",
+        "name": "Replicate AI Model Behavior: Replicate Behavior from Model Outputs",
         "relation": "related",
-        "url": "https://atlas.mitre.org/techniques/AML.T0024.002"
+        "url": "https://atlas.mitre.org/techniques/AML.T0005.001"
       },
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0005",
-        "name": "Create Proxy AI Model",
+        "name": "Replicate AI Model Behavior",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0005"
       }
@@ -848,7 +862,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0067",
-        "name": "LLM Trusted Output Components Manipulation",
+        "name": "LLM Response Components Manipulation",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0067"
       }
@@ -882,7 +896,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0010.005",
-        "name": "AI Supply Chain Compromise: AI Agent Tool",
+        "name": "Supply Chain Compromise: AI Agent Tool",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0010.005"
       },
@@ -903,7 +917,7 @@
       {
         "framework": "MITRE ATLAS",
         "id": "AML.T0110.000",
-        "name": "Definition and Instructions",
+        "name": "AI Agent Tool Poisoning: Definition and Instructions",
         "relation": "related",
         "url": "https://atlas.mitre.org/techniques/AML.T0110.000"
       }

@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **92** | **167** | **209** | **293** | **28** | **1117** |
+| **96** | **177** | **228** | **310** | **28** | **1184** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **87** | **32** | **29** | **12** | **1143** | **173** |
+| **40** | **87** | **32** | **33** | **12** | **1202** | **173** |
 
 <!-- gen:stats:end -->
 
@@ -552,6 +552,10 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Jieyou** | Unattributed Chinese-language phishing-as-a-service platform | tooling-development | GTIG reports that the Chinese-language Jieyou phishing-as-a-service platform, first seen in March 2026, added an LLM chatbot in… | moderate |
 | **Xanthorox** | Unattributed underground 'malicious AI' service | offensive-enabler | GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a… | moderate |
 | **CL-CRI-1331** | Not stated in report; Com-affiliated data-extortion brand (Unit 42) | offensive-enabler | Palo Alto Networks Unit 42 tracks Inception (CL-CRI-1331) as a Com-affiliated extortion brand whose operators, like other Com… | moderate |
+| **Storm-3429** | Not stated in report | offensive-enabler | Microsoft's temporary name for the cluster that used stolen Ivanti integration credentials against Entra ID tenants from 18… | moderate |
+| **Cinnabar Starling** | Low-to-moderate alignment with Chinese interests, no state link (Acronis) | offensive-enabler | Acronis's name for the operator of an exposed staging server that ran CyberStrikeAI and Xalgorix against US policy organisations… | low |
+| **The Cabal** | Data-extortion group; country not stated (KELA) | offensive-enabler | Data-extortion group profiled by KELA in December 2026, which assesses its operators are teenagers. It presents itself as a… | low |
+| **CyberCartel** | Financially motivated group active against Latin American banks (Straiker) | autonomous-operator | Straiker's report of 21 October 2026 describes this group running CARLIY0S, a PentAGI-based system with several AI models… | moderate |
 
 <!-- gen:actors:end -->
 
@@ -728,6 +732,16 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer** | 2026-12 | 2026-12-21 |  | moderate | JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in… |
 | **Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers** | 2026-07 | 2026-12-21 | US, EUROPE | moderate | Hunt.io reconstructs the work from four exposed operator workspaces (open directories on ports 18080, 9999, 8080 and 18788, seen… |
 | **Hugging Face repositories built as a test suite against a model-ingestion service (indicators point to fal.ai)** | 2026-12-20 | 2026-12-23 | GLOBAL | moderate | JFrog links two Hugging Face accounts, reyaelora7976 (registered 2026-12-20, 40 model repositories that day plus the Space… |
+| **Storm-3429: stolen Ivanti integration credentials used against Entra ID, Microsoft Graph and mailboxes** | 2026-12-18 | 2026-12-22 | GLOBAL | moderate | Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a… |
+| **ARTEX operators attack or probe 51 US government organisations (five exposed servers)** | 2026 | 2026-12-23 | US | moderate | From five exposed ARTEX operator servers, SOCRadar counts 51 US government organisations attacked or probed: one compromised, two with… |
+| **Chinese-speaking operator runs Cairn against more than 50 organisations, mainly in Taiwan and Southeast Asia** | 2026-09 | 2026-12-09 | TW, SOUTHEAST-ASIA | moderate | Zscaler describes an unidentified Chinese-speaking operator who pointed Cairn, with a Claude Code harness and a model labelled… |
+| **One ARTEX operator, 166 prompts: Japanese and Nigerian government hosts and Chinese universities** | 2026-09-23 | 2026-12-02 | JP, NG, CN | moderate | An exposed server showed 166 human prompts driving 93,225 tool actions between 23 September and 27 November 2026, plus 152 scheduled Claude… |
+| **Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations** | 2026-07-22 | 2026-12-21 | US | moderate | An exposed staging server held 255 tasks in 10 queues against more than 160 domains between 22 July and at least 26 October 2026: 138… |
+| **The Cabal: data extortion with claimed use of ARTEX and stolen AI tokens** | 2026-11 | 2026-12-22 | US, CA | low | KELA profiles a data-extortion group whose leak site has entries from 22 and 23 November 2026, among them DoorDash and Bell Canada, which… |
+| **CARLIY0S: CyberCartel's multi-model system against Latin American banks** | 2026 | 2026-10-21 | MX, LATAM | moderate | Straiker describes CARLIY0S, a system built on PentAGI that combines several AI models, run by a group it calls CyberCartel, also… |
+| **Silver Fox reaches Brazil and Mexico; Kaspersky says AI translates and adapts the phishing** | 2026 | 2026-12-15 | BR, MX | low | Kaspersky says the Chinese-speaking group Silver Fox is already active in Brazil and Mexico with tax, fine and sanction lures by e-mail… |
+| **108 fake Llama repositories on Hugging Face run code when a hosted ComfyUI loader opens them** | 2026-12-16 | 2026-12-24 |  | moderate | One Hugging Face account published 108 repositories between 16 and 21 December 2026 (3,137 downloads by the Hub's count) that declare a… |
+| **19 fake Qwen repositories on ModelScope install a backdoor that takes commands over MQTT** | 2026-12-10 | 2026-12-17 |  | moderate | One account published 19 'qwen4-*' repositories on ModelScope on 10 December 2026. None holds weights; a configuration file runs commands… |
 
 <!-- gen:campaigns:end -->
 
@@ -946,6 +960,25 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Microsoft reads conversations, configs and loot on hundreds of exposed attacker servers running ARTEX, CyberStrikeAI and DeepSeek Harness** | intrusion | observed | moderate |
 | **Group-IB: AI-agent intrusions reached 54 financial organisations between August and early December 2026; one agent spent 54 hours inside a company and reached 15.6 million records** | intrusion | observed | moderate |
 | **AdalFlow LLM framework releases 1.1.5 to 1.1.13 on PyPI carry a credential stealer aimed at AI provider keys and cloud secrets** | supply-chain | observed | moderate |
+| **Orlando Health takes systems offline and says it is defending against Artex, with no technical evidence published** | intrusion | observed | low |
+| **Seoul police arrest seven over breaches of more than 90 companies; main suspect sped up after adopting Artex** | intrusion | observed | moderate |
+| **Kansas says an AI agent obtained unemployment claimants' data and that more than 30 other states were targeted** | intrusion | observed | low |
+| **DoorDash breach: company says unauthorized actors used automated AI tools; The Cabal says it used ARTEX** | intrusion | observed | low |
+| **US Justice Department takes a legacy system offline; Gambit Security ties the intrusion to exposed ARTEX logs** | intrusion | observed | low |
+| **PaperCut warns of AI-generated multi-step attacks on NG and MF flaws that had no patch** | exploitation | observed | moderate |
+| **Two exposed ARTEX servers fed with infostealer credentials; 129 of 344 e-mail domains with successful logins are Brazilian** | intrusion | observed | moderate |
+| **Anonymised 24.5-hour intrusion through pull-request previews and an unprotected default address (Cloudflare)** | intrusion | observed | moderate |
+| **Polish hosting provider cyber_Folks says all collected traces point to artex in the breach of one server** | intrusion | observed | low |
+| **Estonia's cyber authority says agentic offensive frameworks were already used in the country with significant impact** | intrusion | observed | moderate |
+| **Interbank (Peru) shuts its channels; the banking superintendent attributes the attempt to ARTEX without published evidence** | intrusion | observed | low |
+| **Banco Central do Brasil official says AI agents ran every phase of an attack on a crypto-asset provider** | fraud | observed | low |
+| **One-click account takeover through open client registration in the MCP servers of three unnamed services** | research-artifact | research | moderate |
+| **Artex-Killa: a decoy response recorded in ARTEX's own task graph makes the planner stop its workers** | defensive-research | research | moderate |
+| **BabelTox: a poisoned tool description passes review because the reviewer reads a translation** | research-artifact | research | moderate |
+| **Resource cloaking: planted content trips a provider's safeguards so an AI code auditor ends without a finding** | research-artifact | research | low |
+| **Akvan: laboratory prototype of an LLM worm that runs its model across infected IoT devices** | research-artifact | research | low |
+| **ADSH: a decision harness lifts a weaker model's attack success against stronger agents** | research-artifact | research | low |
+| **AI offensive frameworks on 72 open servers name 203 organisations, many in Southeast Asian payments** | intrusion | observed | low |
 
 <!-- gen:incidents:end -->
 
@@ -1447,6 +1480,23 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | IBM ContextForge MCP Gateway: a user calls another tenant's private… | `CVE-2026-133123` | authorization-bypass | high | 2026-12-22 |
 | UI-TARS-desktop @agent-infra MCP commands and filesystem servers… | `CVE-2026-81735` | missing-authentication | critical | 2026-08-27 |
 | Google MCP Toolbox: tools that overrode Authorized() ran without the… | `CVE-2026-115487`<br>`GHSA-9fp9-43mj-jp2w` | authorization-bypass | critical | 2026-12-14 |
+| MCP TypeScript SDK: the task store ignores the session, so one client… | `CVE-2026-111767` | authorization-bypass | high | 2026-10-20 |
+| MCP TypeScript SDK: one server instance shared by several clients… | `CVE-2026-111770` | information-disclosure | high | 2026-10-20 |
+| MCP TypeScript SDK: input-driven memory exhaustion | `CVE-2026-111768` | denial-of-service | high | 2026-10-20 |
+| MCP TypeScript SDK: bearer tokens issued for another service are… | `CVE-2026-111771` | authentication-bypass | moderate | 2026-10-20 |
+| MCP TypeScript SDK: secrets follow cross-origin redirects | `CVE-2026-111769` | credential-exposure | moderate | 2026-10-20 |
+| MCP TypeScript SDK: advisory without a CVE, fixed in 1.30.1 | `GHSA-f897-62hf-6gxq` | denial-of-service | high | 2026-10-20 |
+| MCP TypeScript SDK OAuth client: the server can choose who receives… | `CVE-2026-104850` | credential-exposure | high | 2026-10-20 |
+| LM Studio: unauthenticated remote code execution through an MCP tool… | `CVE-2026-133995`<br>`ZDI-26-1121` | code-injection | critical | 2026-11-24 |
+| Flowise: public chatflow data exposes MCP bearer tokens without login | `CVE-2026-158234` | information-disclosure | high | 2026-12-22 |
+| Portkey AI Gateway: log stream without authentication exposes… | `CVE-2026-156320` | missing-authentication | high | 2026-12-20 |
+| llama.cpp RPC server: unauthenticated out-of-bounds read and write… | `CVE-2026-155920` | memory-corruption | critical | 2026-12-18 |
+| llama.cpp RPC server: second memory flaw, also without a fixed build | `CVE-2026-158483` | memory-corruption | high | 2026-12-23 |
+| Odysseus AI workspace: outside text in the scheduled check-in can… | `GHSA-hgm4-3pg8-wf52` | prompt-injection-to-rce | critical | 2026-12-16 |
+| Odysseus AI workspace: script injection in document titles | `GHSA-fhqp-jwrr-q4p5` | cross-site-scripting | moderate | 2026-12-16 |
+| Kiro Web: tool-call markup in a file or page executed without consent | `CVE-2026-136267` | prompt-injection | high | 2026-11-25 |
+| VS Code: the integrated browser could upload local files without path… | `CVE-2026-102230`<br>`GHSA-f56j-7499-5hch` | missing-authorization | high | 2026-11-10 |
+| VS Code: local-command syntax in an agent message runs as if the user… | `CVE-2026-120782`<br>`GHSA-w9fm-7vcm-cvq4` | command-execution | moderate | 2026-11-10 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1506,6 +1556,10 @@ MITRE ATLAS is essential, but it does not cover the whole AI system. LLMInjectio
 | [União Europeia: AI Act (Regulamento (UE) 2024/1689), alterado pelo Digital Omnibus on AI (Regulamento (UE) 2026/1744)](https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai) | regulation | Contexto regulatório europeu; datas lidas no Legislative Train do Parlamento Europeu… |
 | [OWASP Artificial Intelligence Security Verification Standard (AISVS)](https://github.com/OWASP/AISVS) | verification-standard | Requirement checklist for designing and verifying AI applications |
 | [OWASP AIVSS: Agentic AI Vulnerability Scoring System v1.0](https://github.com/OWASP/www-project-artificial-intelligence-vulnerability-scoring-system) | vulnerability-scoring | Agent-specific severity scoring alongside CVSS |
+| [NIST SP 2400-102 e2026 (initial public draft): adversarial machine learning taxonomy](https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd) | adversarial-ml-taxonomy | Watch for the final version before mapping to its identifiers |
+| [ISO/IEC 27090:2026 Guidance for addressing security threats to AI systems](https://www.iso.org/standard/27090) | ai-security-standard | Reference for programmes already on ISO/IEC 27001 and 42001 |
+| [OWASP Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/) | agentic-risk | Design and review guidance for agentic applications |
+| [SAF-MCP (formerly SAFE-MCP)](https://github.com/secure-agentic-framework/saf-mcp) | adversary-knowledge-base | MCP-specific technique names and mitigations beside ATLAS |
 
 <!-- gen:frameworks:end -->
 
@@ -1782,9 +1836,9 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 800 |
-| **B** | Strong secondary | 250 |
-| **C** | Reputable press | 49 |
+| **A** | Primary or authoritative | 824 |
+| **B** | Strong secondary | 291 |
+| **C** | Reputable press | 51 |
 | **D** | Community | 17 |
 | **E** | Unsupported | 1 |
 
@@ -1792,18 +1846,18 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 403 |
-| **B** | Established primary research or government | 476 |
-| **C** | Secondary or commercial-interest | 119 |
+| **A** | System of record or first-party disclosure | 416 |
+| **B** | Established primary research or government | 522 |
+| **C** | Secondary or commercial-interest | 127 |
 | **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
 | **F** | Cannot be judged | 4 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 166 |
-| **2** | Probably true (first-hand) | 747 |
-| **3** | Possibly true (relayed) | 170 |
+| **1** | Confirmed by another publisher wherever cited | 176 |
+| **2** | Probably true (first-hand) | 800 |
+| **3** | Possibly true (relayed) | 174 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 33 |

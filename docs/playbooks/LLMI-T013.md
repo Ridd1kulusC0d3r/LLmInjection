@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 20 record(s), 13 publisher(s), best grade A, newest 2026 |
+| Evidence | 21 record(s), 14 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 0 specification(s) |
 | Controls | 2 |
@@ -33,6 +33,7 @@ What the repository links to it:
 - 2026-08 · [CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS) (campaign, moderate)
 - 2026-04 · [GTG-15001 deceptive dating-app network](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-15001) (campaign, moderate)
 - 2026-04 · [SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-064) (campaign, moderate)
+- 2026-12-15 · [Akvan: laboratory prototype of an LLM worm that runs its model across infected IoT devices](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AKVAN-LLM-WORM-2026-12) (research-artifact, low)
 - 2025-06-03 · [LAMEHUG: Malware Leveraging Dynamic AI-Generated Commands (AML.CS0044)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0044) (atlas-incident, moderate)
 - 2026-09 · [C2Agent: Go implant whose LLM picks every post-exploitation step](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-C2AGENT-LLM-IMPLANT-2026-10) (malware, moderate)
 - 2025-09 · [HONESTCUE: downloader that asks Gemini for its stage-two C# code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HONESTCUE-GEMINI-STAGE2) (malware, moderate)

@@ -104,6 +104,10 @@ Generated from `data/actors.json`; every row cites at least one source.
 | **Jieyou** | Unattributed Chinese-language phishing-as-a-service platform | tooling-development | GTIG reports that the Chinese-language Jieyou phishing-as-a-service platform, first seen in March 2026, added an LLM chatbot in… | moderate |
 | **Xanthorox** | Unattributed underground 'malicious AI' service | offensive-enabler | GTIG reports that Xanthorox, an underground toolkit advertised as a custom AI for malware generation and phishing, is not a… | moderate |
 | **CL-CRI-1331** | Not stated in report; Com-affiliated data-extortion brand (Unit 42) | offensive-enabler | Palo Alto Networks Unit 42 tracks Inception (CL-CRI-1331) as a Com-affiliated extortion brand whose operators, like other Com… | moderate |
+| **Storm-3429** | Not stated in report | offensive-enabler | Microsoft's temporary name for the cluster that used stolen Ivanti integration credentials against Entra ID tenants from 18… | moderate |
+| **Cinnabar Starling** | Low-to-moderate alignment with Chinese interests, no state link (Acronis) | offensive-enabler | Acronis's name for the operator of an exposed staging server that ran CyberStrikeAI and Xalgorix against US policy organisations… | low |
+| **The Cabal** | Data-extortion group; country not stated (KELA) | offensive-enabler | Data-extortion group profiled by KELA in December 2026, which assesses its operators are teenagers. It presents itself as a… | low |
+| **CyberCartel** | Financially motivated group active against Latin American banks (Straiker) | autonomous-operator | Straiker's report of 21 October 2026 describes this group running CARLIY0S, a PentAGI-based system with several AI models… | moderate |
 
 <!-- gen:actors:end -->
 

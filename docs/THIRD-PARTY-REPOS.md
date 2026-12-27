@@ -151,7 +151,7 @@ Order: dossier threat tier (A, B, C), then exposed hosts. **Malicious use** come
 | garak | [NVIDIA/garak](https://github.com/NVIDIA/garak) | Apache-2.0 | 2026-11-18 | `ECO-025` |
 | giskard-oss | [Giskard-AI/giskard-oss](https://github.com/Giskard-AI/giskard-oss) | Apache-2.0 | 2026-12-23 | `ECO-154` |
 | guardmcp | [BerkantACUN/guardmcp](https://github.com/BerkantACUN/guardmcp) | Apache-2.0 | 2026-09-24 | `ECO-120` |
-| hackagent | [vistalabs-org/hackagent](https://github.com/vistalabs-org/hackagent) | Apache-2.0 | 2026-12-22 | `ECO-137` |
+| hackagent | [AISecurityLab/hackagent](https://github.com/AISecurityLab/hackagent) | Apache-2.0 | 2026-12-22 | `ECO-137` |
 | HostileShop | [mikeperry-tor/HostileShop](https://github.com/mikeperry-tor/HostileShop) | MIT | 2025-12-25 | `ECO-081` |
 | HouYi | [LLMSecurity/HouYi](https://github.com/LLMSecurity/HouYi) | Apache-2.0 | 2024-09-12 | `ECO-035` |
 | InjectionForgeProX | [Mafifrizi/InjectionForgeProX](https://github.com/Mafifrizi/InjectionForgeProX) | MIT | 2026-06-21 | `ECO-079` |

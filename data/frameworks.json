@@ -3,17 +3,20 @@
     "id": "FRAMEWORK-MITRE-ATLAS",
     "name": "MITRE ATLAS",
     "category": "adversary-knowledge-base",
-    "scope": "Adversary tactics and techniques against AI-enabled systems; monthly release cadence since 2026, with 45+ techniques and sub-techniques, 20+ case studies and 10+ mitigations added in the CTID Secure AI phase and a first Rapid Response investigation (OpenClaw)",
+    "scope": "Adversary tactics and techniques against AI-enabled systems; monthly release cadence since 2026. v2026.12 (2026-12-23): 17 tactics (Defense Impairment is new, Defense Evasion became Stealth), 141 techniques, 99 sub-techniques, 85 case studies, 44 mitigations and 41 software records. IDs retired since v2026.09 include AML.T0051.002, T0056, T0057 and T0024.002",
     "url": "https://atlas.mitre.org/",
-    "use": "AI-specific adversary behavior mapping"
+    "use": "AI-specific adversary behavior mapping",
+    "status": "current",
+    "release_date": "2026-12-23"
   },
   {
     "id": "FRAMEWORK-MITRE-ATTACK",
     "name": "MITRE ATT&CK",
     "category": "adversary-knowledge-base",
-    "scope": "Enterprise, cloud, mobile and ICS adversary behavior",
+    "scope": "Enterprise, cloud, mobile and ICS adversary behavior. v20 (2026-10-13) added T1698 Indirect Prompt Injection, T1699 Direct Prompt Injection, T1700 AI-Enabled Exfiltration, T1608.007 AI Result Poisoning and T1685.007 Impair Autonomous Defenses; v20.2 (December 2026) added S9069 ARTEX, G1060 VAPOR PANDA and C0068 Hugging Face Agent Intrusion. In v19 T1562.001 was merged into T1685 Disable or Modify Tools",
     "url": "https://attack.mitre.org/",
-    "use": "Surrounding intrusion behavior for AI-enabled campaigns"
+    "use": "Surrounding intrusion behavior for AI-enabled campaigns",
+    "status": "current"
   },
   {
     "id": "FRAMEWORK-OWASP-LLM-2026",
@@ -218,7 +221,7 @@
     "id": "REGULATION-BR-PL-2338-2023",
     "name": "Brasil: PL 2.338/2023 (marco legal / Lei Geral de IA)",
     "category": "regulation",
-    "scope": "Projeto aprovado pelo Senado e remetido à Câmara em 17/03/2025. Urgência (REQ 4689/2026) aprovada em 16/12/2026 por 298 a 154 (2 abstenções); substitutivo do relator dá à ANPD competência central e cria o CBIA; mérito não apreciado até 21/12/2026; se alterado, volta ao Senado",
+    "scope": "Projeto aprovado pelo Senado e remetido à Câmara em 17/03/2025. Urgência (REQ 4689/2026) aprovada em 16/12/2026 por 298 a 154 (2 abstenções). Em 21/12/2026 a votação do mérito foi adiada para fevereiro de 2027. No substitutivo de 16/12, o órgão máximo é o CBIA, presidido pela Casa Civil; a ANPD é a secretaria-executiva e regula a IA de propósito geral e generativa e os casos sem regulador setorial. Multa de até 2% da receita global do grupo, sem o teto de R$ 50 milhões, e obrigações centrais em 12 meses, segundo dois escritórios de advocacia (o texto não foi lido no site da Câmara). Se alterado, volta ao Senado",
     "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
     "use": "Contexto regulatório brasileiro; descrever como pendente (substitutivo da Câmara de 16/12/2026)",
     "status": "pending"
@@ -236,9 +239,11 @@
     "id": "STANDARD-OWASP-AISVS",
     "name": "OWASP Artificial Intelligence Security Verification Standard (AISVS)",
     "category": "verification-standard",
-    "scope": "Community catalogue of testable security requirements for AI-enabled systems across the lifecycle, modelled on OWASP ASVS; CC BY-SA 4.0",
+    "scope": "Community catalogue of testable security requirements for AI-enabled systems across the lifecycle, modelled on OWASP ASVS; version 1.0 (June 2026) has 191 requirements in 12 chapters, including agentic and MCP security; CC BY-SA 4.0",
     "url": "https://github.com/OWASP/AISVS",
-    "use": "Requirement checklist for designing and verifying AI applications"
+    "use": "Requirement checklist for designing and verifying AI applications",
+    "status": "current",
+    "release_date": "2026-06"
   },
   {
     "id": "STANDARD-OWASP-AIVSS",
@@ -249,5 +254,44 @@
     "use": "Agent-specific severity scoring alongside CVSS",
     "status": "current",
     "release_date": "2026-12-22"
+  },
+  {
+    "id": "TAXONOMY-NIST-SP-2400-102-E2026-IPD",
+    "name": "NIST SP 2400-102 e2026 (initial public draft): adversarial machine learning taxonomy",
+    "category": "adversarial-ml-taxonomy",
+    "scope": "Draft that builds on NIST AI 100-2 and adds a section on agents (hijacking, memory poisoning, malicious tools, skills and agents). Published 2026-11-09, comments closed 2026-12-18. The NIST page does not say it replaces AI 100-2e2025; section detail read in a secondary source",
+    "url": "https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd",
+    "use": "Watch for the final version before mapping to its identifiers",
+    "status": "draft",
+    "release_date": "2026-11-09"
+  },
+  {
+    "id": "STANDARD-ISO-IEC-27090-2026",
+    "name": "ISO/IEC 27090:2026 Guidance for addressing security threats to AI systems",
+    "category": "ai-security-standard",
+    "scope": "First edition, 56 pages: guidance on understanding, detecting and mitigating security threats specific to AI systems over their life cycle. Paid standard; only the public page was read, so no clause is mapped here",
+    "url": "https://www.iso.org/standard/27090",
+    "use": "Reference for programmes already on ISO/IEC 27001 and 42001",
+    "status": "current",
+    "release_date": "2026-10-14"
+  },
+  {
+    "id": "GUIDE-OWASP-SECURING-AGENTIC-V2",
+    "name": "OWASP Securing Agentic Applications V2",
+    "category": "agentic-risk",
+    "scope": "Architecture, identity, runtime protection, supply chain and assurance testing for single and multi-agent systems. Landing page read, not the full document",
+    "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+    "use": "Design and review guidance for agentic applications",
+    "status": "current",
+    "release_date": "2026-11-10"
+  },
+  {
+    "id": "FRAMEWORK-SAF-MCP",
+    "name": "SAF-MCP (formerly SAFE-MCP)",
+    "category": "adversary-knowledge-base",
+    "scope": "Techniques against Model Context Protocol systems in an ATT&CK-style layout, with an OpenSSF special interest group: 86 technique IDs, 78 active, 14 tactics (repository page read in a copy of 2026-11-06). Documentation CC BY 4.0, code Apache-2.0",
+    "url": "https://github.com/secure-agentic-framework/saf-mcp",
+    "use": "MCP-specific technique names and mitigations beside ATLAS",
+    "status": "current"
   }
 ]

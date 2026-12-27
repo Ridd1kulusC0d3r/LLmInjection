@@ -67,6 +67,36 @@ CycloneDX can represent models, datasets, configurations and dependencies. LLMIn
 
 Source: https://www.cyclonedx.org/capabilities/mlbom/
 
+### SAF-MCP (formerly SAFE-MCP)
+
+Techniques against Model Context Protocol systems in an ATT&CK-style layout: 86 IDs, 78 of them active, over 14 tactics. Useful for naming MCP attacks more finely than ATLAS does. Documentation under CC BY 4.0, code under Apache-2.0.
+
+Source: https://github.com/secure-agentic-framework/saf-mcp
+
+### ISO/IEC 27090:2026
+
+First ISO guidance on security threats to AI systems (14 October 2026, 56 pages). It is a paid standard and only its public page was read, so no clause is mapped here.
+
+Source: https://www.iso.org/standard/27090
+
+### NIST SP 2400-102 e2026 (draft)
+
+Initial public draft of the next adversarial machine learning taxonomy (9 November 2026), with a section on agents. Keep mapping to AI 100-2e2025 until a final version is out.
+
+Source: https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd
+
+### OWASP AISVS 1.0 and Securing Agentic Applications V2
+
+AISVS reached version 1.0 in June 2026 with 191 requirements in 12 chapters. Securing Agentic Applications V2 (10 November 2026) covers design, identity, runtime protection and testing; only its landing page was read.
+
+Sources: https://github.com/OWASP/AISVS and https://genai.owasp.org/resource/securing-agentic-applications-v2/
+
+### MITRE ATT&CK v20
+
+Prompt injection is an Enterprise technique since v20 (13 October 2026): `T1698` indirect and `T1699` direct, now mapped to LLMI-T002 and LLMI-T001. Version 20.2 (December 2026) added ARTEX as software `S9069` and VAPOR PANDA as group `G1060`. `T1562.001` was merged into `T1685` in v19, and the records here follow it.
+
+Source: https://attack.mitre.org/
+
 ## Existing core references
 
 - MITRE ATLAS: https://atlas.mitre.org/

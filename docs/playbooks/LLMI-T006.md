@@ -7,7 +7,7 @@
 | Category | training-data |
 | Maturity | **demonstrated in research** |
 | Priority | 1 of 16 (maturity weight times the layers still missing) |
-| Frameworks | [LLM05:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0020](https://atlas.mitre.org/techniques/AML.T0020) ATLAS (exact), [AML.T0018](https://atlas.mitre.org/techniques/AML.T0018) ATLAS (related), [AML.T0115.000](https://atlas.mitre.org/techniques/AML.T0115.000) ATLAS (related), [AML.T0059](https://atlas.mitre.org/techniques/AML.T0059) ATLAS (related), [AML.T0018.000](https://atlas.mitre.org/techniques/AML.T0018.000) ATLAS (related) |
+| Frameworks | [LLM05:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0020](https://atlas.mitre.org/techniques/AML.T0020) ATLAS (exact), [AML.T0018](https://atlas.mitre.org/techniques/AML.T0018) ATLAS (related), [AML.T0115.000](https://atlas.mitre.org/techniques/AML.T0115.000) ATLAS (related), [AML.T0059](https://atlas.mitre.org/techniques/AML.T0059) ATLAS (related), [AML.T0147](https://atlas.mitre.org/techniques/AML.T0147) ATLAS (related) |
 
 ## Where it stands
 

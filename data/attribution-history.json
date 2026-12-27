@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-27",
     "tlp": "CLEAR",
     "generated_by": "scripts/build_attribution_history.py",
     "tracked_fields": [
@@ -14,8 +14,8 @@
     "method_pt": "Mudanças de atribuição por ator, lidas do histórico git de data/actors.json (cada commit comparado com o anterior nos campos de atribuição; from nulo quando o registro ou o campo nasce) e dos parágrafos de docs/INTELLIGENCE-CHANGELOG.md que citam o ator com um termo de atribuição. Nada é inferido.",
     "method_en": "Attribution changes per actor from the git history of data/actors.json (each commit compared with the previous one on the attribution fields; from is null when the record or the field is born) and from changelog paragraphs that name the actor with an attribution term. Nothing is inferred.",
     "counts": {
-      "changes": 373,
-      "actors": 92,
+      "changes": 386,
+      "actors": 96,
       "value_changes": 7,
       "changelog_entries": 8
     }
@@ -769,6 +769,42 @@
       "origin": "git"
     },
     {
+      "actor": "ACTOR-CINNABAR-STARLING",
+      "date": "2026-12-27",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Acronis Threat Research Unit.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CINNABAR-STARLING",
+      "date": "2026-12-27",
+      "field": "nexus",
+      "from": null,
+      "to": "Low-to-moderate alignment with Chinese interests, no state link (Acronis)",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Acronis Threat Research Unit.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CINNABAR-STARLING",
+      "date": "2026-12-27",
+      "field": "nexus_type",
+      "from": null,
+      "to": "unattributed",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Acronis Threat Research Unit.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
       "actor": "ACTOR-CL-CRI-1131",
       "date": "2026-11-10",
       "field": "nexus",
@@ -1028,6 +1064,56 @@
       "basis": null,
       "source": "data/actors.json",
       "commit": "29e6bd77c888",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CYBERCARTEL",
+      "date": "2026-12-27",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Straiker; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CYBERCARTEL",
+      "date": "2026-12-27",
+      "field": "nexus",
+      "from": null,
+      "to": "Financially motivated group active against Latin American banks (Straiker)",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Straiker; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CYBERCARTEL",
+      "date": "2026-12-27",
+      "field": "nexus_type",
+      "from": null,
+      "to": "criminal",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Straiker; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-CYBERCARTEL",
+      "date": "2026-12-27",
+      "field": "aliases",
+      "from": null,
+      "to": [
+        "Tr4nsHack Team"
+      ],
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": null,
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
       "origin": "git"
     },
     {
@@ -3720,6 +3806,42 @@
       "origin": "git"
     },
     {
+      "actor": "ACTOR-STORM-3429",
+      "date": "2026-12-27",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Microsoft Security Research.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-3429",
+      "date": "2026-12-27",
+      "field": "nexus",
+      "from": null,
+      "to": "Not stated in report",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Microsoft Security Research.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-STORM-3429",
+      "date": "2026-12-27",
+      "field": "nexus_type",
+      "from": null,
+      "to": "unattributed",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by Microsoft Security Research.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
       "actor": "ACTOR-TEAMPCP",
       "date": "2026-09-30",
       "field": "nexus",
@@ -3878,6 +4000,42 @@
       "basis": "Vendor attribution (Google Threat Intelligence Group): country nexus as stated in the report.",
       "source": "data/actors.json",
       "commit": "d606d1ff91a7",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-THE-CABAL",
+      "date": "2026-12-27",
+      "field": "attribution_confidence",
+      "from": null,
+      "to": "low",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by KELA; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-THE-CABAL",
+      "date": "2026-12-27",
+      "field": "nexus",
+      "from": null,
+      "to": "Data-extortion group; country not stated (KELA)",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by KELA; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
+      "origin": "git"
+    },
+    {
+      "actor": "ACTOR-THE-CABAL",
+      "date": "2026-12-27",
+      "field": "nexus_type",
+      "from": null,
+      "to": "criminal",
+      "reason": "registro criado: Deep sweep 2026-12-27: 33 cases, 17 vulnerabilities, ATLAS v2026.12 and corrections",
+      "basis": "No country nexus stated by KELA; criminal per the reporting.",
+      "source": "data/actors.json",
+      "commit": "0a04cb11fbdd",
       "origin": "git"
     },
     {

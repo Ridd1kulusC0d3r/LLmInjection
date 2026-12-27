@@ -7,7 +7,7 @@
 | Category | confidentiality |
 | Maturity | **observed in the wild** |
 | Priority | 0 of 16 (maturity weight times the layers still missing) |
-| Frameworks | [LLM02:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0057](https://atlas.mitre.org/techniques/AML.T0057) ATLAS (exact), [AML.T0056](https://atlas.mitre.org/techniques/AML.T0056) ATLAS (related), [AML.T0069](https://atlas.mitre.org/techniques/AML.T0069) ATLAS (related), [AML.T0085](https://atlas.mitre.org/techniques/AML.T0085) ATLAS (related) |
+| Frameworks | [LLM02:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0085.002](https://atlas.mitre.org/techniques/AML.T0085.002) ATLAS (related), [AML.T0085.003](https://atlas.mitre.org/techniques/AML.T0085.003) ATLAS (related), [AML.T0069](https://atlas.mitre.org/techniques/AML.T0069) ATLAS (related), [AML.T0085](https://atlas.mitre.org/techniques/AML.T0085) ATLAS (related) |
 
 ## Where it stands
 

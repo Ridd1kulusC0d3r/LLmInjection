@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 45 record(s), 54 publisher(s), best grade A, newest 2026 |
+| Evidence | 47 record(s), 55 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 8 rule file(s), 7 specification(s) |
 | Controls | 1 |
@@ -36,6 +36,8 @@ What the repository links to it:
 - 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, moderate)
 - 2026-06 · [Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JETBRAINS-AI-PLUGINS-KEY-THEFT-2025-2026) (campaign, moderate)
 - 2026-12 · [LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12) (campaign, moderate)
+- 2026-12-21 · [108 fake Llama repositories on Hugging Face run code when a hosted ComfyUI loader opens them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNOSTIC-HF-FAKE-LLAMA-COMFYUI-2026-12) (campaign, moderate)
+- 2026-12-16 · [19 fake Qwen repositories on ModelScope install a backdoor that takes commands over MQTT](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNOSTIC-MODELSCOPE-FAKE-QWEN-MQTT-2026-12) (campaign, moderate)
 - 2026 · [TeamPCP LiteLLM supply-chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEAMPCP-LITELLM) (campaign, high)
 - 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, moderate)
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)

@@ -7,7 +7,7 @@ Dados estruturados: [`data/campaigns.json`](../../data/campaigns.json), [`data/a
 ## Resumo
 
 1. <!-- BEGIN data:latam-count -->
-Os dados têm **18 campanhas e 16 incidentes** marcados com uma região da América Latina (e 6 atores). Em 8 deles uma fonte mostra modelo ou agente em operação (`ai_role_basis: runtime-observed`); nos demais a IA é afirmada pela fonte, não demonstrada ou só um rótulo.
+Os dados têm **20 campanhas e 19 incidentes** marcados com uma região da América Latina (e 7 atores). Em 8 deles uma fonte mostra modelo ou agente em operação (`ai_role_basis: runtime-observed`); nos demais a IA é afirmada pela fonte, não demonstrada ou só um rótulo.
 <!-- END data:latam-count -->
    As seções abaixo detalham os conjuntos com evidência de IA em fontes primárias: BREEZE COMET (fraude em sistemas de pagamento no Brasil), SHADOW-AETHER-040 (governos, México), CL-CRI-1131 (México e Equador), a operação agêntica contra fornecedores de ERP, e-CNPJ e Pix, e o BRA-01.
 2. Nesses conjuntos, a IA aparece **acelerando a produção de ferramentas ou a execução de comandos** (scripts de reconhecimento, validação de credenciais, implantação; no SHADOW-AETHER-040, um agente executando comandos sob supervisão). O relatório da Trend observa que a IA "não cria" vulnerabilidades nem falhas de configuração, e o acesso inicial relatado para o BREEZE COMET segue sendo força bruta de senhas e ligações se passando por suporte de TI.
@@ -20,17 +20,22 @@ Tabela gerada a partir dos dados por `scripts/build_panorama.py` (não edite à 
 <!-- BEGIN data:latam-records -->
 | Registro | Região | Relatado em | Evidência | Confiança (ICD 203) | Papel da IA | Fonte |
 |---|---|---|---|---|---|---|
+| Two exposed ARTEX servers fed with infostealer credentials; 129 of 344 e-mail domains with successful logins are Brazilian (`INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12`) | BR, LATAM, PH | 2026-12-25 | observado | moderada | só rótulo | [Hudson Rock](https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/) |
+| Interbank (Peru) shuts its channels; the banking superintendent attributes the attempt to ARTEX without published evidence (`INCIDENT-INTERBANK-PERU-ARTEX-CLAIM-2026-12`) | PE | 2026-12-23 | alegado | baixa | só rótulo | [RPP Noticias](https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168) |
 | Brazil (Goiás): arrest over an eight-month romance scam that showed AI-generated baby images and invented family emergencies; 206 Pix transfers, losses above R$ 213,000 (`INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12`) | BR | 2026-12-20 | relatado | moderada | IA afirmada pela fonte | [Mais Goiás](https://www.maisgoias.com.br/cidades/mulher-teria-usado-inteligencia-artificial-para-aplicar-golpe-de-r-213-mil-em-goias/) |
+| Silver Fox reaches Brazil and Mexico; Kaspersky says AI translates and adapts the phishing (`CAMPAIGN-SILVER-FOX-LATAM-AI-PHISHING-2026`) | BR, MX | 2026-12-15 | alegado | baixa | só rótulo | [Kaspersky](https://latam.kaspersky.com/about/press-releases/crimeware-de-habla-china-se-expande-en-america-latina-silver-fox-usa-ia-para-adaptar-sus-ataques) |
 | GTG-23003: Claude used as the back office of a deceptive recruitment operation feeding Russia's war in Ukraine (Anthropic, Meta, OpenAI) (`CAMPAIGN-GTG-23003-DECEPTIVE-RECRUITMENT`) | ZW, CD, EC, SZ, BW, AFRICA, LATAM | 2026-12-15 | observado | moderada | IA vista em operação | [Anthropic](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia) |
 | CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection (`INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11`) | SOUTH-AMERICA | 2026-12-10 | avaliado | moderada | IA vista em operação | [Group-IB](https://www.group-ib.com/blog/cybersuperman-ai-agent/) |
 | ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina (`INCIDENT-ATOS-ARTEX-LATAM-2026-12`) | BR, PY, AR | 2026-12-07 | avaliado | moderada | IA vista em operação | [Atos Threat Research Center](https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america) |
 | BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX) (`CAMPAIGN-ARTEX-BRA01-BB-OPENDIR`) | BR | 2026-12-05 | relatado | baixa | IA não demonstrada | [ARTEX Intel](https://artexintel.com/events/a-br-bb-opendir) |
 | Operação Cáritas: Brazilian prosecutors charge six over deepfake videos of artists and religious leaders used in fake donation drives (`INCIDENT-BR-OPERACAO-CARITAS-DEEPFAKE-DOACOES`) | BR | 2026-12-04 | avaliado | moderada | IA afirmada pela fonte | [Ministério Público do Distrito Federal e Territórios](https://www.mpdft.mp.br/portal/comunicacao-menu/sala-de-imprensa/noticias/noticias-2026/18399-operacao-caritas-mpdft-denuncia-seis-pessoas-por-esquema-milionario-de-falsas-doacoes) |
 | Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud) (`CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC`) | BR | 2026-12-03 | avaliado | moderada | IA vista em operação | [SpyCloud Labs](https://spycloud.com/blog/artex-analysis-ai-driven-intrusion-and-targeting/) |
+| Banco Central do Brasil official says AI agents ran every phase of an attack on a crypto-asset provider (`INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026`) | BR | 2026-11-18 | relatado | baixa | só rótulo | [Let's Money](https://www.letsmoney.com.br/banco-central/bc-agentes-ia-ataques-ciberneticos-financeiras/) |
 | Indirect prompt injection through EDR telemetry against AI-assisted SOCs (Viaconnect research) (`INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION`) | BR | 2026-11-11 | demonstrado | moderada | IA não demonstrada | [Baguete](https://www.baguete.com.br/noticias/viaconnect-apresenta-pesquisa-sobre-ataques-a-socs-com-ia-em-evento-internacional) |
 | Operação Máquina de Fraudes (PCGO): deepfake of a Catholic priest in a fake donation drive leads to a wider fraud, illegal-betting and laundering structure (`INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES`) | BR | 2026-11-10 | avaliado | moderada | só rótulo | [Secretaria de Segurança Pública de Goiás (SSP-GO)](https://goias.gov.br/seguranca/pcgo-deflagra-operacao-contra-fraudes-eletronicas-e-apostas-ilegais-com-bloqueio-de-r-40-milhoes/) |
 | LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant) (`CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026`) | NORTH-AMERICA, SOUTH-AMERICA, ASIA-PACIFIC | 2026-11-02 | observado | moderada | IA afirmada pela fonte | [Google Threat Intelligence Group / Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models) |
 | CyberStrikeAI intrusions at education organisations in Africa and Latin America (`CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM`) | AFRICA, LATAM | 2026-11-02 | avaliado | moderada | só rótulo | [Kaspersky (Securelist)](https://securelist.com/cyberstrikeai-attacks/121715/) |
+| CARLIY0S: CyberCartel's multi-model system against Latin American banks (`CAMPAIGN-CYBERCARTEL-CARLIY0S-LATAM-BANKS-2026`) | MX, LATAM | 2026-10-21 | observado | moderada | só rótulo | [Straiker](https://www.straiker.ai/blog/inside-carliy0s-how-cybercartel-used-multiple-ai-models-to-attack-latin-american-banks) |
 | CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses (`CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS`) | BR, US | 2026-10-21 | observado | moderada | IA vista em operação | [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/crowdstrike-uncovers-new-agentic-ai-campaigns/) |
 | CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare (`CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE`) | AR | 2026-10-21 | observado | moderada | só rótulo | [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/crowdstrike-uncovers-new-agentic-ai-campaigns/) |
 | Mexico: network that used AI voice imitation of justices, governors and officials to extort is dismantled in Metepec (SSPC and Edomex prosecutors) (`INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10`) | MX | 2026-10-08 | observado | moderada | IA afirmada pela fonte | [Secretaría de Seguridad y Protección Ciudadana (Mexico)](https://www.gob.mx/sspc/prensa/sspc-y-fiscalia-edomex-desmantelan-grupo-delictivo-dedicado-a-suplantar-y-extorsionar-personas-publicas-de-relevancia-en-entidades-del-pais) |
@@ -89,6 +94,34 @@ Tabela gerada a partir dos dados por `scripts/build_panorama.py` (não edite à 
 - **Não diz:** que esse dinheiro foi roubado. R$ 9,23 milhões é o valor dos pagamentos **consultados**. Uma transferência por um segundo banco estava roteirizada e ficou retida com `CONFIRMAR = False`, à espera de aprovação do operador; nenhuma transferência concluída aparece. Fornecedores, cooperativa e empresas não são nomeados.
 - **Para o defensor:** certificado e-CNPJ é credencial. Trate certificado e chave privada guardados por fornecedor de ERP como segredo de terceiro sob sua responsabilidade, monitore emissão de token Pix a partir de origem nova e leitura em massa de pagamentos recebidos, e revogue e reemita certificados expostos. A [central de inteligência](CENTRAL-INTELIGENCIA-AGENTICA.md) traz o caminho de ataque fase a fase.
 
+### Interbank, Peru (`INCIDENT-INTERBANK-PERU-ARTEX-CLAIM-2026-12`)
+
+- **Diz:** o banco cortou os canais em 20/12/2026. O superintendente da SBS, Sergio Espinosa, disse ao Congresso que o ataque buscava as chaves de operação do banco, e não as senhas dos clientes, e citou o ARTEX.
+- **Não diz:** qual é a prova do ARTEX. A RPP afirma que chaves internas ficaram expostas; o Infobae, que elas só foram procuradas. Nenhum log, indicador ou documento da SBS foi encontrado, por isso o papel da IA fica como **alegado**, com confiança baixa.
+- **Para o defensor:** trate as chaves que assinam ou movem transações agregadas como o alvo final. Separe quem as usa, guarde-as em hardware dedicado e gere alerta para qualquer leitura fora da rotina.
+
+### Credenciais de infostealer em servidores ARTEX (`INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12`)
+
+- **Diz:** a Hudson Rock leu dois servidores ARTEX expostos. Num deles, logins de e-mail aceitos somavam 344 domínios, **129 terminados em .br**. O outro guardava listas separadas por bancos, carteiras e processadoras da América Latina e das Filipinas.
+- **Não diz:** que as caixas de e-mail foram lidas nem quem são as organizações. Login aceito no SMTP não prova acesso à caixa.
+- **Para o defensor:** exija segundo fator também no SMTP autenticado, desligue autenticação básica e troque senhas que aparecem em logs de infostealer.
+
+### CARLIY0S e bancos da região (`CAMPAIGN-CYBERCARTEL-CARLIY0S-LATAM-BANKS-2026`)
+
+- **Diz:** a Straiker descreve um sistema feito sobre o PentAGI, com vários modelos, usado contra bancos latino-americanos, com 4.493 registros de credenciais recuperados.
+- **Não diz:** nomes de vítimas nem alvo no Brasil; o México é o único país explícito. Os mais de 400 alvos financeiros são número do próprio grupo.
+
+### Silver Fox no Brasil e no México (`CAMPAIGN-SILVER-FOX-LATAM-AI-PHISHING-2026`)
+
+- **Diz:** a Kaspersky vê o grupo ativo nos dois países, com iscas de imposto, multa e sanção, e afirma que ele usa IA para traduzir e adaptar as mensagens.
+- **Não diz:** quais ferramentas de IA nem como chegou a essa conclusão. É um comunicado de um único fornecedor, por isso o papel da IA fica como alegado.
+
+### O que as autoridades disseram
+
+- **Banco Central:** a [ata da 67ª reunião do Comef](https://www.bcb.gov.br/content/publicacoes/atascomef/202612/Ata_67_Comef_pt.pdf) (24 e 25/11/2026) cita o uso crescente de IA em ataques, a execução mais rápida e o prazo menor entre achar e explorar uma falha. Ela não nomeia framework nem vítima. Os números de 115 incidentes em 2026 e o caso de um prestador de criptoativos atacado do início ao fim por agentes vieram de uma fala relatada pela imprensa (`INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026`, confiança baixa).
+- **ColCERT (Colômbia):** alerta AL-20261115-132, de 15/11/2026, sobre ARTEX no setor financeiro.
+- **ANCI (Chile):** recomendações de 19/11/2026. O texto diz que o ARTEX sobretudo acelera técnicas conhecidas e orienta a procurar comportamento. Nenhum dos dois confirma vítima no próprio país.
+
 **Promovidos desde a versão anterior.** Dois itens que estavam em "Pistas não promovidas" já viraram registro: os sites do governo clonados com IA para golpes via Pix (Zscaler ThreatLabz, relatório primário lido em 20/11/2026, `CAMPAIGN-BR-GOV-GENAI-PIX-PHISHING`) e o PixRevolution (fonte primária Zimperium zLabs, não Recorded Future; `INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03`, confiança baixa e papel da IA não demonstrado: o relatório diz que o operador pode ser "um humano ou um agente de IA").
 
 ## Pistas não promovidas
@@ -113,7 +146,8 @@ Para organizações brasileiras que operam Pix, STR ou Boleto, o ponto prático 
 
 ## Lacunas e próximos passos
 
-- Localizar relatórios primários do Banco Central, da Febraban e da Serasa para os números de fraude com Pix e deepfake.
+- Localizar relatórios primários da Febraban e da Serasa para os números de fraude com Pix e deepfake, e a fala original do Banco Central de 17/11/2026: por ora, só a ata do Comef foi lida na fonte.
+- Interbank: aguardar a auditoria forense pedida pela SBS antes de subir a confiança do papel da IA.
 - O SHADOW-AETHER-064 já é registro próprio (`CAMPAIGN-SHADOW-AETHER-064`); a sobreposição reportada com BREEZE COMET continua sem fusão de rótulos.
 - Incluir ameaças recorrentes do ecossistema brasileiro de trojans bancários (por exemplo Casbaneiro e Guildma) apenas quando houver evidência de papel da IA.
 

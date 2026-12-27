@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 5 record(s), 4 publisher(s), best grade A, newest 2026 |
+| Evidence | 6 record(s), 5 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 2 specification(s) |
 | Controls | 2 |
@@ -27,6 +27,7 @@ Malware or packages embed adversarial or policy-triggering text so LLM-based cod
 
 What the repository links to it:
 
+- 2026-12-23 · [Resource cloaking: planted content trips a provider's safeguards so an AI code auditor ends without a finding](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-RESOURCE-CLOAKING-2026-12) (research-artifact, low)
 - 2025-06-25 · [Malware Prototype with Embedded Prompt Injection (AML.CS0043)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0043) (atlas-incident, moderate)
 - 2026 · [DUSTMAKER credential stealer targeting AI coding-assistant workspaces](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DUSTMAKER) (malware, moderate)
 - 2025 · [FRUITSHELL: PowerShell reverse shell with prompts aimed at LLM-based analysis](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FRUITSHELL-ANTI-LLM-PROMPTS) (malware, moderate)

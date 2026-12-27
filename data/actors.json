@@ -2158,8 +2158,8 @@
     ],
     "evidence_status": "observed",
     "confidence": "moderate",
-    "summary": "CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run intrusions from initial access through reconnaissance and lateral movement from 17 October 2026, targeting entities in at least 14 countries with confirmed post-exploitation at nine organizations in the first report. CrowdStrike's 2026-12-10 update counts about 290 targeted organizations in almost 60 countries and territories, likely directed by a single operator through about 200 short Chinese-language prompts; workers used DeepSeek models and planners used DeepSeek plus a second, subscription-based LLM (the first report could not confirm the second model). Besides BLOODALCHEMY the operator staged Cobalt Strike and two newly reported families, Pressgang (Linux) and Graphode (Windows, OneDrive and Graph API C2), and added phishing, including Microsoft 365 device-code abuse, in November. CrowdStrike says this activity is separate from ARTEX activity reported under Storm-0940.",
-    "last_verified": "2026-12-23",
+    "summary": "CrowdStrike reports the China-nexus adversary VAPOR PANDA used the ARTEX multi-agent framework, mainly with DeepSeek, to run intrusions from initial access through reconnaissance and lateral movement from 17 October 2026, targeting entities in at least 14 countries with confirmed post-exploitation at nine organizations in the first report. CrowdStrike's 2026-12-10 update counts about 290 targeted organizations in almost 60 countries and territories, likely directed by a single operator through about 200 short Chinese-language prompts; workers used DeepSeek models and planners used DeepSeek plus a second, subscription-based LLM (the first report could not confirm the second model). Besides BLOODALCHEMY the operator staged Cobalt Strike and two newly reported families, Pressgang (Linux) and Graphode (Windows, OneDrive and Graph API C2), and added phishing, including Microsoft 365 device-code abuse, in November. CrowdStrike says this activity is separate from ARTEX activity reported under Storm-0940. MITRE ATT&CK tracks the group as G1060 since v20.2 (created 2026-12-18).",
+    "last_verified": "2026-12-27",
     "sources": [
       {
         "title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
@@ -2172,6 +2172,12 @@
         "publisher": "CrowdStrike Counter Adversary Operations",
         "grade": "A",
         "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+      },
+      {
+        "title": "MITRE ATT&CK G1060: VAPOR PANDA (group, since v20.2)",
+        "publisher": "MITRE ATT&CK",
+        "grade": "A",
+        "url": "https://attack.mitre.org/groups/G1060/"
       }
     ]
   },
@@ -2761,6 +2767,116 @@
         "publisher": "Palo Alto Networks Unit 42",
         "grade": "A",
         "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-STORM-3429",
+    "type": "actor",
+    "name": "Storm-3429",
+    "aliases": [],
+    "nexus": "Not stated in report",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Microsoft Security Research.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "summary": "Microsoft's temporary name for the cluster that used stolen Ivanti integration credentials against Entra ID tenants from 18 December 2026. Microsoft assesses that it used an agentic offensive framework, which it does not name, and gives no country or motive.",
+    "last_verified": "2026-12-27",
+    "sources": [
+      {
+        "title": "Microsoft: Storm-3429 uses an agentic offensive framework against Ivanti integration credentials, Microsoft Graph and mailboxes",
+        "publisher": "Microsoft Security Research",
+        "grade": "A",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-CINNABAR-STARLING",
+    "type": "actor",
+    "name": "Cinnabar Starling",
+    "aliases": [],
+    "nexus": "Low-to-moderate alignment with Chinese interests, no state link (Acronis)",
+    "nexus_country": null,
+    "nexus_type": "unattributed",
+    "attribution_basis": "No country nexus stated by Acronis Threat Research Unit.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "observed",
+    "confidence": "low",
+    "summary": "Acronis's name for the operator of an exposed staging server that ran CyberStrikeAI and Xalgorix against US policy organisations between July and October 2026. No compromise is confirmed, and Acronis rates the alignment with Chinese interests only low to moderate.",
+    "last_verified": "2026-12-27",
+    "sources": [
+      {
+        "title": "Acronis TRU: Cinnabar Starling, an AI-augmented campaign against US policy organisations (CyberStrikeAI and Xalgorix)",
+        "publisher": "Acronis Threat Research Unit",
+        "grade": "B",
+        "url": "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-THE-CABAL",
+    "type": "actor",
+    "name": "The Cabal",
+    "aliases": [],
+    "nexus": "Data-extortion group; country not stated (KELA)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by KELA; criminal per the reporting.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "offensive-enabler"
+    ],
+    "evidence_status": "reported",
+    "confidence": "low",
+    "summary": "Data-extortion group profiled by KELA in December 2026, which assesses its operators are teenagers. It presents itself as a rebrand of TeamPCP, which KELA does not confirm, and says it uses ARTEX and stolen AI tokens.",
+    "last_verified": "2026-12-27",
+    "sources": [
+      {
+        "title": "KELA: The Cabal, an extortion group that says it uses ARTEX (DoorDash, Bell Canada and others)",
+        "publisher": "KELA",
+        "grade": "B",
+        "url": "https://www.kelacyber.com/blog/the-cabal-teenage-hackers-ai/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-CYBERCARTEL",
+    "type": "actor",
+    "name": "CyberCartel",
+    "aliases": [
+      "Tr4nsHack Team"
+    ],
+    "nexus": "Financially motivated group active against Latin American banks (Straiker)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Straiker; criminal per the reporting.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "autonomous-operator"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "regions": [
+      "MX",
+      "LATAM"
+    ],
+    "summary": "Straiker's report of 21 October 2026 describes this group running CARLIY0S, a PentAGI-based system with several AI models, against banks in Latin America. Mexico is explicit; Brazil is not mentioned.",
+    "last_verified": "2026-12-27",
+    "sources": [
+      {
+        "title": "Straiker: inside CARLIY0S, how CyberCartel used several AI models against Latin American banks",
+        "publisher": "Straiker",
+        "grade": "B",
+        "url": "https://www.straiker.ai/blog/inside-carliy0s-how-cybercartel-used-multiple-ai-models-to-attack-latin-american-banks"
       }
     ]
   }

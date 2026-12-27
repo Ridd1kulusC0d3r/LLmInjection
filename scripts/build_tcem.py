@@ -165,7 +165,7 @@ CASES = [
             S("Acesso inicial", "Chamadas às APIs de pagamento a partir de infraestrutura liberada da vítima", ["T1078", "T1199"], ctrl=["CTRL-CONTEXTUAL-AUTHZ"], tel="Gateway de API: cliente, chave, IP e operação", gap="Sem DET-AI; exige linha de base por cliente de API."),
             S("Coleta e impacto", "Transferências de valor ínfimo para testar", ["T1657"], tel="Sistema de pagamentos: valor, beneficiário, origem", gap="Regra de negócio, não de segurança de IA."),
             S("Coleta e impacto", "Fundos para contas de laranjas", ["T1657"], ctrl=["Limite e revisão para beneficiário novo"], tel="Sistema de pagamentos e antifraude"),
-            S("Persistência e escalada", "Adulteração de logs e de ferramentas de endpoint", ["T1070", "T1562.001"], tel="Integridade de logs e saúde do EDR", gap="Coberto por regras clássicas de defesa."),
+            S("Persistência e escalada", "Adulteração de logs e de ferramentas de endpoint", ["T1070", "T1685"], tel="Integridade de logs e saúde do EDR", gap="Coberto por regras clássicas de defesa."),
         ],
         "spec": {"title": "Cliente de API novo faz transferência ínfima e, em seguida, valor alto ao mesmo beneficiário", "det": [],
                  "group_by": ["beneficiary.account"], "window": "24h",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily source discovery for agentic offensive tooling: who is writing about the frameworks we track, and do they have a feed?
 
-Runs at 12:00 in Brasília (.github/workflows/source-discovery.yml), after the 07:30 radar. It only proposes:
+Runs daily for 12:00 in Brasília (.github/workflows/source-discovery.yml), after the radar. It only proposes:
 nothing here edits data/radar-feeds.json, and a proposed feed is turned on by an analyst in a separate change.
 
     candidates come from three places
