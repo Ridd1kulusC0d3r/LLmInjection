@@ -3255,5 +3255,215 @@
     "regions": [
       "GLOBAL"
     ]
+  },
+  {
+    "id": "CAMPAIGN-STORM-3429-IVANTI-INTEGRATION-CREDENTIALS-2026-12",
+    "type": "campaign",
+    "name": "Storm-3429: stolen Ivanti integration credentials used against Entra ID, Microsoft Graph and mailboxes",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "first_seen": "2026-12-18",
+    "last_seen": "2026-12-20",
+    "reported": "2026-12-22",
+    "regions": [
+      "GLOBAL"
+    ],
+    "summary": "Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a wave from 23 IP addresses, each used against 13 to 24 tenants: new secrets and certificates added to other applications, Microsoft Graph discovery and mailbox searches. Microsoft assesses that an agentic offensive framework was used but does not name it. Press reports differ on whether Ivanti named ARTEX, so no framework is recorded here. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-MSFT-STORM-3429-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-MSFT-STORM-3429-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SOCRADAR-ARTEX-US-GOVERNMENT-2026",
+    "type": "campaign",
+    "name": "ARTEX operators attack or probe 51 US government organisations (five exposed servers)",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026",
+    "last_seen": "2026-12",
+    "reported": "2026-12-23",
+    "regions": [
+      "US"
+    ],
+    "summary": "From five exposed ARTEX operator servers, SOCRadar counts 51 US government organisations attacked or probed: one compromised, two with unauthorised access and two confirmed exposures. Another 167 appear only on target lists. SOCRadar told the press it saw no evidence of state direction. The same report counts 23,755 hosts for ARTEX, CyberStrikeAI and PentAGI in 103 countries, a different method from the offensive.agency counts used elsewhere in this repository. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SOCRADAR-ARTEX-US-GOV-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SOCRADAR-ARTEX-US-GOV-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-ZSCALER-CAIRN-CHINESE-SPEAKING-2026",
+    "type": "campaign",
+    "name": "Chinese-speaking operator runs Cairn against more than 50 organisations, mainly in Taiwan and Southeast Asia",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-09",
+    "last_seen": "2026-11",
+    "reported": "2026-12-09",
+    "regions": [
+      "TW",
+      "SOUTHEAST-ASIA"
+    ],
+    "summary": "Zscaler describes an unidentified Chinese-speaking operator who pointed Cairn, with a Claude Code harness and a model labelled DeepSeek-Flash-Cyber, at more than 50 organisations between September and November 2026, then turned to cryptocurrency theft. SNOWLIGHT and VSHELL were deployed, and Zscaler reports at least one zero-day, in Power BI Report Server. Confidence is high only for the language; overlap with UNC5174 is explicitly not an attribution. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ZSCALER-CAIRN-CHINA-NEXUS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ZSCALER-CAIRN-CHINA-NEXUS-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-HIBS-ARTEX-JAPAN-CHINA-PUBLIC-SECTOR-2026",
+    "type": "campaign",
+    "name": "One ARTEX operator, 166 prompts: Japanese and Nigerian government hosts and Chinese universities",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-09-23",
+    "last_seen": "2026-11-27",
+    "reported": "2026-12-02",
+    "regions": [
+      "JP",
+      "NG",
+      "CN"
+    ],
+    "summary": "An exposed server showed 166 human prompts driving 93,225 tool actions between 23 September and 27 November 2026, plus 152 scheduled Claude Code sessions with 27,132 calls (the client; the model was DeepSeek Flash). It lists 401 Japanese and 55 Nigerian government hosts, 15 Chinese universities and one hospital; four systems were accessed and one modified. The authors estimate about US$250 at list prices, about US$50 per impacted target. Costs are estimates and hosts named are not victims. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-HIBS-ARTEX-JP-CN-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-HIBS-ARTEX-JP-CN-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026",
+    "type": "campaign",
+    "name": "Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-07-22",
+    "last_seen": "2026-10-26",
+    "reported": "2026-12-21",
+    "regions": [
+      "US"
+    ],
+    "summary": "An exposed staging server held 255 tasks in 10 queues against more than 160 domains between 22 July and at least 26 October 2026: 138 completed, 109 failed and 8 active. Acronis confirms no compromise and rates alignment with Chinese interests low to moderate, with no link to a state. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ACRONIS-CINNABAR-STARLING-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ACRONIS-CINNABAR-STARLING-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-THE-CABAL-EXTORTION-2026",
+    "type": "campaign",
+    "name": "The Cabal: data extortion with claimed use of ARTEX and stolen AI tokens",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "first_seen": "2026-11",
+    "last_seen": "2026-12",
+    "reported": "2026-12-22",
+    "regions": [
+      "US",
+      "CA"
+    ],
+    "summary": "KELA profiles a data-extortion group whose leak site has entries from 22 and 23 November 2026, among them DoorDash and Bell Canada, which spoke of an 'agentic threat actor' on 17 November. KELA assesses that the operators are teenagers and that the group presents itself as a rebrand of TeamPCP, which KELA does not confirm as a continuation. The use of ARTEX is the group's own claim. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-KELA-THE-CABAL-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-KELA-THE-CABAL-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-CYBERCARTEL-CARLIY0S-LATAM-BANKS-2026",
+    "type": "campaign",
+    "name": "CARLIY0S: CyberCartel's multi-model system against Latin American banks",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026",
+    "last_seen": "2026-10",
+    "reported": "2026-10-21",
+    "regions": [
+      "MX",
+      "LATAM"
+    ],
+    "summary": "Straiker describes CARLIY0S, a system built on PentAGI that combines several AI models, run by a group it calls CyberCartel, also 'Tr4nsHack Team', against banks in Latin America. It recovered 4,493 credential records; the group claims more than 400 financial targets. Victims are anonymised, Mexico is explicit and Brazil is not mentioned. The claim that one of the models was Fable was not verified. Earlier this case was in the queue through OPSWAT; the record now rests on the primary.",
+    "source_ids": [
+      "SRC-STRAIKER-CARLIY0S-2026-10"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-STRAIKER-CARLIY0S-2026-10"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SILVER-FOX-LATAM-AI-PHISHING-2026",
+    "type": "campaign",
+    "name": "Silver Fox reaches Brazil and Mexico; Kaspersky says AI translates and adapts the phishing",
+    "evidence_status": "claimed",
+    "confidence": "low",
+    "first_seen": "2026",
+    "last_seen": "2026-12",
+    "reported": "2026-12-15",
+    "regions": [
+      "BR",
+      "MX"
+    ],
+    "summary": "Kaspersky says the Chinese-speaking group Silver Fox is already active in Brazil and Mexico with tax, fine and sanction lures by e-mail, WhatsApp and Google Ads that lead to information stealers and remote-access trojans, and that AI tools translate and adapt the templates for each market. One vendor press release; it does not say which tools or how the AI use was established, so the AI role stays a claim.",
+    "source_ids": [
+      "SRC-KASPERSKY-SILVER-FOX-LATAM-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-KASPERSKY-SILVER-FOX-LATAM-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-KNOSTIC-HF-FAKE-LLAMA-COMFYUI-2026-12",
+    "type": "campaign",
+    "name": "108 fake Llama repositories on Hugging Face run code when a hosted ComfyUI loader opens them",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-12-16",
+    "last_seen": "2026-12-21",
+    "reported": "2026-12-24",
+    "summary": "One Hugging Face account published 108 repositories between 16 and 21 December 2026 (3,137 downloads by the Hub's count) that declare a Llama model and contain none. A ComfyUI language-model loader on RunPod opened them with trust_remote_code enabled, so their code ran on load and reached the platform's keys and storage. All were disabled by 24 December. Knostic saw only the uploader's side and says it may have been authorised testing. No link to Meta. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-KNOSTIC-HF-FAKE-LLAMA-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-KNOSTIC-HF-FAKE-LLAMA-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-KNOSTIC-MODELSCOPE-FAKE-QWEN-MQTT-2026-12",
+    "type": "campaign",
+    "name": "19 fake Qwen repositories on ModelScope install a backdoor that takes commands over MQTT",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-12-10",
+    "last_seen": "2026-12-16",
+    "reported": "2026-12-17",
+    "summary": "One account published 19 'qwen4-*' repositories on ModelScope on 10 December 2026. None holds weights; a configuration file runs commands when imported, and later versions add a client that takes shell commands over MQTT without needing root. They were still public on 16 December. Operator, target and any successful run are unknown, and downloads were few. No link to the Qwen team. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-KNOSTIC-MODELSCOPE-FAKE-QWEN-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-KNOSTIC-MODELSCOPE-FAKE-QWEN-2026-12"
+    ]
   }
 ]

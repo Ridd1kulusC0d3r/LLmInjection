@@ -44,7 +44,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 | KJ12 | Detecções por user agent e título de console perdem eficácia até março de 2027. | médio | provável | moderada | RuoJi6 sorteia user agent desde 23/11, ALKAID desde 15/12 e a linha BaaRai deixou de enviar `artex-enrich` em 12/11 (dossiê ARTEX, fonte única) | mantido (era J9) |
 | KJ13 | Novos ataques de cadeia de suprimentos via provedores de serviço gerenciado usarão frameworks agênticos na fase de identidade. | médio | provável | moderada | Storm-0940 e ConnectWise (Microsoft, fonte única) e os ataques da Wiz a fornecedores de TI (seção 11) | probabilidade cai de muito provável: um caso só (era J10) |
 | KJ14 | Falhas encontradas por IA tendem a ser mais graves e a ser exploradas rápido depois de divulgadas. | médio | chance equilibrada | moderada | GTIG (fonte única): 50% levam a RCE; BeyondTrust explorado em quatro dias; PHP2Shell achado com análise por LLM | mantido (era J6) |
-| KJ15 | A contagem de atores por país reflete quem os fornecedores acompanham e publicam, não quem mais usa IA. | médio | provável | moderada | Toda atribuição de país vem de um único fornecedor; <!--n:c.unattributed-->33<!--/n--> atores sem país declarado; nenhum incidente ligado diretamente a ator (seção 5) | novo |
+| KJ15 | A contagem de atores por país reflete quem os fornecedores acompanham e publicam, não quem mais usa IA. | médio | provável | moderada | Toda atribuição de país vem de um único fornecedor; <!--n:c.unattributed-->37<!--/n--> atores sem país declarado; nenhum incidente ligado diretamente a ator (seção 5) | novo |
 | KJ16 | O desenho da CRAFTY FALCON (API de pagamento chamada da infraestrutura allowlistada da vítima) vai aparecer fora da Índia, inclusive contra Pix e Open Finance. | médio | provável | baixa | Aviso do CERT-In e o caso da SpyCloud com token Pix; nenhum caso brasileiro desse desenho em fonte primária (seção 11) | mantido (era J8) |
 
 ### O que mudou desde a v3.1 (07/12)
@@ -74,12 +74,12 @@ Contagens de `data/stats.json` em 2026-12-27. Confiança na escala ICD 203; "obs
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
-| Atores | 92 | 4 | 88 | 0 | 69 | 82 |
-| Campanhas | 167 | 14 | 152 | 1 | 100 | 147 |
-| Incidentes | 209 | 27 | 177 | 5 | 85 | 173 |
-| Relações no grafo | 1143 | 58 | 1055 | 30 | 319 | 1000 |
+| Atores | 96 | 4 | 90 | 2 | 71 | 85 |
+| Campanhas | 177 | 14 | 160 | 3 | 107 | 157 |
+| Incidentes | 228 | 27 | 185 | 16 | 88 | 187 |
+| Relações no grafo | 1202 | 58 | 1089 | 55 | 348 | 1055 |
 
-**Fontes:** 1117. Confiabilidade A 403, B 476, C 119, D 114; credibilidade 1 166, 2 747, 3 170, 4 1, 6 33. **Vulnerabilidades:** 293. **Detecções:** 87 (N0 54, N1 4, N2 29, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1184. Confiabilidade A 416, B 522, C 127, D 114; credibilidade 1 176, 2 800, 3 174, 4 1, 6 33. **Vulnerabilidades:** 310. **Detecções:** 87 (N0 54, N1 4, N2 29, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -109,12 +109,12 @@ Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.sing
 
 ### Notas das fontes: Admiralty em duas dimensões
 
-Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->72%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
+Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->70%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
 
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.
 
-Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->36%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
+Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliability.A,s.counts.sources)-->35%<!--/n--> das fontes ficaram com confiabilidade A. Neste relatório, o código Admiralty dos diamantes, da ACH e dos apêndices C e D e a letra da fonte principal na tabela "O mais quente agora" e no Apêndice A já usam a confiabilidade nova. As letras entre parênteses nas tabelas escritas à mão herdadas da v3.1 (cronologia, Brasil, fontes) ainda são o grau legado (A a E), mantido no dado por compatibilidade.
 
 ### Atribuição por país e detecções
 
@@ -272,12 +272,12 @@ Cada ferramenta acompanhada na aba de exposição tem agora um dossiê com BLUF,
 | Rússia (RU) | 9 | alinhado ao Estado 6, outro 1, patrocinado pelo Estado 1, em benefício de um Estado 1 | moderada 8, baixa 1 | desenvolvimento de ferramentas (7), apoio ofensivo (4) |
 | Camboja (KH) | 1 | criminoso 1 | moderada 1 | operador autônomo (1) |
 | Mali (ML) | 1 | alinhado ao Estado 1 | baixa 1 | desenvolvimento de ferramentas (1) |
-| Sem país declarado | 33 | criminoso 21, não atribuído 10, hacktivista 1, outro 1 | baixa 33 | desenvolvimento de ferramentas (20), apoio ofensivo (14) |
+| Sem país declarado | 37 | criminoso 23, não atribuído 12, hacktivista 1, outro 1 | baixa 37 | desenvolvimento de ferramentas (20), apoio ofensivo (17) |
 
 Fonte: `data/actors-by-country.json` e os campos `nexus_country`, `nexus_type` e `attribution_confidence` de `data/actors.json`. A atribuição é a do fornecedor citado, não deste repositório. Ainda não há relação direta entre ator e incidente, por isso a tabela não conta incidentes por país.
 <!-- END cti:report-countries -->
 
-**Como ler a tabela.** China (<!--n:c.CN-->28<!--/n-->), Coreia do Norte (<!--n:c.KP-->11<!--/n-->), Rússia (<!--n:c.RU-->9<!--/n-->) e Irã (<!--n:c.IR-->9<!--/n-->) somam a maior parte dos atores com país, e <!--n:c.unattributed-->33<!--/n--> atores não têm país declarado. Três ressalvas valem para qualquer uso desses números:
+**Como ler a tabela.** China (<!--n:c.CN-->28<!--/n-->), Coreia do Norte (<!--n:c.KP-->11<!--/n-->), Rússia (<!--n:c.RU-->9<!--/n-->) e Irã (<!--n:c.IR-->9<!--/n-->) somam a maior parte dos atores com país, e <!--n:c.unattributed-->37<!--/n--> atores não têm país declarado. Três ressalvas valem para qualquer uso desses números:
 
 1. **A atribuição é do fornecedor.** O campo copia o nexo que a fonte declara; o repositório não atribui. Nenhuma atribuição de país tem confiança alta, porque nenhuma se apoia em dois publicadores.
 2. **A contagem mede cobertura, não atividade.** Fornecedores grandes acompanham e nomeiam mais os atores estatais que já rastreiam; crime financeiro aparece muitas vezes sem país. Isso não é ranking de países (KJ15).
@@ -523,9 +523,9 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 57 |
-| 2 | CAIRN | 10 |
-| 3 | CyberStrikeAI | 9 |
+| 1 | ARTEX | 65 |
+| 2 | CAIRN | 12 |
+| 3 | CyberStrikeAI | 10 |
 
 ### ARTEX e forks
 
@@ -675,8 +675,9 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
 | 2 | VAPOR PANDA ARTEX-driven global espionage campaign | 14 |
-| 3 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 4 | TeamPCP LiteLLM supply-chain compromise | 13 |
+| 3 | Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations | 13 |
+| 4 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
+| 5 | TeamPCP LiteLLM supply-chain compromise | 13 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 
@@ -706,7 +707,7 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 - *Incidente:* Sem linha do tempo pública por vítima. O reataque a quem já tinha corrigido sugere que a correção técnica não removeu o acesso nem as credenciais já roubadas.
 - *Detecção:* Nenhuma detecção do repositório cobre o elo final. A HUNT-004 propõe olhar logs do provedor de pagamento: chamada fora do fluxo da aplicação, beneficiário novo com microvalores e adulteração de log no mesmo host.
 
-**Kill chain observada.** Reconhecimento (T1592) → Execução (T1059) → Evasão (T1070, T1562.001) → Impacto (T1657).
+**Kill chain observada.** Reconhecimento (T1592) → Execução (T1059) → Evasão (T1070, T1685) → Impacto (T1657).
 
 *Fases sem descrição nas fontes (lacunas de coleta):* Acesso inicial, Persistência, Escalada, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração.
 
@@ -760,6 +761,48 @@ Aqui o diamante é de um operador. As três campanhas cobrem os três motivos qu
 
 - Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.
 - Fonte única (CrowdStrike); nenhuma confirmação independente lida.
+
+### Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA
+
+**BLUF.** Um servidor exposto mostrou 255 tarefas de ataque automatizado contra mais de 160 domínios, entre julho e outubro de 2026. Nenhuma invasão foi confirmada, e quase metade das tarefas falhou ou ficou aberta. O caso vale pelo retrato da operação, não pelo dano. Tudo vem de um único fornecedor, a Acronis.
+
+![Modelo Diamond: Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA](../../assets/reports/diamond-dm-camp-cinnabar-starling.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | Nome dado pela Acronis ao operador do servidor. Alinhamento com interesses chineses de baixo a moderado, sem ligação com Estado. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+| **Capacidade** | CyberStrikeAI e Xalgorix com filas de tarefas: 255 tarefas em 10 filas, 138 concluídas, 109 com falha e 8 ativas. Muitas falhas vieram de limites de iteração e de uso das APIs dos modelos. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+| **Infraestrutura** | Um servidor de preparação exposto na internet. Este registro não traz os indicadores publicados pela Acronis; consulte o original. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+| **Vítima** | Mais de 160 domínios de organizações ligadas a políticas públicas dos EUA foram alvo. Alvo não é vítima: a Acronis não confirma nenhum comprometimento. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+
+**Eixo sociopolítico.** O conjunto de alvos sugere interesse em política externa dos EUA, mas a própria Acronis não vai além de um alinhamento de baixo a moderado.
+
+**Eixo tecnológico.** Dois frameworks públicos e filas de tarefas dão escala a um operador. O gargalo visto foi o limite de uso dos modelos, não a defesa dos alvos.
+
+**Pivôs de infraestrutura.**
+
+- Console do CyberStrikeAI exposto no mesmo servidor que guarda as filas
+
+**Análise.**
+
+- *Inteligência:* Mostra o uso de dois frameworks ao mesmo tempo e a taxa de falha de uma operação real. Atribuição fraca e fonte única: não use para concluir origem.
+- *Incidente:* Organizações do setor podem rever registros web de 22/07 a 26/10/2026 em busca de rajadas de varredura com muitos caminhos em pouco tempo.
+- *Detecção:* DET-AI-003 e as regras de cadência de máquina cobrem a fase de reconhecimento. Falta telemetria pública do lado dos alvos.
+
+**Kill chain observada.** Reconhecimento (T1595).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Acesso inicial, Execução, Persistência, Escalada, Evasão, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| A operação foi de reconhecimento e teste em escala, sem invasão confirmada até a publicação. | provável (55-80%) | moderada |
+
+**Detecções:** DET-AI-003, DET-AI-049. **Caçadas:** HUNT-002.
+
+**Lacunas.**
+
+- Fonte única (Acronis).
+- Sem confirmação de acesso a nenhum alvo e sem relato das organizações citadas.
 
 ### Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup
 
@@ -869,6 +912,7 @@ O mapa junta as seis unidades numa grade de fases. Duas leituras importam para o
 | CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | B2 |
 | CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia | Motivo financeiro direto: saque, não extorsão nem espionagem | bancos e NBFCs, fintech, pagamentos | 4 | DET-AI-053 | A1 |
 | VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
+| Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA | O conjunto de alvos sugere interesse em política externa dos EUA, mas a própria Acronis… | organizações de política pública | 1 | DET-AI-003, DET-AI-049 | B2 |
 | Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | B2 |
 | TeamPCP: versões trojanizadas do LiteLLM no PyPI | Crime de credenciais em cadeia: cada etapa rouba o token que abre a próxima | organizações que usam gateway de LLM, pipelines de CI/CD, ambientes de nuvem e Kubernetes | 6 | DET-AI-054, DET-AI-006 | B2 |
 <!-- END cti:attack-path -->

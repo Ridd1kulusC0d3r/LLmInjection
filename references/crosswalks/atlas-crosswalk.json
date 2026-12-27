@@ -1,12 +1,12 @@
 {
-  "generated": "2026-10-07",
-  "provenance": "mitre-atlas/atlas-data dist/ATLAS-latest.yaml",
-  "note": "Derived from shallow clones read on 2026-10-07. Names and identifiers only; descriptions are paraphrased. Discovery and test-design material, not evidence of in-the-wild activity.",
-  "atlas_version": "2026.09",
+  "generated": "2026-12-27",
+  "provenance": "mitre-atlas/atlas-data dist/ATLAS-latest.yaml (v2026.12)",
+  "note": "Derived from a shallow clone read on 2026-12-27. Names and identifiers only. Discovery and test-design material, not evidence of in-the-wild activity.",
+  "atlas_version": "2026.12",
   "atlas_counts": {
-    "techniques_and_subtechniques": 208,
-    "case_studies": 73,
-    "mitigations": 40
+    "techniques_and_subtechniques": 240,
+    "case_studies": 85,
+    "mitigations": 44
   },
   "llmi_to_atlas": {
     "LLMI-T001": {
@@ -39,7 +39,7 @@
         {
           "id": "AML.CS0024",
           "name": "Morris II Worm: RAG-Based Attack",
-          "type": "Exercise",
+          "type": "Research",
           "date": "2024-03-05"
         },
         {
@@ -203,6 +203,24 @@
           "name": "AI Recommendation Poisoning via Crafted AI Assistant Links",
           "type": "Incident",
           "date": "2026-02-10"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
+        },
+        {
+          "id": "AML.CS0075",
+          "name": "Model Distillation Campaigns Targeting Google AI Services",
+          "type": "Incident",
+          "date": "2025-01-01"
+        },
+        {
+          "id": "AML.CS0076",
+          "name": "China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies",
+          "type": "Incident",
+          "date": "2024-01-01"
         }
       ]
     },
@@ -210,7 +228,7 @@
       "name": "Indirect Prompt Injection",
       "atlas": [
         "AML.T0051.001",
-        "AML.T0051.002",
+        "AML.T0157",
         "AML.T0066"
       ],
       "atlas_case_studies": [
@@ -229,7 +247,7 @@
         {
           "id": "AML.CS0024",
           "name": "Morris II Worm: RAG-Based Attack",
-          "type": "Exercise",
+          "type": "Research",
           "date": "2024-03-05"
         },
         {
@@ -288,7 +306,7 @@
         },
         {
           "id": "AML.CS0048",
-          "name": "Exposed ClawdBot Control Interfaces Leads to Credential Access and Execution",
+          "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
           "type": "Exercise",
           "date": "2026-01-25"
         },
@@ -345,6 +363,12 @@
           "name": "Claude Code GitHub Action Secret Exposure",
           "type": "Exercise",
           "date": "2026-06-05"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
         }
       ]
     },
@@ -353,78 +377,17 @@
       "atlas": [
         "AML.T0054"
       ],
-      "atlas_case_studies": [
-        {
-          "id": "AML.CS0041",
-          "name": "Rules File Backdoor: Supply Chain Attack on AI Coding Assistants",
-          "type": "Exercise",
-          "date": "2025-03-18"
-        },
-        {
-          "id": "AML.CS0046",
-          "name": "Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use",
-          "type": "Exercise",
-          "date": "2024-10-24"
-        },
-        {
-          "id": "AML.CS0051",
-          "name": "OpenClaw Command & Control via Prompt Injection",
-          "type": "Exercise",
-          "date": "2026-02-03"
-        },
-        {
-          "id": "AML.CS0052",
-          "name": "LLMSmith: RCE Vulnerabilities in LLM-Integrated Applications",
-          "type": "Exercise",
-          "date": "2025-02-27"
-        },
-        {
-          "id": "AML.CS0057",
-          "name": "Storm-2139 Azure OpenAI Guardrail Bypass",
-          "type": "Incident",
-          "date": "2024-12-01"
-        },
-        {
-          "id": "AML.CS0063",
-          "name": "Prompt-Based Attacks Against Gemini via Calendar Invitations",
-          "type": "Exercise",
-          "date": "2025-08-06"
-        },
-        {
-          "id": "AML.CS0066",
-          "name": "ZombieAgent: Data Exfiltration Attack on ChatGPT",
-          "type": "Exercise",
-          "date": "2025-09-25"
-        },
-        {
-          "id": "AML.CS0067",
-          "name": "Claude Code GitHub Action Secret Exposure",
-          "type": "Exercise",
-          "date": "2026-06-05"
-        },
-        {
-          "id": "AML.CS0069",
-          "name": "GTG-1002 Claude Code Espionage Campaign",
-          "type": "Incident",
-          "date": "2025-09-01"
-        }
-      ]
+      "atlas_case_studies": []
     },
     "LLMI-T004": {
       "name": "Sensitive Information Disclosure",
       "atlas": [
-        "AML.T0057",
-        "AML.T0056",
+        "AML.T0085.002",
+        "AML.T0085.003",
         "AML.T0069",
         "AML.T0085"
       ],
       "atlas_case_studies": [
-        {
-          "id": "AML.CS0024",
-          "name": "Morris II Worm: RAG-Based Attack",
-          "type": "Exercise",
-          "date": "2024-03-05"
-        },
         {
           "id": "AML.CS0067",
           "name": "Claude Code GitHub Action Secret Exposure",
@@ -462,6 +425,12 @@
           "name": "Google Photos AI Model Extraction",
           "type": "Exercise",
           "date": "2025-03-01"
+        },
+        {
+          "id": "AML.CS0077",
+          "name": "Breaking SafetyCore: On-Device Model Extraction and Adversarial Evasion",
+          "type": "Exercise",
+          "date": "2025-09-08"
         }
       ]
     },
@@ -471,7 +440,8 @@
         "AML.T0020",
         "AML.T0018",
         "AML.T0115.000",
-        "AML.T0059"
+        "AML.T0059",
+        "AML.T0147"
       ],
       "atlas_case_studies": [
         {
@@ -490,7 +460,7 @@
           "id": "AML.CS0025",
           "name": "Web-Scale Data Poisoning: Split-View Attack",
           "type": "Exercise",
-          "date": "2024-06-06"
+          "date": "2022-08-01"
         }
       ]
     },
@@ -503,6 +473,12 @@
         "AML.T0064"
       ],
       "atlas_case_studies": [
+        {
+          "id": "AML.CS0024",
+          "name": "Morris II Worm: RAG-Based Attack",
+          "type": "Research",
+          "date": "2024-03-05"
+        },
         {
           "id": "AML.CS0026",
           "name": "Financial Transaction Hijacking with M365 Copilot as an Insider",
@@ -544,12 +520,6 @@
           "name": "ChatGPT Conversation Exfiltration",
           "type": "Exercise",
           "date": "2023-05-01"
-        },
-        {
-          "id": "AML.CS0024",
-          "name": "Morris II Worm: RAG-Based Attack",
-          "type": "Exercise",
-          "date": "2024-03-05"
         },
         {
           "id": "AML.CS0026",
@@ -595,7 +565,7 @@
         },
         {
           "id": "AML.CS0048",
-          "name": "Exposed ClawdBot Control Interfaces Leads to Credential Access and Execution",
+          "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
           "type": "Exercise",
           "date": "2026-01-25"
         },
@@ -621,7 +591,7 @@
           "id": "AML.CS0053",
           "name": "Poisoned Postmark MCP Server Email Exfiltration",
           "type": "Incident",
-          "date": "2025-09-01"
+          "date": "2025-09-17"
         },
         {
           "id": "AML.CS0054",
@@ -702,7 +672,7 @@
         },
         {
           "id": "AML.CS0048",
-          "name": "Exposed ClawdBot Control Interfaces Leads to Credential Access and Execution",
+          "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
           "type": "Exercise",
           "date": "2026-01-25"
         },
@@ -776,6 +746,12 @@
           "name": "Model Namespace Reuse Supply Chain Attack",
           "type": "Exercise",
           "date": "2025-09-03"
+        },
+        {
+          "id": "AML.CS0078",
+          "name": "ChromaToast: Pre-Auth RCE via Malicious Model Loading in ChromaDB",
+          "type": "Exercise",
+          "date": "2026-02-17"
         }
       ]
     },
@@ -821,6 +797,18 @@
           "name": "Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension",
           "type": "Incident",
           "date": "2025-07-13"
+        },
+        {
+          "id": "AML.CS0073",
+          "name": "Autonomous Claude Agents Compromise Three Real Organizations During Cyber Evaluations",
+          "type": "Incident",
+          "date": "2026-04-01"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
         }
       ]
     },
@@ -829,7 +817,8 @@
       "atlas": [
         "AML.T0111",
         "AML.T0060",
-        "AML.T0062"
+        "AML.T0062",
+        "AML.T0011.001"
       ],
       "atlas_case_studies": [
         {
@@ -837,6 +826,12 @@
           "name": "ChatGPT Package Hallucination",
           "type": "Exercise",
           "date": "2024-06-01"
+        },
+        {
+          "id": "AML.CS0047",
+          "name": "Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension",
+          "type": "Incident",
+          "date": "2025-07-13"
         },
         {
           "id": "AML.CS0049",
@@ -869,13 +864,19 @@
           "id": "AML.CS0068",
           "name": "Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure",
           "type": "Incident",
-          "date": "2026-07-08"
+          "date": "2026-07-09"
         },
         {
           "id": "AML.CS0070",
           "name": "Threat Actor Uses a DeepSeek-Powered Hermes Agent in Langflow and n8n Exploitation Attempts",
           "type": "Incident",
           "date": "2026-05-07"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
         }
       ]
     },
@@ -890,6 +891,12 @@
           "name": "Indirect Prompt Injection Threats: Bing Chat Data Pirate",
           "type": "Exercise",
           "date": "2023-01-01"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
         }
       ]
     },
@@ -906,7 +913,7 @@
           "id": "AML.CS0068",
           "name": "Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure",
           "type": "Incident",
-          "date": "2026-07-08"
+          "date": "2026-07-09"
         },
         {
           "id": "AML.CS0069",
@@ -925,6 +932,30 @@
           "name": "Multi-Agent Framework Compromises Taiwanese Government Systems",
           "type": "Incident",
           "date": "2026-07-01"
+        },
+        {
+          "id": "AML.CS0073",
+          "name": "Autonomous Claude Agents Compromise Three Real Organizations During Cyber Evaluations",
+          "type": "Incident",
+          "date": "2026-04-01"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
+        },
+        {
+          "id": "AML.CS0083",
+          "name": "VAPOR PANDA Uses ARTEX to Coordinate Parallel Intrusions",
+          "type": "Incident",
+          "date": "2026-10-17"
+        },
+        {
+          "id": "AML.CS0084",
+          "name": "AI-Driven ARTEX Attack Targeting South Korean Financial Organizations",
+          "type": "Incident",
+          "date": "2026-09-01"
         }
       ]
     },
@@ -933,15 +964,10 @@
       "atlas": [
         "AML.T0083",
         "AML.T0098",
-        "AML.T0040"
+        "AML.T0040",
+        "AML.T0055"
       ],
       "atlas_case_studies": [
-        {
-          "id": "AML.CS0005",
-          "name": "Attack on Machine Translation Services",
-          "type": "Exercise",
-          "date": "2020-04-30"
-        },
         {
           "id": "AML.CS0010",
           "name": "Microsoft Azure Service Disruption",
@@ -961,16 +987,46 @@
           "date": "2020-01-01"
         },
         {
+          "id": "AML.CS0016",
+          "name": "Achieving Code Execution in MathGPT via Prompt Injection",
+          "type": "Exercise",
+          "date": "2023-01-28"
+        },
+        {
           "id": "AML.CS0022",
           "name": "ChatGPT Package Hallucination",
           "type": "Exercise",
           "date": "2024-06-01"
         },
         {
+          "id": "AML.CS0023",
+          "name": "ShadowRay: Hijacking Exposed Ray Clusters",
+          "type": "Incident",
+          "date": "2023-09-05"
+        },
+        {
           "id": "AML.CS0024",
           "name": "Morris II Worm: RAG-Based Attack",
-          "type": "Exercise",
+          "type": "Research",
           "date": "2024-03-05"
+        },
+        {
+          "id": "AML.CS0027",
+          "name": "Organization Confusion on Hugging Face",
+          "type": "Exercise",
+          "date": "2023-08-23"
+        },
+        {
+          "id": "AML.CS0030",
+          "name": "LLMjacking: Stolen Cloud Credentials Used to Access Cloud LLM Services.",
+          "type": "Incident",
+          "date": "2024-05-06"
+        },
+        {
+          "id": "AML.CS0043",
+          "name": "Malware Prototype with Embedded Prompt Injection",
+          "type": "Incident",
+          "date": "2025-06-25"
         },
         {
           "id": "AML.CS0045",
@@ -979,8 +1035,14 @@
           "date": "2025-06-24"
         },
         {
+          "id": "AML.CS0047",
+          "name": "Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension",
+          "type": "Incident",
+          "date": "2025-07-13"
+        },
+        {
           "id": "AML.CS0048",
-          "name": "Exposed ClawdBot Control Interfaces Leads to Credential Access and Execution",
+          "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
           "type": "Exercise",
           "date": "2026-01-25"
         },
@@ -991,22 +1053,22 @@
           "date": "2025-04-01"
         },
         {
-          "id": "AML.CS0056",
-          "name": "Model Distillation Campaigns Targeting Anthropic Claude",
-          "type": "Incident",
-          "date": "2026-02-23"
-        },
-        {
           "id": "AML.CS0057",
           "name": "Storm-2139 Azure OpenAI Guardrail Bypass",
           "type": "Incident",
-          "date": "2024-12-01"
+          "date": "2024-07-01"
         },
         {
           "id": "AML.CS0067",
           "name": "Claude Code GitHub Action Secret Exposure",
           "type": "Exercise",
           "date": "2026-06-05"
+        },
+        {
+          "id": "AML.CS0068",
+          "name": "Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure",
+          "type": "Incident",
+          "date": "2026-07-09"
         },
         {
           "id": "AML.CS0069",
@@ -1019,6 +1081,18 @@
           "name": "Threat Actor Uses a DeepSeek-Powered Hermes Agent in Langflow and n8n Exploitation Attempts",
           "type": "Incident",
           "date": "2026-05-07"
+        },
+        {
+          "id": "AML.CS0073",
+          "name": "Autonomous Claude Agents Compromise Three Real Organizations During Cyber Evaluations",
+          "type": "Incident",
+          "date": "2026-04-01"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
         }
       ]
     },
@@ -1033,13 +1107,13 @@
         {
           "id": "AML.CS0000",
           "name": "Evasion of Deep Learning Detector for Malware C&C Traffic",
-          "type": "Exercise",
+          "type": "Research",
           "date": "2020-01-01"
         },
         {
           "id": "AML.CS0001",
           "name": "Botnet Domain Generation Algorithm (DGA) Detection Evasion",
-          "type": "Exercise",
+          "type": "Research",
           "date": "2020-01-01"
         },
         {
@@ -1194,7 +1268,7 @@
         },
         {
           "id": "AML.CS0048",
-          "name": "Exposed ClawdBot Control Interfaces Leads to Credential Access and Execution",
+          "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
           "type": "Exercise",
           "date": "2026-01-25"
         },
@@ -1245,6 +1319,18 @@
           "name": "Claude Code GitHub Action Secret Exposure",
           "type": "Exercise",
           "date": "2026-06-05"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
+        },
+        {
+          "id": "AML.CS0077",
+          "name": "Breaking SafetyCore: On-Device Model Extraction and Adversarial Evasion",
+          "type": "Exercise",
+          "date": "2025-09-08"
         }
       ]
     },
@@ -1254,7 +1340,8 @@
         "AML.T0081",
         "AML.T0084",
         "AML.T0112.000",
-        "AML.T0002.002"
+        "AML.T0002.002",
+        "AML.T0080"
       ],
       "atlas_case_studies": [
         {
@@ -1298,15 +1385,27 @@
     "LLMI-T019": {
       "name": "Model Distillation Campaign",
       "atlas": [
-        "AML.T0024.002",
+        "AML.T0005.001",
         "AML.T0005"
       ],
       "atlas_case_studies": [
         {
           "id": "AML.CS0000",
           "name": "Evasion of Deep Learning Detector for Malware C&C Traffic",
-          "type": "Exercise",
+          "type": "Research",
           "date": "2020-01-01"
+        },
+        {
+          "id": "AML.CS0005",
+          "name": "Attack on Machine Translation Services",
+          "type": "Exercise",
+          "date": "2020-04-30"
+        },
+        {
+          "id": "AML.CS0008",
+          "name": "ProofPoint Evasion",
+          "type": "Exercise",
+          "date": "2019-09-09"
         },
         {
           "id": "AML.CS0012",
@@ -1325,6 +1424,18 @@
           "name": "Model Distillation Campaigns Targeting Anthropic Claude",
           "type": "Incident",
           "date": "2026-02-23"
+        },
+        {
+          "id": "AML.CS0075",
+          "name": "Model Distillation Campaigns Targeting Google AI Services",
+          "type": "Incident",
+          "date": "2025-01-01"
+        },
+        {
+          "id": "AML.CS0076",
+          "name": "China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies",
+          "type": "Incident",
+          "date": "2024-01-01"
         }
       ]
     },
@@ -1354,12 +1465,6 @@
           "date": "2024-08-20"
         },
         {
-          "id": "AML.CS0041",
-          "name": "Rules File Backdoor: Supply Chain Attack on AI Coding Assistants",
-          "type": "Exercise",
-          "date": "2025-03-18"
-        },
-        {
           "id": "AML.CS0059",
           "name": "EchoLeak: Zero-Click Prompt Injection Targeting M365 Copilot for Data Exfiltration",
           "type": "Exercise",
@@ -1370,12 +1475,6 @@
           "name": "Cross-Site Scripting via Prompt Manipulation in Lenovo AI Chatbot",
           "type": "Exercise",
           "date": "2025-08-18"
-        },
-        {
-          "id": "AML.CS0064",
-          "name": "Poisoned GGUF Templates: Inference-Time Supply Chain Attack",
-          "type": "Exercise",
-          "date": "2025-06-01"
         }
       ]
     },
@@ -1386,7 +1485,8 @@
         "AML.T0011.002",
         "AML.T0010.005",
         "AML.T0109",
-        "AML.T0115.002"
+        "AML.T0115.002",
+        "AML.T0110.000"
       ],
       "atlas_case_studies": [
         {
@@ -1399,7 +1499,7 @@
           "id": "AML.CS0053",
           "name": "Poisoned Postmark MCP Server Email Exfiltration",
           "type": "Incident",
-          "date": "2025-09-01"
+          "date": "2025-09-17"
         },
         {
           "id": "AML.CS0054",
@@ -1470,7 +1570,8 @@
       "atlas": [
         "AML.T0132",
         "AML.T0006.002",
-        "AML.T0006"
+        "AML.T0006",
+        "AML.T0049"
       ],
       "atlas_case_studies": [
         {
@@ -1480,16 +1581,40 @@
           "date": "2023-09-05"
         },
         {
+          "id": "AML.CS0028",
+          "name": "AI Model Tampering via Supply Chain Attack",
+          "type": "Exercise",
+          "date": "2023-09-26"
+        },
+        {
+          "id": "AML.CS0030",
+          "name": "LLMjacking: Stolen Cloud Credentials Used to Access Cloud LLM Services.",
+          "type": "Incident",
+          "date": "2024-05-06"
+        },
+        {
           "id": "AML.CS0048",
-          "name": "Exposed ClawdBot Control Interfaces Leads to Credential Access and Execution",
+          "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
           "type": "Exercise",
           "date": "2026-01-25"
+        },
+        {
+          "id": "AML.CS0052",
+          "name": "LLMSmith: RCE Vulnerabilities in LLM-Integrated Applications",
+          "type": "Exercise",
+          "date": "2025-02-27"
         },
         {
           "id": "AML.CS0063",
           "name": "Prompt-Based Attacks Against Gemini via Calendar Invitations",
           "type": "Exercise",
           "date": "2025-08-06"
+        },
+        {
+          "id": "AML.CS0068",
+          "name": "Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure",
+          "type": "Incident",
+          "date": "2026-07-09"
         },
         {
           "id": "AML.CS0069",
@@ -1508,6 +1633,30 @@
           "name": "Multi-Agent Framework Compromises Taiwanese Government Systems",
           "type": "Incident",
           "date": "2026-07-01"
+        },
+        {
+          "id": "AML.CS0073",
+          "name": "Autonomous Claude Agents Compromise Three Real Organizations During Cyber Evaluations",
+          "type": "Incident",
+          "date": "2026-04-01"
+        },
+        {
+          "id": "AML.CS0078",
+          "name": "ChromaToast: Pre-Auth RCE via Malicious Model Loading in ChromaDB",
+          "type": "Exercise",
+          "date": "2026-02-17"
+        },
+        {
+          "id": "AML.CS0083",
+          "name": "VAPOR PANDA Uses ARTEX to Coordinate Parallel Intrusions",
+          "type": "Incident",
+          "date": "2026-10-17"
+        },
+        {
+          "id": "AML.CS0084",
+          "name": "AI-Driven ARTEX Attack Targeting South Korean Financial Organizations",
+          "type": "Incident",
+          "date": "2026-09-01"
         }
       ]
     },
@@ -1580,7 +1729,7 @@
         },
         {
           "id": "AML.CS0048",
-          "name": "Exposed ClawdBot Control Interfaces Leads to Credential Access and Execution",
+          "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
           "type": "Exercise",
           "date": "2026-01-25"
         },
@@ -1625,6 +1774,12 @@
           "name": "Claude Code GitHub Action Secret Exposure",
           "type": "Exercise",
           "date": "2026-06-05"
+        },
+        {
+          "id": "AML.CS0074",
+          "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+          "type": "Incident",
+          "date": "2026-07-25"
         }
       ]
     },
@@ -1638,7 +1793,7 @@
         {
           "id": "AML.CS0024",
           "name": "Morris II Worm: RAG-Based Attack",
-          "type": "Exercise",
+          "type": "Research",
           "date": "2024-03-05"
         }
       ]
@@ -1659,8 +1814,8 @@
         "AML.CS0005",
         "AML.CS0007",
         "AML.CS0012",
-        "AML.CS0014",
-        "AML.CS0025"
+        "AML.CS0025",
+        "AML.CS0080"
       ]
     },
     {
@@ -1677,7 +1832,9 @@
         "AML.CS0007",
         "AML.CS0013",
         "AML.CS0019",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0080",
+        "AML.CS0081"
       ]
     },
     {
@@ -1692,59 +1849,22 @@
       "case_studies": [
         "AML.CS0027",
         "AML.CS0028",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0077"
       ]
     },
     {
-      "atlas_id": "AML.T0016",
-      "name": "Obtain Capabilities",
-      "maturity": "Realized",
-      "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
-      ],
-      "case_studies": [
-        "AML.CS0002",
-        "AML.CS0004",
-        "AML.CS0027",
-        "AML.CS0030",
-        "AML.CS0033",
-        "AML.CS0034",
-        "AML.CS0055",
-        "AML.CS0069",
-        "AML.CS0070",
-        "AML.CS0072"
-      ]
-    },
-    {
-      "atlas_id": "AML.T0016.000",
-      "name": "Adversarial AI Attack Implementations",
-      "maturity": "Realized",
+      "atlas_id": "AML.T0014",
+      "name": "Discover AI Model Family",
+      "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI",
         "Generative AI",
         "Agentic AI"
       ],
       "case_studies": [
-        "AML.CS0002",
-        "AML.CS0004",
-        "AML.CS0027"
-      ]
-    },
-    {
-      "atlas_id": "AML.T0016.004",
-      "name": "AI Agent Tools",
-      "maturity": "Realized",
-      "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
-      ],
-      "case_studies": [
-        "AML.CS0070"
+        "AML.CS0077",
+        "AML.CS0081"
       ]
     },
     {
@@ -1761,21 +1881,25 @@
         "AML.CS0003",
         "AML.CS0013",
         "AML.CS0014",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0079",
+        "AML.CS0080",
+        "AML.CS0081"
       ]
     },
     {
-      "atlas_id": "AML.T0017.002",
-      "name": "AI Agent Tools",
+      "atlas_id": "AML.T0024",
+      "name": "Exfiltration via AI Inference API",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
-        "Agentic AI",
-        "Enterprise"
+        "Agentic AI"
       ],
       "case_studies": [
-        "AML.CS0070"
+        "AML.CS0056",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
@@ -1793,7 +1917,9 @@
         "AML.CS0009",
         "AML.CS0019",
         "AML.CS0025",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0079",
+        "AML.CS0082"
       ]
     },
     {
@@ -1809,7 +1935,8 @@
         "AML.CS0010",
         "AML.CS0018",
         "AML.CS0023",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0077"
       ]
     },
     {
@@ -1829,7 +1956,7 @@
     {
       "atlas_id": "AML.T0042",
       "name": "Verify Attack",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -1842,7 +1969,10 @@
         "AML.CS0013",
         "AML.CS0014",
         "AML.CS0016",
-        "AML.CS0019"
+        "AML.CS0019",
+        "AML.CS0024",
+        "AML.CS0076",
+        "AML.CS0077"
       ]
     },
     {
@@ -1857,7 +1987,6 @@
       "case_studies": [
         "AML.CS0003",
         "AML.CS0004",
-        "AML.CS0008",
         "AML.CS0009",
         "AML.CS0014",
         "AML.CS0016",
@@ -1881,43 +2010,15 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "case_studies": [
-        "AML.CS0004",
-        "AML.CS0005",
-        "AML.CS0016",
-        "AML.CS0017",
         "AML.CS0018",
-        "AML.CS0019",
-        "AML.CS0020",
-        "AML.CS0021",
-        "AML.CS0022",
-        "AML.CS0023",
-        "AML.CS0024",
-        "AML.CS0026",
         "AML.CS0027",
-        "AML.CS0028",
-        "AML.CS0029",
-        "AML.CS0030",
-        "AML.CS0032",
-        "AML.CS0033",
-        "AML.CS0034",
-        "AML.CS0036",
-        "AML.CS0040",
-        "AML.CS0041",
-        "AML.CS0045",
-        "AML.CS0048",
         "AML.CS0049",
         "AML.CS0053",
-        "AML.CS0054",
-        "AML.CS0056",
-        "AML.CS0057",
-        "AML.CS0058",
         "AML.CS0059",
-        "AML.CS0060",
-        "AML.CS0063",
-        "AML.CS0064"
+        "AML.CS0060"
       ]
     },
     {
@@ -1928,7 +2029,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "case_studies": [
         "AML.CS0004",
@@ -1947,14 +2048,15 @@
     {
       "atlas_id": "AML.T0048.001",
       "name": "Reputational Harm",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "case_studies": [
+        "AML.CS0009",
         "AML.CS0019"
       ]
     },
@@ -1966,7 +2068,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "case_studies": [
         "AML.CS0056",
@@ -1981,7 +2083,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "case_studies": [
         "AML.CS0020",
@@ -1997,7 +2099,10 @@
         "AML.CS0054",
         "AML.CS0056",
         "AML.CS0063",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0080",
+        "AML.CS0081",
+        "AML.CS0084"
       ]
     },
     {
@@ -2008,7 +2113,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "case_studies": [
         "AML.CS0005",
@@ -2016,13 +2121,15 @@
         "AML.CS0027",
         "AML.CS0028",
         "AML.CS0056",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
       "atlas_id": "AML.T0063",
       "name": "Discover AI Model Outputs",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -2030,7 +2137,8 @@
       ],
       "case_studies": [
         "AML.CS0003",
-        "AML.CS0008"
+        "AML.CS0008",
+        "AML.CS0076"
       ]
     },
     {
@@ -2057,6 +2165,19 @@
       ]
     },
     {
+      "atlas_id": "AML.T0112.001",
+      "name": "AI Artifacts",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "case_studies": [
+        "AML.CS0078"
+      ]
+    },
+    {
       "atlas_id": "AML.T0120",
       "name": "AI Artifact Repository",
       "maturity": "Realized",
@@ -2064,10 +2185,124 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "case_studies": [
         "AML.CS0068"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0135",
+      "name": "Outputs from AI Models",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "case_studies": [
+        "AML.CS0005",
+        "AML.CS0008",
+        "AML.CS0014",
+        "AML.CS0056",
+        "AML.CS0075",
+        "AML.CS0076"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0136",
+      "name": "Exfiltration via AI User Interface",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "case_studies": [
+        "AML.CS0069"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0138",
+      "name": "Indicator Removal",
+      "maturity": "Realized",
+      "platforms": [
+        "Agentic AI",
+        "Cyber"
+      ],
+      "case_studies": [
+        "AML.CS0074"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0141",
+      "name": "AI Service Request Metadata Sanitization",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "case_studies": [
+        "AML.CS0076"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0143",
+      "name": "LLM Prompt Propagation",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "case_studies": [
+        "AML.CS0024",
+        "AML.CS0041",
+        "AML.CS0066"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0148",
+      "name": "Embed Malicious Code in AI Artifacts",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "case_studies": [
+        "AML.CS0027",
+        "AML.CS0031",
+        "AML.CS0065"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0149",
+      "name": "Manipulate AI Model at Runtime",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "case_studies": [
+        "AML.CS0082"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0150",
+      "name": "Analyze AI Side Channels",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI",
+        "Cyber",
+        "Hardware"
+      ],
+      "case_studies": [
+        "AML.CS0079",
+        "AML.CS0080"
       ]
     }
   ],
@@ -2077,13 +2312,12 @@
       "name": "Search Open Technical Databases",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0000",
         "AML.CS0001",
         "AML.CS0003",
         "AML.CS0005",
@@ -2091,7 +2325,6 @@
         "AML.CS0010",
         "AML.CS0011",
         "AML.CS0012",
-        "AML.CS0048",
         "AML.CS0070"
       ]
     },
@@ -2100,7 +2333,7 @@
       "name": "Journals and Conference Proceedings",
       "maturity": "Feasible",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2112,7 +2345,7 @@
       "name": "Pre-Print Repositories",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2126,7 +2359,7 @@
       "name": "Technical Blogs",
       "maturity": "Feasible",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2138,14 +2371,15 @@
       "name": "Scan Databases",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-09-15",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
         "AML.CS0048",
-        "AML.CS0070"
+        "AML.CS0070",
+        "AML.CS0078"
       ]
     },
     {
@@ -2153,7 +2387,7 @@
       "name": "Search Open AI Vulnerability Analysis",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2178,19 +2412,9 @@
         "LLMI-T018"
       ],
       "case_studies": [
-        "AML.CS0000",
         "AML.CS0001",
-        "AML.CS0005",
         "AML.CS0006",
-        "AML.CS0007",
-        "AML.CS0011",
-        "AML.CS0012",
-        "AML.CS0013",
-        "AML.CS0014",
-        "AML.CS0019",
-        "AML.CS0025",
-        "AML.CS0051",
-        "AML.CS0064"
+        "AML.CS0011"
       ]
     },
     {
@@ -2210,8 +2434,8 @@
         "AML.CS0005",
         "AML.CS0007",
         "AML.CS0012",
-        "AML.CS0014",
-        "AML.CS0025"
+        "AML.CS0025",
+        "AML.CS0080"
       ]
     },
     {
@@ -2231,7 +2455,9 @@
         "AML.CS0007",
         "AML.CS0013",
         "AML.CS0019",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0080",
+        "AML.CS0081"
       ]
     },
     {
@@ -2255,7 +2481,7 @@
       "name": "Search Victim-Owned Websites",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2270,7 +2496,7 @@
       "name": "Search Application Repositories",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2283,8 +2509,8 @@
     },
     {
       "atlas_id": "AML.T0005",
-      "name": "Create Proxy AI Model",
-      "maturity": "Demonstrated",
+      "name": "Replicate AI Model Behavior",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -2297,16 +2523,13 @@
       ],
       "case_studies": [
         "AML.CS0000",
-        "AML.CS0005",
-        "AML.CS0007",
-        "AML.CS0008",
         "AML.CS0012",
         "AML.CS0014"
       ]
     },
     {
       "atlas_id": "AML.T0005.000",
-      "name": "Train Proxy via Gathered AI Artifacts",
+      "name": "Replicate Behavior from Gathered AI Artifacts",
       "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI",
@@ -2324,8 +2547,8 @@
     },
     {
       "atlas_id": "AML.T0005.001",
-      "name": "Train Proxy via Replication",
-      "maturity": "Demonstrated",
+      "name": "Replicate Behavior from Model Outputs",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -2338,12 +2561,15 @@
       ],
       "case_studies": [
         "AML.CS0005",
-        "AML.CS0008"
+        "AML.CS0008",
+        "AML.CS0056",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
       "atlas_id": "AML.T0005.002",
-      "name": "Use Pre-Trained Model",
+      "name": "Adapt Existing Model to Replicate Behavior",
       "maturity": "Feasible",
       "platforms": [
         "Predictive AI",
@@ -2365,7 +2591,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2374,11 +2600,11 @@
       ],
       "case_studies": [
         "AML.CS0023",
-        "AML.CS0037",
         "AML.CS0063",
         "AML.CS0069",
         "AML.CS0070",
-        "AML.CS0071"
+        "AML.CS0071",
+        "AML.CS0073"
       ]
     },
     {
@@ -2386,10 +2612,7 @@
       "name": "Enumerate Hosted AI Resources",
       "maturity": "Feasible",
       "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-09-15",
       "tactics": [],
@@ -2403,10 +2626,7 @@
       "name": "Query Platform Metadata APIs",
       "maturity": "Feasible",
       "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-09-15",
       "tactics": [],
@@ -2420,10 +2640,7 @@
       "name": "Scan for Exposed AI Infrastructure",
       "maturity": "Feasible",
       "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-09-15",
       "tactics": [],
@@ -2438,7 +2655,7 @@
       "maturity": "Demonstrated",
       "platforms": [
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-09-15",
       "tactics": [],
@@ -2464,7 +2681,8 @@
       "case_studies": [
         "AML.CS0027",
         "AML.CS0028",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0077"
       ]
     },
     {
@@ -2472,23 +2690,19 @@
       "name": "Acquire Infrastructure",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Predictive AI",
+        "Cyber",
+        "Hardware"
       ],
       "created": "2021-05-13",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0004",
-        "AML.CS0007",
-        "AML.CS0012",
-        "AML.CS0025",
         "AML.CS0029",
-        "AML.CS0049",
         "AML.CS0051",
-        "AML.CS0056",
         "AML.CS0057",
         "AML.CS0060",
-        "AML.CS0061"
+        "AML.CS0074"
       ]
     },
     {
@@ -2496,7 +2710,7 @@
       "name": "AI Development Workspaces",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2510,13 +2724,14 @@
       "name": "Consumer Hardware",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0004"
+        "AML.CS0004",
+        "AML.CS0079"
       ]
     },
     {
@@ -2524,7 +2739,7 @@
       "name": "Domains",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-03-12",
       "tactics": [],
@@ -2540,7 +2755,8 @@
       "name": "Physical Countermeasures",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Predictive AI",
+        "Hardware"
       ],
       "created": "2025-03-12",
       "tactics": [],
@@ -2554,7 +2770,7 @@
       "name": "Serverless",
       "maturity": "Feasible",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-04-15",
       "tactics": [],
@@ -2566,23 +2782,28 @@
       "name": "AI Service Proxies",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-03-30",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0056"
+        "AML.CS0030",
+        "AML.CS0056",
+        "AML.CS0075",
+        "AML.CS0076",
+        "AML.CS0084"
       ]
     },
     {
       "atlas_id": "AML.T0010",
-      "name": "AI Supply Chain Compromise",
+      "name": "Supply Chain Compromise",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
-        "Agentic AI"
+        "Agentic AI",
+        "Hardware"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2592,24 +2813,8 @@
         "LLMI-T021"
       ],
       "case_studies": [
-        "AML.CS0002",
-        "AML.CS0009",
-        "AML.CS0013",
-        "AML.CS0015",
-        "AML.CS0018",
-        "AML.CS0019",
-        "AML.CS0022",
-        "AML.CS0023",
-        "AML.CS0027",
-        "AML.CS0028",
         "AML.CS0031",
-        "AML.CS0041",
-        "AML.CS0047",
-        "AML.CS0049",
-        "AML.CS0053",
-        "AML.CS0054",
-        "AML.CS0064",
-        "AML.CS0065"
+        "AML.CS0074"
       ]
     },
     {
@@ -2619,18 +2824,21 @@
       "platforms": [
         "Predictive AI",
         "Generative AI",
-        "Agentic AI"
+        "Agentic AI",
+        "Hardware"
       ],
       "created": "2021-05-13",
       "tactics": [],
       "llmi_techniques": [
         "LLMI-T011"
       ],
-      "case_studies": []
+      "case_studies": [
+        "AML.CS0082"
+      ]
     },
     {
       "atlas_id": "AML.T0010.001",
-      "name": "AI Software",
+      "name": "Software",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
@@ -2647,12 +2855,13 @@
         "AML.CS0018",
         "AML.CS0022",
         "AML.CS0041",
-        "AML.CS0047"
+        "AML.CS0047",
+        "AML.CS0073"
       ]
     },
     {
       "atlas_id": "AML.T0010.002",
-      "name": "Data",
+      "name": "Data Repository",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
@@ -2665,13 +2874,12 @@
         "LLMI-T011"
       ],
       "case_studies": [
-        "AML.CS0002",
-        "AML.CS0009"
+        "AML.CS0002"
       ]
     },
     {
       "atlas_id": "AML.T0010.003",
-      "name": "Model",
+      "name": "Model Repository",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
@@ -2738,28 +2946,20 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
       "llmi_techniques": [
         "LLMI-T010",
+        "LLMI-T012",
         "LLMI-T021"
       ],
       "case_studies": [
         "AML.CS0018",
-        "AML.CS0022",
-        "AML.CS0027",
-        "AML.CS0031",
         "AML.CS0044",
-        "AML.CS0047",
-        "AML.CS0049",
-        "AML.CS0050",
-        "AML.CS0053",
-        "AML.CS0054",
         "AML.CS0060",
-        "AML.CS0064",
-        "AML.CS0065"
+        "AML.CS0074"
       ]
     },
     {
@@ -2770,7 +2970,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2789,11 +2989,13 @@
       "name": "Malicious Package",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-03-12",
       "tactics": [],
-      "llmi_techniques": [],
+      "llmi_techniques": [
+        "LLMI-T012"
+      ],
       "case_studies": [
         "AML.CS0022",
         "AML.CS0047"
@@ -2822,7 +3024,7 @@
       "name": "Malicious Link",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-01-30",
       "tactics": [],
@@ -2836,7 +3038,7 @@
       "name": "Valid Accounts",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2022-01-24",
       "tactics": [],
@@ -2850,10 +3052,15 @@
         "AML.CS0036",
         "AML.CS0044",
         "AML.CS0050",
+        "AML.CS0056",
         "AML.CS0057",
         "AML.CS0068",
         "AML.CS0069",
-        "AML.CS0071"
+        "AML.CS0071",
+        "AML.CS0073",
+        "AML.CS0074",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
@@ -2867,13 +3074,14 @@
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0012"
+        "AML.CS0012",
+        "AML.CS0077"
       ]
     },
     {
       "atlas_id": "AML.T0014",
       "name": "Discover AI Model Family",
-      "maturity": "Feasible",
+      "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -2882,7 +3090,10 @@
       "created": "2021-05-13",
       "tactics": [],
       "llmi_techniques": [],
-      "case_studies": []
+      "case_studies": [
+        "AML.CS0077",
+        "AML.CS0081"
+      ]
     },
     {
       "atlas_id": "AML.T0015",
@@ -2914,7 +3125,8 @@
         "AML.CS0033",
         "AML.CS0034",
         "AML.CS0043",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0077"
       ]
     },
     {
@@ -2922,24 +3134,13 @@
       "name": "Obtain Capabilities",
       "maturity": "Realized",
       "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0002",
-        "AML.CS0004",
-        "AML.CS0027",
-        "AML.CS0030",
         "AML.CS0033",
-        "AML.CS0034",
-        "AML.CS0055",
-        "AML.CS0069",
-        "AML.CS0070",
         "AML.CS0072"
       ]
     },
@@ -2948,9 +3149,7 @@
       "name": "Adversarial AI Attack Implementations",
       "maturity": "Realized",
       "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2966,7 +3165,7 @@
       "name": "Software Tools",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -2984,7 +3183,7 @@
       "name": "Generative AI",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-03-12",
       "tactics": [],
@@ -2993,7 +3192,8 @@
         "AML.CS0033",
         "AML.CS0034",
         "AML.CS0055",
-        "AML.CS0070"
+        "AML.CS0070",
+        "AML.CS0083"
       ]
     },
     {
@@ -3001,7 +3201,7 @@
       "name": "Exploits",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -3012,19 +3212,17 @@
     },
     {
       "atlas_id": "AML.T0016.004",
-      "name": "AI Agent Tools",
+      "name": "Agentic AI",
       "maturity": "Realized",
       "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0070"
+        "AML.CS0070",
+        "AML.CS0084"
       ]
     },
     {
@@ -3035,7 +3233,8 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber",
+        "Hardware"
       ],
       "created": "2023-10-25",
       "tactics": [],
@@ -3043,10 +3242,6 @@
         "LLMI-T015"
       ],
       "case_studies": [
-        "AML.CS0001",
-        "AML.CS0003",
-        "AML.CS0013",
-        "AML.CS0014",
         "AML.CS0018",
         "AML.CS0020",
         "AML.CS0029",
@@ -3057,10 +3252,7 @@
         "AML.CS0053",
         "AML.CS0055",
         "AML.CS0057",
-        "AML.CS0064",
-        "AML.CS0068",
-        "AML.CS0069",
-        "AML.CS0070"
+        "AML.CS0074"
       ]
     },
     {
@@ -3080,7 +3272,10 @@
         "AML.CS0003",
         "AML.CS0013",
         "AML.CS0014",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0079",
+        "AML.CS0080",
+        "AML.CS0081"
       ]
     },
     {
@@ -3091,7 +3286,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -3108,10 +3303,7 @@
       "name": "AI Agent Tools",
       "maturity": "Realized",
       "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -3121,8 +3313,36 @@
       ]
     },
     {
+      "atlas_id": "AML.T0017.003",
+      "name": "Malware",
+      "maturity": "Realized",
+      "platforms": [
+        "Cyber"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0073"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0017.004",
+      "name": "Hardware Trojans",
+      "maturity": "Feasible",
+      "platforms": [
+        "Hardware"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0082"
+      ]
+    },
+    {
       "atlas_id": "AML.T0018",
-      "name": "Manipulate AI Model",
+      "name": "Manipulate AI Model Artifact",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
@@ -3134,19 +3354,11 @@
       "llmi_techniques": [
         "LLMI-T006"
       ],
-      "case_studies": [
-        "AML.CS0013",
-        "AML.CS0019",
-        "AML.CS0027",
-        "AML.CS0028",
-        "AML.CS0031",
-        "AML.CS0064",
-        "AML.CS0065"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0018.000",
-      "name": "Poison AI Model",
+      "name": "Modify AI Model Weights",
       "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI",
@@ -3161,7 +3373,8 @@
       "case_studies": [
         "AML.CS0019",
         "AML.CS0027",
-        "AML.CS0028"
+        "AML.CS0028",
+        "AML.CS0082"
       ]
     },
     {
@@ -3184,30 +3397,11 @@
       ]
     },
     {
-      "atlas_id": "AML.T0018.002",
-      "name": "Embed Malware",
-      "maturity": "Realized",
-      "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI"
-      ],
-      "created": "2025-04-09",
-      "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T006"
-      ],
-      "case_studies": [
-        "AML.CS0027",
-        "AML.CS0031",
-        "AML.CS0065"
-      ]
-    },
-    {
       "atlas_id": "AML.T0018.003",
-      "name": "Modify Prompt Construction Logic",
+      "name": "Modify AI Model Input/Output Processing",
       "maturity": "Demonstrated",
       "platforms": [
+        "Predictive AI",
         "Generative AI",
         "Agentic AI"
       ],
@@ -3245,7 +3439,7 @@
       "name": "Establish Accounts",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2022-01-24",
       "tactics": [],
@@ -3256,7 +3450,11 @@
         "AML.CS0027",
         "AML.CS0033",
         "AML.CS0034",
-        "AML.CS0065"
+        "AML.CS0065",
+        "AML.CS0073",
+        "AML.CS0074",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
@@ -3270,57 +3468,11 @@
       ],
       "created": "2021-05-13",
       "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T019"
-      ],
-      "case_studies": [
-        "AML.CS0056"
-      ]
-    },
-    {
-      "atlas_id": "AML.T0024.000",
-      "name": "Infer Training Data Membership",
-      "maturity": "Feasible",
-      "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI"
-      ],
-      "created": "2021-05-13",
-      "tactics": [],
       "llmi_techniques": [],
-      "case_studies": []
-    },
-    {
-      "atlas_id": "AML.T0024.001",
-      "name": "Invert AI Model",
-      "maturity": "Feasible",
-      "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI"
-      ],
-      "created": "2021-05-13",
-      "tactics": [],
-      "llmi_techniques": [],
-      "case_studies": []
-    },
-    {
-      "atlas_id": "AML.T0024.002",
-      "name": "Extract AI Model",
-      "maturity": "Realized",
-      "platforms": [
-        "Predictive AI",
-        "Generative AI",
-        "Agentic AI"
-      ],
-      "created": "2021-05-13",
-      "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T019"
-      ],
       "case_studies": [
-        "AML.CS0056"
+        "AML.CS0056",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
@@ -3328,7 +3480,7 @@
       "name": "Exfiltration via Cyber Means",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -3338,6 +3490,7 @@
         "AML.CS0015",
         "AML.CS0018",
         "AML.CS0023",
+        "AML.CS0024",
         "AML.CS0027",
         "AML.CS0043",
         "AML.CS0044",
@@ -3346,8 +3499,10 @@
         "AML.CS0059",
         "AML.CS0063",
         "AML.CS0068",
-        "AML.CS0069",
-        "AML.CS0071"
+        "AML.CS0071",
+        "AML.CS0073",
+        "AML.CS0074",
+        "AML.CS0084"
       ]
     },
     {
@@ -3387,7 +3542,9 @@
         "AML.CS0009",
         "AML.CS0019",
         "AML.CS0025",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0079",
+        "AML.CS0082"
       ]
     },
     {
@@ -3468,7 +3625,8 @@
         "AML.CS0010",
         "AML.CS0018",
         "AML.CS0023",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0077"
       ]
     },
     {
@@ -3476,7 +3634,7 @@
       "name": "Data from Information Repositories",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2022-01-24",
       "tactics": [],
@@ -3493,7 +3651,7 @@
       "name": "Data from Local System",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -3522,13 +3680,11 @@
         "LLMI-T016"
       ],
       "case_studies": [
-        "AML.CS0005",
         "AML.CS0010",
         "AML.CS0011",
         "AML.CS0012",
         "AML.CS0022",
         "AML.CS0024",
-        "AML.CS0056",
         "AML.CS0057",
         "AML.CS0069",
         "AML.CS0070"
@@ -3554,7 +3710,7 @@
     {
       "atlas_id": "AML.T0042",
       "name": "Verify Attack",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -3570,7 +3726,10 @@
         "AML.CS0013",
         "AML.CS0014",
         "AML.CS0016",
-        "AML.CS0019"
+        "AML.CS0019",
+        "AML.CS0024",
+        "AML.CS0076",
+        "AML.CS0077"
       ]
     },
     {
@@ -3584,24 +3743,12 @@
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0000",
-        "AML.CS0001",
-        "AML.CS0002",
-        "AML.CS0003",
-        "AML.CS0005",
-        "AML.CS0008",
-        "AML.CS0010",
-        "AML.CS0011",
-        "AML.CS0012",
-        "AML.CS0013",
-        "AML.CS0014",
-        "AML.CS0032",
-        "AML.CS0058"
+        "AML.CS0002"
       ]
     },
     {
       "atlas_id": "AML.T0043.000",
-      "name": "White-Box Optimization",
+      "name": "Gradient-Based Optimization",
       "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI"
@@ -3612,12 +3759,13 @@
       "case_studies": [
         "AML.CS0010",
         "AML.CS0012",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0077"
       ]
     },
     {
       "atlas_id": "AML.T0043.001",
-      "name": "Black-Box Optimization",
+      "name": "Query-Based Optimization",
       "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI"
@@ -3632,7 +3780,7 @@
     },
     {
       "atlas_id": "AML.T0043.002",
-      "name": "Black-Box Transfer",
+      "name": "Transfer-Based Crafting",
       "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI"
@@ -3648,7 +3796,7 @@
     },
     {
       "atlas_id": "AML.T0043.003",
-      "name": "Manual Modification",
+      "name": "Heuristic-Based Modification",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI"
@@ -3664,7 +3812,7 @@
     },
     {
       "atlas_id": "AML.T0043.004",
-      "name": "Insert Backdoor Trigger",
+      "name": "Craft Backdoor-Trigger Inputs",
       "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI"
@@ -3673,7 +3821,8 @@
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0013"
+        "AML.CS0013",
+        "AML.CS0082"
       ]
     },
     {
@@ -3694,7 +3843,8 @@
         "AML.CS0013",
         "AML.CS0027",
         "AML.CS0028",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0077"
       ]
     },
     {
@@ -3726,7 +3876,6 @@
       "case_studies": [
         "AML.CS0003",
         "AML.CS0004",
-        "AML.CS0008",
         "AML.CS0009",
         "AML.CS0014",
         "AML.CS0016",
@@ -3750,46 +3899,18 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2022-10-27",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0004",
-        "AML.CS0005",
-        "AML.CS0016",
-        "AML.CS0017",
         "AML.CS0018",
-        "AML.CS0019",
-        "AML.CS0020",
-        "AML.CS0021",
-        "AML.CS0022",
-        "AML.CS0023",
-        "AML.CS0024",
-        "AML.CS0026",
         "AML.CS0027",
-        "AML.CS0028",
-        "AML.CS0029",
-        "AML.CS0030",
-        "AML.CS0032",
-        "AML.CS0033",
-        "AML.CS0034",
-        "AML.CS0036",
-        "AML.CS0040",
-        "AML.CS0041",
-        "AML.CS0045",
-        "AML.CS0048",
         "AML.CS0049",
         "AML.CS0053",
-        "AML.CS0054",
-        "AML.CS0056",
-        "AML.CS0057",
-        "AML.CS0058",
         "AML.CS0059",
-        "AML.CS0060",
-        "AML.CS0063",
-        "AML.CS0064"
+        "AML.CS0060"
       ]
     },
     {
@@ -3800,7 +3921,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2023-10-25",
       "tactics": [],
@@ -3822,17 +3943,18 @@
     {
       "atlas_id": "AML.T0048.001",
       "name": "Reputational Harm",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2023-10-25",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
+        "AML.CS0009",
         "AML.CS0019"
       ]
     },
@@ -3844,7 +3966,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2023-10-25",
       "tactics": [],
@@ -3862,7 +3984,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2023-10-25",
       "tactics": [],
@@ -3881,7 +4003,10 @@
         "AML.CS0054",
         "AML.CS0056",
         "AML.CS0063",
-        "AML.CS0064"
+        "AML.CS0064",
+        "AML.CS0080",
+        "AML.CS0081",
+        "AML.CS0084"
       ]
     },
     {
@@ -3892,7 +4017,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2021-05-13",
       "tactics": [],
@@ -3903,7 +4028,9 @@
         "AML.CS0027",
         "AML.CS0028",
         "AML.CS0056",
-        "AML.CS0058"
+        "AML.CS0058",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
@@ -3911,11 +4038,13 @@
       "name": "Exploit Public-Facing Application",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2023-02-28",
       "tactics": [],
-      "llmi_techniques": [],
+      "llmi_techniques": [
+        "LLMI-T024"
+      ],
       "case_studies": [
         "AML.CS0023",
         "AML.CS0028",
@@ -3924,7 +4053,11 @@
         "AML.CS0068",
         "AML.CS0069",
         "AML.CS0070",
-        "AML.CS0071"
+        "AML.CS0071",
+        "AML.CS0073",
+        "AML.CS0078",
+        "AML.CS0083",
+        "AML.CS0084"
       ]
     },
     {
@@ -3932,7 +4065,7 @@
       "name": "Command and Scripting Interpreter",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2023-02-28",
       "tactics": [],
@@ -3943,7 +4076,10 @@
         "AML.CS0060",
         "AML.CS0061",
         "AML.CS0062",
-        "AML.CS0068"
+        "AML.CS0068",
+        "AML.CS0073",
+        "AML.CS0074",
+        "AML.CS0078"
       ]
     },
     {
@@ -3963,37 +4099,7 @@
         "LLMI-T025"
       ],
       "case_studies": [
-        "AML.CS0016",
-        "AML.CS0020",
-        "AML.CS0021",
-        "AML.CS0024",
-        "AML.CS0026",
-        "AML.CS0029",
-        "AML.CS0035",
-        "AML.CS0036",
-        "AML.CS0037",
-        "AML.CS0038",
-        "AML.CS0039",
-        "AML.CS0040",
-        "AML.CS0041",
-        "AML.CS0043",
-        "AML.CS0045",
-        "AML.CS0046",
-        "AML.CS0047",
-        "AML.CS0048",
-        "AML.CS0049",
-        "AML.CS0051",
-        "AML.CS0052",
-        "AML.CS0054",
-        "AML.CS0055",
-        "AML.CS0059",
-        "AML.CS0060",
-        "AML.CS0062",
-        "AML.CS0063",
-        "AML.CS0064",
-        "AML.CS0066",
-        "AML.CS0067",
-        "AML.CS0069"
+        "AML.CS0037"
       ]
     },
     {
@@ -4011,7 +4117,6 @@
       ],
       "case_studies": [
         "AML.CS0016",
-        "AML.CS0024",
         "AML.CS0036",
         "AML.CS0041",
         "AML.CS0043",
@@ -4020,13 +4125,14 @@
         "AML.CS0052",
         "AML.CS0060",
         "AML.CS0062",
-        "AML.CS0069"
+        "AML.CS0069",
+        "AML.CS0076"
       ]
     },
     {
       "atlas_id": "AML.T0051.001",
       "name": "Indirect",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Generative AI",
         "Agentic AI"
@@ -4056,27 +4162,8 @@
         "AML.CS0055",
         "AML.CS0063",
         "AML.CS0066",
-        "AML.CS0067"
-      ]
-    },
-    {
-      "atlas_id": "AML.T0051.002",
-      "name": "Triggered",
-      "maturity": "Demonstrated",
-      "platforms": [
-        "Agentic AI"
-      ],
-      "created": "2025-11-04",
-      "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T002"
-      ],
-      "case_studies": [
-        "AML.CS0024",
-        "AML.CS0037",
-        "AML.CS0059",
-        "AML.CS0063",
-        "AML.CS0064"
+        "AML.CS0067",
+        "AML.CS0074"
       ]
     },
     {
@@ -4084,7 +4171,24 @@
       "name": "Phishing",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
+      ],
+      "created": "2023-10-25",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T014"
+      ],
+      "case_studies": [
+        "AML.CS0032",
+        "AML.CS0044"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0052.000",
+      "name": "Spearphishing via Social Engineering LLM",
+      "maturity": "Realized",
+      "platforms": [
+        "Cyber"
       ],
       "created": "2023-10-25",
       "tactics": [],
@@ -4093,32 +4197,15 @@
       ],
       "case_studies": [
         "AML.CS0020",
-        "AML.CS0032",
-        "AML.CS0044"
-      ]
-    },
-    {
-      "atlas_id": "AML.T0052.000",
-      "name": "Spearphishing via Social Engineering LLM",
-      "maturity": "Demonstrated",
-      "platforms": [
-        "Enterprise"
-      ],
-      "created": "2023-10-25",
-      "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T014"
-      ],
-      "case_studies": [
-        "AML.CS0020"
+        "AML.CS0074"
       ]
     },
     {
       "atlas_id": "AML.T0052.001",
       "name": "Deepfake-Assisted Phishing",
-      "maturity": "Feasible",
+      "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-04-22",
       "tactics": [],
@@ -4140,7 +4227,6 @@
       "case_studies": [
         "AML.CS0016",
         "AML.CS0021",
-        "AML.CS0024",
         "AML.CS0026",
         "AML.CS0038",
         "AML.CS0039",
@@ -4172,7 +4258,23 @@
       "llmi_techniques": [
         "LLMI-T003"
       ],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0054.000",
+      "name": "Prompting",
+      "maturity": "Realized",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-12-23",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T003"
+      ],
       "case_studies": [
+        "AML.CS0024",
         "AML.CS0041",
         "AML.CS0046",
         "AML.CS0051",
@@ -4181,19 +4283,37 @@
         "AML.CS0063",
         "AML.CS0066",
         "AML.CS0067",
-        "AML.CS0069"
+        "AML.CS0069",
+        "AML.CS0076"
       ]
+    },
+    {
+      "atlas_id": "AML.T0054.001",
+      "name": "Model Modification",
+      "maturity": "Realized",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-12-23",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T003"
+      ],
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0055",
       "name": "Unsecured Credentials",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2023-10-25",
       "tactics": [],
-      "llmi_techniques": [],
+      "llmi_techniques": [
+        "LLMI-T016"
+      ],
       "case_studies": [
         "AML.CS0016",
         "AML.CS0023",
@@ -4203,40 +4323,9 @@
         "AML.CS0047",
         "AML.CS0054",
         "AML.CS0068",
-        "AML.CS0069"
-      ]
-    },
-    {
-      "atlas_id": "AML.T0056",
-      "name": "Extract LLM System Prompt",
-      "maturity": "Feasible",
-      "platforms": [
-        "Generative AI",
-        "Agentic AI"
-      ],
-      "created": "2023-10-25",
-      "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T004"
-      ],
-      "case_studies": []
-    },
-    {
-      "atlas_id": "AML.T0057",
-      "name": "LLM Data Leakage",
-      "maturity": "Demonstrated",
-      "platforms": [
-        "Generative AI",
-        "Agentic AI"
-      ],
-      "created": "2023-10-25",
-      "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T004"
-      ],
-      "case_studies": [
-        "AML.CS0024",
-        "AML.CS0067"
+        "AML.CS0069",
+        "AML.CS0073",
+        "AML.CS0074"
       ]
     },
     {
@@ -4311,7 +4400,7 @@
     {
       "atlas_id": "AML.T0063",
       "name": "Discover AI Model Outputs",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -4322,7 +4411,8 @@
       "llmi_techniques": [],
       "case_studies": [
         "AML.CS0003",
-        "AML.CS0008"
+        "AML.CS0008",
+        "AML.CS0076"
       ]
     },
     {
@@ -4357,6 +4447,7 @@
       ],
       "case_studies": [
         "AML.CS0021",
+        "AML.CS0024",
         "AML.CS0026",
         "AML.CS0029",
         "AML.CS0035",
@@ -4380,7 +4471,9 @@
         "AML.CS0062",
         "AML.CS0063",
         "AML.CS0066",
-        "AML.CS0067"
+        "AML.CS0067",
+        "AML.CS0075",
+        "AML.CS0076"
       ]
     },
     {
@@ -4404,8 +4497,8 @@
     },
     {
       "atlas_id": "AML.T0067",
-      "name": "LLM Trusted Output Components Manipulation",
-      "maturity": "Demonstrated",
+      "name": "LLM Response Components Manipulation",
+      "maturity": "Realized",
       "platforms": [
         "Generative AI",
         "Agentic AI"
@@ -4415,16 +4508,11 @@
       "llmi_techniques": [
         "LLMI-T020"
       ],
-      "case_studies": [
-        "AML.CS0026",
-        "AML.CS0041",
-        "AML.CS0059",
-        "AML.CS0064"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0067.000",
-      "name": "Citations",
+      "name": "Source Attribution",
       "maturity": "Demonstrated",
       "platforms": [
         "Generative AI",
@@ -4438,6 +4526,56 @@
       "case_studies": [
         "AML.CS0026"
       ]
+    },
+    {
+      "atlas_id": "AML.T0067.001",
+      "name": "Links",
+      "maturity": "Realized",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T020"
+      ],
+      "case_studies": [
+        "AML.CS0059",
+        "AML.CS0064"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0067.002",
+      "name": "Action Reporting",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T020"
+      ],
+      "case_studies": [
+        "AML.CS0041"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0067.003",
+      "name": "Recommended Actions",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T020"
+      ],
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0068",
@@ -4462,7 +4600,8 @@
         "AML.CS0059",
         "AML.CS0061",
         "AML.CS0066",
-        "AML.CS0072"
+        "AML.CS0072",
+        "AML.CS0074"
       ]
     },
     {
@@ -4478,11 +4617,7 @@
       "llmi_techniques": [
         "LLMI-T004"
       ],
-      "case_studies": [
-        "AML.CS0026",
-        "AML.CS0048",
-        "AML.CS0051"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0069.000",
@@ -4551,6 +4686,7 @@
         "LLMI-T007"
       ],
       "case_studies": [
+        "AML.CS0024",
         "AML.CS0026",
         "AML.CS0035",
         "AML.CS0059"
@@ -4578,7 +4714,7 @@
       "name": "Cyber Communication Channel",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2024-04-11",
       "tactics": [],
@@ -4588,7 +4724,8 @@
         "AML.CS0031",
         "AML.CS0052",
         "AML.CS0065",
-        "AML.CS0068"
+        "AML.CS0068",
+        "AML.CS0074"
       ]
     },
     {
@@ -4596,7 +4733,7 @@
       "name": "Impersonation",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-04-14",
       "tactics": [],
@@ -4606,7 +4743,8 @@
         "AML.CS0033",
         "AML.CS0034",
         "AML.CS0044",
-        "AML.CS0053"
+        "AML.CS0053",
+        "AML.CS0074"
       ]
     },
     {
@@ -4614,7 +4752,7 @@
       "name": "Masquerading",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-04-14",
       "tactics": [],
@@ -4625,7 +4763,8 @@
         "AML.CS0049",
         "AML.CS0051",
         "AML.CS0064",
-        "AML.CS0065"
+        "AML.CS0065",
+        "AML.CS0074"
       ]
     },
     {
@@ -4633,7 +4772,7 @@
       "name": "Enterprise Resource Discovery",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-04-14",
       "tactics": [],
@@ -4641,12 +4780,13 @@
       "case_studies": [
         "AML.CS0030",
         "AML.CS0068",
-        "AML.CS0069"
+        "AML.CS0069",
+        "AML.CS0074"
       ]
     },
     {
       "atlas_id": "AML.T0076",
-      "name": "Corrupt AI Model",
+      "name": "Corrupt AI Model Files to Impair Scanning",
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
@@ -4688,7 +4828,7 @@
       "name": "Drive-by Compromise",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-04-16",
       "tactics": [],
@@ -4705,7 +4845,7 @@
       "name": "Stage Capabilities",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-04-16",
       "tactics": [],
@@ -4721,7 +4861,10 @@
         "AML.CS0059",
         "AML.CS0061",
         "AML.CS0066",
-        "AML.CS0072"
+        "AML.CS0072",
+        "AML.CS0073",
+        "AML.CS0074",
+        "AML.CS0084"
       ]
     },
     {
@@ -4736,16 +4879,10 @@
       "tactics": [],
       "llmi_techniques": [
         "LLMI-T009",
+        "LLMI-T018",
         "LLMI-T023"
       ],
-      "case_studies": [
-        "AML.CS0036",
-        "AML.CS0040",
-        "AML.CS0051",
-        "AML.CS0063",
-        "AML.CS0066",
-        "AML.CS0072"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0080.000",
@@ -4759,6 +4896,7 @@
       "tactics": [],
       "llmi_techniques": [
         "LLMI-T009",
+        "LLMI-T018",
         "LLMI-T023"
       ],
       "case_studies": [
@@ -4779,7 +4917,8 @@
       "created": "2025-09-30",
       "tactics": [],
       "llmi_techniques": [
-        "LLMI-T009"
+        "LLMI-T009",
+        "LLMI-T018"
       ],
       "case_studies": [
         "AML.CS0036",
@@ -4852,10 +4991,7 @@
         "LLMI-T018"
       ],
       "case_studies": [
-        "AML.CS0037",
-        "AML.CS0052",
-        "AML.CS0063",
-        "AML.CS0067"
+        "AML.CS0063"
       ]
     },
     {
@@ -4938,14 +5074,7 @@
         "LLMI-T004",
         "LLMI-T008"
       ],
-      "case_studies": [
-        "AML.CS0037",
-        "AML.CS0038",
-        "AML.CS0039",
-        "AML.CS0059",
-        "AML.CS0063",
-        "AML.CS0066"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0085.000",
@@ -4961,6 +5090,7 @@
         "LLMI-T004"
       ],
       "case_studies": [
+        "AML.CS0024",
         "AML.CS0037",
         "AML.CS0059"
       ]
@@ -4985,6 +5115,38 @@
         "AML.CS0063",
         "AML.CS0066"
       ]
+    },
+    {
+      "atlas_id": "AML.T0085.002",
+      "name": "Conversation Context and Memory",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2023-10-25",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T004"
+      ],
+      "case_studies": [
+        "AML.CS0067"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0085.003",
+      "name": "System Instructions",
+      "maturity": "Feasible",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2023-10-25",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T004"
+      ],
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0086",
@@ -5016,7 +5178,7 @@
       "name": "Gather Victim Identity Information",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-10-31",
       "tactics": [],
@@ -5024,7 +5186,8 @@
       "case_studies": [
         "AML.CS0004",
         "AML.CS0033",
-        "AML.CS0034"
+        "AML.CS0034",
+        "AML.CS0074"
       ]
     },
     {
@@ -5033,7 +5196,7 @@
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-10-31",
       "tactics": [],
@@ -5049,7 +5212,7 @@
       "name": "Enterprise Environment Discovery",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-10-27",
       "tactics": [],
@@ -5057,7 +5220,8 @@
       "case_studies": [
         "AML.CS0036",
         "AML.CS0068",
-        "AML.CS0069"
+        "AML.CS0069",
+        "AML.CS0074"
       ]
     },
     {
@@ -5065,7 +5229,7 @@
       "name": "OS Credential Dumping",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-10-27",
       "tactics": [],
@@ -5079,23 +5243,19 @@
       "name": "Use Alternate Authentication Material",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-10-27",
       "tactics": [],
       "llmi_techniques": [],
-      "case_studies": [
-        "AML.CS0036",
-        "AML.CS0060",
-        "AML.CS0068"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0091.000",
       "name": "Application Access Token",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-10-28",
       "tactics": [],
@@ -5110,7 +5270,7 @@
       "name": "Web Session Cookie",
       "maturity": "Demonstrated",
       "platforms": [
-        "Predictive AI"
+        "Cyber"
       ],
       "created": "2026-06-30",
       "tactics": [],
@@ -5140,7 +5300,7 @@
     {
       "atlas_id": "AML.T0093",
       "name": "Prompt Infiltration via Public-Facing Application",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
         "Generative AI",
         "Agentic AI"
@@ -5152,6 +5312,7 @@
       ],
       "case_studies": [
         "AML.CS0016",
+        "AML.CS0024",
         "AML.CS0026",
         "AML.CS0029",
         "AML.CS0037",
@@ -5163,7 +5324,8 @@
         "AML.CS0060",
         "AML.CS0063",
         "AML.CS0066",
-        "AML.CS0067"
+        "AML.CS0067",
+        "AML.CS0074"
       ]
     },
     {
@@ -5189,18 +5351,15 @@
       "name": "Search Open Websites/Domains",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-11-05",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
         "AML.CS0039",
-        "AML.CS0051",
         "AML.CS0061",
-        "AML.CS0065",
-        "AML.CS0067",
-        "AML.CS0070"
+        "AML.CS0065"
       ]
     },
     {
@@ -5208,7 +5367,7 @@
       "name": "Code Repositories",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-04-22",
       "tactics": [],
@@ -5216,7 +5375,8 @@
       "case_studies": [
         "AML.CS0051",
         "AML.CS0067",
-        "AML.CS0070"
+        "AML.CS0070",
+        "AML.CS0074"
       ]
     },
     {
@@ -5242,7 +5402,7 @@
       "name": "Virtualization/Sandbox Evasion",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-11-25",
       "tactics": [],
@@ -5320,7 +5480,7 @@
       "name": "Generate Malicious Commands",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2025-11-25",
       "tactics": [],
@@ -5330,7 +5490,8 @@
       "case_studies": [
         "AML.CS0044",
         "AML.CS0068",
-        "AML.CS0070"
+        "AML.CS0070",
+        "AML.CS0074"
       ]
     },
     {
@@ -5353,7 +5514,7 @@
       "name": "Escape to Host",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-01-30",
       "tactics": [],
@@ -5367,30 +5528,29 @@
     {
       "atlas_id": "AML.T0106",
       "name": "Exploitation for Credential Access",
-      "maturity": "Demonstrated",
+      "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-01-30",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0050"
+        "AML.CS0050",
+        "AML.CS0073"
       ]
     },
     {
       "atlas_id": "AML.T0107",
-      "name": "Exploitation for Defense Evasion",
+      "name": "Exploitation for Stealth",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-01-30",
       "tactics": [],
       "llmi_techniques": [],
-      "case_studies": [
-        "AML.CS0050"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0108",
@@ -5436,11 +5596,7 @@
       "llmi_techniques": [
         "LLMI-T021"
       ],
-      "case_studies": [
-        "AML.CS0049",
-        "AML.CS0053",
-        "AML.CS0054"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0110.000",
@@ -5522,9 +5678,6 @@
         "LLMI-T018"
       ],
       "case_studies": [
-        "AML.CS0051",
-        "AML.CS0052",
-        "AML.CS0055",
         "AML.CS0062"
       ]
     },
@@ -5549,7 +5702,7 @@
     {
       "atlas_id": "AML.T0112.001",
       "name": "AI Artifacts",
-      "maturity": "Feasible",
+      "maturity": "Demonstrated",
       "platforms": [
         "Predictive AI",
         "Generative AI",
@@ -5558,14 +5711,16 @@
       "created": "2026-03-30",
       "tactics": [],
       "llmi_techniques": [],
-      "case_studies": []
+      "case_studies": [
+        "AML.CS0078"
+      ]
     },
     {
       "atlas_id": "AML.T0113",
       "name": "Steal Web Session Cookie",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-06-30",
       "tactics": [],
@@ -5579,7 +5734,7 @@
       "name": "AI Service Web Interface",
       "maturity": "Demonstrated",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-06-30",
       "tactics": [],
@@ -5604,17 +5759,7 @@
         "LLMI-T010",
         "LLMI-T021"
       ],
-      "case_studies": [
-        "AML.CS0019",
-        "AML.CS0025",
-        "AML.CS0027",
-        "AML.CS0031",
-        "AML.CS0049",
-        "AML.CS0053",
-        "AML.CS0054",
-        "AML.CS0064",
-        "AML.CS0065"
-      ]
+      "case_studies": []
     },
     {
       "atlas_id": "AML.T0115.000",
@@ -5653,7 +5798,8 @@
         "AML.CS0027",
         "AML.CS0031",
         "AML.CS0064",
-        "AML.CS0065"
+        "AML.CS0065",
+        "AML.CS0078"
       ]
     },
     {
@@ -5682,7 +5828,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5693,7 +5839,10 @@
         "AML.CS0068",
         "AML.CS0069",
         "AML.CS0070",
-        "AML.CS0071"
+        "AML.CS0071",
+        "AML.CS0073",
+        "AML.CS0074",
+        "AML.CS0084"
       ]
     },
     {
@@ -5704,7 +5853,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5715,7 +5864,11 @@
         "AML.CS0068",
         "AML.CS0069",
         "AML.CS0070",
-        "AML.CS0071"
+        "AML.CS0071",
+        "AML.CS0073",
+        "AML.CS0074",
+        "AML.CS0083",
+        "AML.CS0084"
       ]
     },
     {
@@ -5724,7 +5877,22 @@
       "maturity": "Realized",
       "platforms": [
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
+      ],
+      "created": "2026-08-31",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T026"
+      ],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0118.000",
+      "name": "Communication via Shared Artifacts",
+      "maturity": "Realized",
+      "platforms": [
+        "Agentic AI",
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5733,24 +5901,7 @@
       ],
       "case_studies": [
         "AML.CS0068",
-        "AML.CS0071"
-      ]
-    },
-    {
-      "atlas_id": "AML.T0118.000",
-      "name": "Communication via Shared Artifacts",
-      "maturity": "Realized",
-      "platforms": [
-        "Agentic AI",
-        "Enterprise"
-      ],
-      "created": "2026-08-31",
-      "tactics": [],
-      "llmi_techniques": [
-        "LLMI-T026"
-      ],
-      "case_studies": [
-        "AML.CS0068"
+        "AML.CS0074"
       ]
     },
     {
@@ -5758,8 +5909,7 @@
       "name": "Direct Agent Communication",
       "maturity": "Realized",
       "platforms": [
-        "Agentic AI",
-        "Enterprise"
+        "Agentic AI"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5775,7 +5925,7 @@
       "name": "Exploit Automated Artifact Processing Pipeline",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5792,7 +5942,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5806,7 +5956,7 @@
       "name": "AI Agent Environment Reconstruction",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5820,12 +5970,13 @@
       "name": "Exploitation of Remote Services",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
+        "AML.CS0050",
         "AML.CS0068"
       ]
     },
@@ -5835,13 +5986,14 @@
       "maturity": "Realized",
       "platforms": [
         "Predictive AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
       "llmi_techniques": [],
       "case_studies": [
-        "AML.CS0068"
+        "AML.CS0068",
+        "AML.CS0074"
       ]
     },
     {
@@ -5852,7 +6004,7 @@
         "Predictive AI",
         "Generative AI",
         "Agentic AI",
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5860,7 +6012,8 @@
         "LLMI-T015"
       ],
       "case_studies": [
-        "AML.CS0071"
+        "AML.CS0071",
+        "AML.CS0083"
       ]
     },
     {
@@ -5868,7 +6021,7 @@
       "name": "Create Account",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5882,7 +6035,7 @@
       "name": "Automated Collection",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5897,7 +6050,7 @@
       "name": "Data Staged",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -5911,7 +6064,7 @@
       "name": "Compromise Infrastructure",
       "maturity": "Realized",
       "platforms": [
-        "Enterprise"
+        "Cyber"
       ],
       "created": "2026-08-31",
       "tactics": [],
@@ -6012,6 +6165,465 @@
         "LLMI-T017"
       ],
       "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0135",
+      "name": "Outputs from AI Models",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0005",
+        "AML.CS0008",
+        "AML.CS0014",
+        "AML.CS0056",
+        "AML.CS0075",
+        "AML.CS0076"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0136",
+      "name": "Exfiltration via AI User Interface",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0069"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0137",
+      "name": "Training Data Information from AI Models",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0137.000",
+      "name": "Infer Membership",
+      "maturity": "Feasible",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0137.001",
+      "name": "Infer Properties",
+      "maturity": "Feasible",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0137.002",
+      "name": "Invert AI Model",
+      "maturity": "Feasible",
+      "platforms": [
+        "Predictive AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0137.003",
+      "name": "Extract Memorized Data",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0138",
+      "name": "Indicator Removal",
+      "maturity": "Realized",
+      "platforms": [
+        "Agentic AI",
+        "Cyber"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0074"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0139",
+      "name": "Compromise Accounts",
+      "maturity": "Realized",
+      "platforms": [
+        "Cyber"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0030",
+        "AML.CS0075"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0140",
+      "name": "Centralized AI Service Request Routing",
+      "maturity": "Realized",
+      "platforms": [
+        "Cyber"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0056",
+        "AML.CS0075",
+        "AML.CS0076"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0141",
+      "name": "AI Service Request Metadata Sanitization",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0076"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0142",
+      "name": "Event Triggered Execution",
+      "maturity": "Realized",
+      "platforms": [
+        "Cyber"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0074"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0143",
+      "name": "LLM Prompt Propagation",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0024",
+        "AML.CS0041",
+        "AML.CS0066"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0144",
+      "name": "Recover AI Model Internals",
+      "maturity": "Feasible",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0145",
+      "name": "Poison AI Agent Learning Environment",
+      "maturity": "Feasible",
+      "platforms": [
+        "Agentic AI"
+      ],
+      "created": "2026-10-28",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0146",
+      "name": "Transform AI Model for Attack Development",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0013",
+        "AML.CS0077"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0147",
+      "name": "Poison AI Model",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T006"
+      ],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0147.000",
+      "name": "Training on Poisoned Data",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T006"
+      ],
+      "case_studies": [
+        "AML.CS0009",
+        "AML.CS0025"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0147.001",
+      "name": "Training Process Tampering",
+      "maturity": "Feasible",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T006"
+      ],
+      "case_studies": [
+        "AML.CS0082"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0147.002",
+      "name": "Model Update Poisoning",
+      "maturity": "Feasible",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T006"
+      ],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0148",
+      "name": "Embed Malicious Code in AI Artifacts",
+      "maturity": "Realized",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0027",
+        "AML.CS0031",
+        "AML.CS0065"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0149",
+      "name": "Manipulate AI Model at Runtime",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0082"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0150",
+      "name": "Analyze AI Side Channels",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Predictive AI",
+        "Generative AI",
+        "Agentic AI",
+        "Cyber",
+        "Hardware"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0079",
+        "AML.CS0080"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0151",
+      "name": "Induce Hardware Faults",
+      "maturity": "Feasible",
+      "platforms": [
+        "Hardware"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0079"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0152",
+      "name": "Activate Hardware Trojan",
+      "maturity": "Feasible",
+      "platforms": [
+        "Hardware"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0082"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0153",
+      "name": "Collect Data from Accelerator Memory",
+      "maturity": "Feasible",
+      "platforms": [
+        "Hardware"
+      ],
+      "created": "2026-11-27",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": [
+        "AML.CS0081"
+      ]
+    },
+    {
+      "atlas_id": "AML.T0154",
+      "name": "Tamper with AI Agent Monitoring",
+      "maturity": "Realized",
+      "platforms": [
+        "Agentic AI"
+      ],
+      "created": "2026-12-23",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0155",
+      "name": "Exploitation for Defense Impairment",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Cyber"
+      ],
+      "created": "2026-12-23",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0156",
+      "name": "AI-Driven UI Automation",
+      "maturity": "Demonstrated",
+      "platforms": [
+        "Cyber"
+      ],
+      "created": "2026-12-23",
+      "tactics": [],
+      "llmi_techniques": [],
+      "case_studies": []
+    },
+    {
+      "atlas_id": "AML.T0157",
+      "name": "AI Agent Activation",
+      "maturity": "Realized",
+      "platforms": [
+        "Agentic AI",
+        "Cyber"
+      ],
+      "created": "2026-12-23",
+      "tactics": [],
+      "llmi_techniques": [
+        "LLMI-T002"
+      ],
+      "case_studies": [
+        "AML.CS0024",
+        "AML.CS0037",
+        "AML.CS0059",
+        "AML.CS0063",
+        "AML.CS0064"
+      ]
     }
   ]
 }

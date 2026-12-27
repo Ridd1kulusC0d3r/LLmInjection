@@ -667,7 +667,7 @@
           "phase": "defense-evasion",
           "attack": [
             "T1070",
-            "T1562.001"
+            "T1685"
           ],
           "pt": "Adulteração de logs e de ferramentas de endpoint"
         },
@@ -686,10 +686,128 @@
       "technological_en": "AI shortens the expensive part of the scheme, which is understanding each victim's application code and payment API. From there the attack is a valid transaction, and only business controls (limits, new beneficiary, human approval) stop the money."
     },
     {
+      "id": "DM-CAMP-CINNABAR-STARLING",
+      "kind": "campaign",
+      "subject": "CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026",
+      "rank": 3,
+      "title": "Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA",
+      "short": "Cinnabar Starling (política dos EUA)",
+      "bluf": "Um servidor exposto mostrou 255 tarefas de ataque automatizado contra mais de 160 domínios, entre julho e outubro de 2026. Nenhuma invasão foi confirmada, e quase metade das tarefas falhou ou ficou aberta. O caso vale pelo retrato da operação, não pelo dano. Tudo vem de um único fornecedor, a Acronis.",
+      "adversary": {
+        "text": "Nome dado pela Acronis ao operador do servidor. Alinhamento com interesses chineses de baixo a moderado, sem ligação com Estado.",
+        "refs": [
+          "ACTOR-CINNABAR-STARLING"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-ACRONIS-CINNABAR-STARLING-2026-12",
+            "credibility": 2,
+            "claim": "alinhamento de baixo a moderado, sem vínculo estatal"
+          }
+        ],
+        "text_en": "Acronis's name for the operator of the server. Low-to-moderate alignment with Chinese interests, with no link to a state."
+      },
+      "capability": {
+        "text": "CyberStrikeAI e Xalgorix com filas de tarefas: 255 tarefas em 10 filas, 138 concluídas, 109 com falha e 8 ativas. Muitas falhas vieram de limites de iteração e de uso das APIs dos modelos.",
+        "tools": [
+          "TOOL-CYBERSTRIKEAI",
+          "TOOL-XALGORIX"
+        ],
+        "techniques": [
+          "LLMI-T015",
+          "LLMI-T014"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-ACRONIS-CINNABAR-STARLING-2026-12",
+            "credibility": 2,
+            "claim": "255 tarefas em 10 filas; 138 concluídas, 109 com falha, 8 ativas"
+          }
+        ],
+        "text_en": "CyberStrikeAI and Xalgorix with task queues: 255 tasks in 10 queues, 138 completed, 109 failed and 8 active. Many failures came from iteration limits and model API rate limits."
+      },
+      "infrastructure": {
+        "text": "Um servidor de preparação exposto na internet. Este registro não traz os indicadores publicados pela Acronis; consulte o original.",
+        "pivots": [
+          "Console do CyberStrikeAI exposto no mesmo servidor que guarda as filas"
+        ],
+        "ioc_sources": [],
+        "evidence": [
+          {
+            "source": "SRC-ACRONIS-CINNABAR-STARLING-2026-12",
+            "credibility": 2,
+            "claim": "servidor de preparação exposto"
+          }
+        ],
+        "text_en": "One staging server exposed on the internet. This record does not carry the indicators Acronis published; see the original."
+      },
+      "victim": {
+        "text": "Mais de 160 domínios de organizações ligadas a políticas públicas dos EUA foram alvo. Alvo não é vítima: a Acronis não confirma nenhum comprometimento.",
+        "sectors": [
+          "organizações de política pública"
+        ],
+        "regions": [
+          "US"
+        ],
+        "evidence": [
+          {
+            "source": "SRC-ACRONIS-CINNABAR-STARLING-2026-12",
+            "credibility": 2,
+            "claim": "mais de 160 domínios; nenhum comprometimento confirmado"
+          }
+        ],
+        "text_en": "More than 160 domains of US policy organisations were targeted. A target is not a victim: Acronis confirms no compromise."
+      },
+      "socio_political": "O conjunto de alvos sugere interesse em política externa dos EUA, mas a própria Acronis não vai além de um alinhamento de baixo a moderado.",
+      "technological": "Dois frameworks públicos e filas de tarefas dão escala a um operador. O gargalo visto foi o limite de uso dos modelos, não a defesa dos alvos.",
+      "related": [
+        "ACTOR-CINNABAR-STARLING",
+        "TOOL-CYBERSTRIKEAI",
+        "TOOL-XALGORIX"
+      ],
+      "analysis": {
+        "intelligence": "Mostra o uso de dois frameworks ao mesmo tempo e a taxa de falha de uma operação real. Atribuição fraca e fonte única: não use para concluir origem.",
+        "incident": "Organizações do setor podem rever registros web de 22/07 a 26/10/2026 em busca de rajadas de varredura com muitos caminhos em pouco tempo.",
+        "detection": "DET-AI-003 e as regras de cadência de máquina cobrem a fase de reconhecimento. Falta telemetria pública do lado dos alvos."
+      },
+      "judgments": [
+        {
+          "text": "A operação foi de reconhecimento e teste em escala, sem invasão confirmada até a publicação.",
+          "likelihood": "provável",
+          "confidence": "moderada"
+        }
+      ],
+      "detections": [
+        "DET-AI-003",
+        "DET-AI-049"
+      ],
+      "hunts": [
+        "HUNT-002"
+      ],
+      "gaps": [
+        "Fonte única (Acronis).",
+        "Sem confirmação de acesso a nenhum alvo e sem relato das organizações citadas."
+      ],
+      "killchain": [
+        {
+          "phase": "recon",
+          "attack": [
+            "T1595"
+          ],
+          "pt": "Varredura de mais de 160 domínios em filas de tarefas"
+        }
+      ],
+      "title_en": "Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations",
+      "short_en": "Cinnabar Starling (US policy)",
+      "bluf_en": "An exposed server showed 255 automated attack tasks against more than 160 domains between July and October 2026. No compromise is confirmed, and almost half of the tasks failed or stayed open. The case matters for its view of the operation, not for damage done. Everything comes from one vendor, Acronis.",
+      "socio_political_en": "The target set suggests interest in US foreign policy, but Acronis itself goes no further than a low-to-moderate alignment.",
+      "technological_en": "Two public frameworks and task queues give one operator scale. The bottleneck seen was the models' usage limits, not the targets' defences."
+    },
+    {
       "id": "DM-CAMP-STORM-0940",
       "kind": "campaign",
       "subject": "CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE",
-      "rank": 3,
+      "rank": 4,
       "title": "Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup",
       "short": "Storm-0940 (ConnectWise)",
       "bluf": "Ator alinhado ao Estado chinês que entregou ao ARTEX a parte repetitiva de uma intrusão em identidade e nuvem: varredura, password spray e abuso de OAuth, 24 horas por dia. Chegou a acesso privilegiado em nuvem em menos de três horas em alguns casos, e a Microsoft o aponta como autor do comprometimento do ConnectWise Cloud Backup, que atingiu centenas de organizações.",
@@ -870,7 +988,7 @@
       "id": "DM-CAMP-TEAMPCP-LITELLM",
       "kind": "campaign",
       "subject": "CAMPAIGN-TEAMPCP-LITELLM",
-      "rank": 4,
+      "rank": 5,
       "title": "TeamPCP: versões trojanizadas do LiteLLM no PyPI",
       "short": "TeamPCP (LiteLLM)",
       "bluf": "Campanha de cadeia de suprimentos do TeamPCP que, em cinco dias de março de 2026, passou do Trivy ao KICS e chegou ao LiteLLM: as versões 1.82.7 e 1.82.8 publicadas no PyPI com token roubado coletavam credenciais de nuvem, Kubernetes, CI/CD e variáveis de ambiente. A IA aqui é o alvo, não a ferramenta: o LiteLLM é um gateway que concentra as chaves de vários provedores de modelos, e nenhuma das quatro fontes mostra uso de IA pelo adversário. A alegação de 300 GB de credenciais e parceria com o LAPSUS$ é repassada pela SANS sem confirmação.",

@@ -19,7 +19,7 @@ Generative AI red-teaming and assessment toolkit covering prompt injection, data
 ### Microsoft PyRIT
 Python Risk Identification Tool for generative AI red teaming.
 
-- Repository: https://github.com/Azure/PyRIT
+- Repository: https://github.com/microsoft/PyRIT
 - Use in LLMInjection: orchestration of authorized red-team evaluations, result capture and test repeatability.
 
 ## Adversarial ML / NLP

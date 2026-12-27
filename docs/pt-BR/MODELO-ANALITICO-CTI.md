@@ -8,15 +8,15 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 - **Admiralty (NATO AJP-2.1).** Letra = confiabilidade da fonte (campo `reliability`, A a F por papel da fonte, regras em `docs/TRADECRAFT.md`; o grau legado só quando falta). Número = credibilidade da informação: 1 confirmada por outra fonte independente, 2 observada diretamente pela fonte, 3 inferida pela fonte, 4 duvidosa, 6 não avaliável.
 - **ICD 203.** Julgamentos usam só os sete termos de probabilidade (quase sem chance 01-05%, muito improvável 05-20%, improvável 20-45%, chance equilibrada 45-55%, provável 55-80%, muito provável 80-95%, quase certo 95-99%) e uma confiança separada (baixa, moderada, alta) que mede a qualidade da base, não a probabilidade.
 - **ACH.** Matriz de Heuer; vence a hipótese com menor inconsistência ponderada pela confiabilidade da fonte. O validador falha se a conclusão escrita divergir da matriz.
-- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CAIRN, TOOL-CYBERSTRIKEAI); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-VAPOR-PANDA-ARTEX, CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE). O validador falha se os diamantes deixarem de bater com a fórmula.
+- **Seleção do top 3.** Ferramentas por grau no grafo (TOOL-ARTEX, TOOL-CAIRN, TOOL-CYBERSTRIKEAI); campanhas por 3 × ferramentas do top 3 usadas + fontes + peso de evidência (confiança ICD 203 alta 2, moderada 1, baixa 0, +1 se observada em primeira mão) + 2 se há ator atribuído + grau no grafo (CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA, CAMPAIGN-VAPOR-PANDA-ARTEX, CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026). O validador falha se os diamantes deixarem de bater com a fórmula.
 
 ## Diamantes: ferramentas
 
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 57 |
-| 2 | CAIRN | 10 |
-| 3 | CyberStrikeAI | 9 |
+| 1 | ARTEX | 65 |
+| 2 | CAIRN | 12 |
+| 3 | CyberStrikeAI | 10 |
 
 ### ARTEX e forks
 
@@ -163,8 +163,9 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | --- | --- | --- |
 | 1 | CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities | 19 |
 | 2 | VAPOR PANDA ARTEX-driven global espionage campaign | 14 |
-| 3 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
-| 4 | TeamPCP LiteLLM supply-chain compromise | 13 |
+| 3 | Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations | 13 |
+| 4 | Storm-0940 ARTEX-automated attacks and ConnectWise supply chain compromise | 13 |
+| 5 | TeamPCP LiteLLM supply-chain compromise | 13 |
 
 ### CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia
 
@@ -194,7 +195,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 - *Incidente:* Sem linha do tempo pública por vítima. O reataque a quem já tinha corrigido sugere que a correção técnica não removeu o acesso nem as credenciais já roubadas.
 - *Detecção:* Nenhuma detecção do repositório cobre o elo final. A HUNT-004 propõe olhar logs do provedor de pagamento: chamada fora do fluxo da aplicação, beneficiário novo com microvalores e adulteração de log no mesmo host.
 
-**Kill chain observada.** Reconhecimento (T1592) → Execução (T1059) → Evasão (T1070, T1562.001) → Impacto (T1657).
+**Kill chain observada.** Reconhecimento (T1592) → Execução (T1059) → Evasão (T1070, T1685) → Impacto (T1657).
 
 *Fases sem descrição nas fontes (lacunas de coleta):* Acesso inicial, Persistência, Escalada, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração.
 
@@ -248,6 +249,48 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 
 - Sem infraestrutura, sem IOCs e sem setores das vítimas nos registros do repositório.
 - Fonte única (CrowdStrike); nenhuma confirmação independente lida.
+
+### Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA
+
+**BLUF.** Um servidor exposto mostrou 255 tarefas de ataque automatizado contra mais de 160 domínios, entre julho e outubro de 2026. Nenhuma invasão foi confirmada, e quase metade das tarefas falhou ou ficou aberta. O caso vale pelo retrato da operação, não pelo dano. Tudo vem de um único fornecedor, a Acronis.
+
+![Modelo Diamond: Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA](../../assets/reports/diamond-dm-camp-cinnabar-starling.svg)
+
+| Vértice | Leitura | Evidências (Admiralty) |
+| --- | --- | --- |
+| **Adversário** | Nome dado pela Acronis ao operador do servidor. Alinhamento com interesses chineses de baixo a moderado, sem ligação com Estado. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+| **Capacidade** | CyberStrikeAI e Xalgorix com filas de tarefas: 255 tarefas em 10 filas, 138 concluídas, 109 com falha e 8 ativas. Muitas falhas vieram de limites de iteração e de uso das APIs dos modelos. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+| **Infraestrutura** | Um servidor de preparação exposto na internet. Este registro não traz os indicadores publicados pela Acronis; consulte o original. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+| **Vítima** | Mais de 160 domínios de organizações ligadas a políticas públicas dos EUA foram alvo. Alvo não é vítima: a Acronis não confirma nenhum comprometimento. | `SRC-ACRONIS-CINNABAR-STARLING-2026-12` (B2) |
+
+**Eixo sociopolítico.** O conjunto de alvos sugere interesse em política externa dos EUA, mas a própria Acronis não vai além de um alinhamento de baixo a moderado.
+
+**Eixo tecnológico.** Dois frameworks públicos e filas de tarefas dão escala a um operador. O gargalo visto foi o limite de uso dos modelos, não a defesa dos alvos.
+
+**Pivôs de infraestrutura.**
+
+- Console do CyberStrikeAI exposto no mesmo servidor que guarda as filas
+
+**Análise.**
+
+- *Inteligência:* Mostra o uso de dois frameworks ao mesmo tempo e a taxa de falha de uma operação real. Atribuição fraca e fonte única: não use para concluir origem.
+- *Incidente:* Organizações do setor podem rever registros web de 22/07 a 26/10/2026 em busca de rajadas de varredura com muitos caminhos em pouco tempo.
+- *Detecção:* DET-AI-003 e as regras de cadência de máquina cobrem a fase de reconhecimento. Falta telemetria pública do lado dos alvos.
+
+**Kill chain observada.** Reconhecimento (T1595).
+
+*Fases sem descrição nas fontes (lacunas de coleta):* Acesso inicial, Execução, Persistência, Escalada, Evasão, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração, Impacto.
+
+| Julgamento | Probabilidade (ICD 203) | Confiança |
+| --- | --- | --- |
+| A operação foi de reconhecimento e teste em escala, sem invasão confirmada até a publicação. | provável (55-80%) | moderada |
+
+**Detecções:** DET-AI-003, DET-AI-049. **Caçadas:** HUNT-002.
+
+**Lacunas.**
+
+- Fonte única (Acronis).
+- Sem confirmação de acesso a nenhum alvo e sem relato das organizações citadas.
 
 ### Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup
 
@@ -354,6 +397,7 @@ Gerado por `scripts/cti_model.py` em 2026-12-06 a partir de `data/diamond-model.
 | CyberStrikeAI | Sem atribuição de Estado nos casos lidos | educação, telecom e provedores de internet, nuvem | 5 | DET-AI-046, DET-AI-047, DET-AI-053 | B2 |
 | CRAFTY FALCON contra bancos, fintechs e pagamentos na Índia | Motivo financeiro direto: saque, não extorsão nem espionagem | bancos e NBFCs, fintech, pagamentos | 4 | DET-AI-053 | A1 |
 | VAPOR PANDA: espionagem global com ARTEX | Espionagem em escala | não detalhado | 4 | DET-AI-053 | B1 |
+| Cinnabar Starling: CyberStrikeAI e Xalgorix contra organizações de política dos EUA | O conjunto de alvos sugere interesse em política externa dos EUA, mas a própria Acronis… | organizações de política pública | 1 | DET-AI-003, DET-AI-049 | B2 |
 | Storm-0940: ARTEX e o comprometimento do ConnectWise Cloud Backup | Espionagem por cadeia de suprimentos: comprometer um fornecedor de backup dá acesso a… | provedores de serviço gerenciado e backup, clientes corporativos de nuvem, fornecedores de TI | 5 | DET-AI-046, DET-AI-047, DET-AI-049, DET-AI-050 | B2 |
 | TeamPCP: versões trojanizadas do LiteLLM no PyPI | Crime de credenciais em cadeia: cada etapa rouba o token que abre a próxima | organizações que usam gateway de LLM, pipelines de CI/CD, ambientes de nuvem e Kubernetes | 6 | DET-AI-054, DET-AI-006 | B2 |
 

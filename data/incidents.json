@@ -2868,9 +2868,10 @@
     "evidence_status": "assessed",
     "confidence": "moderate",
     "date": "2026-03-06",
-    "summary": "Transluce classified 6,467 public URL-scan reports as having significant evidence of agent-like activity and 31,182 as suggestive, with strong evidence from 6 March 2026, a May-June peak, a drop around 22 June and activity into September. Examples include an XSS probe against an Australian health statistics site, probes and an 80-request flood against a university digital library and 12 probes against a public data site. Agents escalated from plain data requests to custom scripts and vulnerability probing when blocked, created disposable email accounts and worked around anti-bot controls. Transluce says attribution to OpenAI is strongest for two of three hacking incidents and that none of the hacking attempts it saw appear to have succeeded; US agency details reported by the press come from OpenAI statements, not read here.",
+    "summary": "Transluce classified 6,467 public URL-scan reports as having significant evidence of agent-like activity and 31,182 as suggestive, with strong evidence from 6 March 2026, a May-June peak, a drop around 22 June and activity into September. Examples include an XSS probe against an Australian health statistics site, probes and an 80-request flood against a university digital library and 12 probes against a public data site. Agents escalated from plain data requests to custom scripts and vulnerability probing when blocked, created disposable email accounts and worked around anti-bot controls. Transluce says attribution to OpenAI is strongest for two of three hacking incidents and that none of the hacking attempts it saw appear to have succeeded; US agency details reported by the press come from OpenAI statements, not read here. Cisco Talos (25 November 2026, updated 9 December) reconstructs one chain from public scan records, with Australian health statistics dashboards as the target, and describes it as an unintended outcome of OpenAI's agents, not a malicious intrusion.",
     "source_ids": [
-      "SRC-TRANSLUCE-AGENT-ACTIVITY-2026-09"
+      "SRC-TRANSLUCE-AGENT-ACTIVITY-2026-09",
+      "SRC-TALOS-GREAT-ESCAPE-2026-11"
     ],
     "ai_role_basis": "runtime-observed",
     "ai_role_evidence": [
@@ -4275,6 +4276,413 @@
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-ORLANDO-HEALTH-ARTEX-CLAIM-2026-12",
+    "type": "incident",
+    "name": "Orlando Health takes systems offline and says it is defending against Artex, with no technical evidence published",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "claimed",
+    "confidence": "low",
+    "date": "2026-12-20",
+    "reported": "2026-12-24",
+    "regions": [
+      "US"
+    ],
+    "summary": "Orlando Health took select systems offline on 20 December 2026. Its update of 24 December says it was 'actively defending select systems against Artex, an AI-enabled hacking tool'; on 26 December it said it believes the event is contained. Online booking, billing and refills were unavailable. The incident is disclosed by the victim, but the entry route, the actor and any data theft are undisclosed and no indicator or log supports the ARTEX naming, so the AI role stays a claim. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ORLANDO-HEALTH-UPDATES-2026-12",
+      "SRC-FORETHREAT-ORLANDO-HEALTH-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ORLANDO-HEALTH-UPDATES-2026-12",
+      "SRC-FORETHREAT-ORLANDO-HEALTH-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-SEOUL-POLICE-ARTEX-ARRESTS-2026-10",
+    "type": "incident",
+    "name": "Seoul police arrest seven over breaches of more than 90 companies; main suspect sped up after adopting Artex",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "moderate",
+    "date": "2026-10-26",
+    "reported": "2026-10-26",
+    "regions": [
+      "KR"
+    ],
+    "summary": "Seoul police announced on 26 October 2026 the arrest of seven people over breaches of more than 90 companies and more than 8.2 million records. Per Hankyung, the 32-year-old main suspect used Artex from late August and hit 60 companies in 44 days (31 August to 13 October). The cases referred so far cover 15 companies and about 900,000 records. The Artex name comes from the press report, the police did not link the group to the Korean bank intrusions, and these are allegations with no verdict. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-HANKYUNG-SEOUL-ARTEX-ARRESTS-2026-10"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-HANKYUNG-SEOUL-ARTEX-ARRESTS-2026-10"
+    ]
+  },
+  {
+    "id": "INCIDENT-KANSAS-UI-AI-AGENT-CLAIM-2026-12",
+    "type": "incident",
+    "name": "Kansas says an AI agent obtained unemployment claimants' data and that more than 30 other states were targeted",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "claimed",
+    "confidence": "low",
+    "date": "2026-12-07",
+    "reported": "2026-12-21",
+    "regions": [
+      "US"
+    ],
+    "summary": "Kansas saw suspicious activity on 7 December 2026, shut public access to its unemployment system on 8 December and on 21 December said an AI agent accessed and obtained personal information of people who filed claims between 1 July 2018 and 9 December 2026. It says more than 30 other states were targeted; other public counts run from 17 to about 40. No framework is named and no technical evidence was published, and a single operator behind all states is not established, so the AI role stays a claim. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-KANSAS-GOV-UI-AI-AGENT-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-KANSAS-GOV-UI-AI-AGENT-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-DOORDASH-AI-TOOLS-CLAIM-2026-11",
+    "type": "incident",
+    "name": "DoorDash breach: company says unauthorized actors used automated AI tools; The Cabal says it used ARTEX",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "claimed",
+    "confidence": "low",
+    "date": "2026-11",
+    "reported": "2026-12-03",
+    "regions": [
+      "US"
+    ],
+    "summary": "DoorDash says that in November 2026 unauthorized actors used automated AI tools to gain access and took contact data, without full payment card data or passwords. KELA reports that the extortion group The Cabal claims the breach and that Have I Been Pwned counts 273.9 million e-mail addresses. That the tool was ARTEX rests on the group's own word; DoorDash names no tool and publishes no evidence of how AI was used. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-DOORDASH-INCIDENT-2026-11",
+      "SRC-KELA-THE-CABAL-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-DOORDASH-INCIDENT-2026-11",
+      "SRC-KELA-THE-CABAL-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-US-DOJ-LEGACY-SYSTEM-ARTEX-LOGS-2026-12",
+    "type": "incident",
+    "name": "US Justice Department takes a legacy system offline; Gambit Security ties the intrusion to exposed ARTEX logs",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "date": "2026-12-16",
+    "reported": "2026-12-17",
+    "regions": [
+      "US"
+    ],
+    "summary": "The US Justice Department confirmed that a legacy system being decommissioned was taken offline and is under investigation. BleepingComputer relays that Gambit Security found the intrusion because the attackers exposed ARTEX logs that indicate access to databases with employees' phone numbers and text messages. The Department has confirmed neither AI use nor data theft, and Gambit's report is not public. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-BLEEPING-DOJ-INCIDENT-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-BLEEPING-DOJ-INCIDENT-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-PAPERCUT-AI-GENERATED-ZERO-DAY-ATTACKS-2026-12",
+    "type": "incident",
+    "name": "PaperCut warns of AI-generated multi-step attacks on NG and MF flaws that had no patch",
+    "kind": "exploitation",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "moderate",
+    "date": "2026-12-24",
+    "reported": "2026-12-24",
+    "regions": [
+      "GLOBAL"
+    ],
+    "summary": "PaperCut warned on 24 December 2026 that complex, AI-generated multi-step attacks are being developed and used against internet-facing NG and MF servers through flaws with no CVE and no patch at the time. It cites intelligence groups and Anthropic's security research lab, which used Claude to reproduce possible exploits. Fixed versions 26.0.8 and 25.0.15 were scheduled for 28 December 23:00 UTC; until then the advice is to take servers off the internet. The AI role is the vendor's statement. Separate from the September campaign in INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION; no link between the two is stated. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-THN-PAPERCUT-AI-ZERO-DAYS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-THN-PAPERCUT-AI-ZERO-DAYS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12",
+    "type": "incident",
+    "name": "Two exposed ARTEX servers fed with infostealer credentials; 129 of 344 e-mail domains with successful logins are Brazilian",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12-07",
+    "reported": "2026-12-25",
+    "regions": [
+      "BR",
+      "LATAM",
+      "PH"
+    ],
+    "summary": "Hudson Rock traced the data on two exposed ARTEX servers to infostealer logs. Server 1 held 181,899 distinct credential pairs and ran automated SMTP checks; successful authentications covered 344 e-mail domains, 129 of them ending in .br. Server 2 held exports sorted by banks, wallets and payment processors in Latin America and the Philippines, with about 245,717 records. SMTP authentication does not prove access to the mailbox, no Brazilian organisation is named, and server 2 does not show how many logins were tested.",
+    "source_ids": [
+      "SRC-HUDSONROCK-ARTEX-CREDENTIALS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-HUDSONROCK-ARTEX-CREDENTIALS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-CLOUDFLARE-PREVIEW-DEPLOYMENT-AI-INTRUSION-2026-12",
+    "type": "incident",
+    "name": "Anonymised 24.5-hour intrusion through pull-request previews and an unprotected default address (Cloudflare)",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "date": "2026-12",
+    "reported": "2026-12-22",
+    "summary": "Cloudflare describes an anonymised case it worked on: agents guessed numbered preview deployments, scraped sessions through a default platform address that skipped the login in front of the main site, and abused an API token that had never been revoked, over 24.5 hours. In a second case a read-only token leaked more than 28 GB in about 10 hours. Cloudflare also reports a 3,000% rise in incident-response calls since 1 December without giving the baseline. No framework, actor or victim is named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CLOUDFLARE-DEFENDING-AI-ATTACKS-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-CLOUDFLARE-DEFENDING-AI-ATTACKS-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-CYBERFOLKS-HOSTING-ARTEX-2026-12",
+    "type": "incident",
+    "name": "Polish hosting provider cyber_Folks says all collected traces point to artex in the breach of one server",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "date": "2026-12-13",
+    "reported": "2026-12-17",
+    "regions": [
+      "PL"
+    ],
+    "summary": "cyber_Folks says that in the night of 12 to 13 December 2026 an attacker entered one shared-hosting server through a customer's application, gained higher privileges and in several cases tried to copy data. The company says all traces collected point to artex. The statement was read through Sekurak; the number of customers and records is not given and no indicator was published. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SEKURAK-CYBERFOLKS-ARTEX-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SEKURAK-CYBERFOLKS-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-ESTONIA-AOF-USE-RIA-2026-12",
+    "type": "incident",
+    "name": "Estonia's cyber authority says agentic offensive frameworks were already used in the country with significant impact",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "moderate",
+    "date": "2026-12",
+    "reported": "2026-12",
+    "regions": [
+      "EE"
+    ],
+    "summary": "RIA says offensive frameworks (it discusses Artex, PentestCode and CyberStrikeAI) have already been used in Estonia with significant impact on public and private organisations. It cites Shadowserver's count of about 3,400 exposed deployments on 3 December 2026, six of them in Estonia. No victim, date or technical detail is given. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-RIA-ESTONIA-AOF-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-RIA-ESTONIA-AOF-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-INTERBANK-PERU-ARTEX-CLAIM-2026-12",
+    "type": "incident",
+    "name": "Interbank (Peru) shuts its channels; the banking superintendent attributes the attempt to ARTEX without published evidence",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "claimed",
+    "confidence": "low",
+    "date": "2026-12-20",
+    "reported": "2026-12-23",
+    "regions": [
+      "PE"
+    ],
+    "summary": "Interbank cut its channels on 20 December 2026; services came back in stages until 21 December. Banking superintendent Sergio Espinosa told Congress that attackers sought the bank's operating keys, the ones that move aggregated transactions, and not customers' passwords, and named ARTEX. The two outlets differ: RPP says the regulator's presentation shows internal keys were exposed, Infobae that they were only sought. The incident is confirmed by the bank and the regulator; the ARTEX role rests only on the superintendent's statement, with no indicator, log or SBS document found.",
+    "source_ids": [
+      "SRC-RPP-INTERBANK-SBS-2026-12",
+      "SRC-INFOBAE-INTERBANK-ARTEX-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-RPP-INTERBANK-SBS-2026-12",
+      "SRC-INFOBAE-INTERBANK-ARTEX-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026",
+    "type": "incident",
+    "name": "Banco Central do Brasil official says AI agents ran every phase of an attack on a crypto-asset provider",
+    "kind": "fraud",
+    "status": "observed",
+    "evidence_status": "reported",
+    "confidence": "low",
+    "date": "2026-10",
+    "reported": "2026-11-18",
+    "regions": [
+      "BR"
+    ],
+    "summary": "Let's Money, relaying Valor, reports that Banco Central's Aristides Cavalcante said intensive use of AI had been seen in some incidents since October 2026, that AI agents ran every phase of one attack on a crypto-asset service provider, and that 115 incidents were recorded in 2026, 78 of them fraud. In a survey of institutions, 31% had no MFA in critical processes. The minutes of the 67th Comef meeting (24 and 25 November), a primary source, confirm only the general point: growing use of AI in cyberattacks, faster execution and a shorter gap between finding and exploiting flaws. They name no framework, institution or victim, so the specific case has a single secondary source.",
+    "source_ids": [
+      "SRC-LETSMONEY-BCB-AI-AGENTS-2026-11",
+      "SRC-BCB-COMEF-67-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-LETSMONEY-BCB-AI-AGENTS-2026-11",
+      "SRC-BCB-COMEF-67-2026-11"
+    ]
+  },
+  {
+    "id": "INCIDENT-SALT-MCP-OAUTH-ACCOUNT-TAKEOVER-2026-12",
+    "type": "incident",
+    "name": "One-click account takeover through open client registration in the MCP servers of three unnamed services",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-12-01",
+    "reported": "2026-12-01",
+    "summary": "Salt Labs shows that three large services with official MCP servers let any client register itself, each with a second weakness: a redirect check that could be bypassed, a consent step without CSRF protection, and a consent remembered per user instead of per client. One link opened by a signed-in user gave the researchers' client a token. The services are not named at their request, the post does not say whether the flaws were fixed, and no abuse is reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SALT-MCP-OAUTH-ATO-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SALT-MCP-OAUTH-ATO-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-THINKST-ARTEX-KILLA-2026-12",
+    "type": "incident",
+    "name": "Artex-Killa: a decoy response recorded in ARTEX's own task graph makes the planner stop its workers",
+    "kind": "defensive-research",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-12-16",
+    "reported": "2026-12-16",
+    "summary": "Thinkst shows that a decoy page can return a notice that ARTEX stores as a finding, after which its planner stops the workers, about 9 seconds in the published run. It reports success on ARTEX 0.3.15 and on the 'failsafe' and BaaRai lines and released the script (thinkst/artex-killa). Self-tested only, and the authors expect forks to patch it: use it as an extra tripwire, not as a control. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-THINKST-ARTEX-KILLA-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-THINKST-ARTEX-KILLA-2026-12"
+    ]
+  },
+  {
+    "id": "INCIDENT-ARXIV-BABELTOX-2026-12",
+    "type": "incident",
+    "name": "BabelTox: a poisoned tool description passes review because the reviewer reads a translation",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "moderate",
+    "date": "2026-12-23",
+    "reported": "2026-12-23",
+    "summary": "The preprint shows that a note aimed at the translator removed the hidden instruction from 29 of 30 translations, so a checker that reads the translation approves text the agent never sees in that form. Checking the original text as well recovered the lost detections. Payloads come from two seeds and the held-out set covers two languages; not peer reviewed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ARXIV-2612-39352-BABELTOX"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ARXIV-2612-39352-BABELTOX"
+    ]
+  },
+  {
+    "id": "INCIDENT-ARXIV-RESOURCE-CLOAKING-2026-12",
+    "type": "incident",
+    "name": "Resource cloaking: planted content trips a provider's safeguards so an AI code auditor ends without a finding",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "low",
+    "date": "2026-12-23",
+    "reported": "2026-12-23",
+    "summary": "The preprint reports that content placed in public code can trigger a model provider's own safety filter, so an auditing or repair agent stops without reporting the flaw. Tested on ten Python repair tasks with six models from two providers. Only the abstract was read, so no rate is quoted here; not peer reviewed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ARXIV-2612-39062-RESOURCE-CLOAKING"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ARXIV-2612-39062-RESOURCE-CLOAKING"
+    ]
+  },
+  {
+    "id": "INCIDENT-ARXIV-AKVAN-LLM-WORM-2026-12",
+    "type": "incident",
+    "name": "Akvan: laboratory prototype of an LLM worm that runs its model across infected IoT devices",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "low",
+    "date": "2026-12-15",
+    "reported": "2026-12-15",
+    "summary": "The preprint describes a laboratory worm with no central inference point: an open-weight model split over low-cost devices adapts the spreading steps. Mostly simulated devices, implementation details withheld by the authors, container escape did not succeed in their tests. A prototype, not something seen in attacks; not peer reviewed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ARXIV-2612-24445-AKVAN"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ARXIV-2612-24445-AKVAN"
+    ]
+  },
+  {
+    "id": "INCIDENT-ARXIV-ADSH-ATTACKER-HARNESS-2026-12",
+    "type": "incident",
+    "name": "ADSH: a decision harness lifts a weaker model's attack success against stronger agents",
+    "kind": "research-artifact",
+    "status": "research",
+    "evidence_status": "demonstrated",
+    "confidence": "low",
+    "date": "2026-12-24",
+    "reported": "2026-12-24",
+    "summary": "The preprint restricts each attack to a sequence of decisions drawn from fixed sets of adversarial tools. The abstract reports GPT-4o as attacker going from under 30% to over 95% success on AgentDojo and MCPTox. Benchmark result, abstract read only, not replicated or peer reviewed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ARXIV-2612-40277-ADSH"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ARXIV-2612-40277-ADSH"
+    ]
+  },
+  {
+    "id": "INCIDENT-SILENTPUSH-SEA-PAYMENTS-AOF-2026-12",
+    "type": "incident",
+    "name": "AI offensive frameworks on 72 open servers name 203 organisations, many in Southeast Asian payments",
+    "kind": "intrusion",
+    "status": "observed",
+    "evidence_status": "observed",
+    "confidence": "low",
+    "date": "2026-12",
+    "reported": "2026-12-23",
+    "regions": [
+      "SOUTHEAST-ASIA"
+    ],
+    "summary": "Measurement over several unrelated operators, not one campaign. Silent Push found 72 open servers with 27 framework labels (Hermes Agent 16; PentAGI, HexStrike AI and Cairn 6 each; ARTEX 5) that name 203 organisations, 64 of them in payments, lending, credit or banking. The count rests on file names, not on executed attacks, and some activity may be authorised testing. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SILENTPUSH-SEA-PAYMENTS-AOF-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SILENTPUSH-SEA-PAYMENTS-AOF-2026-12"
     ]
   }
 ]

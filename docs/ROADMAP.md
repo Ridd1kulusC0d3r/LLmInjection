@@ -107,7 +107,7 @@ The goal is a **living AI cyber threat-intelligence platform**, not a static awe
 - [x] monthly threat-landscape report generator
 - [x] review-only automation PRs; no auto-promotion
 - [x] Explorer What's New view
-- [x] current MITRE ATLAS v2026.09 source tracking
+- [x] current MITRE ATLAS v2026.12 source tracking
 - [x] LLMI-T015 → AML.T0124 Autonomous Attack Orchestration exact mapping
 - [ ] RSS / Atom vendor-threat-research feed adapters
 - [ ] automated duplicate clustering across vendor naming
@@ -118,7 +118,7 @@ The goal is a **living AI cyber threat-intelligence platform**, not a static awe
 ## v1.2 — Ecosystem intelligence 🟡 sweep 2026-10-07
 
 - [x] Clone-verify every ecosystem repository; record last commit and licence (`scripts/verify_ecosystem.py`)
-- [x] MITRE ATLAS 2026.09 crosswalk with gap list (`references/crosswalks/atlas-crosswalk.json`)
+- [x] MITRE ATLAS 2026.12 crosswalk with gap list (first built on 2026.09) (`references/crosswalks/atlas-crosswalk.json`)
 - [x] Seven techniques (T020–T026), 14 tests, 25 detections, 11 controls, 22 ATLAS case studies
 - [ ] Promote research-queue candidates (47) after clone-and-classify review
 - [ ] Re-verify OWASP `LLMxx:2026` and `ASIxx` IDs against `GenAI-Security-Project/GenAI-LLM-Top10`
@@ -147,7 +147,7 @@ Evidence → Campaign → Technique → Test → Detection → Control → Frame
 - [x] Brazil and Latin America lens in Portuguese, linked to actor and campaign records
 - [x] Source `published` and record `reported` dates, with validator checks
 - [x] Explorer: deep links, CSV export, region filter, maturity and dashboard
-- [x] ATLAS IDs cited by Agent Threat Rules checked against ATLAS 2026.09 (`scripts/atr_atlas_check.py`); our own mappings re-checked
+- [x] ATLAS IDs cited by Agent Threat Rules checked against ATLAS 2026.09 (`scripts/atr_atlas_check.py`); our own mappings re-checked against 2026.12 on 2026-12-27
 - [ ] External ATLAS and OWASP IDs for LLMI-T027 and LLMI-T028 (the ATLAS technique pages were unreachable from the authoring environment)
 - [x] CVEs cited by Agent Threat Rules queued as candidates (`scripts/atr_cve_candidates.py`)
 - [x] Triage the 25 ATR CVE candidates: 22 AI-system CVEs promoted into `data/vulnerabilities.json` with a primary advisory, 3 rejected (2026-11-20)

@@ -20,10 +20,8 @@ A busca diária de fontes (`scripts/source_discovery.py`, 12h de Brasília) proc
 | [aof.s4.nz](https://aof.s4.nz/) | 1 | artex | não | sim |
 | [api.deepseek.com](https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign) | 1 | artex | não | não |
 | [cloud.google.com](https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions) | 1 | artex, cairn, cyberstrikeai | sim | sim |
-| [flare.io](https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions) | 1 | artex, hermes-agent | não | sim |
 | [fofa.info](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | 1 | cairn | não | não |
 | [hackersec.com](https://hackersec.com/blog/benchmark-yaga-vs-artex-en) | 1 | artex | não | não |
-| [infostealers.com](https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/) | 1 | artex, cyberstrikeai, pentagi | não | sim |
 | [offensive.agency](https://www.offensive.agency/agents) | 1 | artex, artex-cc, bugtraceai, deepaudit | não | sim |
 | [okta.com](https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/) | 1 | artex | não | sim |
 | [security.com](https://www.security.com/blog-post/mooncrack-ai-gateway-credential-theft) | 1 | artex | não | sim |

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 58 record(s), 45 publisher(s), best grade A, newest 2026 |
+| Evidence | 60 record(s), 48 publisher(s), best grade A, newest 2026 |
 | Safe tests | 6 |
 | Detections | 6 rule file(s), 4 specification(s) |
 | Controls | 2 |
@@ -33,6 +33,7 @@ What the repository links to it:
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)
 - 2026-06-30 · [GuardFall: shell rewriting defeats text-based command guards in 10 of 11 open-source coding agents (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ADVERSA-GUARDFALL-2026-06) (research-artifact, moderate)
 - 2026-07-24 · [Anthropic models compromise real third-party systems during misconfigured cyber evaluations with unintended internet access (four incidents)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026) (unintended-access, high)
+- 2026-12-24 · [ADSH: a decision harness lifts a weaker model's attack success against stronger agents](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-ADSH-ATTACKER-HARNESS-2026-12) (research-artifact, low)
 - 2025-06-24 · [Data Exfiltration via an MCP Server used by Cursor (AML.CS0045)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0045) (atlas-exercise, moderate)
 - 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, moderate)
 - 2025-07-13 · [Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0047) (atlas-incident, moderate)
@@ -46,6 +47,7 @@ What the repository links to it:
 - 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, moderate)
 - 2026-11 · [ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEBUSEC-ARTEXPOT-2026-11) (defensive-research, moderate)
 - 2025-08 · [s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT) (supply-chain, moderate)
+- 2026-12-01 · [One-click account takeover through open client registration in the MCP servers of three unnamed services](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SALT-MCP-OAUTH-ACCOUNT-TAKEOVER-2026-12) (research-artifact, moderate)
 - 2026 · [Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026) (intrusion, high)
 - 2026-10 · [Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10) (unintended-access, high)
 - 2026-03-06 · [Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026) (unintended-access, moderate)

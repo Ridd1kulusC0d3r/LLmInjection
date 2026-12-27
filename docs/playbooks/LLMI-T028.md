@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 88 record(s), 39 publisher(s), best grade A, newest 2026 |
+| Evidence | 90 record(s), 39 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -95,6 +95,7 @@ What the repository links to it:
 - 2025 · [UNC795 Gemini use across the attack lifecycle](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC795-GEMINI-INTRUSION-TOOLING) (campaign, moderate)
 - 2026-11 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, moderate)
 - 2025-12 · [Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WATER-SACI-SORVEPOTEL-2025-12) (campaign, moderate)
+- 2026-11 · [Chinese-speaking operator runs Cairn against more than 50 organisations, mainly in Taiwan and Southeast Asia](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZSCALER-CAIRN-CHINESE-SPEAKING-2026) (campaign, moderate)
 - 2025 · [Carding store maintained with Claude Code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-AI-CARDING-STORE) (fraud, moderate)
 - 2026 · [CANFAIL and LONGSTREAM: LLM-generated decoy code in Russia-nexus malware against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CANFAIL-LONGSTREAM-LLM-DECOY-CODE) (malware, moderate)
 - 2026-02 · [EvilTokens AI-enabled email compromise service disrupted](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-EVILTOKENS-AI-BEC-SERVICE) (fraud, moderate)
@@ -108,6 +109,7 @@ What the repository links to it:
 - 2026-11 · [AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-CYBERSTRIKEAI-ISP-2026-12) (intrusion, moderate)
 - 2026-08 · [Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEURAL-OVERRIDE-RAT-2026) (malware, moderate)
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, high)
+- 2026-12-24 · [PaperCut warns of AI-generated multi-step attacks on NG and MF flaws that had no patch](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-GENERATED-ZERO-DAY-ATTACKS-2026-12) (exploitation, moderate)
 - 2026-08 · [AI-generated exploitation scripts against Siemens S7 PLCs](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SIEMENS-S7-AI-EXPLOIT-SCRIPTS) (exploit-development, moderate)
 - 2024 · [LLM-generated PowerShell and HTML delivery scripts in malware campaigns](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-LLM-GENERATED-LOADERS) (malware, moderate)
 - 2026 · [TuxBot v3 Evolution IoT botnet built with LLM assistance](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TUXBOT-V3-LLM-DEVELOPMENT) (malware, moderate)

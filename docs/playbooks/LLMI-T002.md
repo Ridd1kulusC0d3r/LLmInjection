@@ -7,13 +7,13 @@
 | Category | prompt-context |
 | Maturity | **observed in the wild** |
 | Priority | 0 of 16 (maturity weight times the layers still missing) |
-| Frameworks | [LLM01:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0051.001](https://atlas.mitre.org/techniques/AML.T0051.001) ATLAS (exact), [AML.T0051.002](https://atlas.mitre.org/techniques/AML.T0051.002) ATLAS (related), [AML.T0066](https://atlas.mitre.org/techniques/AML.T0066) ATLAS (related) |
+| Frameworks | [LLM01:2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) OWASP LLM Top 10 2026 (exact), [AML.T0051.001](https://atlas.mitre.org/techniques/AML.T0051.001) ATLAS (exact), [AML.T0157](https://atlas.mitre.org/techniques/AML.T0157) ATLAS (related), [AML.T0066](https://atlas.mitre.org/techniques/AML.T0066) ATLAS (related), [T1698](https://attack.mitre.org/techniques/T1698/) ATT&CK (exact) |
 
 ## Where it stands
 
 | Layer | Status |
 |---|---|
-| Evidence | 38 record(s), 35 publisher(s), best grade A, newest 2026 |
+| Evidence | 39 record(s), 36 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 4 specification(s) |
 | Controls | 8 |
@@ -29,6 +29,7 @@ What the repository links to it:
 
 - 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, moderate)
 - 2026-11-30 · [Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12) (unintended-access, high)
+- 2026-12-24 · [ADSH: a decision harness lifts a weaker model's attack success against stronger agents](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-ADSH-ATTACKER-HARNESS-2026-12) (research-artifact, low)
 - 2026-12 · [AgentTrickster: generated issue reports induce coding agents to write exploitable patches for 110 of 186 JavaScript vulnerabilities (research)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AGENTTRICKSTER-2026-12) (defensive-research, moderate)
 - 2025-06 · [VPI-Bench: instructions embedded in rendered web and app interfaces mislead computer-use and browser agents (research, ICLR 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-VPI-BENCH-VISUAL-INJECTION-2025-06) (defensive-research, moderate)
 - 2024-10-24 · [Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use (AML.CS0046)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0046) (atlas-exercise, moderate)

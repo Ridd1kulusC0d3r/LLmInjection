@@ -7,7 +7,7 @@
 | Category | model-theft |
 | Maturity | **observed in the wild** |
 | Priority | 6 of 16 (maturity weight times the layers still missing) |
-| Frameworks | [AML.T0024.002](https://atlas.mitre.org/techniques/AML.T0024.002) ATLAS (related), [AML.T0005](https://atlas.mitre.org/techniques/AML.T0005) ATLAS (related) |
+| Frameworks | [AML.T0005.001](https://atlas.mitre.org/techniques/AML.T0005.001) ATLAS (related), [AML.T0005](https://atlas.mitre.org/techniques/AML.T0005) ATLAS (related) |
 
 ## Where it stands
 
