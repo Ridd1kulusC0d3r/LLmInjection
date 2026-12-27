@@ -1,9 +1,10 @@
 name: Source radar (review only)
 
 # Widens the living-intelligence intake with vendor and lab blogs, news, arXiv, OpenAlex, NVD, Hacker News and new
-# GitHub repositories (data/radar-feeds.json). Reads every enabled source daily at 07:30 in Brasília (10:30 UTC), after the
-# 07:00 daily AI threat landscape, so the landscape works from the previous day's radar; the 12:00 source discovery
-# (source-discovery.yml) runs after it. Proposes the refreshed data/radar.json in a review PR. Nothing is promoted into
+# GitHub repositories (data/radar-feeds.json). Reads every enabled source daily, to be ready by 07:30 in Brasília (10:30 UTC).
+# GitHub starts scheduled runs late: with "37 3 * * *" the runs of 25 and 26 December 2026 began at 17:19 and 16:36 UTC,
+# six to seven hours after the time asked for. The cron below therefore asks for 03:37 UTC, away from the full hour. The source
+# discovery (source-discovery.yml) runs after it. Proposes the refreshed data/radar.json in a review PR. Nothing is promoted into
 # structured CTI automatically.
 
 on:

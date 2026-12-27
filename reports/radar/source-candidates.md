@@ -1,6 +1,6 @@
 # Fontes candidatas: agentes ofensivos
 
-Gerado por `scripts/source_discovery.py` em 2026-12-26 19:15 UTC; 25 sites conferidos.
+Gerado por `scripts/source_discovery.py` em 2026-12-27 12:46 UTC (sem rede: só o que o radar já trouxe).
 
 > Descoberta automática de fontes sobre agentes ofensivos. Uma fonte proposta não entra no radar sozinha: um analista lê, dá o grau (docs/SOURCE-GRADING.md) e liga o feed em data/radar-feeds.json numa mudança separada. Marque status rejected ou added para a fonte não voltar.
 
@@ -8,29 +8,24 @@ Gerado por `scripts/source_discovery.py` em 2026-12-26 19:15 UTC; 25 sites confe
 
 | Fonte | Feed | Itens | Mais novo | Frameworks | Por onde |
 |---|---|---|---|---|---|
-| [blog.thinkst.com](https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html) | https://blog.thinkst.com/feed | 10 | 2026-12-16 | artex | hacker-news |
-| [cyberscoop.com](https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/) | https://cyberscoop.com/feed/ | 10 | 2026-12-24 | artex | hacker-news |
 | [cybersixt.com](https://cybersixt.com/originals/vimms-lair-hacked-malware) | https://cybersixt.com/rss.xml | 54 | 2026-12-26 | pentestcode | manual-sweep |
-| [flare.io](https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions) | https://flare.io/feed | 10 | 2026-12-17 | artex, hermes-agent | radar-watch |
 | [forethreat.com](https://forethreat.com/news/censys-pentestcode-ai-agent-download-hijacks-dec-2026/) | https://forethreat.com/rss.xml | 30 | 2026-12-26 | pentestcode | manual-sweep |
 | [hermesradar.io](https://hermesradar.io/) | https://hermesradar.io/rss.xml | 60 | 2026-12-26 | hermes-agent | hacker-news |
 | [hol.org](https://hol.org/blog/ai-agent-pentestcode-download-malware) | https://hol.org/rss.xml | 50 | 2026-12-26 | pentestcode | manual-sweep |
 | [ibtimes.sg](https://www.ibtimes.sg/26-year-old-hacker-uses-claude-code-artex-breach-9-south-korean-banks-exposing-68000-peoples-98076) | https://ibtimes.sg/rss.xml | 25 | 2026-12-26 | artex | hacker-news |
-| [infostealers.com](https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/) | https://www.infostealers.com/feed/ | 10 | 2026-12-25 | artex, cyberstrikeai, pentagi | radar-watch |
 | [intel.threadlinqs.com](https://intel.threadlinqs.com/threat/TL-2026-8964) | https://intel.threadlinqs.com/feed.xml | 50 | 2026-12-26 | pentestcode | manual-sweep |
 | [offensive.agency](https://www.offensive.agency/agents) | https://offensive.agency/api/v1/feeds/new.atom | 500 | 2026-12-26 | artex, artex-cc, bugtraceai, deepaudit | radar-watch |
-| [openattacks.ai](https://openattacks.ai/attacks/csirt-italia-ai-agent-compromise-campaigns-2026-11/) | https://openattacks.ai/rss.xml | 390 | 2026-12-22 | artex, cyberstrikeai, pentagi | manual-sweep |
 | [redtigersecurity.com](https://www.redtigersecurity.com/advisory/italy-switzerland-ai-agent-attacks) | https://redtigersecurity.com/feed/ | 100 | 2026-12-25 | artex, cyberstrikeai, pentagi | manual-sweep |
-| [safedep.io](https://safedep.io/blog/artex-in-the-wild) | https://safedep.io/rss.xml | 186 | 2026-12-24 | artex | hacker-news |
 | [sdarchitect.blog](https://sdarchitect.blog/2026/12/18/your-tech-debt-just-got-sold-by-artex-to-a-collections-agency/) | https://sdarchitect.blog/feed/ | 10 | 2026-12-24 | artex | hacker-news |
 | [strix.ai](https://www.strix.ai/blog/pymilvus-pypi-supply-chain-attack) | https://strix.ai/feed.xml | 25 | 2026-12-23 | strix | hacker-news |
 | [wired.com](https://www.wired.com/story/artex-ai-hacking-tools/) | https://www.wired.com/feed/rss | 50 | 2026-12-25 | artex | hacker-news |
-| [wpnews.pro](https://wpnews.pro/news/eclypsium-report-15-of-22-flaws-cisa-flagged-dec-16-were-earlier-tied-to-ai) | https://wpnews.pro/feed/rss | 20 | 2026-12-25 | artex, cyberstrikeai, pentagi | manual-sweep |
 
 ## Sem feed ou ainda não conferidas
 
 | Fonte | Status | Frameworks | Menções | Exemplo |
 |---|---|---|---|---|
+| aof.s4.nz | `pending` | artex | 1 | [AOF User-Agent Tracker: searchable list of user-agent strings from age](https://aof.s4.nz/) |
+| cloud.google.com | `pending` | artex, cairn, cyberstrikeai | 1 | [Google Cloud / Mandiant on retail: ARTEX intrusions went from one comp](https://cloud.google.com/transform/defending-retail-operations-against-machine-speed-agentic-intrusions) |
 | security.com | `pending` | artex | 1 | [Symantec 'Mooncrack': 267 requests against a LiteLLM gateway and MCP h](https://www.security.com/blog-post/mooncrack-ai-gateway-credential-theft) |
 | unresolved.io | `pending` | artex | 1 | [Orlando Health is fighting Artex, the AI break-in tool the FBI warned ](https://unresolved.io/stories/artex-ai-hacking-tool-orlando-health/) |
 | dragos.com | `no-feed` |  | 2 | [AI-assisted ICS attack on a water utility (Dragos)](https://www.dragos.com/blog/ai-assisted-ics-attack-water-utility) |
@@ -45,7 +40,6 @@ Gerado por `scripts/source_discovery.py` em 2026-12-26 19:15 UTC; 25 sites confe
 | tactwell.amplify.app | `no-feed` | openclaw | 1 | [Show HN: Tactwell – Home Assistant that asks before it acts (the anti-](https://tactwell.amplify.app/) |
 | xcai.pro | `unreachable` | artex | 2 | [Inside a Global AI-Assisted Hacking Campaign](https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign) |
 | api.deepseek.com | `unreachable` | artex | 1 | [Inside a Global AI-Assisted Hacking Campaign](https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign) |
-| nytimes.com | `unreachable` | artex | 1 | [Cyberattacks on government agencies&businesses globally linked to AIto](https://www.nytimes.com/article/ai-cyberattacks-hackers-artex.html) |
 | wsj.com | `robots-disallowed` | artex | 3 | [Artex Became the Open-Source Weapon for Global Hackers](https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc) |
 | altchan.org | `robots-disallowed` | artex | 1 | [ARTEX is not a new class of attack](https://altchan.org/hh/67) |
 
@@ -61,4 +55,11 @@ Gerado por `scripts/source_discovery.py` em 2026-12-26 19:15 UTC; 25 sites confe
 
 ## Já decididas
 
+- blog.thinkst.com: `added`
+- cyberscoop.com: `added`
 - eclypsium.com: `added`
+- flare.io: `added`
+- infostealers.com: `added`
+- openattacks.ai: `added`
+- safedep.io: `added`
+- wpnews.pro: `rejected`

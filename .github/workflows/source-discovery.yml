@@ -1,6 +1,7 @@
 name: Source discovery (review only)
 
-# Daily at 12:00 in Brasília (15:00 UTC), after the 07:30 source radar. Looks for new sources that write about the
+# Daily, to be ready by 12:00 in Brasília (15:00 UTC), after the source radar. With "7 9 * * *" the runs of 24 to 26
+# December 2026 began between 19:15 and 20:26 UTC, so the cron below asks for 09:07 UTC. Looks for new sources that write about the
 # agentic offensive frameworks with a dossier in data/tool-dossiers (scripts/offensive_watch.py): hosts the radar
 # saw citing them, Hacker News stories, and new GitHub repositories on agentic pentest topics. For each host it
 # honours robots.txt and looks for an RSS or Atom feed. It only proposes: data/radar-feeds.json is never edited here;
