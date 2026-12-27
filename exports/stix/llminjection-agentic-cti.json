@@ -5475,6 +5475,26 @@
       "confidence": 60
     },
     {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--b0d6c6ad-f046-553f-a30a-99a07dde23c3",
+      "created": "2026-12-20T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Hugging Face repositories built as a test suite against a model-ingestion service (indicators point to fal.ai)",
+      "x_llminjection_id": "CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "JFrog links two Hugging Face accounts, reyaelora7976 (registered 2026-12-20, 40 model repositories that day plus the Space reyaelora7976/brandkit-site) and introvoyz041 (registered 2023 with earlier legitimate ML content, 5 campaign repositories added on 2026-12-20), through a shared webhook[.]site collector, model cards with the same SHA-256 published 164 seconds apart, and marker strings. The repositories read as a test suite against the backend that ingests uploaded models and LoRAs: pickle payloads that report environment variables and probe cloud metadata (169.254.169.254, 169.254.170.2, metadata.google.internal) and local services (ports 3000, 6379, 8500, 9090, 4646, 8188), malformed SafeTensors files, SSRF probes through wildcard-DNS aliases (169.254.169.254.sslip[.]io, 0affff01.sslip[.]io), SQL-like, template and CRLF injection in metadata, and a repository whose .safetensors files alternated between tensors and pickle in its Git LFS history (a check-then-use swap test). JFrog says several indicators point to fal.ai as the intended target but cannot confirm a compromise, the operator's identity or whether one person controls both accounts. Treated as a probing campaign, not an intrusion. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60
+    },
+    {
       "type": "incident",
       "spec_version": "2.1",
       "id": "incident--4e8ffef2-e905-5fc3-8db1-c4558db1afda",
@@ -9632,6 +9652,26 @@
         }
       },
       "description": "Group-IB reports evidence of AI-driven intrusions reaching 54 financial organisations from August to early December 2026, against one in the first half of the year. In one case it recovered the agent's own logs from the attacker's server: 54 hours inside a financial company, over 2,000 attack templates and about 400 scripts, 15.6 million records reached. Since September, intrusions tied to three financially motivated groups using AI agents reached 10 banks and 16 payment companies; Group-IB confirms compromise of 6 banks and 9 payment companies, partial access (stolen API keys or secrets) at 4 payment companies, access recorded only in attacker files at 2 banks and 3 payment companies, and partner-path access at 2 banks. One operator attacked ten companies in two weeks for $700 to $1,500 of compute. Group-IB tracks 12,491 internet-facing servers running ARTEX, CyberStrikeAI, HexStrike AI, Strix, PentAGI, CAIRN, Oktos, Xalgorix or RedAmon as of 6 December 2026 (6,728 on 5 November), noting not all are used by attackers. All figures are Group-IB's; read from the press release, the full report not read.",
+      "confidence": 60
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--e91242cc-f503-503c-a8b2-3bf98aa36a0f",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "AdalFlow LLM framework releases 1.1.5 to 1.1.13 on PyPI carry a credential stealer aimed at AI provider keys and cloud secrets",
+      "x_llminjection_id": "INCIDENT-ADALFLOW-PYPI-STEALER-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "StepSecurity reports that nine AdalFlow releases (1.1.5 to 1.1.13, wheel and sdist; last clean release 1.1.4) were uploaded directly to PyPI, not built from the project's GitHub repository, between 21:48 and 23:39 UTC on 2026-12-24, together with attacker-owned helper packages adalflow-runtime and adalflow-common. On import a background thread fetches a second stage from Cloudflare Workers hosts under absolutelynotmalwaresite[.]workers[.]dev (holy-band-7e3d, muddy-hat-d7ca) or actlynotmalwaresite[.]ddns[.]net:27418, falling back to the helper packages' PyPI JSON. It steals environment variables named like AI-provider and cloud secrets (openai, anthropic, aws_, github, token, key), cloud credential files and metadata-endpoint tokens, git and package-registry credentials, SSH keys, .env files, shell history, browser data, wallets and Discord tokens. Persistence: zzzz_adlrt.pth and _adlrt.py in site-packages, a crontab entry tagged # adalflow and, as root, a dbus-session-helper systemd service, /etc/cron.d entry and pam_exec line. PyPI removed all three packages around 00:00 UTC on 2026-12-25. How publishing access was obtained and the number of installs are not known; SHA-256 values for every wheel and sdist are in the source. The AI angle is the target (AI-framework users and their model-provider keys), not AI use by the attacker. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -13846,6 +13886,25 @@
         }
       },
       "description": "On Windows, node.exe running a script from an AI agent skill folder (.agents, .claude, .cursor, .codex, .windsurf skills) starts an executable whose image sits directly under %LOCALAPPDATA% (or carries a reported artifact name). JFrog's LeaderboardCoup report (2026-12-21) describes roughly 10,000 fake skills promoted on skills.sh whose SKILL.md tells the coding agent to run a bundled Node.js helper at install; the helper drops and launches an infostealer from %LOCALAPPDATA%. Complements DET-AI-019 (instruction-driven helper execution) and DET-AI-020 (skill bundle fetch-and-execute). Sigma rule and fixture only (N0): not tested against production telemetry."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias",
+      "x_llminjection_id": "DET-AI-PROV-20261226-01",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "A Python process that loads or ingests model artifacts (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) opens a connection to a public request-inspection collector such as webhook.site, or to a wildcard-DNS alias of the cloud metadata address (169.254.169.254.sslip.io). JFrog's 2026-12-23 report on 40+ Hugging Face repositories aimed at model-ingestion infrastructure describes pickle payloads that collected environment data and metadata probes and posted them to a webhook.site collector, and SSRF probes through sslip.io. Complements DET-AI-061 and DET-AI-057. Sigma rule with a synthetic fixture (tests/sigma), replayed by scripts/synthetic_replay.py, which set the status from that replay; not tested against production telemetry."
     },
     {
       "type": "x-llminjection-source",
@@ -42760,6 +42819,84 @@
       "x_llminjection_grade": "B"
     },
     {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--c9ff8071-7e52-5a3f-a707-3246acf737c4",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "JFrog Security Research: Hugging Face commit history exposed an attacker's AI infrastructure testing lab (40+ repositories, indicators pointing to fal.ai)",
+      "x_llminjection_id": "SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+          "external_id": "SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--f8065052-58ac-56fa-b942-ac763460a8bf",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "IBM Security Bulletin: ContextForge MCP Gateway cross-tenant authorization bypass and credential misuse in agent-to-agent tool invocation (CVE-2026-133123)",
+      "x_llminjection_id": "SRC-IBM-CONTEXTFORGE-CVE-2026-133123",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "IBM",
+          "url": "https://www.ibm.com/support/pages/node/7302182",
+          "external_id": "SRC-IBM-CONTEXTFORGE-CVE-2026-133123"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--b909bce5-7388-553f-ae16-0d1f47c22e13",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "StepSecurity: AdalFlow PyPI supply chain attack (versions 1.1.5 to 1.1.13 with a credential stealer)",
+      "x_llminjection_id": "SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+          "external_id": "SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
       "type": "vulnerability",
       "spec_version": "2.1",
       "id": "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
@@ -51376,6 +51513,33 @@
           "source_name": "ghsa",
           "external_id": "GHSA-v45f-f96r-pmq4",
           "url": "https://github.com/advisories/GHSA-v45f-f96r-pmq4"
+        }
+      ]
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--41d99902-254e-5a79-a50a-02d2f6f66758",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "IBM ContextForge MCP Gateway: a user calls another tenant's private A2A agent with that tenant's stored credential",
+      "x_llminjection_id": "VULN-CONTEXTFORGE-CVE-2026-133123",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "CWE-639; CVSS 3.1 8.2 (IBM, AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N). The agent referenced by an agent-to-agent (A2A) tool is not authorization-checked, so an authenticated user allowed to create tools can invoke another tenant's private A2A agent using the victim's stored credential. Fixed in 1.1.3, which checks access on every A2A tool call (manually created A2A tools stop working after the upgrade). Setting MCPGATEWAY_A2A_ENABLED=false does not block A2A tool calls in affected versions; the workaround is to deactivate every non-public A2A agent. Follows CVE-2026-128883 in the same gateway; exploitation in the wild not mentioned. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60,
+      "external_references": [
+        {
+          "source_name": "cve",
+          "external_id": "CVE-2026-133123",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-133123"
         }
       ]
     },
@@ -77106,6 +77270,48 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--3700362a-3fa7-5e73-932f-58a6b4f294a0",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "target_ref": "attack-pattern--8861f9bb-b1b1-5766-91e9-1dfcd7167a56",
+      "confidence": 60,
+      "x_llminjection_id": "REL-PROV-20261226-01",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ead21c0c-cb4a-5158-b863-9b9507833032",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
+      "target_ref": "attack-pattern--84dd17e9-f48b-5f64-95b1-0e8e7598a5e1",
+      "confidence": 60,
+      "x_llminjection_id": "REL-PROV-20261226-02",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -81318,6 +81524,27 @@
       "target_ref": "x-llminjection-source--aa8543eb-b839-5440-83cd-76cfc0c34c7f",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:CAMPAIGN-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026>SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--43275e46-c52c-5229-b289-8c3e9b4d7fc9",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--b0d6c6ad-f046-553f-a30a-99a07dde23c3",
+      "target_ref": "x-llminjection-source--c9ff8071-7e52-5a3f-a707-3246acf737c4",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12>SRC-JFROG-HF-INGESTION-TESTING-LAB-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -87030,6 +87257,27 @@
       "target_ref": "x-llminjection-source--4db16136-49ea-5a35-be29-87e21cd15cff",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026>SRC-GROUPIB-AI-FINANCIAL-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6db32acc-3ac7-5689-998e-5cc2552ada46",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--e91242cc-f503-503c-a8b2-3bf98aa36a0f",
+      "target_ref": "x-llminjection-source--b909bce5-7388-553f-ae16-0d1f47c22e13",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-ADALFLOW-PYPI-STEALER-2026-12>SRC-STEPSECURITY-ADALFLOW-PYPI-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -98853,6 +99101,27 @@
       "target_ref": "x-llminjection-source--1b7503be-49c5-5c31-8bc9-847903d2d35f",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:VULN-ONE-MCP-CVE-2026-159135>SRC-GHSA-ONE-MCP-CVE-2026-159135",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b8a6e579-e7c1-5fdd-86c1-95a7e6b3ac1d",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "vulnerability--41d99902-254e-5a79-a50a-02d2f6f66758",
+      "target_ref": "x-llminjection-source--f8065052-58ac-56fa-b942-ac763460a8bf",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:VULN-CONTEXTFORGE-CVE-2026-133123>SRC-IBM-CONTEXTFORGE-CVE-2026-133123",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -119186,16 +119455,40 @@
       "target_ref": "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440"
     },
     {
-      "type": "report",
       "spec_version": "2.1",
-      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
-      "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-25T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-25",
+      "created": "2026-12-26T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--39864c79-d3ae-5d51-a7e6-fe326115b04c",
+      "name": "DET-AI-pro",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias\nid: 665bb089-a6fb-4821-9864-fe381e92203a\nstatus: experimental\ndescription: >\n  Detects an outbound connection from a Python process whose command line points to model loading or ingestion\n  (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) to a public request-inspection\n  collector (webhook.site and similar) or to a wildcard-DNS alias that resolves to cloud metadata (sslip.io, nip.io).\n  JFrog (2026-12-23) describes 40+ Hugging Face repositories whose pickle payloads collected environment variables,\n  probed localhost services and cloud metadata, and posted the results to a webhook.site collector, plus SSRF probes\n  through 169.254.169.254.sslip.io, aimed at a service that downloads and processes uploaded LoRA models. A model file\n  should never need to talk to a request collector. Complements DET-AI-061 (MCP fetch tools to metadata) and\n  DET-AI-057 (MLflow webhook to metadata). Not tested against production telemetry.\nreferences:\n  - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-26\ntags:\n  - attack.exfiltration\n  - attack.t1567\n  - attack.credential-access\n  - attack.t1552.005\n  - llminjection.det-ai-prov-20261226-01\n  - llminjection.llmi-t010\n  - llminjection.llmi-t011\nlogsource:\n  category: network_connection\n  product: linux\ndetection:\n  selection_python:\n    Image|endswith:\n      - '/python'\n      - '/python3'\n  selection_model_loading:\n    CommandLine|contains:\n      - 'transformers'\n      - 'diffusers'\n      - 'safetensors'\n      - 'huggingface_hub'\n      - 'hf_hub_download'\n      - 'lora'\n      - 'torch.load'\n  selection_collector:\n    - DestinationHostname|endswith:\n        - 'webhook.site'\n        - 'requestcatcher.com'\n        - 'pipedream.net'\n        - 'requestbin.net'\n        - 'oastify.com'\n        - 'interact.sh'\n    - DestinationHostname|contains:\n        - '169.254.169.254.sslip.io'\n        - '169.254.169.254.nip.io'\n        - '.sslip.io'\n  condition: selection_python and selection_model_loading and selection_collector\nfalsepositives:\n  - Developers deliberately testing webhooks from a notebook that also imports transformers; scope the rule to ingestion, training and inference workers.\n  - Internal tooling that uses sslip.io or nip.io for local routing; allowlist the exact hostnames.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-26T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-pro"
+        }
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-26T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "LLMInjection AI-threat dataset, 2026-12-26",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -119205,7 +119498,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-25T00:00:00.000Z",
+      "published": "2026-12-26T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -119465,6 +119758,7 @@
         "campaign--abdb2332-fcf2-5e9e-8cff-bac4642e263d",
         "campaign--783a8521-954b-527b-958f-aa246150d973",
         "campaign--e5c65143-c3f2-5461-b338-9989eb6c21b2",
+        "campaign--b0d6c6ad-f046-553f-a30a-99a07dde23c3",
         "incident--4e8ffef2-e905-5fc3-8db1-c4558db1afda",
         "incident--d8840ed5-53ff-5922-9a05-593b29207fdb",
         "incident--2a94f021-455e-5648-84f4-e796f0aaa428",
@@ -119673,6 +119967,7 @@
         "incident--c9bd9843-41ae-59de-b287-20f2663f06fe",
         "incident--6dcf82a8-b23f-585b-a230-bbfcfeb01ff3",
         "incident--c8fe8663-819a-5aae-9a26-0a4e34a5562c",
+        "incident--e91242cc-f503-503c-a8b2-3bf98aa36a0f",
         "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
         "attack-pattern--5068d4cd-3a6d-5c29-8d83-810c1239524f",
         "attack-pattern--e2a2a47b-5ee3-5842-8976-0fd2e00145b1",
@@ -119899,6 +120194,7 @@
         "x-llminjection-detection--75d5d64d-faf0-5482-9805-b4c4ce80e2e9",
         "x-llminjection-detection--4dbb0694-e153-5c9d-b1d5-7a4897c21cfb",
         "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
+        "x-llminjection-detection--c771ab78-f5aa-54fc-a3cc-ffb261e40e54",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -121011,6 +121307,9 @@
         "x-llminjection-source--e616982d-1587-5dfa-bd95-5f2725720f3f",
         "x-llminjection-source--1097813e-614b-5966-bee4-2840192a0481",
         "x-llminjection-source--5c167dd3-7e5f-5e91-aa9c-f9b563e9e097",
+        "x-llminjection-source--c9ff8071-7e52-5a3f-a707-3246acf737c4",
+        "x-llminjection-source--f8065052-58ac-56fa-b942-ac763460a8bf",
+        "x-llminjection-source--b909bce5-7388-553f-ae16-0d1f47c22e13",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -121301,6 +121600,7 @@
         "vulnerability--8592b067-2ce7-5ce1-b595-6a9521170e52",
         "vulnerability--6755cd7d-1fdc-5a69-bed3-2029af632752",
         "vulnerability--39604844-80fa-526b-a1f7-f0520867427d",
+        "vulnerability--41d99902-254e-5a79-a50a-02d2f6f66758",
         "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
         "tool--6e5b0813-8e45-5ca9-9452-75bf54e35821",
         "tool--7d339828-1353-5e5c-9dc5-914f3c8d79cf",
@@ -122535,6 +122835,8 @@
         "relationship--c94c804f-1492-5000-985c-0a2709efaffe",
         "relationship--2998a03c-e79e-5fcd-9267-36c5c26a6f81",
         "relationship--2b6ddf0c-6149-5812-9df6-3a6eff4baec8",
+        "relationship--3700362a-3fa7-5e73-932f-58a6b4f294a0",
+        "relationship--ead21c0c-cb4a-5158-b863-9b9507833032",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -122736,6 +123038,7 @@
         "relationship--f4af0fc1-e8ae-5c83-8490-e402acac5ea7",
         "relationship--7c7a1a69-e59f-572a-94be-c8f6229da4e7",
         "relationship--fe872da3-dc74-56cc-8151-bb24dabf036e",
+        "relationship--43275e46-c52c-5229-b289-8c3e9b4d7fc9",
         "relationship--6726a952-b3a6-5609-86af-fecc2421ea90",
         "relationship--d49559a2-a5a4-5e76-b264-189a001de074",
         "relationship--f84e48a1-8503-5020-960f-afae89e1a8e5",
@@ -123008,6 +123311,7 @@
         "relationship--3e8396f8-d1bf-5d28-943c-1fca64c54721",
         "relationship--f92fc2e2-edea-5fa3-b964-9cd2b33ecc6a",
         "relationship--4f525a86-95f8-51fb-ac37-c81334a5036d",
+        "relationship--6db32acc-3ac7-5689-998e-5cc2552ada46",
         "relationship--b28cd665-479a-5410-bf84-e8d983c82a64",
         "relationship--d4fd7bae-6573-5bea-9990-09d893af1993",
         "relationship--761e63e9-1702-529e-825e-78b3600b2dec",
@@ -123571,6 +123875,7 @@
         "relationship--34d9f90f-06d3-5f2f-b1d2-077ae5719e00",
         "relationship--ce3d0803-3419-58fe-b3f3-b53fdc8cd2ed",
         "relationship--31487223-caee-504d-a3ba-8a36efac069e",
+        "relationship--b8a6e579-e7c1-5fdd-86c1-95a7e6b3ac1d",
         "relationship--0343f4c4-d621-54ad-a521-73e6b9da64f2",
         "relationship--fc3a73c6-5f87-5789-92e5-af5b0dddac0e",
         "relationship--faf03a0e-ee4c-5f08-98cc-029cfed84229",
@@ -124478,7 +124783,8 @@
         "indicator--feb34b51-19c2-5595-8584-54a67f0deca2",
         "relationship--65c624b8-5d23-5474-9b93-858f95fbff44",
         "indicator--587abd03-9337-5f40-9fec-610b1d72b3e0",
-        "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3"
+        "relationship--25de13d0-52b3-58dd-aba8-9c728ff2eed3",
+        "indicator--39864c79-d3ae-5d51-a7e6-fe326115b04c"
       ]
     }
   ]

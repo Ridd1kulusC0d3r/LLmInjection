@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-24",
     "tlp": "CLEAR",
     "generated_by": "scripts/build_victimology.py",
     "method_pt": "Vítimas por setor e região a partir de data/campaigns.json, data/incidents.json e dos vértices de vítima de data/diamond-model.json. Regiões no vocabulário de scripts/regions.py. Campanhas e incidentes não têm campo de setor: o setor só aparece quando um diamante o lista. Registro com vários setores e várias regiões não é cruzado (pairing marginal), porque a fonte não diz qual setor está em qual região. Setor ou região ausente é \"não informado\"; nada é deduzido do resumo.",
@@ -47,10 +47,10 @@
       "VE"
     ],
     "counts": {
-      "entries": 377,
+      "entries": 379,
       "with_sector_and_region": 5,
-      "sector_not_stated": 371,
-      "region_not_stated": 264,
+      "sector_not_stated": 373,
+      "region_not_stated": 265,
       "latam": 35,
       "brazil": 21
     }
@@ -512,12 +512,13 @@
     {
       "sector": "não informado",
       "region": "GLOBAL",
-      "count": 32,
+      "count": 33,
       "records": [
         "CAMPAIGN-VAPOR-PANDA-ARTEX",
         "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
         "CAMPAIGN-IRAN-EXPLOSIVE-MEDIA-AI-VIDEOS-2026",
         "CAMPAIGN-PRC-CYBER-SPECIAL-OPERATIONS-2025-2026",
+        "CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12",
         "INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026",
         "INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10",
         "INCIDENT-AWS-MADPOT-MCP-AGENT-2026",
@@ -869,7 +870,7 @@
     {
       "sector": "não informado",
       "region": "não informado",
-      "count": 263,
+      "count": 264,
       "records": [
         "CAMPAIGN-GTG1002-AI-ESPIONAGE",
         "CAMPAIGN-APT28-PROMPTSTEAL",
@@ -1133,7 +1134,8 @@
         "INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03",
         "INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10",
         "INCIDENT-METR-ANTHROPIC-CONTROL-ASSESSMENT-2026",
-        "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026"
+        "INCIDENT-COMMENT-AND-CONTROL-AGENT-CI-SECRETS-2026",
+        "INCIDENT-ADALFLOW-PYPI-STEALER-2026-12"
       ]
     },
     {
@@ -4919,6 +4921,28 @@
         {
           "sector": "não informado",
           "region": "EUROPE"
+        }
+      ]
+    },
+    {
+      "id": "CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12",
+      "record": "CAMPAIGN-JFROG-HF-MODEL-INGESTION-LAB-2026-12",
+      "kind": "campaign",
+      "name": "Hugging Face repositories built as a test suite against a model-ingestion service (indicators point to fal.ai)",
+      "date": "2026-12-20",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "GLOBAL"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "GLOBAL"
         }
       ]
     },
@@ -9287,6 +9311,26 @@
         {
           "sector": "não informado",
           "region": "GLOBAL"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-ADALFLOW-PYPI-STEALER-2026-12",
+      "record": "INCIDENT-ADALFLOW-PYPI-STEALER-2026-12",
+      "kind": "incident",
+      "name": "AdalFlow LLM framework releases 1.1.5 to 1.1.13 on PyPI carry a credential stealer aimed at AI provider keys and cloud secrets",
+      "date": "2026-12-24",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "não informado"
         }
       ]
     },

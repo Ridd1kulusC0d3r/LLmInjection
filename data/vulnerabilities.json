@@ -7859,5 +7859,30 @@
     "source_ids": [
       "SRC-GHSA-ONE-MCP-CVE-2026-159135"
     ]
+  },
+  {
+    "id": "VULN-CONTEXTFORGE-CVE-2026-133123",
+    "type": "vulnerability",
+    "name": "IBM ContextForge MCP Gateway: a user calls another tenant's private A2A agent with that tenant's stored credential",
+    "kind": "authorization-bypass",
+    "package": "IBM ContextForge MCP Gateway (IBM/mcp-context-forge)",
+    "ecosystem": "other",
+    "identifiers": [
+      "CVE-2026-133123"
+    ],
+    "severity": "high",
+    "affected": [
+      ">= 1.0.0, <= 1.1.2"
+    ],
+    "patched": [
+      "1.1.3"
+    ],
+    "published": "2026-12-22",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-639; CVSS 3.1 8.2 (IBM, AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N). The agent referenced by an agent-to-agent (A2A) tool is not authorization-checked, so an authenticated user allowed to create tools can invoke another tenant's private A2A agent using the victim's stored credential. Fixed in 1.1.3, which checks access on every A2A tool call (manually created A2A tools stop working after the upgrade). Setting MCPGATEWAY_A2A_ENABLED=false does not block A2A tool calls in affected versions; the workaround is to deactivate every non-public A2A agent. Follows CVE-2026-128883 in the same gateway; exploitation in the wild not mentioned. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-IBM-CONTEXTFORGE-CVE-2026-133123"
+    ]
   }
 ]

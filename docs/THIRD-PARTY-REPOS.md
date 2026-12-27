@@ -33,36 +33,36 @@ Order: dossier threat tier (A, B, C), then exposed hosts. **Malicious use** come
 
 | Tool | Repository | Licence | Activity | Tier | Malicious use | Exposed hosts | Record |
 |---|---|---|---|---|---|--:|---|
-| ARTEX | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | AGPL-3.0, com termos ad… | 2026-12-14 | A | confirmed | 5,231 | `TOOL-ARTEX` · dossier `artex` |
-| CyberStrikeAI | [AIPentest/CyberStrikeAI](https://github.com/AIPentest/CyberStrikeAI) | Apache-2.0 | 2026-11-19 (tag v1.8.1; forks ativos de… | A | confirmed | 910 | `TOOL-CYBERSTRIKEAI` · dossier `cyberstrikeai` |
-| HexStrike AI | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) | MIT | – | A | confirmed | 537 | `TOOL-HEXSTRIKE-AI` · dossier `hexstrike` |
-| Hermes Agent | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT | 2026-12-10 (GHSA-8hwc-9vw4-p6q9, correç… | A | confirmed | 204 | `TOOL-HERMES-AGENT` · dossier `hermes-agent` |
-| PentAGI | [vxcontrol/pentagi](https://github.com/vxcontrol/pentagi) | MIT | 2026-12-08 | A | confirmed | 177 | `TOOL-PENTAGI` · dossier `pentagi` |
-| Cairn | [oritera/Cairn](https://github.com/oritera/Cairn) | AGPL-3.0 (licença comer… | 2026-12-21 (main acessível, versão 0.2.… | A | confirmed | 55 | `TOOL-CAIRN` · dossier `cairn` |
-| Strix | [usestrix/strix](https://github.com/usestrix/strix) | Apache-2.0 | 2026-12-21 | A | confirmed | 13 | `TOOL-STRIX` · dossier `strix` |
+| ARTEX | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | AGPL-3.0, com termos ad… | 2026-12-14 | A | confirmed | 5,592 | `TOOL-ARTEX` · dossier `artex` |
+| CyberStrikeAI | [AIPentest/CyberStrikeAI](https://github.com/AIPentest/CyberStrikeAI) | Apache-2.0 | 2026-11-19 (tag v1.8.1; forks ativos de… | A | confirmed | 998 | `TOOL-CYBERSTRIKEAI` · dossier `cyberstrikeai` |
+| HexStrike AI | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) | MIT | – | A | confirmed | 562 | `TOOL-HEXSTRIKE-AI` · dossier `hexstrike` |
+| Hermes Agent | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT | 2026-12-10 (GHSA-8hwc-9vw4-p6q9, correç… | A | confirmed | 205 | `TOOL-HERMES-AGENT` · dossier `hermes-agent` |
+| PentAGI | [vxcontrol/pentagi](https://github.com/vxcontrol/pentagi) | MIT | 2026-12-08 | A | confirmed | 174 | `TOOL-PENTAGI` · dossier `pentagi` |
+| Cairn | [oritera/Cairn](https://github.com/oritera/Cairn) | AGPL-3.0 (licença comer… | 2026-12-21 (main acessível, versão 0.2.… | A | confirmed | 54 | `TOOL-CAIRN` · dossier `cairn` |
+| Strix | [usestrix/strix](https://github.com/usestrix/strix) | Apache-2.0 | 2026-12-21 | A | confirmed | 14 | `TOOL-STRIX` · dossier `strix` |
 | Agent Zero | [agent0ai/agent-zero](https://github.com/agent0ai/agent-zero) | MIT | 2026-11-05 | A | single source | – | `TOOL-AGENT-ZERO` · dossier `agent-zero` |
 | AntiFox | [AntiFox-AI/antifox](https://github.com/AntiFox-AI/antifox) | AGPL-3.0 | – | A | confirmed | – | `TOOL-ANTIFOX` · dossier `antifox` |
 | HalberdStrike | [kuaiyelink/HalberdStrike](https://github.com/kuaiyelink/HalberdStrike) | GPL-3.0 | – | A | confirmed | – | `TOOL-HALBERDSTRIKE` · dossier `halberdstrike` |
 | OpenClaw | [openclaw/openclaw](https://github.com/openclaw/openclaw) | MIT | 2026-12-17 | A | confirmed | – | `TOOL-OPENCLAW` · dossier `openclaw` |
-| Viper | [FunnyWolf/Viper](https://github.com/FunnyWolf/Viper) | proprietária (edições C… | 2026-04-01 (tag latest no Docker Hub) | B | not found | 295 | `TOOL-VIPER` · dossier `viper` |
+| Viper | [FunnyWolf/Viper](https://github.com/FunnyWolf/Viper) | proprietária (edições C… | 2026-04-01 (tag latest no Docker Hub) | B | not found | 294 | `TOOL-VIPER` · dossier `viper` |
 | AutoCVE | [larlarua/AutoCVE](https://github.com/larlarua/AutoCVE) | AGPL-3.0 | – | B | not found | 101 | `TOOL-AUTOCVE` · dossier `autocve` |
-| RedAmon | [samugit83/redamon](https://github.com/samugit83/redamon) | MIT | 2026-12-18 | B | single source | 64 | `TOOL-REDAMON` · dossier `redamon` |
-| DeepAudit | [lintsinghua/DeepAudit](https://github.com/lintsinghua/DeepAudit) | AGPL-3.0 (DeepAudit 3.x… | versão 3.8.5 no README da ramificação v… | B | not found | 46 | `TOOL-DEEPAUDIT` · dossier `deepaudit` |
+| RedAmon | [samugit83/redamon](https://github.com/samugit83/redamon) | MIT | 2026-12-18 | B | single source | 74 | `TOOL-REDAMON` · dossier `redamon` |
+| DeepAudit | [lintsinghua/DeepAudit](https://github.com/lintsinghua/DeepAudit) | AGPL-3.0 (DeepAudit 3.x… | versão 3.8.5 no README da ramificação v… | B | not found | 44 | `TOOL-DEEPAUDIT` · dossier `deepaudit` |
 | VulnClaw | [Netw0rkNoob/VulnClaw](https://github.com/Netw0rkNoob/VulnClaw) | MIT | 2026-10-06 | B | not found | 43 | `TOOL-VULNCLAW` · dossier `vulnclaw` |
-| CyberStrike | [CyberStrikeus/cyberstrike](https://github.com/CyberStrikeus/cyberstrike) | AGPL-3.0-only (licença… | 2026-11-22 (último commit visto em RQ-O… | B | not found | 17 | `TOOL-CYBERSTRIKE` · dossier `cyberstrike` |
-| StrikeAgent AtkBrain-Flash | [Yean-Sec/StrikeAgent_AtkBrain-Flash](https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash) | AGPL-3.0-only (licença… | – | B | not found | 13 | `TOOL-STRIKEAGENT-ATKBRAIN` · dossier `strikeagent-atkbrain` |
-| Xalgorix | [xalgorix/xalgorix](https://github.com/xalgorix/xalgorix) | Apache-2.0 | 2026-12-20 | B | single source | 9 | `TOOL-XALGORIX` · dossier `xalgorix` |
+| CyberStrike | [CyberStrikeus/cyberstrike](https://github.com/CyberStrikeus/cyberstrike) | AGPL-3.0-only (licença… | 2026-11-22 (último commit visto em RQ-O… | B | not found | 18 | `TOOL-CYBERSTRIKE` · dossier `cyberstrike` |
+| StrikeAgent AtkBrain-Flash | [Yean-Sec/StrikeAgent_AtkBrain-Flash](https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash) | AGPL-3.0-only (licença… | – | B | not found | 14 | `TOOL-STRIKEAGENT-ATKBRAIN` · dossier `strikeagent-atkbrain` |
+| Xalgorix | [xalgorix/xalgorix](https://github.com/xalgorix/xalgorix) | Apache-2.0 | 2026-12-20 | B | single source | 10 | `TOOL-XALGORIX` · dossier `xalgorix` |
 | Decepticon | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | Apache-2.0 | 2026-12 | B | not found | 8 | `TOOL-DECEPTICON` · dossier `decepticon` |
-| ARTEX-CC | [SREsAreHumanToo/ARTEX-CC](https://github.com/SREsAreHumanToo/ARTEX-CC) | AGPL-3.0-only (v0.1.0 a… | 2026-12-21 | B | not found | 5 | `TOOL-ARTEX-CC` · dossier `artex-cc` |
+| Muteki | [FishCodeTech/muteki](https://github.com/FishCodeTech/muteki) | AGPL-3.0 | 2026-12 (release pública v0.5.5) | B | not found | 5 | `TOOL-MUTEKI` · dossier `muteki` |
 | NeuroSploit | [JoasASantos/NeuroSploit](https://github.com/JoasASantos/NeuroSploit) | MIT | 2026-12-12 (check nemesiis-verify segun… | B | not found | 5 | `TOOL-NEUROSPLOIT` · dossier `neurosploit` |
-| OpenHack | [openhackai/OpenHack](https://github.com/openhackai/OpenHack) | AGPL-3.0-only (v2.0.0 e… | 2026-12-20 | B | not found | 5 | `TOOL-OPENHACK` · dossier `openhack` |
 | AIDA (AI-Driven Security Assessment) | [Vasco0x4/AIDA](https://github.com/Vasco0x4/AIDA) | AGPL-3.0 | 2026-12-16 | B | not found | 4 | `TOOL-AIDA` · dossier `aida` |
-| BugTraceAI | [BugTraceAI/BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) | Apache-2.0 | 2026-10-19 | B | not found | 4 | `TOOL-BUGTRACEAI` · dossier `bugtraceai` |
-| Muteki | [FishCodeTech/muteki](https://github.com/FishCodeTech/muteki) | AGPL-3.0 | 2026-12 (release pública v0.5.5) | B | not found | 4 | `TOOL-MUTEKI` · dossier `muteki` |
-| Pentest-Swarm-AI | [Armur-Ai/Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI) | AGPL-3.0 | 2026-12-16 | B | not found | 4 | `TOOL-PENTESTSWARM` · dossier `pentestswarm` |
+| ARTEX-CC | [SREsAreHumanToo/ARTEX-CC](https://github.com/SREsAreHumanToo/ARTEX-CC) | AGPL-3.0-only (v0.1.0 a… | 2026-12-21 | B | not found | 4 | `TOOL-ARTEX-CC` · dossier `artex-cc` |
+| OpenHack | [openhackai/OpenHack](https://github.com/openhackai/OpenHack) | AGPL-3.0-only (v2.0.0 e… | 2026-12-20 | B | not found | 4 | `TOOL-OPENHACK` · dossier `openhack` |
 | Z3r0 | [yv1ing/Z3r0](https://github.com/yv1ing/Z3r0) | MIT | 2026-09-04 | B | not found | 4 | `TOOL-Z3R0` · dossier `z3r0` |
+| BugTraceAI | [BugTraceAI/BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) | Apache-2.0 | 2026-10-19 | B | not found | 3 | `TOOL-BUGTRACEAI` · dossier `bugtraceai` |
 | T3MP3ST | [elder-plinius/T3MP3ST](https://github.com/elder-plinius/T3MP3ST) | AGPL-3.0 | 2026 | B | not found | 3 | `TOOL-T3MP3ST` · dossier `t3mp3st` |
 | Vulnerator AI | [irraz/vulnerator-ai](https://github.com/irraz/vulnerator-ai) | MIT | 2026-12-02 | B | not found | 3 | `TOOL-VULNERATOR-AI` · dossier `vulnerator-ai` |
+| Pentest-Swarm-AI | [Armur-Ai/Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI) | AGPL-3.0 | 2026-12-16 | B | not found | 2 | `TOOL-PENTESTSWARM` · dossier `pentestswarm` |
 | REDCELL | [martian56/redcell](https://github.com/martian56/redcell) | MIT | 2026-12-20 | B | not found | 2 | `TOOL-REDCELL` · dossier `redcell` |
 | AIRecon | [pikpikcu/airecon](https://github.com/pikpikcu/airecon) | MIT | 2026-11-12 | B | not found | 1 | `TOOL-AIRECON` · dossier `airecon` |
 | LuaN1aoAgent | [SanMuzZzZz/LuaN1aoAgent](https://github.com/SanMuzZzZz/LuaN1aoAgent) | AGPL-3.0 | 2026-12 | B | not found | 1 | `TOOL-LUAN1AOAGENT` · dossier `luan1aoagent` |

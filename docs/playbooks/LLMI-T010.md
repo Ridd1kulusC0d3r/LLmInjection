@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 5 record(s), 6 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
-| Detections | 1 rule file(s), 3 specification(s) |
+| Detections | 1 rule file(s), 4 specification(s) |
 | Controls | 2 |
 | Benchmarks | 0 |
 
@@ -81,6 +81,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `Windows process creation (Sysmon 1 / EDR) with full command line`, `file open events on *.gguf by powershell.exe or pwsh.exe`, `child processes and outbound connections of that shell`, `model download history (Hugging Face repo, revision, file hash)`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-062-powershell-reads-gguf-model-bytes.yml). Experimental and not run against real telemetry.
 
+### DET-AI-PROV-20261226-01 · Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias
+
+- **Severity:** high
+- **Hypothesis:** A Python process that loads or ingests model artifacts (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) opens a connection to a public request-inspection collector such as webhook.site, or to a wildcard-DNS alias of the cloud metadata address (169.254.169.254.sslip.io). JFrog's 2026-12-23 report on 40+ Hugging Face repositories aimed at model-ingestion infrastructure describes pickle payloads that collected environment data and metadata probes and posted them to a webhook.site collector, and SSRF probes through sslip.io. Complements DET-AI-061 and DET-AI-057. Sigma rule with a synthetic fixture (tests/sigma), replayed by scripts/synthetic_replay.py, which set the status from that replay; not tested against production telemetry.
+- **Telemetry:** `Linux network connection events (Sysmon for Linux EID 3, auditd connect, eBPF/EDR) with Image, CommandLine and DestinationHostname`, `DNS logs from model ingestion, training and inference workers`, `proxy logs for egress from ML workers`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Artifact Digest Pinning** (`CTRL-ARTIFACT-PINNING`): Pin model, package and deployment artifacts to approved immutable digests.
@@ -96,7 +103,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 3 of 4 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 4 of 5 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.

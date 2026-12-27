@@ -1186,7 +1186,7 @@
       "seed": 20261221,
       "positives": 1,
       "negatives": 2,
-      "background_events": 2,
+      "background_events": 4,
       "background_false_positives": 0,
       "result": "pass"
     }
@@ -1677,7 +1677,7 @@
       "seed": 20261221,
       "positives": 1,
       "negatives": 2,
-      "background_events": 2,
+      "background_events": 4,
       "background_false_positives": 0,
       "result": "pass"
     }
@@ -1705,6 +1705,33 @@
       "positives": 2,
       "negatives": 3,
       "background_events": 2513,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
+  },
+  {
+    "id": "DET-AI-PROV-20261226-01",
+    "type": "detection",
+    "name": "Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias",
+    "category": "network",
+    "severity": "high",
+    "status": "tested",
+    "maturity_level": "N2",
+    "hypothesis": "A Python process that loads or ingests model artifacts (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) opens a connection to a public request-inspection collector such as webhook.site, or to a wildcard-DNS alias of the cloud metadata address (169.254.169.254.sslip.io). JFrog's 2026-12-23 report on 40+ Hugging Face repositories aimed at model-ingestion infrastructure describes pickle payloads that collected environment data and metadata probes and posted them to a webhook.site collector, and SSRF probes through sslip.io. Complements DET-AI-061 and DET-AI-057. Sigma rule with a synthetic fixture (tests/sigma), replayed by scripts/synthetic_replay.py, which set the status from that replay; not tested against production telemetry.",
+    "telemetry": [
+      "Linux network connection events (Sysmon for Linux EID 3, auditd connect, eBPF/EDR) with Image, CommandLine and DestinationHostname",
+      "DNS logs from model ingestion, training and inference workers",
+      "proxy logs for egress from ML workers"
+    ],
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 3,
+      "background_events": 4,
       "background_false_positives": 0,
       "result": "pass"
     }
