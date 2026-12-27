@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 58 record(s), 45 publisher(s), best grade A, newest 2026 |
 | Safe tests | 6 |
-| Detections | 5 rule file(s), 4 specification(s) |
+| Detections | 5 rule file(s), 5 specification(s) |
 | Controls | 2 |
 | Benchmarks | 4 |
 
@@ -228,6 +228,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `recon platform application logs (task, template and project creation with API key ID)`, `reverse proxy logs for /mcp with API-key header or bearer use, source IP and user agent`, `approved-scope register or ticketing system`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-PROV-20261227-01 · Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address
+
+- **Severity:** high
+- **Hypothesis:** A local MCP server (mcp-http-server, @agent-infra/mcp-server-commands or -filesystem, fastmcp or a generic mcp-server package) accepts a connection from a peer that is not loopback. CVE-2026-81735 (UI-TARS-desktop, VulnCheck CNA, CVSS 10) records MCP commands and filesystem servers that listened on every interface with no authentication, letting any reachable client run shell commands or read and write files; the fix only moves the default bind to 127.0.0.1. Complements DET-AI-074. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. No exploitation in the wild is reported by the sources.
+- **Telemetry:** `Linux network connection events with Initiated, Image, CommandLine and SourceIp (Sysmon for Linux EID 3, auditd accept, eBPF/EDR)`, `listening-socket inventory (ss -ltnp plus /proc/<pid>/cmdline), see examples/mcp_listener_audit.py`, `host firewall logs for MCP ports`
+- **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
+
 ## 4. Prevent it
 
 - **Contextual Tool Authorization** (`CTRL-CONTEXTUAL-AUTHZ`): Evaluate identity, requested capability, resource and context before each tool action.
@@ -243,7 +250,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 4 of 9 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 5 of 10 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

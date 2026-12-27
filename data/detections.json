@@ -1710,6 +1710,33 @@
     }
   },
   {
+    "id": "DET-AI-PROV-20261227-01",
+    "type": "detection",
+    "name": "Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address",
+    "category": "mcp",
+    "severity": "high",
+    "status": "tested",
+    "maturity_level": "N2",
+    "hypothesis": "A local MCP server (mcp-http-server, @agent-infra/mcp-server-commands or -filesystem, fastmcp or a generic mcp-server package) accepts a connection from a peer that is not loopback. CVE-2026-81735 (UI-TARS-desktop, VulnCheck CNA, CVSS 10) records MCP commands and filesystem servers that listened on every interface with no authentication, letting any reachable client run shell commands or read and write files; the fix only moves the default bind to 127.0.0.1. Complements DET-AI-074. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. No exploitation in the wild is reported by the sources.",
+    "telemetry": [
+      "Linux network connection events with Initiated, Image, CommandLine and SourceIp (Sysmon for Linux EID 3, auditd accept, eBPF/EDR)",
+      "listening-socket inventory (ss -ltnp plus /proc/<pid>/cmdline), see examples/mcp_listener_audit.py",
+      "host firewall logs for MCP ports"
+    ],
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 3,
+      "background_events": 4,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
+  },
+  {
     "id": "DET-AI-PROV-20261226-01",
     "type": "detection",
     "name": "Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias",

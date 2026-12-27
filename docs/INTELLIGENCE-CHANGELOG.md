@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-27 — Digest of 27 December: FaceStealer chatbot use, PaperCut AI exploit chains, MCP servers on every interface
+
+- Queue: `RQ-DIG-20261227-01..07` (candidates, nothing promoted): WSJ on FaceStealer's use of four US chatbots (journalism, C; FBI FLASH of 2026-11-12 for the base facts), PaperCut's 2026-12-24 advance notice of AI-generated multi-step exploit chains reported by Anthropic's security research lab (A), CVE-2026-81735 UI-TARS-desktop MCP servers (A, retrospective), ENISA draft advisory on AI-powered threats (B, read through CSA; ENISA page blocked by robots), PL 2338/2023 postponed to February 2027 (C, Brazil), Zscaler ThreatLabz 2026 Mobile Report (A, LATAM) and CVE-2026-115487 Google MCP Toolbox (A, from the fixing PR).
+- Detection `DET-AI-PROV-20261227-01`: a local MCP server process accepts an inbound connection from a non-loopback peer (Sigma, experimental). tested/N2 by synthetic replay, not tested against production telemetry. Relationships `REL-PROV-20261227-01..02` (detects `LLMI-T024`, `LLMI-T008`), source `SRC-CVE-2026-81735-UI-TARS-MCP-BIND` (grade A). Complements `DET-AI-074`.
+- Defense: `examples/mcp_listener_audit.py` (listening sockets of MCP servers outside loopback, from `ss -ltnpH` plus `/proc/<pid>/cmdline`), with tests.
+- Provisional IDs: run `scripts/assign_ids.py --apply` before merge.
+
 ## 2026-12-26 — Digest of 26 December: Hugging Face model-ingestion testing lab, AdalFlow PyPI stealer, ContextForge A2A cross-tenant
 
 - Digest `intake/digests/2026-12-26.json`: 7 candidates queued (`RQ-DIG-20261226-01..07`), three promoted after the originals were read again on 2026-12-26 (below). NHG Health (Singapore) is queued as a ministerial suspicion of AI-tool use with no published evidence, from secondary reporting only.
