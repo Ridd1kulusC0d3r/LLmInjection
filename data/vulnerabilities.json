@@ -7884,5 +7884,56 @@
     "source_ids": [
       "SRC-IBM-CONTEXTFORGE-CVE-2026-133123"
     ]
+  },
+  {
+    "id": "VULN-UI-TARS-MCP-CVE-2026-81735",
+    "type": "vulnerability",
+    "name": "UI-TARS-desktop @agent-infra MCP commands and filesystem servers listen on every interface without authentication",
+    "kind": "missing-authentication",
+    "package": "bytedance/UI-TARS-desktop (@agent-infra/mcp-http-server, mcp-server-commands, mcp-server-filesystem)",
+    "ecosystem": "npm",
+    "identifiers": [
+      "CVE-2026-81735"
+    ],
+    "severity": "critical",
+    "affected": [
+      "commits before c2ad42e3 (package version 1.2.4 on both sides of the fix)"
+    ],
+    "patched": [
+      "commit c2ad42e3 (no package release named)"
+    ],
+    "published": "2026-08-27",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-306; CVSS 4.0 and 3.1 10.0 (VulnCheck). mcp-http-server defaulted to listening on :: so the Streamable HTTP and SSE transports bound every interface, and the commands and filesystem entry points passed no auth middleware: any client reaching the port could call run_command (passed to child_process.exec) or read and write files as the server user. The fix only changes the default bind to 127.0.0.1 and the package version did not change, so the boundary is the commit, not a release; a 2026-12-26 analysis (not a recorded source here) says npm latest still predated it. CISA ADP SSVC: exploitation none, automatable yes. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CVE-2026-81735-UI-TARS-MCP-BIND"
+    ]
+  },
+  {
+    "id": "VULN-GOOGLE-MCP-TOOLBOX-CVE-2026-115487",
+    "type": "vulnerability",
+    "name": "Google MCP Toolbox: tools that overrode Authorized() ran without the configured authRequired check",
+    "kind": "authorization-bypass",
+    "package": "Google MCP Toolbox (googleapis/mcp-toolbox, genai-toolbox)",
+    "ecosystem": "other",
+    "identifiers": [
+      "CVE-2026-115487",
+      "GHSA-9fp9-43mj-jp2w"
+    ],
+    "severity": "critical",
+    "affected": [
+      ">= 0.26.0, <= 1.14.0"
+    ],
+    "patched": [
+      "1.15.0"
+    ],
+    "published": "2026-12-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CWE-306 and CWE-862; CVSS 4.0 9.5 (Google), CVSS 3.1 9.1 (CISA ADP). The fixing pull request (merged 2026-10-12, released in 1.15.0 on 2026-10-22) says 25 tools overrode Authorized() to always return true, so authRequired showed in the tool manifest but was not enforced; the CVE says unauthenticated remote callers could run privileged tools and change downstream Google Cloud resources when UseClientOAuth is disabled. CISA ADP SSVC: exploitation none. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CVE-2026-115487-GOOGLE-MCP-TOOLBOX"
+    ]
   }
 ]
