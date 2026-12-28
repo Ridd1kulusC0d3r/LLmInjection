@@ -28398,6 +28398,254 @@
         "notes": "Find the upstream repository and read its README and LICENSE before adding an ecosystem entry."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-RAD-95CF40531D43",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "GatedRelay: Your Server, Their Relay",
+      "url": "https://flare.io/learn/resources/blog/gatedrelay-relay-servers-intrusion",
+      "published": "2026-12-28",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 71,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Flare found a network of at least 329 relay servers by tracing open folders on servers running ARTEX, an open-source penetration testing framework that uses AI agents. Some relays appear to run on hijacked business systems. A link between GatedRelay and ARTEX operators is not established, and the AI angle is indirect. AI-Enabled (Attackers using AI) | Source: Flare | Malware: GatedRelay, ARTEX | Vulnerabilities: CVE-2026-83529, CVE-2026-142748",
+      "identifiers": [
+        "CVE-2026-142748",
+        "CVE-2026-83529"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-975FF2EA9C6F55 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-32B69FD1A265",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Graph in the Shell: Reverse Engineering ARTEX",
+      "url": "https://n0debreak.com/blog/graph-in-the-shell/",
+      "published": "2026-12-28",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "agentic offensive",
+        "ARTEX",
+        "offensive framework"
+      ],
+      "summary": "Source code analysis of ARTEX, an LLM-driven agentic offensive framework that attackers use in real campaigns. The author examines its planner and worker agents, its asset and exploration graphs, cold-node compression and lesson extraction. It matters because the framework lets low-skill operators run multi-target intrusions at scale. AI-Enabled (Attackers using AI) | Source: n0debreak | Actors: Vapor Panda, Salt Typhoon, Onyx Sleet, Storm-0940, TAG-217 | Malware: ARTEX",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-6C19ADA7C7B2FA via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-44ABDFEE4BC2",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "28th December- Threat Intelligence Report",
+      "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+      "published": "2026-12-28",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX",
+        "CyberStrikeAI"
+      ],
+      "summary": "Check Point's weekly roundup reports attackers using AI tools ARTEX and CyberStrikeAI, and AI agents, to select targets and exploit servers. Cases include Orlando Health, Ivanti ITSM cloud, 130+ defense and aerospace organizations, and PaperCut servers. It also lists unrelated breaches, patches and malware reports. AI-Enabled (Attackers using AI) | Source: Check Point Research | Actors: Lazarus, ShinyHunters | Malware: ARTEX, CyberStrikeAI, BLINDINGCAN, DeskRAT, Coruna, DarkSword | Vulnerabilit…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-9C76C4AE6B6D79 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-F8F862580220",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours",
+      "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
+      "published": "2026-12-28",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "PentestCode"
+      ],
+      "summary": "An operator tracked as CaravanCrawler used PentestCode, an open-source LLM-driven multi-agent penetration-testing framework running GLM-5.3, against all 224 Uzbekistan IPv4 prefixes. In about 16 hours the agents recorded 9,378 hosts and logged access to 37 systems using known CVEs, default credentials and exposed services. Group-IB found the operator's exposed server. AI-Enabled (Attackers using AI) | Source: Group-IB | Actors: CaravanCrawler | Malware: PentestCode, PHP2Shell | Vulnerabilities:…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-BED14E1A6BAA19 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-1EFBE155A7E9",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Deepfake Voice Cloning: How the Sophos Red Team Built a Tool to Perform Whaling",
+      "url": "https://www.sophos.com/en-us/blog/deepfake-voice-cloning-how-the-sophos-red-team-built-a-tool-to-perform-whaling",
+      "published": "2026-12-28",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 53,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "Attackers are using cloned voices and fake video calls to authorize multimillion-dollar transfers and get valid logins without exploiting anything. Ben Jacob, Technical Lead on the Sophos Red Team, describes how he built VoiceSwap, a real-time voice cloning platform with low enough latency to hold a phone call, for whaling engagements. The post covers the data on AI-powered attacks and why the \"trust but verify\" principle now has to apply to voices, video and job candidates. It also explains wh…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-653858B36A5206 via RADAR-SOPHOS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-BC4BC3D50776",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "published": "2026-12-28",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 36,
+      "matched_terms": [
+        "ai-assisted attack"
+      ],
+      "summary": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek .",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-665C7C76FCA5B4 via RADAR-SECURITYWEEK. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-5B27F6813127",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Day 4: Inside a CyberStrikeAI open directory, Part 1: the setup, the prompts and the chats",
+      "url": "https://agenticir.si/100daysofaofs/day-4",
+      "published": "2026-12-27",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "CyberStrikeAI"
+      ],
+      "summary": "An attacker ran a modified CyberStrikeAI, an AI attack framework driven by DeepSeek, against Chinese gambling, credit and crypto sites, issuing 196,602 shell commands in one week. The researcher found jailbreak prompts, rewritten agent rules and an auto-approving AI reviewer. Fake USDT deposits failed, while a 500,000 credit increase appears to have worked. AI-Enabled (Attackers using AI) | Source: agenticir.si | Malware: CyberStrikeAI, armorbreak, mysh2.c, myprobe.c, logsrv.py, s.php, s.gif.php",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-21B80B00C1AD36 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-5B7405B1DBA6",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Inside an Exposed ARTEX Swarm: Six Days of Autonomous AI Attacks Across Finance and iGaming",
+      "url": "https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/",
+      "published": "2026-12-27",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 61,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "A criminal operator ran ARTEX, an open-source autonomous multi-agent pentesting framework, driven by an uncensored DeepSeek-based reasoning model. An exposed open directory held transcripts from six days of attacks on Eastern European microfinance and payment firms, then South Asian iGaming platforms. Logs show where the swarm succeeded and where it stalled. AI-Enabled (Attackers using AI) | Source: Etugen | Malware: ARTEX",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-550A7499126A95 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-AF1EEDAD8A95",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Microsoft Finds ARTEX Hackers Exfiltrated 19.25 Million Financial Records Using AI Agents",
+      "url": "https://cybersecuritynews.com/microsoft-finds-artex-hackers/",
+      "published": "2026-12-26",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 62,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Microsoft uncovered evidence that attackers using the ARTEX AI framework stole financial and identity data and left some of it on a publicly accessible server. An attacker-generated task summary described the export of approximately 19.25 ... (https://incidentdatabase.ai/cite/1913#8786)",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-0CCBA8FF78BE0F via RADAR-AIID. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-7D883433DA54",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "19,25 millones de registros en nueve minutos: Microsoft lee las conversaciones de los atacantes con sus agentes de IA",
+      "url": "https://www.opensecurity.es/microsoft-conversaciones-atacantes-agentes-ia-artex-robo-registros-financieros/",
+      "published": "2026-12-26",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 38,
+      "matched_terms": [
+        "agentes de ia"
+      ],
+      "summary": "Microsoft ha encontrado cientos de servidores que los propios atacantes dejaron expuestos en internet, con las conversaciones que mantenían con sus agentes de inteligencia artificial. En uno de ellos, un resumen describe la extracción de un ... (https://incidentdatabase.ai/cite/1913#8787)",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-88CE87A994A131 via RADAR-AIID. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-6B2677CF90FD",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+      "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-27T17:03:53Z",
+      "relevance_score": 75,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Security software company Ivanti suspended all of its IT Service Management (ITSM) cloud environments after an automated attack powered by ARTEX was used to abuse the platform’s legitimate functions. The company took the systems offline to ... (https://incidentdatabase.ai/cite/1912#8781)",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-902E560AA9EA1F via RADAR-AIID, RADAR-CYBERSCOOP. Read the original before promoting."
+      },
+      "original_read": false
     }
   ]
 }
