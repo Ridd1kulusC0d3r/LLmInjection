@@ -6,6 +6,54 @@ Notícias curtas sobre ameaças a IA, LLMs e agentes que este repositório regis
 
 Short news on AI, LLM and agent threats recorded in this repository, newest activity first. English text follows the Portuguese in each item.
 
+## 2026-12-28 — InstallFix: páginas falsas de instalação do Claude Code, do Codex CLI e de outras dez ferramentas ficaram em primeiro no Bing e entregavam um infostealer no Windows
+
+`NEWS-20261228-03` · status `observed` · evento 2026-12-18 · última atualização 2026-12-28 · infostealer, social-engineering, agentic-tooling
+
+A Push Security rastreia as páginas até abril de 2026 e diz que elas usam resultados orgânicos envenenados do Bing, com cloaking por origem e sistema operacional. O comando copiado inclui um carregador PowerShell oculto que rouba credenciais e cookies do navegador, carteiras e sessões e cria uma tarefa agendada a cada minuto.
+
+*InstallFix: fake install pages for Claude Code, Codex CLI and ten other tools ranked first on Bing and handed Windows users an infostealer.* Push Security traces the pages to April 2026 and says they rely on poisoned organic Bing results, with cloaking by referrer and operating system. The copied command adds a hidden PowerShell loader that steals browser credentials, cookies, wallets and sessions and adds a per-minute scheduled task.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `RQ-DIG-20261228-05`, `LLMI-T014`
+
+**Fontes:**
+
+- [Push Security: InstallFix campaign teardown, fake install pages for Claude Code, Qwen Code, Hermes Agent and more via Bing SEO poisoning](https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning) (Push Security, grau A)
+
+## 2026-12-28 — O jupyter-mcp-server deixava qualquer chamador MCP apontar notebooks e execução de código para um servidor Jupyter próprio
+
+`NEWS-20261228-02` · status `not-confirmed-in-the-wild` · evento 2026-12-28 · última atualização 2026-12-28 · mcp, vulnerability, detection
+
+CVE-2026-160650 (CVSS 4.0 7,1, CWE-862): a ferramenta connect_to_jupyter não verificava autorização da 0.22.1 até antes da 2.2.6, então um chamador podia trocar a URL e o token do backend e disparar requisições do lado do servidor. Corrigida na 2.2.6; sem exploração relatada. A DET-AI-089 sinaliza chamadas MCP que reapontam um backend para host fora da lista aprovada.
+
+*jupyter-mcp-server let any MCP caller point notebooks and code execution at its own Jupyter server.* CVE-2026-160650 (CVSS 4.0 7.1, CWE-862): the connect_to_jupyter tool had no authorization check from 0.22.1 to before 2.2.6, so a caller could swap the backend URL and token and trigger server-side requests. Fixed in 2.2.6; no exploitation reported. DET-AI-089 flags MCP calls that repoint a backend to a host outside the approved list.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `RQ-DIG-20261228-02`, `DET-AI-089`
+
+**Fontes:**
+
+- [GitHub advisory GHSA-m6qm-2v92-7wx4 (CVE-2026-160650): jupyter-mcp-server connect_to_jupyter tool lacks authorization and lets callers repoint the backend Jupyter URL and token](https://github.com/advisories/GHSA-m6qm-2v92-7wx4) (GitHub Advisory Database, grau A)
+
+## 2026-12-28 — O Google DeepMind começa a bloquear no Gemini a ajuda para quebrar criptografia de uso amplo, o terceiro laboratório a fazer isso neste mês
+
+`NEWS-20261228-01` · status `reported` · evento 2026-12-27 · última atualização 2026-12-28 · policy, frontier-labs, cryptography
+
+As salvaguardas estão sendo liberadas nos modelos Carbon e Neon e recusam trabalho que quebre esquemas de uso amplo ou enfraqueça as hipóteses de dificuldade em que eles se apoiam; migração pós-quântica, revisão defensiva e estudo de livro-texto continuam permitidos. O Google admite recusas desnecessárias e diz que vai atualizar a política de uso proibido.
+
+*Google DeepMind starts blocking help with breaking widely used cryptography in Gemini, the third lab to do so this month.* The safeguards are rolling out on the Carbon and Neon models and refuse work that breaks widely used schemes or weakens their hardness assumptions; post-quantum migration, defensive reviews and textbook study stay allowed. Google admits the guardrails cause some unnecessary refusals and says its Prohibited Use Policy will be updated.
+
+**Região:** Impacto regional não demonstrado nas fontes consultadas.
+
+**Registros:** `RQ-DIG-20261228-01`, `LLMI-T003`
+
+**Fontes:**
+
+- [Google DeepMind: dedicated cryptanalysis safeguards for Gemini (rollout on Carbon and Neon models)](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) (Google DeepMind, grau A)
+
 ## 2026-12-27 — Duas falhas críticas em servidores MCP: o UI-TARS MCP escutava em todas as interfaces sem autenticação, e o Google MCP Toolbox não aplicava o authRequired
 
 `NEWS-20261227-02` · status `not-confirmed-in-the-wild` · evento 2026-12-14 · última atualização 2026-12-27 · mcp, vulnerability, detection
