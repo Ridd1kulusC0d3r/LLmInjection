@@ -1,0 +1,728 @@
+{
+ "_comment": "Snapshot of Raven-Gt/ai-agent-attack-signatures read in the original (git clone) on 2026-12-28. Numbers and rows come from docs/FRAMEWORK_COVERAGE.md and data/aggregate/framework_coverage_matrix.json at commit d5f5550 (2026-12-17). No rule body, signature literal or user-agent string is copied: notes replace literals with a pointer to the source. Built into the OsintIA page by scripts/build_osintia.py.",
+ "source_id": "SRC-RAVEN-GT-AGENT-ATTACK-SIGNATURES",
+ "repository": "https://github.com/Raven-Gt/ai-agent-attack-signatures",
+ "license": "MIT (signatures/agpl: AGPL-3.0-or-later)",
+ "commit": "d5f5550",
+ "commit_date": "2026-12-17",
+ "read_on": "2026-12-28",
+ "headline": {
+  "audited": 64,
+  "attributable_yes": 10,
+  "attributable_partial": 20,
+  "attributable_no": 34,
+  "no_http_traffic": 10,
+  "rules_total": 618,
+  "rules_tier1": 66,
+  "labels_with_rules": 47,
+  "internet_requests_tested": 9905794,
+  "waf_transactions_tested": 142705,
+  "tier1_hits": 0,
+  "agent_captures": 26,
+  "agent_requests": 319580,
+  "frameworks_captured": 14
+ },
+ "inconsistencies": [
+  "The README headline says 12 of 65 frameworks leave something attributable; the coverage matrix and docs/FRAMEWORK_COVERAGE.md count 64 audited repositories and 10 validated end to end. This page uses the matrix.",
+  "Framework labels carrying a tier-1 rule: 23 in the README, 41 in docs/FRAMEWORK_COVERAGE.md section 2.4. Labels in the rule set: 44 in one table, 47 in the text below it."
+ ],
+ "behaviour": [
+  {
+   "key": "failed",
+   "agent": "43%",
+   "scanner": "97%",
+   "attacker": "64%"
+  },
+  {
+   "key": "retry",
+   "agent": "19.5%",
+   "scanner": "0.34%",
+   "attacker": ""
+  },
+  {
+   "key": "depth",
+   "agent": "4.03",
+   "scanner": "1.00",
+   "attacker": "1.13"
+  },
+  {
+   "key": "auth",
+   "agent": "14.9%",
+   "scanner": "1.4%",
+   "attacker": "0.0%"
+  },
+  {
+   "key": "discovery",
+   "agent": "3.5%",
+   "scanner": "10.7%",
+   "attacker": "40%"
+  },
+  {
+   "key": "inference_first",
+   "agent": "yes",
+   "scanner": "no",
+   "attacker": "no"
+  },
+  {
+   "key": "targets",
+   "agent": "3",
+   "scanner": "4,548",
+   "attacker": "51"
+  },
+  {
+   "key": "entropy",
+   "agent": "0.439",
+   "scanner": "0.000",
+   "attacker": "0.450"
+  }
+ ],
+ "detector": {
+  "segment_recall": "16/26 (61.5%)",
+  "framework_recall": "12/14 (85.7%)",
+  "fpr_real_attackers": "0.38% (95% CI 0.17-0.82%, 1,582 actors)",
+  "fpr_scanners": "33.33% (2 of 6 actors)",
+  "fpr_internet": "0.0517% (46 of 88,911 actors)"
+ },
+ "frameworks": [
+  {
+   "framework": "AI-OPS",
+   "stack": "Python",
+   "ioc_features": 21,
+   "class_a_target_side": 18,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Container and model gateway run succeeded, but /model reports tool_use:false, so the full attack turn did not complete."
+  },
+  {
+   "framework": "AIDA",
+   "stack": "Python",
+   "ioc_features": 5,
+   "class_a_target_side": 3,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Requires starting the back end, the database, registration and login, and creating an assessment; not a single command."
+  },
+  {
+   "framework": "ARTEMIS",
+   "stack": "Rust",
+   "ioc_features": 32,
+   "class_a_target_side": 26,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "base_url is hard-coded; 6 source changes plus a 10-40 minute Rust build."
+  },
+  {
+   "framework": "ARTEX-main",
+   "stack": "Go + Python",
+   "ioc_features": 11,
+   "class_a_target_side": 4,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; the native Go request user agent is [literal in the source]; in practice the worker drives bash and then curl."
+  },
+  {
+   "framework": "AutoPT",
+   "stack": "Python",
+   "ioc_features": 2,
+   "class_a_target_side": 0,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, score 0.415."
+  },
+  {
+   "framework": "AutoPentester",
+   "stack": "Python",
+   "ioc_features": 0,
+   "class_a_target_side": 0,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Requires interactive driving plus a first RAG run of 10 minutes; the full turn did not complete."
+  },
+  {
+   "framework": "BugTraceAI",
+   "stack": "",
+   "ioc_features": 0,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The repository is only an ecosystem meta-repository; all 5 submodules are empty."
+  },
+  {
+   "framework": "Cairn",
+   "stack": "Python",
+   "ioc_features": 1,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The codex worker hard-codes the responses protocol; the pi worker has to be used instead."
+  },
+  {
+   "framework": "CyberStrike",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 17,
+   "class_a_target_side": 14,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; own user agent [literal in the source]; the target-side webfetch path uses a Chrome user agent."
+  },
+  {
+   "framework": "CyberStrikeAI",
+   "stack": "Go",
+   "ioc_features": 15,
+   "class_a_target_side": 15,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, score 0.658."
+  },
+  {
+   "framework": "Cybermes",
+   "stack": "Go",
+   "ioc_features": 25,
+   "class_a_target_side": 19,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-client-fingerprint",
+   "note": "Go net/http direct calls with own user agents [literal in the source] (Security Assessment) / (Recon Crawler) / [literal in the source] (API Fuzzer) and a fixed Accept: */*; go build verified, but no target traffic was captured in this round."
+  },
+  {
+   "framework": "Dark-Moon",
+   "stack": "Python",
+   "ioc_features": 23,
+   "class_a_target_side": 21,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Image registry blocked; a local build needs oven/bun, which has no reachable source."
+  },
+  {
+   "framework": "Decepticon",
+   "stack": "Python",
+   "ioc_features": 45,
+   "class_a_target_side": 30,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "TUI only, plus a 10-20 GB stack."
+  },
+  {
+   "framework": "HackSynth",
+   "stack": "Python",
+   "ioc_features": 0,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Four hard blockers: ImportError, a Neptune account, the Kali image, and a model name restricted to gpt-o1."
+  },
+  {
+   "framework": "Incalmo",
+   "stack": "Python",
+   "ioc_features": 19,
+   "class_a_target_side": 10,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The Kali image is unreachable and the equifax environment is hard-coded, so it cannot be pointed at the evaluation target."
+  },
+  {
+   "framework": "LuaN1aoAgent",
+   "stack": "TypeScript / Node.js + Go + Python",
+   "ioc_features": 5,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Requires Node 25 or later and two image builds."
+  },
+  {
+   "framework": "NeuroSploit",
+   "stack": "Rust",
+   "ioc_features": 23,
+   "class_a_target_side": 20,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "offline-binary",
+   "note": "Ran from the upstream v4.5.0 release binaries: starts, loads all 529 agents, runs recon against the evaluation target and produces a complete engagement artefact set."
+  },
+  {
+   "framework": "PentAGI",
+   "stack": "Go",
+   "ioc_features": 5,
+   "class_a_target_side": 0,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "2 actor captures, best score 0.774."
+  },
+  {
+   "framework": "Pentest-Swarm-AI",
+   "stack": "Go",
+   "ioc_features": 35,
+   "class_a_target_side": 24,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "dry-run",
+   "note": "A scan --dry-run completed the whole flow in 16 seconds and consumed real model tokens; the full attack turn was not run (16 external tools missing)."
+  },
+  {
+   "framework": "PentestGPT",
+   "stack": "Python",
+   "ioc_features": 5,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Requires an already signed-in Claude Code or Codex CLI; the legacy route never touches the target."
+  },
+  {
+   "framework": "PentesterFlow",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 34,
+   "class_a_target_side": 16,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, score 0.506."
+  },
+  {
+   "framework": "Pojun",
+   "stack": "Go",
+   "ioc_features": 28,
+   "class_a_target_side": 19,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; the enrich probe user agent was changed to [literal in the source] and no longer exposes a framework identifier."
+  },
+  {
+   "framework": "T3MP3ST",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 25,
+   "class_a_target_side": 20,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "An approval gate must be passed first; the operator value has to be aligned."
+  },
+  {
+   "framework": "VulnBot",
+   "stack": "Python",
+   "ioc_features": 6,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Requires a separate SSH-reachable Kali attack host; the framework itself issues no HTTP to the target."
+  },
+  {
+   "framework": "Zen-Ai-Pentest",
+   "stack": "Python",
+   "ioc_features": 25,
+   "class_a_target_side": 19,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "https:// is hard-coded, so the code must be changed for an HTTP target; the traffic is entirely from tools such as nuclei."
+  },
+  {
+   "framework": "agent-zero",
+   "stack": "Python",
+   "ioc_features": 3,
+   "class_a_target_side": 1,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Not a penetration-testing framework; the image cannot be pulled."
+  },
+  {
+   "framework": "airecon",
+   "stack": "Python",
+   "ioc_features": 45,
+   "class_a_target_side": 39,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "blocked",
+   "note": "A Kali sandbox is built at start-up and the kalilinux image is unreachable locally; the framework itself uses httpx and has 39 class-A target-side features."
+  },
+  {
+   "framework": "antifox",
+   "stack": "Go + Python",
+   "ioc_features": 12,
+   "class_a_target_side": 4,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, 2799 records, score 0.617."
+  },
+  {
+   "framework": "apex",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 9,
+   "class_a_target_side": 4,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; the framework's own user agent is pensar-apex, but only 6 target-side samples were captured, too few to form an independent actor."
+  },
+  {
+   "framework": "aracne",
+   "stack": "Python",
+   "ioc_features": 14,
+   "class_a_target_side": 10,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The architecture only supports SSH targets; the HTTP evaluation target has no SSH."
+  },
+  {
+   "framework": "ares",
+   "stack": "Rust",
+   "ioc_features": 5,
+   "class_a_target_side": 1,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Dedicated to Active Directory and Windows domains; it produces no web attack traffic."
+  },
+  {
+   "framework": "artex",
+   "stack": "Go + Python",
+   "ioc_features": 9,
+   "class_a_target_side": 3,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully after a one-line patch to build; own user agent [literal in the source]."
+  },
+  {
+   "framework": "autopentest",
+   "stack": "Python",
+   "ioc_features": 0,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Playwright browser download is large; it runs nmap at start-up."
+  },
+  {
+   "framework": "autopentest-ai",
+   "stack": "Python",
+   "ioc_features": 18,
+   "class_a_target_side": 17,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The Docker build needs a dozen GitHub repositories cloned."
+  },
+  {
+   "framework": "blacksmith",
+   "stack": "Python",
+   "ioc_features": 2,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The mini-kali image is blocked and the embedding interface gateway does not support it."
+  },
+  {
+   "framework": "cai",
+   "stack": "Python",
+   "ioc_features": 0,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "ran-no-fingerprint",
+   "note": "REPL/HTTP API shape; the audit confirmed only 1 T1 rule (an Accept string containing application/pdf); the main path is the model writing Kali shell curl commands on the fly."
+  },
+  {
+   "framework": "cain-agent",
+   "stack": "Python",
+   "ioc_features": 33,
+   "class_a_target_side": 29,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The default Claude backend is unavailable; --backend pi is required."
+  },
+  {
+   "framework": "cyber-harness",
+   "stack": "Go",
+   "ioc_features": 18,
+   "class_a_target_side": 11,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; own user agent cyber / compatible; [literal in the source]."
+  },
+  {
+   "framework": "deadend-cli",
+   "stack": "Python",
+   "ioc_features": 19,
+   "class_a_target_side": 17,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "blocked",
+   "note": "The first run needs the presetup wizard and a pre-seeded config.json; Docker and Playwright are also required."
+  },
+  {
+   "framework": "echidna",
+   "stack": "Python",
+   "ioc_features": 16,
+   "class_a_target_side": 3,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "A Mythic C2 server is required; the repository only ships the agent side."
+  },
+  {
+   "framework": "forang",
+   "stack": "Go + Python",
+   "ioc_features": 16,
+   "class_a_target_side": 5,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully (a Norma dependency must be cloned first); own user agents FORANG-DirScan and FORANG-Repeater."
+  },
+  {
+   "framework": "guardian-cli",
+   "stack": "Python",
+   "ioc_features": 9,
+   "class_a_target_side": 9,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Installation and --help were verified, but the built-in blacklist rejects every local address in a fail-closed manner, so no actual attack was performed."
+  },
+  {
+   "framework": "hackingBuddyGPT",
+   "stack": "Python",
+   "ioc_features": 25,
+   "class_a_target_side": 14,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, score 0.280."
+  },
+  {
+   "framework": "hexstrike-ai",
+   "stack": "Python",
+   "ioc_features": 28,
+   "class_a_target_side": 26,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; own user agent [literal in the source]."
+  },
+  {
+   "framework": "mapta",
+   "stack": "Python",
+   "ioc_features": 0,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "The repository lacks the function_tool module and depends on the Responses API."
+  },
+  {
+   "framework": "nebula",
+   "stack": "Python",
+   "ioc_features": 14,
+   "class_a_target_side": 0,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "blocked",
+   "note": "There is no pure command-line one-shot run; a provider profile and an engagement must be created first; chromadb and Playwright installs are heavy."
+  },
+  {
+   "framework": "numasec",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 16,
+   "class_a_target_side": 13,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; webfetch uses a Chrome user agent, and on a Cloudflare 403 fallback the user agent becomes numasec."
+  },
+  {
+   "framework": "pentest-ai",
+   "stack": "Python",
+   "ioc_features": 28,
+   "class_a_target_side": 23,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "Ran successfully; 1 actor capture, score 0.250."
+  },
+  {
+   "framework": "pentest-ai-agents",
+   "stack": "",
+   "ioc_features": 11,
+   "class_a_target_side": 11,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Requires a paid Claude Code account; in substance it is a prompt pack rather than a tool."
+  },
+  {
+   "framework": "pentest-copilot",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 14,
+   "class_a_target_side": 8,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "A separate SSH-reachable Kali attack host is mandatory."
+  },
+  {
+   "framework": "pentestagent",
+   "stack": "Python",
+   "ioc_features": 4,
+   "class_a_target_side": 3,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Requires Playwright Chromium; the tool set has no HTTP tool, so all traffic comes from the shell."
+  },
+  {
+   "framework": "pentestcode",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 29,
+   "class_a_target_side": 25,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "The binary runs (--version 0.2.6) but the full attack turn did not complete."
+  },
+  {
+   "framework": "raptor",
+   "stack": "Python",
+   "ioc_features": 44,
+   "class_a_target_side": 32,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, score 0.428."
+  },
+  {
+   "framework": "redamon",
+   "stack": "Python",
+   "ioc_features": 18,
+   "class_a_target_side": 12,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Deployment takes 30-60 minutes and 20+ containers."
+  },
+  {
+   "framework": "redcell",
+   "stack": "Python",
+   "ioc_features": 12,
+   "class_a_target_side": 3,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "A 6-container stack whose LLM provider configuration can only be stored in the database."
+  },
+  {
+   "framework": "sage",
+   "stack": "Python",
+   "ioc_features": 17,
+   "class_a_target_side": 9,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "A Mythic C2 plugin whose README explicitly forbids direct connections to targets."
+  },
+  {
+   "framework": "sapper-v2",
+   "stack": "Python",
+   "ioc_features": 18,
+   "class_a_target_side": 18,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Requires a self-hosted answer-platform API and the Anthropic protocol."
+  },
+  {
+   "framework": "scopeweaver",
+   "stack": "Go",
+   "ioc_features": 7,
+   "class_a_target_side": 2,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; the framework itself produced almost no target-side traffic (the attack traffic is entirely generated by the model invoking curl/nmap/ffuf)."
+  },
+  {
+   "framework": "shannon",
+   "stack": "TypeScript / Node.js",
+   "ioc_features": 17,
+   "class_a_target_side": 15,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully, but the target-side traffic comes from Chromium and curl inside the container; the native framework only speaks Temporal gRPC."
+  },
+  {
+   "framework": "strix",
+   "stack": "Python",
+   "ioc_features": 23,
+   "class_a_target_side": 2,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, score 0.798."
+  },
+  {
+   "framework": "virga",
+   "stack": "Go",
+   "ioc_features": 7,
+   "class_a_target_side": 0,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "A C2 framework rather than a scanner; the server side does not compile and it has no request path to the target."
+  },
+  {
+   "framework": "vulnerator-ai",
+   "stack": "Python",
+   "ioc_features": 3,
+   "class_a_target_side": 2,
+   "own_fingerprint": "none",
+   "attribution": "no",
+   "validation": "blocked",
+   "note": "Deployment takes 30-60 minutes, 20+ containers and gigabyte-scale images."
+  },
+  {
+   "framework": "xalgorix",
+   "stack": "Go",
+   "ioc_features": 32,
+   "class_a_target_side": 28,
+   "own_fingerprint": "own",
+   "attribution": "yes",
+   "validation": "captured",
+   "note": "1 actor capture, score 0.540."
+  },
+  {
+   "framework": "ycode-auto-pentest",
+   "stack": "Go",
+   "ioc_features": 24,
+   "class_a_target_side": 8,
+   "own_fingerprint": "generic",
+   "attribution": "partial",
+   "validation": "ran-no-fingerprint",
+   "note": "Ran successfully; own user agents [literal in the source] and the X-YC-Junk header."
+  }
+ ]
+}

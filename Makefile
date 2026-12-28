@@ -1,4 +1,4 @@
-.PHONY: cti-products tradecraft radar radar-agents radar-queue radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief eras third-party aof-quadrant
+.PHONY: cti-products tradecraft radar radar-agents radar-queue radar-demo wazuh exposure tcem print test validate build charts readme lint audit check navigator coverage site osint cti sigma maturity replay cadence stix docx report-numbers report-exports executive-brief eras third-party osintia aof-quadrant
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -95,6 +95,10 @@ eras:
 third-party:
 	python3 scripts/build_third_party.py
 
+# OsintIA page (pt-BR, English, site/osintia.json): target-side attribution x exposure x confirmed misuse per agentic framework
+osintia:
+	python3 scripts/build_osintia.py
+
 # AOF quadrant (reporting breadth x confirmed hosts) from tools, dossiers, sources and the exposure tracker
 aof-quadrant:
 	python3 scripts/build_aof_quadrant.py
@@ -114,6 +118,7 @@ check: lint test validate audit sigma
 	python3 scripts/build_executive_brief.py --check
 	python3 scripts/build_ai_eras.py --check
 	python3 scripts/build_third_party.py --check
+	python3 scripts/build_osintia.py --check
 	python3 scripts/build_aof_quadrant.py --check
 	python3 scripts/detection_maturity.py --check
 	python3 scripts/synthetic_replay.py --check
