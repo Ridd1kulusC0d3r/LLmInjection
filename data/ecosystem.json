@@ -4499,5 +4499,30 @@
       "license": "MIT",
       "last_commit": "2026-12-25"
     }
+  },
+  {
+    "id": "ECO-174",
+    "type": "ecosystem",
+    "name": "ARTEX Ultra",
+    "owner": "markmini1234",
+    "url": "https://github.com/markmini1234/ARTEX-Ultra",
+    "section": "attack-research",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [
+      "LLMI-T015"
+    ],
+    "summary": "ARTEX fork (AGPL-3.0, Go backend with an embedded Next.js frontend) built from Autumn-27/ARTEX by way of the jiwoochris/artex-global English edition. The upstream multi-agent engine is unchanged: it splits a goal into steps, runs real tools and keeps asset and finding graphs. On top it adds a policy gate on every tool call, a hash-chained audit log, and a detections folder (Sigma, Suricata, indicators, triage) that must be reviewed and approved before it can influence a run. Its README repeats the October 2026 South Korean financial-sector reporting on the upstream tool, already covered by the TAG-217 incident here. Its own README says it is for authorized environments only. No public report of this fork's use in an intrusion. It showed about 1.5k stars and 800 forks on 2026-12-27, so its builds should be expected among exposed ARTEX variants.",
+    "source_grade": "D",
+    "provenance": "read on 2026-12-27 from README, LICENSE and the detections folder listing (git clone --depth 50); lead from a GitHub trending list shared by the user; detection bodies not copied; nothing executed; archive flag not visible to git",
+    "added": "2026-12-27",
+    "verification": {
+      "method": "git clone --depth 50; README and LICENSE read with python3 -I",
+      "checked": "2026-12-27",
+      "reachable": true,
+      "license": "AGPL-3.0",
+      "last_commit": "2026-12-27"
+    }
   }
 ]

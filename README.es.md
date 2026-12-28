@@ -24,7 +24,7 @@ Inteligencia de amenazas abierta para sistemas de IA, LLM y agentes: actores, ca
 
 | Casos de prueba | Detecciones | Controles | Marcos | Familias de modelos | Relaciones | Proyectos del ecosistema |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **87** | **32** | **33** | **12** | **1202** | **173** |
+| **40** | **87** | **32** | **33** | **12** | **1202** | **174** |
 
 <!-- gen:stats-es:end -->
 
