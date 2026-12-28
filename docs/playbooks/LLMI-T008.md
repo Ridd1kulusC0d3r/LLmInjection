@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 60 record(s), 48 publisher(s), best grade A, newest 2026 |
 | Safe tests | 6 |
-| Detections | 6 rule file(s), 4 specification(s) |
+| Detections | 7 rule file(s), 4 specification(s) |
 | Controls | 2 |
 | Benchmarks | 4 |
 
@@ -237,6 +237,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `Linux network connection events with Initiated, Image, CommandLine and SourceIp (Sysmon for Linux EID 3, auditd accept, eBPF/EDR)`, `listening-socket inventory (ss -ltnp plus /proc/<pid>/cmdline), see examples/mcp_listener_audit.py`, `host firewall logs for MCP ports`
 - **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-088-mcp-server-inbound-from-non-loopback.yml). Experimental and not run against real telemetry.
 
+### DET-AI-089 · MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List
+
+- **Severity:** high
+- **Hypothesis:** An MCP tools/call request names a tool that connects to or reconfigures a backend (connect_to_jupyter, connect_*, configure_*, set_*_url) and passes an http(s) or ws(s) URL that is not loopback or an approved host. CVE-2026-160650 (GHSA-m6qm-2v92-7wx4, CVSS 4.0 7.1) records that jupyter-mcp-server 0.22.1 to before 2.2.6 let any MCP caller repoint the backend Jupyter URL and token, redirecting notebook and code-execution traffic. Complements DET-AI-061. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. The advisory reports no exploitation in the wild.
+- **Telemetry:** `MCP client, host or gateway logs with JSON-RPC method, tool name and serialized arguments`, `agent tool-call audit logs (see examples/mcp_endpoint_repoint_guard.py)`, `proxy logs for notebook and kernel traffic from MCP server hosts`
+- **Implementation:** rule file(s): [sigma](../../detections/sigma/det-ai-089-mcp-tool-repoints-backend-endpoint.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Contextual Tool Authorization** (`CTRL-CONTEXTUAL-AUTHZ`): Evaluate identity, requested capability, resource and context before each tool action.
@@ -252,7 +259,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 4 of 10 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 4 of 11 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

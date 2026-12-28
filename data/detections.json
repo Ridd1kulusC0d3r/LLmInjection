@@ -1611,16 +1611,16 @@
       "agent tracing spans (OpenTelemetry/Logfire) that record the tool name"
     ],
     "test_ids": [],
-    "replay_validated": false,
+    "replay_validated": true,
     "replay_evidence": {
       "kind": "synthetic",
       "path": "lab-results/replay/synthetic-rules.json",
       "seed": 20261221,
       "positives": 1,
       "negatives": 2,
-      "background_events": 0,
+      "background_events": 3,
       "background_false_positives": 0,
-      "result": "fail"
+      "result": "pass"
     }
   },
   {
@@ -1759,6 +1759,33 @@
       "positives": 1,
       "negatives": 3,
       "background_events": 7,
+      "background_false_positives": 0,
+      "result": "pass"
+    }
+  },
+  {
+    "id": "DET-AI-089",
+    "type": "detection",
+    "name": "MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List",
+    "category": "mcp",
+    "severity": "high",
+    "status": "tested",
+    "maturity_level": "N2",
+    "hypothesis": "An MCP tools/call request names a tool that connects to or reconfigures a backend (connect_to_jupyter, connect_*, configure_*, set_*_url) and passes an http(s) or ws(s) URL that is not loopback or an approved host. CVE-2026-160650 (GHSA-m6qm-2v92-7wx4, CVSS 4.0 7.1) records that jupyter-mcp-server 0.22.1 to before 2.2.6 let any MCP caller repoint the backend Jupyter URL and token, redirecting notebook and code-execution traffic. Complements DET-AI-061. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. The advisory reports no exploitation in the wild.",
+    "telemetry": [
+      "MCP client, host or gateway logs with JSON-RPC method, tool name and serialized arguments",
+      "agent tool-call audit logs (see examples/mcp_endpoint_repoint_guard.py)",
+      "proxy logs for notebook and kernel traffic from MCP server hosts"
+    ],
+    "test_ids": [],
+    "replay_validated": true,
+    "replay_evidence": {
+      "kind": "synthetic",
+      "path": "lab-results/replay/synthetic-rules.json",
+      "seed": 20261221,
+      "positives": 1,
+      "negatives": 4,
+      "background_events": 3,
       "background_false_positives": 0,
       "result": "pass"
     }

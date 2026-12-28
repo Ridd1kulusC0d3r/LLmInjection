@@ -4,13 +4,13 @@
   "seed": 20261221,
   "maturity_note": "Synthetic replay built from each rule's own strings. It does not raise any detection to N3: the maturity scale reserves N3 for a replay of real telemetry recorded in the detection's validation field.",
   "background": {
-    "events": 3073,
+    "events": 3076,
     "replay_eval_benign": 3000,
-    "fixture_negatives": 73
+    "fixture_negatives": 76
   },
   "summary": {
-    "rules": 29,
-    "pass": 21,
+    "rules": 30,
+    "pass": 23,
     "fail": [
       "DET-AI-059",
       "DET-AI-060",
@@ -18,8 +18,7 @@
       "DET-AI-063",
       "DET-AI-067",
       "DET-AI-070",
-      "DET-AI-073",
-      "DET-AI-082"
+      "DET-AI-073"
     ],
     "logic_failures": []
   },
@@ -2599,15 +2598,13 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 0,
+      "background_events": 3,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
       "logic_ok": true,
-      "result": "fail",
-      "reasons": [
-        "no benign background for log source 'application'"
-      ],
+      "result": "pass",
+      "reasons": [],
       "events": {
         "positive": [
           {
@@ -2950,6 +2947,102 @@
               "CommandLine": "mcp-server-",
               "Initiated": "false",
               "SourceIp": "::1"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-089": {
+      "rule": "det-ai-089-mcp-tool-repoints-backend-endpoint.yml",
+      "document": 0,
+      "logsource": {
+        "category": "application",
+        "product": "mcp",
+        "definition": "MCP client, host or gateway logs that record JSON-RPC method, tool name (mcp.tool.name) and the serialized tool arguments (mcp.tool.arguments)."
+      },
+      "fields": [
+        "mcp.method",
+        "mcp.tool.arguments",
+        "mcp.tool.name"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 4,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 3,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_method",
+              "selection_repoint_tool",
+              "selection_url_arg"
+            ],
+            "event": {
+              "mcp.method": "tools/call",
+              "mcp.tool.arguments": "http://",
+              "mcp.tool.name": "connect"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_repoint_tool",
+              "selection_url_arg"
+            ],
+            "flipped": "selection_method",
+            "event": {
+              "mcp.method": "synthetic-replay-benign",
+              "mcp.tool.arguments": "ws://",
+              "mcp.tool.name": "switch"
+            }
+          },
+          {
+            "selections": [
+              "selection_method",
+              "selection_url_arg"
+            ],
+            "flipped": "selection_repoint_tool",
+            "event": {
+              "mcp.method": "tools/call",
+              "mcp.tool.arguments": "ws://",
+              "mcp.tool.name": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_method",
+              "selection_repoint_tool"
+            ],
+            "flipped": "selection_url_arg",
+            "event": {
+              "mcp.method": "tools/call",
+              "mcp.tool.arguments": "synthetic-replay-benign",
+              "mcp.tool.name": "configure"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved",
+              "selection_method",
+              "selection_repoint_tool",
+              "selection_url_arg"
+            ],
+            "flipped": "filter_approved",
+            "event": {
+              "mcp.method": "tools/call",
+              "mcp.tool.arguments": "ws:// http://127.0.0.1:",
+              "mcp.tool.name": "switch"
             }
           }
         ]

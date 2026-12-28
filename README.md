@@ -64,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **33 of 87** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **34 of 88** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **96** | **177** | **228** | **310** | **28** | **1184** |
+| **96** | **177** | **228** | **310** | **28** | **1187** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **87** | **32** | **33** | **12** | **1202** | **174** |
+| **40** | **88** | **32** | **33** | **12** | **1204** | **174** |
 
 <!-- gen:stats:end -->
 
@@ -1734,6 +1734,7 @@ telemetry + detection
 | `DET-AI-086` | **Node.js Helper Started From an Agent Skill Folder Launches an Executable Under LocalAppData** | endpoint | medium | tested |
 | `DET-AI-088` | **Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address** | mcp | high | tested |
 | `DET-AI-087` | **Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias** | network | high | tested |
+| `DET-AI-089` | **MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List** | mcp | high | tested |
 
 <!-- gen:detections:end -->
 
@@ -1836,7 +1837,7 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 824 |
+| **A** | Primary or authoritative | 827 |
 | **B** | Strong secondary | 291 |
 | **C** | Reputable press | 51 |
 | **D** | Community | 17 |
@@ -1846,8 +1847,8 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 416 |
-| **B** | Established primary research or government | 522 |
+| **A** | System of record or first-party disclosure | 417 |
+| **B** | Established primary research or government | 524 |
 | **C** | Secondary or commercial-interest | 127 |
 | **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
@@ -1856,7 +1857,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 176 |
-| **2** | Probably true (first-hand) | 800 |
+| **2** | Probably true (first-hand) | 803 |
 | **3** | Possibly true (relayed) | 174 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |

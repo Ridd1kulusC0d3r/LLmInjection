@@ -536,6 +536,23 @@
       ],
       "summary": "An adversary publishes model repositories built as test cases against the service that downloads and processes them (pickle payloads that report the worker's environment, malformed SafeTensors for parser behaviour, SSRF to metadata and localhost services, injection in model-card and config fields, and file swaps between the safety check and the load), turning a public model hub into a reconnaissance channel against a specific ingestion backend.",
       "notes": "Proposed by the 2026-12-26 digest from JFrog's 23 Dec 2026 report (read in the original): 40+ repositories from two accounts on 20 Dec 2026, indicators pointing to fal.ai, no confirmed compromise. Differs from LLMI-T010 (tampering a model users will run) in that the victim is the platform's ingestion worker, not the model's user. Keep as candidate until a second, independent case appears."
+    },
+    {
+      "id": "CAND-033",
+      "name": "Search-Poisoned Fake Install Pages for AI Developer Tools (InstallFix)",
+      "status": "candidate",
+      "promoted_to": null,
+      "aliases": [],
+      "evidence_sources": [
+        "SRC-PUSH-INSTALLFIX-BING-SEO-2026-12"
+      ],
+      "overlaps": [
+        "LLMI-T014",
+        "LLMI-T011",
+        "LLMI-T012"
+      ],
+      "summary": "An adversary clones the install page of an AI coding agent or local model runtime (Claude Code, Codex CLI, Gemini CLI, Ollama and others), ranks it through search poisoning or ads, and swaps the one-line install command for a loader, exploiting the fact that these tools ship as a pasted terminal command.",
+      "notes": "Proposed by the 2026-12-28 digest from Push Security's 18 Dec 2026 teardown (read in the original): 12 tools, pages since April 2026, Bing organic ranking, referrer and OS cloaking, Windows infostealer. Differs from LLMI-T012 (an agent choosing a dependency) because the victim is the human installing the agent. Keep as candidate; may fold into LLMI-T014 as a sub-technique."
     }
   ]
 }

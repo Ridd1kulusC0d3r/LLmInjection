@@ -33,37 +33,37 @@ Ordem: nível de ameaça do dossiê (A, B, C), depois hosts expostos. **Uso mali
 
 | Ferramenta | Repositório | Licença | Atividade | Nível | Uso malicioso | IPs expostos | Registro |
 |---|---|---|---|---|---|--:|---|
-| ARTEX | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | AGPL-3.0, com termos ad… | 2026-12-14 | A | confirmado | 5.592 | `TOOL-ARTEX` · dossiê `artex` |
-| CyberStrikeAI | [AIPentest/CyberStrikeAI](https://github.com/AIPentest/CyberStrikeAI) | Apache-2.0 | 2026-11-19 (tag v1.8.1; forks ativos de… | A | confirmado | 998 | `TOOL-CYBERSTRIKEAI` · dossiê `cyberstrikeai` |
-| HexStrike AI | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) | MIT | – | A | confirmado | 562 | `TOOL-HEXSTRIKE-AI` · dossiê `hexstrike` |
-| Hermes Agent | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT | 2026-12-10 (GHSA-8hwc-9vw4-p6q9, correç… | A | confirmado | 205 | `TOOL-HERMES-AGENT` · dossiê `hermes-agent` |
-| PentAGI | [vxcontrol/pentagi](https://github.com/vxcontrol/pentagi) | MIT | 2026-12-08 | A | confirmado | 174 | `TOOL-PENTAGI` · dossiê `pentagi` |
-| Cairn | [oritera/Cairn](https://github.com/oritera/Cairn) | AGPL-3.0 (licença comer… | 2026-12-21 (main acessível, versão 0.2.… | A | confirmado | 54 | `TOOL-CAIRN` · dossiê `cairn` |
+| ARTEX | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | AGPL-3.0, com termos ad… | 2026-12-14 | A | confirmado | 6.223 | `TOOL-ARTEX` · dossiê `artex` |
+| CyberStrikeAI | [AIPentest/CyberStrikeAI](https://github.com/AIPentest/CyberStrikeAI) | Apache-2.0 | 2026-11-19 (tag v1.8.1; forks ativos de… | A | confirmado | 996 | `TOOL-CYBERSTRIKEAI` · dossiê `cyberstrikeai` |
+| HexStrike AI | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) | MIT | – | A | confirmado | 548 | `TOOL-HEXSTRIKE-AI` · dossiê `hexstrike` |
+| Hermes Agent | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | MIT | 2026-12-10 (GHSA-8hwc-9vw4-p6q9, correç… | A | confirmado | 202 | `TOOL-HERMES-AGENT` · dossiê `hermes-agent` |
+| PentAGI | [vxcontrol/pentagi](https://github.com/vxcontrol/pentagi) | MIT | 2026-12-08 | A | confirmado | 172 | `TOOL-PENTAGI` · dossiê `pentagi` |
+| Cairn | [oritera/Cairn](https://github.com/oritera/Cairn) | AGPL-3.0 (licença comer… | 2026-12-21 (main acessível, versão 0.2.… | A | confirmado | 52 | `TOOL-CAIRN` · dossiê `cairn` |
 | Strix | [usestrix/strix](https://github.com/usestrix/strix) | Apache-2.0 | 2026-12-21 | A | confirmado | 14 | `TOOL-STRIX` · dossiê `strix` |
 | Agent Zero | [agent0ai/agent-zero](https://github.com/agent0ai/agent-zero) | MIT | 2026-11-05 | A | fonte única | – | `TOOL-AGENT-ZERO` · dossiê `agent-zero` |
 | AntiFox | [AntiFox-AI/antifox](https://github.com/AntiFox-AI/antifox) | AGPL-3.0 | – | A | confirmado | – | `TOOL-ANTIFOX` · dossiê `antifox` |
 | HalberdStrike | [kuaiyelink/HalberdStrike](https://github.com/kuaiyelink/HalberdStrike) | GPL-3.0 | – | A | confirmado | – | `TOOL-HALBERDSTRIKE` · dossiê `halberdstrike` |
 | OpenClaw | [openclaw/openclaw](https://github.com/openclaw/openclaw) | MIT | 2026-12-17 | A | confirmado | – | `TOOL-OPENCLAW` · dossiê `openclaw` |
-| Viper | [FunnyWolf/Viper](https://github.com/FunnyWolf/Viper) | proprietária (edições C… | 2026-04-01 (tag latest no Docker Hub) | B | não encontrado | 294 | `TOOL-VIPER` · dossiê `viper` |
+| Viper | [FunnyWolf/Viper](https://github.com/FunnyWolf/Viper) | proprietária (edições C… | 2026-04-01 (tag latest no Docker Hub) | B | não encontrado | 295 | `TOOL-VIPER` · dossiê `viper` |
 | AutoCVE | [larlarua/AutoCVE](https://github.com/larlarua/AutoCVE) | AGPL-3.0 | – | B | não encontrado | 101 | `TOOL-AUTOCVE` · dossiê `autocve` |
 | RedAmon | [samugit83/redamon](https://github.com/samugit83/redamon) | MIT | 2026-12-18 | B | fonte única | 74 | `TOOL-REDAMON` · dossiê `redamon` |
 | DeepAudit | [lintsinghua/DeepAudit](https://github.com/lintsinghua/DeepAudit) | AGPL-3.0 (DeepAudit 3.x… | versão 3.8.5 no README da ramificação v… | B | não encontrado | 44 | `TOOL-DEEPAUDIT` · dossiê `deepaudit` |
 | VulnClaw | [Netw0rkNoob/VulnClaw](https://github.com/Netw0rkNoob/VulnClaw) | MIT | 2026-10-06 | B | não encontrado | 43 | `TOOL-VULNCLAW` · dossiê `vulnclaw` |
-| CyberStrike | [CyberStrikeus/cyberstrike](https://github.com/CyberStrikeus/cyberstrike) | AGPL-3.0-only (licença… | 2026-11-22 (último commit visto em RQ-O… | B | não encontrado | 18 | `TOOL-CYBERSTRIKE` · dossiê `cyberstrike` |
-| StrikeAgent AtkBrain-Flash | [Yean-Sec/StrikeAgent_AtkBrain-Flash](https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash) | AGPL-3.0-only (licença… | – | B | não encontrado | 14 | `TOOL-STRIKEAGENT-ATKBRAIN` · dossiê `strikeagent-atkbrain` |
-| Xalgorix | [xalgorix/xalgorix](https://github.com/xalgorix/xalgorix) | Apache-2.0 | 2026-12-20 | B | fonte única | 10 | `TOOL-XALGORIX` · dossiê `xalgorix` |
+| CyberStrike | [CyberStrikeus/cyberstrike](https://github.com/CyberStrikeus/cyberstrike) | AGPL-3.0-only (licença… | 2026-11-22 (último commit visto em RQ-O… | B | não encontrado | 19 | `TOOL-CYBERSTRIKE` · dossiê `cyberstrike` |
+| StrikeAgent AtkBrain-Flash | [Yean-Sec/StrikeAgent_AtkBrain-Flash](https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash) | AGPL-3.0-only (licença… | – | B | não encontrado | 15 | `TOOL-STRIKEAGENT-ATKBRAIN` · dossiê `strikeagent-atkbrain` |
+| Xalgorix | [xalgorix/xalgorix](https://github.com/xalgorix/xalgorix) | Apache-2.0 | 2026-12-20 | B | fonte única | 9 | `TOOL-XALGORIX` · dossiê `xalgorix` |
 | Decepticon | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | Apache-2.0 | 2026-12 | B | não encontrado | 8 | `TOOL-DECEPTICON` · dossiê `decepticon` |
-| Muteki | [FishCodeTech/muteki](https://github.com/FishCodeTech/muteki) | AGPL-3.0 | 2026-12 (release pública v0.5.5) | B | não encontrado | 5 | `TOOL-MUTEKI` · dossiê `muteki` |
+| ARTEX-CC | [SREsAreHumanToo/ARTEX-CC](https://github.com/SREsAreHumanToo/ARTEX-CC) | AGPL-3.0-only (v0.1.0 a… | 2026-12-21 | B | não encontrado | 6 | `TOOL-ARTEX-CC` · dossiê `artex-cc` |
+| Muteki | [FishCodeTech/muteki](https://github.com/FishCodeTech/muteki) | AGPL-3.0 | 2026-12 (release pública v0.5.5) | B | não encontrado | 6 | `TOOL-MUTEKI` · dossiê `muteki` |
 | NeuroSploit | [JoasASantos/NeuroSploit](https://github.com/JoasASantos/NeuroSploit) | MIT | 2026-12-12 (check nemesiis-verify segun… | B | não encontrado | 5 | `TOOL-NEUROSPLOIT` · dossiê `neurosploit` |
 | AIDA (AI-Driven Security Assessment) | [Vasco0x4/AIDA](https://github.com/Vasco0x4/AIDA) | AGPL-3.0 | 2026-12-16 | B | não encontrado | 4 | `TOOL-AIDA` · dossiê `aida` |
-| ARTEX-CC | [SREsAreHumanToo/ARTEX-CC](https://github.com/SREsAreHumanToo/ARTEX-CC) | AGPL-3.0-only (v0.1.0 a… | 2026-12-21 | B | não encontrado | 4 | `TOOL-ARTEX-CC` · dossiê `artex-cc` |
 | OpenHack | [openhackai/OpenHack](https://github.com/openhackai/OpenHack) | AGPL-3.0-only (v2.0.0 e… | 2026-12-20 | B | não encontrado | 4 | `TOOL-OPENHACK` · dossiê `openhack` |
 | Z3r0 | [yv1ing/Z3r0](https://github.com/yv1ing/Z3r0) | MIT | 2026-09-04 | B | não encontrado | 4 | `TOOL-Z3R0` · dossiê `z3r0` |
-| BugTraceAI | [BugTraceAI/BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) | Apache-2.0 | 2026-10-19 | B | não encontrado | 3 | `TOOL-BUGTRACEAI` · dossiê `bugtraceai` |
 | T3MP3ST | [elder-plinius/T3MP3ST](https://github.com/elder-plinius/T3MP3ST) | AGPL-3.0 | 2026 | B | não encontrado | 3 | `TOOL-T3MP3ST` · dossiê `t3mp3st` |
-| Vulnerator AI | [irraz/vulnerator-ai](https://github.com/irraz/vulnerator-ai) | MIT | 2026-12-02 | B | não encontrado | 3 | `TOOL-VULNERATOR-AI` · dossiê `vulnerator-ai` |
+| BugTraceAI | [BugTraceAI/BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) | Apache-2.0 | 2026-10-19 | B | não encontrado | 2 | `TOOL-BUGTRACEAI` · dossiê `bugtraceai` |
 | Pentest-Swarm-AI | [Armur-Ai/Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI) | AGPL-3.0 | 2026-12-16 | B | não encontrado | 2 | `TOOL-PENTESTSWARM` · dossiê `pentestswarm` |
 | REDCELL | [martian56/redcell](https://github.com/martian56/redcell) | MIT | 2026-12-20 | B | não encontrado | 2 | `TOOL-REDCELL` · dossiê `redcell` |
+| Vulnerator AI | [irraz/vulnerator-ai](https://github.com/irraz/vulnerator-ai) | MIT | 2026-12-02 | B | não encontrado | 2 | `TOOL-VULNERATOR-AI` · dossiê `vulnerator-ai` |
 | AIRecon | [pikpikcu/airecon](https://github.com/pikpikcu/airecon) | MIT | 2026-11-12 | B | não encontrado | 1 | `TOOL-AIRECON` · dossiê `airecon` |
 | LuaN1aoAgent | [SanMuzZzZz/LuaN1aoAgent](https://github.com/SanMuzZzZz/LuaN1aoAgent) | AGPL-3.0 | 2026-12 | B | não encontrado | 1 | `TOOL-LUAN1AOAGENT` · dossiê `luan1aoagent` |
 | NyxStrike | [CommonHuman-Lab/nyxstrike](https://github.com/CommonHuman-Lab/nyxstrike) | AGPL-3.0 (licença comer… | 2026 | B | não encontrado | 1 | `TOOL-NYXSTRIKE` · dossiê `nyxstrike` |
@@ -116,8 +116,8 @@ Ordem: nível de ameaça do dossiê (A, B, C), depois hosts expostos. **Uso mali
 | Virga | [r74tech/virga](https://github.com/r74tech/virga) | MIT | – | B | não encontrado | – | `TOOL-VIRGA` · dossiê `virga` |
 | VulnBot | [KHenryAegis/VulnBot](https://github.com/KHenryAegis/VulnBot) | MIT | – | B | não encontrado | – | `TOOL-VULNBOT` · dossiê `vulnbot` |
 | ycode (月落 YUELuo) | [2561769445/ycode-auto-pentest](https://github.com/2561769445/ycode-auto-pentest) | AGPL-3.0 | – | B | não encontrado | – | `TOOL-YCODE` · dossiê `ycode` |
-| Chufeng Agent Core | sem repositório público | – | – | C | não encontrado | 2 | `TOOL-CHUFENG-AGENT-CORE` · dossiê `chufeng-agent-core` |
 | AiScan-N | [SecNN/AiScan-N](https://github.com/SecNN/AiScan-N) | proprietária | 2026-09-21 | C | não encontrado | 1 | `TOOL-AISCAN-N` · dossiê `aiscan-n` |
+| Chufeng Agent Core | sem repositório público | – | – | C | não encontrado | 1 | `TOOL-CHUFENG-AGENT-CORE` · dossiê `chufeng-agent-core` |
 | Bug Bounty Platform | [AlexHash847/bug-bounty-platform](https://github.com/AlexHash847/bug-bounty-platform) | MIT (segundo o rastread… | 2026-12 | C | não encontrado | – | `TOOL-BUG-BOUNTY-PLATFORM` · dossiê `bug-bounty-platform` |
 | exploit_agent | sem repositório público | – | – | C | confirmado | – | `TOOL-EXPLOIT-AGENT` · dossiê `exploit-agent` |
 | Hounded (ARTEX rebrand) | sem repositório público | – | – | C | fonte única | – | `TOOL-HOUNDED` · dossiê `hounded` |
