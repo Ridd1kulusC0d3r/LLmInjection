@@ -283,7 +283,7 @@
       "evidence": []
     },
     "capability": {
-      "text": "Agente de red team de cadeia completa com Sliver e Havoc, BloodHound e grafo de ataque. Benchmark XBOW autodeclarado de 102 em 104.",
+      "text": "Agente de red team de cadeia completa com Sliver e Havoc, BloodHound e grafo de ataque. Benchmark XBOW autodeclarado de 102 em 104. Ressalva: o próprio repositório diz que o teste deu ao agente a etiqueta de vulnerabilidade de cada desafio como dica, e o resultado final é o ciclo 4 de execuções. Em 2026-07-07 a XBOW marcou o conjunto como saturado: as vulnerabilidades já estão no treino dos modelos e o desempenho padrão é de cerca de 100%. O número não serve para comparar agentes.",
       "refs": [
         "LLMI-T015"
       ],
@@ -291,6 +291,10 @@
         {
           "source_id": "SRC-DECEPTICON-REPO",
           "admiralty": "A2"
+        },
+        {
+          "source_id": "SRC-XBOW-VALIDATION-BENCHMARKS",
+          "admiralty": "B2"
         }
       ]
     },
@@ -466,6 +470,7 @@
     "SRC-OFFENSIVE-AGENCY-TRACKER",
     "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
     "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
-    "SRC-ARTEFACTS-SH-AOF-2026-12"
+    "SRC-ARTEFACTS-SH-AOF-2026-12",
+    "SRC-XBOW-VALIDATION-BENCHMARKS"
   ]
 }

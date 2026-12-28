@@ -4,13 +4,14 @@
    cell or a lens card filters the table. Loaded on first visit. */
 const OI={lens:""};
 const OI_LENS=["both","traffic","infra","blind"];
-const oiRec=r=>r.dossier?`<a href="#tab=dossiers&dossier=${encodeURIComponent(r.dossier)}"><code>${esc(r.ref)}</code></a>`:r.ref?`<code>${esc(r.ref)}</code>`:"–";
-const oiMatch=(r,q)=>(!OI.lens||r.lens===OI.lens)&&(!q||norm([r.name,r.ref,r.stack,r.note].join(" ")).includes(q));
+const oiRec=r=>r.dossier?`<a href="#tab=dossiers&dossier=${encodeURIComponent(r.dossier)}"><code>${esc(r.ref)}</code></a>`:r.repo?`<a href="${esc(r.repo)}" target="_blank" rel="noopener"><code>${esc(r.ref)}</code></a>`:r.ref?`<code>${esc(r.ref)}</code>`:"–";
+const oiAlt=r=>{const a=[];if(r.study_name)a.push(t("oi.study_as",{n:r.study_name}));if((r.aka||[]).length)a.push(t("oi.aka",{n:r.aka.slice(0,4).join(", ")}));return a.length?`<div class="note">${esc(a.join(" · "))}</div>`:""};
+const oiMatch=(r,q)=>(!OI.lens||r.lens===OI.lens)&&(!q||norm([r.name,r.study_name,...(r.aka||[]),r.ref,r.stack,r.note].join(" ")).includes(q));
 const oiYN=v=>v==="yes"||v==="no"?t("oi.att."+v):v;
 const oiEv=e=>e==="confirmed"?`<span class="tcb ev-observed">${esc(t("oi.ev.confirmed"))}</span>`:esc(t("oi.ev."+(e||"none")));
 function oiCell(rows,lens,head){
   const on=OI.lens===lens;
-  const chips=rows.filter(r=>r.lens===lens).slice(0,18).map(r=>`<span class="oi-chip${r.evidence==="confirmed"?" hot":""}" title="${esc(r.name)}">${esc(r.name)}</span>`).join("");
+  const chips=rows.filter(r=>r.lens===lens).slice(0,18).map(r=>`<span class="oi-chip${r.evidence==="confirmed"?" hot":""}" title="${esc([r.name,r.study_name,...(r.aka||[])].filter(Boolean).join(" / "))}">${esc(r.name)}</span>`).join("");
   const n=rows.filter(r=>r.lens===lens).length;
   return `<button type="button" class="oi-q${on?" on":""}" data-oilens="${lens}" aria-pressed="${on}"><span class="oi-qh"><b>${nf(n)}</b> ${esc(t("oi.lens."+lens))}</span><span class="oi-qn">${esc(head)}</span><span class="oi-chips">${chips}${n>18?`<span class="oi-more">+${nf(n-18)}</span>`:""}</span></button>`;
 }
@@ -32,9 +33,9 @@ function renderOsintia(){
     <div class="table-wrap"><table class="tbl"><thead><tr>${["oi.beh.c.what","oi.beh.c.agent","oi.beh.c.scanner","oi.beh.c.attacker"].map(k=>`<th scope="col">${esc(t(k))}</th>`).join("")}</tr></thead>
     <tbody>${D.behaviour.map(b=>`<tr><td>${esc(t("oi.beh."+b.key))}</td><td><b>${esc(oiYN(b.agent))}</b></td><td>${esc(oiYN(b.scanner))}</td><td>${esc(oiYN(b.attacker)||"–")}</td></tr>`).join("")}</tbody></table></div>
     <h3>${esc(t("oi.table"))} <span class="id">${nf(rows.length)}</span>${OI.lens?` <button type="button" class="chip on" data-oilens="">${esc(t("oi.lens."+OI.lens))} ×</button>`:""}</h3>
-    <p class="note">${esc(t("oi.table.note",{audited:nf(c.audited),incat:nf(c.audited_in_catalogue),outcat:nf(c.audited_not_in_catalogue),extra:nf(c.not_audited)}))}</p>
+    <p class="note">${esc(t("oi.table.note",{audited:nf(c.audited),incat:nf(c.audited_in_catalogue),outcat:nf(c.audited_not_in_catalogue),extra:nf(c.not_audited)}))} ${esc(t("oi.names",{n:nf(c.audited_named_differently)}))}</p>
     ${rows.length?`<div class="table-wrap"><table class="tbl"><thead><tr>${["oi.c.name","oi.c.rec","oi.c.misuse","oi.c.hosts","oi.c.att","oi.c.val","oi.c.lens"].map(k=>`<th scope="col">${esc(t(k))}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map(r=>`<tr><td>${esc(r.name)}${r.stack?`<div class="note">${esc(r.stack)}</div>`:""}</td><td>${oiRec(r)}</td><td>${oiEv(r.evidence)}</td><td>${r.active?nf(r.active):"–"}</td>
+    <tbody>${rows.map(r=>`<tr><td>${esc(r.name)}${oiAlt(r)}${r.stack?`<div class="note">${esc(r.stack)}</div>`:""}</td><td>${oiRec(r)}</td><td>${oiEv(r.evidence)}</td><td>${r.active?nf(r.active):"–"}</td>
       <td title="${esc(r.note)}">${esc(t("oi.att."+r.attribution))}</td><td>${esc(t("oi.val."+(r.validation||"none")))}</td><td>${esc(t("oi.lens."+r.lens))}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">${esc(t("common.nothing"))}</p>`}
     <div class="warn"><h3>${esc(t("oi.lim"))}</h3><ul>${["oi.lim.1","oi.lim.2","oi.lim.3","oi.lim.4"].map(k=>`<li>${esc(t(k))}</li>`).join("")}</ul>
     <h3>${esc(t("oi.inc"))}</h3><ul>${D.inconsistencies.map(x=>`<li lang="en">${esc(x)}</li>`).join("")}</ul></div>

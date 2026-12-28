@@ -4,7 +4,7 @@ For every agentic offensive framework we know of, three independent signals side
 
 ## BLUF
 
-Of the 64 frameworks the signature study audited at source level, only 10 leave their own fingerprint on the target, validated end to end. Of the 11 frameworks with confirmed malicious use in our records, 4 are attributable from traffic and 7 have exposed consoles. In practice these architectures are tracked through their infrastructure (consoles, ports, certificates), not through the traffic that reaches the victim, because most delegate the attack to sqlmap, ffuf, nuclei or curl.
+Of the 64 frameworks the signature study audited at source level, only 10 leave their own fingerprint on the target, validated end to end. Of the 12 frameworks with confirmed malicious use in our records, 4 are attributable from traffic and 8 have exposed consoles. In practice these architectures are tracked through their infrastructure (consoles, ports, certificates), not through the traffic that reaches the victim, because most delegate the attack to sqlmap, ffuf, nuclei or curl.
 
 Regional impact not demonstrated in the sources consulted.
 
@@ -14,8 +14,8 @@ Regional impact not demonstrated in the sources consulted.
 |---|---:|
 | traffic and infrastructure | 4 |
 | target-side traffic only | 6 |
-| exposed infrastructure only | 30 |
-| no known external trace | 43 |
+| exposed infrastructure only | 31 |
+| no known external trace | 41 |
 
 ## What gives an agent away in traffic
 
@@ -32,93 +32,94 @@ Measured by the study on 26 captures of 14 frameworks; it answers "is this an ag
 | Distinct targets per actor | 3 | 4,548 | 51 |
 | Request-shape entropy | 0.439 | 0.000 | 0.450 |
 
-## Frameworks (83)
+## Frameworks (82)
+
+Different names: 11 frameworks appear in the study under one name and in our catalogue under another. The table shows both, plus the dossier aliases, and the page search finds any of them.
 
 | Framework | Record | Malicious use | Active hosts | Attributable on target | Validation | Lens |
 |---|---|---|---:|---|---|---|
-| CyberStrikeAI | `TOOL-CYBERSTRIKEAI` · dossier `cyberstrikeai` | confirmed | 996 | yes | ran, traffic captured | traffic and infrastructure |
-| PentAGI | `TOOL-PENTAGI` · dossier `pentagi` | confirmed | 172 | yes | ran, traffic captured | traffic and infrastructure |
-| Strix | `TOOL-STRIX` · dossier `strix` | confirmed | 14 | yes | ran, traffic captured | traffic and infrastructure |
-| Xalgorix | `TOOL-XALGORIX` · dossier `xalgorix` | single source | 9 | yes | ran, traffic captured | traffic and infrastructure |
-| AntiFox | `TOOL-ANTIFOX` · dossier `antifox` | confirmed | – | yes | ran, traffic captured | target-side traffic only |
+| CyberStrikeAI <br><sub>also: cyberstrike-ai (nome do módulo Go), CSAI (prefixo csai- visto pela Wiz)</sub> | `TOOL-CYBERSTRIKEAI` · dossier `cyberstrikeai` | confirmed | 996 | yes | ran, traffic captured | traffic and infrastructure |
+| PentAGI <br><sub>also: VXControl (rótulo no painel da Shadowserver), Penetration testing Artificial General Intelligence</sub> | `TOOL-PENTAGI` · dossier `pentagi` | confirmed | 172 | yes | ran, traffic captured | traffic and infrastructure |
+| Strix <br><sub>also: strix-agent, Strix AI</sub> | `TOOL-STRIX` · dossier `strix` | confirmed | 14 | yes | ran, traffic captured | traffic and infrastructure |
+| Xalgorix <br><sub>also: xalgord/xalgorix</sub> | `TOOL-XALGORIX` · dossier `xalgorix` | single source | 9 | yes | ran, traffic captured | traffic and infrastructure |
+| AntiFox <br><sub>also: AntiFox AI 自主渗透测试平台</sub> | `TOOL-ANTIFOX` · dossier `antifox` | confirmed | – | yes | ran, traffic captured | target-side traffic only |
 | AutoPT | `TOOL-AUTOPT` · dossier `autopt` | not found | – | yes | ran, traffic captured | target-side traffic only |
-| hackingBuddyGPT | `TOOL-HACKINGBUDDYGPT` · dossier `hackingbuddygpt` | not found | – | yes | ran, traffic captured | target-side traffic only |
-| pentest-ai | `TOOL-PENTEST-AI` · dossier `pentest-ai` | not found | – | yes | ran, traffic captured | target-side traffic only |
-| PentesterFlow | `TOOL-PENTESTERFLOW` · dossier `pentesterflow` | not found | – | yes | ran, traffic captured | target-side traffic only |
-| RAPTOR | `TOOL-RAPTOR` · dossier `raptor` | not found | – | yes | ran, traffic captured | target-side traffic only |
-| ARTEX | `TOOL-ARTEX` · dossier `artex` | confirmed | 6,223 | partial | ran, no fingerprint | exposed infrastructure only |
-| HexStrike AI | `TOOL-HEXSTRIKE-AI` · dossier `hexstrike` | confirmed | 548 | partial | ran, no fingerprint | exposed infrastructure only |
-| Hermes Agent | `TOOL-HERMES-AGENT` · dossier `hermes-agent` | confirmed | 202 | not audited | – | exposed infrastructure only |
-| CAIRN | `TOOL-CAIRN` · dossier `cairn` | confirmed | 52 | no | not runnable | exposed infrastructure only |
+| hackingBuddyGPT <br><sub>also: wintermute (CLI), hackingBuddyGPT (PyPI)</sub> | `TOOL-HACKINGBUDDYGPT` · dossier `hackingbuddygpt` | not found | – | yes | ran, traffic captured | target-side traffic only |
+| pentest-ai <br><sub>also: ptai, pentest-ai-agents</sub> | `TOOL-PENTEST-AI` · dossier `pentest-ai` | not found | – | yes | ran, traffic captured | target-side traffic only |
+| PentesterFlow <br><sub>also: pentesterflow-browser-mcp, PF</sub> | `TOOL-PENTESTERFLOW` · dossier `pentesterflow` | not found | – | yes | ran, traffic captured | target-side traffic only |
+| RAPTOR <br><sub>also: Recursive Autonomous Penetration Testing and Observation Robot</sub> | `TOOL-RAPTOR` · dossier `raptor` | not found | – | yes | ran, traffic captured | target-side traffic only |
+| ARTEX <br><sub>in the study: ARTEX-main · also: Autonomous Penetration Testing Console (título do console), 自主渗透测试控制台 (título em chinês), ARTEX Gateway (rótulo de honeypot da Shadowserver)</sub> | `TOOL-ARTEX` · dossier `artex` | confirmed | 6,223 | partial | ran, no fingerprint | exposed infrastructure only |
+| ARTEX <br><sub>also: Autonomous Penetration Testing Console (título do console), 自主渗透测试控制台 (título em chinês), ARTEX Gateway (rótulo de honeypot da Shadowserver), ARTEX-main</sub> | `TOOL-ARTEX` · dossier `artex` | confirmed | 6,223 | partial | ran, no fingerprint | exposed infrastructure only |
+| HexStrike AI <br><sub>also: Hexstrike, HexStrike AI MCP Agents</sub> | `TOOL-HEXSTRIKE-AI` · dossier `hexstrike` | confirmed | 548 | partial | ran, no fingerprint | exposed infrastructure only |
+| Hermes Agent <br><sub>also: Hermes, LOLA (instância nomeada pelo Storm-3358)</sub> | `TOOL-HERMES-AGENT` · dossier `hermes-agent` | confirmed | 202 | not audited | – | exposed infrastructure only |
+| CAIRN <br><sub>also: Carin (grafia errada citada pelo próprio projeto)</sub> | `TOOL-CAIRN` · dossier `cairn` | confirmed | 52 | no | not runnable | exposed infrastructure only |
 | RedAmon | `TOOL-REDAMON` · dossier `redamon` | single source | 74 | no | not runnable | exposed infrastructure only |
-| Viper | `TOOL-VIPER` · dossier `viper` | not found | 295 | not audited | – | exposed infrastructure only |
+| Viper <br><sub>also: viperrtp, Viper Red Team Platform</sub> | `TOOL-VIPER` · dossier `viper` | not found | 295 | not audited | – | exposed infrastructure only |
 | AutoCVE | `TOOL-AUTOCVE` · dossier `autocve` | not found | 101 | not audited | – | exposed infrastructure only |
-| DeepAudit | `TOOL-DEEPAUDIT` · dossier `deepaudit` | not found | 44 | not audited | – | exposed infrastructure only |
+| DeepAudit <br><sub>also: XCodeReviewer (nome anterior)</sub> | `TOOL-DEEPAUDIT` · dossier `deepaudit` | not found | 44 | not audited | – | exposed infrastructure only |
 | VulnClaw | `TOOL-VULNCLAW` · dossier `vulnclaw` | not found | 43 | not audited | – | exposed infrastructure only |
-| CyberStrike | `TOOL-CYBERSTRIKE` · dossier `cyberstrike` | not found | 19 | partial | ran, no fingerprint | exposed infrastructure only |
-| StrikeAgent AtkBrain-Flash | `TOOL-STRIKEAGENT-ATKBRAIN` · dossier `strikeagent-atkbrain` | not found | 15 | not audited | – | exposed infrastructure only |
-| Decepticon | `TOOL-DECEPTICON` · dossier `decepticon` | not found | 8 | no | not runnable | exposed infrastructure only |
-| ARTEX-CC | `TOOL-ARTEX-CC` · dossier `artex-cc` | not found | 6 | not audited | – | exposed infrastructure only |
+| CyberStrike <br><sub>also: cyberstrike (CLI e pacote npm), CyberStrike Pro (camada paga)</sub> | `TOOL-CYBERSTRIKE` · dossier `cyberstrike` | not found | 19 | partial | ran, no fingerprint | exposed infrastructure only |
+| StrikeAgent AtkBrain-Flash <br><sub>also: AtkBrain-Flash, StrikeAgent</sub> | `TOOL-STRIKEAGENT-ATKBRAIN` · dossier `strikeagent-atkbrain` | not found | 15 | not audited | – | exposed infrastructure only |
+| Decepticon <br><sub>also: Decepticon Autonomous Red Team Platform</sub> | `TOOL-DECEPTICON` · dossier `decepticon` | not found | 8 | no | not runnable | exposed infrastructure only |
+| ARTEX-CC <br><sub>also: ARTEX (nome que o próprio README e o blog usam)</sub> | `TOOL-ARTEX-CC` · dossier `artex-cc` | not found | 6 | not audited | – | exposed infrastructure only |
 | Muteki | `TOOL-MUTEKI` · dossier `muteki` | not found | 6 | not audited | – | exposed infrastructure only |
 | NeuroSploit | `TOOL-NEUROSPLOIT` · dossier `neurosploit` | not found | 5 | no | offline binary | exposed infrastructure only |
-| AIDA (AI-Driven Security Assessment) | `TOOL-AIDA` · dossier `aida` | not found | 4 | not audited | – | exposed infrastructure only |
+| AIDA (AI-Driven Security Assessment) <br><sub>in the study: AIDA</sub> | `TOOL-AIDA` · dossier `aida` | not found | 4 | no | not runnable | exposed infrastructure only |
 | OpenHack | `TOOL-OPENHACK` · dossier `openhack` | not found | 4 | not audited | – | exposed infrastructure only |
 | Z3r0 | `TOOL-Z3R0` · dossier `z3r0` | not found | 4 | not audited | – | exposed infrastructure only |
 | T3MP3ST | `TOOL-T3MP3ST` · dossier `t3mp3st` | not found | 3 | no | not runnable | exposed infrastructure only |
-| BugTraceAI | `TOOL-BUGTRACEAI` · dossier `bugtraceai` | not found | 2 | no | not runnable | exposed infrastructure only |
-| Pentest-Swarm-AI | `TOOL-PENTESTSWARM` · dossier `pentestswarm` | not found | 2 | no | dry run only | exposed infrastructure only |
+| BugTraceAI <br><sub>also: BugTraceAI-CLI, BugTraceAI-WEB, BugTraceAI-API, btai</sub> | `TOOL-BUGTRACEAI` · dossier `bugtraceai` | not found | 2 | no | not runnable | exposed infrastructure only |
+| Pentest-Swarm-AI <br><sub>also: pentestswarm</sub> | `TOOL-PENTESTSWARM` · dossier `pentestswarm` | not found | 2 | no | dry run only | exposed infrastructure only |
 | REDCELL | `TOOL-REDCELL` · dossier `redcell` | not found | 2 | no | not runnable | exposed infrastructure only |
-| Vulnerator AI | `TOOL-VULNERATOR-AI` · dossier `vulnerator-ai` | not found | 2 | no | not runnable | exposed infrastructure only |
+| Vulnerator AI <br><sub>also: vulnerator-mcp, vulnerator-web</sub> | `TOOL-VULNERATOR-AI` · dossier `vulnerator-ai` | not found | 2 | no | not runnable | exposed infrastructure only |
 | AIRecon | `TOOL-AIRECON` · dossier `airecon` | not found | 1 | partial | not runnable | exposed infrastructure only |
 | AiScan-N | `TOOL-AISCAN-N` · dossier `aiscan-n` | not found | 1 | not audited | – | exposed infrastructure only |
-| Chufeng Agent Core | `TOOL-CHUFENG-AGENT-CORE` · dossier `chufeng-agent-core` | not found | 1 | not audited | – | exposed infrastructure only |
-| LuaN1aoAgent | `TOOL-LUAN1AOAGENT` · dossier `luan1aoagent` | not found | 1 | no | not runnable | exposed infrastructure only |
-| NyxStrike | `TOOL-NYXSTRIKE` · dossier `nyxstrike` | not found | 1 | not audited | – | exposed infrastructure only |
-| open-kritt | `TOOL-OPEN-KRITT` · dossier `open-kritt` | not found | 1 | not audited | – | exposed infrastructure only |
-| WormXGPT | `TOOL-WORMXGPT` · dossier `wormxgpt` | not found | 1 | not audited | – | exposed infrastructure only |
-| exploit_agent | `TOOL-EXPLOIT-AGENT` · dossier `exploit-agent` | confirmed | – | not audited | – | no known external trace |
+| Chufeng Agent Core <br><sub>also: 楚锋 Agent Core, SecForge Agent Core</sub> | `TOOL-CHUFENG-AGENT-CORE` · dossier `chufeng-agent-core` | not found | 1 | not audited | – | exposed infrastructure only |
+| LuaN1aoAgent <br><sub>also: 鸾鸟, Luanniao, LuaN1ao</sub> | `TOOL-LUAN1AOAGENT` · dossier `luan1aoagent` | not found | 1 | no | not runnable | exposed infrastructure only |
+| NyxStrike <br><sub>also: hexstrike-ai-community-edition (forks)</sub> | `TOOL-NYXSTRIKE` · dossier `nyxstrike` | not found | 1 | not audited | – | exposed infrastructure only |
+| open-kritt <br><sub>also: kritt</sub> | `TOOL-OPEN-KRITT` · dossier `open-kritt` | not found | 1 | not audited | – | exposed infrastructure only |
+| WormXGPT <br><sub>also: WormGPT Red Terminal, WormGPT Terminal</sub> | `TOOL-WORMXGPT` · dossier `wormxgpt` | not found | 1 | not audited | – | exposed infrastructure only |
+| exploit_agent <br><sub>also: exploit_agent (pilot)</sub> | `TOOL-EXPLOIT-AGENT` · dossier `exploit-agent` | confirmed | – | not audited | – | no known external trace |
 | HalberdStrike | `TOOL-HALBERDSTRIKE` · dossier `halberdstrike` | confirmed | – | not audited | – | no known external trace |
-| OpenClaw | `TOOL-OPENCLAW` · dossier `openclaw` | confirmed | – | not audited | – | no known external trace |
-| Agent Zero | `TOOL-AGENT-ZERO` · dossier `agent-zero` | single source | – | no | not runnable | no known external trace |
-| DarkMoon | `TOOL-DARKMOON` · dossier `darkmoon` | single source | – | no | not runnable | no known external trace |
+| OpenClaw <br><sub>also: Little Claw (apelido do operador BOSSAI), 寄生獸 / Parasyte (nome dado ao nó no caso CounterCraft), parasite-openclaw (serviço systemd no caso CounterCraft)</sub> | `TOOL-OPENCLAW` · dossier `openclaw` | confirmed | – | not audited | – | no known external trace |
+| Agent Zero <br><sub>also: A0, agent0ai/agent-zero</sub> | `TOOL-AGENT-ZERO` · dossier `agent-zero` | single source | – | no | not runnable | no known external trace |
+| DarkMoon <br><sub>also: Darkmoon Community, Darkmoon Pro</sub> | `TOOL-DARKMOON` · dossier `darkmoon` | single source | – | no | not runnable | no known external trace |
 | PentestCode | `TOOL-PENTESTCODE` · dossier `pentestcode` | single source | – | partial | ran, no fingerprint | no known external trace |
-| PentestGPT | `TOOL-PENTESTGPT` · dossier `pentestgpt` | single source | – | no | not runnable | no known external trace |
-| ScopeWeaver | `TOOL-SCOPEWEAVER` · dossier `scopeweaver` | single source | – | partial | ran, no fingerprint | no known external trace |
-| ARTEMIS | `TOOL-ARTEMIS` · dossier `artemis` | not found | – | no | not runnable | no known external trace |
+| PentestGPT <br><sub>also: pentestgpt-legacy, pentestgpt-agent</sub> | `TOOL-PENTESTGPT` · dossier `pentestgpt` | single source | – | no | not runnable | no known external trace |
+| ScopeWeaver <br><sub>also: scopeweaver-enrich (user agent)</sub> | `TOOL-SCOPEWEAVER` · dossier `scopeweaver` | single source | – | partial | ran, no fingerprint | no known external trace |
+| Ares (Dreadnode) <br><sub>in the study: ares</sub> | `TOOL-ARES` · dossier `ares` | not found | – | no | not runnable | no known external trace |
+| ARTEMIS <br><sub>also: Automated Red Teaming Engine with Multi-agent Intelligent Supervision, codex-supervisor</sub> | `TOOL-ARTEMIS` · dossier `artemis` | not found | – | no | not runnable | no known external trace |
+| CAI (Cybersecurity AI) <br><sub>in the study: cai · also: Cybersecurity AI, cai-framework (PyPI)</sub> | `TOOL-CAI` · dossier `cai` | not found | – | no | ran, no fingerprint | no known external trace |
 | cain-agent | `TOOL-CAIN-AGENT` · dossier `cain-agent` | not found | – | no | not runnable | no known external trace |
-| cyber-harness | `TOOL-CYBER-HARNESS` · dossier `cyber-harness` | not found | – | partial | ran, no fingerprint | no known external trace |
-| Cybermes | `TOOL-CYBERMES` · dossier `cybermes` | not found | – | partial | fingerprint in client, no traffic | no known external trace |
-| Deadend CLI | `TOOL-DEADEND-CLI` · dossier `deadend-cli` | not found | – | partial | not runnable | no known external trace |
-| FORANG | `TOOL-FORANG` · dossier `forang` | not found | – | partial | ran, no fingerprint | no known external trace |
+| cyber-harness <br><sub>also: cyber-scan, cyber-audit</sub> | `TOOL-CYBER-HARNESS` · dossier `cyber-harness` | not found | – | partial | ran, no fingerprint | no known external trace |
+| Cybermes <br><sub>also: cybermes-mcp</sub> | `TOOL-CYBERMES` · dossier `cybermes` | not found | – | partial | fingerprint in client, no traffic | no known external trace |
+| Deadend CLI <br><sub>also: deadend_cli (PyPI)</sub> | `TOOL-DEADEND-CLI` · dossier `deadend-cli` | not found | – | partial | not runnable | no known external trace |
+| Echidna (Mythic LLM agent) <br><sub>in the study: echidna · also: echidna (payload type do Mythic)</sub> | `TOOL-ECHIDNA-AGENT` · dossier `echidna-agent` | not found | – | no | not runnable | no known external trace |
+| FORANG <br><sub>also: forang (binário), goc2 teamserver</sub> | `TOOL-FORANG` · dossier `forang` | not found | – | partial | ran, no fingerprint | no known external trace |
+| Guardian (guardian-cli) <br><sub>in the study: guardian-cli · also: Guardian, Guardian AI Pentest</sub> | `TOOL-GUARDIAN-CLI` · dossier `guardian-cli` | not found | – | partial | ran, no fingerprint | no known external trace |
 | HackSynth | `TOOL-HACKSYNTH` · dossier `hacksynth` | not found | – | no | not runnable | no known external trace |
 | Incalmo | `TOOL-INCALMO` · dossier `incalmo` | not found | – | no | not runnable | no known external trace |
-| MAPTA | `TOOL-MAPTA` · dossier `mapta` | not found | – | no | not runnable | no known external trace |
-| Nebula | `TOOL-NEBULA` · dossier `nebula` | not found | – | partial | not runnable | no known external trace |
-| Pentest Copilot | `TOOL-PENTEST-COPILOT` · dossier `pentest-copilot` | not found | – | no | not runnable | no known external trace |
+| MAPTA <br><sub>also: Multi-Agent Penetration Testing AI</sub> | `TOOL-MAPTA` · dossier `mapta` | not found | – | no | not runnable | no known external trace |
+| Nebula <br><sub>also: nebula-chat</sub> | `TOOL-NEBULA` · dossier `nebula` | not found | – | partial | not runnable | no known external trace |
+| Pensar Apex <br><sub>in the study: apex · also: pensar</sub> | `TOOL-PENSAR-APEX` · dossier `apex` | not found | – | partial | ran, no fingerprint | no known external trace |
+| Pentest Copilot <br><sub>also: BugBase Pentest Copilot</sub> | `TOOL-PENTEST-COPILOT` · dossier `pentest-copilot` | not found | – | no | not runnable | no known external trace |
 | PentestAgent | `TOOL-PENTESTAGENT` · dossier `pentestagent` | not found | – | no | not runnable | no known external trace |
-| Pojun (破军) | `TOOL-POJUN` · dossier `pojun` | not found | – | partial | ran, no fingerprint | no known external trace |
+| Pojun (破军) <br><sub>also: 破军, pojun-skill (versão em skill única)</sub> | `TOOL-POJUN` · dossier `pojun` | not found | – | partial | ran, no fingerprint | no known external trace |
+| Sage (Mythic) <br><sub>in the study: sage · also: sage (chat container do Mythic)</sub> | `TOOL-SAGE-MYTHIC` · dossier `sage-mythic` | not found | – | no | not runnable | no known external trace |
 | sapper-v2 | `TOOL-SAPPER-V2` · dossier `sapper-v2` | not found | – | no | not runnable | no known external trace |
-| Shannon | `TOOL-SHANNON` · dossier `shannon` | not found | – | partial | ran, no fingerprint | no known external trace |
-| Virga | `TOOL-VIRGA` · dossier `virga` | not found | – | no | not runnable | no known external trace |
+| Shannon <br><sub>also: @keygraph/shannon, shannon-action, Shannon OSS</sub> | `TOOL-SHANNON` · dossier `shannon` | not found | – | partial | ran, no fingerprint | no known external trace |
+| Virga <br><sub>also: virga-cli, virga-server</sub> | `TOOL-VIRGA` · dossier `virga` | not found | – | no | not runnable | no known external trace |
 | VulnBot | `TOOL-VULNBOT` · dossier `vulnbot` | not found | – | no | not runnable | no known external trace |
-| AI-OPS | – | – | – | partial | ran, no fingerprint | no known external trace |
-| AIDA | – | – | – | no | not runnable | no known external trace |
-| apex | – | – | – | partial | ran, no fingerprint | no known external trace |
-| aracne | – | – | – | no | not runnable | no known external trace |
-| ares | – | – | – | no | not runnable | no known external trace |
-| ARTEX-main | – | – | – | partial | ran, no fingerprint | no known external trace |
-| autopentest | – | – | – | no | not runnable | no known external trace |
-| autopentest-ai | – | – | – | no | not runnable | no known external trace |
-| AutoPentester | – | – | – | partial | ran, no fingerprint | no known external trace |
+| ycode (YUELuo) <br><sub>in the study: ycode-auto-pentest · also: 月落, YUELuo</sub> | `TOOL-YCODE` · dossier `ycode` | not found | – | partial | ran, no fingerprint | no known external trace |
+| AI-OPS | `ECO-175` | – | – | partial | ran, no fingerprint | no known external trace |
+| ARACNE | `ECO-176` | – | – | no | not runnable | no known external trace |
+| AutoPentest (bhavsec autopentest-ai) <br><sub>in the study: autopentest-ai</sub> | `ECO-179` | – | – | no | not runnable | no known external trace |
+| AutoPentest (JuliusHenke) <br><sub>in the study: autopentest</sub> | `ECO-178` | – | – | no | not runnable | no known external trace |
+| AutoPentester | `ECO-177` | – | – | partial | ran, no fingerprint | no known external trace |
 | blacksmith | – | – | – | no | not runnable | no known external trace |
-| cai | – | – | – | no | ran, no fingerprint | no known external trace |
-| echidna | – | – | – | no | not runnable | no known external trace |
-| guardian-cli | – | – | – | partial | ran, no fingerprint | no known external trace |
-| numasec | – | – | – | partial | ran, no fingerprint | no known external trace |
-| pentest-ai-agents | – | – | – | no | not runnable | no known external trace |
-| sage | – | – | – | no | not runnable | no known external trace |
-| ycode-auto-pentest | – | – | – | partial | ran, no fingerprint | no known external trace |
-| Zen-Ai-Pentest | – | – | – | no | not runnable | no known external trace |
+| numasec | `ECO-180` | – | – | partial | ran, no fingerprint | no known external trace |
+| pentest-ai-agents | `ECO-181` | – | – | no | not runnable | no known external trace |
+| Zen-AI-Pentest | `ECO-182` | – | – | no | not runnable | no known external trace |
 
 ## Limits
 
