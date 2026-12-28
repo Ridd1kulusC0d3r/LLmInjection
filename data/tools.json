@@ -379,14 +379,15 @@
     "kind": "agentic-offensive-framework",
     "origin": "Project repository https://github.com/BitterSecurity/Decepticon; license: Apache-2.0; languages: Python, Go, TypeScript, Rust. Dossier: data/tool-dossiers/decepticon.json (tier B).",
     "first_seen": "2025",
-    "summary": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it.",
+    "summary": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. Its self-reported XBOW score (102 of 104) was run with each challenge's vulnerability tags as hints, and XBOW declared that benchmark saturated in July 2026, so it does not rank agents. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it.",
     "source_ids": [
       "SRC-DECEPTICON-REPO",
       "SRC-DEPSDEV-PROJECT-METRICS-2026-12",
       "SRC-OFFENSIVE-AGENCY-DECEPTICON",
       "SRC-OFFENSIVE-AGENCY-TRACKER",
       "SRC-PYPI-DECEPTICON",
-      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11"
+      "SRC-SHADOWSERVER-AGENTIC-FRAMEWORKS-2026-11",
+      "SRC-XBOW-VALIDATION-BENCHMARKS"
     ],
     "dossier_slug": "decepticon",
     "exposure_slug": "decepticon",

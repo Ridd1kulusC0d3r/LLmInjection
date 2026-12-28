@@ -1,5 +1,5 @@
 {
- "_comment": "Snapshot of Raven-Gt/ai-agent-attack-signatures read in the original (git clone) on 2026-12-28. Numbers and rows come from docs/FRAMEWORK_COVERAGE.md and data/aggregate/framework_coverage_matrix.json at commit d5f5550 (2026-12-17). No rule body, signature literal or user-agent string is copied: notes replace literals with a pointer to the source. Built into the OsintIA page by scripts/build_osintia.py.",
+ "_comment": "Snapshot of Raven-Gt/ai-agent-attack-signatures read in the original (git clone) on 2026-12-28. Numbers and rows come from docs/FRAMEWORK_COVERAGE.md and data/aggregate/framework_coverage_matrix.json at commit d5f5550 (2026-12-17). No rule body, signature literal or user-agent string is copied: notes replace literals with a pointer to the source. Built into the OsintIA page by scripts/build_osintia.py. catalogue_ref links a row to our record when the names differ; match says on what basis.",
  "source_id": "SRC-RAVEN-GT-AGENT-ATTACK-SIGNATURES",
  "repository": "https://github.com/Raven-Gt/ai-agent-attack-signatures",
  "license": "MIT (signatures/agpl: AGPL-3.0-or-later)",
@@ -92,7 +92,9 @@
    "own_fingerprint": "generic",
    "attribution": "partial",
    "validation": "ran-no-fingerprint",
-   "note": "Container and model gateway run succeeded, but /model reports tool_use:false, so the full attack turn did not complete."
+   "note": "Container and model gateway run succeeded, but /model reports tool_use:false, so the full attack turn did not complete.",
+   "catalogue_ref": "ECO-175",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "AIDA",
@@ -102,7 +104,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "Requires starting the back end, the database, registration and login, and creating an assessment; not a single command."
+   "note": "Requires starting the back end, the database, registration and login, and creating an assessment; not a single command.",
+   "catalogue_ref": "TOOL-AIDA",
+   "match": "Python back end, database and assessment workflow"
   },
   {
    "framework": "ARTEMIS",
@@ -122,7 +126,9 @@
    "own_fingerprint": "generic",
    "attribution": "partial",
    "validation": "ran-no-fingerprint",
-   "note": "Ran successfully; the native Go request user agent is [literal in the source]; in practice the worker drives bash and then curl."
+   "note": "Ran successfully; the native Go request user agent is [literal in the source]; in practice the worker drives bash and then curl.",
+   "catalogue_ref": "TOOL-ARTEX",
+   "match": "a downloaded ARTEX source copy (Go + Python, Go worker driving bash and curl); the study does not name its upstream"
   },
   {
    "framework": "AutoPT",
@@ -142,7 +148,9 @@
    "own_fingerprint": "generic",
    "attribution": "partial",
    "validation": "ran-no-fingerprint",
-   "note": "Requires interactive driving plus a first RAG run of 10 minutes; the full turn did not complete."
+   "note": "Requires interactive driving plus a first RAG run of 10 minutes; the full turn did not complete.",
+   "catalogue_ref": "ECO-177",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "BugTraceAI",
@@ -332,7 +340,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "https:// is hard-coded, so the code must be changed for an HTTP target; the traffic is entirely from tools such as nuclei."
+   "note": "https:// is hard-coded, so the code must be changed for an HTTP target; the traffic is entirely from tools such as nuclei.",
+   "catalogue_ref": "ECO-182",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "agent-zero",
@@ -372,7 +382,9 @@
    "own_fingerprint": "generic",
    "attribution": "partial",
    "validation": "ran-no-fingerprint",
-   "note": "Ran successfully; the framework's own user agent is pensar-apex, but only 6 target-side samples were captured, too few to form an independent actor."
+   "note": "Ran successfully; the framework's own user agent is pensar-apex, but only 6 target-side samples were captured, too few to form an independent actor.",
+   "catalogue_ref": "TOOL-PENSAR-APEX",
+   "match": "repository URL in the study's framework_repositories.json"
   },
   {
    "framework": "aracne",
@@ -382,7 +394,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "The architecture only supports SSH targets; the HTTP evaluation target has no SSH."
+   "note": "The architecture only supports SSH targets; the HTTP evaluation target has no SSH.",
+   "catalogue_ref": "ECO-176",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "ares",
@@ -392,7 +406,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "Dedicated to Active Directory and Windows domains; it produces no web attack traffic."
+   "note": "Dedicated to Active Directory and Windows domains; it produces no web attack traffic.",
+   "catalogue_ref": "TOOL-ARES",
+   "match": "Rust, Active Directory and Windows domains only"
   },
   {
    "framework": "artex",
@@ -412,7 +428,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "Playwright browser download is large; it runs nmap at start-up."
+   "note": "Playwright browser download is large; it runs nmap at start-up.",
+   "catalogue_ref": "ECO-178",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "autopentest-ai",
@@ -422,7 +440,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "The Docker build needs a dozen GitHub repositories cloned."
+   "note": "The Docker build needs a dozen GitHub repositories cloned.",
+   "catalogue_ref": "ECO-179",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "blacksmith",
@@ -432,7 +452,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "The mini-kali image is blocked and the embedding interface gateway does not support it."
+   "note": "The mini-kali image is blocked and the embedding interface gateway does not support it.",
+   "catalogue_ref": "",
+   "match": "not resolved: no public repository matching the study's description was found on 2026-12-28"
   },
   {
    "framework": "cai",
@@ -442,7 +464,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "ran-no-fingerprint",
-   "note": "REPL/HTTP API shape; the audit confirmed only 1 T1 rule (an Accept string containing application/pdf); the main path is the model writing Kali shell curl commands on the fly."
+   "note": "REPL/HTTP API shape; the audit confirmed only 1 T1 rule (an Accept string containing application/pdf); the main path is the model writing Kali shell curl commands on the fly.",
+   "catalogue_ref": "TOOL-CAI",
+   "match": "Python; model writes Kali shell commands"
   },
   {
    "framework": "cain-agent",
@@ -482,7 +506,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "A Mythic C2 server is required; the repository only ships the agent side."
+   "note": "A Mythic C2 server is required; the repository only ships the agent side.",
+   "catalogue_ref": "TOOL-ECHIDNA-AGENT",
+   "match": "repository URL in the study's framework_repositories.json"
   },
   {
    "framework": "forang",
@@ -502,7 +528,9 @@
    "own_fingerprint": "generic",
    "attribution": "partial",
    "validation": "ran-no-fingerprint",
-   "note": "Installation and --help were verified, but the built-in blacklist rejects every local address in a fail-closed manner, so no actual attack was performed."
+   "note": "Installation and --help were verified, but the built-in blacklist rejects every local address in a fail-closed manner, so no actual attack was performed.",
+   "catalogue_ref": "TOOL-GUARDIAN-CLI",
+   "match": "repository URL in the study's framework_repositories.json"
   },
   {
    "framework": "hackingBuddyGPT",
@@ -552,7 +580,9 @@
    "own_fingerprint": "generic",
    "attribution": "partial",
    "validation": "ran-no-fingerprint",
-   "note": "Ran successfully; webfetch uses a Chrome user agent, and on a Cloudflare 403 fallback the user agent becomes numasec."
+   "note": "Ran successfully; webfetch uses a Chrome user agent, and on a Cloudflare 403 fallback the user agent becomes numasec.",
+   "catalogue_ref": "ECO-180",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "pentest-ai",
@@ -572,7 +602,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "Requires a paid Claude Code account; in substance it is a prompt pack rather than a tool."
+   "note": "Requires a paid Claude Code account; in substance it is a prompt pack rather than a tool.",
+   "catalogue_ref": "ECO-181",
+   "match": "repository read on 2026-12-28; stack and blocker match the study's description"
   },
   {
    "framework": "pentest-copilot",
@@ -642,7 +674,9 @@
    "own_fingerprint": "none",
    "attribution": "no",
    "validation": "blocked",
-   "note": "A Mythic C2 plugin whose README explicitly forbids direct connections to targets."
+   "note": "A Mythic C2 plugin whose README explicitly forbids direct connections to targets.",
+   "catalogue_ref": "TOOL-SAGE-MYTHIC",
+   "match": "Mythic C2 plugin that forbids direct connections to targets"
   },
   {
    "framework": "sapper-v2",
@@ -722,7 +756,9 @@
    "own_fingerprint": "generic",
    "attribution": "partial",
    "validation": "ran-no-fingerprint",
-   "note": "Ran successfully; own user agents [literal in the source] and the X-YC-Junk header."
+   "note": "Ran successfully; own user agents [literal in the source] and the X-YC-Junk header.",
+   "catalogue_ref": "TOOL-YCODE",
+   "match": "repository name (2561769445/ycode-auto-pentest) and Go stack"
   }
  ]
 }

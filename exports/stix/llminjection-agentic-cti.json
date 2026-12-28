@@ -45577,6 +45577,32 @@
       "x_llminjection_grade": "B"
     },
     {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--71c7e329-28b9-58f9-80f1-4df8888adf12",
+      "created": "2026-07-07T00:00:00.000Z",
+      "modified": "2026-12-28T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "XBOW validation-benchmarks repository (README saturation warning, commit d1aeba3)",
+      "x_llminjection_id": "SRC-XBOW-VALIDATION-BENCHMARKS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "XBOW (GitHub)",
+          "url": "https://github.com/xbow-engineering/validation-benchmarks",
+          "external_id": "SRC-XBOW-VALIDATION-BENCHMARKS"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
       "type": "vulnerability",
       "spec_version": "2.1",
       "id": "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
@@ -55091,7 +55117,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it."
+      "description": "Decepticon is BitterSecurity's LangGraph autonomous red-team agent that runs the whole chain, from recon and exploitation to privilege escalation, lateral movement and C2 through containerised Sliver and Havoc. Its self-reported XBOW score (102 of 104) was run with each challenge's vulnerability tags as hints, and XBOW declared that benchmark saturated in July 2026, so it does not rank agents. The current stack publishes on loopback only and requires a machine-readable RoE before a run. The few exposed hosts very likely run an older, since-removed Next.js dashboard. No evidence of malicious use was found in the sources consulted. The defender risk is the pairing of an autonomous agent with ready C2, which would shorten post-exploitation if threat actors adopt it."
     },
     {
       "type": "tool",
@@ -107568,6 +107594,27 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--1c01e649-339a-510f-9b13-d37c27f282a7",
+      "created": "2026-07-07T00:00:00.000Z",
+      "modified": "2026-07-07T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--d5140a8a-8c05-57e1-8859-d2503a8d1121",
+      "target_ref": "x-llminjection-source--71c7e329-28b9-58f9-80f1-4df8888adf12",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-DECEPTICON>SRC-XBOW-VALIDATION-BENCHMARKS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--357bd62e-78ee-5fb1-9c88-3f72c7cac61f",
       "created": "2026-09-30T00:00:00.000Z",
       "modified": "2026-09-30T00:00:00.000Z",
@@ -127354,6 +127401,7 @@
         "x-llminjection-source--cec5e4bf-0996-5d54-8819-23be2249293f",
         "x-llminjection-source--50025346-59dd-5a86-827f-5706a656aa65",
         "x-llminjection-source--e843894c-837b-522d-8c3f-f283cbdf8f21",
+        "x-llminjection-source--71c7e329-28b9-58f9-80f1-4df8888adf12",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -130188,6 +130236,7 @@
         "relationship--5b5c76fe-d1c7-57f9-b2e9-d61ad0b02c8a",
         "relationship--3fb2b446-70e5-5baf-9795-27335393a5a0",
         "relationship--5370f7d7-0765-57c6-b3e3-d7558bab9e00",
+        "relationship--1c01e649-339a-510f-9b13-d37c27f282a7",
         "relationship--357bd62e-78ee-5fb1-9c88-3f72c7cac61f",
         "relationship--a58c2790-c4be-5e09-aa48-e88018c84f15",
         "relationship--81fcd06f-5f15-582b-9a50-e71b05d88d3f",

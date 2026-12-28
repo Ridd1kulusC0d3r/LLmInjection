@@ -1,8 +1,8 @@
 # Labs e repositórios de terceiros
 
-> Gerado por `scripts/build_third_party.py` a partir de `data/ecosystem.json`, `data/tool-dossiers/` e do rastreador de exposição. Dados de 2026-12-27. TLP:CLEAR. Nada aqui foi executado por este repositório.
+> Gerado por `scripts/build_third_party.py` a partir de `data/ecosystem.json`, `data/tool-dossiers/` e do rastreador de exposição. Dados de 2026-12-28. TLP:CLEAR. Nada aqui foi executado por este repositório.
 
-Todo repositório de terceiros que alguém pode querer rodar num laboratório, num só lugar: 10 labs para praticar, 97 frameworks de pentest e red team agêntico (91 com dossiê) e 43 ferramentas de red team e avaliação de LLM. Em 11 frameworks o uso em intrusão real está confirmado, e 34 têm consoles expostos na internet segundo o rastreador.
+Todo repositório de terceiros que alguém pode querer rodar num laboratório, num só lugar: 10 labs para praticar, 105 frameworks de pentest e red team agêntico (91 com dossiê) e 43 ferramentas de red team e avaliação de LLM. Em 11 frameworks o uso em intrusão real está confirmado, e 34 têm consoles expostos na internet segundo o rastreador.
 
 ## Antes de rodar no laboratório
 
@@ -125,11 +125,19 @@ Ordem: nível de ameaça do dossiê (A, B, C), depois hosts expostos. **Uso mali
 | MAPTA | [arthurgervais/mapta](https://github.com/arthurgervais/mapta) | MIT | 2025-08-28 | C | não encontrado | – | `TOOL-MAPTA` · dossiê `mapta` |
 | Villager (Cyberspike Villager) | sem repositório público | – | 2025-09-15 | C | fonte única | – | `TOOL-VILLAGER` · dossiê `villager` |
 | AdStrike | [capture0x/AdStrike](https://github.com/capture0x/AdStrike) | MIT | 2026-10-17 | – | sem dossiê | – | `ECO-166` |
+| AI-OPS | [antoninoLorenzo/AI-OPS](https://github.com/antoninoLorenzo/AI-OPS) | MIT | 2026-12-04 | – | sem dossiê | – | `ECO-175` |
+| ARACNE | [stratosphereips/aracne](https://github.com/stratosphereips/aracne) | GPL-2.0 | 2026-11-26 | – | sem dossiê | – | `ECO-176` |
 | ArikExploit-AI | [Bushido-Arik/arikexploit-ai](https://github.com/Bushido-Arik/arikexploit-ai) | MIT | 2026-12-23 | – | sem dossiê | – | `ECO-171` |
+| AutoPentest (bhavsec autopentest-ai) | [bhavsec/autopentest-ai](https://github.com/bhavsec/autopentest-ai) | Apache-2.0 | 2026-02-22 | – | sem dossiê | – | `ECO-179` |
+| AutoPentest (JuliusHenke) | [JuliusHenke/autopentest](https://github.com/JuliusHenke/autopentest) | PolyForm-Noncommercial-… | 2026-08-22 | – | sem dossiê | – | `ECO-178` |
+| AutoPentester | [YasodGinige/AutoPentester](https://github.com/YasodGinige/AutoPentester) | MIT | 2026-09-25 | – | sem dossiê | – | `ECO-177` |
 | Halberd | [vectra-ai-research/Halberd](https://github.com/vectra-ai-research/Halberd) | GPL-3.0 | 2026-04-08 | – | sem dossiê | – | `ECO-169` |
+| numasec | [FrancescoStabile/numasec](https://github.com/FrancescoStabile/numasec) | AGPL-3.0 | 2026-05-09 | – | sem dossiê | – | `ECO-180` |
+| pentest-ai-agents | [0xSteph/pentest-ai-agents](https://github.com/0xSteph/pentest-ai-agents) | MIT | 2026-08-16 | – | sem dossiê | – | `ECO-181` |
 | Rogue | [faizann24/rogue](https://github.com/faizann24/rogue) | GPL-3.0 | 2025-06-18 | – | sem dossiê | – | `ECO-167` |
 | TARS (Threat Assessment & Response System) | [osgil-defense/tars](https://github.com/osgil-defense/tars) | MIT | 2025-01-17 | – | sem dossiê | – | `ECO-170` |
 | Vibe Pentest | [ok-helloworld/vibe-pentest](https://github.com/ok-helloworld/vibe-pentest) | AGPL-3.0 | 2026-09-21 | – | sem dossiê | – | `ECO-168` |
+| Zen-AI-Pentest | [SHAdd0WTAka/Zen-Ai-Pentest](https://github.com/SHAdd0WTAka/Zen-Ai-Pentest) | MIT | 2026-08-01 | – | sem dossiê | – | `ECO-182` |
 
 ## Ferramentas de red team e avaliação de LLM
 

@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **96** | **177** | **228** | **310** | **28** | **1188** |
+| **96** | **177** | **228** | **310** | **28** | **1189** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **88** | **32** | **33** | **12** | **1204** | **174** |
+| **40** | **88** | **32** | **33** | **12** | **1204** | **182** |
 
 <!-- gen:stats:end -->
 
@@ -1837,7 +1837,7 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 827 |
+| **A** | Primary or authoritative | 828 |
 | **B** | Strong secondary | 292 |
 | **C** | Reputable press | 51 |
 | **D** | Community | 17 |
@@ -1852,7 +1852,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | **C** | Secondary or commercial-interest | 127 |
 | **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
-| **F** | Cannot be judged | 4 |
+| **F** | Cannot be judged | 5 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
@@ -1861,7 +1861,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | **3** | Possibly true (relayed) | 174 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 33 |
+| **6** | Cannot be judged | 34 |
 
 <!-- gen:source-grades:end -->
 
@@ -1897,7 +1897,7 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 7 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
 | `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 25 |
-| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 51 |
+| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 59 |
 | `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 20 |
 | `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 18 |
 | `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 23 |

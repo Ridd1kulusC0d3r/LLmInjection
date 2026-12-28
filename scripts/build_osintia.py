@@ -47,19 +47,31 @@ def collect() -> dict:
     sig = _load(ROOT / "data" / "agent-signatures.json")
     exp = _load(ROOT / "data" / "exposure" / "offensive-agency.json")
     tools = _load(ROOT / "data" / "tools.json")
+    eco = {e["id"]: e for e in _load(ROOT / "data" / "ecosystem.json")}
+    by_id = {t["id"]: t for t in tools}
     by_name = {norm(t["name"]): t for t in tools}
     active = {a["tool_id"]: a["active"] for a in exp["agents"]}
+    aliases = {}
+    for p in (ROOT / "data" / "tool-dossiers").glob("*.json"):
+        d = _load(p)
+        aliases[p.stem] = [a for a in (d.get("identity") or {}).get("aliases", []) if not a.startswith(("ghcr.io/", "docker.io/"))]
 
     rows, seen = [], set()
 
-    def row(name: str, tool: dict | None, audit: dict | None) -> dict:
-        tid = tool["id"] if tool else ""
-        act = active.get(tid) if tid else None
+    def row(name: str, tool: dict | None, audit: dict | None, eco_rec: dict | None = None) -> dict:
+        tid = tool["id"] if tool else (eco_rec["id"] if eco_rec else "")
+        act = active.get(tid) if tool else None
         att = audit["attribution"] if audit else "not-audited"
+        study = (audit or {}).get("framework", "")
+        dossier = (tool or {}).get("dossier_slug") or ""
+        aka = [a for a in aliases.get(dossier, []) if norm(a) not in (norm(name), norm(study))]
         return {
             "name": name,
+            "study_name": study if study and norm(study) != norm(name) else "",
+            "aka": aka,
             "ref": tid,
-            "dossier": (tool or {}).get("dossier_slug") or "",
+            "dossier": dossier,
+            "repo": (eco_rec or {}).get("url", ""),
             "tier": (tool or {}).get("tier") or "",
             "evidence": (tool or {}).get("malicious_use_evidence") or "",
             "active": act,
@@ -68,12 +80,16 @@ def collect() -> dict:
             "validation": (audit or {}).get("validation", ""),
             "stack": (audit or {}).get("stack", ""),
             "note": (audit or {}).get("note", ""),
+            "match": (audit or {}).get("match", ""),
             "lens": lens(att, act),
         }
 
     for f in sig["frameworks"]:
-        tool = by_name.get(norm(f["framework"]))
-        rows.append(row(tool["name"] if tool else f["framework"], tool, f))
+        ref = f.get("catalogue_ref")
+        tool = by_id.get(ref) if ref else by_name.get(norm(f["framework"]))
+        eco_rec = eco.get(ref) if ref else None
+        name = tool["name"] if tool else (eco_rec["name"] if eco_rec else f["framework"])
+        rows.append(row(name, tool, f, eco_rec))
         if tool:
             seen.add(tool["id"])
     # frameworks the signature study did not audit but that are exposed online or confirmed in intrusions
@@ -92,6 +108,7 @@ def collect() -> dict:
         "audited": len(audited),
         "not_audited": len(rows) - len(audited),
         "audited_in_catalogue": sum(1 for r in audited if r["ref"]),
+        "audited_named_differently": sum(1 for r in audited if r["study_name"]),
         "audited_not_in_catalogue": sum(1 for r in audited if not r["ref"]),
         "lens": {k: sum(1 for r in rows if r["lens"] == k) for k in LENS_ORDER},
         "attribution": {k: sum(1 for r in audited if r["attribution"] == k) for k in ("yes", "partial", "no")},
@@ -169,6 +186,9 @@ T = {
         ],
         "incons": "Divergências na própria fonte",
         "dossier": "dossiê",
+        "study_as": "no estudo",
+        "aka": "também",
+        "names": "Nomes diferentes: {n} frameworks aparecem no estudo com um nome e no nosso catálogo com outro. A tabela mostra os dois, mais os apelidos dos dossiês, e a busca da página encontra qualquer um deles.",
         "source": "Fonte",
         "read": "lido no original em",
         "regional": "Impacto regional não demonstrado nas fontes consultadas.",
@@ -226,6 +246,9 @@ T = {
         ],
         "incons": "Inconsistencies in the source itself",
         "dossier": "dossier",
+        "study_as": "in the study",
+        "aka": "also",
+        "names": "Different names: {n} frameworks appear in the study under one name and in our catalogue under another. The table shows both, plus the dossier aliases, and the page search finds any of them.",
         "source": "Source",
         "read": "read in the original on",
         "regional": "Regional impact not demonstrated in the sources consulted.",
@@ -264,11 +287,25 @@ def markdown(d: dict, lang: str) -> str:
     out += [f"| {L['lens'][k]} | {c['lens'][k]} |" for k in LENS_ORDER]
     out += ["", f"## {L['beh']}", "", L["beh_note"], "", "| " + " | ".join(L["beh_cols"]) + " |", "|---|---:|---:|---:|"]
     out += [f"| {L['beh_rows'][b['key']]} | {b['agent']} | {b['scanner']} | {b['attacker'] or '–'} |" for b in d["behaviour"]]
-    out += ["", f"## {L['table']} ({c['rows']})", "", "| " + " | ".join(L["cols"]) + " |", "|---|---|---|---:|---|---|---|"]
+    out += [
+        "",
+        f"## {L['table']} ({c['rows']})",
+        "",
+        L["names"].format(n=c["audited_named_differently"]),
+        "",
+        "| " + " | ".join(L["cols"]) + " |",
+        "|---|---|---|---:|---|---|---|",
+    ]
     for r in d["rows"]:
+        alt = []
+        if r.get("study_name"):
+            alt.append(f"{L['study_as']}: {r['study_name']}")
+        if r.get("aka"):
+            alt.append(f"{L['aka']}: " + ", ".join(r["aka"][:4]))
+        name = r["name"] + (f" <br><sub>{' · '.join(alt)}</sub>" if alt else "")
         rec = (f"`{r['ref']}`" if r["ref"] else "–") + (f" · {L['dossier']} `{r['dossier']}`" if r["dossier"] else "")
         out.append(
-            f"| {r['name']} | {rec} | {L['ev'].get(r['evidence'], '–')} | {nf(r['active']) if r['active'] else '–'} | "
+            f"| {name} | {rec} | {L['ev'].get(r['evidence'], '–')} | {nf(r['active']) if r['active'] else '–'} | "
             f"{L['att'][r['attribution']]} | {L['val'].get(r['validation'], '–')} | {L['lens'][r['lens']]} |"
         )
     out += ["", f"## {L['limits']}", ""] + [f"- {x}" for x in L["limit_items"]]
