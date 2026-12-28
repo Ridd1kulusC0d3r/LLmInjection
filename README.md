@@ -14,7 +14,7 @@
 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md)
 <!-- /lang-bar -->
 
-**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/)** · [Documentation](docs/README.md) · [Methodology](docs/METHODOLOGY.md) · [API](docs/PUBLISHING.md) · [Roadmap](docs/ROADMAP.md)
+**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/)** · [News](docs/NEWS.md) · [Documentation](docs/README.md) · [Methodology](docs/METHODOLOGY.md) · [API](docs/PUBLISHING.md) · [Roadmap](docs/ROADMAP.md)
 
 ## The landscape in 2026
 
@@ -70,37 +70,37 @@ Of the **28 techniques** tracked, **23** have activity observed in the wild, **2
 
 Attribution is the weakest link: AI use is usually **inferred from artifacts**, vendors track actors under their own labels, and those labels are kept as published, never merged without evidence. The [methodology](docs/METHODOLOGY.md) explains the source grades (A to E), the confidence levels and how each technique maps to MITRE ATLAS, OWASP, NIST and Google SAIF.
 
-<a href="https://ridd1kulusc0d3r.github.io/LLmInjection/"><img src="assets/explorer-tour.gif" alt="Explorer tour: dashboard, actors using AI, landscape, the graph with a pinned selection, the coverage matrix sorted by priority with a technique opened, actors by technique, timeline, ecosystem, dark theme and the Portuguese interface" width="100%"></a>
+<a href="https://ridd1kulusc0d3r.github.io/LLmInjection/"><img src="assets/explorer-tour.gif" alt="Explorer tour: the hero with stat cards and confidence bars, start by role, the state of the evidence, dated news, offensive AI agents exposed on the internet, the defense matrix, technique coverage, the graph pivoted from an actor to a campaign, the timeline in lanes, labs and third-party repositories, dark theme and the Portuguese interface" width="100%"></a>
 
-<sub>A tour of the Explorer: dashboard, actors using AI, landscape, graph, the coverage matrix (sort, drill down, actors by technique), timeline, ecosystem, dark theme and the language switch. Click it to open the live site, which is rebuilt from the datasets on every merge to main.</sub>
+<sub>A tour of the Explorer's seven sections: Overview (stat cards, start by role, state of the evidence), News, Threats (offensive tools and exposure, labs), Techniques (defense matrix), Detection &amp; defence (coverage), Analysis (graph) and the timeline, then the dark theme and the language switch. Click it to open the live site, which is rebuilt from the datasets on every merge to main.</sub>
 
 <table>
 <tr>
-<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=graph"><img src="assets/explorer-graph.gif" alt="Graph interaction: hover traces a node, a click pins it and lists its linked records, a linked record is selected, the view is dragged and zoomed, two columns are hidden and the whole graph is shown" width="100%"></a></td>
-<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=overview"><img src="assets/explorer-filters.gif" alt="Dashboard filters: a confidence segment filters the Explorer and shows a removable chip, a maturity bar opens the coverage matrix filtered, and a source-grade bar opens the filtered source registry" width="100%"></a></td>
+<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=graph"><img src="assets/explorer-graph.gif" alt="Graph: the defender's chain around one actor from who to evidence, technique, detection and control; hover traces a technique, a double-click pivots onto it, the depth widens to the whole chain, two types are hidden and the aggregated overview of the dataset is shown" width="100%"></a></td>
+<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=overview"><img src="assets/explorer-filters.gif" alt="Dashboard filters: a confidence segment filters the Explorer and shows a removable chip, the actor list follows the filter, a maturity bar opens technique coverage filtered, and a reliability bar opens the filtered source registry" width="100%"></a></td>
 </tr>
 <tr>
-<td><sub><b>Graph.</b> Click a node to pin it and trace its links, jump along a link, drag to pan, zoom with the buttons or Ctrl + wheel, hide columns by type.</sub></td>
+<td><sub><b>Graph.</b> Read left to right as the defender's chain: who, evidence, how, detect, mitigate. Hover to trace links, double-click to pivot, widen the depth to the full chain, hide types, or switch to the aggregated overview.</sub></td>
 <td><sub><b>Selectable charts.</b> Every bar, meter and confidence segment on the dashboard is a filter; active filters show as chips.</sub></td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=graph&focus=LLMI-T015"><img src="assets/explorer-orchestration.gif" alt="Graph focused on LLMI-T015 Agentic Attack Orchestration: 17 actors, 27 campaigns and 18 incidents linked to the technique, a campaign and its actor selected, then the view refocused on the actor and shown in Portuguese" width="100%"></a></td>
-<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=timeline&tech=LLMI-T015"><img src="assets/explorer-timeline.gif" alt="Chronology filtered by technique: a monthly histogram and the campaigns and incidents of Agentic Attack Orchestration, newest first, with one record opened, then the filter switched to AI-Assisted Tooling Development" width="100%"></a></td>
+<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=graph&focus=LLMI-T015"><img src="assets/explorer-orchestration.gif" alt="Graph focused on LLMI-T015 Agentic Attack Orchestration: the technique's neighbourhood, a pivot onto the VAPOR PANDA ARTEX campaign, its chain down to detections and controls, a pivot onto its actor, then the same view in Portuguese" width="100%"></a></td>
+<td width="50%"><a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=timeline&tech=LLMI-T015"><img src="assets/explorer-timeline.gif" alt="Timeline in lanes: lanes by actor and by case with bursts and quiet periods, filtered to Agentic Attack Orchestration, shown as a dated list with one record opened, then switched to AI-Assisted Tooling Development" width="100%"></a></td>
 </tr>
 <tr>
-<td><sub><b>Focus on a technique.</b> <code>#tab=graph&amp;focus=LLMI-T015</code> keeps only the record, its links and the actors behind its evidence. Any selected node has a <i>Focus on this</i> button.</sub></td>
-<td><sub><b>Chronology by technique.</b> <code>#tab=timeline&amp;tech=LLMI-T015</code> filters the timeline and draws evidence per month.</sub></td>
+<td><sub><b>Focus on a technique.</b> <code>#tab=graph&amp;focus=LLMI-T015</code> keeps only the record and its neighbourhood; a double-click pivots onto any campaign or actor in it.</sub></td>
+<td><sub><b>Timeline in lanes.</b> <code>#tab=timeline&amp;tech=LLMI-T015</code> filters the timeline; lanes by actor or by case show bursts and silences, and the list view opens each record.</sub></td>
 </tr>
 </table>
 
-<a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=reports"><img src="assets/explorer-spaces.gif" alt="The Explorer's spaces: Reports with the ARTEX dossier rendered in the site's style, Trends by technique, AI role and nexus, the TTP catalogue, ranked hunting hypotheses, detection rule files and the threat model by attack surface" width="100%"></a>
+<a href="https://ridd1kulusc0d3r.github.io/LLmInjection/#tab=reports"><img src="assets/explorer-spaces.gif" alt="The Explorer's spaces: Reports with the ARTEX dossier rendered in the site's style, offensive AI agent exposure with its BLUF and the AOF quadrant, Trends by event date, the TTP catalogue, ranked hunting hypotheses, competing hypotheses (ACH) and the threat model by attack surface" width="100%"></a>
 
-<sub><b>Spaces.</b> Reports (the platform's own report plus every product under <code>reports/</code>, rendered in the site), Trends, TTPs, Hunting, Detection and Threat modeling, all computed from the same graph.</sub>
+<sub><b>Spaces.</b> Reports (the platform's own report plus every product under <code>reports/</code>, rendered in the site), offensive-tool exposure and the AOF quadrant, Trends, TTPs, Hunting, ACH and Threat modeling, all computed from the same graph.</sub>
 
-<sub>Regenerate the GIFs with `node scripts/record_tour.js <url> <frames> tour|graph|filters|orchestration|timeline|spaces` and `python scripts/make_tour_gif.py <frames> assets/explorer-<name>.gif`.</sub>
+<sub>Regenerate the GIFs from a local build (`python scripts/build_site.py --out _site`, then serve `_site`) with `node scripts/record_tour.js <url> <frames> tour|graph|filters|orchestration|timeline|spaces` and `python scripts/make_tour_gif.py <frames> assets/explorer-<name>.gif`.</sub>
 
 ### ▶ Video tour (80 s, narrated)
 

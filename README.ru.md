@@ -10,7 +10,7 @@
 
 Открытая аналитика угроз для систем ИИ, LLM и агентов: субъекты угроз, кампании, техники атак, безопасные тестовые случаи, обнаружение и меры защиты, связанные со свидетельствами, на которых держится каждое утверждение.
 
-**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#lang=ru)** · [Документация](docs/README.md) · [Методология](docs/METHODOLOGY.md)
+**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#lang=ru)** · [Новости](docs/NEWS.md) · [Документация](docs/README.md) · [Методология](docs/METHODOLOGY.md)
 
 ---
 

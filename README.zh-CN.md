@@ -10,7 +10,7 @@
 
 面向 AI、大语言模型（LLM）与智能体系统的开放威胁情报：攻击者、攻击活动、攻击技术、安全测试用例、检测和控制措施，并与支撑每条结论的证据相互关联。
 
-**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#lang=zh)** · [文档](docs/README.md) · [方法论](docs/METHODOLOGY.md)
+**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#lang=zh)** · [新闻](docs/NEWS.md) · [文档](docs/README.md) · [方法论](docs/METHODOLOGY.md)
 
 ---
 

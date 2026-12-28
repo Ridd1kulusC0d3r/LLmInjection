@@ -10,7 +10,7 @@
 
 Inteligencia de amenazas abierta para sistemas de IA, LLM y agentes: actores, campañas, técnicas de ataque, casos de prueba seguros, detecciones y controles, vinculados a la evidencia que respalda cada afirmación.
 
-**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#lang=es)** · [Documentación](docs/README.md) · [Panorama de América Latina](docs/es/PANORAMA-LATAM.md) · [Metodología](docs/METHODOLOGY.md)
+**[Explorer](https://ridd1kulusc0d3r.github.io/LLmInjection/#lang=es)** · [Noticias](docs/NEWS.md) · [Documentación](docs/README.md) · [Panorama de América Latina](docs/es/PANORAMA-LATAM.md) · [Metodología](docs/METHODOLOGY.md)
 
 ---
 
