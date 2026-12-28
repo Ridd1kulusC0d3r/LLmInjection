@@ -70,16 +70,16 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 ### A base em números
 
 <!-- BEGIN cti:report-base -->
-Contagens de `data/stats.json` em 2026-12-27. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
+Contagens de `data/stats.json` em 2026-12-28. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 96 | 4 | 90 | 2 | 71 | 85 |
 | Campanhas | 177 | 14 | 160 | 3 | 107 | 157 |
 | Incidentes | 228 | 27 | 185 | 16 | 88 | 187 |
-| Relações no grafo | 1202 | 58 | 1089 | 55 | 348 | 1055 |
+| Relações no grafo | 1204 | 58 | 1091 | 55 | 348 | 1057 |
 
-**Fontes:** 1184. Confiabilidade A 416, B 522, C 127, D 114; credibilidade 1 176, 2 800, 3 174, 4 1, 6 33. **Vulnerabilidades:** 310. **Detecções:** 87 (N0 54, N1 4, N2 29, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1187. Confiabilidade A 417, B 524, C 127, D 114; credibilidade 1 176, 2 803, 3 174, 4 1, 6 33. **Vulnerabilidades:** 310. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -120,7 +120,7 @@ Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliab
 
 O país saiu do texto livre e virou quatro campos: país em código ISO (ou vazio), tipo de nexo, base da atribuição e confiança da atribuição. A atribuição é a dos fornecedores citados, não nossa, e a contagem não é um ranking de países (seção 5).
 
-O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->29<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
+O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->30<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
 
 ### O que isso muda neste relatório
 

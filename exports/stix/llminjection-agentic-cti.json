@@ -14670,6 +14670,25 @@
       "description": "A Python process that loads or ingests model artifacts (transformers, diffusers, safetensors, huggingface_hub, LoRA or torch.load helpers) opens a connection to a public request-inspection collector such as webhook.site, or to a wildcard-DNS alias of the cloud metadata address (169.254.169.254.sslip.io). JFrog's 2026-12-23 report on 40+ Hugging Face repositories aimed at model-ingestion infrastructure describes pickle payloads that collected environment data and metadata probes and posted them to a webhook.site collector, and SSRF probes through sslip.io. Complements DET-AI-061 and DET-AI-057. Sigma rule with a synthetic fixture (tests/sigma), replayed by scripts/synthetic_replay.py, which set the status from that replay; not tested against production telemetry."
     },
     {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--4eb6cd74-1876-5f17-a970-6243d5436688",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List",
+      "x_llminjection_id": "DET-AI-089",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "An MCP tools/call request names a tool that connects to or reconfigures a backend (connect_to_jupyter, connect_*, configure_*, set_*_url) and passes an http(s) or ws(s) URL that is not loopback or an approved host. CVE-2026-160650 (GHSA-m6qm-2v92-7wx4, CVSS 4.0 7.1) records that jupyter-mcp-server 0.22.1 to before 2.2.6 let any MCP caller repoint the backend Jupyter URL and token, redirecting notebook and code-execution traffic. Complements DET-AI-061. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. The advisory reports no exploitation in the wild."
+    },
+    {
       "type": "x-llminjection-source",
       "spec_version": "2.1",
       "id": "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
@@ -45449,6 +45468,84 @@
           "source_name": "NIST",
           "url": "https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd",
           "external_id": "SRC-NIST-SP-2400-102-IPD-2026"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--de0b50bf-fa8a-5891-a4b8-09af0230e86b",
+      "created": "2026-12-28T00:00:00.000Z",
+      "modified": "2026-12-28T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "GitHub advisory GHSA-m6qm-2v92-7wx4 (CVE-2026-160650): jupyter-mcp-server connect_to_jupyter tool lacks authorization and lets callers repoint the backend Jupyter URL and token",
+      "x_llminjection_id": "SRC-GHSA-M6QM-2V92-7WX4-JUPYTER-MCP",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-m6qm-2v92-7wx4",
+          "external_id": "SRC-GHSA-M6QM-2V92-7WX4-JUPYTER-MCP"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--cec5e4bf-0996-5d54-8819-23be2249293f",
+      "created": "2026-12-27T00:00:00.000Z",
+      "modified": "2026-12-28T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Google DeepMind: dedicated cryptanalysis safeguards for Gemini (rollout on Carbon and Neon models)",
+      "x_llminjection_id": "SRC-GOOGLE-DEEPMIND-GEMINI-CRYPTANALYSIS-SAFEGUARDS-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "external_id": "SRC-GOOGLE-DEEPMIND-GEMINI-CRYPTANALYSIS-SAFEGUARDS-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--50025346-59dd-5a86-827f-5706a656aa65",
+      "created": "2026-12-18T00:00:00.000Z",
+      "modified": "2026-12-28T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Push Security: InstallFix campaign teardown, fake install pages for Claude Code, Qwen Code, Hermes Agent and more via Bing SEO poisoning",
+      "x_llminjection_id": "SRC-PUSH-INSTALLFIX-BING-SEO-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Push Security",
+          "url": "https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning",
+          "external_id": "SRC-PUSH-INSTALLFIX-BING-SEO-2026-12"
         }
       ],
       "x_llminjection_grade": "A"
@@ -81669,6 +81766,48 @@
       "target_ref": "threat-actor--69dabda1-75b1-5e4c-968a-2785a7a7a6be",
       "confidence": 30,
       "x_llminjection_id": "REL-1372",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--52d12c93-5a3d-554e-94f7-2c97e16ab330",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--4eb6cd74-1876-5f17-a970-6243d5436688",
+      "target_ref": "attack-pattern--15a4def0-bb39-5a6a-b374-ca0febde9e8a",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1373",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f31956a6-56e4-547c-9117-56a2f0750f41",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--4eb6cd74-1876-5f17-a970-6243d5436688",
+      "target_ref": "attack-pattern--d592c03b-4f3b-5536-b076-d58b1e38b851",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1374",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -125208,16 +125347,54 @@
       "target_ref": "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9"
     },
     {
-      "type": "report",
       "spec_version": "2.1",
-      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
-      "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-27T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-27",
+      "created": "2026-12-28T00:00:00.000Z",
+      "modified": "2026-12-28T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--f1c56ca8-950c-563d-a4d4-88e6959c9218",
+      "name": "DET-AI-089 MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List\nid: fd1ed9c4-16c4-435b-b41b-7701167a35c2\nstatus: experimental\ndescription: >\n  Detects an MCP tools/call request whose tool name says it connects to or reconfigures a backend (connect_to_jupyter,\n  connect_*, configure_*, set_*_url, switch_*) and whose arguments carry an http(s) or ws(s) URL that is not loopback\n  or an approved internal host. GitHub advisory GHSA-m6qm-2v92-7wx4 (CVE-2026-160650, published 2026-12-28, CVSS 4.0\n  7.1, CWE-862) says that in jupyter-mcp-server 0.22.1 to before 2.2.6 the connect_to_jupyter tool had no authorization\n  check, so any caller able to invoke MCP tools could supply its own Jupyter URL and token, redirecting notebook and\n  code-execution traffic and making server-side requests. An agent steered by injected content can make the same call.\n  Fixed in 2.2.6. The advisory does not report exploitation in the wild. Complements DET-AI-061 (fetch tool to\n  metadata or internal addresses). Not tested against production telemetry.\nreferences:\n  - https://github.com/advisories/GHSA-m6qm-2v92-7wx4\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-28\ntags:\n  - attack.defense-evasion\n  - attack.t1562\n  - attack.command-and-control\n  - attack.t1090\n  - llminjection.det-ai-089\n  - llminjection.llmi-t008\n  - llminjection.llmi-t024\nlogsource:\n  category: application\n  product: mcp\n  definition: 'MCP client, host or gateway logs that record JSON-RPC method, tool name (mcp.tool.name) and the serialized tool arguments (mcp.tool.arguments).'\ndetection:\n  selection_method:\n    mcp.method: 'tools/call'\n  selection_repoint_tool:\n    mcp.tool.name|re: '(?i)^(connect|configure|set|switch)[_a-z0-9]*(url|endpoint|server|backend|host|jupyter)?'\n  selection_url_arg:\n    mcp.tool.arguments|re: '(?i)(https?|wss?)://'\n  filter_approved:\n    mcp.tool.arguments|re: '(?i)(https?|wss?)://(127\\.0\\.0\\.1|localhost|\\[::1\\])(:|/|\")'\n  condition: selection_method and selection_repoint_tool and selection_url_arg and not filter_approved\nfalsepositives:\n  - A user deliberately connecting a notebook server on another approved internal host; add that host to filter_approved.\n  - Setup flows in which an operator, not the agent, configures the backend once; scope the rule to agent-initiated calls.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-28T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-089"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-28T00:00:00.000Z",
+      "modified": "2026-12-28T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--433a826a-8afa-5817-944e-f6a968d24364",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--f1c56ca8-950c-563d-a4d4-88e6959c9218",
+      "target_ref": "x-llminjection-detection--4eb6cd74-1876-5f17-a970-6243d5436688"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-28T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "LLMInjection AI-threat dataset, 2026-12-28",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -125227,7 +125404,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-27T00:00:00.000Z",
+      "published": "2026-12-28T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -125962,6 +126139,7 @@
         "x-llminjection-detection--3f318dc3-f377-5fd4-8252-97c969a55440",
         "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9",
         "x-llminjection-detection--871bdaac-ad71-55d3-88c3-ec19a974260b",
+        "x-llminjection-detection--4eb6cd74-1876-5f17-a970-6243d5436688",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -127146,6 +127324,9 @@
         "x-llminjection-source--61e8fc36-b0c2-5c41-be5a-2f0ddad5b23b",
         "x-llminjection-source--89e0cb3d-a3cc-5e63-b7ac-6f074d4fae91",
         "x-llminjection-source--c65b73d8-8786-506e-95ea-19defaa9adaf",
+        "x-llminjection-source--de0b50bf-fa8a-5891-a4b8-09af0230e86b",
+        "x-llminjection-source--cec5e4bf-0996-5d54-8819-23be2249293f",
+        "x-llminjection-source--50025346-59dd-5a86-827f-5706a656aa65",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -128753,6 +128934,8 @@
         "relationship--11939348-d12f-5959-ba30-99fe97b181a3",
         "relationship--f119c669-9d86-5f21-a80e-89ca7e244649",
         "relationship--d3e0fffb-07bd-5ab8-a37f-7cd282bfdd7d",
+        "relationship--52d12c93-5a3d-554e-94f7-2c97e16ab330",
+        "relationship--f31956a6-56e4-547c-9117-56a2f0750f41",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -130766,7 +130949,9 @@
         "indicator--fc886ed0-69d4-5fa1-9c7f-8a14490a3bec",
         "relationship--a8e1261e-9cdd-53bd-af75-6bf8272b35fa",
         "indicator--512899f7-af68-5a8d-8dcd-e47d7646aebf",
-        "relationship--6a1c9286-7c18-55c9-a3e0-89fccb5aca78"
+        "relationship--6a1c9286-7c18-55c9-a3e0-89fccb5aca78",
+        "indicator--f1c56ca8-950c-563d-a4d4-88e6959c9218",
+        "relationship--433a826a-8afa-5817-944e-f6a968d24364"
       ]
     }
   ]

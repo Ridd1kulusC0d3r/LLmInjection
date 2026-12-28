@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-28 — Digest of 28 December: Gemini cryptanalysis safeguards, jupyter-mcp-server backend repointing, InstallFix
+
+- Queue: `RQ-DIG-20261228-01..07` (candidates, nothing promoted): Google DeepMind cryptanalysis safeguards on Gemini (A), CVE-2026-160650 jupyter-mcp-server (A, GitHub advisory read), CVE-2026-160676 Magic Cloud MCP and CVE-2026-160652 drawio-mcp-server (D, read only through EchelonGraph; GitHub fetches rate-limited), Push Security InstallFix teardown (A, recovered from 18 Dec), AI-generated clergy Pix fraud in Brazil (C) and arXiv 2612.36512 entropy screen (D, recovered, original not read).
+- Detection `DET-AI-089`: an MCP tool call repoints a backend endpoint to a host outside the approved list (Sigma, experimental). tested/N2 by synthetic replay, not tested against production telemetry. Relationships `REL-1373..1374` (detects `LLMI-T008`, `LLMI-T024`), source `SRC-GHSA-M6QM-2V92-7WX4-JUPYTER-MCP` (grade A). Complements `DET-AI-061`.
+- Defense: `examples/mcp_endpoint_repoint_guard.py` (blocks `connect_*`/`configure_*`/`set_*` tool calls whose URL arguments leave the allowlist), with tests.
+- News: `NEWS-20261228-01..03`, with sources `SRC-GOOGLE-DEEPMIND-GEMINI-CRYPTANALYSIS-SAFEGUARDS-2026-12` and `SRC-PUSH-INSTALLFIX-BING-SEO-2026-12` (grade A). Technique candidate `CAND-033` (InstallFix).
+
 ## 2026-12-27 — Deep sweep: ARTEX victims, Latin America, MCP and model-supply-chain flaws, ATLAS v2026.12, radar repair
 
 - **Records:** 67 sources, 4 actors, 19 incidents, 10 campaigns, 17 vulnerabilities and 59 relationships (`REL-1314..1372`). Each original was opened and read; the summary says so where only an abstract, a landing page or a press report was available. New records use `ai_role_basis: label-only`.
