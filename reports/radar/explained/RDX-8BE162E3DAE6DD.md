@@ -6,14 +6,14 @@ Fonte: <https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-a
 
 | Campo | Valor |
 |---|---|
-| Pista do radar | `RDR-8BE162E3DAE6DD` · 75 pontos |
+| Pista do radar | `RDR-8BE162E3DAE6DD` · 91 pontos |
 | Publicado / coletado | 2026-12-19 / 2026-12-25 |
-| Publicadores | Amazon Web Services |
-| Tipo | research |
-| Admiralty | A2 |
+| Publicadores | Amazon Web Services, Sekoia, LLMInjection |
+| Tipo | incident |
+| Admiralty | A1 |
 | Status de evidência | reported |
-| Confiança automática | low |
-| Técnicas (automático) | LLMI-T015, LLMI-T021 |
+| Confiança automática | moderate |
+| Técnicas (automático) | LLMI-T024, LLMI-T015, LLMI-T016 |
 | Ainda no radar | sim |
 
 ## Grafo
@@ -22,89 +22,103 @@ Fonte: <https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-a
 graph LR
   nRDX_8BE162E3DAE6DD(["How to detect and defend against ARTEX AI agent activity in "])
   nPUB_Amazon_Web_Services["Amazon Web Services (A)"]
+  nPUB_Sekoia["Sekoia (B)"]
+  nPUB_LLMInjection["LLMInjection (C)"]
+  nLLMI_T024{{"LLMI-T024 Exposed or Misconfigured AI Services"}}
+  nFW_AML_T0132["MITRE ATLAS AML.T0132"]
   nLLMI_T015{{"LLMI-T015 Agentic Attack Orchestration"}}
   nFW_AML_T0124["MITRE ATLAS AML.T0124"]
-  nLLMI_T021{{"LLMI-T021 Agent Tool Poisoning and Rug Pull"}}
-  nFW_AML_T0110["MITRE ATLAS AML.T0110"]
-  nDET_AI_032[["DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve"]]
-  nDET_AI_048[["DET-AI-048 Agentic Offensive Framework Fingerprints (User Ag"]]
-  nDET_AI_058[["DET-AI-058 Internal Scanner or Asset Platform Hands Targets "]]
+  nLLMI_T016{{"LLMI-T016 AI Gateway Credential Compromise"}}
+  nDET_AI_053[["DET-AI-053 AI Service or Gateway Process Spawns a Shell or N"]]
+  nDET_AI_056[["DET-AI-056 Unauthenticated or Unexpected Call to an AI Platf"]]
   nDET_AI_059[["DET-AI-059 Python sitecustomize or usercustomize Written Out"]]
-  nDET_AI_066[["DET-AI-066 CyberStrikeAI WebShell Host Artifacts (OSPROBE Fi"]]
-  nDET_AI_082[["DET-AI-082 MCP Tool Name Outside a Plain Identifier Allowlis"]]
+  nDET_AI_075[["DET-AI-075 Request With a Non-Lowercase Content-Type Media T"]]
+  nDET_AI_047[["DET-AI-047 Denied-Call Burst Across Services Followed by a S"]]
+  nDET_AI_032[["DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve"]]
+  nCAMPAIGN_GTIG_LLMJACKING_UNC6993_LLM_MIXERS_2026("CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026 LLMjacking ")
+  nCAMPAIGN_JADEPUFFER_AGENTIC_EXTORTION("CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION JADEPUFFER agentic dat")
   nINCIDENT_AWS_MADPOT_MCP_AGENT_2026("INCIDENT-AWS-MADPOT-MCP-AGENT-2026 Suspected autonomous agen")
-  nCAMPAIGN_GTG_10007("CAMPAIGN-GTG-10007 GTG-10007 exploit foundry and autonomous ")
-  nCAMPAIGN_GTG_20006("CAMPAIGN-GTG-20006 GTG-20006 Claude-driven espionage operati")
-  nCAMPAIGN_GTG1002_AI_ESPIONAGE("CAMPAIGN-GTG1002-AI-ESPIONAGE GTG-1002 AI-orchestrated espio")
+  nINCIDENT_MSFT_AI_WORKLOAD_COMPROMISES_2026_08("INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08 Microsoft inve")
   nCTRL_AGENT_TELEMETRY[("CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry")]
+  nCTRL_AI_INVENTORY[("CTRL-AI-INVENTORY AI Asset and Service Inventory")]
+  nCTRL_AI_SERVICE_EXPOSURE[("CTRL-AI-SERVICE-EXPOSURE AI Service Exposure Management")]
   nCTRL_HUMAN_CHECKPOINT[("CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actio")]
-  nCTRL_MCP_CONSENT[("CTRL-MCP-CONSENT MCP Explicit User Consent")]
-  nCTRL_MCP_TOOL_PINNING[("CTRL-MCP-TOOL-PINNING Tool Definition Pinning")]
   nFCAT_AI_THREAT_WATCH["AI Threat Watch (aithreat.io)"]
   nFCAT_AI_RISK_EXPLORER["AI Risk Explorer (Threat Watch e Agentic Incidents Monitor)"]
   nFCAT_THREATDEFENCE_AGENTIC_ATTACK_DETECTIONS["ThreatDefence/agentic-attack-detections"]
   nPUB_Amazon_Web_Services -->|publica| nRDX_8BE162E3DAE6DD
+  nPUB_Sekoia -->|publica| nRDX_8BE162E3DAE6DD
+  nPUB_LLMInjection -->|publica| nRDX_8BE162E3DAE6DD
+  nRDX_8BE162E3DAE6DD -->|relacionada (automática)| nLLMI_T024
+  nLLMI_T024 -->|mapeia para| nFW_AML_T0132
   nRDX_8BE162E3DAE6DD -->|relacionada (automática)| nLLMI_T015
   nLLMI_T015 -->|mapeia para| nFW_AML_T0124
-  nRDX_8BE162E3DAE6DD -->|relacionada (automática)| nLLMI_T021
-  nLLMI_T021 -->|mapeia para| nFW_AML_T0110
-  nDET_AI_032 -->|detecta| nLLMI_T015
-  nDET_AI_048 -->|detecta| nLLMI_T015
-  nDET_AI_058 -->|detecta| nLLMI_T015
+  nRDX_8BE162E3DAE6DD -->|relacionada (automática)| nLLMI_T016
+  nDET_AI_053 -->|detecta| nLLMI_T016
+  nDET_AI_053 -->|detecta| nLLMI_T024
+  nDET_AI_056 -->|detecta| nLLMI_T016
+  nDET_AI_056 -->|detecta| nLLMI_T024
   nDET_AI_059 -->|detecta| nLLMI_T015
-  nDET_AI_066 -->|detecta| nLLMI_T015
-  nDET_AI_082 -->|detecta| nLLMI_T021
+  nDET_AI_059 -->|detecta| nLLMI_T024
+  nDET_AI_075 -->|detecta| nLLMI_T016
+  nDET_AI_075 -->|detecta| nLLMI_T024
+  nDET_AI_047 -->|detecta| nLLMI_T015
+  nDET_AI_047 -->|detecta| nLLMI_T016
+  nDET_AI_032 -->|detecta| nLLMI_T015
+  nCAMPAIGN_GTIG_LLMJACKING_UNC6993_LLM_MIXERS_2026 -->|demonstra| nLLMI_T016
+  nCAMPAIGN_GTIG_LLMJACKING_UNC6993_LLM_MIXERS_2026 -->|demonstra| nLLMI_T024
+  nCAMPAIGN_JADEPUFFER_AGENTIC_EXTORTION -->|demonstra| nLLMI_T015
+  nCAMPAIGN_JADEPUFFER_AGENTIC_EXTORTION -->|demonstra| nLLMI_T024
   nINCIDENT_AWS_MADPOT_MCP_AGENT_2026 -->|demonstra| nLLMI_T015
-  nINCIDENT_AWS_MADPOT_MCP_AGENT_2026 -->|demonstra| nLLMI_T021
-  nCAMPAIGN_GTG_10007 -->|demonstra| nLLMI_T015
-  nCAMPAIGN_GTG_20006 -->|demonstra| nLLMI_T015
-  nCAMPAIGN_GTG1002_AI_ESPIONAGE -->|demonstra| nLLMI_T015
+  nINCIDENT_AWS_MADPOT_MCP_AGENT_2026 -->|demonstra| nLLMI_T024
+  nINCIDENT_MSFT_AI_WORKLOAD_COMPROMISES_2026_08 -->|demonstra| nLLMI_T016
+  nINCIDENT_MSFT_AI_WORKLOAD_COMPROMISES_2026_08 -->|demonstra| nLLMI_T024
   nLLMI_T015 -->|mitigada por| nCTRL_AGENT_TELEMETRY
+  nLLMI_T024 -->|mitigada por| nCTRL_AI_INVENTORY
+  nLLMI_T024 -->|mitigada por| nCTRL_AI_SERVICE_EXPOSURE
   nLLMI_T015 -->|mitigada por| nCTRL_HUMAN_CHECKPOINT
-  nLLMI_T021 -->|mitigada por| nCTRL_MCP_CONSENT
-  nLLMI_T021 -->|mitigada por| nCTRL_MCP_TOOL_PINNING
   nFCAT_AI_THREAT_WATCH -->|testa| nRDX_8BE162E3DAE6DD
   nFCAT_AI_RISK_EXPLORER -->|testa| nRDX_8BE162E3DAE6DD
   nFCAT_THREATDEFENCE_AGENTIC_ATTACK_DETECTIONS -->|testa| nRDX_8BE162E3DAE6DD
   classDef lead fill:#fde8d7,stroke:#8a3b12
   class nRDX_8BE162E3DAE6DD lead
   classDef technique fill:#e8eefc,stroke:#3550a0
-  class nLLMI_T015,nLLMI_T021 technique
+  class nLLMI_T024,nLLMI_T015,nLLMI_T016 technique
   classDef detection fill:#e4f4e8,stroke:#2f7a45
-  class nDET_AI_032,nDET_AI_048,nDET_AI_058,nDET_AI_059,nDET_AI_066,nDET_AI_082 detection
+  class nDET_AI_053,nDET_AI_056,nDET_AI_059,nDET_AI_075,nDET_AI_047,nDET_AI_032 detection
   classDef record fill:#f6e9f5,stroke:#7a2f72
-  class nINCIDENT_AWS_MADPOT_MCP_AGENT_2026,nCAMPAIGN_GTG_10007,nCAMPAIGN_GTG_20006,nCAMPAIGN_GTG1002_AI_ESPIONAGE record
+  class nCAMPAIGN_GTIG_LLMJACKING_UNC6993_LLM_MIXERS_2026,nCAMPAIGN_JADEPUFFER_AGENTIC_EXTORTION,nINCIDENT_AWS_MADPOT_MCP_AGENT_2026,nINCIDENT_MSFT_AI_WORKLOAD_COMPROMISES_2026_08 record
   classDef control fill:#eef6f6,stroke:#2f6f7a
-  class nCTRL_AGENT_TELEMETRY,nCTRL_HUMAN_CHECKPOINT,nCTRL_MCP_CONSENT,nCTRL_MCP_TOOL_PINNING control
+  class nCTRL_AGENT_TELEMETRY,nCTRL_AI_INVENTORY,nCTRL_AI_SERVICE_EXPOSURE,nCTRL_HUMAN_CHECKPOINT control
   classDef source fill:#f3f1ea,stroke:#6b675c
-  class nPUB_Amazon_Web_Services source
+  class nPUB_Amazon_Web_Services,nPUB_Sekoia,nPUB_LLMInjection source
   classDef framework fill:#fff8dc,stroke:#8a7412
-  class nFW_AML_T0124,nFW_AML_T0110 framework
+  class nFW_AML_T0132,nFW_AML_T0124 framework
   classDef tool fill:#ececec,stroke:#555
   class nFCAT_AI_THREAT_WATCH,nFCAT_AI_RISK_EXPLORER,nFCAT_THREATDEFENCE_AGENTIC_ATTACK_DETECTIONS tool
 ```
 
 ## O que a fonte diz
 
-- Resumo do feed, no idioma original: “Threat actors, including state-linked and financially motivated groups, need far less hands-on skill at the keyboard. They pass the intrusion to an orchestrator; a control layer that plans, routes and governs tasks across a team of AI agents and their tools. A planner agent decides what to try next, and worker agents run offensive tools […]”
-- Publicado em 2026-12-19 por Amazon Web Services; coletado pelo radar em 2026-12-25.
+- Resumo do feed, no idioma original: “Attackers are using agentic offensive frameworks such as ARTEX, where a planner agent directs worker agents running offensive tools, to break into AWS environments. AWS CIRT cases show most intrusions began with exposed long-lived keys, IMDSv1 credential theft or unpatched internet-facing apps. The post maps these behaviors to GuardDuty detections and edge controls. AI-Enabled (Attackers using AI) | Source: AWS Security Blog | Malware: ARTEX, Cairn, CyberStrike, CyberStrike AI, HexStrike, PentA…”
+- Publicado em 2026-12-19 por Amazon Web Services, Sekoia, LLMInjection; coletado pelo radar em 2026-12-25.
 
 ## Como o avaliador leu
 
-- Aprovado para explicação. Admiralty A2 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “reported”; confiança automática low (nunca alta sem leitura humana).
-- Corroboração por publicador: fonte única
-- Tipo de evidência: pesquisa, análise ou comentário
+- Aprovado para explicação. Admiralty A1 (derivado do metadado dos feeds, não da leitura da fonte primária); status de evidência “reported”; confiança automática moderate (nunca alta sem leitura humana).
+- Tipo de evidência: atividade relatada pela fonte; confirmação não verificada aqui
 
 ## Onde se encaixa na taxonomia
 
-- LLMI-T015 Agentic Attack Orchestration (termos: artex, orchestrat; tags do radar: threat-actor-misuse): MITRE ATLAS AML.T0124
-- LLMI-T021 Agent Tool Poisoning and Rug Pull (termos: skill; tags do radar: agents-mcp): MITRE ATLAS AML.T0110
+- LLMI-T024 Exposed or Misconfigured AI Services (termos: exposed, internet-facing): MITRE ATLAS AML.T0132
+- LLMI-T015 Agentic Attack Orchestration (termos: artex; tags do radar: threat-actor-misuse): MITRE ATLAS AML.T0124
+- LLMI-T016 AI Gateway Credential Compromise (termos: credential)
 
 ## O que o repositório já tem
 
-- Casos do repositório com as mesmas técnicas: INCIDENT-AWS-MADPOT-MCP-AGENT-2026 (Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes); CAMPAIGN-GTG-10007 (GTG-10007 exploit foundry and autonomous attack frameworks); CAMPAIGN-GTG-20006 (GTG-20006 Claude-driven espionage operation lifecycle); CAMPAIGN-GTG1002-AI-ESPIONAGE (GTG-1002 AI-orchestrated espionage)
-- Detecções que cobrem essas técnicas: DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve Mode (N2); DET-AI-048 Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) (N2); DET-AI-058 Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework (N2); DET-AI-059 Python sitecustomize or usercustomize Written Outside a Package Install (N2); DET-AI-066 CyberStrikeAI WebShell Host Artifacts (OSPROBE Fingerprint and SystemUpdate Persistence) (N2); DET-AI-082 MCP Tool Name Outside a Plain Identifier Allowlist (Template or Format Characters) (N2)
-- Controles que mitigam: CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry; CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actions; CTRL-MCP-CONSENT MCP Explicit User Consent; CTRL-MCP-TOOL-PINNING Tool Definition Pinning
+- Casos do repositório com as mesmas técnicas: CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026 (LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)); CAMPAIGN-JADEPUFFER-AGENTIC-EXTORTION (JADEPUFFER agentic database extortion); INCIDENT-AWS-MADPOT-MCP-AGENT-2026 (Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes); INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08 (Microsoft investigations: compromises of a LiteLLM gateway, a RAGFlow deployment and a Kestra workflow environment for keys, persistence and mining)
+- Detecções que cobrem essas técnicas: DET-AI-053 AI Service or Gateway Process Spawns a Shell or Network Utility (N2); DET-AI-056 Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint (N2); DET-AI-059 Python sitecustomize or usercustomize Written Outside a Package Install (N2); DET-AI-075 Request With a Non-Lowercase Content-Type Media Type Reaching a LiteLLM Proxy (N2); DET-AI-047 Denied-Call Burst Across Services Followed by a Success (N1); DET-AI-032 Agent Runtime Launched in Unattended Auto-Approve Mode (N2)
+- Controles que mitigam: CTRL-AGENT-TELEMETRY Agent Decision and Action Telemetry; CTRL-AI-INVENTORY AI Asset and Service Inventory; CTRL-AI-SERVICE-EXPOSURE AI Service Exposure Management; CTRL-HUMAN-CHECKPOINT Human Checkpoint for High-Impact Actions
 
 ## Para testar ou defender
 
@@ -118,7 +132,6 @@ graph LR
 
 - Ninguém abriu a fonte primária nesta etapa: o texto acima repete o feed, não confirma o fato.
 - A relação com técnicas é automática, por termos e tags; um analista decide se é exata.
-- Fonte única: procure um segundo publicador independente antes de citar como fato.
 
 ## Próximo passo do analista
 
@@ -129,17 +142,19 @@ graph LR
 
 | ID | Checagem | Resultado | Detalhe |
 |---|---|---|---|
-| E1 | Relevância para IA | pass | tags: agentic-offensive, agents-mcp, threat-actor-misuse; termos: ai agent, ai agents, ARTEX, watch:artex |
+| E1 | Relevância para IA | pass | tags: agentic-offensive, agents-mcp, defense-detection, incident, threat-actor-misuse; termos: agentic, agentic offensive, ai agent, ai agents, ARTEX, CAIRN |
 | E2 | Proximidade da fonte | pass | há ao menos um publicador primário: Amazon Web Services |
-| E3 | Corroboração por publicador | info | fonte única |
-| E4 | Tipo de evidência | info | pesquisa, análise ou comentário |
+| E3 | Corroboração por publicador | pass | 3 publicadores: Amazon Web Services, Sekoia, LLMInjection |
+| E4 | Tipo de evidência | info | atividade relatada pela fonte; confirmação não verificada aqui |
 | E5 | Datas | pass | publicado 2026-12-19, coletado 2026-12-25 |
 | E6 | Identidade do projeto | pass | sem nome ambíguo |
 | E7 | Risco de isca | pass | sem sinal de isca |
 | E8 | Já conhecido | pass | nada igual em data/ |
 | E10 | Grau da fonte | pass | melhor grau entre as fontes: A |
-| E11 | Encaixe na taxonomia | pass | técnicas prováveis: LLMI-T015, LLMI-T021 |
+| E11 | Encaixe na taxonomia | pass | técnicas prováveis: LLMI-T024, LLMI-T015, LLMI-T016 |
 
 ## Fontes do radar
 
 - AWS Security Blog (Amazon Web Services, grau A, primary): <https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/>
+- AI Threat Watch (Sekoia) (Sekoia, grau B, aggregator): <https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/>
+- Digests diários do projeto (via fila de pesquisa, só índice) (LLMInjection, grau C, aggregator): <https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment>
