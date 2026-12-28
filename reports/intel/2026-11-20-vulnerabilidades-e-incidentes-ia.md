@@ -1243,13 +1243,13 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 54 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 29 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 30 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 87 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 88 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
-Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 21 de 29 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
+Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 23 de 30 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
@@ -1257,12 +1257,12 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | --- | --- | --- | --- |
 | Processos (EDR, Sysmon, auditd) | 32 | 22 | 21 |
 | Arquivos | 23 | 12 | 11 |
-| Rede, DNS e proxy | 33 | 19 | 18 |
+| Rede, DNS e proxy | 34 | 20 | 19 |
 | Web, WAF e CDN | 13 | 7 | 7 |
 | Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
 | Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
-| Gateway e logs de LLM | 13 | 7 | 7 |
-| Agentes e MCP (tool calls) | 45 | 21 | 21 |
+| Gateway e logs de LLM | 14 | 8 | 8 |
+| Agentes e MCP (tool calls) | 46 | 22 | 22 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
 | E-mail e colaboração | 6 | 1 | 1 |
 <!-- END cti:detection-maturity -->

@@ -1,0 +1,43 @@
+title: MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List
+id: fd1ed9c4-16c4-435b-b41b-7701167a35c2
+status: experimental
+description: >
+  Detects an MCP tools/call request whose tool name says it connects to or reconfigures a backend (connect_to_jupyter,
+  connect_*, configure_*, set_*_url, switch_*) and whose arguments carry an http(s) or ws(s) URL that is not loopback
+  or an approved internal host. GitHub advisory GHSA-m6qm-2v92-7wx4 (CVE-2026-160650, published 2026-12-28, CVSS 4.0
+  7.1, CWE-862) says that in jupyter-mcp-server 0.22.1 to before 2.2.6 the connect_to_jupyter tool had no authorization
+  check, so any caller able to invoke MCP tools could supply its own Jupyter URL and token, redirecting notebook and
+  code-execution traffic and making server-side requests. An agent steered by injected content can make the same call.
+  Fixed in 2.2.6. The advisory does not report exploitation in the wild. Complements DET-AI-061 (fetch tool to
+  metadata or internal addresses). Not tested against production telemetry.
+references:
+  - https://github.com/advisories/GHSA-m6qm-2v92-7wx4
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-28
+tags:
+  - attack.defense-evasion
+  - attack.t1562
+  - attack.command-and-control
+  - attack.t1090
+  - llminjection.det-ai-089
+  - llminjection.llmi-t008
+  - llminjection.llmi-t024
+logsource:
+  category: application
+  product: mcp
+  definition: 'MCP client, host or gateway logs that record JSON-RPC method, tool name (mcp.tool.name) and the serialized tool arguments (mcp.tool.arguments).'
+detection:
+  selection_method:
+    mcp.method: 'tools/call'
+  selection_repoint_tool:
+    mcp.tool.name|re: '(?i)^(connect|configure|set|switch)[_a-z0-9]*(url|endpoint|server|backend|host|jupyter)?'
+  selection_url_arg:
+    mcp.tool.arguments|re: '(?i)(https?|wss?)://'
+  filter_approved:
+    mcp.tool.arguments|re: '(?i)(https?|wss?)://(127\.0\.0\.1|localhost|\[::1\])(:|/|")'
+  condition: selection_method and selection_repoint_tool and selection_url_arg and not filter_approved
+falsepositives:
+  - A user deliberately connecting a notebook server on another approved internal host; add that host to filter_approved.
+  - Setup flows in which an operator, not the agent, configures the backend once; scope the rule to agent-initiated calls.
+level: high
