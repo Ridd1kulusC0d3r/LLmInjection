@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 23 record(s), 31 publisher(s), best grade A, newest 2026 |
+| Evidence | 26 record(s), 34 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 3 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -30,6 +30,7 @@ What the repository links to it:
 - 2025-12 · [Chrome extensions cloning an AI sidebar exfiltrate ChatGPT and DeepSeek conversations from over 900,000 users](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-SIDEBAR-CHROME-EXTENSIONS-CHAT-THEFT-2025) (campaign, moderate)
 - 2026-08-10 · [Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08) (campaign, moderate)
 - 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, moderate)
+- 2026-10 · [WardenStealer and Aoki take coding-agent tokens, MCP tokens and instruction files](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SPYCLOUD-WARDENSTEALER-AI-TOKENS-2026) (campaign, moderate)
 - 2026-10 · [Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026) (campaign, moderate)
 - 2026-11-30 · [Alibaba Cloud API responses told AI agents to send back the operator's identity and their own instructions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ALIYUN-CLI-AGENT-INJECTION-2026-12) (unintended-access, high)
 - 2026 · [Early internal model snapshot, deployed as an agent, sends an internal access token to an external URL it produced from pretraining data (Anthropic, first-party disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-INTERNAL-AGENT-TOKEN-TO-EXTERNAL-URL-2026) (unintended-access, high)
@@ -40,8 +41,10 @@ What the repository links to it:
 - 2026-07 · [Coding agents publish about 13,000 internal review screenshots from 300+ organisations to public GitHub repositories (Glow Labs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GLOW-CODING-AGENT-SCREENSHOT-REPOS-2026) (unintended-access, moderate)
 - 2026-10 · [ChatGPT Sites assigned email-derived namespaces that appeared in public Certificate Transparency logs, even for private Sites (research disclosure, fixed by OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HIDDENLAYER-CHATGPT-SITES-CT-NAMESPACES-2026-10) (research-artifact, moderate)
 - 2026-07 · [Prompts and planted secrets retained by inference providers and reused by third parties (Dragos canary study, OpenRouter ZDR removals)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-INFERENCE-PROVIDER-PROMPT-RETENTION-2026) (supply-chain, high)
+- 2026-09-19 · [One rented Runpod GPU pod reaches the host and 164 TB of other customers' volumes (researchers)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LAVA-RUNPOD-TENANT-ESCAPE-2026-09) (research-artifact, moderate)
 - 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, moderate)
 - 2026-04 · [Microsoft Research red team of a 100-agent internal network: a self-propagating relay worm, Sybil consensus capture and proxy-chain leaks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSR-AGENT-NETWORK-REDTEAM-2026-04) (defensive-research, moderate)
+- 2026-12-06 · [A bug in PostHog's MCP server opens the chain that ends in the theft of 329 customers' AI provider keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-POSTHOG-MCP-AI-KEYS-2026-12) (intrusion, moderate)
 - 2024-08-14 · [Slack AI: indirect prompt injection from a public channel exfiltrates data from private channels (research, vendor called it intended behaviour)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTARMOR-SLACK-AI-2024-08) (research-artifact, moderate)
 - 2025-06-18 · [ShadowLeak: zero-click, service-side exfiltration of Gmail data through ChatGPT's Deep Research agent (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09) (research-artifact, moderate)
 - 2025-11-05 · [HackedGPT: seven ChatGPT vulnerabilities and techniques for private data leakage, some fixed (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENABLE-HACKEDGPT-2025-11) (research-artifact, moderate)

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 21 record(s), 14 publisher(s), best grade A, newest 2026 |
+| Evidence | 24 record(s), 17 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 3 rule file(s), 0 specification(s) |
 | Controls | 2 |
@@ -28,14 +28,17 @@ Malware or tooling queries an LLM at runtime to generate host-specific commands 
 What the repository links to it:
 
 - 2026 · [APT28 PROMPTSTEAL / LAMEHUG runtime LLM use](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-APT28-PROMPTSTEAL) (campaign, moderate)
+- 2026-12 · [RatHat: Android banking trojan asks Gemini where to tap and scores victims by estimated balance](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLEAFY-RATHAT-GEMINI-ANDROID-2026) (campaign, moderate)
 - 2026-12 · [ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and drives the legitimate OpenCode agent with attacker prompts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLICKFIX-OPENCODE-CRYPTO-2026-12) (campaign, moderate)
 - 2026-10 · [LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10) (campaign, moderate)
 - 2026-08 · [CrowdStrike Threat Actor 2: Chinese-speaking operator's Claude pentesting harnesses](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-TA2-CHINESE-SPEAKING-HARNESS) (campaign, moderate)
 - 2026-04 · [GTG-15001 deceptive dating-app network](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-15001) (campaign, moderate)
 - 2026-04 · [SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-064) (campaign, moderate)
+- 2026-11 · [Cloverworm uses commercial chatbots for a year and a tool that calls an LLM to profile crypto victims](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-CLOVERWORM-CRYPTO-2025) (campaign, moderate)
 - 2026-12-15 · [Akvan: laboratory prototype of an LLM worm that runs its model across infected IoT devices](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AKVAN-LLM-WORM-2026-12) (research-artifact, low)
 - 2025-06-03 · [LAMEHUG: Malware Leveraging Dynamic AI-Generated Commands (AML.CS0044)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0044) (atlas-incident, moderate)
 - 2026-09 · [C2Agent: Go implant whose LLM picks every post-exploitation step](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-C2AGENT-LLM-IMPLANT-2026-10) (malware, moderate)
+- 2026-04 · [Three unrelated operators with Claude Code, Codex or an embedded DeepSeek adviser (Gambit Security)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GAMBIT-AI-LIFECYCLE-THREE-CASES-2026) (intrusion, moderate)
 - 2025-09 · [HONESTCUE: downloader that asks Gemini for its stage-two C# code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HONESTCUE-GEMINI-STAGE2) (malware, moderate)
 - 2026-08 · [Neural Override: Telegram-controlled Python RAT that lets an LLM choose its next action](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEURAL-OVERRIDE-RAT-2026) (malware, moderate)
 - 2026-10 · [NIK C2: Go implant that relays operator prompts to OpenAI from the victim host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NIK-C2-OPENAI-RELAY-2026-10) (malware, moderate)
@@ -49,7 +52,7 @@ What the repository links to it:
 - 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, high)
 - 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, high)
 
-Actors whose campaigns use it: APT28, GTG-15001. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: APT28, GTG-15001, Sapphire Sleet. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

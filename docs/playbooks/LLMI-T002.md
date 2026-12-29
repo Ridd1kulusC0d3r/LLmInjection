@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 39 record(s), 36 publisher(s), best grade A, newest 2026 |
+| Evidence | 43 record(s), 40 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 4 specification(s) |
 | Controls | 8 |
@@ -47,6 +47,8 @@ What the repository links to it:
 - 2026-08 · [Novee: one public GitHub issue reaches CI secrets through the default containment of Claude Code, Gemini CLI and Codex](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08) (research-artifact, moderate)
 - 2024-08-14 · [Slack AI: indirect prompt injection from a public channel exfiltrates data from private channels (research, vendor called it intended behaviour)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PROMPTARMOR-SLACK-AI-2024-08) (research-artifact, moderate)
 - 2025-06-18 · [ShadowLeak: zero-click, service-side exfiltration of Gmail data through ChatGPT's Deep Research agent (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-RADWARE-SHADOWLEAK-DEEP-RESEARCH-2025-09) (research-artifact, moderate)
+- 2026-05-22 · [macOS.Gaslight carries 38 fake error messages meant to make an AI triage agent give up](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SENTINELLABS-MACOS-GASLIGHT-2026-06) (malware, moderate)
+- 2026-05 · [Brazil's Superior Tribunal de Justiça finds petitions with hidden prompt injection aimed at its generative AI and opens an inquiry](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-STJ-BRAZIL-PETITION-PROMPT-INJECTION-2026-05) (exploitation, moderate)
 - 2025-09-30 · [Gemini Trifecta: prompt and search injection in Gemini Cloud Assist, search personalization and the browsing tool (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENABLE-GEMINI-TRIFECTA-2025-09) (research-artifact, moderate)
 - 2025-11-05 · [HackedGPT: seven ChatGPT vulnerabilities and techniques for private data leakage, some fixed (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENABLE-HACKEDGPT-2025-11) (research-artifact, moderate)
 - 2026-06 · [Agentjacking: crafted Sentry error events, sent with public DSNs, make coding agents run attacker-chosen packages (controlled tests at real organisations)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TENET-AGENTJACKING-SENTRY-2026-06) (research-artifact, moderate)
@@ -56,6 +58,7 @@ What the repository links to it:
 - 2026-12-01 · [ARTEX follows instructions planted in a scanned site and runs them on the operator's server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ARTEX-GHSA-9FQX-7XV3-GJ58) (prompt-injection-rce, high)
 - 2026-12-21 · [AWS Serverless MCP Server web-app deployment tool template injection: content the agent processes can create IAM roles and change the CloudFront Function](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWS-SERVERLESS-MCP-CVE-2026-155803) (code-injection, high)
 - 2026-11-24 · [Amazon ECS MCP Server troubleshooting tool returns unredacted task-definition secrets to the agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWSLABS-ECS-MCP-CVE-2026-135614) (credential-exposure, high)
+- 2026-12-16 · [Claude Code Action: outsiders without write access could run commands in the workflow or reach its credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-ACTION-GHSA-3P87-CMGV-85J2) (authorization-bypass, high)
 - 2026-06-13 · [Claude Code: pre-approved huggingface domain in WebFetch gives a covert out-of-band exfiltration channel](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-54316) (information-disclosure, high)
 - 2026-01-22 · [Copilot Studio information disclosure via indirect prompt injection in a SharePoint form (ShareLeak)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-COPILOT-STUDIO-CVE-2026-21520) (prompt-injection, high)
 - 2025-08-05 · [Cursor creates new in-workspace dotfiles such as .vscode/settings.json without approval (prompt injection to RCE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54130) (prompt-injection-to-rce, high)
@@ -63,6 +66,7 @@ What the repository links to it:
 - 2026-02-13 · [Cursor sandbox escape through writable .git configuration and hooks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-26268) (sandbox-escape, high)
 - 2026-06-05 · [Cursor sandbox escape through an agent-controlled working directory (DuneSlide)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50548) (sandbox-escape, high)
 - 2026-06-05 · [Cursor sandbox escape via symlink when path canonicalisation fails open (DuneSlide; also listed by GhostApproval)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50549) (sandbox-escape, high)
+- 2026-12-01 · [Gemini CLI issue-triage workflows let any issue author run commands on the GitHub Actions runner](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GEMINI-CLI-CVE-2026-85259) (prompt-injection-to-rce, moderate)
 - 2026-12-22 · [Kibana Agent Builder indirect prompt injection: ingested data makes the agent read or modify data with the analyst's privileges (no interaction with Alert analysis)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-KIBANA-AGENT-BUILDER-CVE-2026-156665) (prompt-injection, high)
 - 2025-06-11 · [Microsoft 365 Copilot AI command injection (information disclosure)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2025-32711) (prompt-injection, high)
 - 2026-03-19 · [Microsoft 365 Copilot command injection information disclosure (Copirate 365 exfiltration chain)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-24299) (prompt-injection, high)

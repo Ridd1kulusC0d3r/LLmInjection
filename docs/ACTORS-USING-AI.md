@@ -108,6 +108,10 @@ Generated from `data/actors.json`; every row cites at least one source.
 | **Cinnabar Starling** | Low-to-moderate alignment with Chinese interests, no state link (Acronis) | offensive-enabler | Acronis's name for the operator of an exposed staging server that ran CyberStrikeAI and Xalgorix against US policy organisations… | low |
 | **The Cabal** | Data-extortion group; country not stated (KELA) | offensive-enabler | Data-extortion group profiled by KELA in December 2026, which assesses its operators are teenagers. It presents itself as a… | low |
 | **CyberCartel** | Financially motivated group active against Latin American banks (Straiker) | autonomous-operator | Straiker's report of 21 October 2026 describes this group running CARLIY0S, a PentAGI-based system with several AI models… | moderate |
+| **Silent Lynx** | Kazakhstan (medium confidence, CloudSEK) | autonomous-operator | Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a… | moderate |
+| **Rhysida** | Ransomware operation; country not stated (Atos) | autonomous-operator, tooling-development | Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to… | moderate |
+| **n0n** | Ransomware and extortion group; country not established (SOCRadar) | tooling-development | Ransomware and extortion group whose exposed workspace shows OpenCode writing and debugging its attack scripts. SOCRadar assesses… | moderate |
+| **Mops Team** | Russian-speaking criminal malware seller; location not determined (AIR) | ai-supply-chain-targeting | Russian-speaking seller of a rented Windows loader and stealer (MopsWork, MopsStealer) that AIR finds behind six incidents in… | moderate |
 
 <!-- gen:actors:end -->
 

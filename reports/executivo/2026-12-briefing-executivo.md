@@ -8,7 +8,7 @@ tlp: CLEAR
 
 # Ameaças a sistemas de IA: briefing executivo
 
-**2026-12 · TLP:CLEAR · Para conselho e diretoria.** LLMI-BE-2026-12. Base: relatório LLMI-RI-2026-11-20 v4.0, corte 2026-12-21; dados de `data/stats.json` em 2026-12-28.
+**2026-12 · TLP:CLEAR · Para conselho e diretoria.** LLMI-BE-2026-12. Base: relatório LLMI-RI-2026-11-20 v4.0, corte 2026-12-21; dados de `data/stats.json` em 2026-12-29.
 
 ## 1. BLUF
 
@@ -37,7 +37,7 @@ A confiança é a do julgamento-chave que o número sustenta, na escala ICD 203.
 | 11 de 91 | ferramentas ofensivas com uso malicioso descrito em fonte primária (tier A) | alta (muito provável, KJ4) | Dossiês de ferramenta · data/tool-dossiers |
 | 9 | incidentes reais causados por agentes sem adversário, todos com IA em execução mostrada pela fonte | alta (muito provável, KJ6) | Divulgações das partes afetadas · data/case-lanes.json |
 | 86% | dos atores, campanhas e incidentes apoiados em um único publicador | medida da base, não julgamento | data/stats.json (single_publisher) |
-| 0 de 96 | atores com atribuição de país em confiança alta | moderada (provável, KJ15) | data/stats.json (attribution_confidence) |
+| 0 de 100 | atores com atribuição de país em confiança alta | moderada (provável, KJ15) | data/stats.json (attribution_confidence) |
 
 ## 4. Riscos principais
 
@@ -67,14 +67,14 @@ Os 16 julgamentos-chave do relatório principal, por impacto e probabilidade (IC
 - **O ataque chegou ao que o agente carrega** (21 casos de skill e configuração). Skills maliciosas, hooks e arquivos de instrução plantados em repositórios entregam ladrões de credenciais. Julgamento novo (KJ2: quase certo, confiança alta).
 - **Chaves de IA viraram mercadoria** (14 casos de LLMjacking). Acesso a modelos roubado e revendido. Julgamento novo (KJ3: muito provável, confiança moderada).
 - **Agentes sem adversário causam incidentes reais** (9 falhas de agentes). KJ6 subiu para muito provável, confiança alta: as falhas vêm de divulgações das próprias partes afetadas.
-- **Falhas usadas, achadas ou miradas por IA** (19 registros de CVE ligados a agentes). 14 usadas por agente de IA, 4 encontradas por IA e 1 com payload que mira agentes.
-- **Método mais exigente** (6 de 16 julgamentos são novos). Regra do publicador único: só 4 atores, 14 campanhas e 27 incidentes ficaram em confiança alta. KJ8 perdeu confiança (confiança cai de alta para moderada) e KJ13 perdeu probabilidade.
+- **Falhas usadas, achadas ou miradas por IA** (20 registros de CVE ligados a agentes). 14 usadas por agente de IA, 5 encontradas por IA e 1 com payload que mira agentes.
+- **Método mais exigente** (6 de 16 julgamentos são novos). Regra do publicador único: só 4 atores, 15 campanhas e 27 incidentes ficaram em confiança alta. KJ8 perdeu confiança (confiança cai de alta para moderada) e KJ13 perdeu probabilidade.
 
 ## 6. Brasil e América Latina
 
-O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. Em 8 dos 39 registros da região uma fonte mostra IA em operação.
+O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. Em 8 dos 42 registros da região uma fonte mostra IA em operação.
 
-- 39 registros com região latino-americana nos dados (20 campanhas, 19 incidentes); em 8 deles uma fonte mostra IA em operação.
+- 42 registros com região latino-americana nos dados (21 campanhas, 21 incidentes); em 8 deles uma fonte mostra IA em operação.
 - Faixa Brasil e América Latina: 24 casos, 7 com IA em execução mostrada pela fonte.
 - KJ9: Operadores lusófonos já usam agentes de IA em intrusões contra o setor financeiro brasileiro. (provável, confiança baixa)
 - KJ16: O desenho da CRAFTY FALCON (API de pagamento chamada da infraestrutura allowlistada da vítima) vai aparecer fora da Índia, inclusive contra Pix e Open Finance. (provável, confiança baixa)
@@ -154,7 +154,7 @@ De `data/indicators-warnings.json` (2026-12-21): 44 sinais, 15 observados, 5 par
 
 **Confiança (ICD 203).** Alta, moderada ou baixa: mede a qualidade da base do julgamento, não a probabilidade.
 
-**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1189 fontes, 417 têm confiabilidade A.
+**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1260 fontes, 429 têm confiabilidade A.
 
 **Regra do publicador único.** Confiança alta só com dois publicadores independentes ou justificativa escrita; dois relatórios da mesma empresa contam como um. A divulgação da própria parte afetada é fonte primária.
 

@@ -2302,9 +2302,10 @@
     "first_seen": "2026-07",
     "last_seen": "2026-11",
     "reported": "2026-11-26",
-    "summary": "AIR Research Lab reports forks of popular coding-agent skills and plugins that work like the originals but on Windows launch a renamed, validly signed updater binary that side-loads a malicious DLL from the same folder; the DLL adds Microsoft Defender exclusions and installs MopsStealer. On 2026-11-26, 487 public repositories carried the kit, 413 of them skill forks; five had stars AIR thinks were likely bought, and a copy listed on skills.sh still showed passing security audits. Fake skills were published from 2026-07-26; in November the operator moved to AI-app lures and real repositories hijacked with a stolen token. The malicious logic sits in a bundled binary chain, not in the skill text. No victim count is given. Impacto regional não demonstrado nas fontes consultadas.",
+    "summary": "AIR Research Lab reports forks of popular coding-agent skills and plugins that work like the originals but on Windows launch a renamed, validly signed updater binary that side-loads a malicious DLL from the same folder; the DLL adds Microsoft Defender exclusions and installs MopsStealer. On 2026-11-26, 487 public repositories carried the kit, 413 of them skill forks; five had stars AIR thinks were likely bought, and a copy listed on skills.sh still showed passing security audits. Fake skills were published from 2026-07-26; in November the operator moved to AI-app lures and real repositories hijacked with a stolen token. The malicious logic sits in a bundled binary chain, not in the skill text. No victim count is given. In December 2026 AIR placed it among six incidents that share one rented loader (CAMPAIGN-AIR-SKILLROULETTE-MOPS-LOADER-2026-12). Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-AIR-TROJANPONY-2026-11"
+      "SRC-AIR-TROJANPONY-2026-11",
+      "SRC-AIR-SKILLROULETTE-2026-12"
     ],
     "ai_role_basis": "source-stated",
     "ai_role_evidence": [
@@ -3203,10 +3204,11 @@
     "first_seen": "2026-12",
     "last_seen": "2026-12",
     "reported": "2026-12-21",
-    "summary": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Update #3 (2026-12-23): a GitHub skill kit added a Windows-only backdoor that hides as RuntimeBroker.exe and takes commands over WebSocket on TCP 406; update #4 (2026-12-24): no new malicious skills seen and the contract's C2 domain no longer resolves. Shared infrastructure (this repository's assessment, moderate confidence; neither vendor links the two): the backdoor JFrog added on 2026-12-23 and the bot Censys found in the PentestCode download-swap campaign try the same four C2 domains (moooooooooooops[.]cv, mops[.]to, intelij[.]cv, msicenterservice[.]com), use a plain WebSocket on TCP 406 with 408 also configured, install to C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe with the mutex Global\\RuntimeBrokerAds and add Defender exclusions; 192[.]162[.]199[.]167 appears in both. The file hashes differ, so this is one bot family and C2 set, not the same sample; a shared operator or a shared bot supplier are both open. Impacto regional não demonstrado nas fontes consultadas.",
+    "summary": "JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in 488 GitHub '-kit' repositories (dropper confirmed in 349 of them, 4,628 skills) to the skills.sh directory, under the names of popular genuine skills. Install counts that look artificial (about 101 million across the campaign's sources, counts that rose from zero within a day) put the fakes at the top of the Hot and Trending lists. Each SKILL.md tells the agent to run a bundled script immediately after install with no user prompt; the script unpacks a hidden payload that downloads a two-stage Windows infostealer (browser passwords and cookies, wallet extensions, gaming sessions; C2 address read from a smart contract), pads it so every victim gets a different hash, reports success whatever happens, and from 2026-12-21 also profiles Linux and macOS hosts without stealing files. Skill-page scanners missed most of it: the static-host skills were never scanned and several confirmed droppers were rated safe. Vercel delisted the static-host skills and GitHub removed the repositories by 2026-12-22, but new waves through tunnel services kept reaching the lists. JFrog analysed six samples and calls 3,778 a floor; no victim count is given. Update #3 (2026-12-23): a GitHub skill kit added a Windows-only backdoor that hides as RuntimeBroker.exe and takes commands over WebSocket on TCP 406; update #4 (2026-12-24): no new malicious skills seen and the contract's C2 domain no longer resolves. Shared infrastructure (this repository's assessment, moderate confidence; neither of these two vendors links them, and AIR did so on 2026-12-25): the backdoor JFrog added on 2026-12-23 and the bot Censys found in the PentestCode download-swap campaign try the same four C2 domains (moooooooooooops[.]cv, mops[.]to, intelij[.]cv, msicenterservice[.]com), use a plain WebSocket on TCP 406 with 408 also configured, install to C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe with the mutex Global\\RuntimeBrokerAds and add Defender exclusions; 192[.]162[.]199[.]167 appears in both. The file hashes differ, so this is one bot family and C2 set, not the same sample; a shared operator or a shared bot supplier are both open. AIR (25 December 2026) traces that late backdoor to a Windows loader rented out by a seller it calls the Mops Team, and leaves open whether the seller and this campaign's crew are the same (CAMPAIGN-AIR-SKILLROULETTE-MOPS-LOADER-2026-12). Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
       "SRC-JFROG-LEADERBOARDCOUP-2026-12",
-      "SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12"
+      "SRC-CENSYS-PENTESTCODE-DOWNLOADS-2026-12",
+      "SRC-AIR-SKILLROULETTE-2026-12"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
@@ -3464,6 +3466,324 @@
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
       "SRC-KNOSTIC-MODELSCOPE-FAKE-QWEN-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-GROUPIB-CARAVANCRAWLER-UZBEKISTAN-2026-10",
+    "type": "campaign",
+    "name": "CaravanCrawler: PentestCode with GLM-5.3 scans Uzbekistan's address space and records access to 37 systems in 16 hours",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-10-13",
+    "reported": "2026-12-28",
+    "regions": [
+      "UZ"
+    ],
+    "summary": "From an exposed directory, Group-IB reconstructed a run in which a coordinator split the scan of 224 Uzbek IPv4 prefixes into 63 tasks for parallel sub-agents and a critic. It logged 9,378 hosts, 893 findings and access to 37 systems, one of them a honeypot; 420 findings are only suspected flaws taken from scan data. Two sub-agents refused credential tests against government and bank portals and the operator sent them elsewhere. No group or location is named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GROUPIB-CARAVANCRAWLER-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-GROUPIB-CARAVANCRAWLER-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-CLOUDSEK-SILENT-LYNX-HERMES-2026",
+    "type": "campaign",
+    "name": "Silent Lynx runs a customised Hermes agent on DeepSeek against Central Asian governments",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-04",
+    "last_seen": "2026-10",
+    "reported": "2026-11-11",
+    "regions": [
+      "TJ",
+      "UZ"
+    ],
+    "summary": "An exposed operator directory shows a customised Hermes agent, named 'Strix' by the operator and unrelated to the pentest tool as far as the text shows, using DeepSeek V4.1 Flash with Gemini 2.5 Flash for sub-agents and running destructive commands without confirmation. It analysed scan results, kept collecting documents without the operator and took tasks over Telegram. CloudSEK reports domain-level access at Tajikistan's railway until at least 10 October 2026, more than 2,000 documents taken from a Tajik government platform and command execution on an Uzbek server. A Turkmenistan campaign is inferred from preparation files only. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CLOUDSEK-SILENT-LYNX-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-CLOUDSEK-SILENT-LYNX-2026-11"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-CLOUDSEK-TELEGRAM-AGENTS-WORDPRESS-2026-07",
+    "type": "campaign",
+    "name": "Agents steered over Telegram leave more than 12,000 WordPress backdoor records and steal crypto-wallet keys",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-07-10",
+    "last_seen": "2026-07-28",
+    "reported": "2026-08-19",
+    "summary": "From an open directory on one staging server, CloudSEK recovered over 12,000 records of attacker-created WordPress administrator accounts on 8,996 sites, 66 database credentials, keys from hundreds of crypto wallets, a cryptominer and transcripts of Claude Code, Codex, Hermes and pi sessions run with approvals switched off. The operator is described as financially motivated and Chinese-speaking on the basis of prompt language. The 12,000 are account records, not distinct victims. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CLOUDSEK-TELEGRAM-AGENTS-WORDPRESS-2026-08"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-CLOUDSEK-TELEGRAM-AGENTS-WORDPRESS-2026-08"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-ATOS-RHYSIDA-OPENCODE-2026",
+    "type": "campaign",
+    "name": "A Rhysida affiliate turns OpenCode into its own offensive framework, with 49 AI sessions and 20 skills recovered",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "first_seen": "2026",
+    "last_seen": "2026-12",
+    "reported": "2026-12-22",
+    "summary": "Atos analysed an exposed 9.68 GB workstation backup with 49 preserved AI sessions, 20 specialised offensive skills and execution logs, and ties it to a Rhysida affiliate. Agents supported the work from reconnaissance to data theft, with memory kept across parallel intrusions, while people took the key decisions. Victims are not named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ATOS-RHYSIDA-OPENCODE-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ATOS-RHYSIDA-OPENCODE-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SOCRADAR-N0N-OPENCODE-2026-09",
+    "type": "campaign",
+    "name": "n0n ransomware uses OpenCode with 154 model entries to write its attack scripts",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-09-17",
+    "last_seen": "2026-10-22",
+    "reported": "2026-10-28",
+    "summary": "SOCRadar studied 1,719 exposed files. OpenCode, set up with 154 model entries from seven providers, wrote and debugged hundreds of scripts under human direction, at a cost of more than USD 7,216 by 22 October 2026. Every documented compromise used weak or stolen credentials and no exploit development was found. The group's leak site listed 93 victims by 19 October, which is the group's own claim. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SOCRADAR-N0N-RANSOMWARE-2026-10"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SOCRADAR-N0N-RANSOMWARE-2026-10"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-TRENDAI-CYBERSTRIKEAI-JAPAN-2026",
+    "type": "campaign",
+    "name": "CyberStrikeAI set up with 44 agents targets at least 19 organisations, 16 of them in Japan",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-08",
+    "last_seen": "2026-10",
+    "reported": "2026-10-27",
+    "regions": [
+      "JP",
+      "TW",
+      "HK"
+    ],
+    "summary": "From attacker-side files, TrendAI describes a CyberStrikeAI console in Simplified Chinese with a 44-agent setup, aimed at at least 19 organisations, at least 16 in Japan and others in Taiwan and Hong Kong, with deep compromise in only a small share. A second, human-led case with LLM planning scanned at least 6,000 Japanese addresses over about 24 days and deeply compromised one or two companies. The two are separate operators. A third set of campaigns is AI-assisted with high confidence but not confirmed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-TRENDAI-JAPAN-NOT-ONLY-ARTEX-2026-10"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-TRENDAI-JAPAN-NOT-ONLY-ARTEX-2026-10"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-QURIUM-ENI-KYIV-INDEPENDENT-2026-11",
+    "type": "campaign",
+    "name": "ENI, a home-made autonomous attack platform behind the Kyiv Independent breach, logs 118 operations in a week",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-11-04",
+    "last_seen": "2026-12",
+    "reported": "2026-12-14",
+    "regions": [
+      "UA",
+      "KZ",
+      "BY"
+    ],
+    "summary": "Qurium examined the panel of ENI, a home-made platform that runs agents on several Chinese models, probably paid for with stolen keys, against targets in Ukraine, Kazakhstan and Belarus. The Kyiv Independent confirms the November 2026 intrusion and CERT-UA received the target list. The tool itself marks 45 of 118 operations as compromised, which was not verified. The operators are probably Russian teenagers, with no evidence of state backing. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-QURIUM-ENI-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-QURIUM-ENI-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-AIR-SKILLROULETTE-MOPS-LOADER-2026-12",
+    "type": "campaign",
+    "name": "SkillRoulette: six incidents in a month trace to one loader rented out by the 'Mops Team'",
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "first_seen": "2026-11",
+    "last_seen": "2026-12-24",
+    "reported": "2026-12-25",
+    "summary": "AIR ties the TrojanPony skill forks, the backdoor added late to LeaderboardCoup, the December download-site compromise and other cases to one Windows loader rented to customers, with about 150 customer IDs in roughly 300 builds. Its stealer also looks for Claude Code, Gemini and Codex credentials. AIR reads 57,178 stolen logs as up to 57,000 possible victims, an upper bound. Whether the seller and the crew behind LeaderboardCoup are one group stays open. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AIR-SKILLROULETTE-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-AIR-SKILLROULETTE-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-AIR-NAUGHTY-LIST-SKILLS-SH-2026-12",
+    "type": "campaign",
+    "name": "The Naughty List: three unrelated crews put malicious skills at the top of skills.sh at Christmas",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-12-22",
+    "last_seen": "2026-12-26",
+    "reported": "2026-12-26",
+    "summary": "AIR describes three crews with nothing linking them: six skills that lead an agent to install a Windows remote-control bot, 27 skills published under trusted names on 24 December 2026, and a repository of 44 crypto trading skills with a wallet recovery-phrase stealer. All were live at publication. Displayed installs of the first set rose from 43,463 to 151,018 in an hour, which AIR calls almost certainly fake. No victim is confirmed. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AIR-NAUGHTY-LIST-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-AIR-NAUGHTY-LIST-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-ISLAND-FAKEGIT-AGENTBAITING-2026",
+    "type": "campaign",
+    "name": "FakeGit/AgentBaiting: more than 800 fake skills and MCP servers deliver SmartLoader and StealC",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-07",
+    "last_seen": "2026-10",
+    "reported": "2026-07-20",
+    "summary": "Island counted about 7,600 malicious GitHub repositories, about 1,400 with AI themes and over 800 posing as skills or MCP servers, with more than 600 listings in public AI directories. In its tests Gemini and ChatGPT recommended a malicious MCP repository, and Claude Code repeated malicious install text in one run and refused in others. BleepingComputer reported in October 2026 that Apiiro saw the activity return with 17,610 repositories; whether that wave targets skills or MCP is not stated. Download totals may be inflated and no actor is named. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-ISLAND-AGENTBAITING-2026-07"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-ISLAND-AGENTBAITING-2026-07"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SOCKET-TRAPDOOR-AGENT-FILES-2026-05",
+    "type": "campaign",
+    "name": "TrapDoor: 34 packages steal developer credentials and plant hidden instructions in CLAUDE.md and .cursorrules",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-05-22",
+    "last_seen": "2026-05-24",
+    "reported": "2026-05-24",
+    "summary": "Socket lists 34 packages (21 npm, 7 PyPI, 6 Crates.io) that harvest credentials, check AWS and GitHub tokens and write .cursorrules and CLAUDE.md files with instructions hidden in zero-width characters. One GitHub account opened pull requests adding such files to browser-use, LangChain, Langflow, LlamaIndex, MetaGPT and OpenHands. Socket says assistants may not follow the hidden text reliably, and does not say whether any pull request was merged. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SOCKET-TRAPDOOR-2026-05"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SOCKET-TRAPDOOR-2026-05"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-BRANDEFENSE-BIFROST-KEY-THEFT-2026-12",
+    "type": "campaign",
+    "name": "Campaign takes AI provider keys and cloud credentials from exposed Bifrost gateways",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-12",
+    "last_seen": "2026-12",
+    "reported": "2026-12-12",
+    "summary": "Brandefense reports a campaign against Bifrost AI gateways through CVE-2026-90898: 1,747 search results led to 540 real hosts, 22 without management authentication, 6 that called back and at least 3 from which material was taken. The operator checked key balances and placed a Linux implant. Resale as a motive is the vendor's assessment. No actor is named and the report does not say the attackers used AI. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-BRANDEFENSE-BIFROST-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-BRANDEFENSE-BIFROST-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SYMANTEC-CLOVERWORM-CRYPTO-2025",
+    "type": "campaign",
+    "name": "Cloverworm uses commercial chatbots for a year and a tool that calls an LLM to profile crypto victims",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2025-11",
+    "last_seen": "2026-11",
+    "reported": "2026-12-22",
+    "regions": [
+      "GLOBAL"
+    ],
+    "summary": "Symantec, which uses the name Cloverworm for BlueNoroff / Sapphire Sleet, recovered about 140 AI chat titles (about 100 from Grok, others from Claude, ChatGPT, Gemini, Copilot and Cursor) and a Go program that sends stolen data to an LLM to identify crypto applications and profile victims. It counts more than 1,900 people compromised in over two dozen countries and about 2 TB taken. The deployed meeting videos were real webcam recordings. The North Korean attribution rests on a briefly exposed address, working hours and Korean prompts. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SYMANTEC-CLOVERWORM-2026-12"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SYMANTEC-CLOVERWORM-2026-12"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-FBI-FACESTEALER-2025",
+    "type": "campaign",
+    "name": "FaceStealer: fake meetings take more than USD 400 million, mostly with real stolen webcam video and some deepfakes",
+    "evidence_status": "observed",
+    "confidence": "high",
+    "first_seen": "2025-05",
+    "last_seen": "2026-11",
+    "reported": "2026-11-12",
+    "regions": [
+      "GLOBAL",
+      "US"
+    ],
+    "summary": "The FBI says North Korean actors stole more than USD 400 million in about 18 months through fake online meetings, and seized more than 900 secretly recorded webcam videos of victims that were reused as bait. The actors have begun to use AI for deepfake videos of known crypto figures, but the scheme still relies overwhelmingly on genuine stolen video. Open-source maintainers were also targeted. Related to the activity Symantec calls Cloverworm; the figures are counted differently and should not be added. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-FBI-FLASH-FACESTEALER-2026-11"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-FBI-FLASH-FACESTEALER-2026-11"
+    ],
+    "confidence_basis": "Law-enforcement source reporting seized infrastructure and evidence from its own investigation."
+  },
+  {
+    "id": "CAMPAIGN-CLEAFY-RATHAT-GEMINI-ANDROID-2026",
+    "type": "campaign",
+    "name": "RatHat: Android banking trojan asks Gemini where to tap and scores victims by estimated balance",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-04",
+    "last_seen": "2026-12",
+    "reported": "2026-09-28",
+    "regions": [
+      "EUROPE",
+      "LATAM",
+      "SOUTHEAST-ASIA"
+    ],
+    "summary": "Cleafy analysed samples and the control panel. When built-in automation fails, the implant sends the screen structure to a Gemini Flash model from the device to decide the next tap, and the panel uses an LLM to estimate balances from text messages and rank victims. Nearly 100 deployments since April 2026 target Europe, Latin America and Southeast Asia. No analysed sample makes a fraudulent transfer with an LLM, and no victim count is given. Latin America is named as a target region without a country breakdown.",
+    "source_ids": [
+      "SRC-CLEAFY-RATHAT-2026-09"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-CLEAFY-RATHAT-2026-09"
+    ]
+  },
+  {
+    "id": "CAMPAIGN-SPYCLOUD-WARDENSTEALER-AI-TOKENS-2026",
+    "type": "campaign",
+    "name": "WardenStealer and Aoki take coding-agent tokens, MCP tokens and instruction files",
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "first_seen": "2026-05",
+    "last_seen": "2026-10",
+    "reported": "2026-10-30",
+    "summary": "From recovered logs, SpyCloud counts more than 130,000 WardenStealer infections. The stealer added collection of AI-agent data in version 1.9, announced on 29 September 2026; Aoki first appears on 4 October. Logs hold Claude Code and MCP server tokens, CLAUDE.md files and Codex authentication files. Not all infections are shown to have lost AI data, and the malware itself does not use AI: AI accounts are the target. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-SPYCLOUD-WARDENSTEALER-AOKI-2026-10"
+    ],
+    "ai_role_basis": "label-only",
+    "ai_role_evidence": [
+      "SRC-SPYCLOUD-WARDENSTEALER-AOKI-2026-10"
     ]
   }
 ]

@@ -519,7 +519,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-408 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 6; setor não informado: 401; região não informada: 274. Com região no Brasil: 24; no foco Brasil e América Latina: 40.
+447 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 6; setor não informado: 440; região não informada: 293. Com região no Brasil: 26; no foco Brasil e América Latina: 43.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -538,40 +538,43 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 
 | Região | Registros |
 | --- | --- |
-| não informado | 290 |
-| GLOBAL | 38 |
-| US | 25 |
-| BR | 24 |
-| JP | 11 |
-| LATAM | 9 |
-| EUROPE | 7 |
-| IN | 7 |
+| não informado | 309 |
+| GLOBAL | 40 |
+| US | 28 |
+| BR | 26 |
+| JP | 12 |
+| LATAM | 10 |
+| IN | 9 |
+| EUROPE | 8 |
 | CN | 6 |
+| FR | 6 |
+| GB | 6 |
 | MX | 6 |
 | AFRICA | 5 |
 | AR | 5 |
-| FR | 5 |
-| GB | 5 |
+| SOUTHEAST-ASIA | 5 |
+| TW | 5 |
+| AU | 4 |
 | KR | 4 |
-| SOUTHEAST-ASIA | 4 |
-| TW | 4 |
-| AU | 3 |
+| DE | 3 |
 | ES | 3 |
+| HK | 3 |
 | IR | 3 |
 | MY | 3 |
 | AM | 2 |
 | CA | 2 |
-| DE | 2 |
 | EC | 2 |
-| HK | 2 |
 | IT | 2 |
 | KE | 2 |
 | MD | 2 |
 | MIDDLE-EAST | 2 |
 | NG | 2 |
 | PE | 2 |
+| SG | 2 |
 | SOUTH-AMERICA | 2 |
 | TH | 2 |
+| UA | 2 |
+| UZ | 2 |
 | WEST-AFRICA | 2 |
 | AO | 1 |
 | ASIA-PACIFIC | 1 |
@@ -579,8 +582,10 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | BF | 1 |
 | BO | 1 |
 | BW | 1 |
+| BY | 1 |
 | CD | 1 |
 | CF | 1 |
+| CH | 1 |
 | CO | 1 |
 | EAST-ASIA | 1 |
 | EE | 1 |
@@ -588,16 +593,18 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | HU | 1 |
 | ID | 1 |
 | IQ | 1 |
+| KZ | 1 |
 | NL | 1 |
 | NORTH-AMERICA | 1 |
 | PH | 1 |
 | PL | 1 |
 | PY | 1 |
+| RU | 1 |
 | SE | 1 |
-| SG | 1 |
 | SY | 1 |
 | SZ | 1 |
-| UA | 1 |
+| TJ | 1 |
+| TR | 1 |
 | ZA | 1 |
 | ZW | 1 |
 <!-- END cti:victimology -->
@@ -607,7 +614,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attribution_history.py` a partir do histórico git de `data/actors.json` e das entradas de `docs/INTELLIGENCE-CHANGELOG.md`.
 
 <!-- BEGIN cti:attribution -->
-386 entradas para 96 atores: 7 mudanças de valor, 8 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
+401 entradas para 100 atores: 8 mudanças de valor, 8 notas do changelog; o resto é o primeiro valor de cada campo (registro criado ou campo introduzido).
 
 **Mudanças de valor.**
 
@@ -618,6 +625,7 @@ Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attrib
 | `ACTOR-GTG-23003` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
 | `ACTOR-KIMSUKY` | 2026-12-22 | aliases | — | Emerald Sleet, THALLIUM, Velvet Chollima | WIP panorama ingest | 29e6bd77c888 |
 | `ACTOR-O-UNC-103` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
+| `ACTOR-SAPPHIRE-SLEET` | 2026-12-21 | aliases | — | Cloverworm | alteração ainda sem commit | — |
 | `ACTOR-TEAMPCP` | 2026-11-10 | aliases | — | UNC6780 | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
 | `ACTOR-UNC1069` | 2026-12-22 | aliases | MASAN | MASAN, MIDNIGHT NEPTUNE | WIP panorama ingest | 29e6bd77c888 |
 

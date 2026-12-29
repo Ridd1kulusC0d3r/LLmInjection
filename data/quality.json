@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "generated_by": "scripts/data_quality.py",
     "datasets": [
       "actors",
@@ -13,22 +13,22 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 906,
-    "single_source_share": 0.642,
-    "single_publisher_share": 0.657,
-    "top5_publisher_share": 0.184,
-    "orphan_share": 0.322,
+    "records": 961,
+    "single_source_share": 0.658,
+    "single_publisher_share": 0.67,
+    "top5_publisher_share": 0.176,
+    "orphan_share": 0.303,
     "missing_evidence": 2,
-    "sources_median_verification_age_days": 7,
+    "sources_median_verification_age_days": 8,
     "iocs_past_valid_until": 24
   },
   "datasets": {
     "actors": {
-      "records": 96,
-      "single_source": 81,
-      "single_source_share": 0.844,
-      "single_publisher": 85,
-      "single_publisher_share": 0.885,
+      "records": 100,
+      "single_source": 85,
+      "single_source_share": 0.85,
+      "single_publisher": 88,
+      "single_publisher_share": 0.88,
       "orphans": 1,
       "orphan_share": 0.01,
       "missing_evidence": 0,
@@ -71,13 +71,13 @@
       "missing_evidence_records": []
     },
     "campaigns": {
-      "records": 177,
-      "single_source": 154,
-      "single_source_share": 0.87,
-      "single_publisher": 157,
-      "single_publisher_share": 0.887,
+      "records": 193,
+      "single_source": 169,
+      "single_source_share": 0.876,
+      "single_publisher": 172,
+      "single_publisher_share": 0.891,
       "orphans": 2,
-      "orphan_share": 0.011,
+      "orphan_share": 0.01,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "evidence_status",
@@ -118,13 +118,13 @@
       "missing_evidence_records": []
     },
     "incidents": {
-      "records": 228,
-      "single_source": 182,
-      "single_source_share": 0.798,
-      "single_publisher": 187,
-      "single_publisher_share": 0.82,
+      "records": 251,
+      "single_source": 203,
+      "single_source_share": 0.809,
+      "single_publisher": 208,
+      "single_publisher_share": 0.829,
       "orphans": 17,
-      "orphan_share": 0.075,
+      "orphan_share": 0.068,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "evidence_status",
@@ -185,8 +185,8 @@
       "single_source_share": 0.074,
       "single_publisher": 7,
       "single_publisher_share": 0.074,
-      "orphans": 73,
-      "orphan_share": 0.768,
+      "orphans": 72,
+      "orphan_share": 0.758,
       "missing_evidence": 2,
       "required_evidence_fields": [
         "malicious_use_evidence"
@@ -243,13 +243,13 @@
       ]
     },
     "vulnerabilities": {
-      "records": 310,
-      "single_source": 158,
-      "single_source_share": 0.51,
-      "single_publisher": 159,
-      "single_publisher_share": 0.513,
+      "records": 322,
+      "single_source": 168,
+      "single_source_share": 0.522,
+      "single_publisher": 169,
+      "single_publisher_share": 0.525,
       "orphans": 199,
-      "orphan_share": 0.642,
+      "orphan_share": 0.618,
       "missing_evidence": 0,
       "required_evidence_fields": [
         "confidence"
@@ -312,44 +312,44 @@
     }
   },
   "publisher_concentration": {
-    "citations": 1496,
-    "publishers": 458,
-    "hhi": 0.0131,
+    "citations": 1564,
+    "publishers": 494,
+    "hhi": 0.0122,
     "top": [
       {
         "publisher": "Google Threat Intelligence Group",
         "citations": 86,
-        "share": 0.057
+        "share": 0.055
       },
       {
         "publisher": "offensive.agency / ONYPHE",
         "citations": 52,
-        "share": 0.035
+        "share": 0.033
       },
       {
         "publisher": "GitHub Advisory Database",
         "citations": 49,
-        "share": 0.033
+        "share": 0.031
       },
       {
         "publisher": "CVE Program (CNA: GitHub_M)",
         "citations": 45,
-        "share": 0.03
+        "share": 0.029
       },
       {
         "publisher": "Anthropic Threat Intelligence",
         "citations": 43,
-        "share": 0.029
+        "share": 0.027
       }
     ]
   },
   "verification_age": {
     "sources": {
-      "records": 1189,
-      "median_days": 7,
-      "max_days": 89,
+      "records": 1260,
+      "median_days": 8,
+      "max_days": 90,
       "buckets": {
-        "0-90": 1189,
+        "0-90": 1260,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,
@@ -357,11 +357,11 @@
       }
     },
     "actors": {
-      "records": 96,
-      "median_days": 48,
-      "max_days": 89,
+      "records": 100,
+      "median_days": 49,
+      "max_days": 90,
       "buckets": {
-        "0-90": 96,
+        "0-90": 100,
         "91-180": 0,
         "181-365": 0,
         ">365": 0,

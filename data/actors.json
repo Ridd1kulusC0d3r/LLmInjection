@@ -2056,7 +2056,9 @@
     "id": "ACTOR-SAPPHIRE-SLEET",
     "type": "actor",
     "name": "Sapphire Sleet",
-    "aliases": [],
+    "aliases": [
+      "Cloverworm"
+    ],
     "nexus": "North Korea",
     "nexus_country": "KP",
     "nexus_type": "state-aligned",
@@ -2067,8 +2069,8 @@
     ],
     "evidence_status": "assessed",
     "confidence": "moderate",
-    "summary": "Microsoft Threat Intelligence places the North Korean actor Sapphire Sleet at the accelerating stage of AI adoption, saying it likely used AI-assisted development platforms such as Cursor and likely incorporated AI into its August 2026 Rust software supply-chain compromise targeting Rust developers. Microsoft's March 2026 reporting groups it with actors using AI for persona research in job-themed lures but gives no Sapphire Sleet-specific observation.",
-    "last_verified": "2026-11-10",
+    "summary": "Microsoft Threat Intelligence places the North Korean actor Sapphire Sleet at the accelerating stage of AI adoption, saying it likely used AI-assisted development platforms such as Cursor and likely incorporated AI into its August 2026 Rust software supply-chain compromise targeting Rust developers. Microsoft's March 2026 reporting groups it with actors using AI for persona research in job-themed lures but gives no Sapphire Sleet-specific observation. Symantec, which tracks it as Cloverworm, recovered about 140 chatbot conversation titles and a tool that calls an LLM to profile victims from a year-long cryptocurrency campaign (December 2026).",
+    "last_verified": "2026-12-29",
     "sources": [
       {
         "title": "Tracking AI adoption in North Korean threat actor tradecraft",
@@ -2081,6 +2083,18 @@
         "publisher": "Microsoft Threat Intelligence",
         "grade": "A",
         "url": "https://www.microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai/"
+      },
+      {
+        "title": "Symantec: Cloverworm, a year-long North Korean crypto campaign with AI",
+        "publisher": "Symantec Threat Hunter Team",
+        "grade": "A",
+        "url": "https://www.security.com/threat-intelligence/cloverworm-crypto-north-korea-ai"
+      },
+      {
+        "title": "FBI FLASH AC-111226-MS: FaceStealer cryptocurrency theft scheme",
+        "publisher": "FBI",
+        "grade": "A",
+        "url": "https://www.ic3.gov/CSA/2026/261112.pdf"
       }
     ]
   },
@@ -2877,6 +2891,118 @@
         "publisher": "Straiker",
         "grade": "B",
         "url": "https://www.straiker.ai/blog/inside-carliy0s-how-cybercartel-used-multiple-ai-models-to-attack-latin-american-banks"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-SILENT-LYNX",
+    "type": "actor",
+    "name": "Silent Lynx",
+    "aliases": [
+      "UAT-6275",
+      "TAG-193"
+    ],
+    "nexus": "Kazakhstan (medium confidence, CloudSEK)",
+    "nexus_country": "KZ",
+    "nexus_type": "state-aligned",
+    "attribution_basis": "Vendor attribution (CloudSEK): Kazakhstan nexus held at medium confidence in the report.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "autonomous-operator"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "regions": [
+      "TJ",
+      "UZ"
+    ],
+    "summary": "Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a Kazakhstan nexus with medium confidence. The server shows a customised Hermes agent on DeepSeek doing reconnaissance, document collection and clean-up in 2026. CloudSEK also describes overlap with Cavalry Werewolf and ShadowSilk, which are not recorded here as aliases.",
+    "last_verified": "2026-12-29",
+    "sources": [
+      {
+        "title": "CloudSEK: off the rails, inside an exposed Silent Lynx server",
+        "publisher": "CloudSEK",
+        "grade": "B",
+        "url": "https://www.cloudsek.com/blog/off-the-rails-inside-an-exposed-silent-lynx-server"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-RHYSIDA",
+    "type": "actor",
+    "name": "Rhysida",
+    "aliases": [],
+    "nexus": "Ransomware operation; country not stated (Atos)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by Atos Threat Research Center; criminal per the reporting.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "autonomous-operator",
+      "tooling-development"
+    ],
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "summary": "Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to one affiliate. The finding covers that affiliate, not the whole operation.",
+    "last_verified": "2026-12-29",
+    "sources": [
+      {
+        "title": "Atos: Rhysida's agentic offensive framework built on OpenCode",
+        "publisher": "Atos Threat Research Center",
+        "grade": "B",
+        "url": "https://www.atos.ai/en/news-insights/blog/rhysidas-agentic-offensive-framework-opencode-ransomware-operations"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-N0N",
+    "type": "actor",
+    "name": "n0n",
+    "aliases": [],
+    "nexus": "Ransomware and extortion group; country not established (SOCRadar)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "No country nexus stated by SOCRadar; criminal per the reporting.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "tooling-development"
+    ],
+    "evidence_status": "observed",
+    "confidence": "moderate",
+    "summary": "Ransomware and extortion group whose exposed workspace shows OpenCode writing and debugging its attack scripts. SOCRadar assesses with medium confidence that the server belongs to one operator or a small team. A Russian-speaking origin is only an inference by others.",
+    "last_verified": "2026-12-29",
+    "sources": [
+      {
+        "title": "SOCRadar: n0n ransomware and AI-assisted extortion",
+        "publisher": "SOCRadar",
+        "grade": "B",
+        "url": "https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/"
+      }
+    ]
+  },
+  {
+    "id": "ACTOR-MOPS-TEAM",
+    "type": "actor",
+    "name": "Mops Team",
+    "aliases": [],
+    "nexus": "Russian-speaking criminal malware seller; location not determined (AIR)",
+    "nexus_country": null,
+    "nexus_type": "criminal",
+    "attribution_basis": "AIR describes a Russian-speaking criminal seller and does not determine its location.",
+    "attribution_confidence": "low",
+    "ai_role": [
+      "ai-supply-chain-targeting"
+    ],
+    "evidence_status": "assessed",
+    "confidence": "moderate",
+    "summary": "Russian-speaking seller of a rented Windows loader and stealer (MopsWork, MopsStealer) that AIR finds behind six incidents in December 2026, several of them through agent skills. AIR leaves open whether it and the crew behind LeaderboardCoup are the same.",
+    "last_verified": "2026-12-29",
+    "sources": [
+      {
+        "title": "AIR: SkillRoulette, one rented loader behind six December incidents",
+        "publisher": "AIR Research Lab",
+        "grade": "B",
+        "url": "https://www.air.security/blog-posts/skillroulette"
       }
     ]
   }

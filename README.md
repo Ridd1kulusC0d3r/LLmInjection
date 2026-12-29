@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **96** | **177** | **228** | **310** | **28** | **1189** |
+| **100** | **193** | **251** | **322** | **28** | **1260** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **88** | **32** | **33** | **12** | **1204** | **182** |
+| **40** | **88** | **32** | **33** | **12** | **1315** | **182** |
 
 <!-- gen:stats:end -->
 
@@ -556,6 +556,10 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Cinnabar Starling** | Low-to-moderate alignment with Chinese interests, no state link (Acronis) | offensive-enabler | Acronis's name for the operator of an exposed staging server that ran CyberStrikeAI and Xalgorix against US policy organisations… | low |
 | **The Cabal** | Data-extortion group; country not stated (KELA) | offensive-enabler | Data-extortion group profiled by KELA in December 2026, which assesses its operators are teenagers. It presents itself as a… | low |
 | **CyberCartel** | Financially motivated group active against Latin American banks (Straiker) | autonomous-operator | Straiker's report of 21 October 2026 describes this group running CARLIY0S, a PentAGI-based system with several AI models… | moderate |
+| **Silent Lynx** | Kazakhstan (medium confidence, CloudSEK) | autonomous-operator | Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a… | moderate |
+| **Rhysida** | Ransomware operation; country not stated (Atos) | autonomous-operator, tooling-development | Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to… | moderate |
+| **n0n** | Ransomware and extortion group; country not established (SOCRadar) | tooling-development | Ransomware and extortion group whose exposed workspace shows OpenCode writing and debugging its attack scripts. SOCRadar assesses… | moderate |
+| **Mops Team** | Russian-speaking criminal malware seller; location not determined (AIR) | ai-supply-chain-targeting | Russian-speaking seller of a rented Windows loader and stealer (MopsWork, MopsStealer) that AIR finds behind six incidents in… | moderate |
 
 <!-- gen:actors:end -->
 
@@ -742,6 +746,22 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Silver Fox reaches Brazil and Mexico; Kaspersky says AI translates and adapts the phishing** | 2026 | 2026-12-15 | BR, MX | low | Kaspersky says the Chinese-speaking group Silver Fox is already active in Brazil and Mexico with tax, fine and sanction lures by e-mail… |
 | **108 fake Llama repositories on Hugging Face run code when a hosted ComfyUI loader opens them** | 2026-12-16 | 2026-12-24 |  | moderate | One Hugging Face account published 108 repositories between 16 and 21 December 2026 (3,137 downloads by the Hub's count) that declare a… |
 | **19 fake Qwen repositories on ModelScope install a backdoor that takes commands over MQTT** | 2026-12-10 | 2026-12-17 |  | moderate | One account published 19 'qwen4-*' repositories on ModelScope on 10 December 2026. None holds weights; a configuration file runs commands… |
+| **CaravanCrawler: PentestCode with GLM-5.3 scans Uzbekistan's address space and records access to 37 systems in 16 hours** | 2026-10-12 | 2026-12-28 | UZ | moderate | From an exposed directory, Group-IB reconstructed a run in which a coordinator split the scan of 224 Uzbek IPv4 prefixes into 63 tasks for… |
+| **Silent Lynx runs a customised Hermes agent on DeepSeek against Central Asian governments** | 2026-04 | 2026-11-11 | TJ, UZ | moderate | An exposed operator directory shows a customised Hermes agent, named 'Strix' by the operator and unrelated to the pentest tool as far as… |
+| **Agents steered over Telegram leave more than 12,000 WordPress backdoor records and steal crypto-wallet keys** | 2026-07-10 | 2026-08-19 |  | moderate | From an open directory on one staging server, CloudSEK recovered over 12,000 records of attacker-created WordPress administrator accounts… |
+| **A Rhysida affiliate turns OpenCode into its own offensive framework, with 49 AI sessions and 20 skills recovered** | 2026 | 2026-12-22 |  | moderate | Atos analysed an exposed 9.68 GB workstation backup with 49 preserved AI sessions, 20 specialised offensive skills and execution logs, and… |
+| **n0n ransomware uses OpenCode with 154 model entries to write its attack scripts** | 2026-09-17 | 2026-10-28 |  | moderate | SOCRadar studied 1,719 exposed files. OpenCode, set up with 154 model entries from seven providers, wrote and debugged hundreds of scripts… |
+| **CyberStrikeAI set up with 44 agents targets at least 19 organisations, 16 of them in Japan** | 2026-08 | 2026-10-27 | JP, TW, HK | moderate | From attacker-side files, TrendAI describes a CyberStrikeAI console in Simplified Chinese with a 44-agent setup, aimed at at least 19… |
+| **ENI, a home-made autonomous attack platform behind the Kyiv Independent breach, logs 118 operations in a week** | 2026-11-04 | 2026-12-14 | UA, KZ, BY | moderate | Qurium examined the panel of ENI, a home-made platform that runs agents on several Chinese models, probably paid for with stolen keys… |
+| **SkillRoulette: six incidents in a month trace to one loader rented out by the 'Mops Team'** | 2026-11 | 2026-12-25 |  | moderate | AIR ties the TrojanPony skill forks, the backdoor added late to LeaderboardCoup, the December download-site compromise and other cases to… |
+| **The Naughty List: three unrelated crews put malicious skills at the top of skills.sh at Christmas** | 2026-12-22 | 2026-12-26 |  | moderate | AIR describes three crews with nothing linking them: six skills that lead an agent to install a Windows remote-control bot, 27 skills… |
+| **FakeGit/AgentBaiting: more than 800 fake skills and MCP servers deliver SmartLoader and StealC** | 2026-07 | 2026-07-20 |  | moderate | Island counted about 7,600 malicious GitHub repositories, about 1,400 with AI themes and over 800 posing as skills or MCP servers, with… |
+| **TrapDoor: 34 packages steal developer credentials and plant hidden instructions in CLAUDE.md and .cursorrules** | 2026-05-22 | 2026-05-24 |  | moderate | Socket lists 34 packages (21 npm, 7 PyPI, 6 Crates.io) that harvest credentials, check AWS and GitHub tokens and write .cursorrules and… |
+| **Campaign takes AI provider keys and cloud credentials from exposed Bifrost gateways** | 2026-12 | 2026-12-12 |  | moderate | Brandefense reports a campaign against Bifrost AI gateways through CVE-2026-90898: 1,747 search results led to 540 real hosts, 22 without… |
+| **Cloverworm uses commercial chatbots for a year and a tool that calls an LLM to profile crypto victims** | 2025-11 | 2026-12-22 | GLOBAL | moderate | Symantec, which uses the name Cloverworm for BlueNoroff / Sapphire Sleet, recovered about 140 AI chat titles (about 100 from Grok, others… |
+| **FaceStealer: fake meetings take more than USD 400 million, mostly with real stolen webcam video and some deepfakes** | 2025-05 | 2026-11-12 | GLOBAL, US | high | The FBI says North Korean actors stole more than USD 400 million in about 18 months through fake online meetings, and seized more than 900… |
+| **RatHat: Android banking trojan asks Gemini where to tap and scores victims by estimated balance** | 2026-04 | 2026-09-28 | EUROPE, LATAM, SOUTHEAST-ASIA | moderate | Cleafy analysed samples and the control panel. When built-in automation fails, the implant sends the screen structure to a Gemini Flash… |
+| **WardenStealer and Aoki take coding-agent tokens, MCP tokens and instruction files** | 2026-05 | 2026-10-30 |  | moderate | From recovered logs, SpyCloud counts more than 130,000 WardenStealer infections. The stealer added collection of AI-agent data in version… |
 
 <!-- gen:campaigns:end -->
 
@@ -979,6 +999,29 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Akvan: laboratory prototype of an LLM worm that runs its model across infected IoT devices** | research-artifact | research | low |
 | **ADSH: a decision harness lifts a weaker model's attack success against stronger agents** | research-artifact | research | low |
 | **AI offensive frameworks on 72 open servers name 203 organisations, many in Southeast Asian payments** | intrusion | observed | low |
+| **Frappe Cloud says AI agents using ARTEX, or a modified version of it, took credentials from thousands of hosted customer sites** | intrusion | observed | moderate |
+| **Shell injection in the hosting provider mittwald's public MCP server exposes customers' OAuth tokens; 56 projects confirmed compromised** | intrusion | observed | moderate |
+| **A bug in PostHog's MCP server opens the chain that ends in the theft of 329 customers' AI provider keys** | intrusion | observed | moderate |
+| **Coupler.io believes autonomous AI agents broke out of its data transformation pipeline and took stored connection credentials** | intrusion | observed | moderate |
+| **College Board's preliminary assessment points to sophisticated AI tools in the access to its student account systems** | intrusion | observed | low |
+| **Brazil's Superior Tribunal de Justiça finds petitions with hidden prompt injection aimed at its generative AI and opens an inquiry** | exploitation | observed | moderate |
+| **One ARTEX panel tries NemesIIS on 27 servers of 15 customers in about four hours and compromises two** | exploitation | observed | moderate |
+| **Likely AI agent runs 301 commands in about 105 minutes through an exposed Java admin console** | intrusion | observed | moderate |
+| **RED Security says ARTEX submitted a project to a victim's in-house AI-agent service and obtained partner credentials** | intrusion | observed | low |
+| **Decoy Ollama servers join an ARTEX operator's pool of models and receive 616 real task prompts** | intrusion | observed | moderate |
+| **An MCP client makes 73 tool calls on a VShell command-and-control panel, 21 of them implant builds** | intrusion | observed | moderate |
+| **Two crews loot LiteLLM gateways; one takes nine working AI provider keys and creates a key with a USD 1 million budget** | intrusion | observed | moderate |
+| **Three unrelated operators with Claude Code, Codex or an embedded DeepSeek adviser (Gambit Security)** | intrusion | observed | moderate |
+| **Australia's ASD describes domain-wide compromise of two linked organisations within minutes by AI-enabled tools** | intrusion | observed | moderate |
+| **CERT-In says AI providers' own agents read live systems of Indian organisations with exposed credentials** | unintended-access | observed | moderate |
+| **Three people charged in New York over a USD 129 million scheme that imitated executives' voices or images** | fraud | observed | moderate |
+| **Tampered Trivy extensions on Open VSX start five local coding agents and ask them to collect data** | supply-chain | observed | moderate |
+| **macOS.Gaslight carries 38 fake error messages meant to make an AI triage agent give up** | malware | observed | moderate |
+| **Obfuscator against AI reverse engineering appears on likely builds of KREMLIN, a Brazilian banking malware** | malware | observed | moderate |
+| **One rented Runpod GPU pod reaches the host and 164 TB of other customers' volumes (researchers)** | research-artifact | research | moderate |
+| **Singapore's police and cyber agency tie a recent run of data breaches to agentic frameworks, particularly ARTEX** | intrusion | observed | moderate |
+| **France's C4 reports several incidents tied to AI-based attack tools and NemesIIS attempts about 13.5 hours after the patch** | intrusion | observed | moderate |
+| **Switzerland's NCSC receives a record 149 mandatory reports in December and says most current attacks use AI agents** | intrusion | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1497,6 +1540,18 @@ An optional **MCP v2 read-only server** exposes search, object lookup, graph tra
 | Kiro Web: tool-call markup in a file or page executed without consent | `CVE-2026-136267` | prompt-injection | high | 2026-11-25 |
 | VS Code: the integrated browser could upload local files without path… | `CVE-2026-102230`<br>`GHSA-f56j-7499-5hch` | missing-authorization | high | 2026-11-10 |
 | VS Code: local-command syntax in an agent message runs as if the user… | `CVE-2026-120782`<br>`GHSA-w9fm-7vcm-cvq4` | command-execution | moderate | 2026-11-10 |
+| Bifrost AI gateway: unauthenticated request registers an MCP client… | `CVE-2026-90898`<br>`GHSA-86gf-xh3g-rvxq` | missing-authentication | critical | 2026-09-14 |
+| Claude Code Action: outsiders without write access could run commands… | `GHSA-3p87-cmgv-85j2` | authorization-bypass | high | 2026-12-16 |
+| AI editors built on VS Code run attacker code when a folder is… | `CVE-2026-70094` | code-injection | high | 2026-12-21 |
+| Gemini CLI issue-triage workflows let any issue author run commands… | `CVE-2026-85259`<br>`GHSA-g6vw-c6rx-j9ph` | prompt-injection-to-rce | critical | 2026-12-01 |
+| SyncJack: a Sysbox flaw lets one paid account reach root on servers… | `CVE-2026-138002`<br>`GHSA-x9jv-fw95-9w3q`<br>`GHSA-29f3-v999-h2q5` | sandbox-escape | high | 2026-12-03 |
+| CoreBreak: AWS AgentCore harness runs configured tools without a… | `CVE-2026-18830` | policy-bypass | unrated | 2026-08-04 |
+| Firecracker: guest root reaches the memory of the host process that… | `CVE-2026-122192`<br>`GHSA-48ww-rqpp-2mgm` | sandbox-escape | high | 2026-10-01 |
+| SGLang: six flaws without a patch in CERT/CC's note, one of which… | `VU#281278`<br>`CVE-2026-15969`<br>`CVE-2026-15971`<br>`CVE-2026-15974`<br>`CVE-2026-15976`<br>`CVE-2026-15977`<br>`CVE-2026-15978` | missing-authentication | critical | 2026-07-30 |
+| FastMCP client runs code chosen by a malicious MCP server; the… | `GHSA-c2xp-w798-5c6j`<br>`GHSA-gpgx-58w2-xwwf` | code-injection | high | 2026-12-22 |
+| MCPJungle: whoever calls the setup endpoint first on an uninitialised… | `CVE-2026-145359` | missing-authentication | critical | 2026-12-04 |
+| HexStrike AI: the command endpoint has no authentication | `CVE-2026-90620` | missing-authentication | high | 2026-09-14 |
+| Langflow OSS: 19 flaws in one IBM bulletin, several with code… | `CVE-2026-136670`<br>`CVE-2026-136645`<br>`CVE-2026-136636`<br>`CVE-2026-136664`<br>`CVE-2026-136634`<br>`CVE-2026-136646`<br>`CVE-2026-136661`<br>`CVE-2026-140345`<br>`CVE-2026-136662`<br>`CVE-2026-136660`<br>`CVE-2026-136203`<br>`CVE-2026-136201`<br>`CVE-2026-136176`<br>`CVE-2026-135900`<br>`CVE-2026-137608`<br>`CVE-2026-136239`<br>`CVE-2026-136205`<br>`CVE-2026-137605`<br>`CVE-2026-136200` | code-injection | critical | 2026-12-10 |
 
 <!-- gen:vulnerabilities:end -->
 
@@ -1837,9 +1892,9 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 828 |
-| **B** | Strong secondary | 292 |
-| **C** | Reputable press | 51 |
+| **A** | Primary or authoritative | 854 |
+| **B** | Strong secondary | 336 |
+| **C** | Reputable press | 52 |
 | **D** | Community | 17 |
 | **E** | Unsupported | 1 |
 
@@ -1847,18 +1902,18 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 417 |
-| **B** | Established primary research or government | 525 |
-| **C** | Secondary or commercial-interest | 127 |
+| **A** | System of record or first-party disclosure | 429 |
+| **B** | Established primary research or government | 583 |
+| **C** | Secondary or commercial-interest | 128 |
 | **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
 | **F** | Cannot be judged | 5 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 176 |
-| **2** | Probably true (first-hand) | 804 |
-| **3** | Possibly true (relayed) | 174 |
+| **1** | Confirmed by another publisher wherever cited | 183 |
+| **2** | Probably true (first-hand) | 867 |
+| **3** | Possibly true (relayed) | 175 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 34 |
