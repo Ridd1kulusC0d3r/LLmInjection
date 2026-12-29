@@ -1,7 +1,7 @@
 ---
 pdf: reports/pdf/LLMI-RI-2026-11-20-ameacas-sistemas-ia.pdf
 title: "Threat Intelligence: vulnerabilidades e incidentes em sistemas de IA, 2026"
-kpis: "<!--n:v.kev2026-->16<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->11<!--/n--> de <!--n:d.total-->91<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->86%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->56<!--/n-->|casos com IA em execução mostrada por fonte citada"
+kpis: "<!--n:v.kev2026-->16<!--/n-->|falhas de software de IA no CISA KEV em 2026;<!--n:d.A-->11<!--/n--> de <!--n:d.total-->91<!--/n-->|ferramentas ofensivas com uso malicioso em fonte primária (tier A);<!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.single_publisher.incidents),sum(s.counts.actors,s.counts.campaigns,s.counts.incidents))-->86%<!--/n-->|dos atores, campanhas e incidentes apoiados em um só publicador;<!--n:l.runtime-->68<!--/n-->|casos com IA em execução mostrada por fonte citada"
 kev_chart: true
 hot_days: 30
 hot_before: "## 6."
@@ -35,7 +35,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 | KJ3 | Chaves e identidades de IA viraram ativo de revenda; o roubo delas (LLMjacking, invasão de plataformas de IA, infostealers) é o dano típico de uma intrusão em infraestrutura de IA. | muito alto | muito provável | moderada | GTIG e Mandiant (UNC6993 e "LLM mixers"), Wiz (Black October), divulgação da própria Fireworks AI, Symantec (relay de CLI); cada caso tem um publicador (seção 3) | novo |
 | KJ4 | O ganho do atacante com frameworks agênticos é velocidade e escala, não capacidade nova. | alto | muito provável | alta | Microsoft, CrowdStrike, GTIG, Eye Security e Barracuda descrevem o mesmo padrão; ACH-02 (seção 13); dossiês tier A (seção 4) | mantido (era J3) |
 | KJ5 | A presença de ARTEX ou de outra ferramenta tier A numa intrusão não identifica o ator. | alto | quase certo | alta | Uso por atores de nexos diferentes e por crime financeiro em vários publicadores; a Barracuda diz o mesmo sobre o próprio caso; ACH-01 | mantido (era J4) |
-| KJ6 | Agentes sem adversário vão continuar causando incidentes reais enquanto avaliações e agentes de pesquisa tiverem saída de rede. | alto | muito provável | alta | Divulgações das próprias partes afetadas ou operadoras (Hex.pm, Anthropic, Epoch AI e Trajectory Labs, WorkOS, UK AISI); <!--n:l.agent-operational-failure-->9<!--/n--> casos na faixa de falhas operacionais (seção 3) | sobe: era provável, moderada (J7) |
+| KJ6 | Agentes sem adversário vão continuar causando incidentes reais enquanto avaliações e agentes de pesquisa tiverem saída de rede. | alto | muito provável | alta | Divulgações das próprias partes afetadas ou operadoras (Hex.pm, Anthropic, Epoch AI e Trajectory Labs, WorkOS, UK AISI); <!--n:l.agent-operational-failure-->10<!--/n--> casos na faixa de falhas operacionais (seção 3) | sobe: era provável, moderada (J7) |
 | KJ7 | Varredura no momento da publicação não basta para skills: o conteúdo pode mudar depois de aprovado. | alto | provável | moderada | Caso do skills.sh (Zenity Labs, fonte única): skill instalada limpa e trocada seis dias depois; controles de varredura dos registros vieram depois dos casos | novo |
 | KJ8 | A janela entre aviso e exploração de software de IA seguirá medida em horas, não em semanas. | alto | provável | moderada | LiteLLM em cerca de 36 h, Langflow em cerca de 20 h, MLflow em horas; cada medida vem de um único fornecedor | confiança cai de alta para moderada (era J2) |
 | KJ9 | Operadores lusófonos já usam agentes de IA em intrusões contra o setor financeiro brasileiro. | alto | provável | baixa | SHADOW-AETHER-064 (Trend Micro: uso de agente avaliado pelo texto de raciocínio nos scripts, sem serviço de LLM identificado); BRA-01 é preparação de fonte única; BREEZE COMET (GTIG) mostra LLM acelerando scripts (seção 23) | novo |
@@ -49,7 +49,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 
 ### O que mudou desde a v3.1 (07/12)
 
-- **Base maior e mais honesta.** <!--n:l.lanes-->12<!--/n--> faixas de casos (<!--n:l.new-->9<!--/n--> novas) com <!--n:l.unique-->140<!--/n--> casos distintos, dos quais <!--n:l.runtime-->56<!--/n--> têm IA em execução mostrada por uma fonte citada. Cada caso diz agora o papel da IA e se o uso foi visto em campanha real (seção 3).
+- **Base maior e mais honesta.** <!--n:l.lanes-->13<!--/n--> faixas de casos (<!--n:l.new-->9<!--/n--> novas) com <!--n:l.unique-->171<!--/n--> casos distintos, dos quais <!--n:l.runtime-->68<!--/n--> têm IA em execução mostrada por uma fonte citada. Cada caso diz agora o papel da IA e se o uso foi visto em campanha real (seção 3).
 - **CVEs ligadas a agentes.** <!--n:v.exploited-by-ai-agent-->14<!--/n--> registros de falha usada por agente de IA, <!--n:v.ai-discovered-->5<!--/n--> de falha encontrada por IA e <!--n:v.targets-ai-agents-->1<!--/n--> de falha cujo payload mira agentes, com o enxame contra o PaperCut à frente (seção 3).
 - **Cadeia de suprimentos de skills e de configuração de agentes**, com as medições do VirusTotal, da USENIX, da Koi e da Snyk mantidas separadas, porque não se somam (seção 3).
 - **SHADOW-AETHER-064**, operações de influência, LLMjacking, invasões de plataformas de IA e falhas de agentes entram como faixas próprias (seção 3).
@@ -79,7 +79,7 @@ Contagens de `data/stats.json` em 2026-12-29. Confiança na escala ICD 203; "obs
 | Incidentes | 251 | 27 | 206 | 18 | 98 | 208 |
 | Relações no grafo | 1315 | 58 | 1197 | 60 | 410 | 1164 |
 
-**Fontes:** 1261. Confiabilidade A 429, B 584, C 128, D 114; credibilidade 1 184, 2 867, 3 175, 4 1, 6 34. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1261. Confiabilidade A 429, B 584, C 128, D 114; credibilidade 1 184, 2 867, 3 175, 4 1, 6 34. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 13, com 171 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -157,15 +157,16 @@ As faixas de casos organizam os registros pela pergunta que importa ao defensor:
 <!-- BEGIN cti:report-lanes -->
 | Faixa | Casos | IA em execução mostrada pela fonte | Nova desde a v3.1 |
 | --- | --- | --- | --- |
-| Malware que usa IA | 28 | 12 |  |
-| Brasil e América Latina | 24 | 7 |  |
-| Fraude e personificação com IA | 27 | 8 |  |
-| Cadeia de suprimentos de skills de agente | 6 | 1 | sim |
-| Cadeia de suprimentos de configuração de agentes | 15 | 4 | sim |
+| Operadores com agentes de IA | 12 | 9 |  |
+| Malware que usa IA | 31 | 14 |  |
+| Brasil e América Latina | 26 | 7 |  |
+| Fraude e personificação com IA | 29 | 8 |  |
+| Cadeia de suprimentos de skills de agente | 9 | 1 | sim |
+| Cadeia de suprimentos de configuração de agentes | 17 | 4 | sim |
 | Operações de influência com IA | 12 | 11 | sim |
-| Sequestro de acesso a modelos (LLMjacking) | 14 | 4 | sim |
-| Comprometimento de infraestrutura de IA | 13 | 3 | sim |
-| Falhas operacionais de agentes | 9 | 9 | sim |
+| Sequestro de acesso a modelos (LLMjacking) | 18 | 4 | sim |
+| Comprometimento de infraestrutura de IA | 15 | 3 | sim |
+| Falhas operacionais de agentes | 10 | 10 | sim |
 | IA contra OT e sistemas industriais | 3 | 2 | sim |
 | Burla de biometria e KYC | 4 | 1 | sim |
 | Centrais de golpe na Ásia | 2 | 0 | sim |
