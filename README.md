@@ -124,7 +124,7 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **100** | **193** | **251** | **322** | **28** | **1260** |
+| **100** | **193** | **251** | **322** | **28** | **1261** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -557,7 +557,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **The Cabal** | Data-extortion group; country not stated (KELA) | offensive-enabler | Data-extortion group profiled by KELA in December 2026, which assesses its operators are teenagers. It presents itself as a… | low |
 | **CyberCartel** | Financially motivated group active against Latin American banks (Straiker) | autonomous-operator | Straiker's report of 21 October 2026 describes this group running CARLIY0S, a PentAGI-based system with several AI models… | moderate |
 | **Silent Lynx** | Kazakhstan (medium confidence, CloudSEK) | autonomous-operator | Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a… | moderate |
-| **Rhysida** | Ransomware operation; country not stated (Atos) | autonomous-operator, tooling-development | Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to… | moderate |
+| **Rhysida** | Ransomware operation; country not stated (Atos) | tooling-development | Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to… | low |
 | **n0n** | Ransomware and extortion group; country not established (SOCRadar) | tooling-development | Ransomware and extortion group whose exposed workspace shows OpenCode writing and debugging its attack scripts. SOCRadar assesses… | moderate |
 | **Mops Team** | Russian-speaking criminal malware seller; location not determined (AIR) | ai-supply-chain-targeting | Russian-speaking seller of a rented Windows loader and stealer (MopsWork, MopsStealer) that AIR finds behind six incidents in… | moderate |
 
@@ -758,7 +758,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **FakeGit/AgentBaiting: more than 800 fake skills and MCP servers deliver SmartLoader and StealC** | 2026-07 | 2026-07-20 |  | moderate | Island counted about 7,600 malicious GitHub repositories, about 1,400 with AI themes and over 800 posing as skills or MCP servers, with… |
 | **TrapDoor: 34 packages steal developer credentials and plant hidden instructions in CLAUDE.md and .cursorrules** | 2026-05-22 | 2026-05-24 |  | moderate | Socket lists 34 packages (21 npm, 7 PyPI, 6 Crates.io) that harvest credentials, check AWS and GitHub tokens and write .cursorrules and… |
 | **Campaign takes AI provider keys and cloud credentials from exposed Bifrost gateways** | 2026-12 | 2026-12-12 |  | moderate | Brandefense reports a campaign against Bifrost AI gateways through CVE-2026-90898: 1,747 search results led to 540 real hosts, 22 without… |
-| **Cloverworm uses commercial chatbots for a year and a tool that calls an LLM to profile crypto victims** | 2025-11 | 2026-12-22 | GLOBAL | moderate | Symantec, which uses the name Cloverworm for BlueNoroff / Sapphire Sleet, recovered about 140 AI chat titles (about 100 from Grok, others… |
+| **Cloverworm uses commercial chatbots for a year and a tool that calls an LLM to profile crypto victims** | 2025-11 | 2026-12-22 | GLOBAL | moderate | Symantec, which uses the name Cloverworm for the group Microsoft calls Sapphire Sleet, recovered about 140 AI chat titles (about 100 from… |
 | **FaceStealer: fake meetings take more than USD 400 million, mostly with real stolen webcam video and some deepfakes** | 2025-05 | 2026-11-12 | GLOBAL, US | high | The FBI says North Korean actors stole more than USD 400 million in about 18 months through fake online meetings, and seized more than 900… |
 | **RatHat: Android banking trojan asks Gemini where to tap and scores victims by estimated balance** | 2026-04 | 2026-09-28 | EUROPE, LATAM, SOUTHEAST-ASIA | moderate | Cleafy analysed samples and the control panel. When built-in automation fails, the implant sends the screen structure to a Gemini Flash… |
 | **WardenStealer and Aoki take coding-agent tokens, MCP tokens and instruction files** | 2026-05 | 2026-10-30 |  | moderate | From recovered logs, SpyCloud counts more than 130,000 WardenStealer infections. The stealer added collection of AI-agent data in version… |
@@ -1892,7 +1892,7 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 854 |
+| **A** | Primary or authoritative | 855 |
 | **B** | Strong secondary | 336 |
 | **C** | Reputable press | 52 |
 | **D** | Community | 17 |
@@ -1903,7 +1903,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Reliability | Class | Sources |
 |---|---|---|
 | **A** | System of record or first-party disclosure | 429 |
-| **B** | Established primary research or government | 583 |
+| **B** | Established primary research or government | 584 |
 | **C** | Secondary or commercial-interest | 128 |
 | **D** | Self-published, community or aggregator | 114 |
 | **E** | Unreliable | 1 |
@@ -1911,7 +1911,7 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 183 |
+| **1** | Confirmed by another publisher wherever cited | 184 |
 | **2** | Probably true (first-hand) | 867 |
 | **3** | Possibly true (relayed) | 175 |
 | **4** | Doubtful | 1 |

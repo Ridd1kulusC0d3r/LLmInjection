@@ -74,12 +74,12 @@ Contagens de `data/stats.json` em 2026-12-29. Confiança na escala ICD 203; "obs
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
-| Atores | 100 | 4 | 94 | 2 | 73 | 88 |
+| Atores | 100 | 4 | 93 | 3 | 73 | 87 |
 | Campanhas | 193 | 15 | 175 | 3 | 121 | 172 |
 | Incidentes | 251 | 27 | 206 | 18 | 98 | 208 |
 | Relações no grafo | 1315 | 58 | 1197 | 60 | 410 | 1164 |
 
-**Fontes:** 1260. Confiabilidade A 429, B 583, C 128, D 114; credibilidade 1 183, 2 867, 3 175, 4 1, 6 34. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1261. Confiabilidade A 429, B 584, C 128, D 114; credibilidade 1 184, 2 867, 3 175, 4 1, 6 34. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 12, com 140 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes

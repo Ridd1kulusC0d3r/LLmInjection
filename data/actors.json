@@ -2916,7 +2916,7 @@
       "TJ",
       "UZ"
     ],
-    "summary": "Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a Kazakhstan nexus with medium confidence. The server shows a customised Hermes agent on DeepSeek doing reconnaissance, document collection and clean-up in 2026. CloudSEK also describes overlap with Cavalry Werewolf and ShadowSilk, which are not recorded here as aliases.",
+    "summary": "Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a Kazakhstan nexus with medium confidence. The server shows a customised Hermes agent on DeepSeek doing reconnaissance, document collection and clean-up in 2026. CloudSEK also describes overlap with Cavalry Werewolf and ShadowSilk, which are not recorded here as aliases. The aliases come from Recorded Future and Cisco Talos joint research, which tracks the group as TAG-193 and UAT-6275 and names it Silent Lynx.",
     "last_verified": "2026-12-29",
     "sources": [
       {
@@ -2924,6 +2924,12 @@
         "publisher": "CloudSEK",
         "grade": "B",
         "url": "https://www.cloudsek.com/blog/off-the-rails-inside-an-exposed-silent-lynx-server"
+      },
+      {
+        "title": "Recorded Future Insikt Group: TAG-193's regional espionage operations",
+        "publisher": "Recorded Future Insikt Group",
+        "grade": "A",
+        "url": "https://www.recordedfuture.com/blog/tag193-regional-espionage-operations"
       }
     ]
   },
@@ -2938,12 +2944,11 @@
     "attribution_basis": "No country nexus stated by Atos Threat Research Center; criminal per the reporting.",
     "attribution_confidence": "low",
     "ai_role": [
-      "autonomous-operator",
       "tooling-development"
     ],
     "evidence_status": "assessed",
-    "confidence": "moderate",
-    "summary": "Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to one affiliate. The finding covers that affiliate, not the whole operation.",
+    "confidence": "low",
+    "summary": "Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to one affiliate. The finding covers that affiliate, not the whole operation. The AI role recorded here comes from that one affiliate's workstation and is not evidence about the rest of the operation; Atos says people took the key decisions, so the autonomous-operator label is not applied.",
     "last_verified": "2026-12-29",
     "sources": [
       {

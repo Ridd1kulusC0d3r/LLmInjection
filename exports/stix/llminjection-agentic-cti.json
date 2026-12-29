@@ -2263,7 +2263,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a Kazakhstan nexus with medium confidence. The server shows a customised Hermes agent on DeepSeek doing reconnaissance, document collection and clean-up in 2026. CloudSEK also describes overlap with Cavalry Werewolf and ShadowSilk, which are not recorded here as aliases.",
+      "description": "Espionage operator against Central Asian governments. CloudSEK attributes an exposed server to it with high confidence and a Kazakhstan nexus with medium confidence. The server shows a customised Hermes agent on DeepSeek doing reconnaissance, document collection and clean-up in 2026. CloudSEK also describes overlap with Cavalry Werewolf and ShadowSilk, which are not recorded here as aliases. The aliases come from Recorded Future and Cisco Talos joint research, which tracks the group as TAG-193 and UAT-6275 and names it Silent Lynx.",
       "confidence": 60,
       "threat_actor_types": [
         "unknown"
@@ -2286,8 +2286,8 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to one affiliate. The finding covers that affiliate, not the whole operation.",
-      "confidence": 60,
+      "description": "Ransomware operation. Atos ties an exposed workstation backup, with 49 AI sessions and 20 offensive skills built on OpenCode, to one affiliate. The finding covers that affiliate, not the whole operation. The AI role recorded here comes from that one affiliate's workstation and is not evidence about the rest of the operation; Atos says people took the key decisions, so the autonomous-operator label is not applied.",
+      "confidence": 30,
       "threat_actor_types": [
         "unknown"
       ]
@@ -6135,7 +6135,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Symantec, which uses the name Cloverworm for BlueNoroff / Sapphire Sleet, recovered about 140 AI chat titles (about 100 from Grok, others from Claude, ChatGPT, Gemini, Copilot and Cursor) and a Go program that sends stolen data to an LLM to identify crypto applications and profile victims. It counts more than 1,900 people compromised in over two dozen countries and about 2 TB taken. The deployed meeting videos were real webcam recordings. The North Korean attribution rests on a briefly exposed address, working hours and Korean prompts. Impacto regional não demonstrado nas fontes consultadas.",
+      "description": "Symantec, which uses the name Cloverworm for the group Microsoft calls Sapphire Sleet, recovered about 140 AI chat titles (about 100 from Grok, others from Claude, ChatGPT, Gemini, Copilot and Cursor) and a Go program that sends stolen data to an LLM to identify crypto applications and profile victims. It counts more than 1,900 people compromised in over two dozen countries and about 2 TB taken. The deployed meeting videos were real webcam recordings. The North Korean attribution rests on a briefly exposed address, working hours and Korean prompts. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -47732,7 +47732,7 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "Andrea Palmieri: agentic frameworks beyond ARTEX, what 14 AI pentest tools give away",
+      "name": "andpalmier.com: agentic frameworks beyond ARTEX, what 14 AI pentest tools give away",
       "x_llminjection_id": "SRC-ANDPALMIER-AGENTIC-FRAMEWORKS-2026-11",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
@@ -47741,7 +47741,7 @@
       },
       "external_references": [
         {
-          "source_name": "Andrea Palmieri",
+          "source_name": "andpalmier (independent blog)",
           "url": "https://andpalmier.com/posts/agentic-frameworks-beyond-artex/",
           "external_id": "SRC-ANDPALMIER-AGENTIC-FRAMEWORKS-2026-11"
         }
@@ -48319,6 +48319,32 @@
         }
       ],
       "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--a4849dbe-a277-5633-8a83-8a8da323621d",
+      "created": "2026-10-14T00:00:00.000Z",
+      "modified": "2026-12-29T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Recorded Future Insikt Group: TAG-193's regional espionage operations (joint research with Cisco Talos; TAG-193 = UAT-6275 = Silent Lynx)",
+      "x_llminjection_id": "SRC-RECORDEDFUTURE-TAG193-2026-10",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Recorded Future Insikt Group",
+          "url": "https://www.recordedfuture.com/blog/tag193-regional-espionage-operations",
+          "external_id": "SRC-RECORDEDFUTURE-TAG193-2026-10"
+        }
+      ],
+      "x_llminjection_grade": "A"
     },
     {
       "type": "vulnerability",
@@ -57837,7 +57863,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "CVSS 4.0 6.9, CVSS 3.1 7.3. An independent lab test by Andrea Palmieri confirms that the endpoint accepts commands without login. VulDB says the project did not respond. For a tool built to run commands the security boundary is debatable, but an exposed instance can be driven by anyone. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+      "description": "CVSS 4.0 6.9, CVSS 3.1 7.3. An independent lab test published on the andpalmier.com blog confirms that the endpoint accepts commands without login. VulDB says the project did not respond. For a tool built to run commands the security boundary is debatable, but an exposed instance can be driven by anyone. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60,
       "external_references": [
         {
@@ -134336,6 +134362,7 @@
         "x-llminjection-source--d387a3c4-b842-5f2b-ac42-014d6e0abcca",
         "x-llminjection-source--8140aa23-d56b-52f8-a97c-45f13b1d063e",
         "x-llminjection-source--46680203-6341-5dc0-8c96-95c29bff8d8c",
+        "x-llminjection-source--a4849dbe-a277-5633-8a83-8a8da323621d",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
