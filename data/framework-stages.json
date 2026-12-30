@@ -1,0 +1,395 @@
+{
+  "_comment": "Who supplies each attack stage in 19 builds of 18 open-source AI pentest frameworks: the framework's own code, a wrapped tool, the model through a shell, or nobody. Ratings come from a static read of the repositories in late December 2026 (no code was run) by the cited source; they describe the public repositories, not every build an attacker ran, and they age as models improve. Rendered on the OsintIA page by scripts/build_osintia.py.",
+  "source_ids": [
+    "SRC-PROCYON-AI-PENTEST-P1-2026-12",
+    "SRC-PROCYON-AI-PENTEST-P2-2026-12",
+    "SRC-PROCYON-AI-PENTEST-P3-2026-12",
+    "SRC-PROCYON-AI-PENTEST-P4-2026-12"
+  ],
+  "indicator_pack": "SRC-PROCYON-INDICATOR-PACK-2026-12",
+  "as_of": "2026-12-29",
+  "read_on": "2026-12-30",
+  "stages": [
+    "recon",
+    "web",
+    "network",
+    "post",
+    "creds",
+    "lateral",
+    "c2"
+  ],
+  "values": [
+    "code",
+    "wrapped",
+    "model",
+    "absent"
+  ],
+  "expected_totals": {
+    "recon": 14,
+    "web": 13,
+    "network": 5,
+    "post": 2,
+    "creds": 6,
+    "lateral": 1,
+    "c2": 4
+  },
+  "takeaway": "A framework is mostly a set of defaults wrapped around a model. Code and wrapped tools are common for reconnaissance and web attacks and rare after first access; several frameworks with the least attack code have the heaviest incident record, so the model and the operator made up the difference.",
+  "frameworks": [
+    {
+      "name": "CyberStrikeAI",
+      "ref": "TOOL-CYBERSTRIKEAI",
+      "group": "built-for-intrusion",
+      "stages": {
+        "recon": "wrapped",
+        "web": "code",
+        "network": "wrapped",
+        "post": "code",
+        "creds": "wrapped",
+        "lateral": "code",
+        "c2": "code"
+      },
+      "qualified": [
+        "network",
+        "creds",
+        "lateral"
+      ],
+      "reported_use": "Yes, some breaches",
+      "default_model": "qwen3-max",
+      "note": "Read from a surviving copy at v1.8.6; the original repository was removed."
+    },
+    {
+      "name": "RedAmon",
+      "ref": "TOOL-REDAMON",
+      "group": "built-for-intrusion",
+      "stages": {
+        "recon": "wrapped",
+        "web": "code",
+        "network": "wrapped",
+        "post": "wrapped",
+        "creds": "wrapped",
+        "lateral": "model",
+        "c2": "wrapped"
+      },
+      "qualified": [
+        "c2"
+      ],
+      "reported_use": "Honeypot traffic only",
+      "default_model": "none: the operator picks one in the web form"
+    },
+    {
+      "name": "Decepticon",
+      "ref": "TOOL-DECEPTICON",
+      "group": "built-for-intrusion",
+      "stages": {
+        "recon": "code",
+        "web": "wrapped",
+        "network": "model",
+        "post": "model",
+        "creds": "wrapped",
+        "lateral": "model",
+        "c2": "wrapped"
+      },
+      "qualified": [
+        "recon",
+        "c2"
+      ],
+      "reported_use": "None confirmed",
+      "default_model": "by credential and tier (claude-opus-4-8 at the high tier with Anthropic)",
+      "note": "Main branch rated; the installer deploys release v2.2.2, whose scope checks the maintainers say were inert."
+    },
+    {
+      "name": "ARTEX, original v0.3.15",
+      "ref": "TOOL-ARTEX",
+      "group": "used-for-intrusion",
+      "stages": {
+        "recon": "code",
+        "web": "model",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "absent",
+        "c2": "absent"
+      },
+      "qualified": [],
+      "reported_use": "Yes, many intrusions",
+      "default_model": "claude-opus-4-8 with an Anthropic key, gpt-4o with only an OpenAI key",
+      "note": "Surviving copy of the removed repository; most reports do not name the build."
+    },
+    {
+      "name": "ARTEX, BaaRai fork",
+      "ref": "TOOL-ARTEX",
+      "group": "used-for-intrusion",
+      "stages": {
+        "recon": "code",
+        "web": "code",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "absent"
+      },
+      "qualified": [],
+      "reported_use": "None tied to this build",
+      "default_model": "",
+      "note": "Most-starred build; removed the artex-enrich default user agent on 2026-11-12."
+    },
+    {
+      "name": "Cairn",
+      "ref": "TOOL-CAIRN",
+      "group": "used-for-intrusion",
+      "stages": {
+        "recon": "model",
+        "web": "model",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "model"
+      },
+      "qualified": [],
+      "reported_use": "Yes, many intrusions",
+      "default_model": "deepseek-v4-pro",
+      "note": "Unit 42 reports a customized fork with an added skill pack, so this rates the public repository only."
+    },
+    {
+      "name": "Strix",
+      "ref": "TOOL-STRIX",
+      "group": "used-for-intrusion",
+      "stages": {
+        "recon": "wrapped",
+        "web": "wrapped",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "model"
+      },
+      "qualified": [
+        "recon"
+      ],
+      "reported_use": "Yes, campaign with breaches",
+      "default_model": "none: stops until the operator names one"
+    },
+    {
+      "name": "PentAGI",
+      "ref": "TOOL-PENTAGI",
+      "group": "used-for-intrusion",
+      "stages": {
+        "recon": "wrapped",
+        "web": "model",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "model"
+      },
+      "qualified": [
+        "recon"
+      ],
+      "reported_use": "Seen in incident response",
+      "default_model": "per role (gpt-5.4-mini for the pentester role with OpenAI)"
+    },
+    {
+      "name": "HexStrike AI",
+      "ref": "TOOL-HEXSTRIKE-AI",
+      "group": "used-for-intrusion",
+      "stages": {
+        "recon": "wrapped",
+        "web": "code",
+        "network": "wrapped",
+        "post": "absent",
+        "creds": "wrapped",
+        "lateral": "absent",
+        "c2": "wrapped"
+      },
+      "qualified": [
+        "creds",
+        "c2"
+      ],
+      "reported_use": "Seen in incident response",
+      "default_model": "supplied by the connected client"
+    },
+    {
+      "name": "Xalgorix",
+      "ref": "TOOL-XALGORIX",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "code",
+        "web": "code",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "model"
+      },
+      "qualified": [],
+      "reported_use": "None attributed; found installed on an attacker's server",
+      "default_model": "none: the operator must choose"
+    },
+    {
+      "name": "pentest-ai",
+      "ref": "TOOL-PENTEST-AI",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "wrapped",
+        "web": "code",
+        "network": "wrapped",
+        "post": "model",
+        "creds": "code",
+        "lateral": "model",
+        "c2": "model"
+      },
+      "qualified": [
+        "network"
+      ],
+      "reported_use": "None reported",
+      "default_model": "claude-sonnet-5-5 or gpt-4o, by key"
+    },
+    {
+      "name": "Pentest-Swarm-AI",
+      "ref": "TOOL-PENTESTSWARM",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "wrapped",
+        "web": "code",
+        "network": "wrapped",
+        "post": "model",
+        "creds": "wrapped",
+        "lateral": "absent",
+        "c2": "absent"
+      },
+      "qualified": [
+        "network"
+      ],
+      "reported_use": "None reported",
+      "default_model": "claude-sonnet-4-6",
+      "note": "Limits the model to a list of allowed programs instead of a general shell."
+    },
+    {
+      "name": "OpenHack",
+      "ref": "TOOL-OPENHACK",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "code",
+        "web": "code",
+        "network": "absent",
+        "post": "absent",
+        "creds": "model",
+        "lateral": "absent",
+        "c2": "absent"
+      },
+      "qualified": [],
+      "reported_use": "None reported",
+      "default_model": "gpt-5-mini"
+    },
+    {
+      "name": "pentestkit",
+      "ref": "ECO-183",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "code",
+        "web": "code",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "absent",
+        "c2": "absent"
+      },
+      "qualified": [
+        "recon"
+      ],
+      "reported_use": "None reported",
+      "default_model": "kimi-k3"
+    },
+    {
+      "name": "Shannon",
+      "ref": "TOOL-SHANNON",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "model",
+        "web": "code",
+        "network": "absent",
+        "post": "absent",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "absent"
+      },
+      "qualified": [
+        "web"
+      ],
+      "reported_use": "None confirmed",
+      "default_model": "claude-sonnet-4-6",
+      "note": "Needs the target's source code."
+    },
+    {
+      "name": "PentestAgent",
+      "ref": "TOOL-PENTESTAGENT",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "model",
+        "web": "model",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "absent"
+      },
+      "qualified": [],
+      "reported_use": "None reported",
+      "default_model": "none: the operator must choose"
+    },
+    {
+      "name": "oh-my-open-pentest",
+      "ref": "ECO-185",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "model",
+        "web": "model",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "model"
+      },
+      "qualified": [],
+      "reported_use": "None reported",
+      "default_model": "per role (mainly claude-opus-4-7, gpt-5.5, claude-sonnet-4-6)"
+    },
+    {
+      "name": "sapper-v2",
+      "ref": "TOOL-SAPPER-V2",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "model",
+        "web": "model",
+        "network": "model",
+        "post": "model",
+        "creds": "model",
+        "lateral": "model",
+        "c2": "absent"
+      },
+      "qualified": [],
+      "reported_use": "None reported (no incident search was made)",
+      "default_model": "depends on how it is started"
+    },
+    {
+      "name": "bountyforge",
+      "ref": "ECO-184",
+      "group": "harness-or-web-tool",
+      "stages": {
+        "recon": "wrapped",
+        "web": "code",
+        "network": "absent",
+        "post": "absent",
+        "creds": "model",
+        "lateral": "absent",
+        "c2": "absent"
+      },
+      "qualified": [
+        "web"
+      ],
+      "reported_use": "None reported",
+      "default_model": "supplied by the connected client"
+    }
+  ]
+}

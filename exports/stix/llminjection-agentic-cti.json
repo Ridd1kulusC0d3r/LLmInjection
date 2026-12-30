@@ -13926,7 +13926,7 @@
           "extension_type": "new-sdo"
         }
       },
-      "description": "Requests or host artifacts carry the fingerprints an agentic pentest framework leaves while validating findings: user agents that name it, placeholder probe paths and files, a probe header, alg:none JWTs or OAuth callback probes on SSO routes, artifact names on disk, and servers calling webhook or DNS-log services to confirm a hit. Victim-confirmed ARTEX traits (Bitrise, 2026-11): the norma/0.4 web-fetch user agent, self-declared 'authorized pentest' or 'read-only research' user agents that often embed the target's name, and accounts, CI jobs, paths and resources named i<3-6 digits> plus probe, canary, certs or net. Published framework user agents (Elastic): artex-enrich/1.0, CyberStrikeAI-WebShell/1.0, HexStrike-HTTP-Framework/1.0, HexStrike-BrowserAgent/1.0. Intent-ID shapes (Wiz): ARTEX iNNNN up to six digits, often prefixed (pentest-i, artex-i); Cairn i001-style per project. ARTEX derivatives (offensive.agency, 2026-12-02): scopeweaver-selfupdate; pojun-selfupdate (Pojun otherwise sends a Chrome 131 Windows string from Go without sec-ch-ua headers); YCode-recon/0.3 and an X-YC-Junk header (YUELuo); FORANG-DirScan, FORANG/1.0 and forang-selfupdate. The maintained RuoJi6 line has picked a random browser user agent since 2026-11-23, so user-agent matching misses it; its consoles answer 401 with an X-Artex-Auth: basic response header. Other agents (tracker profiles, 2026-12-02): NeuroSploit signs requests with its name in the User-Agent and a dedicated header, switching to a browser User-Agent behind a WAF; T3MP3ST names itself in the User-Agent; CyberStrike modules send a literal User-Agent, an invented HTTP method, Host headers under poison.test and upload files named cs_<canary>. Strix, Cairn, AIDA, Z3r0 and REDCELL put no marker of their own in target traffic, so only behaviour finds them. Durability: the ARTEX Arsenal Kit (TOOL-ARTEX-ARSENAL-KIT, 2026-12) ships stealth and opsec profiles and a strip-fingerprints command that delete ARTEX's opt-in ARTEX-Assessment label from config.json, and its tools send one pinned Chrome 131 on Windows user agent instead of the curl, httpx, nuclei, ffuf and sqlmap defaults; a miss by this rule is not evidence that ARTEX was absent. The files read do not touch intent-ID naming (iNNNN, _i<n>_probe), so those traits should last longer. Pair the rule with what the kit itself lists as still observable: TLS (JA3/JA4) and TCP/IP stack, egress IP, timing and browser fingerprint, for example that Chrome 131 string arriving without sec-ch-ua headers from a non-browser TLS stack."
+      "description": "Requests or host artifacts carry the fingerprints an agentic pentest framework leaves while validating findings: user agents that name it, placeholder probe paths and files, a probe header, alg:none JWTs or OAuth callback probes on SSO routes, artifact names on disk, and servers calling webhook or DNS-log services to confirm a hit. Victim-confirmed ARTEX traits (Bitrise, 2026-11): the norma/0.4 web-fetch user agent, self-declared 'authorized pentest' or 'read-only research' user agents that often embed the target's name, and accounts, CI jobs, paths and resources named i<3-6 digits> plus probe, canary, certs or net. Published framework user agents (Elastic): artex-enrich/1.0, CyberStrikeAI-WebShell/1.0, HexStrike-HTTP-Framework/1.0, HexStrike-BrowserAgent/1.0. Intent-ID shapes (Wiz): ARTEX iNNNN up to six digits, often prefixed (pentest-i, artex-i); Cairn i001-style per project. ARTEX derivatives (offensive.agency, 2026-12-02): scopeweaver-selfupdate; pojun-selfupdate (Pojun otherwise sends a Chrome 131 Windows string from Go without sec-ch-ua headers); YCode-recon/0.3 and an X-YC-Junk header (YUELuo); FORANG-DirScan, FORANG/1.0 and forang-selfupdate. The maintained RuoJi6 line has picked a random browser user agent since 2026-11-23, so user-agent matching misses it; its consoles answer 401 with an X-Artex-Auth: basic response header. Other agents (tracker profiles, 2026-12-02): NeuroSploit signs requests with its name in the User-Agent and a dedicated header, switching to a browser User-Agent behind a WAF; T3MP3ST names itself in the User-Agent; CyberStrike modules send a literal User-Agent, an invented HTTP method, Host headers under poison.test and upload files named cs_<canary>. Strix, Cairn, AIDA, Z3r0 and REDCELL put no marker of their own in target traffic, so only behaviour finds them. Durability: the ARTEX Arsenal Kit (TOOL-ARTEX-ARSENAL-KIT, 2026-12) ships stealth and opsec profiles and a strip-fingerprints command that delete ARTEX's opt-in ARTEX-Assessment label from config.json, and its tools send one pinned Chrome 131 on Windows user agent instead of the curl, httpx, nuclei, ffuf and sqlmap defaults; a miss by this rule is not evidence that ARTEX was absent. The files read do not touch intent-ID naming (iNNNN, _i<n>_probe), so those traits should last longer. Pair the rule with what the kit itself lists as still observable: TLS (JA3/JA4) and TCP/IP stack, egress IP, timing and browser fingerprint, for example that Chrome 131 string arriving without sec-ch-ua headers from a non-browser TLS stack. The most-starred ARTEX fork (BaaRai) dropped artex-enrich/1.0 on 2026-11-12, so current BaaRai builds do not send it and a miss on that string says nothing about them (procyon.sh, 2026-12-29)."
     },
     {
       "type": "x-llminjection-detection",
@@ -45601,6 +45601,136 @@
         }
       ],
       "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--48b388f9-7ebc-5578-b15e-9d427356c3b4",
+      "created": "2026-12-29T00:00:00.000Z",
+      "modified": "2026-12-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "procyon.sh: AI Pentest Frameworks, Part 1: Where the Capability Lives (static read of 22 repositories covering 18 frameworks; who supplies each attack stage)",
+      "x_llminjection_id": "SRC-PROCYON-AI-PENTEST-P1-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Procyon Security Consulting (procyon.sh)",
+          "url": "https://procyon.sh/2026/where-the-capability-lives/",
+          "external_id": "SRC-PROCYON-AI-PENTEST-P1-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--1d704e9d-dfa8-5314-bef0-0f8b85a29438",
+      "created": "2026-12-29T00:00:00.000Z",
+      "modified": "2026-12-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "procyon.sh: AI Pentest Frameworks, Part 2: Three Built to Go Past First Access (CyberStrikeAI, RedAmon, Decepticon)",
+      "x_llminjection_id": "SRC-PROCYON-AI-PENTEST-P2-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Procyon Security Consulting (procyon.sh)",
+          "url": "https://procyon.sh/2026/built-for-intrusion/",
+          "external_id": "SRC-PROCYON-AI-PENTEST-P2-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--814fd68d-c93b-5f44-821b-36cb50fdc514",
+      "created": "2026-12-29T00:00:00.000Z",
+      "modified": "2026-12-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "procyon.sh: AI Pentest Frameworks, Part 3: Five Seen in Real Attacks (ARTEX, Cairn, Strix, PentAGI, HexStrike AI)",
+      "x_llminjection_id": "SRC-PROCYON-AI-PENTEST-P3-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Procyon Security Consulting (procyon.sh)",
+          "url": "https://procyon.sh/2026/used-for-intrusion/",
+          "external_id": "SRC-PROCYON-AI-PENTEST-P3-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--673486db-42c9-5cbe-acc0-16d751d81a19",
+      "created": "2026-12-29T00:00:00.000Z",
+      "modified": "2026-12-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "procyon.sh: AI Pentest Frameworks, Part 4: What the Benchmark Scores Leave Out (ten harnesses and web tools, headline claims against their own repositories)",
+      "x_llminjection_id": "SRC-PROCYON-AI-PENTEST-P4-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Procyon Security Consulting (procyon.sh)",
+          "url": "https://procyon.sh/2026/harnesses-and-web-tools/",
+          "external_id": "SRC-PROCYON-AI-PENTEST-P4-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--25f2b090-0643-5f0c-b67a-c3b44f07fa24",
+      "created": "2026-12-29T00:00:00.000Z",
+      "modified": "2026-12-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "ai-pentest-framework-indicators: 174 indicators from 22 framework clones, each found by git grep at a stated ref, plus 37 Sigma and 68 YARA rules (README and indicators.csv read; no rule body copied here; MIT, TLP:CLEAR)",
+      "x_llminjection_id": "SRC-PROCYON-INDICATOR-PACK-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "RedTeamRaccoon / Procyon Security Consulting (GitHub)",
+          "url": "https://github.com/RedTeamRaccoon/ai-pentest-framework-indicators",
+          "external_id": "SRC-PROCYON-INDICATOR-PACK-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "B"
     },
     {
       "type": "vulnerability",
@@ -125462,12 +125592,12 @@
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
       "created": "2026-09-30T00:00:00.000Z",
-      "modified": "2026-12-28T00:00:00.000Z",
+      "modified": "2026-12-30T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "LLMInjection AI-threat dataset, 2026-12-28",
+      "name": "LLMInjection AI-threat dataset, 2026-12-30",
       "description": "Every LLMInjection record, relationship and indicator. TLP:CLEAR. Indicators are for retro-hunting; an indicator past valid_until is expired and must not be blocked.",
       "report_types": [
         "threat-report",
@@ -125477,7 +125607,7 @@
         "tool",
         "vulnerability"
       ],
-      "published": "2026-12-28T00:00:00.000Z",
+      "published": "2026-12-30T00:00:00.000Z",
       "object_refs": [
         "threat-actor--0cc889c4-97ee-5bde-ae1c-26f388e3a012",
         "threat-actor--3d1b010e-280a-5eb4-94b9-68b8174d1785",
@@ -127402,6 +127532,11 @@
         "x-llminjection-source--50025346-59dd-5a86-827f-5706a656aa65",
         "x-llminjection-source--e843894c-837b-522d-8c3f-f283cbdf8f21",
         "x-llminjection-source--71c7e329-28b9-58f9-80f1-4df8888adf12",
+        "x-llminjection-source--48b388f9-7ebc-5578-b15e-9d427356c3b4",
+        "x-llminjection-source--1d704e9d-dfa8-5314-bef0-0f8b85a29438",
+        "x-llminjection-source--814fd68d-c93b-5f44-821b-36cb50fdc514",
+        "x-llminjection-source--673486db-42c9-5cbe-acc0-16d751d81a19",
+        "x-llminjection-source--25f2b090-0643-5f0c-b67a-c3b44f07fa24",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",

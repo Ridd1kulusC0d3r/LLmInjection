@@ -8,6 +8,10 @@ For every agentic offensive framework we know of, the page puts side by side:
 2. internet exposure: how many of its consoles are online now (data/exposure/offensive-agency.json);
 3. malicious use: is its use in intrusions confirmed by the records (data/tools.json)?
 
+A fourth view, from data/framework-stages.json, records who supplies each attack stage in 19 builds of 18
+frameworks (the framework's code, a wrapped tool, the model through a shell, or nobody), so a defender can see which
+stages leave framework strings to detect and which depend on the model.
+
 From the first two it derives how a defender can track the framework: by traffic, by infrastructure, by both, or
 not at all from the outside. Nothing is typed by hand here: rows, counts and evidence come from the records.
 
@@ -28,6 +32,8 @@ DOC_EN = ROOT / "docs" / "OSINTIA.md"
 SITE = ROOT / "site" / "osintia.json"
 LENS_ORDER = {"both": 0, "traffic": 1, "infra": 2, "blind": 3}
 EV_ORDER = {"confirmed": 0, "single-source": 1, "not-found": 2, "": 3}
+MARK = {"code": "●", "wrapped": "◐", "model": "○", "absent": "·"}
+GROUPS = ("built-for-intrusion", "used-for-intrusion", "harness-or-web-tool")
 
 
 def _load(p: Path):
@@ -119,6 +125,7 @@ def collect() -> dict:
         "confirmed_exposed": sum(1 for r in confirmed if r["active"]),
     }
     ref = {k: sig[k] for k in ("source_id", "repository", "license", "commit", "commit_date", "read_on")}
+    stages = collect_stages(by_id, eco)
     return {
         "as_of": sig["read_on"],
         "exposure_as_of": (exp.get("meta") or {}).get("ref_day", ""),
@@ -128,6 +135,43 @@ def collect() -> dict:
         "behaviour": sig["behaviour"],
         "detector": sig["detector"],
         "counts": counts,
+        "rows": rows,
+        "stages": stages,
+    }
+
+
+def collect_stages(by_id: dict, eco: dict) -> dict:
+    """Who supplies each attack stage, from data/framework-stages.json; fails loudly on a bad value or reference."""
+    fs = _load(ROOT / "data" / "framework-stages.json")
+    names, vals = fs["stages"], set(fs["values"])
+    rows = []
+    for r in fs["frameworks"]:
+        if set(r["stages"]) != set(names) or not set(r["stages"].values()) <= vals or r["group"] not in GROUPS:
+            raise SystemExit(f"framework-stages.json: bad row {r['name']}")
+        if not set(r["qualified"]) <= set(names):
+            raise SystemExit(f"framework-stages.json: bad qualifier in {r['name']}")
+        tool, rec = by_id.get(r["ref"]), eco.get(r["ref"])
+        if not (tool or rec):
+            raise SystemExit(f"framework-stages.json: unknown ref {r['ref']} ({r['name']})")
+        rows.append(
+            {
+                **r,
+                "dossier": (tool or {}).get("dossier_slug") or "",
+                "repo": (rec or {}).get("url", ""),
+                "evidence": (tool or {}).get("malicious_use_evidence") or "",
+            }
+        )
+    totals = {s: sum(1 for r in rows if r["stages"][s] in ("code", "wrapped")) for s in names}
+    if totals != fs["expected_totals"]:
+        raise SystemExit(f"framework-stages.json: totals {totals} differ from the source's {fs['expected_totals']}")
+    return {
+        "source_ids": fs["source_ids"],
+        "indicator_pack": fs["indicator_pack"],
+        "as_of": fs["as_of"],
+        "read_on": fs["read_on"],
+        "stages": names,
+        "takeaway": fs["takeaway"],
+        "totals": totals,
         "rows": rows,
     }
 
@@ -177,6 +221,17 @@ T = {
             "blocked": "não executável",
             "": "–",
         },
+        "stg": "Quem fornece cada etapa do ataque",
+        "stg_note": "Leitura estática de 22 repositórios (18 frameworks, 19 builds), sem executar código, feita pela procyon.sh em dezembro de 2026. ● código do próprio framework, ◐ ferramenta embrulhada, ○ fornecido pelo modelo via shell, · ausente; * marca uma nota que a fonte qualificou como estreita, parcial ou limitada. Uma linha só de ○ é base de código pequena, não framework inofensivo: a etapa melhora a cada modelo novo sem nenhum commit.",
+        "stg_cols": ["Framework", "Recon", "Web", "Rede", "Pós-exploração", "Credenciais e AD", "Movimento lateral", "C2", "Uso relatado (fonte)"],
+        "stg_groups": {
+            "built-for-intrusion": "Feitos para ir além do primeiro acesso",
+            "used-for-intrusion": "Usados em intrusões",
+            "harness-or-web-tool": "Harnesses e ferramentas web",
+        },
+        "stg_totals": "Linhas com ● ou ◐, de {n}",
+        "stg_take": "Leitura: a capacidade de código se concentra em recon e web e quase some depois do primeiro acesso; vários frameworks com menos código de ataque têm o histórico de incidentes mais pesado, então o modelo e o operador cobrem a diferença. Assinaturas pegam o que é código; o que é ○ só aparece como comportamento.",
+        "stg_src": "Fonte: série da procyon.sh, Partes 1 a 4, e o pacote de indicadores dela ({pack}; nenhuma regra ou literal copiado aqui), lidos no original em {date}.",
         "limits": "Limites",
         "limit_items": [
             "Atribuível no alvo vem de um estudo único, ainda não replicado; os próprios mantenedores de vários frameworks corrigiram entradas.",
@@ -237,6 +292,17 @@ T = {
             "blocked": "not runnable",
             "": "–",
         },
+        "stg": "Who supplies each attack stage",
+        "stg_note": "Static read of 22 repositories (18 frameworks, 19 builds), with no code run, by procyon.sh in December 2026. ● the framework's own code, ◐ a wrapped tool, ○ supplied by the model through a shell, · absent; * marks a rating the source qualified as narrow, partial or limited. A row of ○ means a small codebase, not a harmless framework: the stage improves with each new model and needs no commit.",
+        "stg_cols": ["Framework", "Recon", "Web", "Network", "Post-exploitation", "Credentials and AD", "Lateral movement", "C2", "Reported use (source)"],
+        "stg_groups": {
+            "built-for-intrusion": "Built to go past first access",
+            "used-for-intrusion": "Used in intrusions",
+            "harness-or-web-tool": "Harnesses and web tools",
+        },
+        "stg_totals": "Rows with ● or ◐, of {n}",
+        "stg_take": "Reading: code sits in recon and web and nearly vanishes after first access; several frameworks with the least attack code have the heaviest incident record, so the model and the operator make up the difference. Signatures catch what is code; what is ○ shows only as behaviour.",
+        "stg_src": "Source: the procyon.sh series, Parts 1 to 4, and its indicator pack ({pack}; no rule or literal copied here), read in the original on {date}.",
         "limits": "Limits",
         "limit_items": [
             "Attributable on target comes from a single study, not yet replicated; maintainers of several frameworks corrected entries.",
@@ -308,6 +374,7 @@ def markdown(d: dict, lang: str) -> str:
             f"| {name} | {rec} | {L['ev'].get(r['evidence'], '–')} | {nf(r['active']) if r['active'] else '–'} | "
             f"{L['att'][r['attribution']]} | {L['val'].get(r['validation'], '–')} | {L['lens'][r['lens']]} |"
         )
+    out += stages_md(d["stages"], L)
     out += ["", f"## {L['limits']}", ""] + [f"- {x}" for x in L["limit_items"]]
     out += ["", f"### {L['incons']}", ""] + [f"- {x}" for x in d["inconsistencies"]]
     out += [
@@ -317,6 +384,18 @@ def markdown(d: dict, lang: str) -> str:
         "",
     ]
     return "\n".join(out)
+
+
+def stages_md(st: dict, L: dict) -> list[str]:
+    out = ["", f"## {L['stg']}", "", L["stg_note"], "", "| " + " | ".join(L["stg_cols"]) + " |", "|---|" + ":-:|" * len(st["stages"]) + "---|"]
+    for g in GROUPS:
+        out.append(f"| **{L['stg_groups'][g]}** |" + " |" * (len(st["stages"]) + 1))
+        for r in (x for x in st["rows"] if x["group"] == g):
+            cells = [MARK[r["stages"][s]] + ("*" if s in r["qualified"] else "") for s in st["stages"]]
+            out.append(f"| {r['name']} <br><sub>`{r['ref']}`</sub> | " + " | ".join(cells) + f" | {r['reported_use']} |")
+    out.append(f"| {L['stg_totals'].format(n=len(st['rows']))} | " + " | ".join(str(st["totals"][s]) for s in st["stages"]) + " | |")
+    out += ["", L["stg_take"], "", L["stg_src"].format(pack=st["indicator_pack"], date=st["read_on"])]
+    return out
 
 
 def outputs() -> dict[Path, str]:

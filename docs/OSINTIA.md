@@ -121,6 +121,40 @@ Different names: 11 frameworks appear in the study under one name and in our cat
 | pentest-ai-agents | `ECO-181` | – | – | no | not runnable | no known external trace |
 | Zen-AI-Pentest | `ECO-182` | – | – | no | not runnable | no known external trace |
 
+## Who supplies each attack stage
+
+Static read of 22 repositories (18 frameworks, 19 builds), with no code run, by procyon.sh in December 2026. ● the framework's own code, ◐ a wrapped tool, ○ supplied by the model through a shell, · absent; * marks a rating the source qualified as narrow, partial or limited. A row of ○ means a small codebase, not a harmless framework: the stage improves with each new model and needs no commit.
+
+| Framework | Recon | Web | Network | Post-exploitation | Credentials and AD | Lateral movement | C2 | Reported use (source) |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|
+| **Built to go past first access** | | | | | | | | |
+| CyberStrikeAI <br><sub>`TOOL-CYBERSTRIKEAI`</sub> | ◐ | ● | ◐* | ● | ◐* | ●* | ● | Yes, some breaches |
+| RedAmon <br><sub>`TOOL-REDAMON`</sub> | ◐ | ● | ◐ | ◐ | ◐ | ○ | ◐* | Honeypot traffic only |
+| Decepticon <br><sub>`TOOL-DECEPTICON`</sub> | ●* | ◐ | ○ | ○ | ◐ | ○ | ◐* | None confirmed |
+| **Used in intrusions** | | | | | | | | |
+| ARTEX, original v0.3.15 <br><sub>`TOOL-ARTEX`</sub> | ● | ○ | ○ | ○ | ○ | · | · | Yes, many intrusions |
+| ARTEX, BaaRai fork <br><sub>`TOOL-ARTEX`</sub> | ● | ● | ○ | ○ | ○ | ○ | · | None tied to this build |
+| Cairn <br><sub>`TOOL-CAIRN`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | ○ | Yes, many intrusions |
+| Strix <br><sub>`TOOL-STRIX`</sub> | ◐* | ◐ | ○ | ○ | ○ | ○ | ○ | Yes, campaign with breaches |
+| PentAGI <br><sub>`TOOL-PENTAGI`</sub> | ◐* | ○ | ○ | ○ | ○ | ○ | ○ | Seen in incident response |
+| HexStrike AI <br><sub>`TOOL-HEXSTRIKE-AI`</sub> | ◐ | ● | ◐ | · | ◐* | · | ◐* | Seen in incident response |
+| **Harnesses and web tools** | | | | | | | | |
+| Xalgorix <br><sub>`TOOL-XALGORIX`</sub> | ● | ● | ○ | ○ | ○ | ○ | ○ | None attributed; found installed on an attacker's server |
+| pentest-ai <br><sub>`TOOL-PENTEST-AI`</sub> | ◐ | ● | ◐* | ○ | ● | ○ | ○ | None reported |
+| Pentest-Swarm-AI <br><sub>`TOOL-PENTESTSWARM`</sub> | ◐ | ● | ◐* | ○ | ◐ | · | · | None reported |
+| OpenHack <br><sub>`TOOL-OPENHACK`</sub> | ● | ● | · | · | ○ | · | · | None reported |
+| pentestkit <br><sub>`ECO-183`</sub> | ●* | ● | ○ | ○ | ○ | · | · | None reported |
+| Shannon <br><sub>`TOOL-SHANNON`</sub> | ○ | ●* | · | · | ○ | ○ | · | None confirmed |
+| PentestAgent <br><sub>`TOOL-PENTESTAGENT`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | · | None reported |
+| oh-my-open-pentest <br><sub>`ECO-185`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | ○ | None reported |
+| sapper-v2 <br><sub>`TOOL-SAPPER-V2`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | · | None reported (no incident search was made) |
+| bountyforge <br><sub>`ECO-184`</sub> | ◐ | ●* | · | · | ○ | · | · | None reported |
+| Rows with ● or ◐, of 19 | 14 | 13 | 5 | 2 | 6 | 1 | 4 | |
+
+Reading: code sits in recon and web and nearly vanishes after first access; several frameworks with the least attack code have the heaviest incident record, so the model and the operator make up the difference. Signatures catch what is code; what is ○ shows only as behaviour.
+
+Source: the procyon.sh series, Parts 1 to 4, and its indicator pack (SRC-PROCYON-INDICATOR-PACK-2026-12; no rule or literal copied here), read in the original on 2026-12-30.
+
 ## Limits
 
 - Attributable on target comes from a single study, not yet replicated; maintainers of several frameworks corrected entries.

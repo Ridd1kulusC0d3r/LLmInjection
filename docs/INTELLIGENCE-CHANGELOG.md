@@ -2,6 +2,16 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-30 — procyon.sh series on AI pentest frameworks: who supplies each attack stage
+
+- **Sources:** `SRC-PROCYON-AI-PENTEST-P1..P4-2026-12` (B/C/2, the four posts read in the original) and `SRC-PROCYON-INDICATOR-PACK-2026-12` (174 indicators traced to `path:line` at a stated ref, 37 Sigma and 68 YARA rules, MIT, TLP:CLEAR). Link only: no rule body, literal or user agent copied.
+- **Stage matrix:** new `data/framework-stages.json`, rendered on the OsintIA page. For 19 builds of 18 frameworks it records whether the framework's code, a wrapped tool, the model through a shell or nobody supplies each of seven stages. The build fails if a value, a reference or the per-stage totals differ from the source (14/13/5/2/6/1/4). The source's judgement, kept as its own: code sits in recon and web, and the frameworks with the least attack code (Cairn, ARTEX original, Strix) carry the heaviest incident record.
+- **Ecosystem:** `ECO-183` pentestkit (104/104 on XBOW is the latest attempt after fixing the 14 misses of a first pass at 90), `ECO-184` BountyForge (a default run sends PUT and DELETE requests to user endpoints) and `ECO-185` oh-my-open-pentest. Each README read in the original; no malicious use reported.
+- **Pentest-Swarm-AI:** its "95% solve rate" covers 21 of 22 runnable XBOW challenges, of 104, with no model at all; about 20% across the full set. Checked in the README.
+- **Detection `DET-AI-048`:** the most-starred ARTEX fork (BaaRai) dropped `artex-enrich/1.0` on 2026-11-12, so a miss on that string says nothing about current BaaRai builds.
+- **Queue:** `RQ-PROCYON-20261230-01..03` (originals not read): the SentinelOne 168-run ARTEX lab test, a second malicious ARTEX look-alike image not yet named, and Decepticon's XBEN-089 listed as solved while its stored run reports record failures.
+- The incidents the series cites (VAPOR PANDA, Storm-0940, CL-STA-1238, the Amazon FortiGate and MONAI cases, Zscaler, Acronis, Kaspersky and Elastic on CyberStrikeAI, NorForge, NemesIIS) were already recorded from their originals; nothing changed there.
+
 ## 2026-12-28 — Digest of 28 December: Gemini cryptanalysis safeguards, jupyter-mcp-server backend repointing, InstallFix
 
 - Queue: `RQ-DIG-20261228-01..07` (candidates, nothing promoted): Google DeepMind cryptanalysis safeguards on Gemini (A), CVE-2026-160650 jupyter-mcp-server (A, GitHub advisory read), CVE-2026-160676 Magic Cloud MCP and CVE-2026-160652 drawio-mcp-server (D, read only through EchelonGraph; GitHub fetches rate-limited), Push Security InstallFix teardown (A, recovered from 18 Dec), AI-generated clergy Pix fraud in Brazil (C) and arXiv 2612.36512 entropy screen (D, recovered, original not read).
