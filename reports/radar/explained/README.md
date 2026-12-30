@@ -1,8 +1,8 @@
 # Radar explicado
 
-Gerado por `scripts/radar_pipeline.py` em 2026-12-28 21:03 UTC, a partir do radar de 2026-12-28. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
+Gerado por `scripts/radar_pipeline.py` em 2026-12-30 17:56 UTC, a partir do radar de 2026-12-30. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
 
-**48 aprovadas e explicadas · 26 aguardam analista · 0 rejeitadas.**
+**51 aprovadas e explicadas · 27 aguardam analista · 0 rejeitadas.**
 
 > Aprovado quer dizer apto a ser explicado e publicado como pista contextualizada. Nada aqui é registro validado.
 
@@ -14,6 +14,7 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-28 21:03 UTC, a partir do rada
 | [[Embed Malicious Code in AI Artifacts](/techniques/AML.T0148)](RDX-AE8EBB84B9E230.md) | LLMI-T024 | B1 | Vários (GitHub), LLMInjection |
 | [CVE-2026-148796: Cross-Site Request Forgery (CSRF) vulnerability in miniOrange Secure MCP Server for Claude, C](RDX-EBD69A81B67379.md) | LLMI-T008 | A2 | NIST |
 | [China-Nexus Threat Actor Weaponizes Cairn In Large-Scale AI-Assisted Attack](RDX-06C34FC312BC86.md) | LLMI-T008 | A2 | Zscaler |
+| [Ivanti takes ITSM cloud offline after automated attack using AI tools](RDX-902E560AA9EA1F.md) | LLMI-T015 | B1 | CyberScoop, Responsible AI Collaborative |
 | [The Future of OAuth Threats](RDX-94EF42004365A3.md) | LLMI-T002 | A2 | Palo Alto Networks |
 | [Threat Actor Abuses Agentic AI Pentesting Framework to Target South Korean Financial Institutions](RDX-DE7C7092028964.md) | LLMI-T014, LLMI-T015, LLMI-T004 | A2 | Zscaler |
 | [CVE-2026-77625: auth-fetch-mcp is an MCP server that lets AI assistants fetch content from authenticated web p](RDX-1FDCD431CCE22D.md) | LLMI-T008 | A2 | NIST |
@@ -25,6 +26,7 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-28 21:03 UTC, a partir do rada
 | [REPLAIER: Investigation of Cross-platform Isolation and Monitoring Mechanisms for AI Agents](RDX-F9CE671494E3F1.md) | LLMI-T002 | B4 | arXiv |
 | [AI threats in the wild: The current state of prompt injections on the web](RDX-0098876E67A4A0.md) | LLMI-T002 | A2 | Google |
 | [Indirect Prompt Injection in Web Content Targets AI Agents](RDX-19E3170DFDC53C.md) | LLMI-T002, LLMI-T014 | A2 | Zscaler |
+| [CVE-2026-161872: PhoneBox before 0.13.3 contains a UI misrepresentation vulnerability in phone permission card](RDX-152717EE144C7D.md) | LLMI-T018 | A2 | NIST |
 | [CVE-2026-155387: Tracecat is an open-source security automation platform for teams and AI agents. From version](RDX-2DC11F05027ED6.md) | LLMI-T008 | A2 | NIST |
 | [CVE-2026-147683: BerriAI LiteLLM from 1.81.9 before 1.89.0 contains an information disclosure vulnerability th](RDX-50E2D7E63BDEBC.md) | LLMI-T008, LLMI-T024, LLMI-T016 | A2 | NIST |
 | [CVE-2026-155386: Tracecat is an open-source security automation platform for teams and AI agents. From version](RDX-537A197438FE25.md) | LLMI-T008 | A2 | NIST |
@@ -37,6 +39,7 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-28 21:03 UTC, a partir do rada
 | [[LLM Jailbreak: Prompting](/techniques/AML.T0054.000)](RDX-3E8AC3124150E0.md) | LLMI-T003 | B2 | Vários (GitHub) |
 | [GenAI and Agentic AI Exploit Roundup Q3 2026](RDX-8F4D751C38C6D3.md) | LLMI-T008 | A2 | OWASP |
 | [Elastic ships 143 detection rules for AI agents and LLM platforms](RDX-9850219DABF470.md) | LLMI-T008, LLMI-T004, LLMI-T018 | A2 | Elastic |
+| [MCP-TRIDENT: Finding MCP Server Vulnerabilities through Repository-Adaptive Query Synthesis](RDX-DCC3E21608C22C.md) | LLMI-T008 | B4 | arXiv |
 | [Google Workspace’s continuous approach to mitigating indirect prompt injections](RDX-DE5844AC847E95.md) | LLMI-T002, LLMI-T018 | A2 | Google |
 | [TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM ](RDX-07838360F9D9F9.md) | LLMI-T002, LLMI-T016, LLMI-T024 | B4 | arXiv |
 | [When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Auto](RDX-D42FFB8FC9E38E.md) | LLMI-T002 | B4 | arXiv |
@@ -65,30 +68,31 @@ Gerado por `scripts/radar_pipeline.py` em 2026-12-28 21:03 UTC, a partir do rada
 |---|---|
 | [Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/) | já registrado: enriquecer SRC-MSFT-BEYOND-ARTEX-2026-12 |
 | [Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/) | já registrado: enriquecer SRC-UNIT42-AOF-DEFENSE-2026-12 |
-| [Behind the prompts: What agentic attackers’ own conversations reveal](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) | já registrado: enriquecer SRC-MSFT-BEHIND-THE-PROMPTS-2026-12 |
-| [Flare: 'LOLA', Storm-3358's Hermes Agent (DeepSeek, then Grok for planning) ran ARTEX-driven intrusions at len](https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions) | já registrado: enriquecer VULN-PRIMEFACES-CVE-2017-1000486, VULN-GITLAB-CVE-2023-7028 |
 | [Agentic offensive framework used in software supply chain attack affecting hundreds](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/) | já registrado: enriquecer SRC-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12 |
-| [Hudson Rock Cavalier adds an Offensive AI Frameworks feed: 2,990 active ARTEX, CyberStrikeAI, PentAGI and HexS](https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/) | já registrado: enriquecer SRC-HUDSONROCK-CAVALIER-AOF-FEED-2026-12 |
 | [Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX](https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/) | já registrado: enriquecer SRC-MSFT-AGENTIC-DEFENSES-ARTEX-2026-12 |
+| [Hackers exploit critical RCE flaw in ByteDance AI agent](https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/) | sem fonte primária citada |
 | [Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak](https://openai.com/index/introducing-gpt-6-2-cyber) | já registrado: enriquecer SRC-OPENAI-GPT-6-2-CYBER |
 | [Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution](https://securelist.com/python-pickle-exploitation/122317/) | já registrado: enriquecer SRC-SECURELIST-PICKLE-2026-12 |
 | [Attacks Using AI Agents to Exploit a .NET Framework Vulnerability (CVE-2026-142748)](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) | sem fonte primária citada; já registrado: enriquecer VULN-ASPNET-CVE-2026-142748 |
 | [Autonomous AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers](https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers) | sem fonte primária citada; já registrado: enriquecer SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12 |
-| [ARTEX vulnerability: prompt injection to RCE in an AI pentest agent (GHSA-9fqx-7xv3-gj58) / Endor Labs](https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58) | já registrado: enriquecer VULN-ARTEX-GHSA-9FQX-7XV3-GJ58 |
 | [ARTEX and Friends: Enter Agentic Offensive Frameworks](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/) | já registrado: enriquecer SRC-GTIG-ARTEX-2026-10 |
 | [JoasASantos/Stop-Artex-Against: Open defences against Agentic Offensive Frameworks (ARTEX, Cairn, PentAGI, Hex](https://github.com/JoasASantos/Stop-Artex-Against) | sem fonte primária citada |
+| [Malicious code in pymilvus (PyPI)](https://github.com/advisories/GHSA-3qrm-jmpj-x547) | já registrado: enriquecer VULN-PYMILVUS-MALWARE-2026-12 |
+| [DOJ Confirms Cyberattack on Legacy System; Researchers Link It to NemesIIS](https://hackread.com/doj-cyberattack-legacy-system-nemesiis/) | sem fonte primária citada |
 | [21st December- Threat Intelligence Report](https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/) | sem fonte primária citada |
 | [GatedRelay: Your Server, Their Relay](https://flare.io/learn/resources/blog/gatedrelay-relay-servers-intrusion) | sem fonte primária citada |
 | [CISA KEV: CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability](https://nvd.nist.gov/vuln/detail/CVE-2026-144435) | já registrado: enriquecer VULN-F5-AI-GUARDRAILS-CVE-2026-144435 |
+| [Microsoft observes ARTEX hunting secrets after NemesIIS and IIS exploitation](https://openattacks.ai/attacks/microsoft-artex-nemesiis-post-breach-secrets-2026-12/) | fonte única de grau C |
 | [CVE-2026-135413: An issue in the Okta Open Source Model Context Protocol (MCP) Server (okta-mcp-server) allows](https://nvd.nist.gov/vuln/detail/CVE-2026-135413) | já registrado: enriquecer VULN-OKTA-MCP-CVE-2026-135413 |
+| [Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym](https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html) | sem fonte primária citada; já registrado: enriquecer SRC-THN-MOPMONK-EXPLOITGYM-2026-12 |
 | [CVE-2026-151907: BaaRai ARTEX before 0.7.2 renders untrusted Markdown in finding reports, task reports, and ag](https://nvd.nist.gov/vuln/detail/CVE-2026-151907) | já registrado: enriquecer VULN-ARTEX-CVE-2026-151907 |
+| [Agentic offensive frameworks / Artifacts and indicators / LOLAOFs](https://lolaofs.htora.dev/) | sem fonte primária citada |
+| [React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget](https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html) | sem fonte primária citada |
+| [Silent Push Identifies 72 Servers Running AI Attack Frameworks Against Southeast Asian Finance](https://www.silentpush.com/blog/ai-offensive-frameworks-southeast-asia-payments-recon/) | sem fonte primária citada; já registrado: enriquecer SRC-SILENTPUSH-SEA-PAYMENTS-AOF-2026-12 |
 | [CVE-2026-151891: BaaRai ARTEX before 0.7.2 contains a server-side request forgery vulnerability that allows au](https://nvd.nist.gov/vuln/detail/CVE-2026-151891) | já registrado: enriquecer VULN-ARTEX-CVE-2026-151891 |
-| [CVE-2026-151925: BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability that allows the plan](https://nvd.nist.gov/vuln/detail/CVE-2026-151925) | já registrado: enriquecer VULN-ARTEX-CVE-2026-151925 |
 | [humanome-mcp v1.0.1: Zero-Auth Model Context Protocol (MCP) Server for 3D Human Anatomy (29 Read-Only Tools)](https://doi.org/10.5281/zenodo.25657624) | sem ameaça explícita |
 | [Palo Alto Networks to buy offensive AI security startup Terra Security](https://cyberscoop.com/palo-alto-networks-to-acquire-terra-security-agentic-offensive-ai/) | sem fonte primária citada |
 | [Passarch and Passarch-Bench: Cross-Lingual Robustness, Deterministic Runtime Boundaries, and Citation-Integrit](https://doi.org/10.5281/zenodo.25663258) | sem ameaça explícita |
-| [Context-Efficient Tool Selection and Routing in Massive-Scale Model Context Protocol Registries](https://doi.org/10.21203/rs.3.rs-11882206/v1) | sem ameaça explícita |
-| [Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathemati](https://arxiv.org/abs/2612.38051v1) | sem ameaça explícita |
 
 ## Rejeitadas
 
