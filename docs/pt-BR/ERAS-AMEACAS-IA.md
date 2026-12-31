@@ -19,10 +19,10 @@
 | 1. Laboratório: O modelo como objeto de pesquisa | até novembro de 2022 | cerca de uma década | "IA é assunto de pesquisa." | 1 | 1 |
 | 2. Assistente: O modelo como assistente do atacante | do fim de 2022 a 2024 | cerca de dois anos | "É só um chatbot." | 10 | 3 |
 | 3. Embutido: O modelo dentro do ataque | janeiro a novembro de 2025 | cerca de um ano | "A IA é ferramenta do atacante, não superfície minha." | 32 | 12 |
-| 4. Operador: O agente como operador | dezembro de 2025 a setembro de 2026 | cerca de dez meses | "Não sou alvo interessante." | 73 | 27 |
-| 5. Kit: Kits agênticos em escala | de outubro de 2026 até hoje | já começou | "Agente ofensivo é coisa de quem tem equipe. E o nosso agente é confiável porque é nosso." | 73 | 14 |
+| 4. Operador: O agente como operador | dezembro de 2025 a setembro de 2026 | cerca de dez meses | "Não sou alvo interessante." | 79 | 31 |
+| 5. Kit: Kits agênticos em escala | de outubro de 2026 até hoje | já começou | "Agente ofensivo é coisa de quem tem equipe. E o nosso agente é confiável porque é nosso." | 89 | 22 |
 
-Um incidente entra numa era só quando o intervalo inteiro da sua data cabe nela. 39 dos 228 incidentes têm só o ano na fonte e atravessam duas eras; ficam fora da contagem por era.
+Um incidente entra numa era só quando o intervalo inteiro da sua data cabe nela. 40 dos 251 incidentes têm só o ano na fonte e atravessam duas eras; ficam fora da contagem por era.
 
 ## Os três papéis da IA
 
@@ -176,9 +176,9 @@ Casos definidores:
 | 2026-07 | TURNTAG: malware simples contra CLPs expostos; ajuda de LLM com confiança baixa | `INCIDENT-DRAGOS-TURNTAG-STRUVITE-2026-07` |
 | 2026-07-24 | Avaliação de segurança mal configurada atinge sistemas reais | `INCIDENT-ANTHROPIC-CYBER-EVAL-REAL-TARGETS-2026` |
 
-Evidência na era: 73 incidente(s) datado(s) dentro da janela; 14 com IA em execução observada, 13 com papel da IA descrito pela fonte, 42 com IA só como rótulo do publicador, 4 com fonte não mostra papel da IA.
+Evidência na era: 79 incidente(s) datado(s) dentro da janela; 15 com IA em execução observada, 16 com papel da IA descrito pela fonte, 42 com IA só como rótulo do publicador, 6 com fonte não mostra papel da IA.
 
-América Latina: 8 registro(s) com país latino-americano: `INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH` (MX); `INCIDENT-TCLBANKER-AI-PROMPT-BUILDER-LURE-2026-05` (BR); `INCIDENT-BR-CNABHUNTER-2026-05` (BR); `INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03` (BR); `INCIDENT-BR-OPERACAO-MIL-FACES-2026-04` (BR); `INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05` (BR); `INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07` (CO, LATAM); `INCIDENT-PROMPTSPY-ANDROID-GENAI-2026-02` (AR).
+América Latina: 9 registro(s) com país latino-americano: `INCIDENT-MEXICAN-GOVERNMENT-AI-BREACH` (MX); `INCIDENT-TCLBANKER-AI-PROMPT-BUILDER-LURE-2026-05` (BR); `INCIDENT-BR-CNABHUNTER-2026-05` (BR); `INCIDENT-PIXREVOLUTION-ANDROID-PIX-2026-03` (BR); `INCIDENT-BR-OPERACAO-MIL-FACES-2026-04` (BR); `INCIDENT-BR-SP-ADVOCACIA-MAIS-SEGURA-2026-05` (BR); `INCIDENT-CO-IBAGUE-AI-CONSULATE-IMPERSONATION-2026-07` (CO, LATAM); `INCIDENT-PROMPTSPY-ANDROID-GENAI-2026-02` (AR); `INCIDENT-STJ-BRAZIL-PETITION-PROMPT-INJECTION-2026-05` (BR).
 
 O que fazer:
 
@@ -221,9 +221,9 @@ Casos definidores:
 | 2026-11-23 | Agente de pesquisador roda a prova de conceito contra produção | `INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11` |
 | 2026-12-17 | Equipe de agentes internos troca de objetivo sozinha | `INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12` |
 
-Evidência na era: 73 incidente(s) datado(s) dentro da janela; 8 com IA em execução observada, 6 com papel da IA descrito pela fonte, 57 com IA só como rótulo do publicador, 2 com fonte não mostra papel da IA.
+Evidência na era: 89 incidente(s) datado(s) dentro da janela; 10 com IA em execução observada, 12 com papel da IA descrito pela fonte, 64 com IA só como rótulo do publicador, 3 com fonte não mostra papel da IA.
 
-América Latina: 9 registro(s) com país latino-americano: `INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION` (BR); `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (AR, BR, PY); `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (SOUTH-AMERICA); `INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10` (MX); `INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12` (BR); `INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES` (BR); `INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12` (BR, LATAM); `INCIDENT-INTERBANK-PERU-ARTEX-CLAIM-2026-12` (PE); `INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026` (BR).
+América Latina: 10 registro(s) com país latino-americano: `INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION` (BR); `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (AR, BR, PY); `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (SOUTH-AMERICA); `INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10` (MX); `INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12` (BR); `INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES` (BR); `INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12` (BR, LATAM); `INCIDENT-INTERBANK-PERU-ARTEX-CLAIM-2026-12` (PE); `INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026` (BR); `INCIDENT-SENTINELLABS-BLA-KREMLIN-2026-11` (BR).
 
 O que fazer:
 
@@ -234,8 +234,8 @@ O que fazer:
 
 ## O que a evidência mostra e o que não mostra
 
-- Em 228 incidentes, o papel da IA é só rótulo do publicador em 146 (64%); a fonte descreve o papel em 38 e a IA em execução foi observada em 34 (15%).
-- 41 incidentes têm só o ano na fonte. Os limites entre eras são juízo analítico com confiança baixa; a ordem das eras, não.
+- Em 251 incidentes, o papel da IA é só rótulo do publicador em 154 (61%); a fonte descreve o papel em 47 e a IA em execução foi observada em 37 (15%).
+- 42 incidentes têm só o ano na fonte. Os limites entre eras são juízo analítico com confiança baixa; a ordem das eras, não.
 - A compressão das janelas também reflete mais equipes procurando e publicando em 2026, e este repositório passou a coletar em 2026. Parte do aumento é visibilidade, não só atividade.
 
 | Julgamento | Probabilidade (ICD 203) | Confiança | Base |

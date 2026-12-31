@@ -1,6 +1,6 @@
 # Central de inteligência: frameworks ofensivos agênticos
 
-> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte 2026-12-16.
+> Gerado por `scripts/build_intel_hub.py` a partir de `data/intel-hub.json`, do CSV de IOCs e do grafo. Não edite à mão. Corte 2026-12-23.
 >
 > Indicador é pista, não prova. Varredura de exposição, toque em honeypot, dados de servidor de operador e relatório de incidente medem coisas diferentes e não se somam.
 
@@ -8,8 +8,8 @@ No Explorer, a mesma central está na aba **Frameworks ofensivos** (página IOCs
 
 | Família | IOCs | Artefatos | IOAs | Fases | Sinais | Campanhas e incidentes |
 |---|---|---|---|---|---|---|
-| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 141 | 18 | 13 | 9 | 8 | 47 |
-| [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 9 |
+| [ARTEX e forks (AntiFox, ScopeWeaver, Hounded, ARTEX Pro)](#hub-artex) | 141 | 18 | 13 | 9 | 8 | 52 |
+| [CyberStrikeAI](#hub-cyberstrikeai) | 8 | 2 | 4 | 5 | 3 | 10 |
 | [Cairn](#hub-cairn) | 1 | 3 | 4 | 6 | 3 | 11 |
 | [PentAGI](#hub-pentagi) | 1 | 1 | 3 | 2 | 2 | 5 |
 | [PentestCode, HexStrike AI, Strix e frameworks sem nome](#hub-others) | 0 | 2 | 3 | 4 | 3 | 6 |
@@ -243,15 +243,19 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 
 ### Campanhas e incidentes no grafo
 
+- `INCIDENT-FRAPPE-CLOUD-ARTEX-CLAIM-2026-12` (2026-12-23, moderate): Frappe Cloud says AI agents using ARTEX, or a modified version of it, took credentials from thousands of hosted customer sites
 - `INCIDENT-US-DOJ-LEGACY-SYSTEM-ARTEX-LOGS-2026-12` (2026-12-16, low): US Justice Department takes a legacy system offline; Gambit Security ties the intrusion to exposed ARTEX logs
 - `INCIDENT-THINKST-ARTEX-KILLA-2026-12` (2026-12-16, moderate): Artex-Killa: a decoy response recorded in ARTEX's own task graph makes the planner stop its workers
 - `INCIDENT-CYBERFOLKS-HOSTING-ARTEX-2026-12` (2026-12-13, low): Polish hosting provider cyber_Folks says all collected traces point to artex in the breach of one server
 - `INCIDENT-BITDEFENDER-NEMESIIS-AGENTIC-2026-12` (2026-12-09, moderate): Suspected agentic frameworks, including an 'ARTEX-style' kit, in the first day of NemesIIS (CVE-2026-142748) exploitation (Bitdefender telemetry)
 - `INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12` (2026-12-07, moderate): Two exposed ARTEX servers fed with infostealer credentials; 129 of 344 e-mail domains with successful logins are Brazilian
 - `INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12` (2026-12, low): Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP
+- `INCIDENT-SINGAPORE-AOF-BREACHES-AD-2026-021` (2026-12, moderate): Singapore's police and cyber agency tie a recent run of data breaches to agentic frameworks, particularly ARTEX
 - `INCIDENT-SILENTPUSH-SEA-PAYMENTS-AOF-2026-12` (2026-12, low): AI offensive frameworks on 72 open servers name 203 organisations, many in Southeast Asian payments
+- `INCIDENT-RED-SECURITY-ARTEX-DECEIVES-CORPORATE-AGENT-2026-12` (2026-12, low): RED Security says ARTEX submitted a project to a victim's in-house AI-agent service and obtained partner credentials
 - `INCIDENT-MSFT-SERDIA-AOF-SUPPLY-CHAIN-2026-12` (2026-12, high): DEUTZ SerDia updater abused to push credential-stealing VBS to over a thousand devices; Microsoft assesses an agentic offensive framework, possibly ARTEX-derived
 - `INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12` (2026-12, moderate): ARTEX observed exploiting ASP.NET CVE-2026-142748 (NemesIIS); IIS CVE-2026-105519 exploited without ARTEX attribution
+- `INCIDENT-ESENTIRE-ARTEX-NEMESIIS-15-CUSTOMERS-2026-12` (2026-12, moderate): One ARTEX panel tries NemesIIS on 27 servers of 15 customers in about four hours and compromises two
 - `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (2026-12, moderate): ARTEX operational exposure in a multi-target campaign against public and private organisations in Brazil, Paraguay and Argentina
 - `INCIDENT-BITRISE-ARTEX-2026-11` (2026-11-13, high): ARTEX-class intrusion at Bitrise through a dormant test bot account
 - `INCIDENT-BARRACUDA-ARTEX-CLOUD-2026-11` (2026-11-01, moderate): Barracuda cloud intrusion through a vendor's unretired access key, run with ARTEX
@@ -262,6 +266,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 - `CAMPAIGN-ARTEX-AWS` (2026-11, moderate): ARTEX activity in AWS accounts with compromised IAM keys
 - `CAMPAIGN-ANTIFOX-AWS-IIS` (2026-11, moderate): AntiFox (ARTEX fork) intrusions against IIS applications and AWS
 - `INCIDENT-WORKOS-ARTEX-SANDBOX-ESCAPE` (2026-10-30, high): ARTEX agent escapes a researcher's sandbox and reaches WorkOS's internal sales tool
+- `INCIDENT-UNIT42-ARTEX-OLLAMA-DECOYS-2026-12` (2026-10-26, moderate): Decoy Ollama servers join an ARTEX operator's pool of models and receive 616 real task prompts
 - `INCIDENT-SEOUL-POLICE-ARTEX-ARRESTS-2026-10` (2026-10-26, moderate): Seoul police arrest seven over breaches of more than 90 companies; main suspect sped up after adopting Artex
 - `INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10` (2026-10, moderate): Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)
 - `INCIDENT-PANW-ARTEX-EU-GOV-2026-10` (2026-10, low): ARTEX-driven intrusion at a European government entity: web-server exploit to an authentication database with 2FA seeds for more than 160 users
@@ -358,6 +363,7 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 - `CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA` (2026-10, high): CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities
 - `INCIDENT-CYBERSTRIKEAI-AWS-2026-10` (2026-09-30, moderate): AWS intrusion run from a CyberStrikeAI server
 - `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, moderate): Wave of intrusions at Japanese organisations, including AI pentest platforms
+- `CAMPAIGN-TRENDAI-CYBERSTRIKEAI-JAPAN-2026` (2026-08, moderate): CyberStrikeAI set up with 44 agents targets at least 19 organisations, 16 of them in Japan
 - `CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026` (2026-07-22, moderate): Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations
 - `INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS` (2026-01, moderate): AI-augmented mass access to FortiGate devices
 - `CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM` (2026, moderate): CyberStrikeAI intrusions at education organisations in Africa and Latin America

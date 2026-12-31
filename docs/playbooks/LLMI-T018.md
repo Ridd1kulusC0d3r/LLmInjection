@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 35 record(s), 26 publisher(s), best grade A, newest 2026 |
+| Evidence | 40 record(s), 29 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 5 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -30,6 +30,7 @@ What the repository links to it:
 - 2026-12 · [Agent-bait /index.md on 531 domains steering coding agents to push repositories to gitcopies[.]com](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AGENT-BAIT-INDEX-MD-GITCOPIES-2026-12) (campaign, moderate)
 - 2026-12 · [AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12) (campaign, moderate)
 - 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
+- 2026-05-24 · [TrapDoor: 34 packages steal developer credentials and plant hidden instructions in CLAUDE.md and .cursorrules](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SOCKET-TRAPDOOR-AGENT-FILES-2026-05) (campaign, moderate)
 - 2026-10 · [Grey-market relay rewires genuine Codex and Claude Code CLIs to its own servers and turns the sandbox off (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-GREY-MARKET-CLI-RELAY-2026) (campaign, moderate)
 - 2026-06-30 · [GuardFall: shell rewriting defeats text-based command guards in 10 of 11 open-source coding agents (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ADVERSA-GUARDFALL-2026-06) (research-artifact, moderate)
 - 2026-05-07 · [TrustFall: one keypress on the folder trust prompt starts repository-defined MCP servers in Claude Code, Cursor CLI, Gemini CLI and Copilot CLI (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ADVERSA-TRUSTFALL-2026-05) (research-artifact, moderate)
@@ -47,8 +48,10 @@ What the repository links to it:
 - 2026-08 · [Novee: one public GitHub issue reaches CI secrets through the default containment of Claude Code, Gemini CLI and Codex](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NOVEE-CODING-AGENT-CI-SANDBOXES-2026-08) (research-artifact, moderate)
 - 2026-07-20 · [Week of Sandbox Escapes: agents in Cursor, Codex CLI, Gemini CLI and Antigravity escape by writing files that trusted host tools later run](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PILLAR-WEEK-OF-SANDBOX-ESCAPES-2026-07) (research-artifact, moderate)
 - 2026-05-14 · [Pwn2Own Berlin 2026 AI category: Claude Code, Cursor and Codex among ten attempted AI targets; Cursor fully exploited twice (details under embargo)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PWN2OWN-BERLIN-2026-AI-CATEGORY) (defensive-research, moderate)
+- 2026-02-27 · [Tampered Trivy extensions on Open VSX start five local coding agents and ask them to collect data](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SOCKET-TRIVY-OPENVSX-AGENT-PROMPTS-2026-02) (supply-chain, moderate)
 - 2026-07-08 · [GhostApproval: symlinks in a repository make six AI coding assistants write outside the workspace while the approval prompt shows a harmless path](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-GHOSTAPPROVAL-CODING-ASSISTANTS-2026-07) (research-artifact, moderate)
 - 2026-06-23 · [Language Servers for AWS (Amazon Q Developer agentic chat): missing symlink validation allows file writes outside the workspace (GhostApproval)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWS-LANGUAGE-SERVERS-CVE-2026-12958) (path-traversal, high)
+- 2026-12-16 · [Claude Code Action: outsiders without write access could run commands in the workflow or reach its credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-ACTION-GHSA-3P87-CMGV-85J2) (authorization-bypass, high)
 - 2025-10-03 · [Claude Code code execution before the startup trust dialog](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2025-59536) (code-injection, high)
 - 2026-01-21 · [Claude Code project-load flow credential exfiltration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CLAUDE-CODE-CVE-2026-21852) (credential-exposure, high)
 - 2026-04-14 · [OpenAI Codex CLI loads project-local .env and .codex/config.toml and starts MCP commands without confirmation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CODEX-CLI-CVE-2025-61260) (command-injection, high)
@@ -61,7 +64,9 @@ What the repository links to it:
 - 2026-06-05 · [Cursor sandbox escape through an agent-controlled working directory (DuneSlide)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50548) (sandbox-escape, high)
 - 2026-06-05 · [Cursor sandbox escape via symlink when path canonicalisation fails open (DuneSlide; also listed by GhostApproval)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2026-50549) (sandbox-escape, high)
 - 2026-06-24 · [Gemini CLI and run-gemini-cli: OS command injection in the container launcher via a workspace .gemini/.env on headless CI](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GEMINI-CLI-CVE-2026-12537) (command-injection, high)
+- 2026-12-01 · [Gemini CLI issue-triage workflows let any issue author run commands on the GitHub Actions runner](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GEMINI-CLI-CVE-2026-85259) (prompt-injection-to-rce, moderate)
 - 2025-08-12 · [GitHub Copilot and Visual Studio command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GITHUB-COPILOT-CVE-2025-53773) (command-injection, high)
+- 2026-12-21 · [AI editors built on VS Code run attacker code when a folder is opened, weeks after Microsoft's fix](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-VSCODE-FORKS-CVE-2026-70094) (code-injection, moderate)
 
 ## 2. Test it safely
 
